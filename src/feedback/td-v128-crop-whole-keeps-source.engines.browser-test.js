@@ -204,7 +204,7 @@ describe('v0.128.0 — whole image keeps the source (crop output new-asset)', ()
   it('(4) picker, locked ratio = the image ratio: no derivative, beforeApply runs on the SOURCE, no derivedFromAssetId', async () => {
     const d = manualDerive();
     const h = manualHook();
-    const { promise, events } = await openReady({ beforeApply: h.hook, crop: { enabled: true, aspectRatio: 1.5, output: 'new-asset' } }, { derive: d.fn });
+    const { promise, events } = await openReady({ beforeApply: h.hook, crop: { enabled: true, aspectRatio: 1.5, skipWhenMatching: false, output: 'new-asset' } }, { derive: d.fn });
     await select('m60');
     await cropOpen();
     cropConfirm().click();

@@ -329,6 +329,7 @@ Gửi form: `og[id]=a_9f2c`, `og[alt]=…`, `og[crop]={"v":1,…}`, `og[focal]={
 | `crop-presets` | 0.119.0: JSON `[{"label":"Banner","ratio":14},{"label":"Tự do","ratio":null}]` — nút tỉ lệ của hộp cắt **cho field này** (cả nút "Cắt ảnh" lẫn bước cắt của picker). Mục sai bị bỏ; JSON sai / không phải mảng → bỏ qua + cảnh báo một lần; rỗng → `TdCropper.presets` |
 | `crop-ratio-label` | 0.119.0: hậu tố tiêu đề khi khoá tỉ lệ: `crop-ratio="14/1" crop-ratio-label="Banner 14:1"` → "Cắt ảnh · Banner 14:1" (trim, ≤ 40) |
 | `crop-output` | 0.119.0: `metadata` (mặc định, như cũ) \| `new-asset` — site cắt thành ảnh mới qua `adapter.createCropDerivative` ([dưới](#cắt-thành-ảnh-mới--crop-outputnew-asset-01190)) |
+| `crop-always` | 0.129.0: boolean — giữ bước cắt của picker cả khi ảnh **đã đúng** tỉ lệ `crop-ratio` (mặc định: ảnh đúng tỉ lệ ± 1px thì "Chèn" dùng luôn ảnh, không mở hộp cắt). Nút "Cắt ảnh" luôn mở hộp |
 
 - Sáu thuộc tính cắt ảnh (`croppable`, `crop-ratio`, `crop-mode`, `crop-shape`, `focal-point`, `focal`) chỉ có tác dụng ở **chế độ `usage`** (dạng reference không có mục crop): thiếu `usage` → cảnh báo console một
   lần, bỏ qua (fail closed).
@@ -529,6 +530,7 @@ X / cắt là nút tròn nằm trong góc khung). Khung ảnh không bao giờ r
 | `crop-presets` | JSON `[{label, ratio}]` | `TdCropper.presets` | 0.119.0: nút tỉ lệ của hộp cắt cho field này |
 | `crop-ratio-label` | string | tỉ lệ ("14:1") | 0.119.0: hậu tố tiêu đề hộp cắt khi khoá tỉ lệ |
 | `crop-output` | `metadata` \| `new-asset` | `metadata` | 0.119.0: `new-asset` = site cắt thành ảnh mới (`adapter.createCropDerivative`) |
+| `crop-always` | boolean | vắng | 0.129.0: luôn mở bước cắt, kể cả khi ảnh đã đúng tỉ lệ khoá |
 | `prompt` | string | theo `accept-kind` | Chữ trong khung rỗng. 0.79.1: chỉ hiện khi đặt attribute (không rỗng); không đặt thì khung rỗng chỉ có icon như dcms2 (span vẫn có trong DOM, `display: none`) |
 | `helper-text` / `error-text` | string | — | Ghi chú / lỗi. 0.54.0: có lỗi thì ghi chú ẩn (và rời khỏi mô tả); đổi `helper-text` không render lại; `setHelper()` / `helperMessage`; nội dung giàu: `<td-hint>` con — [Hint](hint.md) |
 | `hide-label` | boolean | — | 0.79.0: nhãn ẩn khỏi mắt, vẫn là tên trợ năng ([mục 10](#10-ẩn-nhãn-và-gợi-ý--hide-label-hide-hints-0790)) |

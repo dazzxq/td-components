@@ -3701,7 +3701,7 @@ export class TdMediaPicker extends HTMLElement {
       return;
     }
     const cropAsset = kind === 'confirm' ? this._cropTarget() : null;
-    if (cropAsset) {
+    if (cropAsset && !this._cropMatches(cropAsset)) {
       this._openCrop(cropAsset);
       return;
     }
@@ -3754,6 +3754,26 @@ export class TdMediaPicker extends HTMLElement {
   }
 
   /** @private v0.117.0 (QĐ3): the crop step's asset is no longer selected / eligible → that asset, else null */
+/**
+   * @private v0.129.0: does `asset` already have the locked ratio, so the crop step is skipped (the whole image is used,
+   * `usage.crop = null`)? Only a box / pan step with a locked `aspectRatio`, no focal tool, no stored `crop.initial` of
+   * this asset, `crop.skipWhenMatching` not false, and known `width` / `height` within one pixel of the ratio.
+   * @param {import('../utils/media-picker-core.js').MediaAsset} asset
+   */
+  _cropMatches(asset) {
+    const s = this._s;
+    const cfg = s.opts.cropResolved;
+    if (!cfg || cfg.mode === 'focal' || cfg.allowFocalPoint || cfg.skipWhenMatching === false) return false;
+    const r = cfg.aspectRatio;
+    if (typeof r !== 'number' || !(r > 0)) return false;
+    const pre = s.opts.selection.initialIds;
+    if (cfg.initial && pre.length === 1 && pre[0] === asset.id) return false; // reopening a stored crop
+    const W = asset.width;
+    const H = asset.height;
+    if (!Number.isInteger(W) || !Number.isInteger(H) || W < 1 || H < 1) return false;
+    return Math.abs(W - H * r) <= 1 || Math.abs(H - W / r) <= 1;
+  }
+
   _cropIneligible(asset) {
     const s = this._s;
     if (!s || !s.minSize) return null;

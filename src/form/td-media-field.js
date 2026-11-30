@@ -1080,6 +1080,8 @@ export class TdMediaField extends TdFormElement {
             // v0.75.0: only a non-default value is passed (absent attributes ⇒ the exact 0.74 `crop` object)
             ...(parseCropMode(this.getAttribute('crop-mode')) === 'pan' ? { mode: 'pan' } : {}),
             ...(parseCropShape(this.getAttribute('crop-shape')) === 'circle' ? { shape: 'circle' } : {}),
+            // v0.129.0: `crop-always` keeps the crop step for an asset that already has the locked ratio
+            ...(this.hasAttribute('crop-always') ? { skipWhenMatching: false } : {}),
             // v0.119.0 (QĐ1): the stored crop / focal of the current value (the picker seeds only that asset)
             ...this._storedCrop(),
             ...this._cropExtras(), // v0.119.0 (QĐ2 / QĐ3)

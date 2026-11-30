@@ -187,7 +187,7 @@ import { clampFocal } from './crop-geometry.js';
  *   shape?: 'rect'|'circle', focalPoint?: { x: number, y: number },
  *   initial?: { normalized: { x: number, y: number, width: number, height: number } } | { x: number, y: number, width: number, height: number } | null,
  *   focalPointOptional?: boolean, presets?: Array<{ label: string, ratio: number|null }>, ratioLabel?: string,
- *   output?: 'metadata'|'new-asset' }} [crop] v0.119.0: `initial` (the stored crop, reopened; only for the single preselected
+ *   output?: 'metadata'|'new-asset', skipWhenMatching?: boolean }} [crop] v0.129.0: `skipWhenMatching: false` keeps the crop step for an image already at the locked ratio (only `false` disables the skip). v0.119.0: `initial` (the stored crop, reopened; only for the single preselected
  *   asset), `focalPoint` also seeds box / pan (with `allowFocalPoint`, same asset only), `focalPointOptional`, `presets` /
  *   `ratioLabel` per call, `output: 'new-asset'` (→ `adapter.createCropDerivative`). v0.35 (`mode` / `shape`: v0.75.0 — `pan` keeps the crop frame still and moves the image, `circle` rounds it; see `<td-cropper>`;
  *   v0.113.0 `focal`: no frame, only the focal point — on without `enabled`, `usage.crop` always null; `focalPoint` = its starting point): single mode + an image ⇒
@@ -1017,6 +1017,7 @@ function resolveCropExtras(crop, adapter, warn) {
   const fp = crop.allowFocalPoint === true ? clampFocal(isObj(crop.focalPoint) ? crop.focalPoint : null) : null;
   if (fp) out.focalPoint = fp;
   if (crop.focalPointOptional === true) out.focalPointOptional = true;
+  if (crop.skipWhenMatching === false) out.skipWhenMatching = false; // v0.129.0: absent / true ⇒ skip (the default)
   const presets = cleanCropPresets(crop.presets);
   if (presets.length) out.presets = presets;
   if (typeof crop.ratioLabel === 'string' && crop.ratioLabel.trim()) out.ratioLabel = crop.ratioLabel.trim().slice(0, 40);

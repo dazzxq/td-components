@@ -2,6 +2,11 @@
 
 All notable changes to **td-components** are documented here.
 
+## 0.129.0
+
+### Thay đổi
+- Bước cắt của td-media-picker / td-media-field: ảnh **đã đúng** tỉ lệ khoá (`aspectRatio` / `crop-ratio`, lệch ≤ 1px theo `asset.width` / `height`) thì "Chèn" dùng luôn nguyên ảnh, không mở hộp cắt (`usage.crop = null`; `beforeApply`, `minSize` như cũ). Theo yêu cầu của aetv-garagesale, owner chốt làm mặc định. Vẫn mở hộp cắt khi cắt tự do, có điểm trọng tâm (`allowFocalPoint` / `focal-point`, chế độ focal), mở lại crop đã lưu, hoặc asset thiếu kích thước. Tắt: `crop.skipWhenMatching: false` (picker) / attribute `crop-always` (field). Nút "Cắt ảnh" của field không đổi.
+
 ## 0.128.0
 
 ### Sửa
