@@ -353,6 +353,11 @@ Gửi form: `og[id]=a_9f2c`, `og[alt]=…`, `og[crop]={"v":1,…}`, `og[focal]={
 Cần adapter có `createCropDerivative` ([media picker › Cắt ảnh](media-picker.md#cắt-ảnh--option-crop-0350)); không có adapter /
 hàm, hoặc `crop-mode="focal"` → cảnh báo một lần, dùng `metadata`. Server cắt ảnh, trả **asset mới**; field:
 
+- **Toàn ảnh, không điểm trọng tâm (0.128.0)**: "Áp dụng" / "Chèn" mà khung phủ toàn ảnh (lệch ≤ 1 pixel mỗi trục; khoá tỉ lệ
+  thì nghĩa là ảnh đã đúng tỉ lệ đó, vd ảnh vuông + `crop-ratio="1:1"`) → **không gọi** `createCropDerivative`, giữ ảnh gốc
+  như chế độ `metadata`: `value` không đổi, crop = `null`; chỉ có `input` + `change` khi crop / focal cũ bị xoá. Có điểm trọng tâm thì
+  vẫn gọi (gửi `{ x: 0, y: 0, width: 1, height: 1 }` + `focalPoint`).
+
 - **Picker**: kết quả là ảnh mới → `value` = id mới, `name[crop]` / `name[focal]` = `null`, `input` + `change`. Alt đang sửa
   được giữ khi ảnh nguồn là `value` hiện tại.
 - **Nút "Cắt ảnh"**: "Áp dụng" → nút busy, footer `cropDerivativeBusy`; rồi `beforeApply` (của `pickerOptions` / defaults, nếu có)
@@ -393,6 +398,7 @@ phát event, nên `detail.selection` luôn là state mới.
 | Picker → cùng ảnh, không `croppable` | giữ (như 0.34) | giữ | không |
 | Hộp cắt "Áp dụng" có thay đổi | crop mới / `null` (toàn ảnh) | focal mới / `null` | `input` + `change` |
 | 0.119 `crop-output="new-asset"`: picker / hộp cắt thành công (value = id ảnh mới) | `null` | `null` | `input` + `change` (kèm `derivedFromAssetId`) |
+| 0.128 `crop-output="new-asset"`, khung phủ toàn ảnh + không focal: **không** tạo ảnh mới, value giữ ảnh gốc | `null` | `null` | `input` + `change` chỉ khi crop / focal cũ bị xoá (`focal-optional`), không `derivedFromAssetId` |
 | Hộp cắt "Huỷ" / không đổi gì | giữ đúng byte | giữ đúng byte | không |
 | X ("Gỡ") | `null` | `null` | `input` + `change` |
 | `.value = id` (code) | `null` | `null` | không |

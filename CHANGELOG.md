@@ -2,6 +2,13 @@
 
 All notable changes to **td-components** are documented here.
 
+## 0.128.0
+
+### Sửa
+- Cắt ảnh với `crop-output="new-asset"` (td-media-field) / `crop.output: 'new-asset'` (td-media-picker): khung phủ toàn ảnh và không có điểm trọng tâm thì **không gọi** `adapter.createCropDerivative`, giữ ảnh gốc như chế độ `metadata` (crop `null`, không `derivedFromAssetId`). Ví dụ: ảnh đã vuông, khoá 1:1, bấm "Áp dụng" không chỉnh gì thì server không còn tạo bản sao giống hệt (aetv-garagesale). Có điểm trọng tâm thì vẫn gọi như cũ.
+- Hộp cắt: khung lệch toàn ảnh không quá 1 pixel mỗi trục cũng tính là toàn ảnh (`crop: null`), để làm tròn của khung lớn nhất đúng tỉ lệ không làm hỏng quy tắc trên.
+- Dòng trạng thái "Đang tạo ảnh đã cắt…" ở footer hộp cắt dùng màu trung tính (`--td-color-text-muted`, class `td-crop-dialog__message--busy`) thay cho màu lỗi; thông báo lỗi vẫn đỏ.
+
 ## 0.127.0
 
 ### Thêm

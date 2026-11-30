@@ -494,6 +494,11 @@
 		color: var(--td-color-error);
 	}
 
+	/* v0.128.0: the onApply gate's status ("Đang tạo ảnh đã cắt…") is progress, not an error */
+	.td-crop-dialog__message--busy {
+		color: var(--td-color-text-muted);
+	}
+
 	/* < 720 px wide, or short (≤ 500 px high: phone landscape): full viewport, footer always inside + safe areas */
 	@media (max-width: 719.98px), (max-height: 500px) {
 		.td-modal.td-crop-dialog {

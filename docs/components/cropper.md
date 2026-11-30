@@ -398,7 +398,7 @@ TdCropper.openDialog(opts: {
   `focalPoint` đầu vào ⇒ `changed: true`, vì giữa ảnh là giá trị mới cần lưu). Focus vào điểm trọng tâm thay cho khung.
 - **Huỷ resolve**, không reject (Escape / × / "Huỷ" / `signal` abort ⇒ `{ status: 'cancelled' }`). Promise **chỉ reject**
   khi đã có một hộp cắt khác đang mở (một hộp một lúc — picker và field dùng chung).
-- `crop = null` khi khung phủ toàn ảnh. `changed = false` khi kết quả lệch giá trị đầu vào **không quá 1 pixel ảnh gốc** mỗi trục (`null` đầu vào = toàn ảnh) và focal không đổi (sai số
+- `crop = null` khi khung phủ toàn ảnh (0.128.0: lệch toàn ảnh không quá 1 pixel mỗi trục cũng tính là toàn ảnh — làm tròn của khung lớn nhất đúng tỉ lệ). `changed = false` khi kết quả lệch giá trị đầu vào **không quá 1 pixel ảnh gốc** mỗi trục (`null` đầu vào = toàn ảnh) và focal không đổi (sai số
   1e-6) — app nên giữ nguyên chuỗi cũ (field làm vậy để không làm tròn lại dữ liệu server). Khoá tỉ lệ mà mở với
   `crop: null` → khung bắt đầu là hình lớn nhất đúng tỉ lệ (không phải toàn ảnh) ⇒ "Áp dụng" cho `changed: true` (trừ khi ảnh đúng tỉ lệ đó).
 - Nút xác nhận **khoá** khi cropper `loading` / `error` (ví dụ ảnh lệch tỉ lệ) — chỉ huỷ được.

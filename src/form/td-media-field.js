@@ -1313,6 +1313,8 @@ export class TdMediaField extends TdFormElement {
     /** @type {import('../utils/media-picker-core.js').MediaAsset|null} the derivative the whole gate approved */
     let derived = null;
     const onApply = (res, { signal }) => {
+      // v0.128.0: the whole image with no focal point keeps the SOURCE (metadata path below) — no duplicate derivative
+      if (!res.crop && !res.focalPoint) return { ok: true };
       const normalize = (raw) => normalizeAsset(raw, { safeUrl: (u) => safeMediaUrl(u) });
       return runCropDerivative(adapter, cropDerivativePayload(sourceId, res, signal),
         { normalize, error: this._label('cropDerivativeError') }).then((d) => {

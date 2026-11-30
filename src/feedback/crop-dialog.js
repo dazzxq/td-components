@@ -241,7 +241,7 @@ export function openCropDialog(opts = /** @type {any} */ ({})) {
   // v0.117.0: the footer message (min size / a rejected `onApply`), created on first use only (the default DOM is unchanged)
   /** @type {HTMLElement|null} */
   let msgEl = null;
-  const say = (text) => {
+  const say = (text, busyTone = false) => {
     if (!text && !msgEl) return;
     if (!msgEl) {
       msgEl = document.createElement('p');
@@ -252,6 +252,7 @@ export function openCropDialog(opts = /** @type {any} */ ({})) {
     }
     msgEl.textContent = text || '';
     msgEl.hidden = !text;
+    msgEl.classList.toggle('td-crop-dialog__message--busy', !!text && busyTone); // v0.128.0: neutral while working
     if (text) confirmBtn.setAttribute('aria-describedby', msgEl.id);
     else confirmBtn.removeAttribute('aria-describedby');
   };
@@ -325,7 +326,7 @@ export function openCropDialog(opts = /** @type {any} */ ({})) {
     const ctrl = new AbortController();
     gateCtrl = ctrl;
     busy = true;
-    say(typeof o.busyMessage === 'string' ? o.busyMessage : ''); // v0.119.0 (QĐ4): e.g. "Đang tạo ảnh đã cắt…"
+    say(typeof o.busyMessage === 'string' ? o.busyMessage : '', true); // v0.119.0 (QĐ4): e.g. "Đang tạo ảnh đã cắt…"; v0.128.0 neutral
     setButtonBusy(confirmBtn, true);
     const lockCropper = !cropper.hasAttribute('disabled');
     if (lockCropper) cropper.setAttribute('disabled', '');
@@ -354,7 +355,8 @@ export function openCropDialog(opts = /** @type {any} */ ({})) {
     } else {
       if (!r.crop) return; // not ready (the button is disabled then anyway)
       if (!meetsMin(r.crop)) { checkMin(); return; } // v0.117.0 (QĐ3): never applied below the minimum
-      const crop = isWholeImage(r.crop) ? null : r.crop;
+      // v0.128.0: within one model pixel per axis of the whole image ⇒ the whole image (rounding of a largest-ratio box)
+      const crop = isWholeImage(r.crop) || !cropChanged(null, r.crop.normalized, size.W, size.H) ? null : r.crop;
       const changed = cropChanged(cropIn, crop ? crop.normalized : null, size.W, size.H)
         || focalChanged(focalIn, r.focalPoint);
       result = { status: 'applied', crop, focalPoint: r.focalPoint, changed };

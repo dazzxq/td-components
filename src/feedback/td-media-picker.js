@@ -3861,8 +3861,13 @@ export class TdMediaPicker extends HTMLElement {
     const onApply = (res, { signal }) => {
       const bad = this._cropIneligible(asset);
       if (bad) return Promise.resolve({ ok: false, message: this._lockText(bad) });
-      if (!derive) {
+      // v0.128.0: the whole image with no focal point keeps the source (no duplicate derivative) — the metadata branch
+      if (!derive || (!res.crop && !res.focalPoint)) {
         const outcome = buildOutcome(s.model, new Map([[asset.id, usageOf(res)]]));
+        if (!hook) { // only reachable with `derive` (the gate is wired for a hook OR a derivative)
+          if (s.crop === step) step.outcome = outcome;
+          return Promise.resolve({ ok: true });
+        }
         return runBeforeApply(hook, outcome.selection, signal, this._gateTexts()).then((r) => {
           if (r.ok && s.crop === step) step.outcome = outcome;
           return r;

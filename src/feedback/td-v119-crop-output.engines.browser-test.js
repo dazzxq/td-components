@@ -269,7 +269,7 @@ describe('v0.119.0 QĐ4 — crop.output: new-asset (picker)', () => {
 
   it('(4) reject → the dialog stays with the crop + footer message; the retry calls the adapter again', async () => {
     const d = manualDerive();
-    const { ad, promise } = await openReady({ crop: { enabled: true, output: 'new-asset' } }, { derive: d.fn });
+    const { ad, promise } = await openReady({ crop: { enabled: true, aspectRatio: 1, output: 'new-asset' } /* v0.128.0: a real crop (whole keeps the source) */ }, { derive: d.fn });
     await select('m60');
     await cropOpen();
     q('.td-cropper__box', cropper()).focus();
@@ -301,7 +301,7 @@ describe('v0.119.0 QĐ4 — crop.output: new-asset (picker)', () => {
 
   it('(5) Escape during a pending derivative: signal aborted, the late result ignored, a single finish', async () => {
     const d = manualDerive();
-    const { ad, promise, events } = await openReady({ crop: { enabled: true, output: 'new-asset' } }, { derive: d.fn });
+    const { ad, promise, events } = await openReady({ crop: { enabled: true, aspectRatio: 1, output: 'new-asset' } /* v0.128.0: a real crop (whole keeps the source) */ }, { derive: d.fn });
     await select('m60');
     await cropOpen();
     cropConfirm().click();
@@ -341,7 +341,7 @@ describe('v0.119.0 QĐ4 — crop.output: new-asset (picker)', () => {
   it('(10) derivative ok + beforeApply rejects + retry: the selection stays the source until the approved retry', async () => {
     const d = manualDerive();
     const h = manualHook();
-    const { ad, promise, events } = await openReady({ beforeApply: h.hook, crop: { enabled: true, output: 'new-asset' } }, { derive: d.fn });
+    const { ad, promise, events } = await openReady({ beforeApply: h.hook, crop: { enabled: true, aspectRatio: 1, output: 'new-asset' } /* v0.128.0: a real crop (whole keeps the source) */ }, { derive: d.fn });
     await select('m60');
     await cropOpen();
     cropConfirm().click();
@@ -368,16 +368,17 @@ describe('v0.119.0 QĐ4 — crop.output: new-asset (picker)', () => {
     expect(events.length).to.equal(1);
   });
 
-  it('(11) a whole-image box sends {0,0,1,1}; focal mode + new-asset → one warning, metadata', async () => {
+  it('(11) a whole-image box (no focal) keeps the source — v0.128.0; focal mode + new-asset → one warning, metadata', async () => {
     const d = manualDerive();
     let r = await openReady({ crop: { enabled: true, output: 'new-asset' } }, { derive: d.fn });
     await select('m60');
     await cropOpen();
     cropConfirm().click();
-    await until(() => d.calls.length === 1, 4000, 'called');
-    expect(d.calls[0].args.crop).to.deep.equal({ normalized: { x: 0, y: 0, width: 1, height: 1 } });
-    d.calls[0].resolve(derivOf(r.ad, 'm60', 'd60'));
-    await r.promise;
+    const out0 = await r.promise;
+    expect(d.calls.length, 'v0.128.0: no duplicate derivative').to.equal(0);
+    expect(out0.selection[0]).to.include({ assetId: 'm60' });
+    expect(out0.selection[0].usage.crop).to.equal(null);
+    expect('derivedFromAssetId' in out0.selection[0].usage).to.equal(false);
     await closeAll();
     _resetCoreWarnings();
     warns.length = 0;

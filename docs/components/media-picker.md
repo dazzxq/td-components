@@ -630,8 +630,10 @@ Luồng (giống dcms2: cắt **sau khi chọn**):
   cần `adapter.createCropDerivative` (thiếu → cảnh báo một lần, dùng `'metadata'`; `mode: 'focal'` → cảnh báo một lần, `'metadata'`).
   Bấm "Chèn" của bước cắt:
   1. nút busy, cropper khoá, footer hiện `cropDerivativeBusy` ("Đang tạo ảnh đã cắt…");
-  2. kit gọi `createCropDerivative({ sourceAssetId, crop: { normalized }, focalPoint, signal })` — toàn ảnh vẫn gửi
-     `{ x: 0, y: 0, width: 1, height: 1 }`; `focalPoint` là `{ x, y }` hoặc null;
+  2. kit gọi `createCropDerivative({ sourceAssetId, crop: { normalized }, focalPoint, signal })`; `focalPoint` là `{ x, y }`
+     hoặc null. **0.128.0**: khung phủ toàn ảnh mà không có điểm trọng tâm → **không gọi**, giữ ảnh nguồn như `'metadata'`
+     (`usage.crop = null`, không `derivedFromAssetId`; `beforeApply` vẫn chạy) — ảnh đã đúng tỉ lệ khoá thì không sinh bản sao.
+     Toàn ảnh **có** điểm trọng tâm vẫn gọi, gửi `{ x: 0, y: 0, width: 1, height: 1 }`;
   3. có `beforeApply` → chạy **sau** đó, trên lựa chọn đã thay bằng ảnh mới, cùng `signal`;
   4. thành công → asset mới (chuẩn hoá như asset của `list`) thay ảnh nguồn **tại cùng vị trí** (id trùng một mục khác → giữ
      một mục), `usage = { altText, crop: null, focalPoint: null, derivedFromAssetId: <id nguồn> }`.
