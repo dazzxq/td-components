@@ -2,6 +2,14 @@
 
 All notable changes to **td-components** are documented here.
 
+## 0.130.1
+
+### Sửa
+- td-table: cột ghim (`sticky: 'end'`, thường là cột thao tác) đổi màu khi hover / focus / chọn dòng **cùng nhịp** với các cột còn lại. Trước đây cột ghim đổi ngay lập tức, các cột khác chuyển dần trong `--td-dur-fast`. Giờ mọi trạng thái của dòng tô nền qua hai màu `@property` (`--_td-table-tint`, `--_td-table-tint-2`, nội bộ) và chỉ hai màu này chuyển dần, nên cả dòng lẫn ô ghim cùng đi theo một giá trị. Màu lúc đứng yên không đổi.
+  - Computed style của dòng có thay đổi: `background-image` luôn có một lớp gradient (trong suốt khi không có lớp phủ), và `transition` của dòng là hai biến màu thay cho `background`.
+  - Site đặt `background` thẳng lên `.td-table__row` vẫn thắng như cũ. Ghi đè token `--td-table-row-hover` / `-zebra` / `-row-selected` / `--td-table-card-bg` vẫn chạy.
+  - Trình duyệt chưa có `@property` (Firefox < 128, Safari < 16.4) đổi màu ngay cả dòng, nhưng vẫn khớp nhau.
+
 ## 0.130.0
 
 ### Thêm

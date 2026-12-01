@@ -304,6 +304,7 @@ Mỗi batch làm luôn a11y và error-contract trong cùng slice. Error contract
 - `done` v0.125.0 (24/11): td-table option cột `stickyMax` — ngưỡng tự bỏ ghim tuỳ chỉnh (owner)
 - `done` v0.126.0 (25/11): thân modal / drawer `scrollbar-gutter: stable` (biến `--td-modal-body-gutter` / `--td-drawer-body-gutter`) — nội dung không nhích khi thanh cuộn cổ điển xuất hiện (dsuite)
 - `done` docs-drift toàn bộ (25/11): 22 lô, docs-only trên main (`git log --grep docs-drift`); lỗi code phát hiện: `--td-dtp-preview-bg` khai báo nhưng không dùng → đã xoá; alert.css / cropper.css "thiếu dự phòng container query" là báo nhầm (build-css sinh `@supports not (container-type)` trong td.css)
+- `done` v0.130.1 (02/12): td-table cột ghim đổi màu hover cùng nhịp với dòng (`@property` tint, owner); plan [v0.130.1](plans/v0.130.1-table-sticky-hover-sync.md)
 - `done` v0.130.0 (01/12): subpath `./theme-bridge` công khai `bridgeTheme` (dcms2 dcms-richtext); plan [v0.130.0](plans/v0.130.0-theme-bridge-public.md)
 - `next` v0.131.0: `td-toolbar` (toolbar + nhóm nút bật/tắt, roving focus; chỉ xuống dòng, chưa có menu tràn) — dcms2, owner duyệt 01/12
 - `done` v0.129.0 (30/11): bước cắt bỏ qua khi ảnh đã đúng tỉ lệ khoá (mặc định, owner chốt; tắt bằng `crop.skipWhenMatching: false` / `crop-always`); plan [v0.129.0](plans/v0.129.0-crop-skip-when-matching.md)

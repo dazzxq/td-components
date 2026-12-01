@@ -36,6 +36,19 @@
  * (.td-table__row--tree-status: "Đang tải…" / error + "Thử lại"). Cards: child cards indent by level (margin, capped at
  * --td-table-tree-card-levels) with a guide line on the inline-start edge; the toggle leads the primary line.
  */
+/* v0.130.1: the row tints are registered colours so they interpolate (the row and its pinned cell fade together) */
+@property --_td-table-tint {
+	syntax: '<color>';
+	inherits: true;
+	initial-value: transparent;
+}
+
+@property --_td-table-tint-2 {
+	syntax: '<color>';
+	inherits: true;
+	initial-value: transparent;
+}
+
 @layer td.tokens {
 	:root {
 		--td-table-radius: var(--td-radius-lg);
@@ -403,19 +416,16 @@
 
 	/* Rows */
 	.td-table--zebra .td-table__row:nth-child(even) {
-		background: var(--td-table-zebra);
 		--_td-table-tint: var(--td-table-zebra); /* v0.123.0: what the pinned cell repaints opaquely (see sticky-end) */
 	}
 
 	.td-table .td-table__row:not(.td-table__row--skeleton):focus-within {
-		background: var(--td-table-row-hover);
 		--_td-table-tint: var(--td-table-row-hover);
 	}
 
 	@media (hover: hover) and (pointer: fine) {
 		/* active-exempt: table rows are not activatable (cells / buttons inside are) */
 		.td-table .td-table__row:not(.td-table__row--skeleton):hover {
-			background: var(--td-table-row-hover);
 			--_td-table-tint: var(--td-table-row-hover);
 		}
 	}
@@ -423,7 +433,11 @@
 	.td-table__row {
 		--_td-table-tint: transparent; /* v0.123.0: reset (a nested table must not inherit the outer row's tint) */
 		--_td-table-tint-2: transparent;
-		transition: background var(--td-dur-fast) var(--td-ease);
+		/* v0.130.1: every state paints through the two registered tints (the same layers in every state), and only the tints
+		   animate — the pinned (sticky-end) cell repaints the same interpolated values, so it fades in step with the row.
+		   No @property support → the whole row (pinned cell included) switches at once. */
+		background: linear-gradient(var(--_td-table-tint-2) 0 0) var(--_td-table-tint);
+		transition: --_td-table-tint var(--td-dur-fast) var(--td-ease), --_td-table-tint-2 var(--td-dur-fast) var(--td-ease);
 	}
 
 	/* ---- v0.37.0 row selection (self-contained block) ---- */
@@ -487,12 +501,10 @@
 
 	/* Selected row (after zebra + hover: the higher specificity keeps the tint while hovered / focused) */
 	.td-table .td-table__row[data-selected]:not(.td-table__row--skeleton) {
-		background: var(--td-table-row-selected);
 		--_td-table-tint: var(--td-table-row-selected);
 	}
 
 	.td-table .td-table__row[data-selected]:not(.td-table__row--skeleton):focus-within {
-		background: linear-gradient(var(--td-table-row-hover) 0 0) var(--td-table-row-selected);
 		--_td-table-tint: var(--td-table-row-selected);
 		--_td-table-tint-2: var(--td-table-row-hover);
 	}
@@ -504,7 +516,6 @@
 		}
 
 		.td-table .td-table__row[data-selected]:not(.td-table__row--skeleton):hover {
-			background: linear-gradient(var(--td-table-row-hover) 0 0) var(--td-table-row-selected);
 			--_td-table-tint: var(--td-table-row-selected);
 			--_td-table-tint-2: var(--td-table-row-hover);
 		}
@@ -757,7 +768,7 @@
 		gap: 0 var(--td-space-md);
 		align-items: baseline;
 		padding: var(--td-table-card-py) var(--td-table-card-px);
-		background: var(--td-table-card-bg);
+		--_td-table-tint: var(--td-table-card-bg); /* v0.130.1: painted by the row rule (hover / selected still win) */
 		border: 1px solid var(--td-table-card-border);
 		border-radius: var(--td-table-card-radius);
 	}

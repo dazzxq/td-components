@@ -207,6 +207,7 @@ table.columns = [
 - **Nền đặc.** Ô thân dùng token `--td-table-sticky-col-bg` (mặc định `var(--td-table-bg)`) và phủ thêm đúng màu của
   dòng (zebra, hover / focus-within, dòng được chọn, chọn + hover) nên nhìn giống hệt ô thường cùng dòng. Ô tiêu đề luôn
   dùng `--td-table-head-sticky-bg`, có hay không `max-height`.
+  Từ 0.130.1 ô ghim đổi màu **cùng nhịp** với dòng khi hover / focus / chọn (cùng chuyển dần `--td-dur-fast`).
 - **Đường ngăn + bóng chỉ khi có nội dung bị che.** Khi phía sau cột ghim còn nội dung chưa cuộn tới, `.td-table` có
   attribute `data-sticky-covered`: cột ghim hiện đường ngăn `--td-table-border` + bóng mềm (`--td-table-edge-shadow`) ở mép
   bên kia. Cuộn tới hết thì attribute biến mất. Site đọc được attribute này (ví dụ để đổi nền).
