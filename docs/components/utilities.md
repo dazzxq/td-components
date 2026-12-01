@@ -30,6 +30,7 @@ changes khi đổi):
 | `./external-overlay` | `registerExternalOverlay` (khai báo UI ngoài kit mở chồng lên modal / drawer) | [Modal](modal.md) |
 | `./theme` | bộ sinh palette tuỳ biến (`toCss`, `toJson`, `PRESETS`, `THEME_TOKENS`, `contrast`…), cùng lõi với CLI `td-theme` | [Theming](../customization/theming.md#palette-tuỳ-biến-td-theme-0420) |
 | `./thumb-loader` | `createThumbLoader`, `configureThumbBudget`, `getThumbBudget` (+ hằng `THUMB`, `CLS`, `ATTR`, `ROOT_CLASS`) | [Thumb loader](thumb-loader.md) |
+| `./theme-bridge` | `bridgeTheme`, `BRIDGE_TOKENS`, `BRIDGE_TOKENS_VERSION` (0.130.0: phần tử tự gắn vào `<body>` theo theme của vùng) | [Theming](../customization/theming.md#phần-tử-tự-gắn-vào-body-01300) |
 | `./base`, `./form-element`, `./sample` | `TdBaseElement` (có `escapeHtml()`, `safeColor()`), `TdFormElement`, `<td-sample>` | [Base element](base-element.md) |
 
 ### Import từ barrel
@@ -46,6 +47,7 @@ Entry gốc `@dazzxq/td-components` (`index.js`) re-export **đích danh** (khô
 | `./breakpoints` | `BREAKPOINTS`, `SHORT_MAX`, `mqBelow`, `matchesBelow`, `isCoarsePointer`, `isShort` |
 | `./external-overlay` | `registerExternalOverlay` |
 | `./thumb-loader` | `createThumbLoader`, `configureThumbBudget`, `getThumbBudget` |
+| `./theme-bridge` | `bridgeTheme` (0.130.0) |
 
 ```js
 import { tdIcon, fillIconSlots, slugify, debounce, TdDateTime } from '@dazzxq/td-components';
@@ -66,7 +68,7 @@ xoá ở bất kỳ bản nào, và `import '@dazzxq/td-components/src/utils/…
 | `escape.js` | `escapeHtml(str)` | Dùng `this.escapeHtml()` trong component kế thừa `TdBaseElement`; ngoài component, ưu tiên `textContent` / `setAttribute`. |
 | `css-safe.js` | `safeColor`, `safeHexColor`, `safeCssDimension`, `clampNumber`, `applyStyles` | `this.safeColor()` trên `TdBaseElement`; kích thước: `CSS.supports('width', v)`; style: `el.style.setProperty()`. |
 | `typeahead.js` | `fold()` (bỏ dấu, không phân biệt hoa thường), `nextTypeaheadIndex()` cho dropdown / menu / chip-input | Tự viết (hàm ngắn) nếu cần. |
-| `layers.js` | Registry lớp nổi (z-index `LAYERS`), phân xử Escape/Tab, bẫy focus | Không tự bắt Escape trên `document` khi có overlay của kit; xem [Cách hoạt động](../concepts/how-it-works.md). |
+| `layers.js` | Registry lớp nổi (z-index `LAYERS`), phân xử Escape/Tab, bẫy focus | Không tự bắt Escape trên `document` khi có overlay của kit; xem [Cách hoạt động](../concepts/how-it-works.md). Riêng `bridgeTheme` công khai qua `./theme-bridge` (0.130.0). |
 | `inert-lock.js` | Đặt `inert` cho nền khi modal/lightbox/loading mở | — |
 | `scroll-lock.js` | Khoá cuộn trang có đếm tham chiếu (trên `<html>`) | — |
 | `floating.js` | `placeFloating()` / `isReferenceHidden()` định vị menu, tooltip | — |

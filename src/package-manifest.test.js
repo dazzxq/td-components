@@ -508,3 +508,13 @@ test('v0.116.0: ./embed export is the generated self-contained bundle (dist/embe
   const src = await readFile(join(ROOT, 'index.js'), 'utf8');
   assert.doesNotMatch(src, /src\/embed\//, 'the root barrel never pulls the embed in');
 });
+
+test('v0.130.0: ./theme-bridge export (pure re-export: NOT in sideEffects), barrel bridgeTheme, layers.js stays internal', async () => {
+  assert.equal(pkg.exports['./theme-bridge'], './src/utils/theme-bridge.js');
+  assert.ok(!pkg.sideEffects.includes('./src/utils/theme-bridge.js'), 'no customElements.define → no side effect');
+  assert.ok(!Object.values(pkg.exports).some((t) => /utils\/layers/.test(t)), 'layers.js has no subpath of its own');
+  const src = await readFile(join(ROOT, 'src', 'utils', 'theme-bridge.js'), 'utf8');
+  assert.match(src, /export \{ bridgeTheme, BRIDGE_TOKENS, BRIDGE_TOKENS_VERSION \} from '\.\/layers\.js';/);
+  const barrel = await readFile(join(ROOT, 'index.js'), 'utf8');
+  assert.match(barrel, /export \{ bridgeTheme \} from '\.\/src\/utils\/theme-bridge\.js';/);
+});

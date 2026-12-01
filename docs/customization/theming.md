@@ -1080,6 +1080,31 @@ TdCropper.openDialog({ src, themeRoot: section });
 
 Component của kit tự truyền host của nó (datetime-picker / -range, scan-input, media-field), nên không cần làm gì.
 
+### Phần tử tự gắn vào `<body>` (0.130.0)
+
+Thanh công cụ nổi, popup riêng… mà site hoặc package **tự** gắn vào `<body>` dùng chính cầu nối của kit:
+
+```js
+import { bridgeTheme } from '@dazzxq/td-components/theme-bridge'; // không đăng ký custom element nào
+
+let unbridge = () => {};
+function showBar() {
+  unbridge = bridgeTheme(bar, editorEl); // bar: phần tử trong <body>; editorEl: phần tử nó thuộc về (trong vùng)
+  bar.hidden = false;
+}
+function hideBar() {
+  bar.hidden = true;
+  unbridge();                            // gỡ đúng attribute + token đã chép
+}
+```
+
+- Chữ ký: `bridgeTheme(portalRoot, anchor, { themeRoot })` → `unbridge()`. Không có `anchor` thì truyền `themeRoot`.
+- Hợp đồng giống popup của kit (mục trên): chép `data-td-theme` + token ngữ nghĩa (`BRIDGE_TOKENS`, cùng
+  `BRIDGE_TOKENS_VERSION`) + `color-scheme` của vùng; không vùng, hoặc vùng là `<html>` → không làm gì (trả `unbridge` rỗng).
+- **Ảnh chụp lúc gọi**: gọi lại mỗi lần hiện, gọi `unbridge()` khi ẩn. Đổi theme khi đang hiện thì ẩn / hiện lại.
+- Giá trị inline có sẵn trên phần tử (của người khác) được giữ nguyên. `unbridge()` gọi nhiều lần vô hại.
+- Cũng có trong barrel: `import { bridgeTheme } from '@dazzxq/td-components'` (barrel đăng ký mọi custom element).
+
 **Đổi hành vi so với 0.41 (chỉ khi site dùng vùng):** override **màu** không layer trên `:root` (`:root { --td-accent:
 red }`) không còn chảy vào bên trong `[data-td-theme]` — vùng khai báo lại giá trị của theme đó. Ghi đè thêm trên
 `[data-td-theme="…"]` nếu muốn. Trang không dùng vùng: không đổi gì. Chi tiết: [breaking-changes § 0.42.0](../upgrading/breaking-changes.md#0420).

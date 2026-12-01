@@ -2,6 +2,11 @@
 
 All notable changes to **td-components** are documented here.
 
+## 0.130.0
+
+### Thêm
+- Subpath `@dazzxq/td-components/theme-bridge`: `bridgeTheme`, `BRIDGE_TOKENS`, `BRIDGE_TOKENS_VERSION`. Đây là cầu nối theme mà popup của kit vẫn dùng (ADR 0020), giờ công khai để phần tử site / package tự gắn vào `<body>` (thanh công cụ nổi, popup riêng) theo `data-td-theme` của vùng mở ra nó. Import subpath không đăng ký custom element nào; barrel cũng re-export `bridgeTheme`. Hợp đồng không đổi (ảnh chụp lúc gọi, `unbridge()`). Theo yêu cầu của dcms2 (dcms-richtext). Docs: [Theming § Phần tử tự gắn vào `<body>`](docs/customization/theming.md#phần-tử-tự-gắn-vào-body-01300).
+
 ## 0.129.0
 
 ### Thay đổi

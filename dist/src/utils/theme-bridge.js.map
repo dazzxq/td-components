@@ -1,0 +1,6 @@
+{
+  "version": 3,
+  "sources": ["../../../src/utils/theme-bridge.js"],
+  "mappings": "AAWA,OAAS,eAAAA,EAAa,iBAAAC,EAAe,yBAAAC,MAA6B",
+  "names": ["bridgeTheme", "BRIDGE_TOKENS", "BRIDGE_TOKENS_VERSION"]
+}

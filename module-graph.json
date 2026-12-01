@@ -68,6 +68,7 @@
       "src/utils/dom-utils.js",
       "src/utils/external-overlay.js",
       "src/utils/form-validation.js",
+      "src/utils/theme-bridge.js",
       "src/utils/thumb-loader.js"
     ],
     "src/base/define.js": [],
@@ -827,6 +828,9 @@
     "src/utils/table-tree-model.js": [
       "src/utils/key-selection.js",
       "src/utils/tree-model.js"
+    ],
+    "src/utils/theme-bridge.js": [
+      "src/utils/layers.js"
     ],
     "src/utils/thumb-budget.js": [],
     "src/utils/thumb-loader.js": [
