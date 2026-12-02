@@ -2,6 +2,16 @@
 
 All notable changes to **td-components** are documented here.
 
+## 0.134.0
+
+### Added
+- **td-dropdown `renderValue`** (aetv-garagesale): `renderValue(item, { label }) => Node | string | null` draws the
+  selected value inside the trigger (e.g. the same coloured status badge as the rows). A string is text, never HTML;
+  null / '' / a throw (logged) → the default text. The lead image / dot / icon stay; the site content is
+  `aria-hidden` and a visually hidden copy of the label keeps the value read aloud and the clipped-value `title`
+  = the label. Not used for the placeholder or `mode="action"` (the dropdown has no multi-value trigger). Assigning /
+  removing re-draws; may be set before the element is defined.
+
 ## 0.133.0
 
 ### Added

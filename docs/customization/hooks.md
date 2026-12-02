@@ -247,6 +247,7 @@ Hook còn lại (chữ ký, thời điểm gọi, hành vi khi lỗi: [dropdown.
 | `onCreate(query)` | Dòng "Thêm mới" (0.22.0); ném lỗi → `console.error`, event `create` vẫn phát. |
 | `onPick(item)` | 0.85.0, `mode="action"`; ném lỗi → `console.error`, event `pick` vẫn phát. |
 | `renderOption(item, { query, selected })` | 0.87.0: tự vẽ nhãn dòng. |
+| `renderValue(item, { label })` | 0.134.0: tự vẽ giá trị đang chọn trên trigger. |
 | `load()` | 0.86.0: nạp danh sách bất đồng bộ. |
 | `search(query, { signal })` | 0.108.0: tìm phía server. |
 | `groups` | 0.84.0: thứ tự và tiêu đề nhóm. |

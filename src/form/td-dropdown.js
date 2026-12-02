@@ -32,7 +32,7 @@ const TYPEAHEAD_MS = 500;
 const SWATCH_SVG = '<svg class="td-dropdown__swatch" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><circle cx="6" cy="6" r="6"/></svg>';
 /** Properties that may be set on the element before it upgrades (they would shadow the class accessors). */
 const UPGRADE_PROPS = ['mode', 'search', 'keepOpen', 'triggerMeta', 'options', 'groups', 'onChange', 'onSelect',
-  'onCreate', 'createLabel', 'onPick', 'load', 'renderOption', 'portalRoot']; // v0.85.0: `mode` first, so a pre-upgrade action mode is in force before the <select> read
+  'onCreate', 'createLabel', 'onPick', 'load', 'renderOption', 'renderValue', 'portalRoot']; // v0.85.0: `mode` first, so a pre-upgrade action mode is in force before the <select> read
 /** v0.108.0 `search`: "Đang tìm…" only for slow responses (no flash on fast ones) — as td-chip-input */
 const SEARCH_LOADING_MS = 400;
 /** v0.84.0: tones of the icon tile / status dot (anything else → neutral). */
@@ -95,6 +95,7 @@ function keywordsOf(v) {
  *               aria-expanded aria-controls="{host}-listbox" [aria-activedescendant] [aria-required] [aria-invalid] …>
  *         <span class="td-dropdown__value" [data-placeholder | data-action]>[swatch svg][<span class="td-dropdown__value-icon" data-td-icon aria-hidden="true">]…</span>
  *           (v0.95.0: an option `image` replaces dot + icon: [<img class="td-dropdown__value-image" src alt="" width="20" height="20" decoding="async">])
+ *           (v0.134.0 `renderValue` content: the label text becomes [lead]<span class="td-dropdown__value-render" aria-hidden="true">{site}</span><span class="td-sr-only">{label}</span>)
  *         [<span class="td-dropdown__trigger-meta" id="{host}-trigger-meta">…</span>]   (v0.85.0 `trigger-meta`, in aria-describedby)
  *         <span class="td-dropdown__arrow" data-td-icon="down" aria-hidden="true"></span>
  *       </button>
@@ -239,6 +240,9 @@ function keywordsOf(v) {
  * @property {string} triggerMeta - v0.85.0: mirrors `trigger-meta` ('' / null = removed)
  * @property {Function} renderOption - v0.87.0: `(item, { query, selected }) => Node | string | null`, the label content
  *   of each option row (DOM APIs; null / '' / a throw → the label text)
+ * @property {Function} renderValue - v0.134.0: `(item, { label }) => Node | string | null`, the trigger's value content
+ *   for the selected item (select mode; never the placeholder / action mode). null / '' / a throw (logged) → the label
+ *   text; the site content is aria-hidden, a visually hidden label copy keeps the name read aloud and the `title`.
  * @property {Function} onPick - v0.85.0 action mode: callback receiving the picked item; runs before the `pick` event (a
  *   throw is logged, the event still fires). Options re-assigned (`options` / `updateData()`) while an action menu is
  *   OPEN keep the typed search text (re-filtered), the active row (by value, else the nearest enabled row) and the
@@ -340,6 +344,7 @@ export class TdDropdown extends TdFormElement {
     this._onSelect = null;
     this._onCreate = null;
     this._renderOption = null; // v0.87.0
+    this._renderValue = null; // v0.134.0
     this._onPick = null;
 
     /** @private v0.86.0: the async options loader (`load` property) */
@@ -645,6 +650,18 @@ export class TdDropdown extends TdFormElement {
   set renderOption(fn) {
     this._renderOption = typeof fn === 'function' ? fn : null;
     this._renderMenuOptions(); // same rows → the active row is kept
+  }
+
+  /**
+   * v0.134.0: `renderValue(item, { label }) => Node | string | null` — the content of the TRIGGER's value for the
+   * selected item (select mode only; never the placeholder / action mode). null / '' / a throw (logged) → the label text.
+   * The lead (image / dot / icon) stays; the site content is aria-hidden and a visually hidden label copy keeps the value
+   * read aloud and the clipped-value `title`. Assigning (also null) re-draws the trigger value.
+   */
+  get renderValue() { return this._renderValue; }
+  set renderValue(fn) {
+    this._renderValue = typeof fn === 'function' ? fn : null;
+    if (this._initialized) this._updateValueText(); // before the first render the SSR / placeholder span is left alone
   }
 
   get onPick() { return this._onPick; }
@@ -1122,6 +1139,7 @@ export class TdDropdown extends TdFormElement {
       this._cleanups.push(() => { this._fontsBound = false; });
     }
     this._applyValueFont(); // v0.97.0: the first render / hydrate prints the value span without the font
+    this._applyRenderValue(); // v0.134.0: the first render / hydrate prints the plain label text
     // Persistent body portal (fixed positioning escapes overflow/transform clipping); v0.121.0: or the root that
     // `portalRoot` / `portal="local"` resolves to (src/utils/portal.js).
     if (!this._menuElement) {
@@ -1318,6 +1336,7 @@ export class TdDropdown extends TdFormElement {
       const lead = this._triggerLeadHtml(this._selectedItem);
       if (lead) span.insertAdjacentHTML('afterbegin', lead);
       if (span.querySelector('.td-dropdown__value-icon')) fillIconSlots(span, '.td-dropdown__value-icon');
+      this._applyRenderValue(span);
     } else {
       span.textContent = this._getPlaceholder();
       span.setAttribute('data-placeholder', '');
@@ -1443,6 +1462,10 @@ export class TdDropdown extends TdFormElement {
 
   /** @private the displayed value text (placeholder → '') */
   _valueTitleText(el) {
+    // v0.134.0: a site-drawn value → the label text (never the site Node's text)
+    if (this._selectedItem && el.querySelector && el.querySelector(':scope > .td-dropdown__value-render')) {
+      return String(this._selectedItem[this._getLabelKey()]);
+    }
     return displayedValueText(el);
   }
 
@@ -1755,6 +1778,43 @@ export class TdDropdown extends TdFormElement {
       const label = row.querySelector('.td-dropdown__option-label');
       if (label) label.style.fontFamily = font;
     }
+  }
+
+  /**
+   * @private v0.134.0: the site's content for the trigger value (`renderValue`), select mode with a selected item only.
+   * Through DOM APIs: a Node is appended, a string is a text node (never HTML); null / '' / a throw (logged) keeps the
+   * label text. The label text nodes are replaced by `<span class="td-dropdown__value-render" aria-hidden="true">` +
+   * a `td-sr-only` label copy (the combobox value read aloud stays the label); the lead elements are kept.
+   */
+  _applyRenderValue(span = this.querySelector('.td-dropdown__value')) {
+    const fn = this._renderValue;
+    const item = this._selectedItem;
+    if (!span || !fn || !item || this._isAction()) return;
+    const label = String(item[this._getLabelKey()]);
+    let out;
+    try {
+      out = fn.call(this, item, { label });
+    } catch (err) {
+      console.error('td-dropdown: renderValue failed', err);
+      return;
+    }
+    let node;
+    if (out instanceof Node) node = out;
+    else if (out != null && out !== '') node = document.createTextNode(String(out));
+    else return;
+    // the label text (and a previous site value) go; the lead elements (image / dot / icon) stay
+    for (const child of [...span.childNodes]) {
+      if (child.nodeType === 3 || child.classList?.contains('td-dropdown__value-render')
+        || child.classList?.contains('td-sr-only')) child.remove();
+    }
+    const wrap = document.createElement('span');
+    wrap.className = 'td-dropdown__value-render';
+    wrap.setAttribute('aria-hidden', 'true');
+    wrap.appendChild(node);
+    const sr = document.createElement('span');
+    sr.className = 'td-sr-only';
+    sr.textContent = label;
+    span.append(wrap, sr);
   }
 
   /**

@@ -609,11 +609,47 @@ dd.renderOption = (item, { query }) => {
 
 - Trả **Node** → chèn vào nhãn; trả **chuỗi** → chèn dạng chữ (không bao giờ là HTML); `null` / `''` / ném lỗi → nhãn chữ
   mặc định (lỗi ghi `console.error`).
-- Không áp cho trigger, dòng "Không chọn", dòng "Thêm mới". Tìm kiếm, type-ahead và tên đọc cho trình đọc màn hình vẫn
+- Không áp cho trigger (trigger dùng `renderValue`, [mục 13b](#13b-tự-vẽ-giá-trị-trên-trigger-rendervalue-01340)), dòng "Không chọn", dòng "Thêm mới". Tìm kiếm, type-ahead và tên đọc cho trình đọc màn hình vẫn
   theo `label` / `keywords`.
 - Node **không được chứa phần tử nhận focus** (link, nút, input): cả dòng là một `option`. Site chịu trách nhiệm nội dung
   Node của mình (dựng bằng DOM API, đừng gán `innerHTML` từ dữ liệu người dùng).
 - Có `renderOption` thì chiều cao menu luôn đo thật (Node có thể cao hơn dòng chuẩn).
+
+### 13b. Tự vẽ giá trị trên trigger (`renderValue`, 0.134.0)
+
+`renderValue(item, { label })` trả nội dung cho **giá trị đang chọn** trên trigger (`label` = chữ mặc định, đã theo
+`label-key`). Ví dụ "Tình trạng" dùng cùng một huy hiệu màu ở dòng menu và trên trigger:
+
+```js
+const TONE = { new: '#16a34a', used: '#ca8a04', broken: '#dc2626' }; // màu do site quyết
+
+function statusBadge(item) {
+  const b = document.createElement('span');
+  b.className = 'site-status-badge'; // padding / bo góc: CSS của site
+  b.textContent = item.label;
+  b.style.backgroundColor = TONE[item.value] || '#6b7280'; // CSSOM: hợp lệ dưới CSP strict
+  b.style.color = '#fff';
+  return b; // mỗi lần gọi một Node MỚI
+}
+
+dd.renderOption = (item) => statusBadge(item);
+dd.renderValue = (item) => statusBadge(item);
+```
+
+- Trả **Node** → chèn vào giá trị; trả **chuỗi** → chèn dạng chữ (không bao giờ là HTML); `null` / `''` / ném lỗi → chữ
+  mặc định (lỗi ghi `console.error`).
+- Chỉ áp khi **đang chọn một option** ở chế độ chọn. Placeholder (chưa chọn) và `mode="action"` vẫn là chữ. Dropdown chỉ
+  chọn một giá trị (`<select multiple>` không được nâng cấp), nên không có trigger nhiều giá trị.
+- Ảnh / chấm màu / icon đầu trigger vẫn giữ (tắt bằng `trigger-icon="none"` nếu huy hiệu đã đủ). Nội dung của site được
+  `aria-hidden`; một bản chữ ẩn (`td-sr-only`) của nhãn giữ nguyên giá trị trình đọc màn hình đọc, và `title` khi bị
+  cắt `…` vẫn là nhãn. Tên của trigger (`<label>` / `aria-label`) không đổi.
+- Màu và kích thước của Node: chỉ qua CSSOM (`el.style.x = …`) hoặc class + CSS của site — không `style="…"`, không
+  `innerHTML` từ dữ liệu. Node **không được chứa phần tử nhận focus** (trigger là một nút). Giữ Node cao một dòng: trigger
+  không tự cao lên cho vừa; phần rộng quá bị cắt.
+- Mỗi lần gọi trả một Node mới: một Node chỉ nằm được một chỗ (dùng chung một Node cho dòng menu và trigger thì nó bị
+  chuyển đi).
+- Được gọi lại khi giá trị đổi (người dùng chọn, `setValue`, `options` / `updateData`), khi vẽ lại và khi gán / gỡ hàm.
+  Gán trước khi define vẫn nhận.
 
 ### 14. Menu trong shadow root (`portal="local"` / `portalRoot`, 0.121.0)
 
@@ -736,6 +772,7 @@ Cần một `<select>` **native** (không menu tự vẽ, không tìm kiếm) nh
 | `onChange` | `(value) => void` \| `null` | Callback khi người dùng chọn/bỏ chọn; nhận value (`null` khi bỏ chọn). Chạy sau `onSelect`. |
 | `onSelect` | `(item) => void` \| `null` | Callback nhận cả object (`null` khi bỏ chọn). Chạy trước `onChange` (cả hai đều chạy nếu cùng đặt). |
 | `renderOption` | `(item, { query, selected }) => Node \| string \| null` \| `null` | **0.87.0** Nội dung nhãn của mỗi dòng option ([mục 13](#13-tự-vẽ-nhãn-dòng-renderoption-0870)). Gán / gỡ → vẽ lại danh sách. Khác hàm → `null`. Gán trước khi define vẫn nhận. |
+| `renderValue` | `(item, { label }) => Node \| string \| null` \| `null` | **0.134.0** Nội dung giá trị đang chọn trên trigger ([mục 13b](#13b-tự-vẽ-giá-trị-trên-trigger-rendervalue-01340)); không áp cho placeholder / `mode="action"`. `null` / `''` / ném lỗi (ghi `console.error`) → chữ nhãn. Gán / gỡ → vẽ lại trigger. Khác hàm → `null`. Gán trước khi define vẫn nhận. |
 | `onCreate` | `(query) => void` \| `null` | Callback khi kích hoạt dòng "Thêm mới" (0.22.0); nhận `query` (chuỗi). Chạy trước event `create`; ném lỗi → ghi `console.error`, event vẫn phát. |
 | `createLabel` | `string` (get/set) | Phản chiếu attribute `create-label` (`''` = tắt). |
 | `load` | `() => Promise<Array>` \| `null` | **0.86.0** Hàm nạp danh sách bất đồng bộ ([mục 12](#12-nạp-danh-sách-bất-đồng-bộ-load-0860)). Tự gọi một lần ở lần mở đầu. Gán lại (kể cả `null`) → bỏ lần nạp đang chờ; menu đang mở thì nạp ngay. Gán trước khi define vẫn nhận. |
@@ -910,6 +947,9 @@ Từ 0.84.0, khi option dùng trường mới (xem [mục 1b](#1b-dòng-giàu-th
 ```html
 <!-- trigger: option đã chọn có icon (tắt bằng trigger-icon="none") -->
 <span class="td-dropdown__value"><span class="td-dropdown__value-icon" data-td-icon="{icon}" aria-hidden="true">…</span>Kho Hà Nội</span>
+
+<!-- 0.134.0: renderValue trả nội dung (phần đầu trigger giữ nguyên) -->
+<span class="td-dropdown__value">[đầu trigger]<span class="td-dropdown__value-render" aria-hidden="true">{Node / chữ của site}</span><span class="td-sr-only">Mới</span></span>
 
 <!-- 0.95.0: option đã chọn có image (tắt bằng trigger-icon="none") -->
 <span class="td-dropdown__value"><img class="td-dropdown__value-image" src="{image}" alt="" width="20" height="20" decoding="async">Lễ hội 2026</span>

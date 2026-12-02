@@ -267,6 +267,17 @@ const CASES = [
       expect(Object.prototype.hasOwnProperty.call(el, 'renderOption')).to.equal(false);
     },
   },
+  // v0.134.0: renderValue (the trigger's value drawn by the site), assigned before the upgrade
+  {
+    tag: 'td-dropdown', attrs: { 'aria-label': 'Tình trạng' },
+    props: () => ({ options: [{ value: 'a', label: 'A' }], value: 'a', renderValue: (item) => `[${item.label}]` }),
+    check(el) {
+      expect(typeof el.renderValue).to.equal('function');
+      expect(Object.prototype.hasOwnProperty.call(el, 'renderValue')).to.equal(false);
+      expect(el.querySelector('.td-dropdown__value-render')?.textContent).to.equal('[A]');
+      expect(el.querySelector('.td-dropdown__value > .td-sr-only')?.textContent).to.equal('A');
+    },
+  },
   // v0.108.0: server search provider, assigned before the upgrade (replayed on connect; forces the search box)
   {
     tag: 'td-dropdown', attrs: { 'aria-label': 'Tìm', searchable: 'false' },
