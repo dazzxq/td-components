@@ -310,6 +310,16 @@ test('v0.48.0: ./color-picker export, sideEffects, barrel TdColorPicker, color-p
   }
 });
 
+test('v0.136.0: ./color-panel export, sideEffects, barrel TdColorPanel; its CSS lives in color-picker.css; the swatch helper stays internal', async () => {
+  assert.equal(pkg.exports['./color-panel'], './src/form/td-color-panel.js');
+  assert.ok(pkg.sideEffects.includes('./src/form/td-color-panel.js'));
+  const src = await readFile(join(ROOT, 'index.js'), 'utf8');
+  assert.match(src, /export \{ TdColorPanel \} from '\.\/src\/form\/td-color-panel\.js';/);
+  assert.ok(!Object.values(pkg.exports).some((t) => /color-swatches/.test(t)), 'no color-swatches export');
+  const css = await readFile(join(ROOT, 'src/styles/components/color-picker.css'), 'utf8');
+  assert.ok(css.includes('td-color-panel {'), 'host rule for td-color-panel');
+});
+
 test('v0.94.0: ./icon-picker export, sideEffects, barrel TdIconPicker + registerIconSearchData, icon-picker CSS after color-picker; the search data stays lazy', async () => {
   assert.equal(pkg.exports['./icon-picker'], './src/form/td-icon-picker.js');
   assert.ok(pkg.sideEffects.includes('./src/form/td-icon-picker.js'));

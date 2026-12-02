@@ -23941,6 +23941,9 @@
  * State (never visual classes): swatch [data-state="empty|filled|invalid"] (no attribute = the server-rendered grey
  * square), input :focus / :disabled / [readonly] / [aria-invalid="true"], trigger [aria-expanded], preset
  * [aria-pressed], panel [data-state] / [data-placement].
+ * v0.136.0 <td-color-panel> (src/form/td-color-panel.js): the SAME swatch grid + "Xoá màu" inside a popover the SITE owns —
+ * no surface of its own (no background / blur / shadow / border: the host popover is the surface); every swatch rule
+ * below is class-based and applies to it as is.
  * The area thumb + the hue thumb carry a white 2px + black 1px double ring: FUNCTIONAL (visible on any colour, ≥ 3:1
  * with one of the two), not the decorative rim ADR 0011 rule 3 forbids (liquid-glass.md).
  */
@@ -23962,6 +23965,24 @@
 	td-color-picker {
 		display: block;
 		min-inline-size: 0; /* shrink in grid / flex tracks (ADR 0014 §5) */
+	}
+
+	/* v0.136.0: the panel-only palette — a plain column inside the site's popover */
+	td-color-panel {
+		box-sizing: border-box;
+		display: flex;
+		flex-direction: column;
+		gap: var(--td-space-sm);
+		min-inline-size: 0;
+		max-inline-size: var(--td-color-picker-width); /* never giant swatches in a wide container */
+		font-family: var(--td-font-sans);
+		font-size: var(--td-text-sm);
+		line-height: var(--td-leading-normal);
+	}
+
+	td-color-panel *,
+	td-color-panel *::before {
+		box-sizing: border-box;
 	}
 
 	/* safety net (ADR 0012): hand-written host before define → reserve one field height (no fake styling) */

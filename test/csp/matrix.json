@@ -64,7 +64,8 @@
       "td-page-actions": "/src/display/td-page-actions.js",
       "td-avatar": "/src/display/avatar.js",
       "td-native-select": "/src/icons/td-icon.js",
-      "td-toolbar": "/src/display/td-toolbar.js"
+      "td-toolbar": "/src/display/td-toolbar.js",
+      "td-color-panel": "/src/form/td-color-panel.js"
     },
     "tokenNative": [
       "td-button",
@@ -129,7 +130,8 @@
       "td-page-actions",
       "td-avatar",
       "td-native-select",
-      "td-toolbar"
+      "td-toolbar",
+      "td-color-panel"
     ],
     "tokenNativeNote": "Components migrated to token CSS (ADR 0008). Their baselines are captured with td.css ONLY (no Tailwind). csp.spec: the default run serves td.css only for them; the legacy+td run serves Tailwind + td.css and compares against the SAME baselines (host Tailwind must not alter them).",
     "mixed": [],
@@ -9058,6 +9060,26 @@
         "margin-left"
       ],
       "selectorNote": "v0.133.0: toolbar row (flex wrap + gap), group, 1px separator, a pressed .td-btn--action (the \"on\" fill) next to an unpressed one; text boxes follow the platform font metrics (width / height / margin-left excluded)"
+    }
+  ],
+  "td-color-panel": [
+    {
+      "state": "default",
+      "markup": "<td-color-panel value=\"#ef4444\" label=\"Màu chữ\" presets=\"#ffffff #374151 #000000 #ef4444 #f97316 #10b981 #3b82f6 #8b5cf6 #ec4899\"></td-color-panel>",
+      "selectors": [
+        "td-color-panel",
+        ".td-color-panel__presets",
+        ".td-color-panel__preset[aria-pressed=\"true\"]",
+        ".td-color-panel__preset[aria-pressed=\"false\"]",
+        ".td-color-panel__clear"
+      ],
+      "settle": 100,
+      "excludeProps": [
+        "width",
+        "height",
+        "margin-left"
+      ],
+      "selectorNote": "v0.136.0: panel-only palette — host column with no surface, the shared swatch grid (8 columns, a 9th swatch wraps), the selected swatch (ring + tick, colour from the CSSOM custom property --_td-cp-color), \"Xoá màu\"; text boxes follow the platform font metrics (width / height / margin-left excluded)"
     }
   ]
 }

@@ -510,6 +510,7 @@ Nguồn: `package.json#exports`.
 | `@dazzxq/td-components/datetime-picker` | `src/form/td-datetime-picker.js` | `<td-datetime-picker>`, `TdDatetimePicker` |
 | `@dazzxq/td-components/datetime-range` | `src/form/td-datetime-range.js` | `<td-datetime-range>`, `TdDatetimeRange` (0.40.0) |
 | `@dazzxq/td-components/color-picker` | `src/form/td-color-picker.js` | `<td-color-picker>`, `TdColorPicker` (0.48.0) |
+| `@dazzxq/td-components/color-panel` | `src/form/td-color-panel.js` | `<td-color-panel>`, `TdColorPanel` (0.136.0), xem [color-panel](../components/color-panel.md) |
 | `@dazzxq/td-components/icon-picker` | `src/form/td-icon-picker.js` | `<td-icon-picker>`, `TdIconPicker`, `registerIconSearchData` (0.94.0) — xem [icon-picker](../components/icon-picker.md) |
 | `@dazzxq/td-components/choice-group` | `src/form/td-choice-group.js` | `<td-choice-group>`, `TdChoiceGroup` (0.49.0) |
 | `@dazzxq/td-components/rich-text` | `src/form/td-rich-text.js` | `<td-rich-text>`, `TdRichText` (0.88.0) — xem [rich-text](../components/rich-text.md) |

@@ -116,6 +116,10 @@ describe('index.js exports', () => {
     expect(typeof kit.TdPageActions).to.equal('function');
     expect(customElements.get('td-page-actions')).to.equal(kit.TdPageActions);
   });
+  it('registers <td-color-panel> from the root entry (v0.136.0)', () => {
+    expect(typeof kit.TdColorPanel).to.equal('function');
+    expect(customElements.get('td-color-panel')).to.equal(kit.TdColorPanel);
+  });
   it('registers <td-toolbar> from the root entry (v0.133.0)', () => {
     expect(typeof kit.TdToolbar).to.equal('function');
     expect(customElements.get('td-toolbar')).to.equal(kit.TdToolbar);

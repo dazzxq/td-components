@@ -212,6 +212,18 @@ const CASES = [
     props: () => ({ value: '#112233', custom: false, eyedropper: false, placement: 'top', presets: [{ value: '#ffffff', label: 'Trắng' }] }),
     check(el) { expect(el.getAttribute('placement')).to.equal('top'); }, // v0.131.0
   },
+  // v0.136.0: td-color-panel — value, allowClear, presets (with a token id), assigned before the upgrade
+  {
+    tag: 'td-color-panel', attrs: { label: 'Màu chữ' },
+    props: () => ({ value: '#FF0000', allowClear: false, presets: [{ value: '#f00', label: 'Đỏ', id: 'brand.red' }, '#000'] }),
+    read: { value: '#ff0000', presets: [{ value: '#ff0000', label: 'Đỏ', id: 'brand.red' }, { value: '#000000', label: '', id: null }] },
+    check(el) {
+      expect(el.getAttribute('allow-clear')).to.equal('false');
+      expect(el.querySelectorAll('.td-color-panel__preset').length).to.equal(2);
+      expect(el.querySelector('.td-color-panel__preset[aria-pressed="true"]')?.getAttribute('aria-label')).to.equal('Đỏ');
+      expect(el.querySelector('.td-color-panel__clear')).to.equal(null);
+    },
+  },
   // v0.94.0: td-icon-picker — value, allowClear and the two name lists, assigned before the upgrade
   {
     tag: 'td-icon-picker', attrs: { label: 'Icon' },

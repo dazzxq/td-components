@@ -2,6 +2,23 @@
 
 All notable changes to **td-components** are documented here.
 
+## 0.136.0
+
+### Added
+- `<td-color-panel>` (`@dazzxq/td-components/color-panel`, `TdColorPanel`) — a panel-only colour palette for a
+  site's own popover (dcms2 rich-text toolbar / selection bubble): no field, trigger, popup or positioning. `presets`
+  attribute (codes) or property (`string | { value, label, id }`, wins; `id` = site token id, kept as given; same
+  parse / bounds / 16 defaults as td-color-picker), `value` marks the selected swatch (`aria-pressed` + tick), `label`
+  names the group, "Xoá màu" (`allow-clear="false"` hides it). `pick` event on every activation, detail
+  `{ value, id, label }` (`value` = `#rrggbb`, `''` for clear). One Tab stop, 2-D arrows by the real column count,
+  Home / End, Enter / Space; Escape is left to the host popover. Presets only (no free editor in this release).
+  CSP baseline `td-color-panel.default`.
+
+### Changed
+- Internal: td-color-picker's swatch grid (build / paint / arrow keys) moved to `src/utils/color-swatches.js`, shared
+  with td-color-panel (no behaviour change); `parsePresets()` items carry `id` (null unless an object preset has a
+  string `id`).
+
 ## 0.135.0
 
 ### Fixed

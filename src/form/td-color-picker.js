@@ -5,8 +5,8 @@ import { ssrMarker } from '../base/td-base-element.js';
 import { tdIcon } from '../icons/td-icon.js';
 import { placeFloating, isReferenceHidden, watchReference, viewportBox } from '../utils/floating.js';
 import { LAYERS, register as registerLayer, bridgeTheme, focusablesIn } from '../utils/layers.js';
-import { createCheckMark } from '../utils/check-mark.js';
-import { contrast, pickPole } from '../theme/color.js';
+import { contrast } from '../theme/color.js';
+import { buildSwatchGrid, paintSwatchGrid, moveInSwatchGrid } from '../utils/color-swatches.js';
 import {
   parseColorInput, parsePresets, DEFAULT_PRESETS, HEX_RE, MAX_COLOR_INPUT, hsvFromHex, hexFromHsv, hueHex, stepArea,
   areaFromPoint, colorName, areaValueText, fill, presetCandidates,
@@ -702,18 +702,8 @@ export class TdColorPicker extends TdFormElement {
     }
     const items = this._presetItems();
     if (items.length) {
-      const grid = make('div', 'td-color-panel__presets', { role: 'group', 'aria-label': L.presets });
-      for (const p of items) {
-        const b = make('button', 'td-color-panel__preset', { type: 'button', tabindex: '-1', 'aria-pressed': 'false' });
-        b.dataset.value = p.hex; // validated #rrggbb
-        b.setAttribute('aria-label', p.label || fill(L.preset, { name: this._name(p.hex), hex: p.hex }).trim());
-        if (p.label) b.title = p.label;
-        setVar(b, '--_td-cp-color', p.hex);
-        setVar(b, '--_td-cp-mark', pickPole(p.hex));
-        b.appendChild(createCheckMark('sm'));
-        grid.appendChild(b);
-      }
-      panel.appendChild(grid);
+      // v0.136.0: shared with td-color-panel (src/utils/color-swatches.js)
+      panel.appendChild(buildSwatchGrid(items, { groupLabel: L.presets, presetTpl: L.preset, nameOf: (hex) => this._name(hex) }));
     }
     if (!this.hasAttribute('required')) {
       const clear = make('button', 'td-btn td-btn--ghost td-btn--sm td-color-panel__clear', { type: 'button' });
@@ -833,15 +823,7 @@ export class TdColorPicker extends TdFormElement {
       if (hue.value !== String(deg)) hue.value = String(deg);
       hue.setAttribute('aria-valuetext', fill(L.hueValue, { deg, name: this._name(hueHex(hsv.h)) }));
     }
-    const presets = [...panel.querySelectorAll('.td-color-panel__preset')];
-    let roving = null;
-    for (const b of presets) {
-      const on = filled && b.getAttribute('data-value') === this._hex;
-      b.setAttribute('aria-pressed', on ? 'true' : 'false');
-      if (on) roving = b;
-    }
-    const keep = roving || presets.find((b) => b.tabIndex === 0) || presets[0];
-    for (const b of presets) b.tabIndex = b === keep ? 0 : -1;
+    paintSwatchGrid(panel.querySelector('.td-color-panel__presets'), filled ? this._hex : '');
     const pairs = panel.querySelectorAll('.td-color-panel__pair');
     for (const pair of pairs) {
       const ratioEl = pair.querySelector('.td-color-panel__ratio');
@@ -1003,26 +985,7 @@ export class TdColorPicker extends TdFormElement {
 
   /** @private roving tabindex over the preset grid: arrows (rows measured from the layout), Home / End */
   _onPresetKey(e, grid) {
-    const items = [...grid.querySelectorAll('.td-color-panel__preset')];
-    const i = items.indexOf(/** @type {HTMLButtonElement} */ (document.activeElement));
-    if (i < 0) return;
-    const top = items[0].offsetTop;
-    let cols = items.findIndex((b) => b.offsetTop !== top);
-    if (cols < 0) cols = items.length;
-    let j = i;
-    switch (e.key) {
-      case 'ArrowRight': j = Math.min(items.length - 1, i + 1); break;
-      case 'ArrowLeft': j = Math.max(0, i - 1); break;
-      case 'ArrowDown': j = i + cols < items.length ? i + cols : i; break;
-      case 'ArrowUp': j = i - cols >= 0 ? i - cols : i; break;
-      case 'Home': j = 0; break;
-      case 'End': j = items.length - 1; break;
-      default: return;
-    }
-    e.preventDefault();
-    for (const b of items) b.tabIndex = -1;
-    items[j].tabIndex = 0;
-    items[j].focus({ preventScroll: true });
+    moveInSwatchGrid(e, grid);
   }
 
   /** @private EyeDropper (Chromium desktop): the result goes through parseColorInput — never trusted as is */

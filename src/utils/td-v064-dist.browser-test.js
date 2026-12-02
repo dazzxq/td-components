@@ -8,10 +8,10 @@ import '../form/td-scan-input.js';
 // its export name), the two lazy import() of td-modal.js still load and open a dialog, each element defined once.
 /** The barrel exports, captured from the source at 0.64.0 (Codex impl r1 #2) — dist must export exactly these.
  * v0.94.0: + TdIconPicker, registerIconSearchData (td-icon-picker). v0.95.0: + TdSelectionBar. v0.96.0: + TdPageActions, setButtonBusy, runWithButton, registerExternalOverlay.
- * v0.111.0: + createThumbLoader, configureThumbBudget, getThumbBudget. v0.130.0: + bridgeTheme. v0.133.0: + TdToolbar. */
+ * v0.111.0: + createThumbLoader, configureThumbBudget, getThumbBudget. v0.130.0: + bridgeTheme. v0.133.0: + TdToolbar. v0.136.0: + TdColorPanel. */
 const EXPORTS = [
   'BREAKPOINTS', 'SHORT_MAX', 'TdActionButton', 'TdAlert', 'TdBaseElement', 'TdButton', 'TdCarousel', 'TdCheckMatrix',
-  'TdCheckbox', 'TdChipInput', 'TdChoiceGroup', 'TdColorPicker', 'TdCopy', 'TdCropper', 'TdDateTime',
+  'TdCheckbox', 'TdChipInput', 'TdChoiceGroup', 'TdColorPanel', 'TdColorPicker', 'TdCopy', 'TdCropper', 'TdDateTime',
   'TdDatetimePicker', 'TdDatetimeRange', 'TdDiff', 'TdDrawer', 'TdDropdown', 'TdDropzone', 'TdEmptyState',
   'TdFilterChips', 'TdFormElement', 'TdFormValidation', 'TdHint', 'TdHovercard', 'TdIconElement', 'TdIconPicker',
   'TdInputField',

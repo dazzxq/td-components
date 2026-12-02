@@ -42,6 +42,7 @@
       "src/form/td-checkbox.js",
       "src/form/td-chip-input.js",
       "src/form/td-choice-group.js",
+      "src/form/td-color-panel.js",
       "src/form/td-color-picker.js",
       "src/form/td-cropper.js",
       "src/form/td-datetime-picker.js",
@@ -473,13 +474,18 @@
       "src/utils/safe-call.js",
       "src/utils/segmented-layout.js"
     ],
+    "src/form/td-color-panel.js": [
+      "src/base/td-base-element.js",
+      "src/utils/color-picker-model.js",
+      "src/utils/color-swatches.js"
+    ],
     "src/form/td-color-picker.js": [
       "src/base/td-base-element.js",
       "src/base/td-form-element.js",
       "src/icons/td-icon.js",
       "src/theme/color.js",
-      "src/utils/check-mark.js",
       "src/utils/color-picker-model.js",
+      "src/utils/color-swatches.js",
       "src/utils/floating.js",
       "src/utils/layers.js"
     ],
@@ -726,6 +732,11 @@
     "src/utils/choice-options.js": [],
     "src/utils/color-picker-model.js": [
       "src/theme/color.js"
+    ],
+    "src/utils/color-swatches.js": [
+      "src/theme/color.js",
+      "src/utils/check-mark.js",
+      "src/utils/color-picker-model.js"
     ],
     "src/utils/confirm-phrase.js": [],
     "src/utils/crop-geometry.js": [],

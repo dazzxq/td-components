@@ -159,6 +159,8 @@ popup cuộn bình thường. Ô / nút ≥ 44px trên màn hình cảm ứng.
   Mặc định tắt.
 - **`custom="false"`** (dcms `custom: false`): chỉ chọn trong preset — không vùng 2 chiều / sắc độ / ống hút, ô chữ chỉ
   đọc. Giá trị không có trong preset (từ server / `value`) vẫn được nhận và hiện (server là nguồn sự thật).
+- Chỉ cần **lưới màu** trong popover của chính site (thanh công cụ trình soạn thảo), không ô nhập / popup:
+  [`<td-color-panel>`](color-panel.md) (0.136.0) — cùng lưới, cùng bộ parse preset (thêm `id` token), sự kiện `pick`.
 
 ## Thuộc tính
 

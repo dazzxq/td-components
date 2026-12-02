@@ -85,15 +85,17 @@ export function parseColorInput(raw) {
 
 /**
  * Presets from the attribute (a string: codes separated by white space / commas) or the property (an array of
- * `string | { value, label }`). Each entry goes through parseColorInput(); invalid / translucent ones are dropped,
+ * `string | { value, label, id? }`). Each entry goes through parseColorInput(); invalid / translucent ones are dropped,
  * duplicates keep the first, at most MAX_PRESETS. `null` / `undefined` → DEFAULT_PRESETS; `''` / `[]` → none.
  * SEC-01 bounded work: a string over MAX_PRESET_STRING UTF-8 bytes is rejected before the split; at most
  * MAX_PRESET_CANDIDATES entries are inspected (later ones are ignored, `capped: true`).
  * @param {unknown} input
- * @returns {{ items: Array<{ hex: string, label: string }>, dropped: number, capped?: true }}
+ * v0.136.0: each item carries `id` — an object entry's OWN string `id` kept as given (a site token id; never trimmed,
+ * never rendered), else null (string entries, defaults, a non-string id).
+ * @returns {{ items: Array<{ hex: string, label: string, id: string | null }>, dropped: number, capped?: true }}
  */
 export function parsePresets(input) {
-  if (input == null) return { items: DEFAULT_PRESETS.map((hex) => ({ hex, label: '' })), dropped: 0 };
+  if (input == null) return { items: DEFAULT_PRESETS.map((hex) => ({ hex, label: '', id: null })), dropped: 0 };
   let list;
   let capped = false;
   if (typeof input === 'string') {
@@ -110,9 +112,12 @@ export function parsePresets(input) {
   for (const entry of list) {
     let raw = entry;
     let label = '';
+    let id = null;
     if (entry && typeof entry === 'object' && !Array.isArray(entry)) {
       raw = Object.prototype.hasOwnProperty.call(entry, 'value') ? entry.value : undefined;
       const l = Object.prototype.hasOwnProperty.call(entry, 'label') ? entry.label : undefined;
+      const i = Object.prototype.hasOwnProperty.call(entry, 'id') ? entry.id : undefined;
+      if (typeof i === 'string') id = i;
       if (typeof l === 'string') {
         // review r2 #1: cut to a fixed bound BEFORE trim (a huge label is never scanned); over it → reported
         if (l.length > MAX_PRESET_LABEL * 2) capped = true;
@@ -126,7 +131,7 @@ export function parsePresets(input) {
     if (seen.has(r.hex)) continue;
     if (items.length >= MAX_PRESETS) { dropped += 1; continue; }
     seen.add(r.hex);
-    items.push({ hex: r.hex, label });
+    items.push({ hex: r.hex, label, id });
   }
   return capped ? { items, dropped, capped: true } : { items, dropped };
 }

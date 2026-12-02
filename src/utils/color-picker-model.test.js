@@ -63,12 +63,12 @@ test('parsePresets: defaults, attribute string, property array, labels, duplicat
   assert.deepEqual(parsePresets(''), { items: [], dropped: 0 });
   assert.deepEqual(parsePresets([]), { items: [], dropped: 0 });
   assert.deepEqual(parsePresets('#1D4ED8, red  #ABC,#abc nope #0000'), {
-    items: [{ hex: '#1d4ed8', label: '' }, { hex: '#ff0000', label: '' }, { hex: '#aabbcc', label: '' }],
+    items: [{ hex: '#1d4ed8', label: '', id: null }, { hex: '#ff0000', label: '', id: null }, { hex: '#aabbcc', label: '', id: null }],
     dropped: 2,
   });
   const p = parsePresets([{ value: '#B3261E', label: '  Đỏ thương hiệu ' }, '#fff', { value: 'nope', label: 'x' },
     { label: 'no value' }, { value: '#fff', label: 'dup' }, 42, null, { value: '#000', label: 7 }]);
-  assert.deepEqual(p.items, [{ hex: '#b3261e', label: 'Đỏ thương hiệu' }, { hex: '#ffffff', label: '' }, { hex: '#000000', label: '' }]);
+  assert.deepEqual(p.items, [{ hex: '#b3261e', label: 'Đỏ thương hiệu', id: null }, { hex: '#ffffff', label: '', id: null }, { hex: '#000000', label: '', id: null }]);
   assert.equal(p.dropped, 4);
   assert.equal(parsePresets([{ value: '#fff', label: 'x'.repeat(500) }]).items[0].label.length, MAX_PRESET_LABEL);
   const many = Array.from({ length: 60 }, (_, i) => `#${(i * 4).toString(16).padStart(2, '0')}0000`);
@@ -216,7 +216,7 @@ test('review r2 #1: huge preset labels are bounded before trim', () => {
   const t0 = performance.now();
   const r = parsePresets([{ value: '#f00', label: huge }]);
   assert.ok(performance.now() - t0 < 50 * 20, `${performance.now() - t0} ms`);
-  assert.deepEqual(r.items, [{ hex: '#ff0000', label: '' }]);
+  assert.deepEqual(r.items, [{ hex: '#ff0000', label: '', id: null }]);
   assert.equal(r.capped, true);
   const long = `  ${'x'.repeat(500)}`;
   const l = parsePresets([{ value: '#000', label: long }]);
@@ -238,4 +238,18 @@ test('review r2 #2: utf8Over agrees with TextEncoder on paired and unpaired surr
     assert.equal(utf8Over(s, n), false, `${JSON.stringify(s)} ≤ ${n}`);
     assert.equal(utf8Over(s, n - 1), true, `${JSON.stringify(s)} > ${n - 1}`);
   }
+});
+
+// v0.136.0 (plan v0.136.0-color-panel): an object preset's own string `id` (site token id) is kept as given
+test('v0.136.0 parsePresets: id kept as given, non-string / inherited / string entries → null, dedupe keeps the first id', () => {
+  const r = parsePresets([
+    { value: '#f00', label: 'Đỏ', id: '  brand.red ' }, { value: '#0f0', id: 7 }, '#00f', { value: '#ff0000', id: 'dup' },
+    { value: '#000', id: '' }, Object.assign(Object.create({ id: 'evil' }), { value: '#fff' }),
+  ]);
+  assert.deepEqual(r.items, [
+    { hex: '#ff0000', label: 'Đỏ', id: '  brand.red ' }, { hex: '#00ff00', label: '', id: null },
+    { hex: '#0000ff', label: '', id: null }, { hex: '#000000', label: '', id: '' }, { hex: '#ffffff', label: '', id: null },
+  ]);
+  assert.ok(parsePresets('#f00 #0f0').items.every((p) => p.id === null));
+  assert.ok(parsePresets(null).items.every((p) => p.id === null));
 });
