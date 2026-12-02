@@ -2,6 +2,14 @@
 
 All notable changes to **td-components** are documented here.
 
+## 0.130.2
+
+### Sửa
+- td-media-gallery: ô **Thêm ảnh** cuối lưới giờ có đúng cỡ của ô ảnh. Trước đây nó thấp hơn 8px, vì padding ngang (`--td-space-2xs` mỗi bên) làm khung tỉ lệ hẹp lại. Ô Thêm không còn padding, chữ "Thêm ảnh" tự lùi vào trong. Ô cũng bỏ `min-block-size`, nên không cao hơn ô ảnh tỉ lệ rộng. Đúng với 1:1, 4/3, 16/9 và 2/1. Riêng tỉ lệ rất rộng (khoảng ≥ 2.3:1 ở bề rộng ô nhỏ nhất) thì ô Thêm vẫn cao bằng biểu tượng cộng chữ. Theo báo lỗi của aetv-garagesale.
+
+### Thêm
+- Token `--td-media-gallery-radius` (mặc định `var(--td-radius-md)`, tức 8px; giao diện cũ không đổi) bo góc ô ảnh, phần ảnh và ô Thêm. Đặt `0` thì mọi ô vuông.
+
 ## 0.130.1
 
 ### Sửa

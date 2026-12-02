@@ -197,7 +197,7 @@ if (array_key_exists('gallery', $_POST)) {               // không có key → g
 
 ### 2. Thêm ảnh
 
-Nút **Thêm ảnh** là **ô cuối của lưới** (0.81: `li.td-media-gallery__add-cell` — cùng cỡ với ô ảnh; gallery rỗng: ô chiếm cả hàng, cao `--td-media-gallery-empty-h`, "Chọn ảnh" + tỉ lệ). Bấm → `TdMediaPicker.open()` với:
+Nút **Thêm ảnh** là **ô cuối của lưới** (0.81: `li.td-media-gallery__add-cell` — cùng cỡ với ô ảnh, đúng tới từng pixel từ 0.130.2; tỉ lệ rất rộng (≈ ≥ 2.3:1) thì ô Thêm giữ chiều cao biểu tượng + chữ; gallery rỗng: ô chiếm cả hàng, cao `--td-media-gallery-empty-h`, "Chọn ảnh" + tỉ lệ). Bấm → `TdMediaPicker.open()` với:
 
 ```js
 { selection: { mode: 'multiple', initialIds: [], maxItems: max - count, kinds }, crop: { enabled: false },
@@ -485,6 +485,7 @@ PHP (`Td::MEDIA_GALLERY_LABELS`) được render lại an toàn (không nhận t
 | `--td-media-gallery-tile-min` | `8rem` | Bề rộng tối thiểu một ô (số cột tự tính) |
 | `--td-media-gallery-gap` | `var(--td-space-xs)` | Khe lưới |
 | `--td-media-gallery-empty-h` | `8rem` | Chiều cao khung "Chọn ảnh" khi rỗng |
+| `--td-media-gallery-radius` | `var(--td-radius-md)` | 0.130.2: bo góc ô ảnh, phần ảnh và ô Thêm; `0` = ô vuông |
 | `--td-media-gallery-tool-size` | `1.75rem` | 0.81: đường kính nút tròn nổi trên ảnh (tay nắm, sao, cắt, mô tả); vùng chạm vẫn ≥ `--td-touch-min` |
 | `--td-media-gallery-tool-bg` | `rgb(0 0 0 / 60%)` | 0.81: nền nút tròn nổi |
 | `--td-media-gallery-tool-fg` | `#fff` | 0.81: màu biểu tượng nút tròn nổi |

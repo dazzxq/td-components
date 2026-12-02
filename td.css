@@ -19036,7 +19036,7 @@
  * Touch (ADR 0019): `touch-action` only on the handle (shared rule), every tile button ≥ 44px on coarse pointers,
  * :hover inside the hover gate, pressed = colour only.
  * Tokens: --td-media-gallery-tile-min, --td-media-gallery-gap, --td-media-gallery-empty-h; v0.81.0 -tool-size,
- * -tool-bg / -tool-fg, -remove-bg / -remove-fg.
+ * -tool-bg / -tool-fg, -remove-bg / -remove-fg; v0.130.2 -radius.
  * CSP: classes / data / aria attributes only; per-instance values through CSSOM custom properties.
  */
 @layer td.tokens {
@@ -19044,6 +19044,8 @@
 		--td-media-gallery-tile-min: 8rem;
 		--td-media-gallery-gap: var(--td-space-xs);
 		--td-media-gallery-empty-h: 8rem;
+		/* v0.130.2: corner radius of a tile and of the Add tile (0 = square tiles) */
+		--td-media-gallery-radius: var(--td-radius-md);
 		/* v0.81.0: the round tools over the picture (= the media-field tools) */
 		--td-media-gallery-tool-size: 1.75rem;
 	}
@@ -19121,7 +19123,7 @@
 		min-inline-size: 0;
 		margin: 0;
 		border: 1px solid var(--td-color-border);
-		border-radius: var(--td-radius-md);
+		border-radius: var(--td-media-gallery-radius, var(--td-radius-md));
 		background: var(--td-color-surface);
 	}
 
@@ -19129,7 +19131,7 @@
 		position: relative;
 		display: grid;
 		overflow: hidden;
-		border-radius: calc(var(--td-radius-md) - 1px);
+		border-radius: max(0px, calc(var(--td-media-gallery-radius, var(--td-radius-md)) - 1px));
 		background: var(--td-color-surface-muted);
 		user-select: none;
 		-webkit-user-select: none;
@@ -19455,7 +19457,7 @@
 		margin: 0;
 		padding: var(--td-space-xs) var(--td-space-md);
 		border: 1px dashed var(--td-color-text-muted);
-		border-radius: var(--td-radius-md);
+		border-radius: var(--td-media-gallery-radius, var(--td-radius-md));
 		background: var(--td-color-surface-muted);
 		color: var(--td-color-text-muted);
 		font: inherit;
@@ -19493,7 +19495,8 @@
 		grid-template-rows: 1fr auto auto 1fr;
 		justify-items: center;
 		gap: var(--td-space-2xs);
-		padding: 0 var(--td-space-2xs);
+		min-block-size: 0; /* v0.130.2: the sizer alone sets the height (a wide ratio is shorter than 2.75rem / 44px) */
+		padding: 0; /* v0.130.2: the sizer spans the same box as an item's media → the same height */
 	}
 
 	.td-media-gallery__add[data-state="filled"] > .td-media-gallery__sizer {
@@ -19507,6 +19510,8 @@
 
 	.td-media-gallery__add[data-state="filled"] > .td-media-gallery__prompt {
 		grid-area: 3 / 1;
+		max-inline-size: 100%;
+		padding-inline: var(--td-space-2xs);
 		font-size: var(--td-text-xs);
 	}
 

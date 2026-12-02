@@ -306,7 +306,9 @@ Mỗi batch làm luôn a11y và error-contract trong cùng slice. Error contract
 - `done` docs-drift toàn bộ (25/11): 22 lô, docs-only trên main (`git log --grep docs-drift`); lỗi code phát hiện: `--td-dtp-preview-bg` khai báo nhưng không dùng → đã xoá; alert.css / cropper.css "thiếu dự phòng container query" là báo nhầm (build-css sinh `@supports not (container-type)` trong td.css)
 - `done` v0.130.1 (02/12): td-table cột ghim đổi màu hover cùng nhịp với dòng (`@property` tint, owner); plan [v0.130.1](plans/v0.130.1-table-sticky-hover-sync.md)
 - `done` v0.130.0 (01/12): subpath `./theme-bridge` công khai `bridgeTheme` (dcms2 dcms-richtext); plan [v0.130.0](plans/v0.130.0-theme-bridge-public.md)
-- `next` v0.131.0: `td-toolbar` (toolbar + nhóm nút bật/tắt, roving focus; chỉ xuống dòng, chưa có menu tràn) — dcms2, owner duyệt 01/12
+- `done` v0.130.2 (02/12): td-media-gallery ô Thêm ảnh cùng cỡ ô ảnh + token `--td-media-gallery-radius` (aetv-garagesale); plan [v0.130.2](plans/v0.130.2-media-gallery-add-tile.md)
+- `next` v0.131.0: td-color-picker `placement` (aetv-garagesale); plan [v0.131.0](plans/v0.131.0-color-picker-placement.md). Sau đó td-dropdown `renderValue`, td-media-picker tắt badge + "Bởi" (aetv-garagesale)
+- `next` v0.132.0+: `td-toolbar` (toolbar + nhóm nút bật/tắt, roving focus; chỉ xuống dòng, chưa có menu tràn) — dcms2, owner duyệt 01/12
 - `done` v0.129.0 (30/11): bước cắt bỏ qua khi ảnh đã đúng tỉ lệ khoá (mặc định, owner chốt; tắt bằng `crop.skipWhenMatching: false` / `crop-always`); plan [v0.129.0](plans/v0.129.0-crop-skip-when-matching.md)
 - `done` v0.128.0 (30/11): crop `new-asset` toàn ảnh không focal → giữ ảnh gốc, không gọi `createCropDerivative`; dung sai 1 pixel cho toàn ảnh; trạng thái busy màu trung tính (aetv-garagesale); ý `skip-crop-when-matching` chờ owner; plan [v0.128.0](plans/v0.128.0-crop-whole-keeps-source.md)
 - `done` v0.127.0 (25/11): td-chip-input `create-empty-label` — dòng hành động ghim cuối khi chưa gõ, event `create` `{query:''}`; bỏ base giả `https://localhost/` khỏi `safeMenuHref` (validator eMagazine dcms2); plan [v0.127.0](plans/v0.127.0-chip-input-empty-action.md)
