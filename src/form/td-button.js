@@ -17,8 +17,10 @@ const LINK_PROTOCOLS = ['http:', 'https:', 'mailto:', 'tel:'];
 const CLASS_TOKEN = /^[A-Za-z_][A-Za-z0-9_-]*$/;
 /** A registry-style icon name (one lower-case kebab token) — unknown ones warn (v0.18.0), class lists do not. */
 const ICON_NAME = /^[a-z][a-z0-9-]{0,63}$/;
-/** Unknown registry-style icon names already warned about (once per name per page). */
+/** Unknown registry-style icon names already warned about (once per name per page). v0.135.0 (leaks): capped like
+ * td-dropdown's / td-action-button's — page data feeding `icon` cannot grow it without bound; past the cap no warning. */
 const _warnedIcons = new Set();
+const WARNED_ICONS_MAX = 100;
 /**
  * ARIA state forwarded to the inner control (v0.19.0 G1): attribute → allowed values (null = IDREF list, copied
  * verbatim unless empty / whitespace-only).
@@ -278,7 +280,7 @@ export class TdButton extends TdBaseElement {
     if (hasIcon(icon)) {
       return `<span class="td-btn__icon" data-td-icon="${this.escapeHtml(icon)}" data-td-icon-size="s" aria-hidden="true"></span>`;
     }
-    if (ICON_NAME.test(icon) && !_warnedIcons.has(icon)) {
+    if (ICON_NAME.test(icon) && !_warnedIcons.has(icon) && _warnedIcons.size < WARNED_ICONS_MAX) {
       _warnedIcons.add(icon);
       console.warn(`td-button: unknown icon "${icon}" (not in the icon registry; rendered as a legacy class — `
         + 'check the name, or registerIcons() it)');

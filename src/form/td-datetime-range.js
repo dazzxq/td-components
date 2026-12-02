@@ -456,7 +456,8 @@ export class TdDatetimeRange extends TdFormElement {
 
   /** @private v0.63.0: one `matchMedia(MQ_COARSE)` change listener per connection (released on disconnect) */
   _watchTouch() {
-    if (this._touchWatch || typeof window.matchMedia !== 'function') return;
+    // v0.135.0 (leaks): a detached render binds no media-query listener — the reconnect re-renders and binds
+    if (!this.isConnected || this._touchWatch || typeof window.matchMedia !== 'function') return;
     let mql = null;
     try { mql = window.matchMedia(MQ_COARSE); } catch { return; }
     if (!mql || typeof mql.addEventListener !== 'function') return;
@@ -694,6 +695,7 @@ export class TdDatetimeRange extends TdFormElement {
 
   /** @private v0.34.0 value-title: `title` = the full text while it is cut */
   _watchValueTitle() {
+    if (!this.isConnected) return; // v0.135.0 (leaks): no observer for a detached render — the reconnect re-renders
     const el = this.querySelector('.td-dtr__value');
     if (!this._vt) {
       this._vt = new ValueTitleWatcher((node) => displayedValueText(node));

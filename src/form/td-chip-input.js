@@ -592,7 +592,8 @@ export class TdChipInput extends TdFormElement {
       empty.className = 'td-chip-input__empty';
       menu.append(list, empty);
       this._bindMenuEvents(menu);
-      document.body.appendChild(menu);
+      // v0.135.0 (leaks): a render while DETACHED leaves no portal in the page — the reconnect drops + recreates it
+      if (this.isConnected) document.body.appendChild(menu);
       this._menuElement = menu;
       this._nav = [];
       this._navQuery = null;

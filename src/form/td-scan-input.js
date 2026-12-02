@@ -407,7 +407,8 @@ export class TdScanInput extends TdFormElement {
         if (/** @type {Element} */ (e.target).closest?.('.td-scan__status')) e.preventDefault(); // keep the focus in the input
       });
     }
-    if (!this._docBound) {
+    // v0.135.0 (leaks): a render while DETACHED binds nothing global — the reconnect re-renders and binds
+    if (!this._docBound && this.isConnected) {
       this._docBound = true;
       this.listen(document, 'pointerdown', (e) => {
         const t = /** @type {Element} */ (e.target);

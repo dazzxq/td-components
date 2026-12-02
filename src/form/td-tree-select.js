@@ -516,6 +516,7 @@ export class TdTreeSelect extends TdFormElement {
    * ResizeObserver on it (re-checks on resize, no polling), released on disconnect by the cleanups.
    */
   _watchValueTitle() {
+    if (!this.isConnected) return; // v0.135.0 (leaks): no observer for a detached render — the reconnect re-renders
     const el = this._valueEl || (this._combo && this._combo.localName === 'input' ? this._combo : null);
     if (!this._vt) {
       this._vt = new ValueTitleWatcher((node) => this._valueTitleText(node));

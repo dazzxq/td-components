@@ -303,7 +303,8 @@ export class TdChoiceGroup extends TdFormElement {
     this._applyErrorState();
     // v0.53.1: the segmented layout level (new DOM → measure again)
     this._segMeasure = null;
-    if (this._variant() === 'segmented') this._bindLayout();
+    // v0.135.0 (leaks): a render while DETACHED binds nothing global — the reconnect re-renders and binds
+    if (this._variant() === 'segmented' && this.isConnected) this._bindLayout();
     this._layoutSegments();
   }
 

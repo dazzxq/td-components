@@ -1133,7 +1133,9 @@ export class TdDropdown extends TdFormElement {
   afterRender() {
     // v0.97.0: a web font finishing its load changes the height of `font` rows → re-measure an open menu (once per
     // connection; the flag is reset by the cleanup that removes the listener)
-    if (!this._fontsBound && typeof document !== 'undefined' && document.fonts?.addEventListener) {
+    // v0.135.0 (leaks): a render while DETACHED (attribute change after removal) binds nothing global — no font
+    // listener, no portal in the page, no registry entry, no observer; the reconnect re-renders and binds
+    if (!this._fontsBound && this.isConnected && typeof document !== 'undefined' && document.fonts?.addEventListener) {
       this._fontsBound = true;
       this.listen(document.fonts, 'loadingdone', () => { if (this._isOpen && this._measured) this._updatePosition(); });
       this._cleanups.push(() => { this._fontsBound = false; });
@@ -1148,7 +1150,7 @@ export class TdDropdown extends TdFormElement {
       menu.hidden = true;
       menu.setAttribute('data-state', 'closed');
       this._bindMenuEvents(menu);
-      resolvePortalRoot(this).appendChild(menu);
+      if (this.isConnected) resolvePortalRoot(this).appendChild(menu);
       this._menuElement = menu;
       this._cleanups.push(() => {
         menu.remove();
@@ -1163,7 +1165,7 @@ export class TdDropdown extends TdFormElement {
     this._bindTriggerEvents();
 
     // Register in open dropdowns list
-    if (!TdDropdown._openDropdowns.includes(this)) {
+    if (this.isConnected && !TdDropdown._openDropdowns.includes(this)) {
       TdDropdown._openDropdowns.push(this);
       this._cleanups.push(() => {
         const idx = TdDropdown._openDropdowns.indexOf(this);
@@ -1439,6 +1441,7 @@ export class TdDropdown extends TdFormElement {
    * ResizeObserver on the span (re-checks on resize, no polling), released on disconnect by the cleanups.
    */
   _watchValueTitle() {
+    if (!this.isConnected) return; // v0.135.0 (leaks): no observer for a detached render — the reconnect re-renders
     const el = this.querySelector('.td-dropdown__value');
     if (!this._vt) {
       this._vt = new ValueTitleWatcher((node) => this._valueTitleText(node));

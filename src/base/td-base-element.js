@@ -104,8 +104,24 @@ export class TdBaseElement extends HTMLElement {
     // Shared choke point: subclasses that re-render straight from their own attributeChangedCallback also land here,
     // so the property replay in _setupProperties() never renders a half-set state.
     if (this._suppressRender) return;
+    // v0.135.0 (leak audit): listen() cleanups on nodes INSIDE the host before this render…
+    const inside = (t) => !!t && t !== this && typeof t.nodeType === 'number' && typeof this.contains === 'function'
+      && this.contains(t);
+    const inner = this._cleanups.filter((fn) => inside(fn._tdTarget));
     this.innerHTML = this.render();
     this._bindStep();
+    // …whose node the render discarded (not back inside after the bind step, not moved into the page either): the entry
+    // only kept that old subtree + its handlers reachable until disconnect — one more per re-render. Dropped (the
+    // removal is a no-op on a discarded node).
+    if (inner.length) this._dropCleanups(inner.filter((fn) => !inside(fn._tdTarget) && !fn._tdTarget.isConnected));
+  }
+
+  /** @private run and forget these cleanup entries (the rest of `_cleanups` is kept, in order) */
+  _dropCleanups(list) {
+    if (!list.length) return;
+    const drop = new Set(list);
+    for (const fn of list) fn();
+    this._cleanups = this._cleanups.filter((fn) => !drop.has(fn));
   }
 
   /**
@@ -255,13 +271,21 @@ export class TdBaseElement extends HTMLElement {
   /** Add event listener with automatic cleanup on disconnect. */
   listen(target, event, handler, options) {
     target.addEventListener(event, handler, options);
-    this._cleanups.push(() => target.removeEventListener(event, handler, options));
+    const off = () => target.removeEventListener(event, handler, options);
+    off._tdTarget = target; // v0.135.0: lets a re-render drop the entries of the nodes it discarded (_doRender)
+    this._cleanups.push(off);
   }
 
   /** setTimeout with automatic cleanup on disconnect. @returns {number} */
   setTimeout(fn, ms) {
-    const id = window.setTimeout(fn, ms);
-    this._cleanups.push(() => window.clearTimeout(id));
+    const clear = () => window.clearTimeout(id);
+    // v0.135.0 (leak audit): a timer that ran drops its own cleanup entry (it used to stay until disconnect)
+    const id = window.setTimeout((...args) => {
+      const i = this._cleanups.indexOf(clear);
+      if (i >= 0) this._cleanups.splice(i, 1);
+      fn(...args);
+    }, ms);
+    this._cleanups.push(clear);
     return id;
   }
 

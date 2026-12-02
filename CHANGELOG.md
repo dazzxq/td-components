@@ -2,6 +2,29 @@
 
 All notable changes to **td-components** are documented here.
 
+## 0.135.0
+
+### Fixed
+- **Base: no retained nodes across re-renders** — `TdBaseElement.listen()` entries for inner nodes a re-render
+  discarded are dropped right after the render (they kept every old subtree + handler alive until disconnect), and a
+  `this.setTimeout()` that ran drops its cleanup entry. No behaviour change.
+- td-menu: `TdMenu.bindAll()` no longer keeps a root alive after it leaves the page without `unbind()` (the registry is now
+  a WeakMap).
+- td-page-actions: moving / re-attaching a host no longer stacks one pending `customElements.whenDefined()` wait per
+  connect (and per instance) when `td-action-button` is never loaded — one wait per tag per page, holding no removed host.
+- `td-otp-input`: re-rendering while connected (attribute changes) no longer adds one `document` `selectionchange`
+  listener per render (each holding the replaced input until the element left the page); one listener per connection.
+- A render while DETACHED (an attribute changed after the element was removed) no longer binds page-level things that
+  nothing would release: `td-otp-input` / `td-scan-input` document listeners, `td-choice-group` layout observers,
+  `td-dropdown` / `td-chip-input` menu portals in the page, the `td-dropdown` open-registry entry and font listener, the
+  value-title ResizeObserver of `td-dropdown` / `td-datetime-picker` / `td-datetime-range` / `td-tree-select`, the
+  `matchMedia` (coarse pointer) listener of an `editable` `td-datetime-picker` / `td-datetime-range`. The reconnect binds
+  them again.
+- `td-button`: the set of unknown icon names already warned about is capped (100), like td-dropdown's / td-action-button's.
+- New engines leak gates `td-v1350-leaks-base` / `td-v1350-leaks-feedback` / `td-v1350-leaks-form`: listeners on
+  window / document / body / host, observers, pending timers / frames / intervals and orphan body portals back to
+  baseline after removal while open, repeated moves and re-renders (connected and detached).
+
 ## 0.134.0
 
 ### Added

@@ -277,7 +277,14 @@ export class TdOtpInput extends TdFormElement {
     this.listen(input, 'compositionstart', () => { this._composing = true; });
     this.listen(input, 'compositionend', () => { this._composing = false; this._normalizeInput(input, null); });
     for (const ev of ['focus', 'blur', 'select', 'keyup']) this.listen(input, ev, paint);
-    this.listen(document, 'selectionchange', () => { if (document.activeElement === input) paint(); });
+    // v0.135.0 (leaks): ONE document listener per connection — re-renders (attribute changes) used to add one each,
+    // every one holding its old input until the disconnect. It reads the current input; the cleanup resets the flag.
+    // A render while DETACHED binds nothing (the document would keep the element): the reconnect re-renders and binds.
+    if (!this._selBound && this.isConnected) {
+      this._selBound = true;
+      this.listen(document, 'selectionchange', () => { if (document.activeElement === this._focusTarget()) this._paint(); });
+      this._cleanups.push(() => { this._selBound = false; });
+    }
     this.listen(input, 'click', (e) => this._placeCaret(input, /** @type {MouseEvent} */ (e)));
     this._applyName();
     this._paint();

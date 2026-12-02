@@ -72,6 +72,31 @@ const SVG_ROOT = {
 const TRACKED = ['hidden', 'disabled', 'aria-disabled', 'aria-label', 'href', 'label', TONE, IN_MENU, MENU, 'class',
   'variant'];
 
+/**
+ * v0.135.0 (leaks): connected hosts waiting for a host tag (td-button / td-action-button) to be defined → rebuild then.
+ * ONE whenDefined() per tag per page, and a host leaves its sets on disconnect (a reconnect rebuilds anyway): a wait per
+ * connect, capturing the host, kept every removed host alive when the tag is never loaded on the page.
+ * @type {Map<string, Set<TdPageActions>>}
+ */
+const tagWaiters = new Map();
+
+/** @param {string} tag @param {TdPageActions} host */
+function awaitTag(tag, host) {
+  let hosts = tagWaiters.get(tag);
+  if (!hosts) {
+    hosts = new Set();
+    tagWaiters.set(tag, hosts);
+    customElements.whenDefined(tag).then(() => {
+      tagWaiters.delete(tag);
+      for (const h of hosts) {
+        h._dirty = true;
+        h._queue();
+      }
+    });
+  }
+  hosts.add(host);
+}
+
 const isLocked = (c) => !!c && (c.disabled === true || c.getAttribute('aria-disabled') === 'true');
 const isAction = (el) => el instanceof HTMLElement && (el.tagName === 'BUTTON' || HOSTS.has(el.tagName)
   || (el.tagName === 'A' && (el.hasAttribute('href') || el.classList.contains('td-btn')))); // a disabled td_link has no href
@@ -335,9 +360,7 @@ export class TdPageActions extends TdBaseElement {
       if (this.parentElement) ro.observe(this.parentElement);
     }
     for (const tag of ['td-button', 'td-action-button']) {
-      if (!customElements.get(tag)) {
-        customElements.whenDefined(tag).then(() => { this._dirty = true; this._queue(); });
-      }
+      if (!customElements.get(tag)) awaitTag(tag, this);
     }
     this._cleanups.push(() => this._teardown(ro));
     this._build();
@@ -345,6 +368,7 @@ export class TdPageActions extends TdBaseElement {
 
   /** @private disconnect: observers, every TdMenu bind, the kit "…", overflow marks, the mirror (§6.6) */
   _teardown(ro) {
+    for (const hosts of tagWaiters.values()) hosts.delete(this);
     this._mo?.disconnect();
     this._mo = null;
     ro?.disconnect();

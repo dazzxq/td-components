@@ -127,8 +127,12 @@ let current = null;
 const bound = new WeakMap();
 /** @type {Map<string, { base: object|null, adds: Array<object> }>} named menus (G9) */
 const registry = new Map();
-/** @type {Map<object, () => void>} bindAll roots → unbind (idempotent per root) */
-const boundRoots = new Map();
+/**
+ * bindAll roots → unbind (idempotent per root). v0.135.0 (leaks): a WeakMap — a root removed from the page without its
+ * unbind() (an SPA view, a section replaced) is no longer kept alive with its whole subtree; only lookups use it.
+ * @type {WeakMap<object, () => void>}
+ */
+const boundRoots = new WeakMap();
 /** @type {WeakSet<Event>} events already handled by a bindAll root (nested roots never double-toggle) */
 const handledEvents = new WeakSet();
 const DEFAULT_ADD_ORDER = 1000;
