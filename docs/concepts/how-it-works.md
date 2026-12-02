@@ -156,10 +156,10 @@ Event chính theo component:
 | `td-input-field` | `input` (mỗi lần gõ), `change` (khi rời ô, nếu giá trị đổi) | `{ value }` |
 | `td-checkbox`, `td-toggle` | `change` | `{ checked }` |
 | `td-toggle` | `commit-error` (khi `commit()` thất bại, đã hoàn lại) | `{ checked, error }` |
-| `td-slider` | `input` (khi kéo), `change` (khi thả) | `{ value }` (số) |
+| `td-slider` | `input` (khi kéo), `change` (khi thả) | `{ value }` (số); `range`: `{ start, end, thumb }` ([chi tiết](../components/slider.md#event)) |
 | `td-dropdown` | `change` | `{ value, item }` (bỏ chọn: `null`, `null`) |
 | `td-chip-input` | `change` (chỉ khi người dùng thêm/xoá) | `{ value, items, added? , removed? }`, thao tác nhiều chip: `addedItems` / `removedItems` ([chi tiết](../components/chip-input.md)) |
-| `td-chip-input` | `search-error` | `{ query, error }` |
+| `td-chip-input`, `td-dropdown` | `search-error` | `{ query, error }` |
 | `td-datetime-picker` | `change` (khi người dùng ghi giá trị: chọn ô ngày / tháng / năm, nút "Chọn" ở chế độ `datetime`, xoá, nhập tay) | `{ value, dbValue }` ([chi tiết](../components/datetime-picker.md)) |
 | `td-tabs` | `tab-change`, `tab-click`, `tab-blocked` | `{ tabId }`, ... (đầy đủ: [tabs](../components/tabs.md#event)) |
 | `td-pagination` | `page-change` | `{ page }` |
@@ -249,6 +249,7 @@ hành vi đúng của dialog modal.
 
 Kit có **một** listener `keydown` duy nhất (capture) cho cả trang; component không tự bắt Escape/Tab trên `document`.
 
+- Ngoại lệ: khi một UI ngoài đã khai báo (`registerExternalOverlay`, 0.96.0) đang hiện phía trên lớp cao nhất, kit không xử lý Escape / Tab (UI ngoài tự lo): xem [Trợ năng](../guides/accessibility.md) và [Modal](../components/modal.md#11-mở-ui-ngoài-chồng-lên-modal-registerexternaloverlay-0960).
 - **Escape** đi tới lớp nổi **cao nhất** đang mở và bị "nuốt" ở đó, lớp dưới không nhận. Ví dụ menu dropdown mở trong
   modal: Escape đóng menu, modal vẫn mở.
   - Tooltip, menu, hovercard, dropdown, lightbox: Escape đóng chúng (lightbox nhường Escape cho trình phát video khi focus đang ở trong player).
@@ -273,7 +274,7 @@ Kit có **một** listener `keydown` duy nhất (capture) cho cả trang; compon
 
 Modal, lightbox và loading khoá cuộn trang bằng cách đặt `overflow: hidden` lên `<html>` (qua CSSOM), có đếm số lượt: mở hai
 modal chồng nhau rồi đóng một cái, trang vẫn khoá; đóng hết mới mở lại. Giá trị `overflow` cũ của `<html>` (nếu site có
-đặt) được trả lại đúng như trước. Khoá trên `<html>` chứ không phải `<body>` để không làm hỏng `position: sticky` của
+đặt) được trả lại đúng như trước. Khi trang có thanh cuộn chiếm chỗ, kit giữ chỗ thanh cuộn (`scrollbar-gutter: stable`, hoặc cộng vào `padding-inline-end` kèm biến `--td-scroll-lock-gap`) và tô màu dải đó cho khớp lớp nền, nên trang không giật ngang; chi tiết: [Modal › Tuỳ biến giao diện](../components/modal.md#tuỳ-biến-giao-diện). Khoá trên `<html>` chứ không phải `<body>` để không làm hỏng `position: sticky` của
 site.
 
 Chi tiết bàn phím và ARIA: [Hướng dẫn trợ năng](../guides/accessibility.md).
@@ -338,13 +339,10 @@ riêng**. Muốn đổi chữ có ba đường:
    TdDatetimePicker.labels.confirm = 'OK';
    ```
 
-   Có ở: `TdModal`, `TdDrawer`, `TdToast`, `TdLoading`, `TdDropdown`, `TdPagination`, `TdEmptyState`, `TdDatetimePicker`
-   (`labels`, `messages`), `TdChipInput` (`labels`, cộng property `messages` theo từng thẻ), `TdFormValidation`
-   (`labels`, `messages`), `TdTable`, `TdMenu`, `TdHovercard`; thông báo validation: `TdInputField.messages`,
-   `TdSlider.messages`, `TdCheckbox.messages`, `TdToggle.messages` (0.16.0).
+   Danh sách đầy đủ các object nhãn: [Mở rộng kit › Object nhãn có thể ghi đè](../customization/extending.md#object-nhãn-có-thể-ghi-đè).
 3. **Tuỳ chọn khi mở**: `TdLightbox.open(items, { labels: {…} })` / `TdLightbox.bind(root, { labels: {…} })`.
 
-Từ 0.16.0 gần như mọi chuỗi đều đổi được qua `labels` / `messages` (còn lại: định dạng hiển thị của datetime-picker).
+Gần như mọi chuỗi đều đổi được qua `labels` / `messages` (còn lại: định dạng hiển thị của datetime-picker; bảng ở trang Mở rộng kit).
 Thông báo lỗi riêng cho từng field: `setError()` hoặc `messages` của `TdFormValidation`. Chi tiết chuyển sang ngôn ngữ khác: [Mở rộng kit](../customization/extending.md).
 
 ## Ngôn ngữ thiết kế: minimal surfaces (tóm tắt)

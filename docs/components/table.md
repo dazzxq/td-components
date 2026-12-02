@@ -968,7 +968,7 @@ Các attribute `title`, `heading-level`, `zebra`, `max-height`, `selectable`, `r
 | `loadChildren` | `(row, { signal }) => Promise<Array> \| Array` | Con của nhánh tải chậm (mục 13). Từ 0.57.0. |
 | `rowHasChildren` | `(row) => boolean` | Dòng chưa có con trong dữ liệu mà tải được (mặc định `row.hasChildren === true`). Từ 0.57.0. |
 | `canDrop` | `({ key, row, parentKey, parentRow, index, level }) => boolean` | `moveRow` có được đặt dòng vào đó không; `false` / ném → từ chối. Từ 0.57.0. |
-| `formatPageInfo` | `(ctx) => string` | Chữ thông tin phân trang của bảng này (hai thanh), `ctx = { from, to, total, item, rows, totalRows, tree, page, perPage, text }` (mục 13). Kết quả là text; không phải chuỗi / ném → chữ mặc định + một cảnh báo. Gán trước khi upgrade được. Từ 0.57.2. |
+| `formatPageInfo` | `(ctx) => string` | Chữ thông tin phân trang của bảng này (hai thanh); khoá `ctx` và luật giá trị trả về: mục 13. Gán trước khi upgrade được. Từ 0.57.2. |
 | `moveRow(key, parentKey, index)` | `(key, key \| null, number) => boolean` | Chuyển dòng (cùng nhánh con) sang cha mới ở vị trí cuối `index` (mục 13). Im lặng. Từ 0.57.0. |
 | `getTree()` | `() => Array<{ key, row, children: Array \| null }>` | Ảnh chụp cây theo thứ tự của bảng (`null` = nhánh tải chậm chưa tải). Từ 0.57.0. |
 | `TdTable.labels` | static object | Chuỗi hiển thị, site ghi đè được (xem dưới). |
@@ -1091,7 +1091,7 @@ table.addEventListener('page-change', (e) => console.log(e.detail.page));
 | `onSort` | `({ key, direction }) => void` | **Chỉ trong `server-mode`**, sau mỗi lần đổi sort (sau event `sort-change`). Ở chế độ client bảng tự sort và **không** gọi `onSort`; muốn biết sort đổi thì nghe `sort-change`. |
 | `onPageChange` | `(page) => void` | **Chỉ trong `server-mode`**, khi người dùng đổi trang. Bảng đồng bộ số trang cho thanh còn lại rồi chờ bạn gán `data` mới. Ở chế độ client, nghe event `page-change`. |
 | `onRowAction` | `({ id, row, rowIndex }) => void` | Mọi chế độ, sau event `row-action`. |
-| `formatPageInfo` | `(ctx) => string` | Mỗi lần chữ thông tin phân trang được dựng (đổi trang, `data`, mở / đóng nhánh…). **Khác các hook trên:** giá trị trả về được dùng (làm text); không phải chuỗi / ném → chữ mặc định + một `console.warn`. Xem mục 13. Từ 0.57.2. |
+| `formatPageInfo` | `(ctx) => string` | Mỗi lần chữ thông tin phân trang được dựng (đổi trang, `data`, mở / đóng nhánh…). **Khác các hook trên:** giá trị trả về được dùng (làm text). Khoá `ctx` và luật giá trị trả về: mục 13. Từ 0.57.2. |
 
 Gán giá trị không phải function → hook bị xoá (`null`). Giá trị trả về bị bỏ qua. Hook ném lỗi → lỗi được ghi
 `console.error`, bảng vẫn giữ trạng thái đúng (sort đã đổi, hai thanh phân trang đồng bộ) (từ 0.16.0). Cũng có thể đặt

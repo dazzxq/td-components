@@ -156,7 +156,7 @@ Kit tự nó chỉ cần `'self'`. Các chỉ thị dưới đây phụ thuộc 
 Đây là cam kết từ v0.3.0 (đã chuyển hẳn sang CSS file ở v0.10.0, [ADR 0008](../internal/decisions/0008-drop-tailwind-token-css.md)):
 
 - **Không có attribute `style="…"`** trong markup render ra (kể cả trên SVG — dùng presentation attribute).
-- **Không chèn `<style>`**, không `@keyframes` chèn bằng JS, không `adoptedStyleSheets` (đã bỏ từ 0.10.0).
+- **Không chèn `<style>`**, không `@keyframes` chèn bằng JS, không `adoptedStyleSheets` (đã bỏ từ 0.10.0; ngoại lệ duy nhất: subpath `./embed` gắn stylesheet vào shadow root của nó, xem [Nhúng kit](embed.md#tuỳ-biến-stylesheet-riêng-của-consumer)).
 - **Không `setAttribute('style', …)`**. Giá trị per-instance (màu tuỳ chỉnh, vị trí popup, % slider, kích thước modal…)
   đi qua **CSSOM** `el.style.setProperty('--td-…', value)` sau khi lọc (`safeColor`, `safeCssDimension`,
   `CSS.supports`).

@@ -39,7 +39,7 @@ Trang này chia làm ba phần:
 | `td-button` | Enter, Space | `<button>` native. Khi `loading`: vẫn focus được, `aria-busy="true"` + `aria-disabled="true"`, kích hoạt bị nuốt |
 | `td-checkbox` | Space | `<input type="checkbox">` native |
 | `td-toggle` | **Space** (Enter **không** bật/tắt — đúng APG switch) | `role="switch"`; khi `commit()` đang chạy: `aria-busy`, phím bị bỏ qua |
-| `td-slider` | ←/↓ giảm, →/↑ tăng một `step`; PageUp/PageDown; Home/End | `<input type="range">` native, `aria-valuetext` = giá trị làm tròn theo số lẻ của `step` |
+| `td-slider` | ←/↓ giảm, →/↑ tăng một `step`; PageUp/PageDown; Home/End | `<input type="range">` native, `aria-valuetext` = giá trị làm tròn theo số lẻ của `step`. `range` (0.137.0): hai range native "Từ" / "Đến", mỗi núm có tên truy cập và `aria-valuemin` / `-max` riêng ([slider](../components/slider.md#hai-đầu-range-khoảng-giá)) |
 | `td-input-field` | như ô nhập native | `type="contenteditable"` → `role="textbox"` + `aria-multiline="true"` |
 
 **Control dạng popup (combobox)**

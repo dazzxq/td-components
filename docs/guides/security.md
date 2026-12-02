@@ -224,7 +224,7 @@ nằm trong trình duyệt (DevTools, response JSON) dù ô hiện `[ĐÃ ẨN]`
 | Nơi | Chính sách mặc định | Đổi thế nào |
 |---|---|---|
 | `TdLightbox` `src`, `poster`, link tải (`download`) | `https:` luôn được; `http:` **chỉ khi trang cũng là http** (không hạ cấp từ HTTPS); scheme khác (`data:`, `blob:`, `file:`, `javascript:`…) bị từ chối. Item không còn `src` hợp lệ bị bỏ | option `isAllowedUrl(url, item) => boolean` (throw = từ chối) |
-| `TdLightbox` nút tải mặc định | chỉ hiện cho **ảnh cùng origin** | hook `download(item, ctx) => url` (URL trả về vẫn qua `isAllowedUrl`) |
+| `TdLightbox` nút tải mặc định | chỉ hiện cho **ảnh cùng origin** | hook `download(item, ctx) => url` hoặc `downloads(item, ctx) => [{ label, url }]` (`downloads` thắng; mọi URL trả về vẫn qua `isAllowedUrl`) |
 | `TdMenu` item `href` | `https:` luôn được; `http:` chỉ trên trang http; link tương đối xét theo protocol **sau khi resolve**; `mailto:`, `tel:`, `javascript:`, `data:`, chuỗi không parse được → item thành **nút disabled** + `console.warn` | option `isAllowedUrl(url) => boolean` của `open`/`bind` (0.17.0) **thay hoàn toàn** chính sách mặc định (chỉ `javascript:` luôn bị chặn) — mọi bảo vệ khác (`data:`, `blob:`, `file:`, hạ cấp HTTP) do hàm của bạn quyết. Nên **ghép** với chính sách mặc định và chỉ mở thêm đúng scheme cần (ví dụ `blob:` của chính trang); dùng `onSelect` cho mail/điện thoại nếu không muốn mở rộng |
 | `<td-button href>` / PHP `td_button`, `td_link` | `https:`, `mailto:`, `tel:`, tương đối, `#`; `http:` chỉ trên trang http (JS) / khi site bật `Td::allowHttpLinks()` (PHP); khác → link thành **disabled** (không `href`) | JS: không đổi được; PHP: `Td::allowHttpLinks(true)` cho host HTTP cũ |
 | `TdMenu` item `newTab: true` | `target="_blank" rel="noopener noreferrer"` | — |
@@ -281,7 +281,7 @@ event vẫn phát; thay đổi bằng code (setter, `setValue`, reset) không g�
 |---|---|---|
 | [td-dropdown](../components/dropdown.md) | `onSelect(item)`, `onChange(value)` | có từ trước |
 | [td-tabs](../components/tabs.md) | `onChange(tabId)` | có từ trước |
-| [td-slider](../components/slider.md) | `onInput(value)`, `onChange(value)` | number |
+| [td-slider](../components/slider.md) | `onInput(value)`, `onChange(value)` | number; `range`: `{ start, end, thumb }` |
 | [td-choice-group](../components/choice-group.md) | `onChange(value)` | trước cặp `input` + `change` |
 | [td-input-field](../components/input-field.md) | `onInput(value)`, `onChange(value)` | mọi `type` |
 | [td-toggle](../components/toggle.md), [td-checkbox](../components/checkbox.md) | `onChange(checked)` | `controlled`: trạng thái được yêu cầu |

@@ -699,41 +699,9 @@ quên.
 
 ### 7. Table: server mode (sắp xếp và phân trang ở server)
 
-```html
-<td-table id="orders" server-mode per-page="20" title="Đơn hàng"></td-table>
-```
-
-```js
-import '@dazzxq/td-components/table';
-
-const table = document.querySelector('#orders');
-const state = { page: 1, sort: null, dir: null };
-
-async function load() {
-  table.setLoading(true);
-  try {
-    const q = new URLSearchParams({ page: state.page, sort: state.sort ?? '', dir: state.dir ?? '' });
-    const { rows, total } = await (await fetch(`/api/orders?${q}`)).json();
-    table.setAttribute('total-items', String(total));   // bắt buộc ở server mode
-    table.data = rows;                                    // server mode: giữ trang hiện tại
-  } finally {
-    table.setLoading(false);
-  }
-}
-
-table.update({
-  columns: [
-    { key: 'code', label: 'Mã', sortable: true },
-    { key: 'customer', label: 'Khách hàng', ellipsis: true },
-    { key: 'total', label: 'Tổng', align: 'right', sortable: true },
-  ],
-  onSort: ({ key, direction }) => { Object.assign(state, { sort: key, dir: direction, page: 1 }); table.setPage(1); load(); },
-  onPageChange: (page) => { state.page = page; load(); },
-});
-load();
-```
-
-Callback được bọc lỗi (ném → `console.error`, bảng không vỡ); lỗi trong `load()` là Promise reject, không phá bảng.
+Hai hook `onSort({ key, direction })` và `onPageChange(page)` chỉ được gọi khi bảng ở `server-mode`; bạn tải một trang rồi gán
+`total-items` (bắt buộc) trước `data`. Công thức đầy đủ (HTML, `load()`, `setLoading`, khác biệt so với chế độ client):
+[Table › Chế độ server](../components/table.md#2-chế-độ-server-mỗi-lần-chỉ-đưa-một-trang).
 
 ### 8. Nhãn tiếng Anh cho một site
 

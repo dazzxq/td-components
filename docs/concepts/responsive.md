@@ -36,15 +36,11 @@ if (!isCoarsePointer()) searchInput.focus();                    // không bật 
 
 ## Component theo chỗ đặt (container query) và theo màn hình (media query)
 
-- **Theo chỗ đặt** — component nằm trong nội dung trang đổi bố cục theo **bề rộng của chính nó**, nên đặt trong cột hẹp
-  của trang desktop cũng gọn như trên điện thoại: `td-table` (dạng card khi khung < 720px), `td-pagination` (gọn khi
-  < 480px), Σ dòng của `td-media-grid layout="justified"`, `td-cropper` (0.35: toolbar hai hàng, nút − / + chỉ icon khi
-  < 480px), `td-scan-input` (0.38: chỉ báo / nút loa xuống dưới ô, dòng danh sách xếp dọc khi < 480px). `td-tabs` tự đo: tab không vừa thì hàng tab cuộn ngang, nhãn không bao giờ bị cắt. `td-filter-chips`
-  (0.39): ≥ 480px chip xuống dòng, < 480px **một hàng** cuộn ngang với "Xoá tất cả" ghim cuối. `td-steps` (0.45): ngang
-  < 480px → hàng marker + một dòng "Bước n/N: nhãn" (`narrow="vertical"`: bố cục dọc); `td-timeline` (0.45): < 480px giờ
-  xuống dưới tiêu đề. `td-carousel` (0.50): số
-  slide mỗi khung theo `--td-carousel-per-view[-sm|-md|-lg|-xl]` ở mốc 480 / 720 / 1024 / 1280 của **chính carousel**;
-  thanh điều khiển < 480px = hàng `[‹ k / P ›]` + hàng chấm (6 / hàng), ≥ 480px = `[‹ ● ● ━ ›]` khi ≤ 8 trang.
+- **Theo chỗ đặt** — component nằm trong nội dung trang đổi bố cục theo **bề rộng của chính nó** (container query), nên đặt trong cột hẹp
+  của trang desktop cũng gọn như trên điện thoại. Mốc và luật từng component nằm ở trang của nó, không lặp ở đây: ví dụ
+  [Table](../components/table.md) (dạng card khi khung hẹp), [Pagination](../components/pagination.md), [Tabs](../components/tabs.md),
+  [Filter chips](../components/filter-chips.md), [Steps](../components/steps.md#5-cột-hẹp), [Carousel](../components/carousel.md) (số slide mỗi khung
+  theo `--td-carousel-per-view[-sm|-md|-lg|-xl]`), [Cropper](../components/cropper.md), [Scan input](../components/scan-input.md).
 - **Theo màn hình** — lớp phủ (modal, drawer, toast, lightbox, loading, popup) và điều kiện thiết bị (`pointer`,
   `hover`, chiều cao).
 
