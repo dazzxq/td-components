@@ -63,7 +63,8 @@
       "td-card": "/src/icons/td-icon.js",
       "td-page-actions": "/src/display/td-page-actions.js",
       "td-avatar": "/src/display/avatar.js",
-      "td-native-select": "/src/icons/td-icon.js"
+      "td-native-select": "/src/icons/td-icon.js",
+      "td-toolbar": "/src/display/td-toolbar.js"
     },
     "tokenNative": [
       "td-button",
@@ -127,7 +128,8 @@
       "td-card",
       "td-page-actions",
       "td-avatar",
-      "td-native-select"
+      "td-native-select",
+      "td-toolbar"
     ],
     "tokenNativeNote": "Components migrated to token CSS (ADR 0008). Their baselines are captured with td.css ONLY (no Tailwind). csp.spec: the default run serves td.css only for them; the legacy+td run serves Tailwind + td.css and compares against the SAME baselines (host Tailwind must not alter them).",
     "mixed": [],
@@ -9036,6 +9038,26 @@
         "select.td-native-select:disabled"
       ],
       "selectorNote": "v0.116.0 (ADR 0045 QĐ6) CSS-only: select.td-native-select without a td-dropdown parent (box + chevron + host typography): a value, the placeholder option, disabled"
+    }
+  ],
+  "td-toolbar": [
+    {
+      "state": "default",
+      "markup": "<td-toolbar label=\"Định dạng\"><div class=\"td-toolbar__group\" role=\"group\" aria-label=\"Kiểu chữ\"><button type=\"button\" class=\"td-btn td-btn--action td-btn--action-sm\" aria-label=\"Đậm\" aria-pressed=\"true\"><span class=\"td-btn__icon\">Đ</span></button><button type=\"button\" class=\"td-btn td-btn--action td-btn--action-sm\" aria-label=\"Nghiêng\" aria-pressed=\"false\"><span class=\"td-btn__icon\">N</span></button></div><span class=\"td-toolbar__sep\"></span><button type=\"button\" class=\"td-btn td-btn--action td-btn--action-sm\" aria-label=\"Hoàn tác\"><span class=\"td-btn__icon\">H</span></button></td-toolbar>",
+      "selectors": [
+        "td-toolbar",
+        ".td-toolbar__group",
+        ".td-toolbar__sep",
+        "td-toolbar .td-btn--action[aria-pressed=\"true\"]",
+        "td-toolbar .td-btn--action[aria-pressed=\"false\"]"
+      ],
+      "settle": 100,
+      "excludeProps": [
+        "width",
+        "height",
+        "margin-left"
+      ],
+      "selectorNote": "v0.133.0: toolbar row (flex wrap + gap), group, 1px separator, a pressed .td-btn--action (the \"on\" fill) next to an unpressed one; text boxes follow the platform font metrics (width / height / margin-left excluded)"
     }
   ]
 }

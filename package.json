@@ -1,6 +1,6 @@
 {
   "name": "@dazzxq/td-components",
-  "version": "0.132.0",
+  "version": "0.133.0",
   "description": "Shared UI Web Components library — single source of truth UI kit (token CSS + minimal surfaces)",
   "type": "module",
   "main": "index.js",
@@ -107,6 +107,7 @@
     "./media-grid": "./src/display/td-media-grid.js",
     "./selection-bar": "./src/display/td-selection-bar.js",
     "./page-actions": "./src/display/td-page-actions.js",
+    "./toolbar": "./src/display/td-toolbar.js",
     "./copy": "./src/display/td-copy.js",
     "./sortable": "./src/display/td-sortable.js",
     "./masked-value": "./src/display/td-masked-value.js",
@@ -186,6 +187,7 @@
     "./src/display/td-media-grid.js",
     "./src/display/td-selection-bar.js",
     "./src/display/td-page-actions.js",
+    "./src/display/td-toolbar.js",
     "./src/display/td-sortable.js",
     "./src/display/td-masked-value.js",
     "./src/display/td-filter-chips.js",

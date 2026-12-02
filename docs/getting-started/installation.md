@@ -548,6 +548,7 @@ Nguồn: `package.json#exports`.
 | `@dazzxq/td-components/avatar` | `src/display/avatar.js` | `tdAvatar`, `avatarInitial` (0.105.0), xem [avatar](../components/avatar.md) |
 | `@dazzxq/td-components/selection-bar` | `src/display/td-selection-bar.js` | `<td-selection-bar>`, `TdSelectionBar`, xem [selection-bar](../components/selection-bar.md) |
 | `@dazzxq/td-components/page-actions` | `src/display/td-page-actions.js` | `<td-page-actions>`, `TdPageActions` (0.96.0), xem [page-actions](../components/page-actions.md) |
+| `@dazzxq/td-components/toolbar` | `src/display/td-toolbar.js` | `<td-toolbar>`, `TdToolbar` (0.133.0), xem [toolbar](../components/toolbar.md) |
 | `@dazzxq/td-components/copy` | `src/display/td-copy.js` | `<td-copy>`, `TdCopy` |
 | `@dazzxq/td-components/masked-value` | `src/display/td-masked-value.js` | `<td-masked-value>`, `TdMaskedValue` (nạp kèm `td-copy`) |
 | `@dazzxq/td-components/filter-chips` | `src/display/td-filter-chips.js` | `<td-filter-chips>`, `TdFilterChips` (0.39.0) |

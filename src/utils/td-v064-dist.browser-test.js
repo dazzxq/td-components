@@ -8,7 +8,7 @@ import '../form/td-scan-input.js';
 // its export name), the two lazy import() of td-modal.js still load and open a dialog, each element defined once.
 /** The barrel exports, captured from the source at 0.64.0 (Codex impl r1 #2) — dist must export exactly these.
  * v0.94.0: + TdIconPicker, registerIconSearchData (td-icon-picker). v0.95.0: + TdSelectionBar. v0.96.0: + TdPageActions, setButtonBusy, runWithButton, registerExternalOverlay.
- * v0.111.0: + createThumbLoader, configureThumbBudget, getThumbBudget. v0.130.0: + bridgeTheme. */
+ * v0.111.0: + createThumbLoader, configureThumbBudget, getThumbBudget. v0.130.0: + bridgeTheme. v0.133.0: + TdToolbar. */
 const EXPORTS = [
   'BREAKPOINTS', 'SHORT_MAX', 'TdActionButton', 'TdAlert', 'TdBaseElement', 'TdButton', 'TdCarousel', 'TdCheckMatrix',
   'TdCheckbox', 'TdChipInput', 'TdChoiceGroup', 'TdColorPicker', 'TdCopy', 'TdCropper', 'TdDateTime',
@@ -18,7 +18,7 @@ const EXPORTS = [
   'TdLightbox', 'TdLoading', 'TdLoadingSpinner', 'TdMaskedValue', 'TdMediaField', 'TdMediaGallery', 'TdMediaGrid',
   'TdMediaPicker', 'TdMenu', 'TdModal', 'TdModalStackManager', 'TdNumberInput', 'TdOtpInput', 'TdPageActions', 'TdPagination',
   'TdPasswordMeter', 'TdProgress', 'TdRating', 'TdRepeater', 'TdScanInput', 'TdScrollTop', 'TdSelectionBar', 'TdSlider', 'TdSortable',
-  'TdSteps', 'TdTable', 'TdTabs', 'TdTimeline', 'TdToast', 'TdToggle', 'TdTooltip', 'TdTree', 'TdTreeSelect',
+  'TdSteps', 'TdTable', 'TdTabs', 'TdTimeline', 'TdToast', 'TdToggle', 'TdToolbar', 'TdTooltip', 'TdTree', 'TdTreeSelect',
   'bridgeTheme', 'configureThumbBudget', 'contrastRatio', 'createThumbLoader', 'debounce', 'fillIconSlots', 'formatFileSize', 'formatNumber', 'getAccessibleTextColor', 'getThumbBudget', 'hasIcon',
   'isCoarsePointer', 'isShort', 'listIcons', 'matchesBelow', 'mqBelow', 'parseColorToRgb', 'registerExternalOverlay', 'registerIconSearchData',
   'registerIcons',

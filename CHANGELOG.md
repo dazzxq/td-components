@@ -2,6 +2,19 @@
 
 All notable changes to **td-components** are documented here.
 
+## 0.133.0
+
+### Added
+- **`<td-toolbar>`** (`@dazzxq/td-components/toolbar`, `TdToolbar`; dcms2 rich-text toolbar): wraps the site's
+  buttons in place — `role="toolbar"` + name (`label`, default `TdToolbar.labels.toolbar`), ONE Tab stop with
+  ←/→ (wrap around) / Home / End between the items (roving tabindex; disabled / `hidden` skipped, `aria-disabled`
+  kept, text inputs keep their arrows, ↑/↓ left to menu buttons), items added / removed later followed
+  (MutationObserver; `refresh()` re-reads at once), original `tabindex` restored on disconnect.
+  Layout wraps onto more lines when narrow (no overflow menu in this version); `.td-toolbar__group` wraps as one unit,
+  `.td-toolbar__sep` (kit sets `role="separator"` vertical). A `.td-btn--action[aria-pressed="true"]` inside gets
+  the "on" fill — the site owns `aria-pressed`. No surface of its own. Tokens `--td-toolbar-gap` (4px),
+  `--td-toolbar-gap-coarse` (8px), `--td-toolbar-sep-color`, `--td-toolbar-on-bg`, `--td-toolbar-on-fg`.
+
 ## 0.132.0
 
 ### Thêm

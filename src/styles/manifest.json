@@ -73,6 +73,7 @@
     "components/carousel.css",
     "components/rich-text.css",
     "components/page-actions.css",
+    "components/toolbar.css",
     "utilities.css"
   ]
 }

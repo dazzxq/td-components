@@ -54,6 +54,7 @@ export { TdEmptyState } from './src/display/td-empty-state.js';
 export { TdMediaGrid } from './src/display/td-media-grid.js';
 export { TdSelectionBar } from './src/display/td-selection-bar.js';
 export { TdPageActions } from './src/display/td-page-actions.js';
+export { TdToolbar } from './src/display/td-toolbar.js';
 export { TdSortable } from './src/display/td-sortable.js';
 export { TdCopy } from './src/display/td-copy.js';
 export { TdMaskedValue } from './src/display/td-masked-value.js';

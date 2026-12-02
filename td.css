@@ -26705,6 +26705,87 @@
 	}
 }
 
+/* ---- src/styles/components/toolbar.css ---- */
+/*
+ * td-toolbar (src/display/td-toolbar.js) — v0.133.0, plan docs/internal/plans/v0.133.0-toolbar.md. A toolbar around the
+ * site's own buttons: one row that WRAPS onto more lines when narrow (no overflow menu in this version). The rules are on
+ * the tag, so server markup / a not-yet-defined host already wraps. No surface of its own (minimal surfaces, ADR 0011):
+ * the buttons are the kit's .td-btn--action (hover gate, pressed state, coarse 44 × 44 live in action-button.css).
+ * .td-toolbar__group (site: role="group" + aria-label) wraps as ONE unit while it fits a line. .td-toolbar__sep: a 1px
+ * vertical rule (the kit sets role="separator" aria-orientation="vertical"). Not controls: no hover, no pressed rule.
+ * State: [aria-pressed="true"] on a .td-btn--action inside → the "on" fill (the site owns aria-pressed).
+ */
+@layer td.tokens {
+	:root {
+		--td-toolbar-gap: 4px;        /* = .td-action-group */
+		--td-toolbar-gap-coarse: 8px; /* touch: 44px targets never touch each other */
+	}
+
+	/* colour tokens re-resolve in every theme scope (ADR 0020); aliases of contract tokens */
+	:root, [data-td-theme] {
+		--td-toolbar-sep-color: var(--td-color-border);
+		--td-toolbar-on-bg: var(--td-color-hover-strong); /* fill of a pressed toggle (= td-rich-text's active tool) */
+		--td-toolbar-on-fg: var(--td-color-text);
+	}
+}
+
+@layer td.component {
+	td-toolbar,
+	.td-toolbar__group {
+		display: flex;
+		flex-wrap: wrap;
+		gap: var(--td-toolbar-gap);
+		align-items: center;
+		min-inline-size: 0;
+		line-height: normal; /* own it: never inherit the host page's */
+	}
+
+	.td-toolbar__group {
+		display: inline-flex;
+		max-inline-size: 100%;
+	}
+
+	td-toolbar[hidden],
+	.td-toolbar__group[hidden],
+	.td-toolbar__sep[hidden] {
+		display: none;
+	}
+
+	.td-toolbar__sep {
+		flex: none;
+		align-self: stretch;
+		inline-size: 1px;
+		min-block-size: 1rem;
+		margin-block: var(--td-space-2xs);
+		background-color: var(--td-toolbar-sep-color);
+	}
+
+	td-toolbar .td-btn.td-btn--action[aria-pressed="true"] {
+		--td-btn-bg-v: var(--td-toolbar-on-bg);
+		--td-btn-hover-v: var(--td-toolbar-on-bg);
+		--td-btn-fg-v: var(--td-toolbar-on-fg);
+	}
+
+	@media (pointer: coarse) {
+		td-toolbar,
+		.td-toolbar__group {
+			gap: var(--td-toolbar-gap-coarse);
+		}
+	}
+
+	@media (forced-colors: active) {
+		.td-toolbar__sep {
+			background-color: CanvasText;
+		}
+
+		td-toolbar .td-btn.td-btn--action[aria-pressed="true"] {
+			color: HighlightText;
+			background-color: Highlight;
+			forced-color-adjust: none;
+		}
+	}
+}
+
 /* ---- src/styles/utilities.css ---- */
 /* Utilities — kept minimal: td.css must stay reset-free (legacy Tailwind components share the page). */
 @layer td.utilities {

@@ -116,6 +116,10 @@ describe('index.js exports', () => {
     expect(typeof kit.TdPageActions).to.equal('function');
     expect(customElements.get('td-page-actions')).to.equal(kit.TdPageActions);
   });
+  it('registers <td-toolbar> from the root entry (v0.133.0)', () => {
+    expect(typeof kit.TdToolbar).to.equal('function');
+    expect(customElements.get('td-toolbar')).to.equal(kit.TdToolbar);
+  });
   it('registers <td-rating> from the root entry (v0.50.0)', () => {
     expect(typeof kit.TdRating).to.equal('function');
     expect(customElements.get('td-rating')).to.equal(kit.TdRating);

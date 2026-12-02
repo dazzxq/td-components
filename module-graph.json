@@ -21,6 +21,7 @@
       "src/display/td-table.js",
       "src/display/td-tabs.js",
       "src/display/td-timeline.js",
+      "src/display/td-toolbar.js",
       "src/feedback/td-alert.js",
       "src/feedback/td-drawer.js",
       "src/feedback/td-hovercard.js",
@@ -212,6 +213,9 @@
       "src/utils/filter-chips-model.js",
       "src/utils/ssr-tree.js",
       "src/utils/timeline-model.js"
+    ],
+    "src/display/td-toolbar.js": [
+      "src/base/td-base-element.js"
     ],
     "src/display/td-v057-flat-snapshot.fixture.js": [
       "src/display/td-table.js"
