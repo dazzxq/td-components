@@ -1325,6 +1325,10 @@ Cấu trúc được render **một lần**; dữ liệu, sort, trang, loading v
 - Nút sắp xếp có hình nhấn; hover hàng chỉ trên con trỏ mịn (hàng không kích hoạt được nên không có hình nhấn). Vuốt ngang bảng cuộn (dạng bảng) không sắp xếp / không chọn.
 - Bảng cây (0.57.0): nút mở / đóng 44 × 44px với con trỏ thô (24px chuột), có hình nhấn; chạm vào thân dòng **không**
   mở / đóng.
+- Dòng tiêu đề: với chuột, mọi nhãn (cột thường và cột sắp xếp) cùng nằm ở đáy ô (0.137.1). Với con trỏ thô, nút sắp xếp là ô
+  44 × 44px **thật** (không mở rộng vùng chạm bằng `::before`), padding trên / dưới của ô tiêu đề còn
+  `max(2px, --td-table-head-py − 10px)` và mọi nhãn căn giữa, nên dòng tiêu đề gần như cao bằng khi dùng chuột (0.137.2).
+  Nhãn xuống nhiều dòng thì dòng tiêu đề cao thêm như thường.
 
 Chuẩn chung: [Cảm ứng](../guides/touch.md).
 
