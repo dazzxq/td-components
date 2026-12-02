@@ -2,6 +2,12 @@
 
 All notable changes to **td-components** are documented here.
 
+## 0.131.0
+
+### Thêm
+- td-color-picker: attribute / property `placement` gồm `auto` (mặc định, như cũ), `bottom` và `top`. Với `bottom` / `top`, popup luôn mở ở phía đó, không lật sang phía kia, không đè lên ô. Thiếu chỗ thì popup thu chiều cao lại và cuộn bên trong (phím Tab vẫn đưa control đang focus vào tầm nhìn, trang không cuộn). Nếu phía đó còn dưới 160px thì quay về `auto`. PHP: `td_color_picker(…, ['element' => true, 'placement' => 'bottom'])`. Theo yêu cầu của aetv-garagesale: khối xem trước nằm dưới ô màu bị popup lật lên che mất.
+- `placeFloating` (src/utils/floating.js, nội bộ) nhận thêm hai tuỳ chọn `force` và `maxHeight`. Các chỗ đang gọi hàm này không đổi hành vi.
+
 ## 0.130.2
 
 ### Sửa

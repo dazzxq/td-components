@@ -209,7 +209,8 @@ const CASES = [
   { tag: 'td-otp-input', attrs: { label: 'OTP' }, props: () => ({ length: 4, charset: 'numeric', value: '1234', noAutoSubmit: true }) }, // v0.109.0: noAutoSubmit
   {
     tag: 'td-color-picker', attrs: { label: 'Màu' },
-    props: () => ({ value: '#112233', custom: false, eyedropper: false, presets: [{ value: '#ffffff', label: 'Trắng' }] }),
+    props: () => ({ value: '#112233', custom: false, eyedropper: false, placement: 'top', presets: [{ value: '#ffffff', label: 'Trắng' }] }),
+    check(el) { expect(el.getAttribute('placement')).to.equal('top'); }, // v0.131.0
   },
   // v0.94.0: td-icon-picker — value, allowClear and the two name lists, assigned before the upgrade
   {

@@ -107,6 +107,11 @@ Từ trên xuống: vùng 2 chiều → [nút lấy màu] + thanh sắc độ �
   `data-td-theme="dark"` thì theo theme của vùng ([Theme theo vùng](../customization/theming.md#theme-theo-vùng)).
 - Màn hình thấp (≤ 500px, điện thoại xoay ngang): vùng 2 chiều thấp hơn (7rem), màu có sẵn thành một hàng cuộn ngang;
   không đủ chỗ trên / dưới ô thì popup nằm trong khung nhìn (có thể che ô).
+- **Chọn phía popup (0.131.0)**: mặc định `placement="auto"` — popup mở phía dưới, hết chỗ thì lật lên phía có nhiều chỗ hơn.
+  Site có thứ cần giữ nguyên ngay dưới (hoặc trên) ô (ví dụ xem trước huy hiệu) đặt `placement="bottom"` / `"top"`: popup
+  **luôn** ở phía đó, không lật, không bao giờ đè lên ô. Đổi lại, popup phải vừa chỗ trống phía đó: không vừa thì popup
+  bị **giới hạn chiều cao theo chỗ trống và cuộn bên trong** (phím Tab vẫn tới được mọi control, trang không cuộn). Chỗ
+  trống **dưới 160px** (ô sát mép khung nhìn) thì rơi về `auto` cho lần mở đó — một khung cuộn quá thấp không dùng được.
 
 ### Bàn phím của vùng 2 chiều
 
@@ -169,6 +174,7 @@ popup cuộn bình thường. Ô / nút ≥ 44px trên màn hình cảm ứng.
 | `custom` | bật | `"false"` → chỉ preset |
 | `contrast` | tắt | Hàng tương phản trắng / đen |
 | `eyedropper` | bật | `"false"` → không có nút lấy màu |
+| `placement` | `auto` | **0.131.0** Phía popup: `auto` (lật theo chỗ trống) \| `bottom` \| `top` (cố định, cuộn bên trong khi thiếu chỗ; < 160px → `auto`). Giá trị lạ / rỗng = `auto`; đổi khi popup đang mở thì đặt lại ngay |
 | `error-text` | — | Lỗi hiển thị (error contract chung) |
 | `aria-label` | — | Tên đọc khi không có `label` |
 | `helper-text` | — | **0.54.0** Gợi ý dưới control (chữ, 1–2 câu): ẩn và rời khỏi mô tả khi có lỗi. Nội dung giàu (link, `<code>`): `<td-hint>` con — xem [Hint](hint.md). Property `helperText`, `setHelper(msg)`, `helperMessage`. |
@@ -179,6 +185,7 @@ popup cuộn bình thường. Ô / nút ≥ 44px trên màn hình cảm ứng.
 |---|---|
 | `value` | đọc / ghi, **im lặng** (không phát sự kiện); không hợp lệ → `badInput` như khi gõ. Khi đang có chữ lỗi, `value` trả về đúng chữ đó |
 | `custom` / `eyedropper` | đọc: `boolean` (`false` khi attribute là `"false"`); ghi `false` / `'false'` → đặt attribute `"false"`, giá trị khác → gỡ attribute |
+| `placement` | đọc: `'auto'` \| `'bottom'` \| `'top'` (đã chuẩn hoá); ghi `'bottom'` / `'top'` → đặt attribute, giá trị khác (kể cả `'auto'`) → gỡ attribute |
 | `presets` | đọc: danh sách đã chuẩn hoá `[{ value, label }]`; ghi: mảng (thắng thuộc tính) |
 | `getValue()` / `setValue(v)` | như `value` |
 | `open()` / `close()` | mở / đóng popup bằng code |
@@ -232,7 +239,7 @@ bị sửa (thêm `formaction`, ô `type=color`, input thứ hai…) → render 
 ```
 
 Option: `label`, `aria_label`, `value`, `presets` (mảng hoặc chuỗi mã), `required`, `disabled`, `readonly`, `custom`
-(`false` = chỉ preset), `contrast`, `eyedropper` (`false` = ẩn), `placeholder`, `error`, `attrs` (lên ô chữ, allowlist;
+(`false` = chỉ preset), `contrast`, `eyedropper` (`false` = ẩn), `placement` (`top` | `bottom`, chỉ chế độ element; 0.131.0), `placeholder`, `error`, `attrs` (lên ô chữ, allowlist;
 các tên component sở hữu + `data-td-*` bị giữ chỗ: `type` `class` `id` `inputmode` `autocomplete` `autocapitalize` `autocorrect` `spellcheck` `maxlength` `minlength` `placeholder` `name` `value` `pattern` `title` `required` `disabled` `readonly` `autofocus` `aria-label` `aria-labelledby` `aria-invalid` `aria-errormessage` `aria-describedby`), `class`, `id` (id của **ô chữ**; element: host = `{id}-host`),
 `element`. `value` / `presets` qua `td_color_value()`: giá trị không hợp lệ dài ≤ 64 ký tự được **giữ nguyên** (escape) +
 một `E_USER_WARNING` (component báo `badInput`, không mất dữ liệu server); dài hơn 64 (hoặc không phải chuỗi) thì

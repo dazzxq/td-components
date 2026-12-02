@@ -1,7 +1,7 @@
 // v0.34.0 (plan QĐ 7): popups are placed in the VISUAL viewport (the on-screen keyboard shrinks it).
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { viewportBox, placeBeside, inTriangle } from './floating.js';
+import { viewportBox, placeBeside, inTriangle, placeFloating } from './floating.js';
 
 test('no visualViewport → the layout viewport', () => {
   assert.deepEqual(viewportBox({ innerWidth: 390, innerHeight: 844 }), { top: 0, left: 0, right: 390, bottom: 844 });
@@ -101,4 +101,62 @@ test('placeBeside: RTL — inline-end is the left side', () => {
   const r2 = placeBeside(rect(100, 160, 200, 40), panel, { edge: near, box: BOX, padTop: 6, dir: 'rtl' });
   assert.equal(r2.side, 'start');
   assert.equal(r2.left, 300);
+});
+
+// v0.131.0: placeFloating force / maxHeight (td-color-picker `placement`)
+function floatPanel(h) {
+  const props = {};
+  const style = { setProperty: (k, v) => { props[k] = v; }, removeProperty: (k) => { delete props[k]; } };
+  const panel = {
+    offsetWidth: 200,
+    style,
+    get offsetHeight() { return props['max-height'] ? Math.min(h, parseFloat(props['max-height'])) : h; },
+  };
+  return { panel, props };
+}
+
+test('placeFloating: force keeps the side whatever the room; room is returned; without force it flips', () => {
+  const prev = globalThis.window;
+  globalThis.window = { innerWidth: 1000, innerHeight: 800 };
+  try {
+    const trig = rect(100, 700, 100, 30); // near the bottom: 800 - 730 - 16 = 54 below, 676 above
+    const a = floatPanel(300);
+    const free = placeFloating(trig, a.panel, { width: 'auto', align: 'start' });
+    assert.equal(free.side, 'top');
+    assert.equal(a.props['max-height'], undefined);
+    const b = floatPanel(300);
+    const forced = placeFloating(trig, b.panel, { width: 'auto', align: 'start', side: 'bottom', force: true });
+    assert.equal(forced.side, 'bottom');
+    assert.equal(forced.room, 54);
+    assert.equal(forced.top, 738);
+    assert.equal(b.props['max-height'], undefined); // no maxHeight option → no cap
+    const top = placeFloating(rect(100, 20, 100, 30), floatPanel(300).panel, { side: 'top', force: true });
+    assert.equal(top.side, 'top');
+    assert.equal(top.room, 4); // 20 - 8 - 8
+  } finally {
+    if (prev === undefined) delete globalThis.window; else globalThis.window = prev;
+  }
+});
+
+test('placeFloating: maxHeight caps the panel to the room, re-measures, removes the cap when it fits', () => {
+  const prev = globalThis.window;
+  globalThis.window = { innerWidth: 1000, innerHeight: 800 };
+  try {
+    const { panel, props } = floatPanel(300);
+    const o = { width: 'auto', align: 'start', side: 'bottom', force: true, maxHeight: true };
+    const r1 = placeFloating(rect(100, 500, 100, 30), panel, o); // room 800 - 530 - 16 = 254
+    assert.equal(props['max-height'], '254px');
+    assert.equal(r1.top, 538);
+    const r2 = placeFloating(rect(100, 300, 100, 30), panel, o); // room 454 ≥ 300 → no cap (stale one removed)
+    assert.equal(props['max-height'], undefined);
+    assert.equal(r2.top, 338);
+    const r3 = placeFloating(rect(100, 600, 100, 30), panel, { ...o, side: 'top' }); // room above 600 - 16 = 584
+    assert.equal(props['max-height'], undefined);
+    assert.equal(r3.top, 292); // 600 - 8 - 300
+    const r4 = placeFloating(rect(100, 200, 100, 30), panel, { ...o, side: 'top' }); // room above 184 → capped 184
+    assert.equal(props['max-height'], '184px');
+    assert.equal(r4.top, 8); // 200 - 8 - 184
+  } finally {
+    if (prev === undefined) delete globalThis.window; else globalThis.window = prev;
+  }
 });

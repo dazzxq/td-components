@@ -1834,7 +1834,7 @@ nhóm); `$value`: `['owner' => ['dashboard.view', …]]`. Luật khoá, trần c
 `td_color_picker($name, $opts)` in ô của [Color picker](../components/color-picker.md) (hợp đồng `color-picker@1`): mặc định
 **native** (`div.td-color` + ô chữ `#RRGGBB`, chạy không JS), `'element' => true` / `ssr_elements` → host
 `<td-color-picker data-td-ssr="color-picker@1">` nhận **tại chỗ** khi nạp module. Option, luật `value` / `presets`
-(giữ / bỏ giá trị lỗi, giới hạn 48 / 192 / 12 288) và `attrs` giữ chỗ: xem
+(giữ / bỏ giá trị lỗi, giới hạn 48 / 192 / 12 288) và `attrs` giữ chỗ (và `placement` = `'top'` | `'bottom'`, 0.131.0: phía popup, chỉ chế độ element): xem
 [Không JS (SSR)](../components/color-picker.md#không-js-ssr) và [Phía server](../components/color-picker.md#phía-server-bắt-buộc).
 
 `td_color_value(mixed $v): ?string` — **gọi khi nhận POST, trước khi kiểm / lưu**: `#rgb` / `#rrggbb` → `#rrggbb` chữ thường,

@@ -275,6 +275,16 @@
 		outline: none;
 	}
 
+	/* v0.131.0 placement="top|bottom": the popup may be capped (CSSOM max-height) → scroll inside, never squash */
+	.td-color-panel[data-placement-forced] {
+		overflow-y: auto;
+		overscroll-behavior: contain;
+	}
+
+	.td-color-panel[data-placement-forced] > * {
+		flex-shrink: 0;
+	}
+
 	.td-color-panel *,
 	.td-color-panel *::before {
 		box-sizing: border-box;

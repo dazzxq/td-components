@@ -176,9 +176,12 @@ export function watchReference(el, onChange) {
  *   edges); both clamped into the viewport with an 8 px margin when there is room for it.
  * @param {Element|DOMRect} trigger element or its rect
  * @param {HTMLElement} panel position: fixed element
+ * - v0.131.0: `force: true` keeps the side `opts.side` (default bottom) whatever the room; `maxHeight: true` caps the PANEL
+ *   itself (CSSOM `max-height`) to that side's room when its natural height is larger (removed otherwise).
  * @param {{ side?: 'bottom'|'top', gap?: number, margin?: number, width?: 'match'|'auto',
- *           align?: 'start'|'center'|'end', list?: HTMLElement|null, listMax?: number }} [opts]
- * @returns {{ side: 'bottom'|'top', top: number, left: number }}
+ *           align?: 'start'|'center'|'end', list?: HTMLElement|null, listMax?: number, force?: boolean,
+ *           maxHeight?: boolean }} [opts]
+ * @returns {{ side: 'bottom'|'top', top: number, left: number, room: number }}
  */
 export function placeFloating(trigger, panel, opts = {}) {
   const rect = typeof trigger.getBoundingClientRect === 'function' ? trigger.getBoundingClientRect() : trigger;
@@ -211,6 +214,7 @@ export function placeFloating(trigger, panel, opts = {}) {
   const left = Math.max(box.left + margin, Math.min(wantLeft, box.right - width - margin));
   s.setProperty('left', `${left}px`);
 
+  if (opts.maxHeight) s.removeProperty('max-height'); // measure the natural height
   const naturalH = panel.offsetHeight;
   const chromeH = list ? naturalH - list.offsetHeight : 0;
   const below = box.bottom - rect.bottom - gap - MARGIN;
@@ -219,8 +223,9 @@ export function placeFloating(trigger, panel, opts = {}) {
   const first = preferTop ? above : below;
   const second = preferTop ? below : above;
   const onFirst = naturalH <= first || first >= second;
-  const side = onFirst === preferTop ? 'top' : 'bottom';
+  const side = opts.force ? (preferTop ? 'top' : 'bottom') : (onFirst === preferTop ? 'top' : 'bottom');
   const space = Math.max(0, side === 'bottom' ? below : above);
+  if (opts.maxHeight && naturalH > space) s.setProperty('max-height', `${space}px`);
 
   if (naturalH > space && list) {
     list.style.setProperty('max-height', `${Math.max(0, space - chromeH)}px`);
@@ -228,7 +233,7 @@ export function placeFloating(trigger, panel, opts = {}) {
   const h = panel.offsetHeight;
   const top = side === 'bottom' ? rect.bottom + gap : rect.top - gap - h;
   s.setProperty('top', `${top}px`);
-  return { side, top, left };
+  return { side, top, left, room: space };
 }
 
 const rectOf = (r) => (r && typeof r.getBoundingClientRect === 'function' ? r.getBoundingClientRect() : r);

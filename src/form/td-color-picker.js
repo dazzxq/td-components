@@ -16,6 +16,8 @@ import {
 const SSR_ONLY = ['name', 'value', 'required', 'pattern', 'title'];
 /** The no-JS pattern printed by php/td.php (QĐ 1: only `#RRGGBB` without JS — the server normalises). */
 export const SSR_PATTERN = '#[0-9a-fA-F]{6}';
+/** Forced `placement`: less room than this on that side → fall back to `auto` (a smaller scroller is unusable). */
+const FORCED_FLOOR = 160;
 const FALSY = new Set(['false', '0', 'off']);
 /** Fixed attributes of the text input (render() + php/td.php). `autocapitalize="none"` (never "off": Firefox). */
 const INPUT_ATTRS = [['inputmode', 'text'], ['autocomplete', 'off'], ['autocapitalize', 'none'], ['autocorrect', 'off'],
@@ -65,6 +67,9 @@ let panelSeq = 0;
  *   default: 16 colours (`TdColorPicker.defaultPresets`); `presets=""` → none. `custom="false"` → presets only (text
  *   read-only, no area / hue / eyedropper). `contrast` → white / black text samples + WCAG ratio. `eyedropper="false"`
  *   hides the EyeDropper button (shown only where `window.EyeDropper` exists).
+ * - `placement="auto|bottom|top"` (v0.131.0): `auto` (default) flips to the side with more room; `bottom` / `top` keep
+ *   the popup on that side (no flip, never over the field): too little room → the popup is capped to it and scrolls
+ *   inside; under 160 px of room it falls back to `auto`.
  * - SSR (ADR 0012, contract `color-picker@1`): php/td.php td_color_picker() prints the same tree with a plain text
  *   input (`pattern="#[0-9a-fA-F]{6}"`, works without JS); the element adopts it IN PLACE, then wraps the swatch in
  *   the button and adds the clear button.
@@ -93,6 +98,7 @@ let panelSeq = 0;
  * @attr {boolean} required / disabled / readonly / contrast
  * @attr {string} custom - "false" → presets only
  * @attr {string} eyedropper - "false" → no EyeDropper button
+ * @attr {string} placement - auto (default) | bottom | top: the side of the popup
  * @fires input - detail: { value }
  * @fires change - detail: { value }
  */
@@ -143,7 +149,7 @@ export class TdColorPicker extends TdFormElement {
 
   static get observedAttributes() {
     return [...super.observedAttributes, 'value', 'label', 'placeholder', 'presets', 'readonly', 'custom', 'contrast',
-      'eyedropper', 'error-text', 'aria-label'];
+      'eyedropper', 'placement', 'error-text', 'aria-label'];
   }
 
   static get booleanAttributes() { return [...super.booleanAttributes, 'readonly', 'contrast']; }
@@ -178,7 +184,10 @@ export class TdColorPicker extends TdFormElement {
       const t = /** @type {Node} */ (e.target);
       if (this._panel && !this.contains(t) && !this._panel.contains(t)) this.close({ focus: false });
     };
-    this._onReposition = () => {
+    this._onReposition = (e) => {
+      // v0.131.0: the popup's own scroll (a capped forced placement) never re-places it
+      const t = e && e.target;
+      if (this._panel && t && t.nodeType === 1 && this._panel.contains(/** @type {Node} */ (t))) return;
       if (this._posRaf) return;
       this._posRaf = requestAnimationFrame(() => {
         this._posRaf = 0;
@@ -227,6 +236,17 @@ export class TdColorPicker extends TdFormElement {
   get eyedropper() { return !FALSY.has(String(this.getAttribute('eyedropper') ?? '').trim().toLowerCase()); }
 
   set eyedropper(v) { if (v === false || FALSY.has(String(v).toLowerCase())) this.setAttribute('eyedropper', 'false'); else this.removeAttribute('eyedropper'); }
+
+  /** @returns {'auto'|'bottom'|'top'} the popup side (`auto` when missing / unknown) */
+  get placement() {
+    const v = String(this.getAttribute('placement') ?? '').trim().toLowerCase();
+    return v === 'bottom' || v === 'top' ? v : 'auto';
+  }
+
+  set placement(v) {
+    const s = String(v ?? '').trim().toLowerCase();
+    if (s === 'bottom' || s === 'top') this.setAttribute('placement', s); else this.removeAttribute('placement');
+  }
 
   /** @returns {Array<{ value: string, label: string }>} the presets in use (resolved) */
   get presets() { return this._presetItems().map((p) => ({ value: p.hex, label: p.label })); }
@@ -531,6 +551,7 @@ export class TdColorPicker extends TdFormElement {
       }
       case 'readonly': case 'custom': this._syncDisabled(); this._paint(); if (this._panel) this._rebuildPanel(); return;
       case 'presets': this._warned.delete('presets'); if (this._panel) this._rebuildPanel(); return;
+      case 'placement': if (this._panel) this._placePanel(); return;
       case 'contrast': case 'eyedropper': if (this._panel) this._rebuildPanel(); return;
       case 'required': this._paint(); this._syncForm(); if (this._panel) this._rebuildPanel(); return;
       case 'aria-label': this._applyName(); return;
@@ -734,6 +755,19 @@ export class TdColorPicker extends TdFormElement {
     // native events of the popup controls never reach the page
     panel.addEventListener('input', (e) => e.stopPropagation());
     panel.addEventListener('change', (e) => e.stopPropagation());
+    // v0.131.0: a capped popup (forced placement) scrolls inside — keep the focused control visible without ever
+    // scrolling the page (no scrollIntoView)
+    panel.addEventListener('focusin', (e) => {
+      if (!panel.hasAttribute('data-placement-forced') || !panel.style.getPropertyValue('max-height')) return;
+      const t = /** @type {Element} */ (e.target);
+      if (!t || t === panel || typeof t.getBoundingClientRect !== 'function') return;
+      const pr = panel.getBoundingClientRect();
+      const tr = t.getBoundingClientRect();
+      let dy = 0;
+      if (tr.bottom > pr.bottom) dy = tr.bottom - pr.bottom + 4;
+      else if (tr.top < pr.top) dy = tr.top - pr.top - 4;
+      if (dy) panel.scrollTo({ top: panel.scrollTop + dy, behavior: 'instant' });
+    });
     const area = panel.querySelector('.td-color-panel__area');
     const thumb = panel.querySelector('.td-color-panel__thumb');
     if (area && thumb) {
@@ -825,6 +859,23 @@ export class TdColorPicker extends TdFormElement {
     const trigger = this._trigger();
     if (!this._panel || !trigger) return;
     const panel = this._panel;
+    const want = this.placement;
+    if (want !== 'auto') {
+      // v0.131.0: forced side — never flips, never clamped over the field; a short room caps the popup (scrolls inside)
+      const box = viewportBox();
+      const r = trigger.getBoundingClientRect();
+      const room = want === 'bottom' ? box.bottom - r.bottom - 16 : r.top - box.top - 16; // gap 8 + margin 8
+      if (room >= FORCED_FLOOR) {
+        const st = panel.scrollTop; // the cap is removed to measure → the browser would reset the scroll position
+        placeFloating(trigger, panel, { width: 'auto', align: 'start', side: want, force: true, maxHeight: true });
+        if (st && panel.scrollTop !== st) panel.scrollTo({ top: st, behavior: 'instant' });
+        panel.setAttribute('data-placement', want);
+        panel.setAttribute('data-placement-forced', '');
+        return;
+      }
+    }
+    panel.removeAttribute('data-placement-forced');
+    panel.style.removeProperty('max-height');
     const { side, top } = placeFloating(trigger, panel, { width: 'auto', align: 'start' });
     panel.setAttribute('data-placement', side);
     // neither side has room (short landscape phone): keep the whole popup inside the viewport (it may cover the field)

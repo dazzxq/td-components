@@ -99,6 +99,12 @@ describe('php/td.php — td_color_value / td_color_picker (v0.48.0, contract col
       + '<div class="td-color"><label class="td-color__label" for="a">Màu nhấn</label><div class="td-color__box">' + SWATCH
       + `<input type="text" class="td-color__input" id="a" ${FIXED} name="accent" value="#1d4ed8" ${NOJS} disabled></div></div></td-color-picker>`);
     assert.equal(r.warns.length, 1, 'one warning for the dropped preset');
+    // v0.131.0: placement — printed only for top / bottom (case / spaces ignored), element mode only
+    const pl = (o) => one('td_color_picker', 'c', { id: 'p', ...o }).out;
+    assert.ok(pl({ element: true, placement: 'top' }).includes(' placement="top"'));
+    assert.ok(pl({ element: true, placement: ' Bottom ' }).includes(' placement="bottom"'));
+    for (const bad of ['auto', 'left', '', null, 5, true]) assert.ok(!pl({ element: true, placement: bad }).includes('placement'), String(bad));
+    assert.ok(!pl({ placement: 'top' }).includes('placement'), 'native mode ignores it');
     const e = one('td_color_picker', 'c', { element: true, presets: [], error: 'Lỗi', aria_label: 'Màu nền' });
     assert.equal(e.out, '<td-color-picker data-td-ssr="color-picker@1" id="td-c-1" name="c" presets="" error-text="Lỗi" aria-label="Màu nền">'
       + '<div class="td-color"><div class="td-color__box">' + SWATCH

@@ -4,8 +4,8 @@
  * dependency.
  * Docs: docs/guides/php-adapter.md.
  *
- *   require_once '/path/to/vendor/td-components/0.130.2/php/td.php';
- *   TdComponents\Td::configure('/assets/vendor/td-components/0.130.2', __DIR__ . '/public/assets/vendor/td-components/0.130.2');
+ *   require_once '/path/to/vendor/td-components/0.131.0/php/td.php';
+ *   TdComponents\Td::configure('/assets/vendor/td-components/0.131.0', __DIR__ . '/public/assets/vendor/td-components/0.131.0');
  *   echo td_stylesheet_tag($nonce), td_import_map_tag(['app' => '/assets/app.js'], $nonce);
  *   echo td_field('email', $email, ['label' => 'Email', 'type' => 'email', 'autocomplete' => 'email', 'required' => true]);
  *   echo td_button('Lưu', ['type' => 'submit', 'variant' => 'primary']);
@@ -8951,7 +8951,8 @@ namespace {
      * PLACE by `@dazzxq/td-components/color-picker`. `value` / `presets` go through td_color_value(): an unparsable value
      * is kept as is (escaped; the element reports badInput) + one E_USER_WARNING, a bad preset is dropped + one warning.
      * Options: label, aria_label, value, presets (list or a string of codes), required, disabled, readonly, custom
-     * (false = presets only), contrast, eyedropper (false = no button), placeholder, error, attrs (the input: allowlisted;
+     * (false = presets only), contrast, eyedropper (false = no button), placement ('top' | 'bottom', element mode only —
+     * the popup side, v0.131.0; anything else = the component's auto), placeholder, error, attrs (the input: allowlisted;
      * owned names + data-td-* reserved), class (wrapper / host), id (the INPUT id; element mode: host = {id}-host),
      * element. ALWAYS normalise the POSTed value with td_color_value().
      */
@@ -9021,6 +9022,7 @@ namespace {
             }
         }
         $flag = static fn (string $k): bool => array_key_exists($k, $o) && $o[$k] !== null && !$o[$k];
+        $placement = is_string($o['placement'] ?? null) ? strtolower(trim($o['placement'])) : null; // v0.131.0 (element mode)
         $errId = ($element ? $hostId : $cid) . '-error';
         $help = td__helper_opt($o); // v0.54.0
         $ownDesc = trim(($help !== null && $error === null ? ($element ? $hostId : $cid) . '-note ' : '') . ($error !== null ? $errId : ''));
@@ -9075,6 +9077,7 @@ namespace {
             'custom' => $flag('custom') ? 'false' : null,
             'contrast' => !empty($o['contrast']),
             'eyedropper' => $flag('eyedropper') ? 'false' : null,
+            'placement' => in_array($placement, ['top', 'bottom'], true) ? $placement : null,
             'required' => $required,
             'disabled' => $disabled,
             'readonly' => $readonly,
