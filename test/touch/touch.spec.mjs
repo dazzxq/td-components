@@ -1380,6 +1380,31 @@ async function chromiumSemantics(browser) {
       return last;
     }, [fn.toString(), arg]);
 
+    await it(tag, 'table header (v0.137.2): a real 44px sort box, the header no taller than its tallest content (≥ 44px box) + 2 × 2px, plain and sortable labels on one centre line', async () => {
+      await load(page);
+      const host = '#rsp-table-scroll';
+      await page.locator(host).scrollIntoViewIfNeeded();
+      const m = await page.evaluate((h) => {
+        const ths = [...document.querySelectorAll(`${h} .td-table__th`)];
+        const sortTh = ths.find((t) => t.querySelector('.td-table__sort'));
+        const plainTh = ths.find((t) => !t.querySelector('.td-table__sort, .td-table__select-all') && t.textContent.trim());
+        const mid = (th) => {
+          const w = document.createTreeWalker(th, NodeFilter.SHOW_TEXT, { acceptNode: (n) => (n.data.trim() ? 1 : 3) });
+          const r = document.createRange(); r.selectNodeContents(w.nextNode());
+          const b = r.getBoundingClientRect(); return (b.top + b.bottom) / 2;
+        };
+        const btn = sortTh.querySelector('.td-table__sort').getBoundingClientRect();
+        const textH = (th) => { const r = document.createRange(); r.selectNodeContents(th); const lines = new Set([...r.getClientRects()].map((b) => Math.round(b.top))).size; return lines * parseFloat(getComputedStyle(th).lineHeight); }; // line boxes, not glyph boxes
+        const tallest = Math.max(44, ...ths.filter((t) => !t.querySelector('.td-table__sort, .td-table__select-all')).map(textH));
+        return { tallest, plain: !!plainTh, btnH: btn.height, btnW: btn.width, thH: sortTh.getBoundingClientRect().height,
+          d: plainTh ? Math.abs(mid(sortTh) - mid(plainTh)) : 0 };
+      }, host);
+      expect(m.plain, 'no plain header in the fixture');
+      expect(m.btnH >= 44 && m.btnW >= 44, `sort box ${m.btnW} × ${m.btnH} (< 44)`);
+      expect(m.thH <= m.tallest + 2 * 2 + 1 + 0.5, `header ${m.thH}px tall (want ≤ ${m.tallest} + 2 × 2px + border: the tallest content, not 44px + the full padding)`);
+      expect(m.d <= 1, `plain / sortable label centres ${m.d}px apart`);
+    });
+
     await it(tag, 'table: a sideways swipe starting on a sort header scrolls, never sorts', async () => {
       await load(page);
       const scroller = '#rsp-table-scroll .td-table__scroll';

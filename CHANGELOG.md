@@ -2,6 +2,16 @@
 
 All notable changes to **td-components** are documented here.
 
+## 0.137.2
+
+### Fixed
+- `td-table` header on touch (`pointer: coarse`): the row is no longer much taller than with a mouse (65px → 45px in the
+  consumer repro). The real 44px sort box now fills the header instead of stacking on the full padding: under a coarse
+  pointer the th padding-block is `max(2px, var(--td-table-head-py) - 10px)` (still follows the public token) and every
+  header label is centred (plain, sortable, select-all). The sort control stays a REAL 44 × 44 box (no `::before` hit
+  area, kit touch rule). Mouse layout unchanged (bottom line, 0.137.1); card layout unchanged. Wrapped labels grow the row
+  as before. Touch-lane check `table header (v0.137.2)`. (aetv-garagesale; option chosen by a Codex think-about debate)
+
 ## 0.137.1
 
 ### Fixed

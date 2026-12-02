@@ -8108,6 +8108,17 @@
 		background: var(--td-table-head-sticky-bg);
 	}
 
+	/* v0.137.2 (aetv-garagesale; Codex think-about, option C): coarse pointer — the real 44px sort box (end of file) fills the
+	   header instead of stacking on the full padding: th padding derived from the public token (minus the 10px the taller
+	   box adds each side, floor 2px), every label centred (plain, sortable, select-all). Header ≈ 48px instead of 65px;
+	   desktop keeps the bottom line (v0.137.1). Before the card rules: card mode keeps its own th resets / centred chips. */
+	@media (pointer: coarse) {
+		.td-table__th {
+			padding-block: max(2px, calc(var(--td-table-head-py) - 10px));
+			vertical-align: middle;
+		}
+	}
+
 	/*
 	 * v0.123.0 (plan v0.123.0-table-sticky-column): pinned LAST column (column option `sticky: 'end'`). th / td / skeleton
 	 * cell of that column carry .td-table__sticky-end, the root .td-table--sticky-end. The body cell paints, bottom to top:
@@ -8193,6 +8204,13 @@
 		border-radius: var(--td-radius-sm);
 		transition: color var(--td-dur-fast) var(--td-ease), background var(--td-dur-fast) var(--td-ease);
 		appearance: none;
+	}
+
+	/* v0.137.2: coarse pointer — the label centred in the 44px box (th centred too, see the sticky header block) */
+	@media (pointer: coarse) {
+		.td-table__sort {
+			align-items: center;
+		}
 	}
 
 	@media (hover: hover) and (pointer: fine) {
