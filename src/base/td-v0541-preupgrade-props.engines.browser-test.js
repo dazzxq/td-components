@@ -170,6 +170,27 @@ const CASES = [
   // v0.122.0: callback properties (prototype accessors from utils/safe-call.js defineCallbackProps)
   { tag: 'td-input-field', attrs: { label: 'Gọi' }, props: () => ({ onInput: fn(), onChange: fn() }) },
   { tag: 'td-slider', attrs: { 'aria-label': 'Gọi' }, props: () => ({ onInput: fn(), onChange: fn() }) },
+  // v0.137.0: range mode (two thumbs) + the format hook, assigned before the upgrade
+  {
+    tag: 'td-slider', attrs: { 'aria-label': 'Giá' },
+    props: () => ({
+      range: true, start: '20', end: '70', startName: 'price_min', endName: 'price_max',
+      format: (v) => `${v} đ`,
+    }),
+    check(el) {
+      expect(el.getAttribute('start')).to.equal('20');
+      expect(el.getAttribute('end')).to.equal('70');
+      expect(el.getValue()).to.deep.equal({ start: 20, end: 70 });
+      const [a, b] = el.querySelectorAll('.td-slider__input');
+      expect(a.getAttribute('aria-valuetext')).to.equal('20 đ');
+      expect(b.getAttribute('aria-valuetext')).to.equal('70 đ');
+      const form = document.createElement('form');
+      el.before(form);
+      form.append(el);
+      const fd = new FormData(form);
+      expect([fd.get('price_min'), fd.get('price_max')]).to.deep.equal(['20', '70']);
+    },
+  },
   { tag: 'td-toggle', attrs: { label: 'Gọi' }, props: () => ({ onChange: fn() }) },
   { tag: 'td-checkbox', attrs: { label: 'Gọi' }, props: () => ({ onChange: fn() }) },
   { tag: 'td-choice-group', attrs: { label: 'Gọi' }, props: () => ({ onChange: fn() }) },

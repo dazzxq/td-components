@@ -11,6 +11,8 @@ const TABLE = {
   '.td-cropper__stage': 'none',
   // slider: the native range keeps tap-to-set + thumb drag; a vertical swipe starting on it does not scroll the page
   '.td-slider__input': 'none',
+  // v0.137.0 range slider: the track itself is the pointer target (nearest thumb jumps + follows), same trade-off
+  '.td-slider--range .td-slider__control': 'none',
   // sortable: ONLY the handles (the item body scrolls normally)
   '.td-sortable__handle, td-sortable button[data-td-sort-handle], td-repeater button[data-td-sort-handle]': 'none',
   // lightbox: the stage owns pinch / pan / swipe; the side columns own the swipe too

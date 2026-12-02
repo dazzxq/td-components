@@ -432,7 +432,8 @@ Hook: `columns[].render`, `onSort`, `onPageChange`, `update({…})`, `onRowActio
 
 | Property | Chữ ký | Khi nào gọi |
 |---|---|---|
-| `onInput` / `onChange` | `(value: number) => void` (0.122.0) | Ngay **trước** event `input` / `change` cùng tên; chi tiết ở [slider.md](../components/slider.md#đọc-ghi-giá-trị-và-nghe-sự-kiện) |
+| `onInput` / `onChange` | `(value: number) => void` (0.122.0); `range`: `({ start, end, thumb }) => void` (0.137.0) | Ngay **trước** event `input` / `change` cùng tên; chi tiết ở [slider.md](../components/slider.md#đọc-ghi-giá-trị-và-nghe-sự-kiện) |
+| `format` | `(value: number) => string` (0.137.0) | Mỗi chữ hiện giá trị: `aria-valuetext` của từng núm, `show-label`, nhãn min/max, nhãn vạch. Ném lỗi / không phải chuỗi / `''` → chữ mặc định + một `console.error`. Công thức VND: [slider.md › Hai đầu](../components/slider.md#hai-đầu-range-khoảng-giá) |
 
 ---
 

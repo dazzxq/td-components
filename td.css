@@ -3643,6 +3643,54 @@
 		color: var(--td-color-text-muted);
 	}
 
+	/*
+	 * v0.137.0 range mode (plan v0.137.0-slider-range): two native ranges stacked over the control. Only their native
+	 * thumbs take the pointer (a thumb drag stays native); the track is the component's own pointer target (nearest
+	 * thumb jumps + follows) → touch-action none on the control, like the single range input.
+	 * Host custom properties: --td-slider-pct-start / --td-slider-pct-end (0…1, CSSOM).
+	 */
+	.td-slider--range .td-slider__control {
+		touch-action: none;
+	}
+
+	.td-slider--range .td-slider__input {
+		pointer-events: none;
+	}
+
+	.td-slider--range .td-slider__input::-webkit-slider-thumb {
+		pointer-events: auto;
+	}
+
+	.td-slider--range .td-slider__input::-moz-range-thumb {
+		pointer-events: auto;
+	}
+
+	/* the thumb on top when they overlap: the start near max (so it can still be pulled left), else the end */
+	.td-slider--range[data-top="start"] .td-slider__input--start {
+		z-index: 3;
+	}
+
+	.td-slider--range .td-slider__fill {
+		left: calc(var(--td-slider-thumb) / 2 + var(--td-slider-pct-start, 0) * (100% - var(--td-slider-thumb)));
+		width: calc((var(--td-slider-pct-end, 1) - var(--td-slider-pct-start, 0)) * (100% - var(--td-slider-thumb)));
+		border-radius: 0;
+	}
+
+	.td-slider__thumb--start {
+		left: calc(var(--td-slider-pct-start, 0) * (100% - var(--td-slider-thumb)));
+	}
+
+	.td-slider__thumb--end {
+		left: calc(var(--td-slider-pct-end, 1) * (100% - var(--td-slider-thumb)));
+	}
+
+	/* focus ring only on the focused thumb (the shared rule above reaches both thumbs through ~) */
+	.td-slider__input--start:focus-visible ~ .td-slider__thumb--end,
+	.td-slider__input--end:focus-visible ~ .td-slider__thumb--start {
+		outline: none;
+		box-shadow: var(--td-shadow-2);
+	}
+
 	.td-slider__range {
 		display: flex;
 		justify-content: space-between;
@@ -3702,6 +3750,12 @@
 
 		.td-slider__input:focus-visible ~ .td-slider__thumb {
 			outline: 2px solid CanvasText;
+		}
+
+		.td-slider__input--start:focus-visible ~ .td-slider__thumb--end,
+		.td-slider__input--end:focus-visible ~ .td-slider__thumb--start {
+			outline: none;
+			box-shadow: none;
 		}
 	}
 }

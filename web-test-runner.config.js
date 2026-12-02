@@ -37,6 +37,8 @@ const POINTER_FILES = ['src/display/td-v031-sortable.engines.browser-test.js', '
   'src/display/td-v037-table-selection.engines.browser-test.js',
   // v0.43.0: real mouse drags on the td-media-gallery handles
   'src/form/td-v043-media-gallery-sort.engines.browser-test.js',
+  // v0.137.0: real mouse drags on the two thumbs + the track of the range slider
+  'src/form/td-v1370-slider-range.engines.browser-test.js',
   // real :hover — headless Firefox only updates :hover for the focused page, so it cannot share a browser with other files
   'src/styles/td-v036-solid-colours.engines.browser-test.js',
   'src/feedback/td-v036-toast-placement.engines.browser-test.js',

@@ -73,6 +73,7 @@ trạng thái ở mọi compound và coi luật có tổ tiên là phủ control
 |---|---|---|
 | `.td-cropper__stage` | `none` | kéo / pinch khung cắt trực tiếp, và (kiểu `pan`, 0.73.0) kéo / pinch ảnh dưới khung cố định (WCAG 2.5.7 "essential"; bàn phím thay thế) |
 | `.td-slider__input` | `none` | range native: chạm để chọn + kéo thumb. Vuốt dọc bắt đầu trên slider **không** cuộn trang |
+| `.td-slider--range .td-slider__control` (0.137.0) | `none` | slider hai đầu: hai range native chỉ nhận chạm ở núm, rãnh do component xử lý (núm gần nhất nhảy tới + theo ngón). Cùng đánh đổi với `.td-slider__input` |
 | `.td-sortable__handle`, `td-sortable button[data-td-sort-handle]`, `td-repeater button[data-td-sort-handle]` | `none` | chỉ tay nắm; thân item cuộn bình thường |
 | `.td-lightbox__stage`, `.td-lightbox__nav > .td-lightbox__btn` | `none` | pinch / pan / vuốt bằng Pointer Events |
 | `.td-lightbox[data-nav="rail"] .td-lightbox__rail > .td-lightbox__btn` | `manipulation` | nút thanh đáy (v0.36.0) |

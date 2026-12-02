@@ -754,6 +754,18 @@
         ".td-slider__fill"
       ],
       "settle": 400
+    },
+    {
+      "state": "range",
+      "markup": "<td-slider range start=\"20\" end=\"70\"></td-slider>",
+      "selectors": [
+        ".td-slider__control",
+        ".td-slider__fill",
+        ".td-slider__thumb--start",
+        ".td-slider__thumb--end",
+        ".td-slider__input--end"
+      ],
+      "settle": 300
     }
   ],
   "td-input-field": [

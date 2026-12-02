@@ -2,6 +2,19 @@
 
 All notable changes to **td-components** are documented here.
 
+## 0.137.0
+
+### Added
+- `td-slider` `range`: two thumbs (start / end) — `start` / `end` (default min / max), thumbs cannot
+  cross (pushing one into the other stops it), the fill between them; clicking the track moves the nearest thumb (and
+  drags it). Each thumb is a native range (keyboard native) named "Từ" / "Đến" (`TdSlider.labels`), with
+  `aria-valuemin` / `aria-valuemax` following the other thumb. Form: TWO entries — `start-name` / `end-name`
+  (fallback `{name}[start]` / `{name}[end]`); reset / restore both; `TdSlider.messages.rangeOrder`.
+  `getValue()` → `{ start, end }`, `setValue({ start, end })`; `input` / `change` / `onInput` / `onChange` get
+  `{ start, end, thumb }`. Single mode unchanged. (aetv-garagesale price filter)
+- `td-slider` `format` hook `(value) => string` for every value text (aria-valuetext, show-label, step labels, marks);
+  docs recipe for VND (`Intl.NumberFormat('vi-VN', { style: 'currency', currency: 'VND' })`).
+
 ## 0.136.0
 
 ### Added
