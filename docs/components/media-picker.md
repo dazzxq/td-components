@@ -200,6 +200,44 @@ mặc định giữ nguyên từng byte):
 TdMediaPicker.configureDefaults({ cardMeta: 'relative', nameLines: 2 });
 ```
 
+### Badge và dòng thông tin do site quyết — `badges` / `detailFacts` (0.132.0)
+
+Khung picker cố định; site chọn **badge nào** và **dòng thông tin nào** được hiện, bằng hai hook đồng bộ chỉ trả dữ liệu
+(cả `open()` lẫn `configureDefaults()`; `open()` **thay** hook của defaults, không ghép). Không truyền hook → giữ nguyên
+từng byte như cũ. Dữ liệu riêng cho hook đi qua `asset.extra` (xem [Hợp đồng adapter](#hợp-đồng-adapter)).
+
+- `badges(asset, { defaults, place })` → mảng badge hoặc `undefined`. `place` = `'card'` (thẻ lưới) | `'detail'` (panel chi
+  tiết). `defaults` = badge của asset đã chuẩn hoá (bản sao; `[]` khi không có). `undefined` → `defaults`; `[]` → không có
+  hàng badge. Mỗi phần tử chuẩn hoá như badge của adapter (`key`, `label` bắt buộc, `tone` lạ → `neutral`; phần tử thiếu
+  `label` bị bỏ im lặng). Chip "Đã có trong thư viện", nhãn trạng thái, lý do khoá kích thước, dấu video **không** phải
+  badge: luôn hiện như cũ.
+- `detailFacts(asset, { defaults, formatSize, formatDate, now })` → mảng `{ key, label, value }` hoặc `undefined`.
+  `defaults` = các dòng có sẵn theo thứ tự `size`, `dimensions`, `type`, `date`, `uploadedBy`, `status` (chỉ dòng có giá trị),
+  `label` đã lấy từ nhãn `meta.*` (không kèm dấu `:` — kit tự thêm `:` sau mọi nhãn), `value` là chuỗi đã định dạng.
+  `key` chuỗi khác rỗng, `label` chuỗi, `value` chuỗi hoặc số hữu hạn; `value` rỗng → dòng bị bỏ. Vẽ bằng `textContent`
+  trong đúng `<dl class="td-media-picker__facts">` cũ. `formatSize(bytes)` / `formatDate(iso)` = cách kit định dạng; `now` =
+  `Date.now()` lúc vẽ.
+- Hai hook **đồng bộ**, chỉ dữ liệu (không trả Node). Hook ném lỗi, trả thứ không phải mảng (ngoài `undefined`), trả
+  Promise / thenable, trùng `key` (badge: key khác rỗng), quá giới hạn (badge: > 10; dòng: > 20, `label` / `value` > 500 code
+  point; dòng sai hình dạng) → kit vẽ `defaults` và `console.error` **một lần mỗi hook mỗi lần mở**.
+- Badge của thẻ được tính lại mỗi lần vẽ thẻ (cả khi asset đổi) — giữ hook nhẹ, không gọi mạng.
+
+```js
+TdMediaPicker.configureDefaults({
+  adapter,
+  // ẩn badge "nháp" ở lưới, vẫn hiện trong chi tiết
+  badges: (asset, { defaults, place }) => (place === 'card' ? defaults.filter((b) => b.key !== 'draft') : undefined),
+  // bỏ dòng "Bởi", thêm "Người đăng" + một dòng riêng lấy từ extra
+  detailFacts: (asset, { defaults }) => {
+    const rows = defaults.filter((r) => r.key !== 'uploadedBy');
+    if (asset.extra?.uploader) rows.push({ key: 'uploader', label: 'Người đăng', value: asset.extra.uploader });
+    if (asset.extra?.views !== undefined) rows.push({ key: 'views', label: 'Lượt xem', value: asset.extra.views });
+    return rows;
+  },
+});
+// adapter trả thêm: { id, kind, …, extra: { uploader: 'Lan', views: 120 } }
+```
+
 ### Thumbnail tải có nhịp — `thumbLoader` (0.111.0)
 
 CDN ảnh của các site có luật WAF đếm cả cache HIT. Lưới 60 ảnh cuộn nhanh là vượt luật, CDN chặn 10s và ảnh hiện icon
@@ -233,7 +271,7 @@ số cột, tự cập nhật khi đổi bề rộng.
 
 Từ trên xuống: **xem trước vuông 1:1** (`contain`; video = poster, không nhúng player; file = icon + tên) → "TÊN FILE" →
 **form `assetFields` luôn mở inline** (khi `editMetadata` được phép; không thì field hiện dạng chữ) → các dòng info
-("Kích thước", "Độ phân giải", "Loại", "Tải lên", "Bởi") → **hàng nút**: ba nút **chỉ icon** ở đầu hàng, "Lưu" (có chữ) ở cuối hàng (0.110.0), mỗi nút chỉ hiện khi được phép:
+("Kích thước", "Độ phân giải", "Loại", "Tải lên", "Bởi"; 0.132.0: site đổi được bằng [`detailFacts`](#badge-và-dòng-thông-tin-do-site-quyết--badges--detailfacts-01320)) → **hàng nút**: ba nút **chỉ icon** ở đầu hàng, "Lưu" (có chữ) ở cuối hàng (0.110.0), mỗi nút chỉ hiện khi được phép:
 
 | # | Nút | Hiện khi |
 |---|---|---|
@@ -325,6 +363,8 @@ interface MediaAsset {
   metadata: Record<string, unknown>;      // giá trị đầu của form assetFields (theo key)
   badges?: { key: string; label: string; tone?: 'neutral' | 'info' | 'success' | 'warning' | 'danger' }[];
   capabilities?: Partial<MediaCapabilities>;      // chỉ được THU HẸP cờ top-level
+  extra?: Record<string, string | number | boolean>; // 0.132: dữ liệu riêng của site, phẳng, ≤ 50 key — kit không
+                                                  // hiện, không đọc; chỉ chuyển cho hook badges / detailFacts
 }
 
 interface MediaPage {
@@ -467,6 +507,8 @@ TdMediaPicker.configureDefaults({
   thumbLoader: { wafBudget: { limit: 2000 } }, // 0.111: luật WAF của CDN ảnh; false = tắt
   onThumbGate: (info) => {},      // 0.111: CDN đang chặn; trả false = không hiện toast
   beforeApply: async (selection, { signal }) => true, // 0.117: cổng kiểm trước khi "Chèn" kết thúc
+  badges: (asset, { defaults, place }) => undefined,  // 0.132: badge do site quyết
+  detailFacts: (asset, { defaults }) => undefined,    // 0.132: dòng thông tin chi tiết do site quyết
 });
 TdMediaPicker.defaults;           // bản sao nông của object đã cấu hình
 ```
@@ -513,6 +555,8 @@ const outcome = await TdMediaPicker.open({
 | `pagination` | `'cursor'` \| `'pages'` | `'cursor'` | 0.33 — [Phân trang](#phân-trang--hai-chế-độ) |
 | `columns` | `'auto'` \| `'fixed'` | `'auto'` | 0.106.0 — [Lưới đủ hàng](#lưới-đủ-hàng--columns-fixed-01060). Giá trị lạ → `'auto'` + một cảnh báo |
 | `cardMeta` | `'absolute'` \| `'relative'` \| `(asset, ctx) => string` | `'absolute'` | 0.118.0: dòng meta của thẻ — [Thẻ gọn](#thẻ-gọn--cardmeta--namelines-01180). Giá trị lạ → `'absolute'` + một cảnh báo |
+| `badges` | `(asset, { defaults, place }) => Badge[] \| undefined` | — | 0.132.0: badge của thẻ / chi tiết do site quyết — [Badge và dòng thông tin](#badge-và-dòng-thông-tin-do-site-quyết--badges--detailfacts-01320). Không phải hàm = bỏ qua |
+| `detailFacts` | `(asset, { defaults, formatSize, formatDate, now }) => { key, label, value }[] \| undefined` | — | 0.132.0: các dòng thông tin trong panel chi tiết — cùng mục trên. Không phải hàm = bỏ qua |
 | `nameLines` | `1` \| `2` \| `3` | `1` | 0.118.0: tên thẻ tối đa N dòng (mặc định 1 dòng + dấu …). Giá trị lạ → `1` + một cảnh báo |
 | `upload` | `{ accept?, maxSize?, multiple? = true, acceptLabel?, imageResize? }` | — | Chuyển cho `td-dropzone` ([dropzone](dropzone.md)). `acceptLabel` (0.33) chỉ là **chữ** trên badge / mô tả tab URL, không phải bộ lọc; thiếu thì suy từ `accept`. `imageResize` (0.90.0): policy tối ưu ảnh trước khi upload — xem [Tối ưu ảnh trước khi upload](#tối-ưu-ảnh-trước-khi-upload--uploadimageresize-0900). **Object `upload` của `open()` thay nguyên object `upload` của defaults** (không merge từng key) |
 | `initialCollection` | `{ id: string, label: string }` \| `null` | `null` | 0.66.0: mở **thẳng vào** bộ sưu tập này (breadcrumb + `collectionId` ngay từ request đầu). `capabilities: { collections: false }` của site thắng: khi đó `initialCollection` bị bỏ qua và phiên chạy như phiên thường. `id` ≤ 512 ký tự, `label` cắt còn 200 code point; sai hình dạng → `TypeError`; `null` = không có. **Không** lấy từ defaults. Focus vẫn ở ô tìm. Xem [Bộ sưu tập](#bộ-sưu-tập-0660) |
@@ -1385,6 +1429,7 @@ kèm **một** `console.warn` chỉ có số lượng (không có dữ liệu th
 | Mục mỗi trang `list()` | `min(limit của request, 100)` (`pageSize` tối đa 100) |
 | Chuỗi hiển thị của asset: `name`, `mimeType`, `uploadedByLabel`, `defaultAltText`, nhãn badge | 500 code point (cắt) |
 | `badges` mỗi asset | 10 |
+| `extra` (0.132) | 50 key (duyệt tối đa 200), giá trị chuỗi (500 code point, cắt) / số hữu hạn / boolean; khác → bỏ im lặng, không cảnh báo |
 | Facet (`facets()`) | 20 |
 | Option mỗi facet / mỗi field (kể cả kết quả `loadOptions`) | 200; nhãn option 500 code point |
 | Field descriptor (`assetFields`, `uploadFields`) | 50; `label` / `helpText` 500 code point |

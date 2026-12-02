@@ -898,7 +898,7 @@ describe('payload bounds (review SEC-3)', () => {
 
   it('LIMITS are the documented numbers', () => {
     assert.deepEqual({ ...LIMITS }, { pageItems: 100, text: 500, badges: 10, facets: 20, options: 200, fields: 50,
-      collections: 20 });
+      collections: 20, extraKeys: 50, facts: 20 });
   });
 
   it('page items capped at min(limit, 100), one warning without raw data', () => {

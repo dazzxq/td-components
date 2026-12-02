@@ -2,6 +2,15 @@
 
 All notable changes to **td-components** are documented here.
 
+## 0.132.0
+
+### Thêm
+- td-media-picker: hai hook đồng bộ, chỉ trả dữ liệu, để site quyết badge và dòng thông tin (khung picker giữ nguyên):
+  - `badges(asset, { defaults, place })`: badge của thẻ lưới (`place: 'card'`) và panel chi tiết (`'detail'`). `undefined` → badge của asset, `[]` → không có badge. Chip "Đã có trong thư viện", nhãn trạng thái, lý do khoá kích thước, dấu video không đổi.
+  - `detailFacts(asset, { defaults, formatSize, formatDate, now })`: các dòng thông tin của panel chi tiết (`defaults` = các dòng có sẵn `size` / `dimensions` / `type` / `date` / `uploadedBy` / `status`). Tối đa 20 dòng, nhãn / giá trị 500 code point, vẽ bằng `textContent`.
+  - Hook ném lỗi, trả Promise, trả thứ không phải mảng, trùng `key` hoặc quá giới hạn → kit vẽ mặc định + `console.error` một lần mỗi hook mỗi lần mở. Nhận ở `configureDefaults()` và `open()` (`open()` thay, không ghép). Không dùng hook thì DOM như cũ.
+- `MediaAsset.extra`: object phẳng của site (≤ 50 key, giá trị chuỗi / số / boolean), kit sao chép, đóng băng và chỉ chuyển cho hook. Docs: [media-picker.md › Badge và dòng thông tin](docs/components/media-picker.md#badge-và-dòng-thông-tin-do-site-quyết--badges--detailfacts-01320).
+
 ## 0.131.0
 
 ### Thêm

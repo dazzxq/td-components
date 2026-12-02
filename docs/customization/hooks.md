@@ -348,6 +348,8 @@ Mọi `signal` bị abort khi request bị thay (latest-wins) hoặc picker đó
 
 **Cổng trước khi chèn (0.117.0)** — `beforeApply(selection, { signal })` và `selection.minSize`: hành vi từng nhánh (`false`, ném `{ userMessage }`, lỗi khác, abort) ở [media-picker.md › beforeApply](../components/media-picker.md#cổng-trước-khi-chèn--beforeapply-01170) / [› minSize](../components/media-picker.md#kích-thước-tối-thiểu--selectionminsize-01170). Server luôn kiểm lại.
 
+**Badge và dòng thông tin (0.132.0)** — `badges(asset, { defaults, place })` và `detailFacts(asset, { defaults, formatSize, formatDate, now })`: hook đồng bộ chỉ trả dữ liệu, site chọn badge của thẻ / chi tiết và các dòng thông tin của panel chi tiết; dữ liệu riêng qua `MediaAsset.extra`. Luật và ví dụ ở [media-picker.md › Badge và dòng thông tin](../components/media-picker.md#badge-và-dòng-thông-tin-do-site-quyết--badges--detailfacts-01320).
+
 **Option theo lần mở** — `TdMediaPicker.open(options)` / `<td-media-picker>.options`: bảng đủ ở
 [media-picker.md › Mở picker](../components/media-picker.md#mở-picker--tdmediapickeropenoptions). `messages`: chuỗi hoặc
 `(params) => string` (ném / không phải chuỗi → nhãn mặc định), luôn render bằng `textContent`.

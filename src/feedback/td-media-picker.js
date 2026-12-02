@@ -100,7 +100,7 @@ import {
   normalizeFields, normalizeError, canDo, buildListRequest, requestKey, LatestRequest, SelectionModel, InitialLoad,
   Debouncer, SessionCache, formatLabel, PageState, defaultTitle, normalizeDeleteResult, normalizeDownloadResult,
   normalizeCollections, autoPageSize, PAGE_SIZE_DEFAULT, minSizeReason, runBeforeApply, shortFileSize, relativeTime,
-  cropDerivativePayload, runCropDerivative, swapAssets,
+  cropDerivativePayload, runCropDerivative, swapAssets, resolveBadgesHook, resolveFactsHook,
 } from '../utils/media-picker-core.js';
 import { createFacetControl, FieldForm, FIELD_LABELS } from './media-picker-fields.js';
 import { openUploadDialog, UPLOAD_LABELS } from './media-picker-upload.js';
@@ -410,7 +410,7 @@ export class TdMediaPicker extends HTMLElement {
   /**
    * Module-level defaults (decision 6): REPLACES the whole default object on every call (one call in the site
    * bootstrap). Keys: adapter, capabilities, assetFields, uploadFields, messages, context, upload, pageSize,
-   * pagination, columns (v0.106.0), thumbLoader + onThumbGate (v0.111.0). An adapter without list() / get() → TypeError (previous defaults kept). v0.90.0: an invalid
+   * pagination, columns (v0.106.0), thumbLoader + onThumbGate (v0.111.0), badges + detailFacts (v0.132.0). An adapter without list() / get() → TypeError (previous defaults kept). v0.90.0: an invalid
    * `upload.imageResize` policy → TypeError too (previous defaults kept); a valid one is stored normalised.
    * @param {object} defaults
    */
@@ -746,6 +746,8 @@ export class TdMediaPicker extends HTMLElement {
       collection: null,
       collCards: null,
       collSnap: null,
+      /** v0.132.0: a refused `badges` / `detailFacts` hook answer was logged in this open (console.error once per hook) */
+      hookErr: { badges: false, detailFacts: false },
     };
     if (initialCollection) {
       // decision 10: open inside the collection; Back returns to the top level with `initialQuery` (no strip snapshot)
@@ -2523,7 +2525,8 @@ export class TdMediaPicker extends HTMLElement {
     mt.className = 'td-media-picker__meta';
     mt.textContent = meta;
     info.append(nm, mt);
-    if (asset.badges && asset.badges.length) info.appendChild(this._badges(asset));
+    const badges = this._assetBadges(asset, 'card');
+    if (badges.length) info.appendChild(this._badges(badges));
     if (reused) {
       const chip = document.createElement('span');
       chip.className = 'td-badge td-media-picker__reused';
@@ -2544,11 +2547,30 @@ export class TdMediaPicker extends HTMLElement {
     if (img && loader && item.isConnected) loader.scan(s.els.results); // a card painted in place (asset update, drop)
   }
 
-  /** @private td-badge row of an asset */
-  _badges(asset) {
+  /**
+   * @private v0.132.0: the badges to show for `place` — the asset's own, or the site's `badges` hook answer (a refused
+   * answer → the asset's own + console.error once per open)
+   * @param {any} asset @param {'card'|'detail'} place
+   */
+  _assetBadges(asset, place) {
+    const { badges, error } = resolveBadgesHook(this._s.opts.badges, asset, place);
+    if (error !== undefined) this._hookError('badges', error);
+    return badges;
+  }
+
+  /** @private v0.132.0: log a refused hook answer once per hook per open */
+  _hookError(hook, error) {
+    const s = this._s;
+    if (s.hookErr[hook]) return;
+    s.hookErr[hook] = true;
+    try { console.error(`td-media-picker: options.${hook} — answer refused, using the defaults:`, error); } catch { /* ignore */ }
+  }
+
+  /** @private td-badge row of a (normalised) badge list */
+  _badges(list) {
     const wrap = document.createElement('span');
     wrap.className = 'td-media-picker__badges';
-    for (const b of asset.badges) {
+    for (const b of list) {
       const sp = document.createElement('span');
       sp.className = TONES.includes(b.tone) ? `td-badge td-badge--${b.tone}` : 'td-badge';
       sp.textContent = b.label;
@@ -3124,7 +3146,8 @@ export class TdMediaPicker extends HTMLElement {
     h.textContent = asset.name || asset.id;
     group.append(lbl, h);
     box.appendChild(group);
-    if (asset.badges && asset.badges.length) box.appendChild(this._badges(asset));
+    const badges = this._assetBadges(asset, 'detail');
+    if (badges.length) box.appendChild(this._badges(badges));
     // 3. metadata form — always open when editable, readonly text otherwise (decision 18)
     const editable = canDo('editMetadata', s.adapter, s.caps, asset);
     let saveBtn = null;
@@ -3156,16 +3179,11 @@ export class TdMediaPicker extends HTMLElement {
     box.appendChild(hr1);
     const dl = document.createElement('dl');
     dl.className = 'td-media-picker__facts';
+    // v0.132.0: the built-in rows (label without the colon, value a non-empty string) → the site's `detailFacts` hook
+    const defaults = [];
     const row = (k, v) => {
       if (v === '' || v == null) return;
-      const r = document.createElement('div');
-      r.className = 'td-media-picker__fact';
-      const dt = document.createElement('dt');
-      dt.textContent = `${t(`meta.${k}`)}:`;
-      const dd = document.createElement('dd');
-      dd.textContent = String(v);
-      r.append(dt, dd);
-      dl.appendChild(r);
+      defaults.push({ key: k, label: String(t(`meta.${k}`)), value: String(v) });
     };
     row('size', asset.byteSize ? formatFileSize(asset.byteSize) : '');
     row('dimensions', asset.width && asset.height ? t('meta.dimensionsValue', { w: asset.width, h: asset.height }) : '');
@@ -3173,6 +3191,20 @@ export class TdMediaPicker extends HTMLElement {
     row('date', this._dateTime(asset.createdAt));
     row('uploadedBy', asset.uploadedByLabel || '');
     if (asset.status !== 'ready') row('status', t(`status.${asset.status}`));
+    const { facts, error } = resolveFactsHook(s.opts.detailFacts, asset, {
+      defaults, formatSize: formatFileSize, formatDate: (iso) => this._dateTime(iso), now: Date.now(),
+    });
+    if (error !== undefined) this._hookError('detailFacts', error);
+    for (const f of facts) {
+      const r = document.createElement('div');
+      r.className = 'td-media-picker__fact';
+      const dt = document.createElement('dt');
+      dt.textContent = `${f.label}:`;
+      const dd = document.createElement('dd');
+      dd.textContent = f.value;
+      r.append(dt, dd);
+      dl.appendChild(r);
+    }
     box.appendChild(dl);
     // 5. actions: Tải về · Copy · Xoá · Lưu (each only when offered)
     const actions = document.createElement('div');

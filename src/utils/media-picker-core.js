@@ -71,6 +71,9 @@ import { clampFocal } from './crop-geometry.js';
  * @property {Record<string, unknown>} metadata
  * @property {Array<{ key: string, label: string, tone?: 'neutral'|'info'|'success'|'warning'|'danger' }>} [badges]
  * @property {Partial<MediaCapabilities>} [capabilities] can only NARROW the top-level flags
+ * @property {Readonly<Record<string, string|number|boolean>>} [extra] v0.132.0: a flat, frozen copy of the site's own data
+ *   (≤ 50 keys; scalar values only) — the kit never renders or reads it, it is only handed to the `badges` / `detailFacts`
+ *   hooks
  */
 
 /**
@@ -205,6 +208,14 @@ import { clampFocal } from './crop-geometry.js';
  *   REPLACES the grid; true = `{ trigger: 'auto' }` = the next page is APPENDED (sentinel + "Tải thêm"); see `normalizeLoadMore`
  * @property {'absolute'|'relative'|((asset: any, ctx: any) => string)} [cardMeta] v0.118.0: the grid card's meta line (default 'absolute' = `{size} • {DD/MM/YYYY HH:mm}`; 'relative' = `{short size} · {5 phút trước}` on one line; a function = the app's text)
  * @property {1|2|3} [nameLines] v0.118.0: the card name clamp (default 1 = one ellipsis line)
+ * @property {(asset: MediaAsset, ctx: { defaults: Array<{ key: string, label: string, tone: string }>,
+ *   place: 'card'|'detail' }) => Array<{ key?: string, label: string, tone?: string }>|undefined} [badges] v0.132.0: the
+ *   badges shown on the card / in the detail (undefined → the asset's own; [] → none; refused → the asset's own + one
+ *   console.error per open — `resolveBadgesHook`)
+ * @property {(asset: MediaAsset, ctx: { defaults: Array<{ key: string, label: string, value: string }>,
+ *   formatSize: (bytes: number) => string, formatDate: (iso: string) => string, now: number })
+ *   => Array<{ key: string, label: string, value: string|number }>|undefined} [detailFacts] v0.132.0: the detail's
+ *   info rows (undefined → the built-in rows; refused → the built-in rows + one console.error per open — `resolveFactsHook`)
  * @property {'auto'|'fixed'} [columns] v0.106.0: 'auto' (default) = the auto-fill grid; 'fixed' = 8/6/4/3/2/1 columns (always a
  *   divisor of 24, so a pageSize of 24 fills every row; card min width = token `--td-media-picker-fixed-card-min`); unknown → 'auto' + a
  *   warning; also via configureDefaults
@@ -257,7 +268,7 @@ export const COLUMN_MODES = Object.freeze(['auto', 'fixed']);
  * counts only — never the raw data). `text` = code points of a display string (asset name / alt / labels / help text).
  */
 export const LIMITS = Object.freeze({ pageItems: 100, text: 500, badges: 10, facets: 20, options: 200, fields: 50,
-  collections: 20 });
+  collections: 20, extraKeys: 50, facts: 20 });
 /**
  * Review SEC-3 r2: how many raw entries are INSPECTED at most (4 × the cap) — scanning stops there whatever was accepted,
  * so a 1e6-entry array costs the same as a small one.
@@ -321,11 +332,10 @@ export function normalizeAsset(raw, { safeUrl, metadataKeys = null }) {
     if (typeof o.createdAt === 'string' && o.createdAt && o.createdAt.length <= 64) a.createdAt = o.createdAt;
     if (typeof o.uploadedByLabel === 'string' && o.uploadedByLabel) a.uploadedByLabel = capText(o.uploadedByLabel);
     if (typeof o.defaultAltText === 'string') a.defaultAltText = capText(o.defaultAltText);
-    if (Array.isArray(o.badges)) {
-      a.badges = o.badges.slice(0, LIMITS.badges * BUDGET).filter((b) => isObj(b) && typeof b.label === 'string' && b.label)
-        .slice(0, LIMITS.badges)
-        .map((b) => ({ key: capText(str(b.key)), label: capText(b.label), tone: TONES.includes(b.tone) ? b.tone : 'neutral' }));
-    }
+    if (Array.isArray(o.badges)) a.badges = normalizeBadgeList(o.badges, LIMITS.badges);
+    // v0.132.0: the site's own flat data, only for the hooks (absent / not a plain object → no key, the v0.131 shape)
+    const extra = pickExtra(o.extra);
+    if (extra) a.extra = extra;
     if (isObj(o.capabilities)) {
       const caps = {};
       for (const k of CAP_KEYS) if (typeof o.capabilities[k] === 'boolean') caps[k] = o.capabilities[k];
@@ -335,6 +345,131 @@ export function normalizeAsset(raw, { safeUrl, metadataKeys = null }) {
   } catch {
     return null;
   }
+}
+
+/**
+ * Badge items → normalised `{ key, label, tone }` (an item that is not an object or has no non-empty string `label` is
+ * dropped; `key` / `label` capped; unknown tone → 'neutral'). At most 4 × LIMITS.badges entries are inspected and
+ * only the first `max` valid items are read further (the adapter path keeps 10; the v0.132.0 hook path reads 11 to
+ * refuse an over-long list).
+ * @param {unknown[]} list @param {number} max @returns {Array<{ key: string, label: string, tone: string }>}
+ */
+function normalizeBadgeList(list, max) {
+  return list.slice(0, LIMITS.badges * BUDGET).filter((b) => isObj(b) && typeof b.label === 'string' && b.label)
+    .slice(0, max)
+    .map((b) => ({ key: capText(str(b.key)), label: capText(b.label), tone: TONES.includes(b.tone) ? b.tone : 'neutral' }));
+}
+
+/**
+ * v0.132.0 (plan v0.132.0-media-picker-hooks §1): `MediaAsset.extra` → a frozen flat copy, or null when `v` is not a
+ * plain object. Own keys only (walked lazily, at most 4 × 50 inspected), at most 50 kept; values string (capped) |
+ * finite number | boolean, anything else and `__proto__` / `constructor` / `prototype` dropped silently.
+ * @param {unknown} v @returns {Readonly<Record<string, string|number|boolean>>|null}
+ */
+function pickExtra(v) {
+  if (!isObj(v) || ![Object.prototype, null].includes(Object.getPrototypeOf(v))) return null;
+  const out = {};
+  let seen = 0;
+  let kept = 0;
+  for (const k in /** @type {Record<string, unknown>} */ (v)) {
+    if (++seen > LIMITS.extraKeys * BUDGET || kept >= LIMITS.extraKeys) break;
+    if (BAD_KEYS.has(k) || !Object.prototype.hasOwnProperty.call(v, k)) continue;
+    const x = /** @type {Record<string, unknown>} */ (v)[k];
+    if (typeof x === 'string') out[k] = capText(x);
+    else if (typeof x === 'boolean' || (typeof x === 'number' && Number.isFinite(x))) out[k] = x;
+    else continue;
+    kept++;
+  }
+  return Object.freeze(out);
+}
+
+/** v0.132.0: longer than LIMITS.text code points (a long string is not spread) */
+const overText = (s) => s.length > LIMITS.text && (s.length > LIMITS.text * 2 || [...s].length > LIMITS.text);
+
+/** v0.132.0: a Promise / thenable (a hook must be synchronous) */
+const isThenable = (v) => !!v && (typeof v === 'object' || typeof v === 'function')
+  && typeof /** @type {any} */ (v).then === 'function';
+
+/**
+ * v0.132.0 (plan §2 / §4): run the site's `badges(asset, { defaults, place })` hook. `defaults` = a fresh copy of the
+ * asset's badges. Returns the list to render and, when the hook's answer was refused, `error` (then `badges` = the
+ * defaults): a throw, a non-array other than undefined, a thenable, more than 10 badges, a non-empty key used twice.
+ * @param {Function|undefined} fn @param {MediaAsset} asset @param {'card'|'detail'} place
+ * @returns {{ badges: Array<{ key: string, label: string, tone: string }>, error?: unknown }}
+ */
+export function resolveBadgesHook(fn, asset, place) {
+  const copy = () => (Array.isArray(asset.badges) ? asset.badges.map((b) => ({ ...b })) : []);
+  if (typeof fn !== 'function') return { badges: copy() };
+  let out;
+  try {
+    out = fn(asset, { defaults: copy(), place });
+  } catch (err) {
+    return { badges: copy(), error: err };
+  }
+  if (out === undefined) return { badges: copy() };
+  let list;
+  try { // a proxy / getter in the answer may throw anywhere below → refused like a throwing hook
+    if (isThenable(out)) return { badges: copy(), error: 'returned a Promise (the hook must be synchronous)' };
+    if (!Array.isArray(out)) return { badges: copy(), error: 'returned a non-array' };
+    if (out.length > LIMITS.badges * BUDGET) return { badges: copy(), error: `returned more than ${LIMITS.badges} badges` };
+    list = normalizeBadgeList(out, LIMITS.badges + 1);
+  } catch (err) {
+    return { badges: copy(), error: err };
+  }
+  if (list.length > LIMITS.badges) return { badges: copy(), error: `returned more than ${LIMITS.badges} badges` };
+  const keys = new Set();
+  for (const b of list) {
+    if (!b.key) continue;
+    if (keys.has(b.key)) return { badges: copy(), error: `duplicate badge key "${capText(b.key, 64)}"` };
+    keys.add(b.key);
+  }
+  return { badges: list };
+}
+
+/**
+ * v0.132.0 (plan §3 / §4): run the site's `detailFacts(asset, { defaults, formatSize, formatDate, now })` hook.
+ * `defaults` (built by the picker: label without the colon, value a non-empty string) are copied before the call.
+ * A row = `{ key: non-empty string, label: string, value: string | finite number }` (number → String; '' → skipped).
+ * Refused (→ `error` + the defaults): a throw, a non-array other than undefined, a thenable, a row of another shape,
+ * a key used twice, more than 20 rows, a label / value over 500 code points.
+ * @param {Function|undefined} fn @param {MediaAsset} asset
+ * @param {{ defaults: Array<{ key: string, label: string, value: string }>, formatSize: Function, formatDate: Function,
+ *   now: number }} ctx
+ * @returns {{ facts: Array<{ key: string, label: string, value: string }>, error?: unknown }}
+ */
+export function resolveFactsHook(fn, asset, ctx) {
+  const copy = () => ctx.defaults.map((r) => ({ ...r }));
+  if (typeof fn !== 'function') return { facts: copy() };
+  let out;
+  try {
+    out = fn(asset, { ...ctx, defaults: copy() });
+  } catch (err) {
+    return { facts: copy(), error: err };
+  }
+  if (out === undefined) return { facts: copy() };
+  const facts = [];
+  const keys = new Set();
+  try { // a proxy / getter in the answer may throw anywhere below → refused like a throwing hook
+    if (isThenable(out)) return { facts: copy(), error: 'returned a Promise (the hook must be synchronous)' };
+    if (!Array.isArray(out)) return { facts: copy(), error: 'returned a non-array' };
+    if (out.length > LIMITS.facts) return { facts: copy(), error: `returned more than ${LIMITS.facts} rows` };
+    for (const r of out) {
+      if (!isObj(r) || typeof r.key !== 'string' || !r.key || typeof r.label !== 'string'
+        || !(typeof r.value === 'string' || (typeof r.value === 'number' && Number.isFinite(r.value)))) {
+        return { facts: copy(), error: 'a row is not { key, label, value }' };
+      }
+      const value = String(r.value);
+      if ([r.key, r.label, value].some(overText)) {
+        return { facts: copy(), error: `a key / label / value is longer than ${LIMITS.text} characters` };
+      }
+      if (keys.has(r.key)) return { facts: copy(), error: `duplicate fact key "${capText(r.key, 64)}"` };
+      keys.add(r.key);
+      if (value !== '') facts.push({ key: r.key, label: r.label, value });
+    }
+  } catch (err) {
+    return { facts: copy(), error: err };
+  }
+  return { facts };
 }
 
 /**
@@ -929,6 +1064,9 @@ export function resolveOptions(defaults, ...layers) {
     },
     // v0.117.0 (QĐ4): a function or absent (anything else is ignored, like an absent hook)
     beforeApply: typeof merged.beforeApply === 'function' ? merged.beforeApply : undefined,
+    // v0.132.0: the site's badge / detail-fact hooks — a function or absent (anything else = absent)
+    badges: typeof merged.badges === 'function' ? merged.badges : undefined,
+    detailFacts: typeof merged.detailFacts === 'function' ? merged.detailFacts : undefined,
     pageSize,
     maxPageSize,
     loadMore: normalizeLoadMore(merged.loadMore, warn),
