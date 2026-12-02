@@ -2,6 +2,16 @@
 
 All notable changes to **td-components** are documented here.
 
+## 0.137.1
+
+### Fixed
+- `td-table` header: sortable and plain header labels share one bottom line at every pointer type. The th is
+  `vertical-align: bottom`; the sort button centred its label in its min-height box, so on a coarse pointer (44px touch
+  box) a sortable label sat ~11px above the plain ones (1px with a mouse). The button now puts its label at its bottom
+  (`align-items: flex-end`, the icon box one label line tall so the icon stays centred on the label); the 44px touch
+  target is unchanged; the card-layout sort chips stay centred. Engines gate `td-v1371-table-th-baseline`.
+  (aetv-garagesale)
+
 ## 0.137.0
 
 ### Added

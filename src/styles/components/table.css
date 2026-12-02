@@ -359,11 +359,13 @@
 		background: linear-gradient(to right, var(--_td-table-sticky-shadow, transparent), transparent);
 	}
 
-	/* Sort button (D12) */
+	/* Sort button (D12). v0.137.1: label at the BOTTOM of the button (like the plain header text, th vertical-align:
+	   bottom) — the 44px touch box (coarse) no longer lifts sortable labels above plain ones (aetv-garagesale). The icon
+	   box is one text line tall, so the icon stays centred on the label. */
 	.td-table__sort {
 		display: inline-flex;
 		gap: var(--td-space-2xs);
-		align-items: center;
+		align-items: flex-end;
 		min-inline-size: 24px; /* WCAG 2.5.8 with a mouse (ADR 0014 §5); 44px on coarse pointers (end of file) */
 		min-height: 24px;
 		padding: 2px 4px;
@@ -398,6 +400,8 @@
 		display: inline-flex;
 		flex-direction: column; /* stacked up+down pair for the unsorted state */
 		align-items: center;
+		justify-content: center;
+		block-size: calc(1em * var(--td-leading-normal)); /* one line of the label (th line-height) */
 		line-height: 0;
 		color: var(--td-table-sort-icon);
 	}
@@ -747,6 +751,7 @@
 	}
 
 	:where(td-table[layout="cards"]) .td-table__th--sortable > .td-table__sort {
+		align-items: center; /* chip: label centred in the pill */
 		min-height: 2rem;
 		padding: 0 var(--td-space-sm);
 		margin: 0;
