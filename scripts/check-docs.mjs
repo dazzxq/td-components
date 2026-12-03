@@ -2,7 +2,7 @@
 //   node scripts/check-docs.mjs                     check everything
 //   node scripts/check-docs.mjs --snapshot-anchors  rewrite scripts/docs-anchors.json from the CURRENT pages
 //   node scripts/check-docs.mjs --list-tags         print the tags defined in src/ (to extend docs-map.json)
-// Rules: 1 internal links + anchors  2 tag/export -> page map  3 work/active metadata  4 anchor compatibility  5 orphan pages.
+// Rules: 1 internal links + anchors  2 tag/export -> page map  3 work/active metadata  3b page size  4 anchor compatibility  5 orphan pages.
 import { readFileSync, readdirSync, statSync, existsSync, writeFileSync } from 'node:fs';
 import { join, dirname, resolve, relative, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -12,8 +12,8 @@ const rel = (p) => relative(ROOT, p).split(sep).join('/');
 const read = (p) => readFileSync(p, 'utf8');
 const args = new Set(process.argv.slice(2));
 
-// Files whose links are not checked: historical (CHANGELOG) or being removed by the docs reorg.
-const SKIP_LINK_CHECK = [/^CHANGELOG\.md$/, /^docs\/internal\/(plans|research|history)\//];
+// Files whose links are not checked: historical (CHANGELOG).
+const SKIP_LINK_CHECK = [/^CHANGELOG\.md$/];
 const ANCHOR_DIRS = ['docs/components', 'docs/guides', 'docs/customization'];
 
 function walk(dir, out = []) {
@@ -119,7 +119,7 @@ function definedTags() {
   const tags = new Set();
   for (const p of walk(join(ROOT, 'src'))) {
     const f = rel(p);
-    if (!f.endsWith('.js') || /\.(test|browser-test|stories|engines\.browser-test)\.js$/.test(f) || f.startsWith('src/base/sample/') || f.startsWith('src/vendor/')) continue;
+    if (!f.endsWith('.js') || /\.(test|browser-test|stories|engines\.browser-test)\.js$/.test(f) || f.startsWith('src/vendor/')) continue;
     for (const m of read(p).matchAll(/(?:customElements\.define|defineElement)\(\s*['"]([a-z][a-z0-9]*(?:-[a-z0-9]+)+)['"]/g)) tags.add(m[1]);
   }
   return [...tags].sort();
@@ -128,7 +128,6 @@ if (args.has('--list-tags')) { console.log(definedTags().join('\n')); process.ex
 
 // ---- 1. links + anchors
 let linkCount = 0;
-const intoRemoved = {};
 for (const abs of mdFiles) {
   const f = rel(abs);
   if (SKIP_LINK_CHECK.some((re) => re.test(f))) continue;
@@ -140,7 +139,6 @@ for (const abs of mdFiles) {
     const dest = pathPart ? resolve(dirname(abs), decodeURI(pathPart.split('?')[0])) : abs;
     const where = f + ':' + line + ' -> ' + target;
     if (!existsSync(dest)) { fail('link: target file missing', where); continue; }
-    if (/^docs\/internal\/(plans|research|history)(\/|$)/.test(rel(dest))) intoRemoved[f] = (intoRemoved[f] ?? 0) + 1;
     if (hash && statSync(dest).isFile() && dest.endsWith('.md')) {
       const a = anchorsOf(dest);
       if (!a.has(hash) && !a.has(decodeURIComponent(hash))) fail('link: anchor missing', where);
@@ -157,24 +155,50 @@ for (const [t, page] of Object.entries(map.tags ?? {})) if (!tags.includes(t)) f
 const pkg = JSON.parse(read(join(ROOT, 'package.json')));
 for (const e of Object.keys(pkg.exports ?? {})) if (!(e in (map.exports ?? {}))) fail('map: package export not in docs-map.json', e);
 for (const e of Object.keys(map.exports ?? {})) if (!(e in (pkg.exports ?? {}))) fail('map: export in docs-map.json is not in package.json (stale)', e);
+for (const [k, v] of [...Object.entries(map.tags ?? {}), ...Object.entries(map.exports ?? {})]) if (typeof v !== 'string' || !v.trim()) fail('map: null/empty page value in docs-map.json', k);
 const catalogPath = join(ROOT, 'docs/components/README.md');
 const catalogLinks = new Set(linksOf(catalogPath).map((l) => rel(resolve(dirname(catalogPath), l.target.split('#')[0] || '.'))));
-const pages = new Set([...Object.values(map.tags ?? {}), ...Object.values(map.exports ?? {}).filter((v) => v)]);
+const pages = new Set([...Object.values(map.tags ?? {}), ...Object.values(map.exports ?? {}).filter((v) => typeof v === 'string' && v)]);
 for (const page of [...pages].sort()) {
   if (!existsSync(join(ROOT, page))) fail('map: mapped page does not exist', page);
   else if (page.startsWith('docs/components/') && !catalogLinks.has(page)) fail('map: mapped page not linked from docs/components/README.md', page);
 }
 
-// ---- 3. work/active metadata
-for (const p of walk(join(ROOT, 'docs/internal/work/active')).filter((p) => p.endsWith('.md'))) {
+// ---- 2b. catalog: every docs/components/*.md except README.md is linked directly from the catalog
+for (const p of walk(join(ROOT, 'docs/components')).filter((p) => p.endsWith('.md') && dirname(p) === join(ROOT, 'docs/components'))) {
+  const f = rel(p);
+  if (f !== 'docs/components/README.md' && !catalogLinks.has(f)) fail('catalog: page not linked directly from docs/components/README.md', f);
+}
+
+// ---- 3. work/active metadata: H1 first, then "Status: active", then "Owner-decision: YYYY-MM-DD <text>"; no duplicates
+for (const p of walk(join(ROOT, 'docs/internal/work/active')).filter((p) => p.endsWith('.md') && !p.endsWith('/README.md'))) {
   const f = rel(p);
   const lines = read(p).split('\n');
-  const h1 = lines.findIndex((l) => /^# \S/.test(l));
-  const rest = h1 < 0 ? [] : lines.slice(h1 + 1);
-  const first = rest.findIndex((l) => l.trim() !== '');
-  if (h1 < 0) fail('active: metadata', f + ' has no H1');
-  else if (first < 0 || rest[first] !== 'Status: active') fail('active: metadata', f + ': first non-blank line after the H1 must be exactly "Status: active"');
-  else if (!/^Owner-decision: \d{4}-\d{2}-\d{2}\b/.test(rest[first + 1] ?? '')) fail('active: metadata', f + ': the line after "Status: active" must start "Owner-decision: YYYY-MM-DD"');
+  const nb = lines.map((l, i) => i).filter((i) => lines[i].trim() !== '');
+  if (!nb.length || !/^# \S/.test(lines[nb[0]])) { fail('active: metadata', f + ': first non-blank line must be the H1 ("# ...")'); continue; }
+  if (lines[nb[1]] !== 'Status: active') fail('active: metadata', f + ': first non-blank line after the H1 must be exactly "Status: active"');
+  else if (!/^Owner-decision: \d{4}-\d{2}-\d{2} \S.+/.test(lines[nb[1] + 1] ?? '')) fail('active: metadata', f + ': the line right after "Status: active" must match "Owner-decision: YYYY-MM-DD <text>"');
+  if (lines.filter((l) => /^Status:/.test(l)).length > 1) fail('active: metadata', f + ': duplicate "Status:" line');
+  if (lines.filter((l) => /^Owner-decision:/.test(l)).length > 1) fail('active: metadata', f + ': duplicate "Owner-decision:" line');
+}
+
+// ---- 3b. page size: > MAX_LINES lines must be listed in docs/internal/docs-standard.md#td-exceptions (and listed pages must still be oversized)
+const MAX_LINES = 600;
+{
+  const std = read(join(ROOT, 'docs/internal/docs-standard.md'));
+  const sec = std.slice(std.indexOf('<a id="td-exceptions"></a>'));
+  const listed = new Set([...sec.matchAll(/^\|\s*(docs\/[^|\s]+\.md)\s*\|/gm)].map((m) => m[1]));
+  const lineCount = (p) => read(p).replace(/\n$/, '').split('\n').length;
+  for (const abs of mdFiles) {
+    const f = rel(abs);
+    if (!f.startsWith('docs/') || f.startsWith('docs/internal/work/')) continue;
+    const n = lineCount(abs);
+    if (n > MAX_LINES && !listed.has(f)) fail('size: page over ' + MAX_LINES + ' lines not listed in docs-standard.md#td-exceptions', f + ' (' + n + ')');
+  }
+  for (const f of listed) {
+    if (!existsSync(join(ROOT, f))) fail('size: exception lists a missing page', f);
+    else if (lineCount(join(ROOT, f)) <= MAX_LINES) fail('size: stale exception (page is now <= ' + MAX_LINES + ' lines)', f);
+  }
 }
 
 // ---- 4. anchor compatibility
@@ -205,7 +229,5 @@ for (const abs of mdFiles) {
 const groups = new Map();
 for (const e of errors) { if (!groups.has(e.group)) groups.set(e.group, []); groups.get(e.group).push(e.msg); }
 for (const [g, msgs] of groups) { console.error('\n[' + g + '] ' + msgs.length); for (const m of msgs) console.error('  ' + m); }
-const removedTotal = Object.values(intoRemoved).reduce((a, b) => a + b, 0);
-if (removedTotal) console.log('note: ' + removedTotal + ' link(s) in ' + Object.keys(intoRemoved).length + ' file(s) point into docs/internal/plans|research|history (to be removed)');
 console.log('check:docs: ' + mdFiles.length + ' md files, ' + linkCount + ' internal links, ' + tags.length + ' tags, ' + Object.keys(recorded).length + ' anchor pages, ' + errors.length + ' error(s)');
 process.exit(errors.length ? 1 : 0);

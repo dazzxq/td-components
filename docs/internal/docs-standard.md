@@ -81,8 +81,9 @@ Không có hàng cho "lịch sử milestone", "plan đã xong", "nghiên cứu c
 <a id="page-rules"></a>
 ## 3. Luật trang
 
-- **Độ dài**: ≤ ~600 dòng. Dài hơn → tách theo vai trò Diátaxis, hoặc ghi **ngoại lệ có lý do** vào bảng ngoại lệ của
-  project (ở repo này: [mục ngoại lệ](#td-exceptions)).
+- **Độ dài**: ≤ 600 dòng (cổng máy kiểm). Dài hơn → tách theo vai trò Diátaxis, hoặc ghi **ngoại lệ có lý do** vào bảng
+  ngoại lệ của project (đường dẫn trang + lý do + hướng xử lý, không ghi số dòng; ở repo này: [mục ngoại lệ](#td-exceptions)).
+  Cổng fail khi trang vượt ngưỡng mà không có trong bảng, hoặc trang trong bảng đã ≤ ngưỡng.
 - **Link, không chép**: một sự thật viết đầy đủ đúng một lần. Hub và catalog là mục lục (một dòng + link).
   Thấy cùng một bảng / danh sách ở hai trang → giữ ở chủ, chỗ kia thay bằng link.
 - **Breadcrumb** dòng đầu (`[Tài liệu](../README.md) › …`) để người và agent biết mình ở đâu.
@@ -173,8 +174,9 @@ Mỗi hướng một dòng + lý do.
 Plan là **tài liệu làm việc tạm**, không phải tài liệu tra cứu.
 
 - Chỉ sống ở `docs/internal/work/active/`. Thư mục này chỉ có plan **đang làm**.
-- **Hợp đồng metadata (máy đọc)** — file mở đầu bằng tiêu đề H1; dòng không trống đầu tiên sau H1 là `Status: active`,
-  dòng ngay sau nó là `Owner-decision: <YYYY-MM-DD> <tóm tắt>`:
+- **Hợp đồng metadata (máy đọc)** — dòng không trống đầu tiên của file là tiêu đề H1; dòng không trống kế tiếp đúng
+  `Status: active`, dòng ngay sau nó khớp `Owner-decision: <YYYY-MM-DD> <tóm tắt>` (có tóm tắt); `Status:` và
+  `Owner-decision:` không được lặp ở chỗ khác trong file:
 
   ```markdown
   # Plan: <tên>
@@ -312,10 +314,25 @@ trong CI:
 <a id="td-exceptions"></a>
 ### Ngoại lệ độ dài trang
 
-Trang vượt ~600 dòng mà chưa tách được ghi ở đây (trang, lý do, hướng xử lý):
+Trang `.md` dưới `docs/` (trừ `docs/internal/work/`) vượt 600 dòng phải có một hàng ở đây: cột đầu **đúng đường dẫn trang**,
+rồi lý do và hướng xử lý (không ghi số dòng — số dòng sẽ lệch). `npm run check:docs` báo lỗi khi trang > 600 dòng mà thiếu hàng,
+và khi trang trong bảng đã ≤ 600 dòng (ngoại lệ lỗi thời: xoá hàng).
 
-| Trang | Lý do | Hướng |
+| Trang | Lý do | Hướng xử lý |
 |---|---|---|
-| docs/components/media-picker.md (1090 dòng) | reference thuần: hợp đồng adapter, bảng option / event | Ứng viên tách tiếp: Nhãn, DOM & class → docs/reference/ |
-| docs/components/dropdown.md (738 dòng) | reference: định dạng options, bảng, DOM | Ứng viên: DOM & class → reference |
-| docs/customization/theming.md (646 dòng) | công thức how-to liên tục | Giữ nguyên |
+| docs/components/media-picker.md | reference thuần: hợp đồng adapter, bảng option / event, nhiều chế độ | chưa tách — ứng viên tách: Nhãn, Cấu trúc DOM & class → docs/reference/ |
+| docs/components/lightbox.md | reference thuần một component (bảng attribute / property / event / DOM) kèm hook và hướng dẫn chuyển từ dwp | chưa tách — ứng viên tách: Chuyển từ dwp lightbox → guides/, Cấu trúc DOM & class → reference |
+| docs/components/modal.md | reference thuần một component (bảng attribute / property / event / DOM) | chưa tách — ứng viên tách: Cấu trúc DOM & class, Hook & tuỳ chọn → reference |
+| docs/components/menu.md | reference thuần một component (bảng attribute / property / event / DOM) | chưa tách — ứng viên tách: Cấu trúc DOM & class, Hook & tuỳ chọn → reference |
+| docs/components/button.md | reference thuần một component (bảng attribute / property / event / DOM) | chưa tách — ứng viên tách: Responsive, Cấu trúc DOM & class → reference |
+| docs/components/dropdown.md | reference: định dạng options, select gốc có style, bảng, DOM | chưa tách — ứng viên tách: Cấu trúc DOM & class, Select gốc có style |
+| docs/components/input-field.md | reference thuần một component (bảng attribute / property / event / DOM) | chưa tách — ứng viên tách: Cấu trúc DOM & class → reference |
+| docs/components/media-field.md | reference thuần một component (bảng attribute / property / event / DOM) kèm hướng dẫn chuyển từ dcms2 | chưa tách — ứng viên tách: Chuyển từ dcms2, Nhãn → guides/ và reference |
+| docs/components/datetime-picker.md | reference thuần một component (bảng attribute / property / event / DOM) | chưa tách — ứng viên tách: Hook & tuỳ chọn, Cấu trúc DOM & class → reference |
+| docs/components/chip-input.md | reference thuần một component (bảng attribute / property / event / DOM) | chưa tách — ứng viên tách: Hook & tuỳ chọn, Cấu trúc DOM & class → reference |
+| docs/components/cropper.md | reference thuần một component (bảng attribute / property / event / DOM) (hai chế độ, hộp thoại, nhãn) | chưa tách — ứng viên tách: Nhãn, Cấu trúc DOM & class → reference |
+| docs/customization/hooks.md | reference-only: bảng hook theo từng component, một trang tra cứu | chưa tách — ứng viên tách: một trang hook theo nhóm component (overlay, form, media) |
+| docs/customization/theming.md | công thức how-to liên tục, mục lục nội bộ | Giữ nguyên; ứng viên tách: palette `td-theme`, theme theo vùng |
+| docs/guides/wordpress-php.md | how-to dài cho hai nền tảng (WordPress, PHP thuần) cùng hợp đồng markup | chưa tách — ứng viên tách: WordPress (dwp) / PHP thuần (135) / hợp đồng markup render |
+| docs/internal/security-model.md | mô hình bảo mật nội bộ, mục 6x theo từng tính năng | chưa tách — ứng viên tách: các mục 6, 6b… theo component → một trang con |
+| docs/upgrading/breaking-changes.md | reference-only: một mục mỗi phiên bản có thay đổi phá vỡ, tăng theo thời gian | Giữ nguyên (nhật ký tra cứu theo phiên bản); cân nhắc tách theo khoảng phiên bản khi đủ lớn |

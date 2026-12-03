@@ -6,8 +6,6 @@ Việc đã xong không ghi lại ở roadmap; tra bằng `git log` hoặc CHANG
 
 ## Now
 
-- Tổ chức lại docs (AGENTS.md, docs-standard.md, lớp QA, roadmap Now / Next / Later, dọn plans) — plan
-  [work/active/docs-reorg.md](work/active/docs-reorg.md), nhánh `docs/reorg`
 - Hàng đợi yêu cầu consumer: trống (v0.137.2 phát hành 02/12; chờ yêu cầu mới từ dsuite / 135 / dcms2 / dwp / aetv-garagesale)
 
 ## Next

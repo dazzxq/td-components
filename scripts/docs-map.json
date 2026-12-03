@@ -1,5 +1,5 @@
 {
-  "_comment": "Chuẩn tag/export công khai -> trang docs (trang gộp nhiều tag được phép). Export null = không cần trang. Trang dưới docs/components/ phải được docs/components/README.md link. Thêm tag mới: node scripts/check-docs.mjs --list-tags",
+  "_comment": "Chuẩn tag/export công khai -> trang docs (trang gộp nhiều tag được phép). Trang dưới docs/components/ phải được docs/components/README.md link. Thêm tag mới: node scripts/check-docs.mjs --list-tags",
   "tags": {
     "td-action-button": "docs/components/action-button.md",
     "td-alert": "docs/components/alert.md",
@@ -45,6 +45,7 @@
     "td-slider": "docs/components/slider.md",
     "td-sortable": "docs/components/sortable.md",
     "td-steps": "docs/components/steps.md",
+    "td-sample": "docs/components/base-element.md",
     "td-table": "docs/components/table.md",
     "td-tabs": "docs/components/tabs.md",
     "td-timeline": "docs/components/timeline.md",
@@ -133,6 +134,6 @@
     "./icons.json": "docs/components/icons.md",
     "./rich-text-policy.json": "docs/components/rich-text.md",
     "./embed": "docs/guides/embed.md",
-    "./package.json": null
+    "./package.json": "docs/getting-started/installation.md"
   }
 }
