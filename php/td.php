@@ -3461,7 +3461,7 @@ namespace {
      * @return array{prefix:array{0:?string,1:?string},suffix:array{0:?string,1:?string},unit:?string,attrs:array<string,?string>}|null
      */
     /**
-     * @internal v0.58.0 (CHANGELOG v0.58.0 + M0 F1): `label_mode => 'floating'` with a non-empty label
+     * @internal v0.58.0 (CHANGELOG v0.58.0 F1): `label_mode => 'floating'` with a non-empty label
      * (anything else: null = the top label, byte-identical). Root classes ` td-field--floating` [+ ` td-field--always-float`
      * for the date family / an affix] [+ ` td-field--ph-label` without a real placeholder] and the control placeholder (the
      * real one, else the label text — hidden by td.css, it equals the accessible name). Same rule as <td-input-field>.
@@ -4440,7 +4440,7 @@ namespace {
     }
 
     /**
-     * @internal v0.51.0 QĐ 8 = parseLimit() (test/ssr/media-limit.cases.json): an int (not a
+     * @internal v0.51.0 = parseLimit() (test/ssr/media-limit.cases.json): an int (not a
      * bool) or a string matching exactly `^[1-9][0-9]{0,6}$`, within 1..$ceiling → [n, false]; null → [null, false]
      * (absent: off, silent); anything else → [null, true] (off + the caller's warning).
      * @return array{0: ?int, 1: bool}
@@ -4636,7 +4636,7 @@ namespace {
      * minute_step, form_value_format (iso | display | db), start_name, end_name, placeholder, error, attrs (host),
      * class, id. v0.59.0 `allow_open_end` (bool): host `allow-open-end`; the end is never required (required / both →
      * the start native only; 'end' → none); start without end → trigger "{start} – Không hạn".
-     * v0.63.0 `editable` (bool): host `editable` only (typed dates on desktop, CHANGELOG v0.63.0 § A) — the SSR markup is
+     * v0.63.0 `editable` (bool): host `editable` only (typed dates on desktop, CHANGELOG v0.63.0) — the SSR markup is
      * unchanged; the element does not adopt it (another markup) and takes the safe-render path with the live native values.
      */
     function td_datetime_range(string $name, ?string $start = null, ?string $end = null, array $o = []): string
@@ -4767,7 +4767,7 @@ namespace {
      * No JS the browser submits its own format: date `yyyy-mm-dd` (= iso), datetime `yyyy-mm-ddThh:mm`.
      * v0.59.0 `clearable` (bool): host `clearable` + `div.td-dtp--clearable` + the clear button after the trigger
      * (`hidden` without a value / when required / disabled; invisible until the element is defined — no dead control).
-     * v0.63.0 `editable` (bool): host `editable` only (typed dates on desktop, CHANGELOG v0.63.0 § A) — the SSR markup is
+     * v0.63.0 `editable` (bool): host `editable` only (typed dates on desktop, CHANGELOG v0.63.0) — the SSR markup is
      * unchanged; the element does not adopt it (another markup) and takes the safe-render path with the live native value.
      */
     function td_datetime_picker(string $name, ?string $value = null, array $o = []): string

@@ -159,7 +159,7 @@ for (const state of ['chip', 'remove-hover', 'remove-pressed', 'columns-btn']) C
 // its pressed fill), the neutral + four tone icons ≥ 3.2 on their discs — computed colours (`pairs`), light + dark.
 for (const state of ['markers', 'text', 'pressed']) CASES.push({ kind: 'v045', v: 'steps', state, pageOnly: true });
 for (const state of ['text', 'tones', 'summary']) CASES.push({ kind: 'v045', v: 'timeline', state, pageOnly: true });
-// v0.46.0 (CHANGELOG v0.46.0 / QĐ 16–18): td-diff — value / side label / muted text on the two cell tints (table and
+// v0.46.0 (CHANGELOG v0.46.0): td-diff — value / side label / muted text on the two cell tints (table and
 // inline layouts), kind labels (Thêm / Xoá / Đổi) vs the real --td-color-bg and --td-color-surface, the <summary> label at
 // rest and on its pressed fill — computed colours (`pairs`), light + dark.
 for (const state of ['table', 'inline', 'summary']) CASES.push({ kind: 'v046', v: 'diff', state, pageOnly: true });

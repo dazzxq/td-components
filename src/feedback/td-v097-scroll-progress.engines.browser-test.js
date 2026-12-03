@@ -1,7 +1,7 @@
 import { expect } from '@esm-bundle/chai';
 import './td-scroll-top.js';
 
-// v0.97.0 (CHANGELOG v0.97.0 §A) — td-scroll-top reading progress:
+// v0.97.0 (CHANGELOG v0.97.0) — td-scroll-top reading progress:
 // progress-target / progressTarget, the ring (dashoffset = 100 × (1 − p) via CSSOM), first visible match, invalid
 // selector, update() after a swap, ResizeObserver, completion (event once per element ever, check for 3 s, cleared on
 // scroll back), colours, geometry. Chromium, Firefox AND WebKit. Compare DOM nodes as booleans (chai + nodes hangs).

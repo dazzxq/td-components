@@ -1,4 +1,4 @@
-// v0.27.0 (ADR 0012, CHANGELOG v0.27.0 §B + §D) — PHP side of the SSR contracts `otp-input@1` and `copy@1`:
+// v0.27.0 (ADR 0012, CHANGELOG v0.27.0) — PHP side of the SSR contracts `otp-input@1` and `copy@1`:
 //   - td_otp_input(): NATIVE by default (works without JS: maxlength / pattern / inputmode / one-time-code), ELEMENT mode
 //     opt-in per call `element` + global Td::configure(..., ['ssr_elements' => true]); digit normalisation shared with
 //     the component; owned names reserved in `attrs`; escaping.

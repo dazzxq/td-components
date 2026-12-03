@@ -1,5 +1,5 @@
 /**
- * v0.58.0 (CHANGELOG v0.58.0 + M0 → F1, M1): the floating label does not change
+ * v0.58.0 (CHANGELOG v0.58.0 → F1): the floating label does not change
  * what assistive technology gets — the control's accessibility node is IDENTICAL to the same field in `top` mode, in
  * Chromium, Firefox and WebKit, with JS (upgraded component) and without JS (PHP markup of test/ssr/fixtures/floating.html):
  *

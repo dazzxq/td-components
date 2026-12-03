@@ -6,7 +6,7 @@ const rs = await import('./range-selection.js');
 const D = (year, month, day) => ({ year, month, day });
 const S = (start, end, side) => ({ start, end, side });
 
-// v0.61.0 (CHANGELOG v0.61.0 A1 / M1): the pure range-selection state machine behind the
+// v0.61.0 (CHANGELOG v0.61.0 A1): the pure range-selection state machine behind the
 // calendar of <td-datetime-range>. No DOM, no Date.
 
 describe('range-selection — pickDay, mode "date" (table A1)', () => {

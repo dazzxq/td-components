@@ -6,7 +6,7 @@ import './td-toggle.js';
 import './td-dropdown.js';
 import './td-checkbox.js';
 
-// v0.56.0 (CHANGELOG v0.56.0 R6–R11, M1) — <td-repeater> `disabled` / `readonly`
+// v0.56.0 (CHANGELOG v0.56.0 R6–R11) — <td-repeater> `disabled` / `readonly`
 // and the ancestor <fieldset disabled> in Chromium, Firefox AND WebKit. DOM nodes are compared as booleans.
 const link = document.createElement('link');
 link.rel = 'stylesheet';

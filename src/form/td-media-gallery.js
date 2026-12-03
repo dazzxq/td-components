@@ -1462,7 +1462,7 @@ export class TdMediaGallery extends TdFormElement {
   _restoreState(state) {
     if (typeof state !== 'string') return;
     const raw = decodeGalleryState(state);
-    // v0.51.0 QĐ 15: a caption key present ("" included) is the value; absent (an old / off
+    // v0.51.0: a caption key present ("" included) is the value; absent (an old / off
     // state) → the live caption of the same id
     for (const x of raw || []) {
       if (x && typeof x === 'object' && x.caption === undefined) {
@@ -1503,7 +1503,7 @@ export class TdMediaGallery extends TdFormElement {
         return; // read when the dialog opens / CSS only
       case 'alt-maxlength':
       case 'caption-maxlength': {
-        // v0.51.0 QĐ 8: on ↔ off → render (render() alone builds counters / errors: the tree
+        // v0.51.0: on ↔ off → render (render() alone builds counters / errors: the tree
         // equals a gallery never limited); a number → another number → texts / states only (tiles + focus kept)
         const field = name === 'alt-maxlength' ? 'alt' : 'caption';
         const prev = this._curLimits();
@@ -1911,7 +1911,7 @@ export class TdMediaGallery extends TdFormElement {
       return lis.length === this._items.length ? this._items[i]?.id ?? null : null;
     };
     const alts = new Map();
-    // v0.51.0 QĐ 19: a caption is carried over ONLY when its control differs from the expected
+    // v0.51.0: a caption is carried over ONLY when its control differs from the expected
     // projection (edited before define) — an untouched line control holds "a b", the state keeps the raw "a\nb"
     const captions = new Map();
     const mode = this._captionMode();

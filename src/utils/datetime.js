@@ -616,7 +616,7 @@ export function parseModeDb(str, mode) {
   return y ? mkParts(y[1], 1, 1, 0, 0) : null;
 }
 
-// v0.63.0 (CHANGELOG v0.63.0 § C): what a user TYPES into an `editable` picker / range. Lenient on separators, strict
+// v0.63.0 (CHANGELOG v0.63.0): what a user TYPES into an `editable` picker / range. Lenient on separators, strict
 // on the year (always 4 digits: "15/3/94" is refused, never guessed). No mask while typing — this runs when the text is
 // committed (Enter / blur / before the calendar opens).
 const T_SEP = String.raw`(?:\s*[\/.\-]\s*|\s+)`;
@@ -645,7 +645,7 @@ function typedDatePrefix(s) {
 }
 
 /**
- * Read a TYPED value of `mode` (CHANGELOG v0.63.0 § C). Trims and collapses white space; day separators `/ . -` or a space.
+ * Read a TYPED value of `mode` (CHANGELOG v0.63.0). Trims and collapses white space; day separators `/ . -` or a space.
  *   date      `d{1,2} SEP d{1,2} SEP yyyy` · 8 digits `ddmmyyyy` · ISO `yyyy-mm-dd`
  *   datetime  the date as above + (a space / ` - `) + `h{1,2}[:h.]mm` or `hhmm` · 12 digits `ddmmyyyyhhmm` · ISO `yyyy-mm-ddThh:mm`
  *   month     `m{1,2} SEP yyyy` · 6 digits `mmyyyy` · ISO `yyyy-mm`

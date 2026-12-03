@@ -1,5 +1,5 @@
 /*
- * td-chip-input (src/form/td-chip-input.js) — CHANGELOG v0.12.0 (D8–D14), inventory §2 + §7.2.
+ * td-chip-input (src/form/td-chip-input.js) — CHANGELOG v0.12.0 (D8–D14), inventory
  * Field box = content layer (solid): reuses the --td-field-* tokens from field.css; chips are plain fills
  * (capsules). Suggestions = body-portaled small popup (v0.20.0 minimal surfaces: .td-glass-surface--strong = 94 % +
  * blur(12px) + thin border + soft shadow), pad --td-glass-pad, radius --td-glass-radius, options concentric

@@ -1,5 +1,5 @@
 /**
- * trackFormDirty(form) — "unsaved changes" for a <form> (v0.44.0 §C, QĐ 18-24). Re-exported
+ * trackFormDirty(form) — "unsaved changes" for a <form> (v0.44.0). Re-exported
  * by ./form-validation.js (subpath `./form-validation`) and index.js. No element, no CSS; the discard dialog
  * (`confirmDiscard`) loads TdModal lazily.
  *

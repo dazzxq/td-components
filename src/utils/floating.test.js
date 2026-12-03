@@ -19,7 +19,7 @@ test('clamped to the layout viewport; degenerate visual viewport ignored', () =>
   assert.deepEqual(viewportBox({ innerWidth: 10, innerHeight: 20, visualViewport: { offsetTop: 0, offsetLeft: 0, width: 0, height: 0 } }), { top: 0, left: 0, right: 10, bottom: 20 });
 });
 
-// v0.118.0 (CHANGELOG v0.118.0 / QĐ 4): submenu placement beside the parent row + the safe triangle.
+// v0.118.0 (CHANGELOG v0.118.0): submenu placement beside the parent row + the safe triangle.
 const P = (x, y) => ({ x, y });
 
 test('inTriangle: inside, outside, on an edge, degenerate', () => {

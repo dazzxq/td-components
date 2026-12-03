@@ -33,7 +33,7 @@ const LABEL_KEY = { bold: 'bold', italic: 'italic', underline: 'underline', stri
  *     [helper note] [error note]
  *   </div>
  *
- * Link dialog (v0.91.0 § C): a `TdModal` (imported on first use, so the `/rich-text` subpath
+ * Link dialog (v0.91.0): a `TdModal` (imported on first use, so the `/rich-text` subpath
  * stays light) holding `div.td-rich-text-link` = URL + display text fields and two native `.td-checkbox` ticks (new tab,
  * noreferrer); actions Gỡ liên kết (editing only) / Huỷ / Áp dụng. Moving focus into it is not a blur of the field.
  *

@@ -5,7 +5,7 @@ import { fillIconSlots } from '../icons/td-icon.js';
 const DEFAULT_DURATION = 2000;
 
 /**
- * <td-copy> — ONE icon button that copies a value (v0.27.0 §D; the dcms2 action-button
+ * <td-copy> — ONE icon button that copies a value (v0.27.0; the dcms2 action-button
  * style). Token-native: needs td.css (src/styles/components/copy.css). Not form-associated.
  *
  * - The button shows ONE registry icon at a time: `copy`, then `check` + the success tone for `duration` ms after a

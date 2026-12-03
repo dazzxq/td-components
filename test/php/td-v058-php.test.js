@@ -1,4 +1,4 @@
-// v0.58.0 (CHANGELOG v0.58.0 + M0 F1, M1 / M3) — PHP side of
+// v0.58.0 (CHANGELOG v0.58.0 F1) — PHP side of
 // `label_mode => 'floating'` on td_field (native + element):
 //   - WITHOUT label_mode (and with `top` / an unknown value / no label) every call is byte-identical to v0.57.1
 //     (test/ssr/floating.baseline.json, printed by the v0.57.1 php/td.php for the same calls with label_mode removed);

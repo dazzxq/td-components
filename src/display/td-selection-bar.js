@@ -3,7 +3,7 @@ import { tdIcon } from '../icons/td-icon.js';
 import { TdMenu } from '../feedback/td-menu.js';
 // pure helper only — the group STORE is never reached from here (§4.1: always through the defined grid class)
 import { fitActions, fitSecondaries } from '../utils/media-selection-group.js';
-// v0.96.0 (CHANGELOG v0.96.0 / §5): the shared page-action fold policy (fold="count")
+// v0.96.0 (CHANGELOG v0.96.0): the shared page-action fold policy (fold="count")
 import { planActions, narrowState } from '../utils/action-fold.js';
 // side effect on purpose (CHANGELOG v0.95.0): with plain ESM the grid is defined before / with the bar
 import './td-media-grid.js';
@@ -37,7 +37,7 @@ import './td-media-grid.js';
  * @attr {string} label - Name of the panel (`role="group"`); default `TdSelectionBar.labels.region`.
  * @attr {boolean} disabled - Lock the bar.
  * @attr {string} fold - `width` (default; v0.95.0 behaviour: actions that do not fit go, from the end, into "…") |
- *   `count` (v0.96.0 shared policy, CHANGELOG v0.96.0 / §5.1: the first 2 secondaries + the primary last,
+ *   `count` (v0.96.0 shared policy, CHANGELOG v0.96.0: the first 2 secondaries + the primary last,
  *   after "…"; the rest and every `data-td-in-menu` action in "…"; bar < 480px → primary + "…" only; then step 2 folds
  *   the shown secondaries that do not fit — never the primary). Unknown → `width`.
  * @attr {string} surface - `solid` (default) | `glass` (v0.96.0, opt-in exception to ADR 0011 rule 2 — ADR 0044:
@@ -873,7 +873,7 @@ export class TdSelectionBar extends TdBaseElement {
   }
 
   /**
-   * @private v0.96.0 fold="count" (CHANGELOG v0.96.0 + §4.5). Step 1 = planActions (narrow = the bar itself
+   * @private v0.96.0 fold="count" (CHANGELOG v0.96.0). Step 1 = planActions (narrow = the bar itself
    * < 480px, with hysteresis); the winning primary is moved after "…" and kept across rebuilds (`keep`). Step 2 =
    * fitSecondaries over the shown secondaries (frame = the tray, which flex-grows into the room left by × + count;
    * fixed = the other site children with their gaps + the primary). Widths are measured in one pass (cache) when dirty.

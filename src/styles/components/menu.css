@@ -1,5 +1,5 @@
 /*
- * TdMenu (src/feedback/td-menu.js) — CHANGELOG v0.12.0 (D1–D7), inventory §1 + §7.1, 135 kit td-ui.css:88-236,
+ * TdMenu (src/feedback/td-menu.js) — CHANGELOG v0.12.0 (D1–D7), inventory, 135 kit td-ui.css:88-236,
  * :859-888 (§10) translated to td tokens.
  * Menu = body-portaled small popup (v0.20.0 minimal surfaces: .td-glass-surface--strong recipe = 94 % + blur(12px) +
  * thin border + soft shadow; fallbacks come from the recipe), pad --td-glass-pad, radius --td-glass-radius, items
@@ -271,7 +271,7 @@
 		visibility: hidden;
 	}
 
-	/* ---- v0.53.0 menu panel (CHANGELOG v0.53.0 / QĐ 11, ADR 0026): role="dialog" hosting role="menu"
+	/* ---- v0.53.0 menu panel (CHANGELOG v0.53.0, ADR 0026): role="dialog" hosting role="menu"
 	   sections + custom rows. The row inherits the surface; the caller's content brings its own controls (no hover, no
 	   pressed fill, no min-height on the row). No new token. ---- */
 	.td-menu--panel:focus {

@@ -56,7 +56,7 @@ const CASES = [
     props: () => ({ formatInfo: () => 'Trang có 23 mục' }),
     check(el) { expect(el.querySelector('.td-pagination__info').textContent).to.equal('Trang có 23 mục'); },
   },
-  // v0.59.0 (CHANGELOG v0.59.0 §F): the new attribute-backed setters, assigned before the upgrade
+  // v0.59.0 (CHANGELOG v0.59.0): the new attribute-backed setters, assigned before the upgrade
   {
     tag: 'td-pagination', attrs: { 'total-items': '4' }, props: () => ({ hideSinglePage: true }),
     check(el) { expect(el.querySelector('.td-pagination__controls').hidden).to.equal(true); },

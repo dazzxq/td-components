@@ -2,7 +2,7 @@ import { TdBaseElement } from '../base/td-base-element.js';
 import { tdIcon, SVG_TAGS, SVG_ATTRS, SVG_VIEWBOX } from '../icons/td-icon.js';
 import { TdMenu } from '../feedback/td-menu.js';
 import { safeButtonHref } from '../form/td-button.js';
-// pure helpers only (CHANGELOG v0.96.0 / §4.5)
+// pure helpers only (CHANGELOG v0.96.0)
 import { fitSecondaries } from '../utils/media-selection-group.js';
 import { planActions, narrowState } from '../utils/action-fold.js';
 

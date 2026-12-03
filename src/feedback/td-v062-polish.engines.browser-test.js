@@ -220,7 +220,7 @@ describe('media-picker dialog motion = modal motion (CHANGELOG v0.62.0)', () => 
 });
 
 // ---- E: scroll-top colours -------------------------------------------------------------------------------------------
-describe('td-scroll-top color / text-color (CHANGELOG v0.32.0)', () => {
+describe('td-scroll-top color / text-color (CHANGELOG v0.62.0)', () => {
   function mount(attrs) {
     const el = document.createElement('td-scroll-top');
     for (const [k, v] of Object.entries(attrs)) el.setAttribute(k, v);

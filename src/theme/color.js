@@ -1,5 +1,5 @@
 /**
- * Colour core (v0.42.0,  / QĐ11) — PURE: no DOM, no dependency, same results in Node and every browser engine.
+ * Colour core (v0.42.0) — PURE: no DOM, no dependency, same results in Node and every browser engine.
  * One home for what the kit used to compute in four places (dom-utils, td-button, td-tooltip, td-pagination) and for the
  * palette generator (palette.js):
  *

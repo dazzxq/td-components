@@ -1,7 +1,7 @@
 import { expect } from '@esm-bundle/chai';
 import { TdModal } from './td-modal.js';
 
-// v0.59.0 (CHANGELOG v0.59.0 §B, QĐ B1–B3) — the `message` of TdModal.confirm / success / error / info: a string
+// v0.59.0 (CHANGELOG v0.59.0) — the `message` of TdModal.confirm / success / error / info: a string
 // (unchanged — td-v059-baseline covers the markup), a Node (inserted as is) or an array (strings → one <p> each as TEXT,
 // Nodes as is, null / undefined skipped). Never parsed as HTML. The new spacing CSS sits on `.td-modal__text--blocks`
 // only (messageHtml keeps its look). Chromium, Firefox AND WebKit. DOM nodes compared as booleans.

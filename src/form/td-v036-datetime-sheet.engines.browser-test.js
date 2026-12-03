@@ -1,4 +1,4 @@
-// v0.36.0 → v0.60.0 (CHANGELOG v0.60.0 A5 / C6 / M0): the compact
+// v0.36.0 → v0.60.0 (CHANGELOG v0.60.0 A5 / C6): the compact
 // bottom sheet of td-datetime-picker below 720 px in Chromium, Firefox AND WebKit. The sheet holds the CALENDAR now (no number
 // fields, no preview line): 3 visible wheel rows in datetime mode, the actions pinned at the bottom of the sheet (the modal
 // body is the scroller), seven ≥ 44 px day cells from 320 px up on a coarse pointer (the sheet's side padding shrinks:

@@ -4,7 +4,7 @@ import { TdModal } from '../feedback/td-modal.js';
 import { TdDatetimeRange } from './td-datetime-range.js';
 import { TdDatetimePicker } from './td-datetime-picker.js';
 
-// v0.61.0 ("Bổ sung owner 2026-10-09: datetime 2 màn", M1b) — the datetime
+// v0.61.0 ("Bổ sung owner 2026-10-09: datetime 2 màn") — the datetime
 // dialogs are TWO screens (date → time) in Chromium, Firefox AND WebKit: <td-datetime-picker mode="datetime"> (popover ≥ 720,
 // sheet < 720) and <td-datetime-range mode="datetime">. The transition tables, the confirmation rule ("Chọn" only on the time
 // screen; the one exception: a completely empty range draft), TimeStep.show() (every route centres both wheels, focus policy),

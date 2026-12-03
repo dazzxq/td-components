@@ -479,7 +479,7 @@ async function pressedMatches(page, t) {
 
 /* ------------------------------------------------------------------ (a) Chromium semantics */
 
-/** v0.95.0 td-check-matrix mode="override" (CHANGELOG v0.95.0 / §13.3): two quick taps on one inherit cell =
+/** v0.95.0 td-check-matrix mode="override" (CHANGELOG v0.95.0): two quick taps on one inherit cell =
  * two steps (inherit → grant → deny) + two `change`, never a double-tap zoom (`.td-check-matrix__tri` touch-action
  * manipulation, visualViewport.scale stays 1). Chromium semantics + WebKit iPhone smoke. */
 const ovCell = '#rsp-matrix-ov tr[data-r="3"] .td-check-matrix__cell[data-col-active]';
@@ -979,7 +979,7 @@ async function chromiumSemantics(browser) {
       expect(st.ta === 'manipulation', `touch-action ${st.ta}`);
     });
 
-    // v0.58.0 floating labels (QĐ 6, 6b, 6c —, r2 #5)
+    // v0.58.0 floating labels (r2 #5)
     await it(tag, 'floating: field ≥ 44 px + value ≥ 16 px; a tap on the resting / raised label focuses the control; a tap on the value text hits the control', async () => {
       await load(page);
       const m = await page.evaluate(() => ['#rsp-fl-empty', '#rsp-fl-value', '#rsp-fl-date', '#rsp-fl-prefix'].map((id) => {

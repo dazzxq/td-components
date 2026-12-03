@@ -1,5 +1,5 @@
 /*
- * td-dropdown (src/form/td-dropdown.js) — CHANGELOG v0.9.0 (D17–D19), inventory §7.4, 135 kit §10.5.
+ * td-dropdown (src/form/td-dropdown.js) — CHANGELOG v0.9.0 (D17–D19), inventory, 135 kit.
  * Trigger = field look (content layer, solid): reuses the --td-field-* tokens from field.css.
  * Menu = body-portaled small popup (v0.20.0 minimal surfaces: .td-glass-surface--strong = 94 % + blur(12px) + thin
  * border + soft shadow), pad --td-glass-pad, radius --td-glass-radius, options concentric (--td-glass-radius-inner)

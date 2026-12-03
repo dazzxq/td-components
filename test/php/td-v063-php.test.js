@@ -1,4 +1,4 @@
-// v0.63.0 (CHANGELOG v0.63.0 § A, M0) — PHP side of `editable`: td_datetime_picker() / td_date() /
+// v0.63.0 (CHANGELOG v0.63.0) — PHP side of `editable`: td_datetime_picker() / td_date() /
 // td_datetime_range() print the host attribute `editable` for `['editable' => true]` and NOTHING else changes — the SSR markup
 // (native input(s) + trigger) is byte-identical to the same call without the option; the element does not adopt it (another
 // markup) and takes its existing safe-render path. A falsy option prints nothing; `attrs` cannot smuggle a second `editable`.

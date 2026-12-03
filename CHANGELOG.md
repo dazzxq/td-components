@@ -292,7 +292,7 @@ All notable changes to **td-components** are documented here.
 
 ## 0.114.0
 
-dsuite 14/11 (album lightbox toàn màn hình + panel thông tin ảnh). Plan v0.114.0.
+dsuite 14/11 (album lightbox toàn màn hình + panel thông tin ảnh). Plan v0.114.0-lightbox-fill-sheet.md (đã xoá; xem git history).
 
 ### Thêm
 - `TdLightbox.open(items, { fit: 'fill' })` (mặc định `'contain'`, không đổi): ảnh (cả ảnh nhỏ) phóng tới lớn nhất trong vùng
@@ -517,7 +517,7 @@ sau"); chỉ CSS, không đổi API. Chế độ `pages` đã dùng `td-paginati
 
 ## 0.100.0
 
-**Bản dọn việc tồn: dropzone SSR, kiểm thử "Bây giờ" ngoài min–max, nâng dev deps** (plan).
+**Bản dọn việc tồn: dropzone SSR, kiểm thử "Bây giờ" ngoài min–max, nâng dev deps** (plan v0.100.0-batch.md (đã xoá; xem git history)).
 Thêm mới, không đổi hành vi cũ.
 
 - **Dropzone SSR (ADR 0012, contract `dropzone@1`):** helper PHP mới `td_dropzone($name, $o)`. Mặc định in
@@ -539,7 +539,7 @@ Thêm mới, không đổi hành vi cũ.
 ## 0.99.0
 
 **`<td-tabs>` khoá từng thẻ + sửa dải thanh cuộn khi site tự đặt `scrollbar-gutter: stable`** (yêu cầu + báo lỗi của
-dsuite 07/11; plan). Thêm mới, thẻ không khoá giữ nguyên hành vi cũ.
+dsuite 07/11; plan v0.99.0-tabs-disabled.md (đã xoá; xem git history)). Thêm mới, thẻ không khoá giữ nguyên hành vi cũ.
 
 - Thẻ `{ disabled: true, disabledReason: '…' }` (chỉ `=== true` mới khoá; lý do là text, cắt gọn, tối đa 200 ký tự,
   thành `title` native). Thẻ khoá có `aria-disabled="true"` (không dùng `disabled` native), vẫn focus được và phím mũi
@@ -558,7 +558,7 @@ dsuite 07/11; plan). Thêm mới, thẻ không khoá giữ nguyên hành vi cũ.
 
 ## 0.98.0
 
-**`TdModal.confirm({ initialFocus })`** (yêu cầu dsuite 07/11; plan).
+**`TdModal.confirm({ initialFocus })`** (yêu cầu dsuite 07/11; plan v0.98.0-confirm-initial-focus.md (đã xoá; xem git history)).
 Thêm mới, mặc định giữ nguyên hành vi cũ.
 
 - `initialFocus: 'cancel' | 'confirm'`, mặc định `'cancel'`. `'confirm'`: focus ban đầu ở nút xác nhận (thao tác lặp
@@ -570,7 +570,7 @@ Thêm mới, mặc định giữ nguyên hành vi cũ.
 ## 0.97.0
 
 **`<td-scroll-top>` vòng tiến độ đọc + `<td-dropdown>` xem trước phông chữ** (yêu cầu owner 05/11, mang từ dwp;
-plan). Thêm mới, không đổi hành vi cũ.
+plan v0.97.0-scroll-progress-dropdown-font.md (đã xoá; xem git history)). Thêm mới, không đổi hành vi cũ.
 
 - `<td-scroll-top progress-target="…">` (CSS selector, phần tử đầu tiên đang hiển thị) hoặc `el.progressTarget = el`:
   vòng quanh nút đầy dần theo phần bài đã đọc (công thức của dwp). Hết bài: mũi tên thành dấu tích 3 giây và phát
@@ -588,7 +588,7 @@ plan). Thêm mới, không đổi hành vi cũ.
 ## 0.96.3
 
 **`<td-datetime-range>`: dải khoảng trên lịch gọn và liền** (yêu cầu dsuite 05/11;
-plan). Chỉ đổi CSS trong hộp range, picker đơn không đổi.
+plan v0.96.3-range-calendar.md (đã xoá; xem git history)). Chỉ đổi CSS trong hộp range, picker đơn không đổi.
 
 - Mỗi tuần là một dải liền (nền ô), vuông trong hàng, chỉ bo ở đầu / cuối khoảng và đầu / cuối hàng. Bỏ hai đường kẻ
   trên / dưới của phần xem trước: xem trước chỉ còn màu nhạt hơn, ô cuối xem trước bo phía cuối, không có khung riêng.
@@ -613,7 +613,7 @@ nút primary nhãn dài "Thêm vào album" + "…", nút "…" nằm chồng lê
 ## 0.96.1
 
 **`<td-icon-picker>`: nhãn tiếng Việt trên ô, nhóm + hàng lọc, ô "Không icon", nạp lười icon của site** (yêu cầu dsuite 04/11;
-plan). Mọi thứ đều **opt-in**: không bật thì popup và markup SSR giống 0.94.0.
+plan v0.96.0-icon-picker.md (đã xoá; xem git history)). Mọi thứ đều **opt-in**: không bật thì popup và markup SSR giống 0.94.0.
 
 - `trigger-text="label"` + `value-label`: ô hiện nhãn VI (`value-label` → nhãn trong dữ liệu tìm kiếm → tên). PHP
   `td_icon_picker()` nhận `trigger_text`, `value_label` và in sẵn nhãn nên JS nhận tại chỗ.
@@ -628,7 +628,7 @@ plan). Mọi thứ đều **opt-in**: không bật thì popup và markup SSR gi�
 ## 0.96.0
 
 **Thanh nút đầu trang tự gấp, nút "đang chờ" cho mọi `.td-btn`, nút bật/tắt trong lightbox, modal chạy chung wp.media**
-(yêu cầu dwp K10–K12, dsuite; một lô song song, 2026-11-05). Plan lô,
+(yêu cầu dwp K10–K12, dsuite; một lô song song, 2026-11-05). Plan lô v0.96.0-batch.md (đã xoá; xem git history),
 [ADR 0042](docs/internal/decisions/0042-modal-external-overlays-wp.md),
 [ADR 0043](docs/internal/decisions/0043-button-busy-helper.md),
 [ADR 0044](docs/internal/decisions/0044-glass-selection-bar.md).
@@ -670,7 +670,7 @@ plan). Mọi thứ đều **opt-in**: không bật thì popup và markup SSR gi�
 ## 0.95.0
 
 **Thanh thao tác hàng loạt, ma trận quyền ba trạng thái, upload nền của media picker, `.td-card` và ba nâng cấp nhỏ**
-(yêu cầu dwp K5–K9, dcms2, dsuite; một lô song song, 2026-11-04). Plan lô,
+(yêu cầu dwp K5–K9, dcms2, dsuite; một lô song song, 2026-11-04). Plan lô v0.95.0-batch.md (đã xoá; xem git history),
 [ADR 0040](docs/internal/decisions/0040-check-matrix-override-mode.md),
 [ADR 0041](docs/internal/decisions/0041-media-picker-background-uploads.md).
 
@@ -765,7 +765,7 @@ plan). Mọi thứ đều **opt-in**: không bật thì popup và markup SSR gi�
 ## 0.94.0
 
 **+113 icon, dữ liệu tìm kiếm EN + VI cho mọi icon, và `<td-icon-picker>`** (yêu cầu dcms2 02–03/11/2026, 2026-11-03).
-Plan, [ADR 0039](docs/internal/decisions/0039-owner-drawn-icons.md).
+Plan v0.94.0-icons-picker.md (đã xoá; xem git history), [ADR 0039](docs/internal/decisions/0039-owner-drawn-icons.md).
 
 ### Added
 
@@ -832,7 +832,7 @@ Plan, [ADR 0039](docs/internal/decisions/0039-owner-drawn-icons.md).
   JPEG, JPEG xoay theo EXIF như trình duyệt), rồi giải mã **một lần** với cả hai chiều ≤ 320 (giữ giới hạn bảo mật của
   0.93.0). Không đọc được kích thước, định dạng khác, hoặc PNG có EXIF xoay / WebP có EXIF (hướng xoay không chắc giữa
   các trình duyệt) → giữ icon loại, không giải mã. Không đổi CSS / token / CSP.
-  Plan.
+  Plan v0.93.1-preview-cover.md (đã xoá; xem git history).
 
 ### Internal
 
@@ -840,7 +840,7 @@ Plan, [ADR 0039](docs/internal/decisions/0039-owner-drawn-icons.md).
 
 ## 0.93.0
 
-**Thả file thẳng vào lưới `td-media-picker` đang mở** (owner chốt 31/10 + 02/11/2026). Plan.
+**Thả file thẳng vào lưới `td-media-picker` đang mở** (owner chốt 31/10 + 02/11/2026). Plan v0.93.0-media-picker-grid-drop.md (đã xoá; xem git history).
 
 - **Added (`td-media-picker`): thả file vào picker.** Kéo file từ máy vào picker đang mở (khi adapter có `upload`):
   - Site **không** khai báo `uploadFields` → tải ngay tại chỗ: mỗi file thành một card giữ chỗ đầu lưới, ảnh xem trước
@@ -861,7 +861,7 @@ Plan, [ADR 0039](docs/internal/decisions/0039-owner-drawn-icons.md).
 
 ## 0.92.0
 
-Hai yêu cầu từ dsuite (01–02/11/2026). Plan.
+Hai yêu cầu từ dsuite (01–02/11/2026). Plan v0.92.0-tabs-fit-layout.md (đã xoá; xem git history).
 
 - **Added (`td-tabs`): `layout="equal|fit"`** (owner dsuite: "hỗ trợ 2 mode là tận dụng full width của tabs hoặc adapt
   theo width của text"). `equal` (mặc định, giá trị lạ / vắng) = hành vi cũ từng byte. `fit`: mỗi tab rộng theo chữ,
@@ -878,7 +878,7 @@ Hai yêu cầu từ dsuite (01–02/11/2026). Plan.
 
 **Hộp thoại chèn link bằng td-modal + `target` / `noreferrer` theo từng link** (owner 2026-11-01: "phải là mở modal ra để
 chèn link… xử lý open new tab hay không, thêm cả no referer"), và **dải thanh cuộn sáng khi mở overlay** (dsuite báo).
-Plan, [ADR 0038](docs/internal/decisions/0038-rich-text-per-link-target-rel.md).
+Plan v0.91.0-link-modal-gutter.md (đã xoá; xem git history), [ADR 0038](docs/internal/decisions/0038-rich-text-per-link-target-rel.md).
 
 ### Cho site đang dùng `td-rich-text` (đọc trước khi nâng)
 
@@ -909,7 +909,7 @@ Plan, [ADR 0038](docs/internal/decisions/0038-rich-text-per-link-target-rel.md).
 ## 0.90.0
 
 **Resize / tối ưu ảnh ngay trong trình duyệt trước khi upload** (owner 2026-10-31: "mỗi site một chất lượng, ảnh Sony 30 MB về trần";
-plan, [ADR 0037](docs/internal/decisions/0037-client-image-resize.md),
+plan v0.90.0-image-resize.md (đã xoá; xem git history), [ADR 0037](docs/internal/decisions/0037-client-image-resize.md),
 [hướng dẫn](docs/guides/image-upload-limits.md)). **Opt-in và không phá vỡ**: không đặt policy = hành vi 0.89 từng byte
 (kit không đọc file, hook upload nhận đúng `{ onProgress, signal }`, không đổi DOM / event).
 
@@ -998,7 +998,7 @@ attribute / event. Giao diện trạng thái rỗng đổi (hết viền đứt,
 
 ## 0.88.0
 
-**`<td-rich-text>` — trình soạn thảo bình luận (ProseMirror), cho dsuite** (plan,
+**`<td-rich-text>` — trình soạn thảo bình luận (ProseMirror), cho dsuite** (plan v0.88.0-rich-text.md (đã xoá; xem git history),
 Codex plan APPROVE r2; [thiết kế](docs/internal/research/rich-text-design-2026-10-30.md)). Không phá vỡ: component mới,
 subpath opt-in, KHÔNG vào barrel gốc.
 
@@ -1027,7 +1027,7 @@ subpath opt-in, KHÔNG vào barrel gốc.
 ## 0.87.0
 
 **P3 của yêu cầu dsuite: ô icon lớn, dòng tạo trong multi-select, tự vẽ nhãn dòng dropdown**
-(plan, Codex plan APPROVE r2). Không phá vỡ: không
+(plan v0.87.0-p3-tiles-chip-create-render-option.md (đã xoá; xem git history), Codex plan APPROVE r2). Không phá vỡ: không
 dùng ba tính năng mới → DOM và hành vi y như 0.86.0.
 
 ### Added
@@ -1057,7 +1057,7 @@ dùng ba tính năng mới → DOM và hành vi y như 0.86.0.
 ## 0.86.0
 
 **`td-dropdown` nạp danh sách bất đồng bộ, danh sách lớn** (yêu cầu dsuite-40 R5;
-plan, Codex plan APPROVE r3). Không phá vỡ: không gán `load` và danh
+plan v0.86.0-dropdown-load.md (đã xoá; xem git history), Codex plan APPROVE r3). Không phá vỡ: không gán `load` và danh
 sách ≤ 200 dòng → DOM và hành vi y như 0.85.0, trừ một sửa lỗi lệch ở mục Changed.
 
 ### Added
@@ -1085,7 +1085,7 @@ sách ≤ 200 dòng → DOM và hành vi y như 0.85.0, trừ một sửa lỗi 
 ## 0.85.0
 
 **`td-dropdown` chế độ "chọn để thêm"** (yêu cầu dsuite-40: ô "+ Thêm mẫu khuyến mãi" chọn từ danh mục;
-plan, Codex plan APPROVE r3). Không phá vỡ: không có `mode="action"` và
+plan v0.85.0-dropdown-action.md (đã xoá; xem git history), Codex plan APPROVE r3). Không phá vỡ: không có `mode="action"` và
 `trigger-meta` → DOM, event và form y như 0.84.0.
 
 ### Added
@@ -1104,7 +1104,7 @@ plan, Codex plan APPROVE r3). Không phá vỡ: không có `mode="action"` và
 ## 0.84.0
 
 **`td-dropdown` dòng giàu thông tin, nhóm có tiêu đề, tìm rộng hơn** (yêu cầu dsuite-40: các ô "+ Thêm …" chọn từ danh mục;
-plan, Codex plan APPROVE r3). Không phá vỡ: option không dùng trường mới → DOM, hành vi
+plan v0.84.0-dropdown-rich.md (đã xoá; xem git history), Codex plan APPROVE r3). Không phá vỡ: option không dùng trường mới → DOM, hành vi
 và chiều cao menu y như 0.83.0.
 
 ### Added
@@ -1133,7 +1133,7 @@ và chiều cao menu y như 0.83.0.
 
 ## 0.83.0
 
-**`td-tabs` chế độ link — điều hướng giữa trang** (yêu cầu dsuite-40: thay thanh điều hướng phụ tự viết; plan, Codex plan APPROVE r3).
+**`td-tabs` chế độ link — điều hướng giữa trang** (yêu cầu dsuite-40: thay thanh điều hướng phụ tự viết; plan v0.83.0-tabs-links.md (đã xoá; xem git history), Codex plan APPROVE r3).
 Không phá vỡ: không thẻ nào có `href` → tablist y như 0.82.0.
 
 ### Added
@@ -1156,7 +1156,7 @@ Không phá vỡ: không thẻ nào có `href` → tablist y như 0.82.0.
 
 ## 0.82.0
 
-**`swatch` cho option `td-dropdown` và `td-chip-input`** (yêu cầu dsuite-40: chọn màu sản phẩm; plan, Codex plan APPROVE r3).
+**`swatch` cho option `td-dropdown` và `td-chip-input`** (yêu cầu dsuite-40: chọn màu sản phẩm; plan v0.82.0-option-swatch.md (đã xoá; xem git history), Codex plan APPROVE r3).
 Không phá vỡ: option không có `swatch` cho DOM y như 0.81.0; marker SSR `dropdown@1` / `chip-input@1` giữ nguyên.
 
 ### Added
@@ -1172,7 +1172,7 @@ Không phá vỡ: option không có `swatch` cho DOM y như 0.81.0; marker SSR `
 
 ## 0.81.0
 
-**`td-media-gallery` lưới gọn kiểu dcms2** (owner 2026-10-20; plan, Codex plan APPROVE r2).
+**`td-media-gallery` lưới gọn kiểu dcms2** (owner 2026-10-20; plan v0.81.0-media-gallery-dcms2-grid.md (đã xoá; xem git history), Codex plan APPROVE r2).
 **Phá vỡ DOM**: marker SSR `media-gallery@2`. FormData, event, `value`, `items`, `selection`, API công khai giữ nguyên.
 
 ### Breaking
@@ -1214,7 +1214,7 @@ Không phá vỡ: option không có `swatch` cho DOM y như 0.81.0; marker SSR `
 ## 0.80.0
 
 **`td-choice-group` ô đang chọn nổi bật theo accent + floating label có khoảng thở** (owner 2026-10-16, chọn mẫu C;
-plan). Chỉ CSS: DOM, SSR, JS, PHP, API không đổi.
+plan v0.80.0-choice-selected-floating-spacing.md (đã xoá; xem git history)). Chỉ CSS: DOM, SSR, JS, PHP, API không đổi.
 
 ### Changed (visual)
 
@@ -1241,7 +1241,7 @@ plan). Chỉ CSS: DOM, SSR, JS, PHP, API không đổi.
 
 ## 0.79.2
 
-**`td-media-field` `hide-alt`** (yêu cầu dsuite K-A5-5; hướng chốt qua Codex think-about; plan). Không phá vỡ.
+**`td-media-field` `hide-alt`** (yêu cầu dsuite K-A5-5; hướng chốt qua Codex think-about; plan v0.79.2-media-field-hide-alt.md (đã xoá; xem git history)). Không phá vỡ.
 
 ### Added
 
@@ -1250,7 +1250,7 @@ plan). Chỉ CSS: DOM, SSR, JS, PHP, API không đổi.
 
 ## 0.79.1
 
-**`td-media-field` y hệt dcms2** (owner 2026-10-18: "làm giống như bên dcms2 đi"; plan). Chỉ CSS: DOM, marker `media-field@2`, PHP, JS, API không đổi.
+**`td-media-field` y hệt dcms2** (owner 2026-10-18: "làm giống như bên dcms2 đi"; plan v0.79.1-media-field-dcms2-exact.md (đã xoá; xem git history)). Chỉ CSS: DOM, marker `media-field@2`, PHP, JS, API không đổi.
 
 ### Changed (visual)
 
@@ -1260,7 +1260,7 @@ plan). Chỉ CSS: DOM, SSR, JS, PHP, API không đổi.
 ## 0.79.0
 
 **`td-media-field` kiểu placeholder dcms2: bỏ nút "Đổi ảnh" / "Gỡ", X đỏ ở góc khung, nút cắt dạng icon; thêm `hide-label` / `hide-hints` / `--td-media-field-frame-radius`**
-(yêu cầu dsuite K-A5-4, owner duyệt 2026-10-17; plan). Mặc định mới của cả kit (không opt-in).
+(yêu cầu dsuite K-A5-4, owner duyệt 2026-10-17; plan v0.79.0-media-field-placeholder.md (đã xoá; xem git history)). Mặc định mới của cả kit (không opt-in).
 Form (FormData, event, `value`, picker) không đổi.
 
 ### Breaking
@@ -1298,7 +1298,7 @@ Form (FormData, event, `value`, picker) không đổi.
 ## 0.78.0
 
 **`TdModal.show({ backdropCloses: true })`: bấm nền mờ đóng modal — opt-in, mặc định tắt** (yêu cầu của dwp khi port sang td,
-2026-10-17; plan; [ADR 0006](docs/internal/decisions/0006-modal-no-backdrop-close.md) § Addendum v0.78.0).
+2026-10-17; plan v0.78.0-modal-backdrop-closes.md (đã xoá; xem git history); [ADR 0006](docs/internal/decisions/0006-modal-no-backdrop-close.md) § Addendum v0.78.0).
 Mặc định không đổi: không có option thì bấm nền vẫn không bao giờ đóng.
 
 ### Added
@@ -1322,7 +1322,7 @@ Mặc định không đổi: không có option thì bấm nền vẫn không bao
 ## 0.77.0
 
 **`td-media-field`: khung xem trước luôn là ô vuông 1:1, ảnh `contain` bên trong (mặc định mới); tắt bằng `preview-shape="ratio"`**
-(owner qua dsuite, 2026-10-16; plan). Mẫu là placeholder của dcms2 media picker
+(owner qua dsuite, 2026-10-16; plan v0.77.0-media-field-square.md (đã xoá; xem git history)). Mẫu là placeholder của dcms2 media picker
 (`aspectRatio` mặc định `1/1`, ảnh `object-contain`). Trước đây khung theo `aspect-ratio` (hoặc theo tỉ lệ ảnh khi không đặt) và ảnh `cover`.
 
 ### Changed
@@ -1355,7 +1355,7 @@ Không ảnh hưởng: `td-media-gallery` (ô gallery vốn vuông), `td-media-p
 ## 0.76.0
 
 **`td-badge` đổi kiểu mặc định sang "tinted" (nền pastel đậm vừa, chữ đậm, không viền nhìn thấy, bóng đổ mềm hai lớp) và thêm biến thể kính `--glass` (opt-in)**
-(owner kit, 2026-10-16; plan, [ADR 0011 › Bổ sung v0.76](docs/internal/decisions/0011-minimal-surfaces.md)). Badge success / warning / danger / info
+(owner kit, 2026-10-16; plan v0.76.0-badge-tinted-glass.md (đã xoá; xem git history), [ADR 0011 › Bổ sung v0.76](docs/internal/decisions/0011-minimal-surfaces.md)). Badge success / warning / danger / info
 trước đây là nền đặc (`--td-solid-*`, chữ trắng, warning chữ đen trên amber `#f59e0b`); nay là nền ~200 + chữ ~800 (tối: nền ~900 + chữ ~200). Chữ trắng trên cam `#f97316` chỉ đạt 2.8:1
 nên không làm kiểu "đặc + chữ trắng" nữa. Mọi cặp chữ / nền vẫn ≥ 4.7:1, sáng và tối.
 
@@ -1404,7 +1404,7 @@ Site đang dựa vào badge đặc kiểu cũ thì đặt lại token (không c�
 ## 0.75.0
 
 **Cropper `pan` (M2): `mode` / `shape` đi qua mọi nơi nhúng `td-cropper` — hộp thoại, `td-media-field`, `td-media-gallery`, media picker và helper PHP**
-(owner kit, 2026-10-14; plan, [ADR 0036](docs/internal/decisions/0036-cropper-pan-mode.md)). Ví dụ avatar tròn:
+(owner kit, 2026-10-14; plan v0.73.0-cropper-pan-mode.md (đã xoá; xem git history), [ADR 0036](docs/internal/decisions/0036-cropper-pan-mode.md)). Ví dụ avatar tròn:
 `<td-media-field usage croppable crop-ratio="1" crop-mode="pan" crop-shape="circle">`. Hoàn toàn opt-in: vắng tham số thì `<td-cropper>` trong hộp thoại
 không có attribute `mode` / `shape` (DOM và hành vi giống từng byte 0.74.0).
 
@@ -1429,7 +1429,7 @@ không có attribute `mode` / `shape` (DOM và hành vi giống từng byte 0.74
 ## 0.74.0
 
 **`td-media-picker`: hai khu "Album" và "Ảnh" ở cấp ngoài nhận ra ngay, bìa album không bị cắt, thẻ album kiểu "chồng ảnh"** (yêu cầu từ site dsuite, owner kit đã duyệt phương án B;
-plan). Không đổi API JS, adapter, request hay event.
+plan v0.74.0-media-picker-album-sections.md (đã xoá; xem git history)). Không đổi API JS, adapter, request hay event.
 
 ### Changed
 
@@ -1456,7 +1456,7 @@ plan). Không đổi API JS, adapter, request hay event.
 ## 0.73.0
 
 **`td-cropper` kiểu `mode="pan"`: khung cố định, kéo / phóng ảnh bên dưới (avatar) — mốc M1; kiểu cũ `box` không đổi** (owner kit, 2026-10-14;
-plan, [ADR 0036](docs/internal/decisions/0036-cropper-pan-mode.md)). Option cho hộp thoại, media field / gallery / picker và PHP là mốc M2, xong ở [0.75.0](#0750) (dời sang 0.75.0 vì 0.74.0 dành cho picker).
+plan v0.73.0-cropper-pan-mode.md (đã xoá; xem git history), [ADR 0036](docs/internal/decisions/0036-cropper-pan-mode.md)). Option cho hộp thoại, media field / gallery / picker và PHP là mốc M2, xong ở [0.75.0](#0750) (dời sang 0.75.0 vì 0.74.0 dành cho picker).
 
 ### Added
 
@@ -1484,7 +1484,7 @@ plan, [ADR 0036](docs/internal/decisions/0036-cropper-pan-mode.md)). Option cho 
 ## 0.72.0
 
 **`td-media-picker`: `autoSelectFirst` mặc định chỉ bật cho picker chọn MỘT ảnh — picker `multiple` (album, `td-media-gallery`) mở ra chưa chọn gì** (owner kit: "ko nhé";
-plan, [ADR 0013 § Bổ sung v0.72](docs/internal/decisions/0013-media-picker-boundary.md#bổ-sung-v072)).
+plan v0.72.0-auto-select-single-only.md (đã xoá; xem git history), [ADR 0013 § Bổ sung v0.72](docs/internal/decisions/0013-media-picker-boundary.md#bổ-sung-v072)).
 
 ### Changed
 
@@ -1508,7 +1508,7 @@ plan, [ADR 0013 § Bổ sung v0.72](docs/internal/decisions/0013-media-picker-bo
 ## 0.71.0
 
 **`td-media-field`: bề rộng riêng cho khung ảnh (`--td-media-field-frame-w`) · `td-table`: thông báo rỗng canh theo vùng đang nhìn thấy** (yêu cầu K10 / K11 của dsuite,
-owner kit duyệt; plan).
+owner kit duyệt; plan v0.71.0-field-frame-table-empty.md (đã xoá; xem git history)).
 
 ### Added
 
@@ -1531,7 +1531,7 @@ owner kit duyệt; plan).
 ## 0.70.0
 
 **`td-tabs`: số đếm có màu cạnh nhãn thẻ (`count`, `tone`, `setTabCount`)** (yêu cầu K9 của dsuite, owner kit duyệt;
-plan, [ADR 0035](docs/internal/decisions/0035-tabs-count-pill.md)).
+plan v0.70.0-tabs-counts.md (đã xoá; xem git history), [ADR 0035](docs/internal/decisions/0035-tabs-count-pill.md)).
 
 ### Added
 
@@ -1549,7 +1549,7 @@ plan, [ADR 0035](docs/internal/decisions/0035-tabs-count-pill.md)).
 ## 0.69.0
 
 **`td-button` / `td_button`: biến thể `plain`, nút chữ cho hành động nằm trong dòng chữ** (owner kit, 2026-10-12, từ ảnh chụp của dsuite;
-plan).
+plan v0.69.0-button-plain.md (đã xoá; xem git history)).
 
 ### Added
 
@@ -1565,7 +1565,7 @@ plan).
 ## 0.68.0
 
 **`td-media-picker`: `autoSelectFirst` bật mặc định** (owner kit, 2026-10-12: "bật đê";
-plan, [ADR 0013 § Bổ sung v0.68](docs/internal/decisions/0013-media-picker-boundary.md)).
+plan v0.68.0-auto-select-default-on.md (đã xoá; xem git history), [ADR 0013 § Bổ sung v0.68](docs/internal/decisions/0013-media-picker-boundary.md)).
 
 ### Changed
 
@@ -1583,7 +1583,7 @@ plan, [ADR 0013 § Bổ sung v0.68](docs/internal/decisions/0013-media-picker-bo
 ## 0.67.0
 
 **`td-media-picker`: chọn sẵn ảnh đầu khi mở (`autoSelectFirst`, opt-in)** (owner kit, 2026-10-11;
-plan, [ADR 0013 § Bổ sung v0.67](docs/internal/decisions/0013-media-picker-boundary.md)).
+plan v0.67.0-auto-select-first.md (đã xoá; xem git history), [ADR 0013 § Bổ sung v0.67](docs/internal/decisions/0013-media-picker-boundary.md)).
 
 ### Added
 
@@ -1653,7 +1653,7 @@ v0.66.0.
 
 
 **Bản minify `dist/` và preload cả chuỗi module** (đề nghị của dsuite, owner duyệt; [ADR 0034](docs/internal/decisions/0034-minified-dist.md),
-plan v0.64.0-dist (đã xoá; xem git history)). Source vẫn là nguồn sự thật: `exports` không đổi, Vite / npm dùng như cũ.
+plan v0.64.0-dist.md (đã xoá; xem git history)). Source vẫn là nguồn sự thật: `exports` không đổi, Vite / npm dùng như cũ.
 
 ### Added
 

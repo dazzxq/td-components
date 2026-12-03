@@ -1,6 +1,6 @@
 import { expect } from '@esm-bundle/chai';
 
-// v0.106.0 (QĐ1-QĐ3) — `columns: 'fixed'`: 8/6/4/3/2/1 columns picked by a
+// v0.106.0 — `columns: 'fixed'`: 8/6/4/3/2/1 columns picked by a
 // ResizeObserver on the results area, skeleton = N × 2 cards, token `--td-media-picker-fixed-card-min`, 'auto' unchanged.
 const link = document.createElement('link');
 link.rel = 'stylesheet';

@@ -5,7 +5,7 @@ import './td-checkbox.js';
 import './td-toggle.js';
 import './td-dropdown.js';
 
-// v0.56.0 (CHANGELOG v0.56.0 R1–R4, M1) — <td-repeater> `value` get / set in
+// v0.56.0 (CHANGELOG v0.56.0 R1–R4) — <td-repeater> `value` get / set in
 // Chromium, Firefox AND WebKit. DOM nodes are compared as booleans (a failing chai assertion carrying DOM nodes hangs the
 // runner).
 const link = document.createElement('link');

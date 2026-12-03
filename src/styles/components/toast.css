@@ -234,7 +234,7 @@
 		box-shadow: var(--td-focus-ring);
 	}
 
-	/* v0.34.0 (ADR 0014 §5): notch / home indicator / landscape side insets, at EVERY width.
+	/* v0.34.0 (ADR 0014): notch / home indicator / landscape side insets, at EVERY width.
 	   - top / bottom: the token, never closer than inset + 8px to the edge. A site `auto` makes max(auto, …) invalid at
 	     computed-value time → the property falls back to its initial value `auto` (the side stays unanchored).
 	   - inline: the anchored side adds its inset (a site `auto` → calc(auto + …) invalid → auto, same mechanism). A

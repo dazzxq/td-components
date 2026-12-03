@@ -2,7 +2,7 @@ import { expect } from '@esm-bundle/chai';
 import { tdAvatar, avatarInitial } from './avatar.js';
 import { AVATAR_INITIAL_CASES } from './avatar-cases.fixture.js';
 
-// v0.105.0 (CHANGELOG v0.105.0 §Test 2 + 4): the CSS-only `.td-avatar` in Chromium, Firefox AND
+// v0.105.0 (CHANGELOG v0.105.0): the CSS-only `.td-avatar` in Chromium, Firefox AND
 // WebKit + the JS helper tdAvatar(). Real signals only (rAF); DOM nodes compared as booleans (a failing chai assertion
 // carrying DOM nodes hangs the runner).
 const link = document.createElement('link');

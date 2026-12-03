@@ -7,7 +7,7 @@ import { resolveOptions } from '../utils/media-picker-core.js';
 import { createMockAdapter } from '../../test/fixtures/media-adapter.js';
 import { serializeFocal } from '../utils/media-field-model.js';
 
-// v0.113.0 (CHANGELOG v0.113.0 / QĐ3b / QĐ4 / QĐ4a / QĐ4b) — `crop-mode="focal"`
+// v0.113.0 (CHANGELOG v0.113.0) — `crop-mode="focal"`
 // on <td-media-field> / <td-media-gallery> and `crop: { mode: 'focal' }` of the picker core, in Chromium, Firefox AND
 // WebKit: FormData `[crop]` always null + `[focal]` JSON v1 (implied focal-point), an incoming crop ignored (kept on the
 // attribute: `box` shows it again), the "Điểm trọng tâm" label, the picker options of the field, no crop preview.

@@ -6,7 +6,7 @@ import './td-chip-input.js';
 import '../display/td-media-grid.js';
 import { TdMenu } from '../feedback/td-menu.js';
 
-// v0.36.0 M1 (ADR 0017) — every "tick to select" is the td-checkbox mark: same box, fill, radius, ✓,
+// v0.36.0 (ADR 0017) — every "tick to select" is the td-checkbox mark: same box, fill, radius, ✓,
 // mixed bar; td-checkbox gains `indeterminate`. Chromium + Firefox + WebKit; waits on real signals (rAF-polled).
 const link = document.createElement('link');
 link.rel = 'stylesheet';

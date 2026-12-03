@@ -1,4 +1,4 @@
-// v0.105.0: shared first-letter cases of PHP Td::avatarInitial() and JS avatarInitial() (CHANGELOG v0.105.0, test §2).
+// v0.105.0: shared first-letter cases of PHP Td::avatarInitial() and JS avatarInitial() (CHANGELOG v0.105.0).
 // [name, expected] — test/php/td-avatar.test.js and src/display/td-v105-avatar.engines.browser-test.js both assert them.
 export const AVATAR_INITIAL_CASES = [
   ['An', 'A'],

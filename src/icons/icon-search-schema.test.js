@@ -90,7 +90,7 @@ test('security: a multi-MB label / keyword is refused by the UTF-16 length guard
   assert.ok(validateSearchEntry('trash', { ...ok(), label: '😀'.repeat(48) }));
 });
 
-// --- v0.96.1: validateIconGroups / isSearchText (CHANGELOG v0.96.0 D5, §10) ---
+// --- v0.96.1: validateIconGroups / isSearchText (CHANGELOG v0.96.0 D5) ---
 
 const grp = (over = {}) => ({ key: 'actions', label: 'Thao tác', icons: ['home', 'trash'], ...over });
 const badGroups = (groups) => assert.throws(() => validateIconGroups(groups), (e) => e instanceof TypeError);

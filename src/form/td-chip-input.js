@@ -34,7 +34,7 @@ export function parseChipItems(str) {
 
 /**
  * Chip input — editable combobox (APG "Combobox", list autocomplete) that collects several items as removable chips.
- * New in 0.12.0 (CHANGELOG v0.12.0; inventory §2 + §7.2), token-native: styles come from td.css
+ * New in 0.12.0 (CHANGELOG v0.12.0; inventory), token-native: styles come from td.css
  * (`components/chip-input.css`, block `.td-chip-input`); state lives in `aria-*`, `[hidden]`, `data-state`,
  * `data-full`, `data-empty`, `data-kind`, `data-placement` — only popup geometry is written through CSSOM.
  *

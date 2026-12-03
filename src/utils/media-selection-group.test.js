@@ -1,4 +1,4 @@
-// v0.95.0 (CHANGELOG v0.95.0 / §5.4 / §11.1) — the pure halves of the selection
+// v0.95.0 (CHANGELOG v0.95.0) — the pure halves of the selection
 // group: rangeAcross (Shift range over the member grids of a group) and fitActions (td-selection-bar overflow with
 // hysteresis). The DOM halves are browser-tested (td-v095-*.engines.browser-test.js).
 import { describe, it } from 'node:test';

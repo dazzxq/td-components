@@ -1,5 +1,5 @@
 /*
- * td-datetime-picker (src/form/td-datetime-picker.js) — CHANGELOG v0.10.0 item 1 (D1–D10), inventory §7.1.
+ * td-datetime-picker (src/form/td-datetime-picker.js) — CHANGELOG v0.10.0 item 1 (D1–D10), inventory
  * Blocks: .td-dtp (host: field-look trigger, content layer, never glass — reuses the --td-field-* tokens like the
  * dropdown trigger), .td-dtp-wheel (hour/minute listbox wheels shared with the calendar dialogs, CSS scroll-snap; the fade is a
  * mask so it works on any backdrop and in dark; the selected row is a solid band + weight/size, never scale()).

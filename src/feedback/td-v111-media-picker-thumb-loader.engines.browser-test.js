@@ -1,7 +1,7 @@
 import { expect } from '@esm-bundle/chai';
 import { setViewport } from '@web/test-runner-commands';
 
-// v0.111.0 (QĐ2–QĐ4 + C12) — td-media-picker thumbnails through the page-wide
+// v0.111.0 — td-media-picker thumbnails through the page-wide
 // thumbnail loader: no `src` before admission, loaded cells fade in, a failing URL never shows a broken image (src
 // removed after each error, failed after 3 loads), reopening retries the failed ids, `thumbLoader: false` = the
 // pre-0.111 markup, a repaint of a loading card never loads twice, the gate notice (toast / onThumbGate hook).

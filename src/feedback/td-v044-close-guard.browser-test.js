@@ -1,4 +1,4 @@
-// v0.44.0 (CHANGELOG v0.44.0 §B, QĐ 12-17) — async close guards: TdModal.show({ beforeClose }) +
+// v0.44.0 (CHANGELOG v0.44.0) — async close guards: TdModal.show({ beforeClose }) +
 // TdModal.requestClose(), <td-drawer>.beforeClose + requestClose() + TdDrawer.open({ beforeClose }).
 // DOM nodes are compared as booleans (a failing chai assertion carrying DOM nodes hangs the runner).
 import { expect } from '@esm-bundle/chai';

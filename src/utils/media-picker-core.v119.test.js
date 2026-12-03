@@ -1,4 +1,4 @@
-// v0.119.0 (CHANGELOG v0.119.0 QĐ1-QĐ4) — pure core of the crop step's round-trip
+// v0.119.0 (CHANGELOG v0.119.0) — pure core of the crop step's round-trip
 // (`crop.initial`), optional focal point, per-call presets / ratioLabel and `crop.output: 'new-asset'`. No DOM.
 import { describe, it } from 'node:test';
 import assert from 'node:assert/strict';

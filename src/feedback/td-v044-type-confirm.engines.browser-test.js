@@ -1,4 +1,4 @@
-// v0.44.0 (CHANGELOG v0.44.0 §A, QĐ 1-11) — TdModal.confirm({ typeToConfirm }) in Chromium, Firefox AND WebKit
+// v0.44.0 (CHANGELOG v0.44.0) — TdModal.confirm({ typeToConfirm }) in Chromium, Firefox AND WebKit
 // with real keys (sendKeys). DOM nodes are compared as booleans (a failing chai assertion carrying DOM nodes hangs the
 // runner). Waits are signals (state / focus / promise), never fixed sleeps.
 import { expect } from '@esm-bundle/chai';

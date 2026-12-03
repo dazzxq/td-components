@@ -2,7 +2,7 @@ import { expect } from '@esm-bundle/chai';
 import './td-selection-bar.js';
 import './td-media-grid.js';
 
-// v0.96.0 (CHANGELOG v0.96.0 / §10.2) — <td-selection-bar> fold="count" (shared policy
+// v0.96.0 (CHANGELOG v0.96.0) — <td-selection-bar> fold="count" (shared policy
 // + step-2 width fold), data-td-tone="primary", data-td-in-menu, surface="glass"; the default (no new attribute) keeps
 // the v0.95.0 DOM. Chromium + Firefox + WebKit. Synthetic clicks; waits on rAF-polled conditions.
 const link = document.createElement('link');

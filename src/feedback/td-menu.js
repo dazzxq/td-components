@@ -1215,7 +1215,7 @@ function onPanelTab(s, e) {
 }
 
 /**
- * v0.53.0 QĐ 5b: after a click inside a custom row, if focus did not land in that row
+ * v0.53.0: after a click inside a custom row, if focus did not land in that row
  * (WebKit / Safari iOS do not focus a clicked radio / button), focus the clicked control — the nearest focus stop on
  * the click path (a <label> → its control) — else the panel. Controls that took focus themselves are never touched.
  */

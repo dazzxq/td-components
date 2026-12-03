@@ -1,4 +1,4 @@
-// v0.34.0 (ADR 0014 §5) — TdToast safe area in Chromium, Firefox
+// v0.34.0 (ADR 0014) — TdToast safe area in Chromium, Firefox
 // AND WebKit: `top: max(--td-toast-top, safe-area-inset-top + 8px)` (a site `auto` stays auto — max(auto, …) is invalid
 // at computed time), the symmetric bottom, and the horizontal safe-area inset at EVERY width on the anchored side.
 // env() cannot be faked (it is 0 here) → the floors and the placement are measured, and the rule text is read from the

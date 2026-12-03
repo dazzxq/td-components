@@ -2,7 +2,7 @@ import { expect } from '@esm-bundle/chai';
 // DOM nodes are compared as booleans (`a === b`): a failing chai assertion carrying DOM nodes hangs the runner.
 // NO static import of the component: it is defined LATE (dynamic import below), after the pre-upgrade checks.
 
-// v0.58.0 (CHANGELOG v0.58.0 + M0 F1, M1 / M3) — td_field with
+// v0.58.0 (CHANGELOG v0.58.0 F1) — td_field with
 // label_mode=floating is adopted IN PLACE (same control node, `_hydrated`) in Chromium, Firefox AND WebKit; the floated /
 // resting state is pure CSS, identical before and after the upgrade (ADR 0025: field + label ≤ 1 px, same transform). The
 // markup is EXACTLY what php/td.php prints for test/ssr/floating.fixtures.json: test/ssr/fixtures/floating.html

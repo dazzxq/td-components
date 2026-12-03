@@ -1,5 +1,5 @@
 /**
- * v0.52.0 M0 (CHANGELOG v0.52.0 / QĐ 8 + #4): the
+ * v0.52.0 (CHANGELOG v0.52.0 + #4): the
  * accessibility of a LOCKED switch in Chromium, Firefox and WebKit. Playwright has no accessibility snapshot API, so:
  *
  *   Chromium  CDP Accessibility.getFullAXTree: role switch, checked, name = the label text only, description =

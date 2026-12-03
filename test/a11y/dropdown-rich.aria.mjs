@@ -23,7 +23,7 @@
  * buttons named by their labels (never the icon), `aria-pressed` following the caret (bold inside <strong>), the editor a
  * multiline textbox named by the field label, the link button opening a dialog named by the URL label.
  *
- * v0.94.0 (CHANGELOG v0.94.0 / §9.4): a sixth page — td-icon-picker: the trigger a
+ * v0.94.0 (CHANGELOG v0.94.0): a sixth page — td-icon-picker: the trigger a
  * button (aria-haspopup="dialog") named by the field label + the value text, or by the hidden `{host}-name` span when the
  * host has only aria-label; the open popup a dialog "Chọn icon" > a search box + one grid per group ("Gợi ý", "Tất cả
  * icon") > rows > gridcells named by the Vietnamese label, the value's cell `aria-selected` in both grids.

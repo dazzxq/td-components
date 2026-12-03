@@ -1,7 +1,7 @@
 import { expect } from '@esm-bundle/chai';
 import { sendKeys, setViewport, emulateMedia } from '@web/test-runner-commands';
 
-// v0.27.0 (CHANGELOG v0.27.0 §C) — <td-drawer> / TdDrawer.open in Chromium, Firefox AND WebKit (group `engines`).
+// v0.27.0 (CHANGELOG v0.27.0) — <td-drawer> / TdDrawer.open in Chromium, Firefox AND WebKit (group `engines`).
 // DOM nodes are compared as booleans (`a === b`): a failing chai assertion carrying DOM nodes hangs the runner.
 const link = document.createElement('link');
 link.rel = 'stylesheet';

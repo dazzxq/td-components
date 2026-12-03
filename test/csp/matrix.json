@@ -1149,7 +1149,7 @@
         "left",
         "right"
       ],
-      "selectorNote": "v0.58.0 (CHANGELOG v0.58.0 Gate): the label / field boxes follow the platform font metrics — grid-template-columns / height / width / margin-left / line-height / max-width excluded up front, + left / right (the absolutely positioned label: the side opposite its inset = container − inset − its text width) (Linux CI lesson daf820c); the label geometry (hit box above the value line) is gated by the engines tests and test:responsive. transform is kept (fixed px matrix — M0.4)."
+      "selectorNote": "v0.58.0 (CHANGELOG v0.58.0 Gate): the label / field boxes follow the platform font metrics — grid-template-columns / height / width / margin-left / line-height / max-width excluded up front, + left / right (the absolutely positioned label: the side opposite its inset = container − inset − its text width) (Linux CI lesson daf820c); the label geometry (hit box above the value line) is gated by the engines tests and test:responsive. transform is kept (fixed px matrix —)."
     },
     {
       "state": "floating-focus",
@@ -1172,7 +1172,7 @@
         "left",
         "right"
       ],
-      "selectorNote": "v0.58.0 (CHANGELOG v0.58.0 Gate): the label / field boxes follow the platform font metrics — grid-template-columns / height / width / margin-left / line-height / max-width excluded up front, + left / right (the absolutely positioned label: the side opposite its inset = container − inset − its text width) (Linux CI lesson daf820c); the label geometry (hit box above the value line) is gated by the engines tests and test:responsive. transform is kept (fixed px matrix — M0.4)."
+      "selectorNote": "v0.58.0 (CHANGELOG v0.58.0 Gate): the label / field boxes follow the platform font metrics — grid-template-columns / height / width / margin-left / line-height / max-width excluded up front, + left / right (the absolutely positioned label: the side opposite its inset = container − inset − its text width) (Linux CI lesson daf820c); the label geometry (hit box above the value line) is gated by the engines tests and test:responsive. transform is kept (fixed px matrix —)."
     },
     {
       "state": "floating-filled",
@@ -1193,7 +1193,7 @@
         "left",
         "right"
       ],
-      "selectorNote": "v0.58.0 (CHANGELOG v0.58.0 Gate): the label / field boxes follow the platform font metrics — grid-template-columns / height / width / margin-left / line-height / max-width excluded up front, + left / right (the absolutely positioned label: the side opposite its inset = container − inset − its text width) (Linux CI lesson daf820c); the label geometry (hit box above the value line) is gated by the engines tests and test:responsive. transform is kept (fixed px matrix — M0.4)."
+      "selectorNote": "v0.58.0 (CHANGELOG v0.58.0 Gate): the label / field boxes follow the platform font metrics — grid-template-columns / height / width / margin-left / line-height / max-width excluded up front, + left / right (the absolutely positioned label: the side opposite its inset = container − inset − its text width) (Linux CI lesson daf820c); the label geometry (hit box above the value line) is gated by the engines tests and test:responsive. transform is kept (fixed px matrix —)."
     },
     {
       "state": "floating-placeholder-focus",
@@ -1216,7 +1216,7 @@
         "left",
         "right"
       ],
-      "selectorNote": "v0.58.0 (CHANGELOG v0.58.0 Gate): the label / field boxes follow the platform font metrics — grid-template-columns / height / width / margin-left / line-height / max-width excluded up front, + left / right (the absolutely positioned label: the side opposite its inset = container − inset − its text width) (Linux CI lesson daf820c); the label geometry (hit box above the value line) is gated by the engines tests and test:responsive. transform is kept (fixed px matrix — M0.4)."
+      "selectorNote": "v0.58.0 (CHANGELOG v0.58.0 Gate): the label / field boxes follow the platform font metrics — grid-template-columns / height / width / margin-left / line-height / max-width excluded up front, + left / right (the absolutely positioned label: the side opposite its inset = container − inset − its text width) (Linux CI lesson daf820c); the label geometry (hit box above the value line) is gated by the engines tests and test:responsive. transform is kept (fixed px matrix —)."
     },
     {
       "state": "floating-error",
@@ -1237,7 +1237,7 @@
         "left",
         "right"
       ],
-      "selectorNote": "v0.58.0 (CHANGELOG v0.58.0 Gate): the label / field boxes follow the platform font metrics — grid-template-columns / height / width / margin-left / line-height / max-width excluded up front, + left / right (the absolutely positioned label: the side opposite its inset = container − inset − its text width) (Linux CI lesson daf820c); the label geometry (hit box above the value line) is gated by the engines tests and test:responsive. transform is kept (fixed px matrix — M0.4)."
+      "selectorNote": "v0.58.0 (CHANGELOG v0.58.0 Gate): the label / field boxes follow the platform font metrics — grid-template-columns / height / width / margin-left / line-height / max-width excluded up front, + left / right (the absolutely positioned label: the side opposite its inset = container − inset − its text width) (Linux CI lesson daf820c); the label geometry (hit box above the value line) is gated by the engines tests and test:responsive. transform is kept (fixed px matrix —)."
     },
     {
       "state": "floating-disabled",
@@ -1258,7 +1258,7 @@
         "left",
         "right"
       ],
-      "selectorNote": "v0.58.0 (CHANGELOG v0.58.0 Gate): the label / field boxes follow the platform font metrics — grid-template-columns / height / width / margin-left / line-height / max-width excluded up front, + left / right (the absolutely positioned label: the side opposite its inset = container − inset − its text width) (Linux CI lesson daf820c); the label geometry (hit box above the value line) is gated by the engines tests and test:responsive. transform is kept (fixed px matrix — M0.4)."
+      "selectorNote": "v0.58.0 (CHANGELOG v0.58.0 Gate): the label / field boxes follow the platform font metrics — grid-template-columns / height / width / margin-left / line-height / max-width excluded up front, + left / right (the absolutely positioned label: the side opposite its inset = container − inset − its text width) (Linux CI lesson daf820c); the label geometry (hit box above the value line) is gated by the engines tests and test:responsive. transform is kept (fixed px matrix —)."
     },
     {
       "state": "floating-readonly",
@@ -1279,7 +1279,7 @@
         "left",
         "right"
       ],
-      "selectorNote": "v0.58.0 (CHANGELOG v0.58.0 Gate): the label / field boxes follow the platform font metrics — grid-template-columns / height / width / margin-left / line-height / max-width excluded up front, + left / right (the absolutely positioned label: the side opposite its inset = container − inset − its text width) (Linux CI lesson daf820c); the label geometry (hit box above the value line) is gated by the engines tests and test:responsive. transform is kept (fixed px matrix — M0.4)."
+      "selectorNote": "v0.58.0 (CHANGELOG v0.58.0 Gate): the label / field boxes follow the platform font metrics — grid-template-columns / height / width / margin-left / line-height / max-width excluded up front, + left / right (the absolutely positioned label: the side opposite its inset = container − inset − its text width) (Linux CI lesson daf820c); the label geometry (hit box above the value line) is gated by the engines tests and test:responsive. transform is kept (fixed px matrix —)."
     },
     {
       "state": "floating-prefix",
@@ -1300,7 +1300,7 @@
         "left",
         "right"
       ],
-      "selectorNote": "v0.58.0 (CHANGELOG v0.58.0 Gate): the label / field boxes follow the platform font metrics — grid-template-columns / height / width / margin-left / line-height / max-width excluded up front, + left / right (the absolutely positioned label: the side opposite its inset = container − inset − its text width) (Linux CI lesson daf820c); the label geometry (hit box above the value line) is gated by the engines tests and test:responsive. transform is kept (fixed px matrix — M0.4)."
+      "selectorNote": "v0.58.0 (CHANGELOG v0.58.0 Gate): the label / field boxes follow the platform font metrics — grid-template-columns / height / width / margin-left / line-height / max-width excluded up front, + left / right (the absolutely positioned label: the side opposite its inset = container − inset − its text width) (Linux CI lesson daf820c); the label geometry (hit box above the value line) is gated by the engines tests and test:responsive. transform is kept (fixed px matrix —)."
     },
     {
       "state": "floating-date",
@@ -1321,7 +1321,7 @@
         "left",
         "right"
       ],
-      "selectorNote": "v0.58.0 (CHANGELOG v0.58.0 Gate): the label / field boxes follow the platform font metrics — grid-template-columns / height / width / margin-left / line-height / max-width excluded up front, + left / right (the absolutely positioned label: the side opposite its inset = container − inset − its text width) (Linux CI lesson daf820c); the label geometry (hit box above the value line) is gated by the engines tests and test:responsive. transform is kept (fixed px matrix — M0.4)."
+      "selectorNote": "v0.58.0 (CHANGELOG v0.58.0 Gate): the label / field boxes follow the platform font metrics — grid-template-columns / height / width / margin-left / line-height / max-width excluded up front, + left / right (the absolutely positioned label: the side opposite its inset = container − inset − its text width) (Linux CI lesson daf820c); the label geometry (hit box above the value line) is gated by the engines tests and test:responsive. transform is kept (fixed px matrix —)."
     },
     {
       "state": "floating-textarea",
@@ -1342,7 +1342,7 @@
         "left",
         "right"
       ],
-      "selectorNote": "v0.58.0 (CHANGELOG v0.58.0 Gate): the label / field boxes follow the platform font metrics — grid-template-columns / height / width / margin-left / line-height / max-width excluded up front, + left / right (the absolutely positioned label: the side opposite its inset = container − inset − its text width) (Linux CI lesson daf820c); the label geometry (hit box above the value line) is gated by the engines tests and test:responsive. transform is kept (fixed px matrix — M0.4)."
+      "selectorNote": "v0.58.0 (CHANGELOG v0.58.0 Gate): the label / field boxes follow the platform font metrics — grid-template-columns / height / width / margin-left / line-height / max-width excluded up front, + left / right (the absolutely positioned label: the side opposite its inset = container − inset − its text width) (Linux CI lesson daf820c); the label geometry (hit box above the value line) is gated by the engines tests and test:responsive. transform is kept (fixed px matrix —)."
     },
     {
       "state": "floating-sm",
@@ -1363,7 +1363,7 @@
         "left",
         "right"
       ],
-      "selectorNote": "v0.58.0 (CHANGELOG v0.58.0 Gate): the label / field boxes follow the platform font metrics — grid-template-columns / height / width / margin-left / line-height / max-width excluded up front, + left / right (the absolutely positioned label: the side opposite its inset = container − inset − its text width) (Linux CI lesson daf820c); the label geometry (hit box above the value line) is gated by the engines tests and test:responsive. transform is kept (fixed px matrix — M0.4)."
+      "selectorNote": "v0.58.0 (CHANGELOG v0.58.0 Gate): the label / field boxes follow the platform font metrics — grid-template-columns / height / width / margin-left / line-height / max-width excluded up front, + left / right (the absolutely positioned label: the side opposite its inset = container − inset − its text width) (Linux CI lesson daf820c); the label geometry (hit box above the value line) is gated by the engines tests and test:responsive. transform is kept (fixed px matrix —)."
     },
     {
       "state": "floating-lg",
@@ -1384,7 +1384,7 @@
         "left",
         "right"
       ],
-      "selectorNote": "v0.58.0 (CHANGELOG v0.58.0 Gate): the label / field boxes follow the platform font metrics — grid-template-columns / height / width / margin-left / line-height / max-width excluded up front, + left / right (the absolutely positioned label: the side opposite its inset = container − inset − its text width) (Linux CI lesson daf820c); the label geometry (hit box above the value line) is gated by the engines tests and test:responsive. transform is kept (fixed px matrix — M0.4)."
+      "selectorNote": "v0.58.0 (CHANGELOG v0.58.0 Gate): the label / field boxes follow the platform font metrics — grid-template-columns / height / width / margin-left / line-height / max-width excluded up front, + left / right (the absolutely positioned label: the side opposite its inset = container − inset − its text width) (Linux CI lesson daf820c); the label geometry (hit box above the value line) is gated by the engines tests and test:responsive. transform is kept (fixed px matrix —)."
     },
     {
       "state": "floating-rtl",
@@ -1405,7 +1405,7 @@
         "left",
         "right"
       ],
-      "selectorNote": "v0.58.0 (CHANGELOG v0.58.0 Gate): the label / field boxes follow the platform font metrics — grid-template-columns / height / width / margin-left / line-height / max-width excluded up front, + left / right (the absolutely positioned label: the side opposite its inset = container − inset − its text width) (Linux CI lesson daf820c); the label geometry (hit box above the value line) is gated by the engines tests and test:responsive. transform is kept (fixed px matrix — M0.4)."
+      "selectorNote": "v0.58.0 (CHANGELOG v0.58.0 Gate): the label / field boxes follow the platform font metrics — grid-template-columns / height / width / margin-left / line-height / max-width excluded up front, + left / right (the absolutely positioned label: the side opposite its inset = container − inset − its text width) (Linux CI lesson daf820c); the label geometry (hit box above the value line) is gated by the engines tests and test:responsive. transform is kept (fixed px matrix —)."
     }
   ],
   "td-dropdown": [
@@ -3636,7 +3636,7 @@
         "margin-left",
         "grid-template-columns"
       ],
-      "selectorNote": "v0.53.0 (CHANGELOG v0.53.0 / QĐ 11): the menu panel — role=dialog + role=menu sections + custom rows (a td-choice-group segmented, a static row). Text-bearing boxes size with the platform font metrics (height / width / margin-left excluded, as the v0.52 segmented state); position props excluded as the open menu."
+      "selectorNote": "v0.53.0 (CHANGELOG v0.53.0): the menu panel — role=dialog + role=menu sections + custom rows (a td-choice-group segmented, a static row). Text-bearing boxes size with the platform font metrics (height / width / margin-left excluded, as the v0.52 segmented state); position props excluded as the open menu."
     },
     {
       "state": "panel-static",
@@ -3657,7 +3657,7 @@
         "width",
         "margin-left"
       ],
-      "selectorNote": "v0.53.0 (CHANGELOG v0.53.0 / QĐ 11): the menu panel — role=dialog + role=menu sections + custom rows (a td-choice-group segmented, a static row). Text-bearing boxes size with the platform font metrics (height / width / margin-left excluded, as the v0.52 segmented state); position props excluded as the open menu."
+      "selectorNote": "v0.53.0 (CHANGELOG v0.53.0): the menu panel — role=dialog + role=menu sections + custom rows (a td-choice-group segmented, a static row). Text-bearing boxes size with the platform font metrics (height / width / margin-left excluded, as the v0.52 segmented state); position props excluded as the open menu."
     },
     {
       "state": "panel-dark",
@@ -3689,7 +3689,7 @@
         "margin-left",
         "grid-template-columns"
       ],
-      "selectorNote": "v0.53.0 (CHANGELOG v0.53.0 / QĐ 11): the menu panel — role=dialog + role=menu sections + custom rows (a td-choice-group segmented, a static row). Text-bearing boxes size with the platform font metrics (height / width / margin-left excluded, as the v0.52 segmented state); position props excluded as the open menu."
+      "selectorNote": "v0.53.0 (CHANGELOG v0.53.0): the menu panel — role=dialog + role=menu sections + custom rows (a td-choice-group segmented, a static row). Text-bearing boxes size with the platform font metrics (height / width / margin-left excluded, as the v0.52 segmented state); position props excluded as the open menu."
     },
     {
       "state": "submenu-open",

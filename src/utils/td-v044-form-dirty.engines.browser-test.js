@@ -1,4 +1,4 @@
-// v0.44.0 (CHANGELOG v0.44.0 §C, QĐ 18-24, M4) — trackFormDirty() in Chromium, Firefox AND WebKit: snapshot
+// v0.44.0 (CHANGELOG v0.44.0) — trackFormDirty() in Chromium, Firefox AND WebKit: snapshot
 // semantics, td controls, td-table (select-change only), repeater, File identity, synchronous beforeunload arming, no
 // fake dirty on hydrate / code assignments, reset, submit, confirmDiscard + modal / drawer guards.
 // Waits are signals (events / state), never fixed sleeps. DOM nodes compared as booleans.

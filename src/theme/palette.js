@@ -1,5 +1,5 @@
 /**
- * Palette generator (v0.42.0,  / QĐ10–QĐ14) — PURE (no DOM, no dependency). A site gives a page background +
+ * Palette generator (v0.42.0) — PURE (no DOM, no dependency). A site gives a page background +
  * an accent (+ optional surfaces / status colours); the generator returns every token of the theme contract
  * (THEME_TOKENS) as static sRGB values whose mandatory pairs pass WCAG 2.x AA, or a STABLE diagnostic code where the
  * maths cannot (QĐ10: the background is never changed — the best black / white pole is used and

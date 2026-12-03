@@ -2,7 +2,7 @@ import { expect } from '@esm-bundle/chai';
 import { TdModal } from '../feedback/td-modal.js';
 import { TdDatetimeRange } from './td-datetime-range.js';
 
-// v0.59.0 (CHANGELOG v0.59.0 §E, QĐ E2 / E2b) — <td-datetime-range allow-open-end>: an empty end
+// v0.59.0 (CHANGELOG v0.59.0) — <td-datetime-range allow-open-end>: an empty end
 // reads "Không hạn" (trigger "01/10/2026 – Không hạn", the end tab, a toggle button in the "Đến" side); the end is never
 // required; value / FormData / events unchanged (end ''). Runtime toggles: closed (trigger, aria-required, validity — no
 // change event) and open (the button is inserted / removed in place; focus moves to the end day field when the focused

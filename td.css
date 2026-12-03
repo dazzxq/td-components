@@ -1473,7 +1473,7 @@
 	}
 
 	/*
-	 * v0.58.0 — floating label (CHANGELOG v0.58.0 + M0 F1, ADR 0031; source: dwp label_mode=floating).
+	 * v0.58.0 — floating label (CHANGELOG v0.58.0 F1, ADR 0031; source: dwp label_mode=floating).
 	 * The control (or the affix box) comes BEFORE the real <label for>; the label is ONE line (QĐ 6c: its box — the hit box
 	 * once transformed — never reaches the value line), centred at rest by position, raised by transform only (functional
 	 * transform — minimal surfaces rule 4 exception). It keeps its pointer events: a press on it is the native label
@@ -6124,7 +6124,7 @@
 		box-shadow: var(--td-focus-ring);
 	}
 
-	/* v0.34.0 (ADR 0014 §5): notch / home indicator / landscape side insets, at EVERY width.
+	/* v0.34.0 (ADR 0014): notch / home indicator / landscape side insets, at EVERY width.
 	   - top / bottom: the token, never closer than inset + 8px to the edge. A site `auto` makes max(auto, …) invalid at
 	     computed-value time → the property falls back to its initial value `auto` (the side stays unanchored).
 	   - inline: the anchored side adds its inset (a site `auto` → calc(auto + …) invalid → auto, same mechanism). A
@@ -7040,7 +7040,7 @@
 
 /* ---- src/styles/components/dropdown.css ---- */
 /*
- * td-dropdown (src/form/td-dropdown.js) — CHANGELOG v0.9.0 (D17–D19), inventory §7.4, 135 kit §10.5.
+ * td-dropdown (src/form/td-dropdown.js) — CHANGELOG v0.9.0 (D17–D19), inventory, 135 kit.
  * Trigger = field look (content layer, solid): reuses the --td-field-* tokens from field.css.
  * Menu = body-portaled small popup (v0.20.0 minimal surfaces: .td-glass-surface--strong = 94 % + blur(12px) + thin
  * border + soft shadow), pad --td-glass-pad, radius --td-glass-radius, options concentric (--td-glass-radius-inner)
@@ -9030,7 +9030,7 @@
 
 /* ---- src/styles/components/datetime-picker.css ---- */
 /*
- * td-datetime-picker (src/form/td-datetime-picker.js) — CHANGELOG v0.10.0 item 1 (D1–D10), inventory §7.1.
+ * td-datetime-picker (src/form/td-datetime-picker.js) — CHANGELOG v0.10.0 item 1 (D1–D10), inventory
  * Blocks: .td-dtp (host: field-look trigger, content layer, never glass — reuses the --td-field-* tokens like the
  * dropdown trigger), .td-dtp-wheel (hour/minute listbox wheels shared with the calendar dialogs, CSS scroll-snap; the fade is a
  * mask so it works on any backdrop and in dark; the selected row is a solid band + weight/size, never scale()).
@@ -10394,7 +10394,7 @@
 
 /* ---- src/styles/components/menu.css ---- */
 /*
- * TdMenu (src/feedback/td-menu.js) — CHANGELOG v0.12.0 (D1–D7), inventory §1 + §7.1, 135 kit td-ui.css:88-236,
+ * TdMenu (src/feedback/td-menu.js) — CHANGELOG v0.12.0 (D1–D7), inventory, 135 kit td-ui.css:88-236,
  * :859-888 (§10) translated to td tokens.
  * Menu = body-portaled small popup (v0.20.0 minimal surfaces: .td-glass-surface--strong recipe = 94 % + blur(12px) +
  * thin border + soft shadow; fallbacks come from the recipe), pad --td-glass-pad, radius --td-glass-radius, items
@@ -10672,7 +10672,7 @@
 		visibility: hidden;
 	}
 
-	/* ---- v0.53.0 menu panel (CHANGELOG v0.53.0 / QĐ 11, ADR 0026): role="dialog" hosting role="menu"
+	/* ---- v0.53.0 menu panel (CHANGELOG v0.53.0, ADR 0026): role="dialog" hosting role="menu"
 	   sections + custom rows. The row inherits the surface; the caller's content brings its own controls (no hover, no
 	   pressed fill, no min-height on the row). No new token. ---- */
 	.td-menu--panel:focus {
@@ -10850,7 +10850,7 @@
 
 /* ---- src/styles/components/chip-input.css ---- */
 /*
- * td-chip-input (src/form/td-chip-input.js) — CHANGELOG v0.12.0 (D8–D14), inventory §2 + §7.2.
+ * td-chip-input (src/form/td-chip-input.js) — CHANGELOG v0.12.0 (D8–D14), inventory
  * Field box = content layer (solid): reuses the --td-field-* tokens from field.css; chips are plain fills
  * (capsules). Suggestions = body-portaled small popup (v0.20.0 minimal surfaces: .td-glass-surface--strong = 94 % +
  * blur(12px) + thin border + soft shadow), pad --td-glass-pad, radius --td-glass-radius, options concentric
@@ -14033,7 +14033,7 @@
 
 /* ---- src/styles/components/selection-bar.css ---- */
 /*
- * td-selection-bar (src/display/td-selection-bar.js) — v0.95.0 / §8.
+ * td-selection-bar (src/display/td-selection-bar.js) — v0.95.0.
  * A full-width strip stuck to the bottom of its containing block while something is selected in its group of
  * td-media-grid. Minimal surfaces: SOLID surface (--td-glass-solid), one border + one shadow, no blur. Buttons are the
  * kit's ghost buttons (hover / pressed / focus / disabled from button.css); the danger variant has its own colour rules.

@@ -1,5 +1,5 @@
 /*
- * td-selection-bar (src/display/td-selection-bar.js) — v0.95.0 / §8.
+ * td-selection-bar (src/display/td-selection-bar.js) — v0.95.0.
  * A full-width strip stuck to the bottom of its containing block while something is selected in its group of
  * td-media-grid. Minimal surfaces: SOLID surface (--td-glass-solid), one border + one shadow, no blur. Buttons are the
  * kit's ghost buttons (hover / pressed / focus / disabled from button.css); the danger variant has its own colour rules.

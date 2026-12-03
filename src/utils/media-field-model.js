@@ -420,7 +420,7 @@ export function limitState(count, max) {
 }
 
 /**
- * QĐ 8: `alt-maxlength` / `caption-maxlength` = PHP td__media_limit_opt() for strings:
+ * `alt-maxlength` / `caption-maxlength` = PHP td__media_limit_opt() for strings:
  * exactly `^[1-9][0-9]{0,6}$` (no sign, space, leading zero, dot, exponent, hex) and 1…ceiling; else null (off). Not a
  * string (an absent attribute) → null — the caller warns only when the attribute is present.
  * @param {unknown} v

@@ -2,7 +2,7 @@ import { expect } from '@esm-bundle/chai';
 import { TdActionButton } from './td-action-button.js';
 import { hasIcon, resolveIconName, tdIcon } from '../icons/td-icon.js';
 
-// v0.59.0 (CHANGELOG v0.59.0 §D, QĐ D1 / D3) — td-action-button names the REAL cause of a missing icon, once per
+// v0.59.0 (CHANGELOG v0.59.0) — td-action-button names the REAL cause of a missing icon, once per
 // name (no throw): an unknown host `icon` with a preset icon (used instead), an unknown host `icon` without one (nothing
 // rendered), a preset pointing at an unknown icon. The v0.36 "unknown action" warning is kept for a missing preset
 // without icon + label. Core icon `price` (Lucide banknote, alias `banknote`); "tag" = the existing `brand` alias.

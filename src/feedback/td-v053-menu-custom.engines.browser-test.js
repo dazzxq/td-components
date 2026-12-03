@@ -8,7 +8,7 @@ import '../form/td-dropdown.js';
 import '../display/td-tabs.js';
 import '../../test/fixtures/shadow-controls.js';
 
-// v0.53.0 M3 (CHANGELOG v0.53.0, #2):
+// v0.53.0 (CHANGELOG v0.53.0, #2):
 // keyboard, focus and pointer behaviour of a TdMenu panel hosting custom rows — Chromium, Firefox, WebKit, real keys and
 // a real mouse.
 

@@ -2,7 +2,7 @@ import { expect } from '@esm-bundle/chai';
 import './td-table.js';
 import './td-pagination.js';
 
-// v0.59.0 (CHANGELOG v0.59.0 §A, QĐ A1–A5) — `hide-single-page` on td-pagination and td-table: ONE page → no page
+// v0.59.0 (CHANGELOG v0.59.0) — `hide-single-page` on td-pagination and td-table: ONE page → no page
 // controls; td-table keeps ONE count line (the bottom bar, still the live region, same node); a focused control that goes
 // hands the focus to that line (never <body>). More pages → as before. Chromium, Firefox AND WebKit. DOM nodes are
 // compared as booleans (a failing chai assertion carrying DOM nodes hangs the runner).

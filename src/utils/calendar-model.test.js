@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 const cm = await import('./calendar-model.js');
 const D = (year, month, day) => ({ year, month, day });
 
-// v0.60.0 (CHANGELOG v0.60.0 A2 / M1b): the pure calendar arithmetic behind
+// v0.60.0 (CHANGELOG v0.60.0 A2): the pure calendar arithmetic behind
 // src/form/calendar-grid.js — no Date, no DOM. Reference values (weekday, day number) come from Python's proleptic
 // Gregorian `datetime.date` (weekday(): Monday = 0; toordinal() - 1 = days since 0001-01-01).
 

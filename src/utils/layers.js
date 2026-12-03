@@ -621,7 +621,7 @@ export function swallowPointerPress(pointerId) {
 }
 
 
-// ---- v0.42.0 theme bridge (/ QĐ16, ADR 0020) ---------------------------------------------------------------
+// ---- v0.42.0 theme bridge (ADR 0020) ---------------------------------------------------------------
 
 /** The bridged custom properties: the theme contract (versioned with THEME_TOKENS_VERSION). */
 export const BRIDGE_TOKENS = THEME_TOKENS;
