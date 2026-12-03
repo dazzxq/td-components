@@ -1,4 +1,4 @@
-// v0.53.1 (plan docs/internal/plans/v0.53.1-segmented-layout.md QĐ 3) — PHP td_choice_group 'stretch': the host attribute
+// v0.53.1 (CHANGELOG v0.53.1 QĐ 3) — PHP td_choice_group 'stretch': the host attribute
 // only (segmented + true); every other output byte-identical (the rest of the markup = render(), contract choice-group@1).
 import { test, describe } from 'node:test';
 import assert from 'node:assert/strict';

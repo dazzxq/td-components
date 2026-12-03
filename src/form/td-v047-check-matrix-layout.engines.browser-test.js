@@ -2,7 +2,7 @@ import { expect } from '@esm-bundle/chai';
 import { sendKeys } from '@web/test-runner-commands';
 import './td-check-matrix.js';
 
-// v0.47.0 (plan docs/internal/plans/v0.47.0-check-matrix.md M5, QĐ 26) — the narrow "one column at a time" mode of
+// v0.47.0 (CHANGELOG v0.47.0 M5, QĐ 26) — the narrow "one column at a time" mode of
 // <td-check-matrix> in Chromium, Firefox AND WebKit: layout="column" | "grid" | "auto" (container < 720px), the column
 // picker (a separate tab stop before the grid), hidden bulk cells can never be flipped by any path, arrows skip hidden
 // columns. Waits are rAF-polled on real signals (ResizeObserver / container queries settle asynchronously).

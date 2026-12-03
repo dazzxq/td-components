@@ -9,7 +9,7 @@ import { planActions, narrowState } from '../utils/action-fold.js';
 import './td-media-grid.js';
 
 /**
- * `<td-selection-bar>` (v0.95.0, plan docs/internal/plans/v0.95.0-selection-bar.md §5) — the action bar of a selection
+ * `<td-selection-bar>` (v0.95.0, CHANGELOG v0.95.0 §5) — the action bar of a selection
  * made in one or more `td-media-grid` (a selection group: `group="lib"` ↔ `<td-media-grid selection-group="lib">`, or
  * `for="grid-a grid-b"`). Upgrades the site's markup in place (no innerHTML, no Shadow DOM, CSP-strict):
  *

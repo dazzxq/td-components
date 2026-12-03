@@ -1,4 +1,4 @@
-// v0.51.0 (plan docs/internal/plans/v0.51.0-gallery-caption.md M1, QĐ 3 / 7–9 / 14–16) — the caption + length-limit
+// v0.51.0 (CHANGELOG v0.51.0 M1, QĐ 3 / 7–9 / 14–16) — the caption + length-limit
 // model of <td-media-gallery>: normCaption / captionValue / limitCount / limitState / parseLimit (shared case tables
 // test/ssr/media-text.cases.json + media-limit.cases.json, also run by test/php/td-ssr-media-gallery.test.js), the
 // `[caption]` FormData entry and the restore state with / without the caption feature.

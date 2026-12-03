@@ -1,5 +1,5 @@
 /**
- * v0.51.1 SSR pre-upgrade parity (FOUC) — plan docs/internal/plans/v0.51.1-ssr-fouc.md, ADR 0025.
+ * v0.51.1 SSR pre-upgrade parity (FOUC) — CHANGELOG v0.51.1, ADR 0025.
  *
  * Every PHP SSR case of test/ssr/fouc.fixtures.json (pre-rendered in test/ssr/fixtures/fouc.html) is measured with
  * td.css ONLY (no module: the state a page shows until its JS arrives), then the case modules are imported (the

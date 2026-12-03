@@ -1,6 +1,6 @@
 import { expect } from '@esm-bundle/chai';
 
-// v0.135.0 leak audit (docs/internal/plans/v0.135.0-leaks-base.md) — base + utils + theme + embed + icons. Every case
+// v0.135.0 leak audit (CHANGELOG v0.135.0) — base + utils + theme + embed + icons. Every case
 // mounts a component, opens its popup when it has one, removes it WHILE OPEN, and checks that the long-lived targets
 // (window, document, <body>, visualViewport) hold exactly the listeners they held before, that no observer still
 // watches a connected node, and that no portaled node is left in <body>; then the same after 3 moves (disconnect +

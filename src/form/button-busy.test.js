@@ -1,5 +1,5 @@
 /**
- * v0.96.0 busy helper (plan docs/internal/plans/v0.96.0-busy-button.md §7 node): setButtonBusy / runWithButton /
+ * v0.96.0 busy helper (CHANGELOG v0.96.0 §7 node): setButtonBusy / runWithButton /
  * syncButtonState / ensureSpinner / ensureGuard on a minimal self-written DOM (pure module: no customElements shim).
  * Real-browser behaviour (focus, FormData submitter, implicit submission, CSS): td-v096-button-busy.engines.browser-test.js.
  */

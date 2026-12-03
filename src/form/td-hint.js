@@ -3,7 +3,7 @@ import { TdBaseElement } from '../base/td-base-element.js';
 let _hintIdCounter = 0;
 
 /**
- * v0.54.0 (plan docs/internal/plans/v0.54.0-hint.md QĐ 5): one MutationObserver per tree root (the document or an open
+ * v0.54.0 (CHANGELOG v0.54.0 QĐ 5): one MutationObserver per tree root (the document or an open
  * shadow root), alive while that root holds at least one connected `<td-hint for>` — waiting OR linked (Codex
  * plan-review r1 #2). Every batch of records re-validates every hint of the root (microtask-batched).
  * @type {Map<Node, { observer: MutationObserver, hints: Set<TdHint>, queued: boolean }>}

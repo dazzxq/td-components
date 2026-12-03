@@ -1,5 +1,5 @@
 // v0.24.0 — lightbox side navigation, adjacent preload, error state, optional filmstrip, slide transition.
-// Plan: docs/internal/plans/v0.24.0-lightbox-nav.md (N1–N5).
+// CHANGELOG v0.24.0 (N1–N5).
 import { expect } from '@esm-bundle/chai';
 import { setViewport, sendMouse, resetMouse, emulateMedia } from '@web/test-runner-commands';
 import { TdLightbox } from './td-lightbox.js';

@@ -3,7 +3,7 @@ import { sendKeys, sendMouse, resetMouse } from '@web/test-runner-commands';
 import { TdChoiceGroup } from './td-choice-group.js';
 import { decideLayout } from '../utils/segmented-layout.js';
 
-// v0.53.1 (plan docs/internal/plans/v0.53.1-segmented-layout.md M1) — <td-choice-group variant="segmented"> in narrow
+// v0.53.1 (CHANGELOG v0.53.1 M1) — <td-choice-group variant="segmented"> in narrow
 // containers, Chromium / Firefox / WebKit, mouse pointer (the coarse-pointer cases run in test/engines/segmented-layout.spec.mjs).
 // ONE layout for the whole rail (never mixed), `stretch`, overflow inside the rail (never the page), the re-measure
 // triggers, focus / value reveal in an overflowing rail (LTR + RTL). No sleeps: layout state is awaited through

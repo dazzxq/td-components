@@ -2,7 +2,7 @@ import { expect } from '@esm-bundle/chai';
 import { sendKeys, sendMouse, resetMouse } from '@web/test-runner-commands';
 import './td-table.js';
 
-// v0.39.0 (plan docs/internal/plans/v0.39.0-filters-range.md QĐ 1–5, M1) — td-table external filter hook + controlled
+// v0.39.0 (CHANGELOG v0.39.0 QĐ 1–5, M1) — td-table external filter hook + controlled
 // mode: `request-change` { state, reason, requestId } in every mode (after sort-change / page-change, before onSort /
 // onPageChange), `controlled` (server mode only) = the table never applies a page / sort itself: it asks, shows the
 // skeleton (aria-busy), keeps focus on the activated control and waits for `setState()` (atomic, silent; an older

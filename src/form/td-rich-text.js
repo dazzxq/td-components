@@ -18,7 +18,7 @@ const TOOLS = {
 const LABEL_KEY = { bold: 'bold', italic: 'italic', underline: 'underline', strike: 'strike', link: 'link' };
 
 /**
- * `<td-rich-text>` — v0.88.0 (plan docs/internal/plans/v0.88.0-rich-text.md, lane C). A small rich text field (preset
+ * `<td-rich-text>` — v0.88.0 (CHANGELOG v0.88.0, lane C). A small rich text field (preset
  * `comment`: bold, italic, underline, strike, link) on a vendored ProseMirror engine. Form-associated: submits ONE
  * canonical HTML string (`<p>`, `<br>` and the enabled marks only; links keep a safe `href` and get a forced `rel` /
  * `target`). The server must sanitize again (php/td-rich-text-policy.php) — the client is never trusted.

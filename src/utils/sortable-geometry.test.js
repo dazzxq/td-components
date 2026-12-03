@@ -1,4 +1,4 @@
-// v0.31.0 (plan docs/internal/plans/v0.31.0-sortable-masked.md M1) — pure geometry of the SortableController: slot
+// v0.31.0 (CHANGELOG v0.31.0 M1) — pure geometry of the SortableController: slot
 // snapshot → layout kind, hit-test, preview shifts, keyboard targets, auto-scroll speed. No DOM.
 import { describe, it } from 'node:test';
 import assert from 'node:assert/strict';

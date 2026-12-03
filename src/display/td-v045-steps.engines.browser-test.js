@@ -2,7 +2,7 @@ import { expect } from '@esm-bundle/chai';
 import { sendKeys } from '@web/test-runner-commands';
 import './td-steps.js';
 
-// v0.45.0 (plan docs/internal/plans/v0.45.0-steps-timeline.md QĐ S1–S7, M2) — <td-steps>: one aria-current (state
+// v0.45.0 (CHANGELOG v0.45.0 QĐ S1–S7, M2) — <td-steps>: one aria-current (state
 // precedence, review R1-1), state text + markers, light updates (li identity, focus kept / handed over), navigation
 // back / all → step-select (the kit never changes `current`), safe links, text-only data, compact summary under 480px
 // of container width (review R2-5). Chromium, Firefox and WebKit.

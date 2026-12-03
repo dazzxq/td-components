@@ -2,7 +2,7 @@ import { escapeHtml } from '../utils/escape.js';
 import { activeIn } from '../utils/root.js';
 
 /**
- * Prefix / suffix of a text field (v0.55.0, plan docs/internal/plans/v0.55.0-affix-number.md QĐ 2–5, ADR 0028) — shared by
+ * Prefix / suffix of a text field (v0.55.0, CHANGELOG v0.55.0 QĐ 2–5, ADR 0028) — shared by
  * <td-input-field> (`td-field` block) and <td-number-input> (`td-number` block). Plain DOM functions, no class (two
  * controls use it — not a TdFormElement concern).
  *

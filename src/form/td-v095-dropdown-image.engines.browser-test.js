@@ -1,7 +1,7 @@
 import { expect } from '@esm-bundle/chai';
 import { TdDropdown } from './td-dropdown.js';
 
-// v0.95.0 (plan docs/internal/plans/v0.95.0-small-kit.md §4, K6) — td-dropdown option `image`: a rich row led by
+// v0.95.0 (CHANGELOG v0.95.0 §4, K6) — td-dropdown option `image`: a rich row led by
 // <img class="td-dropdown__image"> (wins over the dot and the icon tile), the selected option's image on the trigger
 // (`td-dropdown__value-image`, off with trigger-icon="none"), the safeMediaUrl gate (same as td-choice-group), escaping,
 // the <select data-image> upgrade, the trigger height / one-line label, and the measured 5-row window. Chromium, Firefox

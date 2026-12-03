@@ -3,7 +3,7 @@ import { emulateMedia } from '@web/test-runner-commands';
 // DOM nodes are compared as booleans (`a === b`): a failing chai assertion carrying DOM nodes hangs the runner.
 // NO static import of the component: <td-rating> is defined LATE (dynamic import below), after the no-JS checks.
 
-// v0.50.0 (plan docs/internal/plans/v0.50.0-rating-carousel.md R1–R13) — <td-rating> + td_rating() (rating@1) in
+// v0.50.0 (CHANGELOG v0.50.0 R1–R13) — <td-rating> + td_rating() (rating@1) in
 // Chromium, Firefox AND WebKit. The server markup is EXACTLY what php/td.php prints for test/ssr/rating.fixtures.json
 // (test/ssr/fixtures/rating.html, `node test/ssr/build-rating-fixture.mjs`, kept fresh by test/php/td-ssr-rating.test.js).
 const link = document.createElement('link');

@@ -1,7 +1,7 @@
 import { expect } from '@esm-bundle/chai';
 import { setViewport } from '@web/test-runner-commands';
 
-// v0.106.0 (plan docs/internal/plans/v0.106.0-media-picker-grid-dedupe.md, QĐ4/QĐ5) — the toast of a multi-file batch
+// v0.106.0 (CHANGELOG v0.106.0, QĐ4/QĐ5) — the toast of a multi-file batch
 // tells exact-reused files apart: through the open picker's grid drop (view.onBatch) and through the upload dialog
 // (finishBatch). The closed-view path (env.toast) and both finishing orders are in media-picker-uploads.test.js.
 const link = document.createElement('link');

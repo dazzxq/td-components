@@ -1,7 +1,7 @@
 import { expect } from '@esm-bundle/chai';
 import './td-pagination.js';
 
-// v0.34.0 (plan docs/internal/plans/v0.34.0-responsive.md QĐ 8, M2) — td-pagination responsive in Chromium, Firefox AND
+// v0.34.0 (CHANGELOG v0.34.0 QĐ 8, M2) — td-pagination responsive in Chromium, Firefox AND
 // WebKit: the host is a size container; nothing may leave the wrapper on either side; compact form < 480px; status form
 // "‹ 57 / 200 ›" < 360px (ADR 0014 amendment: container-only 2xs).
 // DOM nodes are compared as booleans: a failing chai assertion carrying DOM nodes hangs the runner.

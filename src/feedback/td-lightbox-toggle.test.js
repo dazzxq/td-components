@@ -1,5 +1,5 @@
 /**
- * v0.96.0 lightbox toggle toolbar buttons (plan docs/internal/plans/v0.96.0-lightbox-toggle.md §4.3) — the STATIC CSS
+ * v0.96.0 lightbox toggle toolbar buttons (CHANGELOG v0.96.0 §4.3) — the STATIC CSS
  * contract of lightbox.css (behaviour needs a DOM: td-v096-lightbox-toggle.engines.browser-test.js). Nothing pure worth
  * extracting from td-lightbox.js (plan §7), so this file guards the stylesheet the behaviour relies on.
  */

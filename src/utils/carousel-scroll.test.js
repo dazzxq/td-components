@@ -1,4 +1,4 @@
-// v0.50.0 (plan docs/internal/plans/v0.50.0-rating-carousel.md C5a) — the ONE place that converts between the carousel's
+// v0.50.0 (CHANGELOG v0.50.0 C5a) — the ONE place that converts between the carousel's
 // logical scroll coordinate `pos` and the DOM (`scrollLeft`, client rects): LTR, RTL standard (negative scrollLeft) and
 // the legacy "positive RTL" branch picked by a probe — tested with fake viewports (no DOM).
 import { test } from 'node:test';

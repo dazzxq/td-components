@@ -5,7 +5,7 @@ import { TdMediaGallery } from './td-media-gallery.js';
 import { TdMediaPicker } from '../feedback/td-media-picker.js';
 import { createMockAdapter } from '../../test/fixtures/media-adapter.js';
 
-// v0.72.0 (plan docs/internal/plans/v0.72.0-auto-select-single-only.md) — the REAL consumer path of the new `autoSelectFirst` default:
+// v0.72.0 (CHANGELOG v0.72.0) — the REAL consumer path of the new `autoSelectFirst` default:
 // <td-media-gallery> always opens the real <td-media-picker> in MULTIPLE mode, which no longer pre-selects the first asset by default
 // (the owner: "ko nhé"); an explicit `true` (gallery.pickerOptions, or the site-wide configureDefaults written for 0.67.0) still does.
 // td-v043-media-gallery.engines.browser-test.js STUBS TdMediaPicker.open (the gallery's contract with it); this file uses the real

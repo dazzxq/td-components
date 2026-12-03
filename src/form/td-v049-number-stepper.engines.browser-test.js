@@ -2,7 +2,7 @@ import { expect } from '@esm-bundle/chai';
 import { sendKeys, sendMouse, resetMouse } from '@web/test-runner-commands';
 import { TdNumberInput } from './td-number-input.js';
 
-// v0.49.0 (plan docs/internal/plans/v0.49.0-choice-stepper.md M3) — `<td-number-input stepper>`: − / + buttons around the
+// v0.49.0 (CHANGELOG v0.49.0 M3) — `<td-number-input stepper>`: − / + buttons around the
 // field, in Chromium, Firefox AND WebKit with real clicks / keys. DOM nodes are compared as booleans (`a === b`).
 const link = document.createElement('link');
 link.rel = 'stylesheet';

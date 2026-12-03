@@ -2,7 +2,7 @@ import { expect } from '@esm-bundle/chai';
 // DOM nodes are compared as booleans (`a === b`): chai serialising DOM nodes on failure hangs the runner.
 import { TdMediaField } from './td-media-field.js';
 
-// v0.71.0 (plan docs/internal/plans/v0.71.0-field-frame-table-empty.md, K10 of dsuite) — --td-media-field-frame-w sizes the image
+// v0.71.0 (CHANGELOG v0.71.0, K10 of dsuite) — --td-media-field-frame-w sizes the image
 // FRAME alone: the label, the helper text and the error line keep the width of the HOST (a small square
 // logo field no longer squeezes them into 120px). Without the token nothing changes. Chromium, Firefox AND WebKit.
 void TdMediaField; // defines <td-media-field>

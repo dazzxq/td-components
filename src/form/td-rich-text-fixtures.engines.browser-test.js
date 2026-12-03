@@ -5,7 +5,7 @@ import { resolveFeatures } from './rich-text/rich-text-policy.js';
 import { buildSchema } from './rich-text/rich-text-schema.js';
 import { RICH_TEXT_MAX_HTML, parseHtml, serializeHtml } from './rich-text/rich-text-html.js';
 
-// v0.88.0 td-rich-text (plan docs/internal/plans/v0.88.0-rich-text.md): the shared client/server fixtures
+// v0.88.0 td-rich-text (CHANGELOG v0.88.0): the shared client/server fixtures
 // (test/fixtures/rich-text/*.json) run through the CLIENT — schema parse + serialize, and the real element — and must
 // produce each case's `expected` canonical HTML. The server side runs the same files (test/php/td-rich-text-policy.test.js).
 // Chromium + Firefox + WebKit.

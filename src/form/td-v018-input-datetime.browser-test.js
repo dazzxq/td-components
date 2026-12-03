@@ -5,7 +5,7 @@ import './td-input-field.js';
 import { TdDatetimePicker } from './td-datetime-picker.js';
 
 // v0.18.0 — F2 (<td-input-field> month / datetime-local / time) + F3 (<td-datetime-picker> mode + open-at).
-// Plan: docs/internal/plans/v0.18.0-135-feedback-2.md.
+// CHANGELOG v0.18.0.
 const link = document.createElement('link');
 link.rel = 'stylesheet';
 link.href = '/td.css';

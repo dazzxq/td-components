@@ -1,5 +1,5 @@
 /**
- * v0.32.0 (plan docs/internal/plans/v0.32.0-media-picker.md, decisions 18, 21, 22) — INTERNAL module of
+ * v0.32.0 (CHANGELOG v0.32.0, decisions 18, 21, 22) — INTERNAL module of
  * <td-media-picker> (not exported from index.js): descriptor → control factory, facet controls and the metadata /
  * upload-fields form model.
  *

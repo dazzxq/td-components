@@ -15,7 +15,7 @@ const WARN = {
 };
 
 /**
- * Before / after comparison by field — v0.46.0 (plan docs/internal/plans/v0.46.0-diff.md). Display only: no event, no
+ * Before / after comparison by field — v0.46.0 (CHANGELOG v0.46.0). Display only: no event, no
  * form. Token-native: td.css (`components/diff.css`). Light DOM; every string is TEXT (escaped template).
  *
  * Data (JS properties, assigned silently; one render per task):

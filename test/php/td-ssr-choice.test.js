@@ -1,4 +1,4 @@
-// v0.49.0 (ADR 0012 + 0022, plan docs/internal/plans/v0.49.0-choice-stepper.md M4) — PHP side of the SSR contract
+// v0.49.0 (ADR 0012 + 0022, CHANGELOG v0.49.0 M4) — PHP side of the SSR contract
 // `choice-group@1`:
 //   - td_choice_group(): ALWAYS the element + the exact tree <td-choice-group> renders, NATIVE radios with the real name,
 //     `required` on every radio, `checked` on the selected one (no-JS form);

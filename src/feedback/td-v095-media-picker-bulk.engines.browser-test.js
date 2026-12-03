@@ -1,7 +1,7 @@
 import { expect } from '@esm-bundle/chai';
 import { sendKeys } from '@web/test-runner-commands';
 
-// v0.95.0 (plan docs/internal/plans/v0.95.0-media-picker-bulk.md) — files dropped into td-media-picker's grid upload in
+// v0.95.0 (CHANGELOG v0.95.0) — files dropped into td-media-picker's grid upload in
 // the BACKGROUND (one store per adapter object, 3 adapter.upload page-wide), in Chromium, Firefox AND WebKit (group
 // `engines`): closing / removing the picker keeps them, reopening with the same adapter + context shows their cards; the
 // failure strip (≥ 2 failed cards); "Đã có trong thư viện" (exact-reused) on the real card or a pinned one; caps;

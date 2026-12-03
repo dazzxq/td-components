@@ -2,7 +2,7 @@ import { expect } from '@esm-bundle/chai';
 import { sendKeys } from '@web/test-runner-commands';
 import { TdCropper } from './td-cropper.js';
 
-// v0.35.0 (plan docs/internal/plans/v0.35.0-cropper.md M2 + M3, decisions 5, 8, 15-19, 21, 33) — <td-cropper> keyboard,
+// v0.35.0 (CHANGELOG v0.35.0 M2 + M3, decisions 5, 8, 15-19, 21, 33) — <td-cropper> keyboard,
 // ARIA, live region, security, unknown sizes, ResizeObserver, and the shared crop dialog (TdCropper.openDialog), in
 // Chromium, Firefox AND WebKit. Every wait is on a real signal (image-ready, events, a MutationObserver on the live
 // region, animation frames, data-state="open") — no fixed sleeps. DOM nodes are compared as booleans.

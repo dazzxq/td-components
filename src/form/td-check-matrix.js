@@ -26,7 +26,7 @@ const modeOf = (v) => (v === 'override' ? 'override' : 'check');
 const isSpace = (k) => k === ' ' || k === 'Spacebar';
 
 /**
- * Checkbox grid rows × columns (v0.47.0, plan docs/internal/plans/v0.47.0-check-matrix.md; ADR 0022) — e.g. permissions ×
+ * Checkbox grid rows × columns (v0.47.0, CHANGELOG v0.47.0; ADR 0022) — e.g. permissions ×
  * roles. Form-associated, light DOM, token-native (`components/check-matrix.css`). `<table role="grid">`, one native
  * checkbox per applicable cell (no name in JS mode), one tab stop + APG grid keys (roving tabindex).
  *

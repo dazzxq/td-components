@@ -48,7 +48,7 @@ const EXTRAS = new Set(['tone', 'status-text', 'locked', 'locked-reason', 'on-te
  *   (the on icon is `clock` with tone="warning"; `locked` adds `span.td-switch__icon--lock[data-td-icon="lock"]` in the
  *   thumb; the description spans sit OUTSIDE the label so they never join the name)
  *
- * **0.52.0** (plan docs/internal/plans/v0.52.0-toggle-tone-segmented.md): `tone="success|warning"` colours the ON track
+ * **0.52.0** (CHANGELOG v0.52.0): `tone="success|warning"` colours the ON track
  * from the theme contract (status colour + on-status knob; `color` wins the colour) + clock / ✓ icon + a status
  * description while ON (`status-text`, else `messages.statusSuccess|statusWarning`). `locked` freezes the current state
  * for the USER: focusable, still submitted, no `change`, `commit()` ignored, `aria-readonly` + the description

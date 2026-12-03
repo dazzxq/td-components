@@ -5,7 +5,7 @@ import './td-input-field.js';
 import './td-toggle.js';
 import './td-checkbox.js';
 
-// v0.122.0 (plan docs/internal/plans/v0.122.0-callback-props.md) — callback properties called right BEFORE the kit's
+// v0.122.0 (CHANGELOG v0.122.0) — callback properties called right BEFORE the kit's
 // CustomEvent: a capture listener on `document` that stops ONLY the kit CustomEvent (instanceof CustomEvent, target =
 // host, type) cannot stop the callback. The user action is driven by the native event the component listens to (not
 // blocked: blocking native events is the documented QĐ4 limit). Also: order (callback before host listener), a throw

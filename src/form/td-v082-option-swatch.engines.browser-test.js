@@ -2,7 +2,7 @@ import { expect } from '@esm-bundle/chai';
 import { TdDropdown } from './td-dropdown.js';
 import { TdChipInput } from './td-chip-input.js';
 
-// v0.82.0 (plan docs/internal/plans/v0.82.0-option-swatch.md) — `swatch` on td-dropdown / td-chip-input options: a colour
+// v0.82.0 (CHANGELOG v0.82.0) — `swatch` on td-dropdown / td-chip-input options: a colour
 // dot (svg + circle[fill] set through setAttribute, gated by safeColor), data-swatch on <option>, no `style` attribute.
 const link = document.createElement('link');
 link.rel = 'stylesheet';

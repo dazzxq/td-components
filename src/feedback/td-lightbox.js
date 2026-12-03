@@ -1,5 +1,5 @@
 /**
- * TdLightbox — image/video viewer (token-native, ADR 0009). Plan: docs/internal/plans/v0.6.0-lightbox.md.
+ * TdLightbox — image/video viewer (token-native, ADR 0009). CHANGELOG v0.6.0.
  *
  *   const lb = TdLightbox.open(items, options);       // → handle | null
  *   const unbind = TdLightbox.bind(root, options);    // opt-in click delegation
@@ -12,19 +12,19 @@
  * @typedef {{ type?: 'image'|'video', src: string, poster?: string, thumb?: string, caption?: string, alt?: string,
  *             provider?: string, data?: *, width?: number, height?: number }} TdLightboxItem
  *
- * v0.24.0 (docs/internal/plans/v0.24.0-lightbox-nav.md): side navigation (the SAME prev / next buttons move between the
+ * v0.24.0 (CHANGELOG v0.24.0): side navigation (the SAME prev / next buttons move between the
  * toolbar and a nav mount in the column — `data-nav="side|side-compact|toolbar"`), adjacent preload, an error state with
  * Retry / Next, an optional filmstrip (`filmstrip: false|true|'auto'`, `item.thumb`) and a direction-aware slide.
  *
- * v0.95.0 (docs/internal/plans/v0.95.0-small-kit.md §6): `preload` also takes `{ ahead, behind, allowCrossOrigin }`
+ * v0.95.0 (CHANGELOG v0.95.0 §6): `preload` also takes `{ ahead, behind, allowCrossOrigin }`
  * (0..5 positions each side, default ±1; a cross-origin gate hook run after `isAllowedUrl`); in-flight requests that
  * leave the window are cancelled on every slide change; a preload in flight is taken over by the main load.
  *
- * v0.96.0 (docs/internal/plans/v0.96.0-lightbox-toggle.md, K10): toolbar spec `pressed(ctx) => boolean` (the kit owns
+ * v0.96.0 (CHANGELOG v0.96.0, K10): toolbar spec `pressed(ctx) => boolean` (the kit owns
  * `aria-pressed`, per slide), `pressedIcon` (registry name while on), `busy` (default: has `pressed`; an onClick thenable →
  * aria-busy + aria-disabled until it settles), handle.refreshToolbar(); labels `pressedOn` / `busy` ("Thêm" menu hints).
  *
- * v0.114.0 (docs/internal/plans/v0.114.0-lightbox-fill-sheet.md): `fit: 'fill'` (images scaled to the largest size of the
+ * v0.114.0 (CHANGELOG v0.114.0): `fit: 'fill'` (images scaled to the largest size of the
  * remaining image area; overlay [data-fit="fill"] + [data-fit-active] while an IMAGE slide shows; size written as CSSOM
  * custom properties --td-lb-fit-w/h on the img), `item.width/height`, `sheet: 'stack'` (< 1024 px with a panel: the panel
  * in flow below the image, overlay [data-sheet-mode="stack"]), handle.setSheet(open) / handle.sheetOpen.
@@ -547,7 +547,7 @@ function mountToolbar(specs) {
 /**
  * Build one extra toolbar button (spec validated); returns its button or null. Replaces nothing.
  *
- * v0.96.0 (plan docs/internal/plans/v0.96.0-lightbox-toggle.md, K10): a spec with `pressed(ctx)` is a TOGGLE — the kit owns
+ * v0.96.0 (CHANGELOG v0.96.0, K10): a spec with `pressed(ctx)` is a TOGGLE — the kit owns
  * its `aria-pressed` (re-read on open, every slide change, addToolbarButton, refreshToolbar() and after onClick); `pressedIcon`
  * swaps the registry icon while on. `busy` (default: a toggle) → an onClick thenable makes the button busy until it settles:
  * `aria-busy` + `aria-disabled`, focus kept, activation swallowed — the busy contract of setButtonBusy (src/form/button-busy.js,

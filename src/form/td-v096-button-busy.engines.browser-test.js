@@ -5,7 +5,7 @@ import './td-action-button.js';
 import { setButtonBusy, runWithButton } from './button-busy.js';
 import { fillIconSlots } from '../icons/td-icon.js';
 
-// v0.96.0 (plan docs/internal/plans/v0.96.0-busy-button.md §7, ADR 0043) — setButtonBusy / runWithButton on plain `.td-btn`
+// v0.96.0 (CHANGELOG v0.96.0 §7, ADR 0043) — setButtonBusy / runWithButton on plain `.td-btn`
 // markup (PHP td_button() / td_link() / hand-written) and on <td-button> hosts, in Chromium, Firefox AND WebKit. Busy contract:
 // aria-busy + aria-disabled, never native disabled (focus kept, submitter name=value kept), clicks swallowed by ONE capture
 // listener per document, spinner shown, label / icon faded with opacity 0 (still the accessible name, size unchanged).

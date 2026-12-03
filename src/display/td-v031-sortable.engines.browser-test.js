@@ -7,7 +7,7 @@ import { TdModal } from '../feedback/td-modal.js';
 import { TdLoading } from '../feedback/td-loading.js';
 import { hasActiveAbove } from '../utils/layers.js';
 
-// v0.31.0 (plan docs/internal/plans/v0.31.0-sortable-masked.md M2 + M3) — <td-sortable> + the shared SortableController
+// v0.31.0 (CHANGELOG v0.31.0 M2 + M3) — <td-sortable> + the shared SortableController
 // in Chromium, Firefox AND WebKit: real mouse drags (sendMouse), synthetic touch / pen PointerEvents, keyboard lift.
 // DOM nodes are compared as booleans (`a === b`): a failing chai assertion carrying DOM nodes hangs the runner.
 const link = document.createElement('link');

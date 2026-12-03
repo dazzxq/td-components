@@ -2,7 +2,7 @@ import { expect } from '@esm-bundle/chai';
 import env from '/__td-env.js';
 import { TdDropdown } from './td-dropdown.js';
 
-// v0.86.0 (plan docs/internal/plans/v0.86.0-dropdown-load.md, goal 7) — td-dropdown with 2000 rich options in 5 groups:
+// v0.86.0 (CHANGELOG v0.86.0, goal 7) — td-dropdown with 2000 rich options in 5 groups:
 // open() until the next frame, and 5 typing filters (each until the next frame, median). Chromium only (a plain
 // `.browser-test.js`, not `.engines.`): timings are only meaningful on the dev machine / CI Chromium. The default
 // thresholds are wide (CI noise); TD_PERF_STRICT=1 (served through /__td-env.js, see web-test-runner.config.js) applies

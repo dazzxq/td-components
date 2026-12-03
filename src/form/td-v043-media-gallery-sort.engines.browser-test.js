@@ -3,7 +3,7 @@ import { sendKeys, sendMouse, resetMouse } from '@web/test-runner-commands';
 import './td-media-gallery.js';
 import { hasActiveAbove } from '../utils/layers.js';
 
-// v0.43.0 (plan docs/internal/plans/v0.43.0-media-gallery.md M4, decision 10, acceptance 4) — reordering a
+// v0.43.0 (CHANGELOG v0.43.0 M4, decision 10, acceptance 4) — reordering a
 // <td-media-gallery> with the shared SortableController: real mouse drag (sendMouse), keyboard on a 2- and a 4-column
 // grid (arrows, Home / End, Escape), tap-to-move, ONE input + change (reason reorder) per drop, names / cover badge /
 // FormData follow, an outside DOM change mid-gesture cancels. Chromium, Firefox AND WebKit — its own web-test-runner

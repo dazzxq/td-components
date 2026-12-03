@@ -1,7 +1,7 @@
 import { expect } from '@esm-bundle/chai';
 import './td-media-gallery.js';
 
-// v0.130.2 (plan docs/internal/plans/v0.130.2-media-gallery-add-tile.md, aetv-garagesale): the filled Add tile has the
+// v0.130.2 (CHANGELOG v0.130.2, aetv-garagesale): the filled Add tile has the
 // image tile's exact size (it was 2 × --td-space-2xs shorter: its inline padding shrank the sizer), and one token
 // --td-media-gallery-radius rounds (default --td-radius-md) or squares (0) every tile and the Add tile.
 // Chromium, Firefox AND WebKit.

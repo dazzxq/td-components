@@ -1,4 +1,4 @@
-// v0.56.0 (plan docs/internal/plans/v0.56.0-repeater-icons-date.md D1–D9) — PHP side of the SSR contract
+// v0.56.0 (CHANGELOG v0.56.0 D1–D9) — PHP side of the SSR contract
 // `datetime-picker@1` (v0.56–v0.59; `@2` since v0.60.0): td_datetime_picker() / td_date() always print the element <td-datetime-picker
 // data-td-ssr="datetime-picker@2"> + a native <input type="date|datetime-local"> (the no-JS fallback) + the trigger as its
 // sibling; values / bounds parsed like td_datetime_range (td__dtr_parts), helper_text (ADR 0027), escaping, owned names

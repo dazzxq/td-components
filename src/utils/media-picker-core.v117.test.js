@@ -1,4 +1,4 @@
-// v0.117.0 (plan docs/internal/plans/v0.117.0-dcms2-create-row-minsize.md QĐ3 / QĐ4) — pure core of the media picker's
+// v0.117.0 (CHANGELOG v0.117.0 QĐ3 / QĐ4) — pure core of the media picker's
 // `selection.minSize` (validation, eligibility) and `beforeApply` (how the hook settles). No DOM.
 import { describe, it } from 'node:test';
 import assert from 'node:assert/strict';

@@ -2,7 +2,7 @@ import { escapeHtml } from '../utils/escape.js';
 import './td-check-matrix.js';
 import '../styles/story-layout.css';
 
-// v0.47.0 — <td-check-matrix> (plan docs/internal/plans/v0.47.0-check-matrix.md M7): permissions × roles 40 × 10,
+// v0.47.0 — <td-check-matrix> (CHANGELOG v0.47.0 M7): permissions × roles 40 × 10,
 // notifications × 3 channels, locks / n/a / notes, the narrow one-column mode.
 
 const ROLES = ['Chủ cửa hàng', 'Quản lý chi nhánh', 'Bán hàng', 'Kho', 'Kế toán', 'Marketing', 'CSKH', 'Giao hàng', 'Thu ngân', 'Kiểm toán'];

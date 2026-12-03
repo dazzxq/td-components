@@ -1,4 +1,4 @@
-// v0.32.0 (plan docs/internal/plans/v0.32.0-media-picker.md M1) — pure core of <td-media-picker>: DTO normalisation,
+// v0.32.0 (CHANGELOG v0.32.0 M1) — pure core of <td-media-picker>: DTO normalisation,
 // error normalisation (decision 8), capabilities (2, 5), option resolution + defaults registry (6), list requests,
 // latest-request-wins (9), selection model + capacity (13), initialIds transaction (15), debouncer, caches, scalar
 // tokens (22), outcome (7). No DOM.
@@ -1007,7 +1007,7 @@ describe('bounded PROCESSING (review SEC-3 round 2)', () => {
 });
 
 // ---------------------------------------------------------------------------------------------------------------------
-// v0.33.0 (plan docs/internal/plans/v0.33.0-media-picker-dcms-parity.md M1, "Test > Node") — URL upload, delete,
+// v0.33.0 (CHANGELOG v0.33.0 M1, "Test > Node") — URL upload, delete,
 // download, filenames, titles, upload results, paging, the new capabilities / options.
 
 describe('v0.33 validateRemoteUrl (decision 22 — UX only, not security)', () => {

@@ -1,7 +1,7 @@
 import { expect } from '@esm-bundle/chai';
 import { sendKeys } from '@web/test-runner-commands';
 
-// v0.120.0 (plan docs/internal/plans/v0.120.0-focal-mode-optional.md QĐ2 / QĐ3 / QĐ4 / QĐ5 / QĐ7) — `focal-optional` in focal
+// v0.120.0 (CHANGELOG v0.120.0 QĐ2 / QĐ3 / QĐ4 / QĐ5 / QĐ7) — `focal-optional` in focal
 // mode: the crop dialog applies a null point, the picker round-trips null (usage.crop and usage.focalPoint null), a seeded
 // focalPoint is still pre-placed, and every boundary (core, picker, field picker path, field direct path) forwards the flag.
 // DOM nodes are compared as booleans (chai serialising DOM nodes hangs the runner).

@@ -1,5 +1,5 @@
 /**
- * v0.57.0 (plan docs/internal/plans/v0.57.0-tree-table.md M0.1 / M1 "A11y", QĐ 6, QĐ 8): the accessibility tree of
+ * v0.57.0 (CHANGELOG v0.57.0 M0.1 / M1 "A11y", QĐ 6, QĐ 8): the accessibility tree of
  * `td-table tree` in Chromium, Firefox and WebKit, table AND card layout (card mode changes `display` only — the
  * explicit roles must keep the treegrid semantics).
  *

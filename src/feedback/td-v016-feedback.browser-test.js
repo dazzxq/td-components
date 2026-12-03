@@ -3,7 +3,7 @@ import { TdToast } from './td-toast.js';
 import { TdLoading } from './td-loading.js';
 import { TdModal } from './td-modal.js';
 
-// v0.16.0 group C (plan docs/internal/plans/v0.16.0-backlog.md C1–C4). td.css only.
+// v0.16.0 group C (CHANGELOG v0.16.0 C1–C4). td.css only.
 const link = document.createElement('link');
 link.rel = 'stylesheet';
 link.href = '/td.css';

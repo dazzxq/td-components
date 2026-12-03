@@ -1,4 +1,4 @@
-// v0.50.0 (ADR 0012, plan docs/internal/plans/v0.50.0-rating-carousel.md R4 / R11) — PHP side of the SSR contract
+// v0.50.0 (ADR 0012, CHANGELOG v0.50.0 R4 / R11) — PHP side of the SSR contract
 // `rating@1`: td_rating() ALWAYS prints the element + the exact tree <td-rating> builds; numbers, labels and data-fill steps
 // equal src/utils/rating-model.js (no Intl: the Vietnamese format is written out on both sides). Shared fixtures:
 // test/ssr/rating.fixtures.json (also consumed by src/display/td-v050-rating.engines.browser-test.js through

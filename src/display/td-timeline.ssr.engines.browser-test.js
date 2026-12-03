@@ -2,7 +2,7 @@ import { expect } from '@esm-bundle/chai';
 // DOM nodes are compared as booleans (`a === b`): a failing chai assertion carrying DOM nodes hangs the runner.
 // NO static import of the component: <td-timeline> is defined LATE (dynamic import below), after the no-JS checks.
 
-// v0.45.0 (ADR 0012, plan docs/internal/plans/v0.45.0-steps-timeline.md QĐ G3 / T3–T10, review R1-3 / R2-4, M4) —
+// v0.45.0 (ADR 0012, CHANGELOG v0.45.0 QĐ G3 / T3–T10, review R1-3 / R2-4, M4) —
 // td_timeline() / <td-timeline> hydrate in place, contract `timeline@1`. Chromium, Firefox AND WebKit (group `engines`).
 // The markup is EXACTLY what php/td.php prints for every case of test/ssr/timeline.fixtures.json:
 // test/ssr/fixtures/timeline.html (`node test/ssr/build-steps-timeline-fixture.mjs`, kept fresh by

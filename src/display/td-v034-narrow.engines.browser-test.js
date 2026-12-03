@@ -7,7 +7,7 @@ import '../form/td-dropzone.js';
 import '../form/td-media-field.js';
 import './td-pagination.js';
 
-// v0.34.0 (plan docs/internal/plans/v0.34.0-responsive.md QĐ 12, ADR 0014) — narrow-container layouts in Chromium,
+// v0.34.0 (CHANGELOG v0.34.0 QĐ 12, ADR 0014) — narrow-container layouts in Chromium,
 // Firefox AND WebKit. Every rule is a container query on the component host (+ the build-generated viewport fallback):
 //   td-repeater  < 480: the per-row tool cluster (drag / ↑ / ↓ / ×) is its own row, aligned to the end, under the fields
 //   td-empty-state / td-alert < 480: action buttons stacked, each full width

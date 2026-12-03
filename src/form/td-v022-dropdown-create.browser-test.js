@@ -4,7 +4,7 @@ import { TdDropdown } from './td-dropdown.js';
 import { TdModal } from '../feedback/td-modal.js';
 import { hasActiveAbove, LAYERS } from '../utils/layers.js';
 
-// v0.22.0 (plan docs/internal/plans/v0.22.0-dropdown-create.md): `create-label` → a fixed action row at the bottom of
+// v0.22.0 (CHANGELOG v0.22.0): `create-label` → a fixed action row at the bottom of
 // the menu that fires `create` { query } — never a value.
 const link = document.createElement('link');
 link.rel = 'stylesheet';

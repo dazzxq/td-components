@@ -2,11 +2,11 @@ import { expect } from '@esm-bundle/chai';
 // DOM nodes are compared as booleans (`a === b`): a failing chai assertion carrying DOM nodes hangs the runner.
 // NO static import of the component: <td-datetime-picker> is defined LATE (dynamic import below), after the no-JS checks.
 
-// v0.56.0 (ADR 0012 / 0025, plan docs/internal/plans/v0.56.0-repeater-icons-date.md D1–D7, M1 / M5) — td_datetime_picker()
+// v0.56.0 (ADR 0012 / 0025, CHANGELOG v0.56.0 D1–D7, M1 / M5) — td_datetime_picker()
 // / td_date() / <td-datetime-picker> hydrate, in Chromium, Firefox AND WebKit. Native values are edited through `.value`
 // (dirty, like typing).
 //
-// v0.60.0 (plan docs/internal/plans/v0.60.0-calendar-picker.md B3 / B5 / B6, M1a) — TWO contracts, both adopted in place:
+// v0.60.0 (CHANGELOG v0.60.0 B3 / B5 / B6, M1a) — TWO contracts, both adopted in place:
 //   datetime-picker@2  what php/td.php prints NOW for every case of test/ssr/datetime-picker.fixtures.json:
 //                      test/ssr/fixtures/datetime-picker.html (`node test/ssr/build-datetime-picker-fixture.mjs`, kept
 //                      fresh by test/php/td-v056-php.test.js). No implicit 2000–2099 window: the native input has no

@@ -3,7 +3,7 @@ import { TdMenu } from './td-menu.js';
 import { TdModal } from './td-modal.js';
 import { MENU_SNAPSHOT_LISTS, normaliseMenuHtml } from '../../test/fixtures/menu-v052-lists.js';
 
-// v0.53.0 M2 (plan docs/internal/plans/v0.53.0-menu-custom-item.md QĐ 1, 6–10, 12): TdMenu `type: 'custom'` — DOM of the
+// v0.53.0 M2 (CHANGELOG v0.53.0 QĐ 1, 6–10, 12): TdMenu `type: 'custom'` — DOM of the
 // menu panel, render(ctx) lifecycle, rejection paths, signals. Keyboard / focus / pointer: the .engines. file.
 
 const link = document.createElement('link');

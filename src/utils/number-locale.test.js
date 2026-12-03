@@ -1,4 +1,4 @@
-// v0.55.0 (plan docs/internal/plans/v0.55.0-affix-number.md QĐ 11, Codex plan r1 #1 / #2) — the separators of
+// v0.55.0 (CHANGELOG v0.55.0 QĐ 11, Codex plan r1 #1 / #2) — the separators of
 // <td-number-input locale>: the fixed table (case-insensitive on the WHOLE tag, no silent regional → language fallback),
 // the JS-only out-of-table path through Intl (validated, NBSP / NNBSP → ' '), the pairwise resolution with explicit
 // group-separator / decimal-separator, and the number rules (format / edit / parseLoose) with every table pair. The cases

@@ -5,7 +5,7 @@ import { TdMediaPicker } from '../feedback/td-media-picker.js';
 import { createMockAdapter } from '../../test/fixtures/media-adapter.js';
 import { serializeCrop, serializeFocal, parseCrop } from '../utils/media-field-model.js';
 
-// v0.35.0 (plan docs/internal/plans/v0.35.0-cropper.md decisions 27-31, Test > Engines "td-v035-media-field-crop") —
+// v0.35.0 (CHANGELOG v0.35.0 decisions 27-31, Test > Engines "td-v035-media-field-crop") —
 // <td-media-field> crop / focal in Chromium, Firefox AND WebKit (group `engines`): every row of the state table 28b
 // (one test each: FormData name[crop] / name[focal], getter selection[0].usage.crop / .focalPoint, detail.selection of
 // EVERY emitted event == the new state; "không" rows assert no event), the "Cắt ảnh" button + its un-cropped source

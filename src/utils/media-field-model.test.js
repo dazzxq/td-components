@@ -1,4 +1,4 @@
-// v0.32.0 (plan docs/internal/plans/v0.32.0-media-picker.md M1, decisions 24-25) — pure model of <td-media-field>,
+// v0.32.0 (CHANGELOG v0.32.0 M1, decisions 24-25) — pure model of <td-media-field>,
 // shared with the PHP parity table (php/td.php td_media_field mirrors parseAspectRatio / parseCrop / parseKinds).
 import { describe, it } from 'node:test';
 import assert from 'node:assert/strict';

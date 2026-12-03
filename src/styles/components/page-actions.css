@@ -1,5 +1,5 @@
 /*
- * td-page-actions (src/display/td-page-actions.js) — v0.96.0, plan docs/internal/plans/v0.96.0-action-fold.md §6.
+ * td-page-actions (src/display/td-page-actions.js) — v0.96.0, CHANGELOG v0.96.0 §6.
  * The page's action buttons next to its title (h1), folded by the shared policy (src/utils/action-fold.js): the first 2
  * secondaries + the primary last; the rest in a "…" menu; a narrow title row (< 480px) → primary + "…".
  * No JS (`:not(:defined)`): every button shows and the row wraps — nothing is lost. With JS: one line, the host takes the

@@ -1,4 +1,4 @@
-// v0.115.0 (plan docs/internal/plans/v0.115.0-password-reveal.md QĐ 2, Tests "Node") — render() of <td-input-field>
+// v0.115.0 (CHANGELOG v0.115.0 QĐ 2, Tests "Node") — render() of <td-input-field>
 // with / without `revealable`, on a stub host (no DOM: render() only reads attributes + state). Behaviour in real
 // engines: src/form/td-v115-password-reveal.engines.browser-test.js.
 import { describe, it } from 'node:test';

@@ -1,4 +1,4 @@
-// v0.50.0 (ADR 0012, plan docs/internal/plans/v0.50.0-rating-carousel.md C2 / C18 / C21) — PHP side of the SSR contract
+// v0.50.0 (ADR 0012, CHANGELOG v0.50.0 C2 / C18 / C21) — PHP side of the SSR contract
 // `carousel@1`: td_carousel() ALWAYS prints the element + the frame <td-carousel> adopts (viewport > track > slides, the
 // JS-only controls, the live region), the PREDICTED pages and the controls layout of src/utils/carousel-model.js
 // (controlsLayout table in test/ssr/carousel.fixtures.json — PHP parity). Slides are trusted HTML strings (raw-HTML hatch).

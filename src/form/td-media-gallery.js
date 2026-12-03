@@ -52,7 +52,7 @@ const LOAD_BOUND = new WeakSet();
 
 /**
  * <td-media-gallery> — an ORDERED LIST of media assets as one form value (v0.43.0, plan
- * docs/internal/plans/v0.43.0-media-gallery.md, ADR 0021). Token-native: needs td.css
+ * CHANGELOG v0.43.0, ADR 0021). Token-native: needs td.css
  * (src/styles/components/media-gallery.css). Form-associated (TdFormElement), hydratable (contract media-gallery@2, v0.81.0).
  *
  * - The value is the ordered list of opaque `assetId`s; `src` / `name` / `kind` of an item only DISPLAY it. The `items`

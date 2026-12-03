@@ -6,7 +6,7 @@ import { TdMenu } from '../feedback/td-menu.js';
 import { TdModal } from '../feedback/td-modal.js';
 import '../form/td-dropdown.js';
 
-// v0.23.0 — <td-media-grid>: selectable media grid that ENHANCES site markup (plan docs/internal/plans/v0.23.0-media-grid.md).
+// v0.23.0 — <td-media-grid>: selectable media grid that ENHANCES site markup (CHANGELOG v0.23.0).
 const link = document.createElement('link');
 link.rel = 'stylesheet';
 link.href = '/td.css';

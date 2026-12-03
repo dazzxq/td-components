@@ -1,4 +1,4 @@
-// v0.98.0 (plan docs/internal/plans/v0.98.0-confirm-initial-focus.md) — TdModal.confirm({ initialFocus }) in Chromium,
+// v0.98.0 (CHANGELOG v0.98.0) — TdModal.confirm({ initialFocus }) in Chromium,
 // Firefox AND WebKit with real keys (sendKeys). DOM nodes are compared as booleans (a failing chai assertion carrying
 // DOM nodes hangs the runner). Waits are signals (state / focus / promise), never fixed sleeps.
 import { expect } from '@esm-bundle/chai';

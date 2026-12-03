@@ -2,7 +2,7 @@ import { expect } from '@esm-bundle/chai';
 import { sendKeys } from '@web/test-runner-commands';
 import './td-timeline.js';
 
-// v0.45.0 (plan docs/internal/plans/v0.45.0-steps-timeline.md QĐ T1–T11, M3) — <td-timeline>: day groups in an explicit
+// v0.45.0 (CHANGELOG v0.45.0 QĐ T1–T11, M3) — <td-timeline>: day groups in an explicit
 // zone (dcms2 UTC bug), unknown-time group (review R2-4), native <details> + lazy details (abort / cache / retry),
 // "Xem thêm" (review R1-2: cursor, placement, overlap, identity, one request, errors, focus), text-only fields, a11y.
 // Deterministic: every case sets `time-zone` and `now`. Promises are resolved by the test (no timers to wait for).

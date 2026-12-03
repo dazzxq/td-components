@@ -1,7 +1,7 @@
 import { expect } from '@esm-bundle/chai';
 import { sendKeys } from '@web/test-runner-commands';
 
-// v0.35.0 (plan docs/internal/plans/v0.35.0-cropper.md, decisions 23-26, "Engines … td-v035-media-picker-crop") — the
+// v0.35.0 (CHANGELOG v0.35.0, decisions 23-26, "Engines … td-v035-media-picker-crop") — the
 // crop step of <td-media-picker> in Chromium, Firefox AND WebKit: "Chèn" with `crop.enabled` (single mode, an image)
 // opens the shared crop dialog (crop-dialog.js, nested) instead of finishing. Every wait is on a real signal (dialog
 // `data-state="open"`, td-cropper `image-ready` / `data-state`, crop / focal events, focus) — no fixed sleeps.

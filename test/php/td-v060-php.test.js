@@ -1,4 +1,4 @@
-// v0.60.0 (plan docs/internal/plans/v0.60.0-calendar-picker.md B3, B5, B6 — M1a / M2) — PHP side of the SSR contract
+// v0.60.0 (CHANGELOG v0.60.0 B3, B5, B6 — M1a / M2) — PHP side of the SSR contract
 // `datetime-picker@2`:
 //   - the implicit 2000–2099 year window is GONE: td_datetime_picker() / td_date() print every representable server value
 //     (years 1–9999, zero-padded) and never warn about the year;

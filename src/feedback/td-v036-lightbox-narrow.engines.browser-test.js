@@ -1,4 +1,4 @@
-// v0.36.0 (plan docs/internal/plans/v0.36.0-polish.md QĐ 59) — td-lightbox below 480 px in Chromium, Firefox AND WebKit:
+// v0.36.0 (CHANGELOG v0.36.0 QĐ 59) — td-lightbox below 480 px in Chromium, Firefox AND WebKit:
 // (revised 2026-10-05: ‹ › + the counter move to the bottom rail — td-v036-lightbox-rail) the toolbar moves fullscreen +
 // unpinned extras into a "Thêm" menu
 // button (TdMenu, APG menu button); download, close and the first `pinned: true` extra (panel toggle) stay. Geometry

@@ -1,7 +1,7 @@
 import { expect } from '@esm-bundle/chai';
 import { sendKeys } from '@web/test-runner-commands';
 
-// v0.119.0 (plan docs/internal/plans/v0.119.0-crop-output.md, dcms2 item 6) — the crop step's round-trip (`crop.initial`
+// v0.119.0 (CHANGELOG v0.119.0, dcms2 item 6) — the crop step's round-trip (`crop.initial`
 // with the asset identity guard), the optional focal point pass-through, per-call presets / ratioLabel, and
 // `crop.output: 'new-asset'` (adapter.createCropDerivative inside the apply gate: busy, reject + retry, abort, the
 // transaction with beforeApply, the selection swap, `usage.derivedFromAssetId`) — picker, crop dialog and media field,

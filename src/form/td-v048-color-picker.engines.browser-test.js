@@ -1,4 +1,4 @@
-// v0.48.0 (plan docs/internal/plans/v0.48.0-color-picker.md, M1) — <td-color-picker> in Chromium, Firefox AND WebKit:
+// v0.48.0 (CHANGELOG v0.48.0, M1) — <td-color-picker> in Chromium, Firefox AND WebKit:
 // form value (one shape `#rrggbb`, badInput for unparsable / translucent text, valueMissing, reset, <fieldset disabled>),
 // one host `change` per commit (no native event leaks), the popup (open by click / Enter / Alt+↓, focus on the thumb, Tab
 // cycle, Escape restores, outside click keeps, preset picks + closes, above a TdModal), the area keyboard, a synthetic

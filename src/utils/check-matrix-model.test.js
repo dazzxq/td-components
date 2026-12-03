@@ -1,4 +1,4 @@
-// v0.47.0 (plan docs/internal/plans/v0.47.0-check-matrix.md M1) — the pure model of <td-check-matrix>: one validation
+// v0.47.0 (CHANGELOG v0.47.0 M1) — the pure model of <td-check-matrix>: one validation
 // path (fail closed), derived cell states, incremental counters + bulk rules, FormData, restore state, parity table.
 import { describe, it } from 'node:test';
 import assert from 'node:assert/strict';
@@ -332,7 +332,7 @@ describe('check-matrix-model — data attribute size (review r1 #2)', () => {
   });
 });
 
-// v0.95.0 (plan docs/internal/plans/v0.95.0-check-matrix.md §13.1, ADR 0040) — mode="override": three states per cell
+// v0.95.0 (CHANGELOG v0.95.0 §13.1, ADR 0040) — mode="override": three states per cell
 describe('check-matrix-model — override mode (v0.95.0)', () => {
   const okO = (data) => {
     const r = validateMatrix(data, 'override');

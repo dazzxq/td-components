@@ -3,7 +3,7 @@ import { TdModal } from '../feedback/td-modal.js';
 import './td-datetime-picker.js';
 
 // v0.19.0 — G5 (setDBValue('' | null | undefined) clears) + G6 (default open position = today clamped to min–max).
-// Plan: docs/internal/plans/v0.19.0-135-feedback-3.md.
+// CHANGELOG v0.19.0.
 const link = document.createElement('link');
 link.rel = 'stylesheet';
 link.href = '/td.css';

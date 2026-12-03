@@ -1,4 +1,4 @@
-// v0.118.0 (plan docs/internal/plans/v0.118.0-media-picker-card-meta.md QĐ1 / QĐ2 / QĐ2b) — pure core of the media picker's
+// v0.118.0 (CHANGELOG v0.118.0 QĐ1 / QĐ2 / QĐ2b) — pure core of the media picker's
 // `cardMeta` and `nameLines` options. No DOM.
 import { describe, it, beforeEach } from 'node:test';
 import assert from 'node:assert/strict';

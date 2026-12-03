@@ -3,7 +3,7 @@ import { sendKeys, sendMouse, resetMouse, setViewport } from '@web/test-runner-c
 import { TdMenu } from './td-menu.js';
 import { TdModal } from './td-modal.js';
 
-// v0.118.0 (plan docs/internal/plans/v0.118.0-menu-submenu.md, ADR 0046): nested submenu, exactly one level — API,
+// v0.118.0 (CHANGELOG v0.118.0, ADR 0046): nested submenu, exactly one level — API,
 // flyout geometry, hover intent + safe triangle, keyboard, closing, layers, reposition, drill-down (QĐ 1–9, R1–R4, D1).
 // Chromium, Firefox, WebKit with real keys and a real mouse. `(hover: none)` cannot be emulated here, so drill-down is
 // reached through the narrow rule (< 480px).

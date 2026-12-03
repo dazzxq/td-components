@@ -1,5 +1,5 @@
 /**
- * `<td-cropper>` — v0.35.0 (plan docs/internal/plans/v0.35.0-cropper.md M2, decisions 4-22 + 33; ADR 0015).
+ * `<td-cropper>` — v0.35.0 (CHANGELOG v0.35.0 M2, decisions 4-22 + 33; ADR 0015).
  *
  * A crop box over an image that outputs COORDINATES ONLY (normalised 0..1 + integer pixels when the original size is
  * known + aspect ratio) and an optional focal point. It never creates pixels: no drawing surface, no blob, no network
@@ -13,7 +13,7 @@
  * the focal-point tool), `focal` (JSON v1 `{"v":1,"x","y"}`), `disabled`, `mode` (`box` default | `pan` | `focal`), `shape` (`rect`
  * default | `circle`).
  *
- * v0.73.0 (plan docs/internal/plans/v0.73.0-cropper-pan-mode.md M1) — two ways to work on the SAME model rect:
+ * v0.73.0 (CHANGELOG v0.73.0 M1) — two ways to work on the SAME model rect:
  * `mode="box"` (default, unchanged): the image is contain-fitted and stands still, the box moves / resizes over it.
  * `mode="pan"`: the frame stands still in the middle of the stage (`--td-cropper-pan-inset` from its edges) and the user
  * drags / zooms the IMAGE under it (avatars). Only the way `_fit` is computed differs (`panFit`), so the same CSSOM
@@ -22,12 +22,12 @@
  * kept and still returned), a zoom slider (`<td-slider class="td-cropper__zoom">`, created only in pan, between − and +)
  * and square integer pixels for a 1:1 crop. `shape="circle"` rounds the frame (display only — the output stays the
  * bounding square) while the mode is pan and the ratio in force is 1:1. Unknown values = the default, silently.
- * v0.119.0 (plan docs/internal/plans/v0.119.0-crop-output.md QĐ2) — `focal-optional` / `focalOptional` (box mode + focal tool; v0.120.0: focal mode too, no auto-centre,
- * see docs/internal/plans/v0.120.0-focal-mode-optional.md): no point is a real state — a dimmed centre marker (`.td-cropper__focal--unset`) while `focalPoint` stays null, the first
+ * v0.119.0 (CHANGELOG v0.119.0 QĐ2) — `focal-optional` / `focalOptional` (box mode + focal tool; v0.120.0: focal mode too, no auto-centre,
+ * see CHANGELOG v0.120.0): no point is a real state — a dimmed centre marker (`.td-cropper__focal--unset`) while `focalPoint` stays null, the first
  * focal key starts from the centre, and "Dùng giữa ảnh" (`labels.focalClear`, `.td-cropper__focal-clear`, `focal-change` source
  * `clear`) replaces the on/off toggle. "Đặt lại" goes back to the initial focal (null stays null).
  *
- * v0.113.0 (plan docs/internal/plans/v0.113.0-focal-only-mode.md QĐ1) — `mode="focal"`: a focal point only, no crop. The
+ * v0.113.0 (CHANGELOG v0.113.0 QĐ1) — `mode="focal"`: a focal point only, no crop. The
  * image is contain-fitted and stands still (as in box); host `data-mode="focal"`; CSS hides the box (+ handles, grid,
  * dim), the ratio group, the zoom buttons and the focal toggle — "Đặt lại" stays and goes back to the focal value the
  * cropper was given (`focal` / `focalPoint`), else the centre. The tool is always on: no value ⇒ the centre `{0.5, 0.5}`

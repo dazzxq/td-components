@@ -1,4 +1,4 @@
-// v0.55.0 (plan docs/internal/plans/v0.55.0-affix-number.md QĐ 3, 7, 8, 11, 13, M1 / M4) — PHP side:
+// v0.55.0 (CHANGELOG v0.55.0 QĐ 3, 7, 8, 11, 13, M1 / M4) — PHP side:
 //   - WITHOUT the new options every call is byte-identical to v0.54.0 (test/ssr/affix.baseline.json, printed by the v0.54.0
 //     php/td.php for the same calls with the new options removed);
 //   - td_field prefix / suffix / prefix_icon / suffix_icon / unit_label: native + element print the box render() prints

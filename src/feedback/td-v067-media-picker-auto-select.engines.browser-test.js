@@ -1,13 +1,13 @@
 import { expect } from '@esm-bundle/chai';
 import { sendKeys, setViewport } from '@web/test-runner-commands';
 
-// v0.67.0 (plan docs/internal/plans/v0.67.0-auto-select-first.md, "Test") — the `autoSelectFirst` option of <td-media-picker>
-// in Chromium, Firefox AND WebKit (group `engines`). v0.68.0 (plan docs/internal/plans/v0.68.0-auto-select-default-on.md,
+// v0.67.0 (CHANGELOG v0.67.0, "Test") — the `autoSelectFirst` option of <td-media-picker>
+// in Chromium, Firefox AND WebKit (group `engines`). v0.68.0 (CHANGELOG v0.68.0,
 // decision 7) FLIPPED this suite: the option is ON BY DEFAULT, so the cases that exercise the behaviour open WITHOUT it (the
 // default; 1b, 2b…), the off switch is an explicit `autoSelectFirst: false` (1, 9b, 9d, 9e), and `true` is spelled out where
 // the explicit value is the point (2a, 9a, 9f). Only a boolean `false` turns it off (9c); `null` / `undefined` = absent (9e).
 // The "first load only" cases (6–8) run ON on purpose: with `false` they would prove nothing.
-// v0.72.0 (plan docs/internal/plans/v0.72.0-auto-select-single-only.md) made the DEFAULT follow selection.mode: ON for a single picker,
+// v0.72.0 (CHANGELOG v0.72.0) made the DEFAULT follow selection.mode: ON for a single picker,
 // OFF for a `multiple` one (1c). A present value still wins in both modes, so every `multiple` case below that exercises the selection
 // MECHANICS (1b, 2c, 3, 4, 6, 8e, 11c, 9g) opens with an explicit `autoSelectFirst: true`.
 // Mock adapter: test/fixtures/media-adapter.js (newest first: m60, m59, …;

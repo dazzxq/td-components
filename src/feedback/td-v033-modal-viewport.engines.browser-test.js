@@ -2,7 +2,7 @@ import { expect } from '@esm-bundle/chai';
 import { setViewport } from '@web/test-runner-commands';
 import { TdModal } from './td-modal.js';
 
-// v0.33.0 — .td-modal--viewport safe area (plan docs/internal/plans/v0.33.0-media-picker-dcms-parity.md, decisions 4 + 5).
+// v0.33.0 — .td-modal--viewport safe area (CHANGELOG v0.33.0, decisions 4 + 5).
 // Test browsers have env(safe-area-inset-*) = 0, so the ADDED inset must leave exactly the base padding: proof that the
 // header / footer never lose their padding to a bare env(). The body gets only the (zero) side insets.
 const link = document.createElement('link');

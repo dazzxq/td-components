@@ -1,4 +1,4 @@
-// v0.96.1 (plan docs/internal/plans/v0.96.0-icon-picker.md §10) — <td-icon-picker> opt-ins in Chromium, Firefox AND WebKit:
+// v0.96.1 (CHANGELOG v0.96.0 §10) — <td-icon-picker> opt-ins in Chromium, Firefox AND WebKit:
 // 1 defaults unchanged, 2 trigger-text="label", 3 none-option / none-value, 4 groups, 5 filter row, 6 lazy load, 7 XSS.
 // Booleans / strings in assertions (DOM nodes hang the runner). NOT run by the sub-agent that wrote it (gate = main session).
 import { expect } from '@esm-bundle/chai';

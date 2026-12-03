@@ -1,4 +1,4 @@
-// v0.96.0 (plan docs/internal/plans/v0.96.0-action-fold.md §4 / §10.1) — the shared fold policy of td-selection-bar
+// v0.96.0 (CHANGELOG v0.96.0 §4 / §10.1) — the shared fold policy of td-selection-bar
 // (fold="count") and td-page-actions: planActions (1 primary last + 2 secondaries, rest in "…", narrow → primary only)
 // and narrowState (480px threshold with an 8px hysteresis band). Pure, no DOM.
 import { describe, it } from 'node:test';

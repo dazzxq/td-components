@@ -1,4 +1,4 @@
-// v0.30.0 (plan docs/internal/plans/v0.30.0-number-repeater.md M1) — every number rule of <td-number-input> (the
+// v0.30.0 (CHANGELOG v0.30.0 M1) — every number rule of <td-number-input> (the
 // component is only a DOM layer): canonical gate, format, edit (caret map), paste / autofill parsing, BigInt arithmetic.
 import { describe, it } from 'node:test';
 import assert from 'node:assert/strict';

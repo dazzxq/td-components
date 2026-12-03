@@ -1,7 +1,7 @@
 import { expect } from '@esm-bundle/chai';
 import { setViewport } from '@web/test-runner-commands';
 
-// v0.89.0 (plan docs/internal/plans/v0.89.0-media-picker-empty.md) — the grid / detail panes' empty states in Chromium,
+// v0.89.0 (CHANGELOG v0.89.0) — the grid / detail panes' empty states in Chromium,
 // Firefox AND WebKit: (a) filtered (title, hint naming the filters, "Xoá bộ lọc" = ONE atomic reset), (b) library empty
 // with / without upload ("Tải ảnh lên" opens the toolbar's upload dialog), (c) loading = skeleton only, the legacy
 // `empty` / `emptyHint` overrides (messages + TdMediaPicker.labels), and the centring of both panes (wide + narrow).

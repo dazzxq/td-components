@@ -1,7 +1,7 @@
 import { expect } from '@esm-bundle/chai';
 import { sendKeys } from '@web/test-runner-commands';
 
-// v0.128.0 (plan docs/internal/plans/v0.128.0-crop-whole-keeps-source.md, aetv-garagesale) — crop output 'new-asset':
+// v0.128.0 (CHANGELOG v0.128.0, aetv-garagesale) — crop output 'new-asset':
 // a whole-image result with no focal point keeps the SOURCE (no createCropDerivative call, metadata semantics); a
 // box within one model pixel of the whole image counts as whole; the busy footer status is neutral (--busy class).
 // Chromium, Firefox AND WebKit. DOM nodes are compared as booleans (chai serialising DOM nodes hangs the runner).

@@ -945,7 +945,7 @@ async function chromiumSemantics(browser) {
       expect(st.clicks === 1 && !st.control, `slot button tap: ${JSON.stringify(st)}`);
     });
 
-    // v0.115.0 revealable (plan docs/internal/plans/v0.115.0-password-reveal.md, Tests "Gates"): the field is added next
+    // v0.115.0 revealable (CHANGELOG v0.115.0, Tests "Gates"): the field is added next
     // to #rsp-affix-pw at run time (the shared responsive fixture stays as it is)
     await it(tag, 'revealable: the eye button is ≥ 44 px; a tap shows the password WITHOUT focusing the input (no virtual keyboard)', async () => {
       await load(page);

@@ -2,7 +2,7 @@ import { expect } from '@esm-bundle/chai';
 import { sendKeys, sendMouse, resetMouse, setViewport } from '@web/test-runner-commands';
 import './td-dropdown.js';
 
-// v0.121.0 (plan docs/internal/plans/v0.121.0-portal-root.md, tests 1–12) — td-dropdown `portal="local"` /
+// v0.121.0 (CHANGELOG v0.121.0, tests 1–12) — td-dropdown `portal="local"` /
 // `portalRoot`: the menu lives in the host's shadow root (OPEN and CLOSED roots; the closed root's reference is kept
 // here), select / search / keyboard, order-safe outside presses (REAL pointerdown via sendMouse, also on the shadow
 // host's own padding), property over attribute, moves, reconnect, theme, positioning under translate / scale

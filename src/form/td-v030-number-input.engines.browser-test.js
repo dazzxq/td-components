@@ -2,7 +2,7 @@ import { expect } from '@esm-bundle/chai';
 import { sendKeys } from '@web/test-runner-commands';
 import { TdNumberInput } from './td-number-input.js';
 
-// v0.30.0 (plan docs/internal/plans/v0.30.0-number-repeater.md M2) — <td-number-input> in Chromium, Firefox AND WebKit
+// v0.30.0 (CHANGELOG v0.30.0 M2) — <td-number-input> in Chromium, Firefox AND WebKit
 // with real key presses. DOM nodes are compared as booleans (`a === b`): a failing chai assertion carrying DOM nodes
 // hangs the runner.
 const link = document.createElement('link');

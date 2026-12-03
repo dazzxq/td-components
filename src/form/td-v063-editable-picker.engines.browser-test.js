@@ -3,7 +3,7 @@ import { setViewport, sendKeys } from '@web/test-runner-commands';
 import { TdModal } from '../feedback/td-modal.js';
 import { TdDatetimePicker } from './td-datetime-picker.js';
 
-// v0.63.0 (plan docs/internal/plans/v0.63.0-typed-dates.md M1 — B, D, D2, D3, E, F) — `editable` on <td-datetime-picker> in
+// v0.63.0 (CHANGELOG v0.63.0 M1 — B, D, D2, D3, E, F) — `editable` on <td-datetime-picker> in
 // Chromium, Firefox AND WebKit: the typed commit table (Enter AND blur), the host never sees the input's own `input` / `change`,
 // the typed error through the error contract (site error wins), min / max without clamping, the calendar opening at the
 // typed value + focus back on the input, touch (coarse → readonly, a tap opens), implicit form submission, required + empty,

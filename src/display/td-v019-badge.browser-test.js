@@ -1,7 +1,7 @@
 import { expect } from '@esm-bundle/chai';
 
 // v0.19.0 G4 — .td-badge font tokens: --td-badge-font-family (sans) + --td-badge-stamp-font-family (mono).
-// Plan: docs/internal/plans/v0.19.0-135-feedback-3.md.
+// CHANGELOG v0.19.0.
 const link = document.createElement('link');
 link.rel = 'stylesheet';
 link.href = '/td.css';

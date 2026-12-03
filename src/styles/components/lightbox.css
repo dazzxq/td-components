@@ -11,7 +11,7 @@
  *   thumb [aria-current="true"] · [hidden] for binary visibility.
  *   v0.114.0: overlay [data-fit="fill"] (session intent) + [data-fit-active] (an image slide shows → fill layout),
  *   img --td-lb-fit-w / --td-lb-fit-h (CSSOM, whole px), overlay [data-sheet-mode="stack"] (with [data-panel]).
- * v0.24.0 (docs/internal/plans/v0.24.0-lightbox-nav.md): side strips (.td-lightbox__nav — the SAME prev / next buttons
+ * v0.24.0 (CHANGELOG v0.24.0): side strips (.td-lightbox__nav — the SAME prev / next buttons
  * moved out of the toolbar on a fine pointer), error block, optional filmstrip (second row of the column), slide.
  */
 /* v0.16.0: the viewer tokens live on :root (were on .td-lightbox) so an unlayered site `:root { --td-lb-… }` reaches

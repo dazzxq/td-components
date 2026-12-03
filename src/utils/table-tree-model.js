@@ -1,5 +1,5 @@
 /**
- * Pure tree model behind `td-table tree` (v0.57.0, plan docs/internal/plans/v0.57.0-tree-table.md QĐ 2–4, 9–11, 13,
+ * Pure tree model behind `td-table tree` (v0.57.0, CHANGELOG v0.57.0 QĐ 2–4, 9–11, 13,
  * 17–18). Internal module (no package subpath). No DOM: build from nested (`children-key`) or flat (`parent-key`) rows,
  * keys / duplicates / depth, the expanded state by key, the visible list with its ARIA numbers, sibling sort, lazy
  * children (latest-request-wins per generation), `move` (the `moveRow()` rules) and `getTree()`.

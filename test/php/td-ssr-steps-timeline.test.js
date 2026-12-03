@@ -1,4 +1,4 @@
-// v0.45.0 (ADR 0012, plan docs/internal/plans/v0.45.0-steps-timeline.md QĐ S1–S6, T1–T10, G3, M4) — PHP side of the
+// v0.45.0 (ADR 0012, CHANGELOG v0.45.0 QĐ S1–S6, T1–T10, G3, M4) — PHP side of the
 // SSR contracts `steps@1` / `timeline@1`: td_steps() / td_timeline() print the exact trees the components build, with
 // the SAME rules as the JS models (parity tables STATE_CASES, SUMMARY_CASES, INSTANT_CASES, DAY_CASES, HREF_CASES,
 // TZ_CASES), text escaped, links relative only, host attrs reserved. The browser fixtures

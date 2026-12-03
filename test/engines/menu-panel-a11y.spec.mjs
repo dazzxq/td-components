@@ -1,5 +1,5 @@
 /**
- * v0.53.0 M0 (plan docs/internal/plans/v0.53.0-menu-custom-item.md QĐ 1 / QĐ 2, ADR 0026): the accessibility of the
+ * v0.53.0 M0 (CHANGELOG v0.53.0 QĐ 1 / QĐ 2, ADR 0026): the accessibility of the
  * TdMenu "panel" — a menu that hosts a custom row — in Chromium, Firefox and WebKit. Playwright has no accessibility
  * snapshot API, so (same approach as toggle-locked-a11y.spec.mjs):
  *

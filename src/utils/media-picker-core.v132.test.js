@@ -1,4 +1,4 @@
-// v0.132.0 (plan docs/internal/plans/v0.132.0-media-picker-hooks.md) — pure core of `MediaAsset.extra` and the
+// v0.132.0 (CHANGELOG v0.132.0) — pure core of `MediaAsset.extra` and the
 // `badges` / `detailFacts` hooks. No DOM.
 import { describe, it } from 'node:test';
 import assert from 'node:assert/strict';

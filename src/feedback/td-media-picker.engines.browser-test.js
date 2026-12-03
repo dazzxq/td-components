@@ -1,7 +1,7 @@
 import { expect } from '@esm-bundle/chai';
 import { sendKeys, setViewport, emulateMedia } from '@web/test-runner-commands';
 
-// v0.32.0 (plan docs/internal/plans/v0.32.0-media-picker.md, Test section) — <td-media-picker> / TdMediaPicker.open in
+// v0.32.0 (CHANGELOG v0.32.0, Test section) — <td-media-picker> / TdMediaPicker.open in
 // Chromium, Firefox AND WebKit (group `engines`). A controllable mock adapter (test/fixtures/media-adapter.js: deferred
 // calls, call log, recorded signals) — no network. DOM nodes are compared as booleans (chai + DOM nodes hangs).
 // v0.33.0 (plan v0.33.0-media-picker-dcms-parity, "Test > Engines"): every v0.32 test kept; only the selectors / labels

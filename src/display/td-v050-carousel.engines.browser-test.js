@@ -3,7 +3,7 @@ import { emulateMedia, setViewport } from '@web/test-runner-commands';
 // DOM nodes are compared as booleans (`a === b`): a failing chai assertion carrying DOM nodes hangs the runner.
 // NO static import of the component: <td-carousel> is defined LATE (dynamic import below), after the no-JS checks.
 
-// v0.50.0 (plan docs/internal/plans/v0.50.0-rating-carousel.md C1–C21) — <td-carousel> + td_carousel() (carousel@1) in
+// v0.50.0 (CHANGELOG v0.50.0 C1–C21) — <td-carousel> + td_carousel() (carousel@1) in
 // Chromium, Firefox AND WebKit. Server markup = EXACTLY what php/td.php prints for test/ssr/carousel.fixtures.json
 // (test/ssr/fixtures/carousel.html, `node test/ssr/build-carousel-fixture.mjs`, kept fresh by test/php/td-ssr-carousel.test.js).
 // Scrolling is waited for by POSITION (stable for several frames), never by a fixed sleep: robust on a loaded runner.

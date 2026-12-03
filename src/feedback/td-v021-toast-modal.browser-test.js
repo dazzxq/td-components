@@ -3,7 +3,7 @@ import { sendKeys, sendMouse, emulateMedia, setViewport } from '@web/test-runner
 import { TdToast } from './td-toast.js';
 import { TdModal } from './td-modal.js';
 
-// v0.21.0 — P4 dcms-style pastel toast + P5 modal ease-in-out (plan docs/internal/plans/v0.21.0-pastel-toast-modal.md).
+// v0.21.0 — P4 dcms-style pastel toast + P5 modal ease-in-out (CHANGELOG v0.21.0).
 const link = document.createElement('link');
 link.rel = 'stylesheet';
 link.href = '/td.css';

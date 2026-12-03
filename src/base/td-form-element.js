@@ -331,7 +331,7 @@ export class TdFormElement extends TdBaseElement {
     return this.getAttribute('error-text') || '';
   }
 
-  // --- Helper contract (v0.54.0, plan docs/internal/plans/v0.54.0-hint.md QĐ 1–4) ---
+  // --- Helper contract (v0.54.0, CHANGELOG v0.54.0 QĐ 1–4) ---
 
   /**
    * Set the helper text ('' clears it). A later `helper-text` attribute value replaces it.

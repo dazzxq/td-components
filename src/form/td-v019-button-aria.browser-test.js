@@ -2,7 +2,7 @@ import { expect } from '@esm-bundle/chai';
 import './td-button.js';
 
 // v0.19.0 G1 — <td-button> forwards aria-pressed / aria-expanded / aria-controls / aria-haspopup to the inner control.
-// Plan: docs/internal/plans/v0.19.0-135-feedback-3.md.
+// CHANGELOG v0.19.0.
 const container = document.createElement('div');
 document.body.appendChild(container);
 function mount(html) {

@@ -2,7 +2,7 @@ import { expect } from '@esm-bundle/chai';
 import { sendKeys } from '@web/test-runner-commands';
 import { TdDiff } from './td-diff.js';
 
-// v0.46.0 (plan docs/internal/plans/v0.46.0-diff.md QĐ 11–15, M2) — <td-diff>: one DOM, table / inline by container
+// v0.46.0 (CHANGELOG v0.46.0 QĐ 11–15, M2) — <td-diff>: one DOM, table / inline by container
 // width (CSS only), explicit table roles, kind labels as TEXT, masked cells, text-only (XSS), native <details>, one
 // render per task for property assignments. Chromium, Firefox and WebKit (group `engines`).
 // DOM nodes are compared as booleans (`a === b`): a failing chai assertion carrying DOM nodes hangs the runner.

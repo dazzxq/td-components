@@ -3,7 +3,7 @@ import { TdToggle } from './td-toggle.js';
 import './td-checkbox.js';
 import './td-hint.js';
 
-// v0.54.0 (plan docs/internal/plans/v0.54.0-hint.md QĐ 8, 10, Codex plan-review r2 #11–13) — td-toggle `on-text` /
+// v0.54.0 (CHANGELOG v0.54.0 QĐ 8, 10, Codex plan-review r2 #11–13) — td-toggle `on-text` /
 // `off-text` (visible state text switched by CSS from :checked, the current one in the description, never the name) and
 // the checkable layout (hint + error under the label, baseline kept) in Chromium, Firefox AND WebKit.
 const link = document.createElement('link');

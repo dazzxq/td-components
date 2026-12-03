@@ -1,6 +1,6 @@
 import { expect } from '@esm-bundle/chai';
 
-// v0.87.0 (plan docs/internal/plans/v0.87.0-p3-tiles-chip-create-render-option.md B) — td-chip-input selection-only +
+// v0.87.0 (CHANGELOG v0.87.0 B) — td-chip-input selection-only +
 // create-label: the pinned create row, in Chromium, Firefox AND WebKit.
 const link = document.createElement('link');
 link.rel = 'stylesheet';

@@ -8,7 +8,7 @@ import '../form/td-dropdown.js';
 import '../display/td-tabs.js';
 import '../../test/fixtures/shadow-controls.js';
 
-// v0.53.0 M3 (plan docs/internal/plans/v0.53.0-menu-custom-item.md QĐ 3, 4, 5, 5b, 9, 11; Codex plan-review r1 #1, #2):
+// v0.53.0 M3 (CHANGELOG v0.53.0 QĐ 3, 4, 5, 5b, 9, 11; Codex plan-review r1 #1, #2):
 // keyboard, focus and pointer behaviour of a TdMenu panel hosting custom rows — Chromium, Firefox, WebKit, real keys and
 // a real mouse.
 

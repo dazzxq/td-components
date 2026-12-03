@@ -4,7 +4,7 @@ import { TdModal } from '../feedback/td-modal.js';
 import { TdDatetimeRange } from './td-datetime-range.js';
 import './td-datetime-picker.js';
 
-// v0.96.3 (plan docs/internal/plans/v0.96.3-range-calendar.md, dsuite): the range calendar draws ONE continuous band per week
+// v0.96.3 (CHANGELOG v0.96.3, dsuite): the range calendar draws ONE continuous band per week
 // row (the td background, rounded only at the range ends and the row ends, no hairline / box), weeks are separate bars, and the
 // cell state (endpoint fill, hover, today ring, focus ring) is a ::before pill inset 2px, so nothing reaches past the td.
 // The single picker keeps its look. Chromium, Firefox AND WebKit. Booleans / strings only in assertions.

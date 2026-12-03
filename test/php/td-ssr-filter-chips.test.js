@@ -1,4 +1,4 @@
-// v0.39.0 (ADR 0012, plan docs/internal/plans/v0.39.0-filters-range.md QĐ 13–16, M3) — PHP side of the SSR contract
+// v0.39.0 (ADR 0012, CHANGELOG v0.39.0 QĐ 13–16, M3) — PHP side of the SSR contract
 // `filter-chips@1`: td_filter_chips() ALWAYS prints the element + the exact tree <td-filter-chips> builds (each field in
 // its own node — never the shown "label: value" text split), × as a safe <a href> or a no-JS-hidden button, the item
 // normalisation of src/utils/filter-chips-model.js (types, control characters, lengths, duplicate ids → -2) and the chip

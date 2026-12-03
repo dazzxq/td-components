@@ -4,7 +4,7 @@ import './td-media-grid.js';
 import './td-selection-bar.js';
 import { TdMenu } from '../feedback/td-menu.js';
 
-// v0.95.0 (plan docs/internal/plans/v0.95.0-selection-bar.md §4 / §6 / §11.2) — td-media-grid selection group
+// v0.95.0 (CHANGELOG v0.95.0 §4 / §6 / §11.2) — td-media-grid selection group
 // (`selection-group`, a bar's `for`) and the K8 `item-remove` event. Chromium + Firefox + WebKit. Synthetic clicks
 // (no real mouse → not in POINTER_FILES); keys through sendKeys. Waits on rAF-polled conditions, never fixed sleeps.
 const link = document.createElement('link');

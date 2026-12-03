@@ -22,7 +22,7 @@ function icon(name) {
 const format = (tpl, vars = {}) => String(tpl ?? '').replace(/\{(\w+)\}/g, (m, k) => (k in vars ? String(vars[k]) : m));
 
 /**
- * Tree view (WAI-ARIA tree) — new in v0.29.0 (plan docs/internal/plans/v0.29.0-tree.md M2–M6). Form-associated,
+ * Tree view (WAI-ARIA tree) — new in v0.29.0 (CHANGELOG v0.29.0 M2–M6). Form-associated,
  * light DOM, token-native (`components/tree.css`, block `.td-tree`); state lives in `aria-*` / `data-*`.
  *
  * Rendered DOM (built with DOM APIs, every label / description through `textContent`; only EXPANDED branches exist):

@@ -1,7 +1,7 @@
 import { expect } from '@esm-bundle/chai';
 import * as KIT from '../../index.js';
 
-// v0.54.1 (plan docs/internal/plans/v0.54.1-preupgrade-props.md) — a property assigned while the element is NOT yet
+// v0.54.1 (CHANGELOG v0.54.1) — a property assigned while the element is NOT yet
 // upgraded (clone of <template> content, createElement before define, a DOMParser document) is an own data property
 // that shadows the class accessor. It must reach the setter when the element upgrades + connects — for EVERY public
 // setter of EVERY kit element, in Chromium, Firefox and WebKit. DOM nodes are compared as booleans (a failing chai

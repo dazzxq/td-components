@@ -3,7 +3,7 @@ import { sendKeys } from '@web/test-runner-commands';
 import { MATRIX_CASES, validateMatrix, matrixEntries } from '../utils/check-matrix-model.js';
 // NO static import of the component: the pre-define property scenario runs first.
 
-// v0.47.0 (plan docs/internal/plans/v0.47.0-check-matrix.md M3) — <td-check-matrix> core in Chromium, Firefox AND
+// v0.47.0 (CHANGELOG v0.47.0 M3) — <td-check-matrix> core in Chromium, Firefox AND
 // WebKit: render from properties (batched) / setData / the `data` attribute, FormData = matrixEntries(), the bulk rules
 // (one `change` per action, locked / n/a never move), groups, disabled, reset, restore, fail closed, value API, note
 // line, changed marks, XSS. DOM nodes are compared as booleans (a failing chai assertion carrying DOM nodes hangs).

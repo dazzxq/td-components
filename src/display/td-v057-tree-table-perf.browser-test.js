@@ -1,7 +1,7 @@
 import { expect } from '@esm-bundle/chai';
 import './td-table.js';
 
-// v0.57.0 (plan docs/internal/plans/v0.57.0-tree-table.md M1 "Perf", acceptance 5, risk R5) — Chromium. The budget is
+// v0.57.0 (CHANGELOG v0.57.0 M1 "Perf", acceptance 5, risk R5) — Chromium. The budget is
 // 3 × the M0 baseline measured IN THE SAME RUN (1000 flat rows × 5 columns through the v0.54 render path), scaled by
 // the number of rows rendered, with a 40 ms floor (timer noise). The machine-independent check is the number of
 // `render` calls when one branch opens: exactly the number of NEW cells (incremental, QĐ 12). Numbers are logged.

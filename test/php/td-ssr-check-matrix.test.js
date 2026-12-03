@@ -1,4 +1,4 @@
-// v0.47.0 (plan docs/internal/plans/v0.47.0-check-matrix.md M2) — PHP side of <td-check-matrix> (contract check-matrix@1):
+// v0.47.0 (CHANGELOG v0.47.0 M2) — PHP side of <td-check-matrix> (contract check-matrix@1):
 //   - td__check_matrix_data() == validateMatrix() on MATRIX_CASES (same reason; ok → same canonical `data`);
 //   - td_check_matrix() markup == renderMatrix({ ssr }) of src/utils/check-matrix-render.js BYTE FOR BYTE (only the inline
 //     chevron SVG, filled by fillIconSlots() in JS, is stripped);
@@ -219,7 +219,7 @@ describe('php/td.php — td_check_matrix (v0.47.0, contract check-matrix@1)', op
     assert.match(r.out, /^<td-check-matrix data-td-ssr="check-matrix@1" id="td-cm-\d+"/);
   });
 
-  // ---- v0.95.0 (plan docs/internal/plans/v0.95.0-check-matrix.md §13.3, ADR 0040): 'mode' => 'override', check-matrix@2
+  // ---- v0.95.0 (CHANGELOG v0.95.0 §13.3, ADR 0040): 'mode' => 'override', check-matrix@2
   const argsO = (d) => [...args(d), 'override'];
   /** The JS render of the override mode: bulk cells show the state of their set from the defaults (the component does the same) */
   const jsSsrO = (model, o = {}) => {

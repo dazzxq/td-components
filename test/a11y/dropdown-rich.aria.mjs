@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * v0.84.0 (plan docs/internal/plans/v0.84.0-dropdown-rich.md, Step 4 (o)) — the accessibility TREE of a rich, grouped
+ * v0.84.0 (CHANGELOG v0.84.0, Step 4 (o)) — the accessibility TREE of a rich, grouped
  * td-dropdown in Chromium, read with Playwright's `locator.ariaSnapshot()` (the `a11ySnapshot` command of
  * @web/test-runner-commands needs `page.accessibility`, which playwright-core 1.60 removed — Codex plan r2 #5).
  *
@@ -10,20 +10,20 @@
  * src/form/td-v084-dropdown-rich.engines.browser-test.js (b). Same server pattern as test/touch/touch.spec.mjs (routes
  * on a fake origin, files read from the repo, td.css from the root build).
  *
- * v0.85.0 (plan docs/internal/plans/v0.85.0-dropdown-action.md, decision 10): a second page — `mode="action"` with
+ * v0.85.0 (CHANGELOG v0.85.0, decision 10): a second page — `mode="action"` with
  * `trigger-meta`: the trigger stays a combobox named by its `aria-label` (the placeholder is its displayed text, the
  * meta is NOT folded into the name), `aria-describedby` resolves to the meta, the polite live region is in the host and
  * says "Đã chọn {label}" after a pick.
  *
- * v0.86.0 (plan docs/internal/plans/v0.86.0-dropdown-load.md, Step 4): a third page — `load`: while loading the status
+ * v0.86.0 (CHANGELOG v0.86.0, Step 4): a third page — `load`: while loading the status
  * line says "Đang tải…" and the listbox is `aria-busy`; after a rejection the menu holds a status "Không tải được" and a
  * button "Thử lại" (not focusable: DOM focus stays on the trigger), and a retry that succeeds clears both.
  *
- * v0.88.0 (plan docs/internal/plans/v0.88.0-rich-text.md): a fifth page — td-rich-text: a toolbar named "Định dạng" of
+ * v0.88.0 (CHANGELOG v0.88.0): a fifth page — td-rich-text: a toolbar named "Định dạng" of
  * buttons named by their labels (never the icon), `aria-pressed` following the caret (bold inside <strong>), the editor a
  * multiline textbox named by the field label, the link button opening a dialog named by the URL label.
  *
- * v0.94.0 (plan docs/internal/plans/v0.94.0-icons-picker.md §8.6 / §9.4): a sixth page — td-icon-picker: the trigger a
+ * v0.94.0 (CHANGELOG v0.94.0 §8.6 / §9.4): a sixth page — td-icon-picker: the trigger a
  * button (aria-haspopup="dialog") named by the field label + the value text, or by the hidden `{host}-name` span when the
  * host has only aria-label; the open popup a dialog "Chọn icon" > a search box + one grid per group ("Gợi ý", "Tất cả
  * icon") > rows > gridcells named by the Vietnamese label, the value's cell `aria-selected` in both grids.
@@ -93,7 +93,7 @@ const PAGE_LOAD = `<!doctype html><html lang="vi"><head><meta charset="utf-8">
 </script></head><body><td-dropdown id="ddl" aria-label="Chọn kho"></td-dropdown></body></html>`;
 
 const tdCss = await readFile(join(ROOT, 'td.css'), 'utf8');
-// v0.87.0 (plan docs/internal/plans/v0.87.0-p3-tiles-chip-create-render-option.md): choice-group tiles + the chip-input
+// v0.87.0 (CHANGELOG v0.87.0): choice-group tiles + the chip-input
 // selection-only create row
 const PAGE_P3 = `<!doctype html><html lang="vi"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -108,7 +108,7 @@ const PAGE_P3 = `<!doctype html><html lang="vi"><head><meta charset="utf-8">
 </script></head><body><td-choice-group id="cg" name="kind" label="Biểu tượng" variant="tiles" value="star"></td-choice-group>
 <td-chip-input id="ci" aria-label="Vai trò" selection-only create-label="Tạo vai trò mới"></td-chip-input></body></html>`;
 
-// v0.88.0 td-rich-text (plan docs/internal/plans/v0.88.0-rich-text.md)
+// v0.88.0 td-rich-text (CHANGELOG v0.88.0)
 const PAGE_RT = `<!doctype html><html lang="vi"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="stylesheet" href="${ORIGIN}/td.css">
@@ -117,7 +117,7 @@ const PAGE_RT = `<!doctype html><html lang="vi"><head><meta charset="utf-8">
   window.__ready = true;
 </script></head><body><td-rich-text id="rt" label="Bình luận" value="&lt;p&gt;&lt;strong&gt;đậm&lt;/strong&gt; thường&lt;/p&gt;"></td-rich-text></body></html>`;
 
-// v0.94.0 td-icon-picker (plan docs/internal/plans/v0.94.0-icons-picker.md §8.6)
+// v0.94.0 td-icon-picker (CHANGELOG v0.94.0 §8.6)
 const PAGE_IP = `<!doctype html><html lang="vi"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="stylesheet" href="${ORIGIN}/td.css">

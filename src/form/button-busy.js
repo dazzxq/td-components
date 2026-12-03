@@ -1,5 +1,5 @@
 /**
- * Busy helper for `.td-btn` buttons (plan docs/internal/plans/v0.96.0-busy-button.md, ADR 0043).
+ * Busy helper for `.td-btn` buttons (CHANGELOG v0.96.0, ADR 0043).
  *
  *   import { setButtonBusy, runWithButton } from '@dazzxq/td-components/button-busy';
  *   setButtonBusy(btn, true);                       // button.td-btn | a.td-btn | <td-button> (host or its control)

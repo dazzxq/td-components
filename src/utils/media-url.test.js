@@ -1,4 +1,4 @@
-// v0.32.0 (plan docs/internal/plans/v0.32.0-media-picker.md, decision 30) — safeMediaUrl: the ONE gate for every `src`
+// v0.32.0 (CHANGELOG v0.32.0, decision 30) — safeMediaUrl: the ONE gate for every `src`
 // the media picker / media field set. Resolved against a fake base (no DOM in Node).
 import { describe, it } from 'node:test';
 import assert from 'node:assert/strict';

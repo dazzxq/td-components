@@ -1,5 +1,5 @@
 /**
- * v0.49.0 M0 spike (plan docs/internal/plans/v0.49.0-choice-stepper.md QĐ 4, ADR 0023): a radio group WITHOUT a form
+ * v0.49.0 M0 spike (CHANGELOG v0.49.0 QĐ 4, ADR 0023): a radio group WITHOUT a form
  * owner inside a form-associated host — each radio carries a per-instance `name`, `form=""` (an empty `form`
  * attribute ⇒ no form owner) and `autocomplete="off"` — in Chromium, Firefox and WebKit with a REAL keyboard.
  *

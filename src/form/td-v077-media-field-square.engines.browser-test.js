@@ -2,7 +2,7 @@ import { expect } from '@esm-bundle/chai';
 // DOM nodes are compared as booleans (`a === b`): chai serialising DOM nodes on failure hangs the runner.
 import { TdMediaField } from './td-media-field.js';
 
-// v0.77.0 (plan docs/internal/plans/v0.77.0-media-field-square.md, owner via dsuite) — the td-media-field preview is a 1:1 SQUARE
+// v0.77.0 (CHANGELOG v0.77.0, owner via dsuite) — the td-media-field preview is a 1:1 SQUARE
 // by default (any aspect-ratio, any image), the image object-fit: contain; `preview-shape="ratio"` keeps the pre-0.77 frame.
 // Chromium, Firefox AND WebKit.
 void TdMediaField; // defines <td-media-field>

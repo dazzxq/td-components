@@ -1,5 +1,5 @@
 /**
- * Separators of <td-number-input locale> (v0.55.0, plan docs/internal/plans/v0.55.0-affix-number.md QĐ 11, ADR 0028) —
+ * Separators of <td-number-input locale> (v0.55.0, CHANGELOG v0.55.0 QĐ 11, ADR 0028) —
  * pure, no DOM; node tests: src/utils/number-locale.test.js (cases shared with php/td.php: test/ssr/number-locale.cases.json).
  *
  * `locale` only derives the GROUP and DECIMAL separators. The value is still formatted by number-format.js (BigInt,

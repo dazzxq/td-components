@@ -2,7 +2,7 @@ import { expect } from '@esm-bundle/chai';
 import { setViewport, sendMouse, sendKeys, resetMouse } from '@web/test-runner-commands';
 import './td-table.js';
 
-// v0.123.0 (plan docs/internal/plans/v0.123.0-table-sticky-column.md) — td-table column `sticky: 'end'`: the LAST column is
+// v0.123.0 (CHANGELOG v0.123.0) — td-table column `sticky: 'end'`: the LAST column is
 // pinned to the inline-end edge of the horizontal scroll frame (th + body cells), solid fill that matches a normal cell of the
 // same row (plain / zebra / hover / selected / selected + hover), divider + shadow only while content hides behind it
 // (root [data-sticky-covered]), z-order with the sticky header, focus kept clear of the column, hidden column → nothing

@@ -2,7 +2,7 @@ import { expect } from '@esm-bundle/chai';
 import { sendKeys } from '@web/test-runner-commands';
 import './td-dropdown.js';
 
-// v0.17.0 E2 (plan docs/internal/plans/v0.17.0-135-feedback.md): progressive enhancement of a child <select>,
+// v0.17.0 E2 (CHANGELOG v0.17.0): progressive enhancement of a child <select>,
 // option-level disabled (incl. <optgroup disabled>), live `.value`, <label for> re-pointing, native reset default,
 // <select multiple> left alone.
 const link = document.createElement('link');

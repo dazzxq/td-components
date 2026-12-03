@@ -1,5 +1,5 @@
 /**
- * Number rules of <td-number-input> (v0.30.0, plan docs/internal/plans/v0.30.0-number-repeater.md M1) — pure, no DOM;
+ * Number rules of <td-number-input> (v0.30.0, CHANGELOG v0.30.0 M1) — pure, no DOM;
  * `node --test` covers every rule. The component is only a DOM layer on top of it.
  *
  * Values are CANONICAL decimal strings: `-?(0|[1-9][0-9]*)(\.[0-9]+)?` — `.` as the decimal point, no grouping, no

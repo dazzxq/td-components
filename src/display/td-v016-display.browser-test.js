@@ -4,7 +4,7 @@ import './td-table.js';
 import { TdPagination } from './td-pagination.js';
 import { TdEmptyState } from './td-empty-state.js';
 
-// v0.16.0 group B (plan docs/internal/plans/v0.16.0-backlog.md): B6 guarded callbacks (tabs, table), B7
+// v0.16.0 group B (CHANGELOG v0.16.0): B6 guarded callbacks (tabs, table), B7
 // TdPagination.labels + TdEmptyState.labels, A7 (pagination part) site inline custom properties survive re-renders.
 const link = document.createElement('link');
 link.rel = 'stylesheet';

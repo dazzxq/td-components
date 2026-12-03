@@ -2,7 +2,7 @@ import { expect } from '@esm-bundle/chai';
 // DOM nodes are compared as booleans (`a === b`): a failing chai assertion carrying DOM nodes hangs the runner.
 // NO static import of the component: <td-filter-chips> is defined LATE (dynamic import below), after the no-JS checks.
 
-// v0.39.0 (ADR 0012, plan docs/internal/plans/v0.39.0-filters-range.md QĐ 16, M3) — td_filter_chips() /
+// v0.39.0 (ADR 0012, CHANGELOG v0.39.0 QĐ 16, M3) — td_filter_chips() /
 // <td-filter-chips> hydrate in place, contract `filter-chips@1`. Chromium, Firefox AND WebKit (group `engines`). The
 // markup is EXACTLY what php/td.php prints for every case of test/ssr/filter-chips.fixtures.json:
 // test/ssr/fixtures/filter-chips.html (`node test/ssr/build-filter-chips-fixture.mjs`, kept fresh by

@@ -2,7 +2,7 @@ import { expect } from '@esm-bundle/chai';
 import { sendKeys } from '@web/test-runner-commands';
 import './td-cropper.js';
 
-// v0.120.0 (plan docs/internal/plans/v0.120.0-focal-mode-optional.md QĐ1 / QĐ6 / QĐ8) — <td-cropper mode="focal" focal-optional>:
+// v0.120.0 (CHANGELOG v0.120.0 QĐ1 / QĐ6 / QĐ8) — <td-cropper mode="focal" focal-optional>:
 // no auto-centre, null result, pointer place, keyboard from unset, clear (focus kept), reset, runtime toggle, and the
 // unchanged auto-centre without the flag. Pointer input is synthetic (PointerEvent on the
 // stage), so the file runs in the shared engines group. Every wait is a real signal (image-ready, frames).

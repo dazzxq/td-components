@@ -6,7 +6,7 @@ import {
 import { isScrollLocked } from './scroll-lock.js';
 import { hasActiveAbove, register, LAYERS } from './layers.js';
 
-// v0.21.1 — popups / modal / lightbox combinations (plan docs/internal/plans/v0.21.1-combination-fixes.md).
+// v0.21.1 — popups / modal / lightbox combinations (CHANGELOG v0.21.1).
 // Each bug of the audit has a test that failed before the fix; the combinations the audit found OK are kept as
 // regression tests at the end.
 const link = document.createElement('link');

@@ -7,7 +7,7 @@ import { buildSwatchGrid, paintSwatchGrid, moveInSwatchGrid } from '../utils/col
 const FALSY = new Set(['false', '0', 'off']);
 
 /**
- * `<td-color-panel>` (v0.136.0, plan docs/internal/plans/v0.136.0-color-panel.md) — a panel-only colour palette for a
+ * `<td-color-panel>` (v0.136.0, CHANGELOG v0.136.0) — a panel-only colour palette for a
  * popover the SITE owns (dcms2 rich-text toolbar / selection bubble): the swatch grid of td-color-picker (same parse,
  * bounds, defaults, look) + "Xoá màu", with no field, trigger, popup, portal or positioning. Token-native: needs td.css
  * (color-picker.css). No surface of its own — the host popover is the surface.

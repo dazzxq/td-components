@@ -1,6 +1,6 @@
 import { expect } from '@esm-bundle/chai';
 
-// v0.118.0 (plan docs/internal/plans/v0.118.0-media-picker-card-meta.md) — `cardMeta` + `nameLines` of <td-media-picker>
+// v0.118.0 (CHANGELOG v0.118.0) — `cardMeta` + `nameLines` of <td-media-picker>
 // in Chromium, Firefox AND WebKit.
 const link = document.createElement('link');
 link.rel = 'stylesheet';

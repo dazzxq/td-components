@@ -1,7 +1,7 @@
 import { expect } from '@esm-bundle/chai';
 import { sendKeys, setViewport } from '@web/test-runner-commands';
 
-// v0.33.0 (plan docs/internal/plans/v0.33.0-media-picker-dcms-parity.md, "Test > Engines > td-media-picker") — the
+// v0.33.0 (CHANGELOG v0.33.0, "Test > Engines > td-media-picker") — the
 // full-viewport shell, the toolbar and the shell geometry in Chromium, Firefox AND WebKit. Waits on real signals
 // (data-state, finished animations, polled conditions) — never a fixed sleep before a geometry assertion.
 const link = document.createElement('link');

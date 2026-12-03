@@ -1,5 +1,5 @@
 /**
- * v0.52.0 M0 (plan docs/internal/plans/v0.52.0-toggle-tone-segmented.md QĐ 7 / QĐ 8, Codex plan-review r1 #1 + #4): the
+ * v0.52.0 M0 (CHANGELOG v0.52.0 QĐ 7 / QĐ 8, Codex plan-review r1 #1 + #4): the
  * accessibility of a LOCKED switch in Chromium, Firefox and WebKit. Playwright has no accessibility snapshot API, so:
  *
  *   Chromium  CDP Accessibility.getFullAXTree: role switch, checked, name = the label text only, description =

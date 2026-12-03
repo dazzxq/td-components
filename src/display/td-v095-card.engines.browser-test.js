@@ -1,7 +1,7 @@
 import { expect } from '@esm-bundle/chai';
 import { sendMouse, resetMouse, sendKeys } from '@web/test-runner-commands';
 
-// v0.95.0 (plan docs/internal/plans/v0.95.0-card.md §11.2) — the CSS-only `.td-card` in Chromium, Firefox AND WebKit.
+// v0.95.0 (CHANGELOG v0.95.0 §11.2) — the CSS-only `.td-card` in Chromium, Firefox AND WebKit.
 // Markup by hand = the PHP td_card() tree. This file is in POINTER_FILES (web-test-runner.config.js): headless Firefox only
 // updates :hover for the focused page, so a real-hover file cannot share a browser with other files. Real signals only
 // (rAF; conditions, never fixed sleeps). DOM nodes are compared as booleans (a failing chai assertion carrying DOM

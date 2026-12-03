@@ -2,7 +2,7 @@ import { expect } from '@esm-bundle/chai';
 import { sendKeys, sendMouse, resetMouse } from '@web/test-runner-commands';
 import { TdChoiceGroup } from './td-choice-group.js';
 
-// v0.87.0 (plan docs/internal/plans/v0.87.0-p3-tiles-chip-create-render-option.md A) — <td-choice-group variant="tiles">
+// v0.87.0 (CHANGELOG v0.87.0 A) — <td-choice-group variant="tiles">
 // in Chromium, Firefox AND WebKit with real keys. DOM nodes are compared as booleans (a failing chai assertion carrying DOM
 // nodes hangs the runner). WebKit on macOS: Option+Tab reaches radios (ADR 0023).
 const link = document.createElement('link');

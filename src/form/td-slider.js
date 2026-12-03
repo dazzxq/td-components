@@ -13,7 +13,7 @@ function decimalsOf(n) {
 }
 
 /**
- * Slider (token-native, 0.8.0 — plan docs/internal/plans/v0.8.0-batch2.md D11/D12/D14/D16). Needs td.css.
+ * Slider (token-native, 0.8.0 — CHANGELOG v0.8.0 D11/D12/D14/D16). Needs td.css.
  *
  * Structure: a native `<input type="range">` (opacity 0) covers the whole ≥ 24 px `.td-slider__control`, so
  * keyboard, pointer, disabled and form semantics are native; its thumb width equals `--td-slider-thumb` so the
@@ -47,7 +47,7 @@ function decimalsOf(n) {
  * @property {Function|null} onInput - v0.122.0: called with the value (number) right BEFORE `input` (a document
  *   capture listener cannot stop it); a throw is logged, the event still fires. Default null.
  * @property {Function|null} onChange - v0.122.0: same, right BEFORE `change`.
- * @attr {boolean} range - v0.137.0: two thumbs (start / end) — plan docs/internal/plans/v0.137.0-slider-range.md
+ * @attr {boolean} range - v0.137.0: two thumbs (start / end) — CHANGELOG v0.137.0
  * @attr {number} start - Range mode: start value (default `min`)
  * @attr {number} end - Range mode: end value (default `max`)
  * @attr {string} start-name - Range mode: form field name of the start (default `{name}[start]`)

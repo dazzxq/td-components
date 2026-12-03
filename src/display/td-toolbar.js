@@ -1,7 +1,7 @@
 import { TdBaseElement } from '../base/td-base-element.js';
 
 /**
- * `<td-toolbar>` (v0.133.0, plan docs/internal/plans/v0.133.0-toolbar.md) — a toolbar around the site's own buttons
+ * `<td-toolbar>` (v0.133.0, CHANGELOG v0.133.0) — a toolbar around the site's own buttons
  * (dcms2 rich-text editor). Upgrades the markup IN PLACE (no innerHTML, no Shadow DOM, CSP-strict; the site's nodes and
  * listeners stay):
  *

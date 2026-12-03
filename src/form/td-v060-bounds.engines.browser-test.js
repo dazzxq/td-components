@@ -3,7 +3,7 @@ import { TdModal } from '../feedback/td-modal.js';
 import './td-datetime-picker.js';
 import './td-datetime-range.js';
 
-// v0.60.0 (plan docs/internal/plans/v0.60.0-calendar-picker.md B1, B4 — M1a / M2) — the implicit 2000–2099 year window
+// v0.60.0 (CHANGELOG v0.60.0 B1, B4 — M1a / M2) — the implicit 2000–2099 year window
 // is gone: without `min` / `max` every representable date (years 1–9999) is a valid value of <td-datetime-picker> AND
 // <td-datetime-range>. Driven through the public API only (setValue / setDBValue / validity / FormData), so the cases
 // hold for the old dialog and for the calendar that replaces it. Chromium, Firefox AND WebKit. Booleans in assertions.

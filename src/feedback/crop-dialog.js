@@ -1,5 +1,5 @@
 /**
- * Shared crop dialog — v0.35.0 (plan docs/internal/plans/v0.35.0-cropper.md M3, decisions 8, 21, 24, 28). INTERNAL:
+ * Shared crop dialog — v0.35.0 (CHANGELOG v0.35.0 M3, decisions 8, 21, 24, 28). INTERNAL:
  * not a custom element, not exported from the package entry (public door: `TdCropper.openDialog`). Used by
  * td-media-picker (crop step, `nested: true`) and td-media-field ("Cắt ảnh"); one function for every integration.
  *

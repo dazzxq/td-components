@@ -2,7 +2,7 @@ import { expect } from '@esm-bundle/chai';
 import { sendKeys } from '@web/test-runner-commands';
 import { TdTabs } from './td-tabs.js';
 
-// v0.83.0 (plan docs/internal/plans/v0.83.0-tabs-links.md) — td-tabs link mode in Chromium, Firefox AND WebKit: `href` →
+// v0.83.0 (CHANGELOG v0.83.0) — td-tabs link mode in Chromium, Firefox AND WebKit: `href` →
 // <nav> of <a class="td-tabs__tab">, the href gate, the current tab (explicit → URL → none; `match-hash` opt-in), popstate /
 // hashchange, the cancelable `tab-click`, `<a>` children upgrade (incl. late definition), count + overflow, and the tablist
 // mode unchanged. The URL is moved with history.replaceState inside the SAME document (search kept, never navigates away)

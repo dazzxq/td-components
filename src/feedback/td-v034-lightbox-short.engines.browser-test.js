@@ -1,4 +1,4 @@
-// v0.34.0 (plan docs/internal/plans/v0.34.0-responsive.md overlay table, ADR 0014 `short`) — td-lightbox on a landscape
+// v0.34.0 (CHANGELOG v0.34.0 overlay table, ADR 0014 `short`) — td-lightbox on a landscape
 // phone (max-height: 500px) in Chromium, Firefox AND WebKit: the filmstrip is hidden AND its grid row collapses (the
 // stage gets the freed height, no empty band), the toolbar is compacted (gap / padding / top offset) while its buttons
 // keep the --td-lb-btn touch size; at 1280×800 the filmstrip is unchanged. Only real signals (animations finished,

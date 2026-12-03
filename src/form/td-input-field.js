@@ -33,7 +33,7 @@ const SSR_ONLY = ['name', 'autofocus'];
 
 /**
  * Multi-type input field — token-native (needs td.css; no Tailwind). Styles: src/styles/components/field.css.
- * Plan: docs/internal/plans/v0.8.0-batch2.md (step 2, D2/D3/D5/D8/D9/D17).
+ * CHANGELOG v0.8.0 (step 2, D2/D3/D5/D8/D9/D17).
  *
  * **Form-associated (ElementInternals):** the HOST submits its value in any `<form>` and owns ALL constraint
  * validation. The inner control carries NO `name` and NO native constraints — `email`/`url`/`number` render as

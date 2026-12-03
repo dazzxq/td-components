@@ -37,7 +37,7 @@ const format = (tpl, vars = {}) => String(tpl ?? '').replace(/\{(\w+)\}/g, (m, k
 
 /**
  * Tree select — a form control picking one / several nodes of a tree in a popup (v0.29.0, plan
- * docs/internal/plans/v0.29.0-tree.md M7). Form-associated, light DOM, token-native (`components/tree-select.css`).
+ * CHANGELOG v0.29.0 M7). Form-associated, light DOM, token-native (`components/tree-select.css`).
  *
  * ONE model (src/utils/tree-model.js) lives on the host: value, lazy state, locks. The popup holds a `<td-tree>` created
  * on every connect (same portal lifetime), WITHOUT a name, rendering the host model through an internal hook — no copy,

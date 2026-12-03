@@ -1,4 +1,4 @@
-// v0.50.0 (plan docs/internal/plans/v0.50.0-rating-carousel.md R2 / R3 / R5 / R6) — pure model of <td-rating> and PHP
+// v0.50.0 (CHANGELOG v0.50.0 R2 / R3 / R5 / R6) — pure model of <td-rating> and PHP
 // td_rating(): value parsing, display rounding, star fills (data-fill 10 % steps + exact %), Vietnamese number format.
 // The PHP parity of the same table lives in test/php/td-ssr-rating.test.js (test/ssr/rating.fixtures.json).
 import { test } from 'node:test';

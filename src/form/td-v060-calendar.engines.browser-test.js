@@ -3,7 +3,7 @@ import { setViewport, sendKeys } from '@web/test-runner-commands';
 import { TdModal } from '../feedback/td-modal.js';
 import './td-datetime-picker.js';
 
-// v0.60.0 (plan docs/internal/plans/v0.60.0-calendar-picker.md M1b — C2, C4, D1–D9, F2) — the calendar dialog of
+// v0.60.0 (CHANGELOG v0.60.0 M1b — C2, C4, D1–D9, F2) — the calendar dialog of
 // <td-datetime-picker> in Chromium, Firefox AND WebKit: shells (popover ≥ 720 / sheet < 720), what each activation commits,
 // the view-transition table D2 (every row by click AND by Enter / Space), the APG keyboard of the day grid, bounds,
 // clear-while-open, attributes changing while open. Booleans in assertions (DOM nodes in a failing chai assertion hang the

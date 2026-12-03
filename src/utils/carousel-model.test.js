@@ -1,4 +1,4 @@
-// v0.50.0 (plan docs/internal/plans/v0.50.0-rating-carousel.md C5 / C21) — pure model of <td-carousel>: page / slide
+// v0.50.0 (CHANGELOG v0.50.0 C5 / C21) — pure model of <td-carousel>: page / slide
 // targets from MEASURED geometry (logical `pos` coordinates of C5a), nearest page, prev / next targets, the controls
 // layout shared with PHP td_carousel (test/php/td-ssr-carousel.test.js runs the same table through PHP).
 import { test } from 'node:test';

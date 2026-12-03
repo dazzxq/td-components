@@ -3,7 +3,7 @@ import { sendKeys, emulateMedia } from '@web/test-runner-commands';
 import './td-tabs.js';
 import { parseColor, contrast } from '../../test/tokens/color-parse.js';
 
-// v0.70.0 (K9, plan docs/internal/plans/v0.70.0-tabs-counts.md) — the count pill of <td-tabs> in Chromium, Firefox AND WebKit:
+// v0.70.0 (K9, CHANGELOG v0.70.0) — the count pill of <td-tabs> in Chromium, Firefox AND WebKit:
 // `count` / `tone` per tab, `setTabCount()` updating IN PLACE (same nodes, focus kept, no `tab-change`), the accessible name
 // "Label, 12", the badge tone colours + contrast (light and dark), the one coalesced re-measure (overflow mode + indicator, also
 // after a disconnect). Real signals only (document.fonts.ready, rAF). DOM nodes are compared as booleans (a failing chai

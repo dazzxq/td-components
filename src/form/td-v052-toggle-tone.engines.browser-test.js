@@ -1,7 +1,7 @@
 import { expect } from '@esm-bundle/chai';
 import { TdToggle } from './td-toggle.js';
 
-// v0.52.0 (plan docs/internal/plans/v0.52.0-toggle-tone-segmented.md M2) — <td-toggle tone> + status-text in Chromium,
+// v0.52.0 (CHANGELOG v0.52.0 M2) — <td-toggle tone> + status-text in Chromium,
 // Firefox AND WebKit. DOM nodes are compared as booleans (a failing chai assertion carrying DOM nodes hangs the runner).
 const link = document.createElement('link');
 link.rel = 'stylesheet';

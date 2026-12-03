@@ -3,7 +3,7 @@ import { setViewport, sendKeys } from '@web/test-runner-commands';
 import { TdModal } from '../feedback/td-modal.js';
 import './td-datetime-range.js';
 
-// v0.63.0 (plan docs/internal/plans/v0.63.0-typed-dates.md M2 — B, D range, D2, D3, E) — `editable` on <td-datetime-range> in
+// v0.63.0 (CHANGELOG v0.63.0 M2 — B, D range, D2, D3, E) — `editable` on <td-datetime-range> in
 // Chromium, Firefox AND WebKit: criterion 5 with the explicit `change` counter (0 → 1 → 1 → 2; required 0, 0, 1) by Enter AND
 // blur, the order / max-days / min–max / format errors on the input they are about, `allow-open-end`, the host never sees the
 // inputs' own `input` / `change`, the dialog opening at the typed range, touch (coarse → readonly, a tap opens), implicit

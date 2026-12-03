@@ -1,4 +1,4 @@
-// v0.130.0 (plan docs/internal/plans/v0.130.0-theme-bridge-public.md, dcms2) — every engine: the public
+// v0.130.0 (CHANGELOG v0.130.0, dcms2) — every engine: the public
 // `./theme-bridge` subpath is the bridge the kit's popups use; a site element attached to <body> takes the scope's
 // attribute + semantic tokens, unbridge() removes them, no scope / <html> scope bridges nothing.
 import { expect } from '@esm-bundle/chai';

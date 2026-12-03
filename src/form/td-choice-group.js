@@ -43,7 +43,7 @@ let _groupCounter = 0;
 
 /**
  * <td-choice-group> — choose ONE of N options shown as buttons (text, optional colour dot / small image + a hint line such
- * as a price) or as swatches (colour or image) — v0.49.0, plan docs/internal/plans/v0.49.0-choice-stepper.md. Token-native:
+ * as a price) or as swatches (colour or image) — v0.49.0, CHANGELOG v0.49.0. Token-native:
  * needs td.css (src/styles/components/choice-group.css + the field classes). Form-associated (ADR 0003).
  *
  * - The controls are NATIVE radios in a private group without a form owner (ADR 0023): `name="td-choice-{n}"`,
@@ -308,7 +308,7 @@ export class TdChoiceGroup extends TdFormElement {
     this._layoutSegments();
   }
 
-  // --- v0.53.1 segmented layout (plan docs/internal/plans/v0.53.1-segmented-layout.md QĐ 1–2, 5b) ---
+  // --- v0.53.1 segmented layout (CHANGELOG v0.53.1 QĐ 1–2, 5b) ---
 
   /**
    * Re-measure the segmented rail now and decide its layout level again — for what the component does not observe (a

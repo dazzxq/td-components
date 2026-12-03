@@ -2692,7 +2692,7 @@ namespace {
     }
 
     /**
-     * v0.54.0 (plan docs/internal/plans/v0.54.0-hint.md QĐ 12): `<td-hint for="{for}" id="{id}">…</td-hint>` — a helper line
+     * v0.54.0 (CHANGELOG v0.54.0 QĐ 12): `<td-hint for="{for}" id="{id}">…</td-hint>` — a helper line
      * for a control that is NOT a kit form control (a site's own input, select, group). $content: a string is TEXT
      * (escaped); markup only through the explicit trusted wrapper `Td::html($markup)` (TdTrustedHtml — the site's own
      * template, never user input; security-model §2). The id defaults to `{for}-hint`; PHP cannot edit the control's
@@ -6403,7 +6403,7 @@ namespace {
         ], $taken) . Td::attrs(is_array($o['input_attrs'] ?? null) ? $o['input_attrs'] : [], $taken) . '>';
     }
 
-    // --- v0.46.0 td-diff (plan docs/internal/plans/v0.46.0-diff.md): the SAME model as src/utils/diff-model.js (parity
+    // --- v0.46.0 td-diff (CHANGELOG v0.46.0): the SAME model as src/utils/diff-model.js (parity
     // test/ssr/diff.fixtures.json, byte for byte) + the markup of src/display/td-diff.js diffMarkup() (contract diff@1). ---
 
     /**
@@ -8148,7 +8148,7 @@ namespace {
         return $html;
     }
 
-    // --- v0.47.0 td_check_matrix (plan docs/internal/plans/v0.47.0-check-matrix.md QĐ 4–6, 10–13, 27–30) -------------
+    // --- v0.47.0 td_check_matrix (CHANGELOG v0.47.0 QĐ 4–6, 10–13, 27–30) -------------
 
     /**
      * @internal Text rule of src/utils/check-matrix-model.js normalizeMatrixText() (byte parity): tab / CR / LF / FF /

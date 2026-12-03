@@ -1,7 +1,7 @@
 import { expect } from '@esm-bundle/chai';
 import { sendKeys } from '@web/test-runner-commands';
 
-// v0.117.0 (plan docs/internal/plans/v0.117.0-dcms2-create-row-minsize.md QĐ4) — `beforeApply(selection, { signal })`
+// v0.117.0 (CHANGELOG v0.117.0 QĐ4) — `beforeApply(selection, { signal })`
 // of <td-media-picker> in Chromium, Firefox AND WebKit: called once with the exact final selection (after the crop
 // step); false / a throw keeps the picker (or the crop step) open with a message; while it runs "Chèn" is busy and the
 // picker is locked; × / Back / close() abort it and a late result is dropped; `confirm` only after success.

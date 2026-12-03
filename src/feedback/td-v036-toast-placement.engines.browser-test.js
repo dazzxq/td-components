@@ -1,4 +1,4 @@
-// v0.36.0 (plan docs/internal/plans/v0.36.0-polish.md QĐ 28–40, ADR 0016) — TdToast six logical placements in
+// v0.36.0 (CHANGELOG v0.36.0 QĐ 28–40, ADR 0016) — TdToast six logical placements in
 // Chromium, Firefox AND WebKit: geometry of each stack (offset tokens; env() is 0 here), newest nearest the edge,
 // per-placement enter direction (+ RTL, reduced motion), precedence call > configure > legacy tokens > top-end,
 // snapshot at show(), ONE global MAX_VISIBLE / FIFO / clear / pause / layer, < 480 lanes, short viewport = 2 newest.

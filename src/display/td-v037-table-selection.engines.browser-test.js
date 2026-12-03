@@ -2,7 +2,7 @@ import { expect } from '@esm-bundle/chai';
 import { sendKeys, sendMouse, resetMouse } from '@web/test-runner-commands';
 import './td-table.js';
 
-// v0.37.0 (plan docs/internal/plans/v0.37.0-table-row-selection.md QĐ 1–25) — td-table row selection by `rowKey`:
+// v0.37.0 (CHANGELOG v0.37.0 QĐ 1–25) — td-table row selection by `rowKey`:
 // role=table kept, one `button[role=checkbox]` per row (both modes; never role=radio), a tri-state "select all on this
 // page" header, Shift range in page order, selection kept across pages / sort / data, events only for user changes,
 // opt-in form participation (`name` → FormData). REAL input (sendMouse + sendKeys) in Chromium, Firefox AND WebKit

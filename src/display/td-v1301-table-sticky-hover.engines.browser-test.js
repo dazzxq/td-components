@@ -1,7 +1,7 @@
 import { expect } from '@esm-bundle/chai';
 import './td-table.js';
 
-// v0.130.1 (plan docs/internal/plans/v0.130.1-table-sticky-hover-sync.md, owner) — the pinned (sticky: 'end') column fades
+// v0.130.1 (CHANGELOG v0.130.1, owner) — the pinned (sticky: 'end') column fades
 // in step with its row: every row state paints through the two registered tints (@property), only the tints transition,
 // the pinned cell repaints the same interpolated values. Row colour via :focus-within (same rule as :hover, no pointer).
 // Running transitions are paused at the midpoint and compared. Rest colours unchanged; cards mode keeps card bg / hover.

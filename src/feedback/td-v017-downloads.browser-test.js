@@ -4,7 +4,7 @@ import { TdMenu, sanitizeDownloadName } from './td-menu.js';
 import { TdLightbox, defaultIsAllowedUrl } from './td-lightbox.js';
 
 // v0.17.0 E5a (TdMenu download items + caller URL policy) and E6 (lightbox `downloads` variants).
-// Plan: docs/internal/plans/v0.17.0-135-feedback.md.
+// CHANGELOG v0.17.0.
 const link = document.createElement('link');
 link.rel = 'stylesheet';
 link.href = '/td.css';

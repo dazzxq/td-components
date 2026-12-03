@@ -3,7 +3,7 @@ import { sendKeys, sendMouse, resetMouse } from '@web/test-runner-commands';
 import './td-input-field.js';
 import { trackFormDirty } from '../utils/form-dirty.js';
 
-// v0.58.0 (plan docs/internal/plans/v0.58.0-floating-label.md QĐ 2–12 + M0 F1, M1) — `label-mode="floating"` on
+// v0.58.0 (CHANGELOG v0.58.0 QĐ 2–12 + M0 F1, M1) — `label-mode="floating"` on
 // <td-input-field>, Chromium / Firefox / WebKit. The floated / resting state is pure CSS (`:placeholder-shown`, `:focus`,
 // `:autofill`, `.td-field--always-float`): the tests read the label's computed transform with the transition switched off
 // (`--td-dur-fast: 0s` on the mount). DOM nodes are compared as booleans (`a === b`): a failing chai assertion carrying

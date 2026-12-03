@@ -1,5 +1,5 @@
 /**
- * v0.90.0 (plan docs/internal/plans/v0.90.0-image-resize.md § 2-4, step 2) — client image resize engine: policy
+ * v0.90.0 (CHANGELOG v0.90.0 § 2-4, step 2) — client image resize engine: policy
  * normalisation, the per-file decision flow, target size, the JPEG quality / PNG size search, the canvas engine (with
  * cached orientation probes), the site `processor` hook contract and the module-global FIFO queue (one job at a time).
  *

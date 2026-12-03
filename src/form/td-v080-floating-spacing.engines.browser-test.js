@@ -1,7 +1,7 @@
 import { expect } from '@esm-bundle/chai';
 import './td-input-field.js';
 
-// v0.80.0 (plan docs/internal/plans/v0.80.0-choice-selected-floating-spacing.md items 5-6) — floating label breathing
+// v0.80.0 (CHANGELOG v0.80.0 items 5-6) — floating label breathing
 // room + text affix not cut. Chromium / Firefox / WebKit. DOM nodes are compared as booleans (a failing chai assertion
 // carrying DOM nodes hangs the runner).
 const link = document.createElement('link');

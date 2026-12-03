@@ -1,7 +1,7 @@
 import { expect } from '@esm-bundle/chai';
 import './td-dropdown.js';
 
-// v0.87.0 (plan docs/internal/plans/v0.87.0-p3-tiles-chip-create-render-option.md C) — td-dropdown `renderOption`, in
+// v0.87.0 (CHANGELOG v0.87.0 C) — td-dropdown `renderOption`, in
 // Chromium, Firefox AND WebKit. DOM nodes are compared as booleans / strings (a failing chai assertion carrying DOM
 // nodes hangs the runner).
 const link = document.createElement('link');

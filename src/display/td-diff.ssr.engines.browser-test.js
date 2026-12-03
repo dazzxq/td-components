@@ -4,7 +4,7 @@ import { diffMarkup } from '../utils/diff-markup.js';
 // DOM nodes are compared as booleans (`a === b`): a failing chai assertion carrying DOM nodes hangs the runner.
 // NO static import of the component: <td-diff> is defined LATE (dynamic import below), after the no-JS checks.
 
-// v0.46.0 (ADR 0012, plan docs/internal/plans/v0.46.0-diff.md QĐ 20–21, M4) — td_diff() / td_diff_snapshots() /
+// v0.46.0 (ADR 0012, CHANGELOG v0.46.0 QĐ 20–21, M4) — td_diff() / td_diff_snapshots() /
 // <td-diff> adopt in place, contract `diff@1`. Chromium, Firefox AND WebKit (group `engines`). The markup is EXACTLY what
 // php/td.php prints for every case of test/ssr/diff.fixtures.json: test/ssr/fixtures/diff.html
 // (`node test/ssr/build-diff-fixture.mjs`, kept fresh by test/php/td-ssr-diff.test.js). PARITY: the PHP DOM equals the DOM

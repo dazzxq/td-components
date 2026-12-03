@@ -22,7 +22,7 @@ import '../form/td-toggle.js';
 import '../form/td-hint.js';
 import { trackFormDirty } from '../utils/form-dirty.js';
 
-// v0.54.0 (plan docs/internal/plans/v0.54.0-hint.md QĐ 1–4, M1) — ONE helper contract on every form control, in
+// v0.54.0 (CHANGELOG v0.54.0 QĐ 1–4, M1) — ONE helper contract on every form control, in
 // Chromium, Firefox AND WebKit. Two table matrices (Codex plan-review r1 #5): the helper behaviour on all 19 controls;
 // the error-hides-the-hint rule on the 18 with an error contract (td-check-matrix has none). DOM nodes are compared as
 // booleans / strings (a failing chai assertion carrying DOM nodes hangs the runner).

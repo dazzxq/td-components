@@ -1,4 +1,4 @@
-// v0.90.0 (plan docs/internal/plans/v0.90.0-image-resize.md step 1) — synthetic image byte builders for the resize
+// v0.90.0 (CHANGELOG v0.90.0 step 1) — synthetic image byte builders for the resize
 // tests (node + browser; no Node API). Synthetic JPEGs have valid marker STRUCTURE but are not decodable; PNG chunks
 // carry correct CRCs but IDAT is not real zlib unless the caller passes one. No real camera files are committed.
 

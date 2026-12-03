@@ -2,7 +2,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { gridTarget } from './color-swatches.js';
 
-// v0.136.0 (plan docs/internal/plans/v0.136.0-color-panel.md) — the swatch grid's key → index rule, shared by
+// v0.136.0 (CHANGELOG v0.136.0) — the swatch grid's key → index rule, shared by
 // td-color-picker and td-color-panel. Layout measurement + focus: td-v1360-color-panel.engines.browser-test.js.
 test('gridTarget: ←/→ clamp, ↑/↓ by columns (stay when no swatch there), Home / End', () => {
   // 10 items, 4 columns: rows 0-3, 4-7, 8-9

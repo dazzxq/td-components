@@ -1,7 +1,7 @@
 import { expect } from '@esm-bundle/chai';
 import { sendKeys } from '@web/test-runner-commands';
 
-// v0.117.0 (plan docs/internal/plans/v0.117.0-dcms2-create-row-minsize.md QĐ3) — `selection.minSize` of
+// v0.117.0 (CHANGELOG v0.117.0 QĐ3) — `selection.minSize` of
 // <td-media-picker> in Chromium, Firefox AND WebKit: an image below the minimum (or without a needed dimension) stays
 // visible and its detail opens, but it can never be selected (tick, click, Space, range, autoSelectFirst, initialIds);
 // the reason is on the card and is the opener's description; the crop step keeps "Chèn" disabled below the minimum.

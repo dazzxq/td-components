@@ -4,7 +4,7 @@ import { inspectImage, sniffFormat } from './image-bytes.js';
 import { assembleJpeg, assemblePng, readMetadataSummary, rewriteJpegLossless, rewritePngLossless } from './image-metadata.js';
 import { buildTiff, app1Exif, app1Xmp, app13Iptc } from '../../test/fixtures/image-builders.js';
 
-// v0.90.0 (plan docs/internal/plans/v0.90.0-image-resize.md step 2) — the REAL canvas engine in Chromium, Firefox AND
+// v0.90.0 (CHANGELOG v0.90.0 step 2) — the REAL canvas engine in Chromium, Firefox AND
 // WebKit (group `engines`): synthetic canvas images only (no camera files), decoded back with createImageBitmap.
 
 const toBlob = (c, type, q) => new Promise((r) => c.toBlob(r, type, q));

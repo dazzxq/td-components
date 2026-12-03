@@ -1,4 +1,4 @@
-// v0.62.0 polish batch (plan docs/internal/plans/v0.62.0-polish.md M1) — browser half. Written tests-first; run with the
+// v0.62.0 polish batch (CHANGELOG v0.62.0 M1) — browser half. Written tests-first; run with the
 // other browser suites (3 engines). DOM nodes are compared as booleans (a failing chai assertion carrying DOM nodes hangs the runner).
 import { expect } from '@esm-bundle/chai';
 import { sendKeys, setViewport, emulateMedia } from '@web/test-runner-commands';

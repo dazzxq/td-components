@@ -3,7 +3,7 @@ import { sendKeys } from '@web/test-runner-commands';
 import { TdColorPanel } from './td-color-panel.js';
 import './td-color-picker.js';
 
-// v0.136.0 (plan docs/internal/plans/v0.136.0-color-panel.md) — <td-color-panel>: presets (defaults, attribute,
+// v0.136.0 (CHANGELOG v0.136.0) — <td-color-panel>: presets (defaults, attribute,
 // property {value,label,id} wins, '' → none, bad entries warned once), names (label / template), value → aria-pressed
 // + Tab stop (silent, no re-render), `pick` {value,id,label} on every activation incl. the selected colour, "Xoá màu"
 // + allow-clear="false", keyboard (one Tab stop, 2-D arrows by the measured columns, Home / End, Enter / Space; Escape

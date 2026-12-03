@@ -164,7 +164,7 @@ function writeField({ kind, els }, present, v) {
 
 /**
  * <td-repeater> — dynamic list of rows (add / remove / reorder) built from the app's own markup (v0.30.0, plan
- * docs/internal/plans/v0.30.0-number-repeater.md M5). Styles: src/styles/components/repeater.css. NOT form-associated:
+ * CHANGELOG v0.30.0 M5). Styles: src/styles/components/repeater.css. NOT form-associated:
  * the fields inside the rows submit themselves. Upgrades the app markup IN PLACE (like td-media-grid — `_doRender()`
  * override, never `innerHTML`, never re-parents a row on upgrade).
  *

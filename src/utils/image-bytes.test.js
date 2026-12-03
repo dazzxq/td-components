@@ -1,4 +1,4 @@
-// v0.90.0 (plan docs/internal/plans/v0.90.0-image-resize.md step 1) — byte layer: sniff, inspect, EXIF reader, fuzz.
+// v0.90.0 (CHANGELOG v0.90.0 step 1) — byte layer: sniff, inspect, EXIF reader, fuzz.
 import { describe, it } from 'node:test';
 import assert from 'node:assert/strict';
 import {

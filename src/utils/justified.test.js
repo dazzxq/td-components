@@ -1,4 +1,4 @@
-// v0.33.0 (plan docs/internal/plans/v0.33.0-media-picker-dcms-parity.md, decision 33) — justified rows math, the port of
+// v0.33.0 (CHANGELOG v0.33.0, decision 33) — justified rows math, the port of
 // dwp pack_rows() + rows_markup(). Width safety is checked HERE (before any browser test): every full row fits the
 // container (≤ W) and fills it (≥ W − 1); a short last row never exceeds W.
 import { describe, it } from 'node:test';

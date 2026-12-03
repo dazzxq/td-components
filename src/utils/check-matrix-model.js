@@ -1,5 +1,5 @@
 /**
- * Pure model of <td-check-matrix> (v0.47.0, plan docs/internal/plans/v0.47.0-check-matrix.md QĐ 2–14). Internal (no
+ * Pure model of <td-check-matrix> (v0.47.0, CHANGELOG v0.47.0 QĐ 2–14). Internal (no
  * package subpath); php/td.php `td__check_matrix_data()` applies the same rules (parity table MATRIX_CASES).
  *
  * - `validateMatrix({ columns, rows, cells, value })` — the ONE validation path (QĐ 6). A structural error fails CLOSED
@@ -10,7 +10,7 @@
  * - `MatrixState` — the live ticks + incremental counters (QĐ 8: O(1) per cell) + bulk rules (QĐ 7) + FormData (QĐ 10–12)
  *   + restore state (QĐ 14).
  *
- * - v0.95.0 `mode = 'override'` (plan docs/internal/plans/v0.95.0-check-matrix.md): three states per cell (inherit /
+ * - v0.95.0 `mode = 'override'` (CHANGELOG v0.95.0): three states per cell (inherit /
  *   grant / deny), `OverrideState`, `overrideEntries()` (`name[col][row]=state` for EVERY applicable cell + `_v=2`).
  *   The check mode (`MatrixState`, `matrixEntries`, `MATRIX_CASES`) is untouched.
  *

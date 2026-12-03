@@ -1,5 +1,5 @@
 {
-  "_note": "v0.59.1 (plan docs/internal/plans/v0.59.1-label-position.md): td_toggle / td_checkbox calls WITHOUT label_position. test/ssr/label-position.baseline.json = their markup printed by the v0.59.0 php/td.php (never regenerated: it is the byte-identical reference). test/php/td-v0591-label-position.test.js adds label_position to each call. `mode`: element = the host carries the attribute, native = the label carries the modifier class.",
+  "_note": "v0.59.1 (CHANGELOG v0.59.1): td_toggle / td_checkbox calls WITHOUT label_position. test/ssr/label-position.baseline.json = their markup printed by the v0.59.0 php/td.php (never regenerated: it is the byte-identical reference). test/php/td-v0591-label-position.test.js adds label_position to each call. `mode`: element = the host carries the attribute, native = the label carries the modifier class.",
   "cases": [
     { "id": "t-native", "fn": "td_toggle", "mode": "native", "args": ["show", true, "Hiển thị", { "id": "lp-t" }] },
     { "id": "t-native-sm", "fn": "td_toggle", "mode": "native", "args": ["show", false, "Hiển thị", { "size": "sm", "class": "x-head", "attrs": { "data-a": "1" } }] },

@@ -286,7 +286,7 @@
 	}
 }
 
-/* v0.54.0 (plan docs/internal/plans/v0.54.0-hint.md QĐ 8–10) — APPEND-ONLY block (v0.53.2 owns the host / .td-switch rules
+/* v0.54.0 (CHANGELOG v0.54.0 QĐ 8–10) — APPEND-ONLY block (v0.53.2 owns the host / .td-switch rules
    above; nothing here changes a toggle without a hint, an error or on/off text). */
 @layer td.tokens {
 	:root, [data-td-theme] {
@@ -371,7 +371,7 @@
 	}
 }
 
-/* v0.59.1 (plan docs/internal/plans/v0.59.1-label-position.md) — APPEND-ONLY block: `label-position="start"` puts the
+/* v0.59.1 (CHANGELOG v0.59.1) — APPEND-ONLY block: `label-position="start"` puts the
    label before the switch. CSS only: `order` on the label span (DOM order, name, focus order and the SSR skeleton are the
    same), so it follows the writing direction (RTL: label on the right). Element mode = the host attribute (printed by
    php td_toggle → applies before the upgrade, ADR 0025; a runtime change runs no JS); native mode = the modifier class

@@ -28,7 +28,7 @@ const sameState = (live, want) => live.nodeType === 1 && live.localName === want
   && ssrContentNodes(live).every((n) => n.nodeType === 1);
 
 /**
- * Shared base for checkbox-like controls (td-checkbox, td-toggle). Plan: docs/internal/plans/v0.7.0-batch1.md.
+ * Shared base for checkbox-like controls (td-checkbox, td-toggle). CHANGELOG v0.7.0.
  *
  * - The inner control is a native `<input type="checkbox">` (subclass `_focusTarget()`), so focus, Space,
  *   disabled and form semantics are native.
@@ -46,7 +46,7 @@ const sameState = (live, want) => live.nodeType === 1 && live.localName === want
  *   come off the input; an external `<label for="{input id}">` moves to the host; the caller's input `id` is kept (and
  *   re-applied after any later render); reset → the native defaults. Any mismatch → safe render AT ONCE + restore
  *   (checked / value / indeterminate / id, and the focus when the input had it) — no deferral (ADR 0012 §5).
- * - Label side (v0.59.1, plan docs/internal/plans/v0.59.1-label-position.md): host attribute `label-position="start"`
+ * - Label side (v0.59.1, CHANGELOG v0.59.1): host attribute `label-position="start"`
  *   puts the label BEFORE the control (inline-start; after it in RTL). It is a CSS hook only (`order` on the label span,
  *   switch.css / checkbox.css): render() and the DOM order are the same, the attribute is NOT observed — a runtime change
  *   runs no component code (no re-render, focus kept) and the server-printed attribute applies before the upgrade.

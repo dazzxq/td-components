@@ -1,5 +1,5 @@
 /**
- * v0.60.0 (plan docs/internal/plans/v0.60.0-calendar-picker.md — Gate "A11y (mô hình ARIA)" + "Hiệu năng", Codex plan r1 #5) —
+ * v0.60.0 (CHANGELOG v0.60.0 — Gate "A11y (mô hình ARIA)" + "Hiệu năng", Codex plan r1 #5) —
  * the calendar dialog of <td-datetime-picker> in Chromium, Firefox AND WebKit. Playwright-core 1.60 has no
  * `page.accessibility.snapshot()`, so four layers:
  *   1. locator.ariaSnapshot() of the dialog: dialog → grid → rowgroup → row → columnheader / gridcell, the names (dialog,

@@ -1,5 +1,5 @@
 /**
- * Pure geometry of the SortableController (v0.31.0, plan docs/internal/plans/v0.31.0-sortable-masked.md M1). Internal
+ * Pure geometry of the SortableController (v0.31.0, CHANGELOG v0.31.0 M1). Internal
  * util (not a public export): no DOM — `node --test` covers every rule (src/utils/sortable-geometry.test.js).
  *
  * A rect is `{ x, y, w, h }` in host coordinates (scroll already added). One hit-test serves lists and grids (no

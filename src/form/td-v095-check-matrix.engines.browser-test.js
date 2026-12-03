@@ -1,7 +1,7 @@
 import { expect } from '@esm-bundle/chai';
 import { sendKeys } from '@web/test-runner-commands';
 
-// v0.95.0 (plan docs/internal/plans/v0.95.0-check-matrix.md §13.2, ADR 0040) — <td-check-matrix mode="override"> in
+// v0.95.0 (CHANGELOG v0.95.0 §13.2, ADR 0040) — <td-check-matrix mode="override"> in
 // Chromium, Firefox AND WebKit: three states per cell (inherit → grant → deny), real key presses (Space / Shift+Space
 // = exactly ONE step and ONE `change` — no second click synthesised at keyup), + = - Delete Backspace 0, locked cells
 // never change and are always sent, bulk cells (uniform → next, mixed → inherit, hidden → never), the reset button

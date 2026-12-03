@@ -3,7 +3,7 @@ import { sendKeys } from '@web/test-runner-commands';
 import { TdToolbar } from './td-toolbar.js';
 import '../form/td-action-button.js';
 
-// v0.133.0 (plan docs/internal/plans/v0.133.0-toolbar.md) — <td-toolbar>: role + name (label / site aria-label restore /
+// v0.133.0 (CHANGELOG v0.133.0) — <td-toolbar>: role + name (label / site aria-label restore /
 // aria-labelledby / default), roving tabindex (one Tab stop, ←/→ wrap, Home / End, skip disabled / hidden, keep
 // aria-disabled, text inputs keep arrows, modifiers / ↑↓ ignored), dynamic items (add / remove / disable / membership
 // attributes), nested toolbar, disconnect restores tabindex, separators, wrap layout, pressed fill. Strict

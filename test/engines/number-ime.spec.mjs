@@ -1,5 +1,5 @@
 /**
- * v0.55.0 (plan docs/internal/plans/v0.55.0-affix-number.md QĐ 10a): <td-number-input> under a REAL input method editor
+ * v0.55.0 (CHANGELOG v0.55.0 QĐ 10a): <td-number-input> under a REAL input method editor
  * session — Chromium CDP `Input.imeSetComposition` (the composition string the IME shows) then `Input.insertText` (the
  * commit). Firefox / WebKit have no IME driver in Playwright: the synthetic compositionstart → input (isComposing) →
  * compositionend sequence runs in every engine in src/form/td-v055-number.engines.browser-test.js.

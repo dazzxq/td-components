@@ -7,7 +7,7 @@ import { fitSecondaries } from '../utils/media-selection-group.js';
 import { planActions, narrowState } from '../utils/action-fold.js';
 
 /**
- * `<td-page-actions>` (v0.96.0, plan docs/internal/plans/v0.96.0-action-fold.md §6) — the page's action buttons next to
+ * `<td-page-actions>` (v0.96.0, CHANGELOG v0.96.0 §6) — the page's action buttons next to
  * its title, folded by the shared policy (src/utils/action-fold.js). Upgrades the site's markup in place (no innerHTML,
  * no Shadow DOM, CSP-strict; the site's buttons keep their node + listeners):
  *

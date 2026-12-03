@@ -4,7 +4,7 @@ import { TdTable } from './td-table.js';
 import '../form/td-toggle.js';
 import { SNAP_SETUP, FLAT_SNAPSHOT } from './td-v057-flat-snapshot.fixture.js';
 
-// v0.57.0 (plan docs/internal/plans/v0.57.0-tree-table.md M1) — `td-table tree`: treegrid ARIA (QĐ 6), row focus +
+// v0.57.0 (CHANGELOG v0.57.0 M1) — `td-table tree`: treegrid ARIA (QĐ 6), row focus +
 // roving tabindex (QĐ 7), the toggle button (QĐ 8), per-row table features (QĐ 9–12, 16), lazy children + status rows +
 // announcements (QĐ 13), tree column (QĐ 14), cards (QĐ 15), moveRow integration (QĐ 17 / 17b / 18), the live card
 // menu (QĐ 12) and the unchanged flat table (QĐ G). Chromium, Firefox AND WebKit; keyboard through sendKeys, focus

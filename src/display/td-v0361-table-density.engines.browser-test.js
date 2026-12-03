@@ -2,7 +2,7 @@ import { expect } from '@esm-bundle/chai';
 import { sendKeys } from '@web/test-runner-commands';
 import './td-table.js';
 
-// v0.36.1 (plan docs/internal/plans/v0.36.1-table-card-density.md QĐ 1–9) — td-table card density: the `lead` role and
+// v0.36.1 (CHANGELOG v0.36.1 QĐ 1–9) — td-table card density: the `lead` role and
 // its inference, secondary pairs by the real free space (no 480 container query), meta + actions on one footer line,
 // icon-only action buttons in card mode, a one-row scrolling sort bar. Pairs revised in implementation: sized by
 // content (no 50 % basis / 2-per-line cap) to meet the plan's height budgets. Chromium, Firefox AND WebKit; wrappers sized

@@ -1,4 +1,4 @@
-// v0.49.0 (plan docs/internal/plans/v0.49.0-choice-stepper.md QĐ 8–9, M1) — the PHP gates of the choice-group sinks:
+// v0.49.0 (CHANGELOG v0.49.0 QĐ 8–9, M1) — the PHP gates of the choice-group sinks:
 //   - Td::safeColor() = src/utils/css-safe.js safeColor() (test/ssr/safe-color.cases.json, the same file the node test
 //     runs) → the SVG `fill` of a swatch;
 //   - td__media_url() → `<img src>` of a swatch image: https: / scheme-less only, http: refused unless the site declares

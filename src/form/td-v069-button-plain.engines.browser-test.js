@@ -5,7 +5,7 @@ import './td-input-field.js';
 import { fillIconSlots } from '../icons/td-icon.js';
 import { parseColor, contrast } from '../../test/tokens/color-parse.js';
 
-// v0.69.0 (plan docs/internal/plans/v0.69.0-button-plain.md) — Button `variant="plain"` in Chromium, Firefox AND WebKit: a text
+// v0.69.0 (CHANGELOG v0.69.0) — Button `variant="plain"` in Chromium, Firefox AND WebKit: a text
 // action for the MIDDLE of a line of text (under a field's helper note). The look of ghost (transparent, no shadow, accent label)
 // but NO horizontal padding and NO border, so the box IS its content and the icon / label start on the text column's edge.
 // Feedback (hover / pressed) is the LABEL COLOUR only — the ghost hover tokens: no underline, no wash, no shadow.

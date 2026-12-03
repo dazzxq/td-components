@@ -1,7 +1,7 @@
 import { expect } from '@esm-bundle/chai';
 import { TdEmptyState } from './td-empty-state.js';
 
-// v0.124.0 (plan docs/internal/plans/v0.124.0-empty-width-sticky-narrow.md QĐ1, dsuite K-EMPTY-1) — the host is an inline-size
+// v0.124.0 (CHANGELOG v0.124.0 QĐ1, dsuite K-EMPTY-1) — the host is an inline-size
 // container, so before 0.124 a parent that centres its children or sizes to content shrank it to ~0 (text broken per word).
 // Now: 100% of the parent in block / grid justify-items:center / flex column align-items:center; shares a flex row; a
 // shrink-to-fit parent sees --td-empty-state-intrinsic-w (16rem). Real layout, Chromium / Firefox / WebKit.

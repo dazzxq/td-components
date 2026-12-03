@@ -2,7 +2,7 @@ import { expect } from '@esm-bundle/chai';
 import { sendKeys } from '@web/test-runner-commands';
 import { TdMaskedValue } from './td-masked-value.js';
 
-// v0.31.0 (plan docs/internal/plans/v0.31.0-sortable-masked.md M5) — <td-masked-value>: shows the server-masked string,
+// v0.31.0 (CHANGELOG v0.31.0 M5) — <td-masked-value>: shows the server-masked string,
 // the app's async `reveal()` hook returns the real value, re-masked after N seconds. The secret must never reach an
 // attribute, an event detail, the live region or the console, and is gone from the DOM after re-masking.
 // Chromium, Firefox AND WebKit. DOM nodes are compared as booleans (`a === b`).

@@ -1,4 +1,4 @@
-// v0.35.0 (plan docs/internal/plans/v0.35.0-cropper.md M1, decisions 2, 4-13) — pure crop geometry of <td-cropper>.
+// v0.35.0 (CHANGELOG v0.35.0 M1, decisions 2, 4-13) — pure crop geometry of <td-cropper>.
 import { describe, it } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync, existsSync } from 'node:fs';
@@ -332,7 +332,7 @@ it('v0.36.0 trackpad damping: isTrackpadDelta + dampedWheelFactor (capped per fr
   assert.equal(dampedWheelFactor(Number.POSITIVE_INFINITY), 1);
 });
 
-// v0.73.0 (plan docs/internal/plans/v0.73.0-cropper-pan-mode.md M1) — pan mode: the frame stands still, the image moves under it.
+// v0.73.0 (CHANGELOG v0.73.0 M1) — pan mode: the frame stands still, the image moves under it.
 describe('pan mode geometry (v0.73.0)', () => {
   const centre = (r) => ({ x: r.x + r.w / 2, y: r.y + r.h / 2 });
   /** screen position (frame space) of a model point under a fit */

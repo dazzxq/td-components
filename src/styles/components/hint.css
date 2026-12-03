@@ -1,5 +1,5 @@
 /*
- * td-hint (src/form/td-hint.js, v0.54.0 — plan docs/internal/plans/v0.54.0-hint.md QĐ 2, 5, 6). A helper line with rich
+ * td-hint (src/form/td-hint.js, v0.54.0 — CHANGELOG v0.54.0 QĐ 2, 5, 6). A helper line with rich
  * content (the page's own <a> / <code> nodes). Styled by TAG: the same box before the module loads, without JS, and after
  * (no flash). `hidden` (the page's) always wins the block display (Codex plan-review r1 #6); `data-td-suppressed` is the
  * kit's own flag (the described control shows an error). Not interactive itself: a link inside is the page's.

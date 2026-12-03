@@ -1,4 +1,4 @@
-// v0.29.0 (plan docs/internal/plans/v0.29.0-tree.md M1 / M3 / M4 / M5 / M6) — the pure tree model shared by <td-tree>
+// v0.29.0 (CHANGELOG v0.29.0 M1 / M3 / M4 / M5 / M6) — the pure tree model shared by <td-tree>
 // and <td-tree-select>: normalize, visible list + navigation + type-ahead, filtering, selection (single / multiple /
 // cascade), lazy children (latest-request-wins), value reconciliation.
 import { describe, it } from 'node:test';

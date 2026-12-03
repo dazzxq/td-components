@@ -1807,7 +1807,7 @@
 
 /* ---- src/styles/components/hint.css ---- */
 /*
- * td-hint (src/form/td-hint.js, v0.54.0 — plan docs/internal/plans/v0.54.0-hint.md QĐ 2, 5, 6). A helper line with rich
+ * td-hint (src/form/td-hint.js, v0.54.0 — CHANGELOG v0.54.0 QĐ 2, 5, 6). A helper line with rich
  * content (the page's own <a> / <code> nodes). Styled by TAG: the same box before the module loads, without JS, and after
  * (no flash). `hidden` (the page's) always wins the block display (Codex plan-review r1 #6); `data-td-suppressed` is the
  * kit's own flag (the described control shows an error). Not interactive itself: a link inside is the page's.
@@ -2883,7 +2883,7 @@
 	}
 }
 
-/* v0.54.0 (plan docs/internal/plans/v0.54.0-hint.md QĐ 8, Codex r2 #11–12) — APPEND-ONLY block (v0.53.2 owns the host /
+/* v0.54.0 (CHANGELOG v0.54.0 QĐ 8, Codex r2 #11–12) — APPEND-ONLY block (v0.53.2 owns the host /
    .td-checkbox rules above; a checkbox without a hint / error is unchanged). */
 @layer td.component {
 	td-checkbox:has(> :is(.td-field__note:not([hidden]), td-hint:not([hidden]):not([data-td-suppressed]), .td-field-error)) {
@@ -2905,7 +2905,7 @@
 	}
 }
 
-/* v0.59.1 (plan docs/internal/plans/v0.59.1-label-position.md) — APPEND-ONLY block: `label-position="start"` puts the
+/* v0.59.1 (CHANGELOG v0.59.1) — APPEND-ONLY block: `label-position="start"` puts the
    label before the box. CSS only (`order` on the label span: same DOM, name, focus order, SSR skeleton; follows the
    writing direction). Element mode = the host attribute (printed by php td_checkbox → applies before the upgrade);
    native mode = the modifier class `.td-checkbox--label-start`. A checkbox without it matches nothing here. */
@@ -3210,7 +3210,7 @@
 	}
 }
 
-/* v0.54.0 (plan docs/internal/plans/v0.54.0-hint.md QĐ 8–10) — APPEND-ONLY block (v0.53.2 owns the host / .td-switch rules
+/* v0.54.0 (CHANGELOG v0.54.0 QĐ 8–10) — APPEND-ONLY block (v0.53.2 owns the host / .td-switch rules
    above; nothing here changes a toggle without a hint, an error or on/off text). */
 @layer td.tokens {
 	:root, [data-td-theme] {
@@ -3295,7 +3295,7 @@
 	}
 }
 
-/* v0.59.1 (plan docs/internal/plans/v0.59.1-label-position.md) — APPEND-ONLY block: `label-position="start"` puts the
+/* v0.59.1 (CHANGELOG v0.59.1) — APPEND-ONLY block: `label-position="start"` puts the
    label before the switch. CSS only: `order` on the label span (DOM order, name, focus order and the SSR skeleton are the
    same), so it follows the writing direction (RTL: label on the right). Element mode = the host attribute (printed by
    php td_toggle → applies before the upgrade, ADR 0025; a runtime change runs no JS); native mode = the modifier class
@@ -4608,7 +4608,7 @@
  *   thumb [aria-current="true"] · [hidden] for binary visibility.
  *   v0.114.0: overlay [data-fit="fill"] (session intent) + [data-fit-active] (an image slide shows → fill layout),
  *   img --td-lb-fit-w / --td-lb-fit-h (CSSOM, whole px), overlay [data-sheet-mode="stack"] (with [data-panel]).
- * v0.24.0 (docs/internal/plans/v0.24.0-lightbox-nav.md): side strips (.td-lightbox__nav — the SAME prev / next buttons
+ * v0.24.0 (CHANGELOG v0.24.0): side strips (.td-lightbox__nav — the SAME prev / next buttons
  * moved out of the toolbar on a fine pointer), error block, optional filmstrip (second row of the column), slide.
  */
 /* v0.16.0: the viewer tokens live on :root (were on .td-lightbox) so an unlayered site `:root { --td-lb-… }` reaches
@@ -14033,7 +14033,7 @@
 
 /* ---- src/styles/components/selection-bar.css ---- */
 /*
- * td-selection-bar (src/display/td-selection-bar.js) — v0.95.0, plan docs/internal/plans/v0.95.0-selection-bar.md §5 / §8.
+ * td-selection-bar (src/display/td-selection-bar.js) — v0.95.0, CHANGELOG v0.95.0 §5 / §8.
  * A full-width strip stuck to the bottom of its containing block while something is selected in its group of
  * td-media-grid. Minimal surfaces: SOLID surface (--td-glass-solid), one border + one shadow, no blur. Buttons are the
  * kit's ghost buttons (hover / pressed / focus / disabled from button.css); the danger variant has its own colour rules.
@@ -22821,7 +22821,7 @@
 
 /* ---- src/styles/components/diff.css ---- */
 /*
- * td-diff (src/display/td-diff.js) — v0.46.0, plan docs/internal/plans/v0.46.0-diff.md QĐ 11–18.
+ * td-diff (src/display/td-diff.js) — v0.46.0, CHANGELOG v0.46.0 QĐ 11–18.
  * Content layer (minimal surfaces, ADR 0011): solid content on the page — hairlines, a muted head, tinted cells; no
  * shadow, no blur, no hover on rows (nothing is interactive but the native <summary> controls).
  * One DOM, two layouts (CSS only, ADR 0014): the host is `container: td-diff / inline-size`; `view="auto"` (default)
@@ -26731,7 +26731,7 @@
 
 /* ---- src/styles/components/page-actions.css ---- */
 /*
- * td-page-actions (src/display/td-page-actions.js) — v0.96.0, plan docs/internal/plans/v0.96.0-action-fold.md §6.
+ * td-page-actions (src/display/td-page-actions.js) — v0.96.0, CHANGELOG v0.96.0 §6.
  * The page's action buttons next to its title (h1), folded by the shared policy (src/utils/action-fold.js): the first 2
  * secondaries + the primary last; the rest in a "…" menu; a narrow title row (< 480px) → primary + "…".
  * No JS (`:not(:defined)`): every button shows and the row wraps — nothing is lost. With JS: one line, the host takes the
@@ -26805,7 +26805,7 @@
 
 /* ---- src/styles/components/toolbar.css ---- */
 /*
- * td-toolbar (src/display/td-toolbar.js) — v0.133.0, plan docs/internal/plans/v0.133.0-toolbar.md. A toolbar around the
+ * td-toolbar (src/display/td-toolbar.js) — v0.133.0, CHANGELOG v0.133.0. A toolbar around the
  * site's own buttons: one row that WRAPS onto more lines when narrow (no overflow menu in this version). The rules are on
  * the tag, so server markup / a not-yet-defined host already wraps. No surface of its own (minimal surfaces, ADR 0011):
  * the buttons are the kit's .td-btn--action (hover gate, pressed state, coarse 44 × 44 live in action-button.css).

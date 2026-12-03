@@ -1,7 +1,7 @@
 import { expect } from '@esm-bundle/chai';
 import { TdDropdown } from './td-dropdown.js';
 
-// v0.16.0 group B (plan docs/internal/plans/v0.16.0-backlog.md): B1 folded search, B2 options re-assignment keeps the
+// v0.16.0 group B (CHANGELOG v0.16.0): B1 folded search, B2 options re-assignment keeps the
 // selection / updateData drops ghosts, B3 onSelect + onChange, B4 TdDropdown.labels, B5 options before define,
 // B6 guarded callbacks.
 const link = document.createElement('link');

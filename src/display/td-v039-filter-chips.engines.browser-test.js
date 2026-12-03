@@ -2,7 +2,7 @@ import { expect } from '@esm-bundle/chai';
 import { sendKeys, sendMouse, resetMouse } from '@web/test-runner-commands';
 import { TdFilterChips } from './td-filter-chips.js';
 
-// v0.39.0 (plan docs/internal/plans/v0.39.0-filters-range.md QĐ 11–15, M3) — <td-filter-chips>: text-only chips,
+// v0.39.0 (CHANGELOG v0.39.0 QĐ 11–15, M3) — <td-filter-chips>: text-only chips,
 // uncontrolled by default (cancelable `filter-remove` / `filter-clear`), × as a link when the item has a safe `href`,
 // focus after a removal (next → previous → "Xoá tất cả" → `empty-focus` → host), `role=status` announcements, one
 // scrolling row under 480px of container width. Real mouse / keys in Chromium, Firefox and WebKit.

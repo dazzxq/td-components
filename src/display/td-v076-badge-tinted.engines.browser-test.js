@@ -1,7 +1,7 @@
 import { expect } from '@esm-bundle/chai';
 import { parseColor } from '../../test/tokens/color-parse.js';
 
-// v0.76.0 (plan docs/internal/plans/v0.76.0-badge-tinted-glass.md) — td-badge in Chromium, Firefox AND WebKit:
+// v0.76.0 (CHANGELOG v0.76.0) — td-badge in Chromium, Firefox AND WebKit:
 //  1. the six variants are TINTED by default (light + dark): fill / label from the plan table, transparent 1px edge, a soft
 //     two-layer shadow;
 //  2. `--glass` (opt-in): label = --td-badge-{v}-glass-fg, translucent fill (alpha < 1), blur(12px) saturate when the engine

@@ -4,7 +4,7 @@ import { TdSelectionBar } from './td-selection-bar.js';
 import './td-media-grid.js';
 import { fillIconSlots } from '../icons/td-icon.js';
 
-// v0.95.0 (plan docs/internal/plans/v0.95.0-selection-bar.md §5 / §11.2) — <td-selection-bar>: group / for, count,
+// v0.95.0 (CHANGELOG v0.95.0 §5 / §11.2) — <td-selection-bar>: group / for, count,
 // empty, selection-change, × / Esc, selection-action + auto-clear (§5.7) and preventDefault(), lock, site-disabled
 // buttons, compact + overflow + "…", --td-selection-bar-offset, live region, XSS. Chromium + Firefox + WebKit.
 // Synthetic clicks (not in POINTER_FILES); keys through sendKeys; waits on rAF-polled conditions.

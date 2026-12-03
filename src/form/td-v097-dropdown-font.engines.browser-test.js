@@ -1,7 +1,7 @@
 import { expect } from '@esm-bundle/chai';
 import './td-dropdown.js';
 
-// v0.97.0 (plan docs/internal/plans/v0.97.0-scroll-progress-dropdown-font.md §B) — td-dropdown option `font`: the row
+// v0.97.0 (CHANGELOG v0.97.0 §B) — td-dropdown option `font`: the row
 // label and the trigger value get the font-family through CSSOM; invalid values are ignored; <select data-font>
 // upgrade; search ignores the font; a renderOption Node inherits it; A → B → clear; options replaced. 3 engines.
 const link = document.createElement('link');

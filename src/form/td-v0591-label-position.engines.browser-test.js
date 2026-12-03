@@ -4,7 +4,7 @@ import './td-checkbox.js';
 import './td-hint.js';
 import '../display/td-table.js';
 
-// v0.59.1 (plan docs/internal/plans/v0.59.1-label-position.md) — `label-position="start"` on td-toggle / td-checkbox: the
+// v0.59.1 (CHANGELOG v0.59.1) — `label-position="start"` on td-toggle / td-checkbox: the
 // label sits on the inline-start side of the control (CSS `order` only: DOM order, name, focus order and the SSR skeleton
 // are untouched), default / `end` / anything else = the layout of v0.59.0. Chromium, Firefox AND WebKit. DOM nodes are
 // compared as booleans (a failing chai assertion carrying DOM nodes hangs the runner).

@@ -5,7 +5,7 @@ import { TdRichText } from './td-rich-text.js';
 import { TdModal } from '../feedback/td-modal.js';
 import { TdDrawer } from '../feedback/td-drawer.js';
 
-// v0.88.0 td-rich-text (plan docs/internal/plans/v0.88.0-rich-text.md, lane C). td.css only.
+// v0.88.0 td-rich-text (CHANGELOG v0.88.0, lane C). td.css only.
 const link = document.createElement('link');
 link.rel = 'stylesheet';
 link.href = '/td.css';

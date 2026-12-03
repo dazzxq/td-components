@@ -1,5 +1,5 @@
 /**
- * v0.90.0 (plan docs/internal/plans/v0.90.0-image-resize.md § 5, step 1; research image-resize-metadata-codex-r1/r2) —
+ * v0.90.0 (CHANGELOG v0.90.0 § 5, step 1; research image-resize-metadata-codex-r1/r2) —
  * byte-level metadata of the client image resize: patch EXIF in place, zero GPS, write a minimal EXIF, rebuild APP13
  * IPTC, check Standard XMP eligibility, assemble a re-encoded JPEG / PNG and rewrite an already-compliant JPEG / PNG
  * without touching its pixels.
