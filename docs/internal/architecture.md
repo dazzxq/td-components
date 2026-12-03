@@ -243,8 +243,8 @@ custom element con bằng `document.createElement('td-…')` trong component c�
 ## Lớp nổi (v0.9.0) — `utils/layers.js`
 
 Mọi overlay đăng ký `register({ layer, element, blocking, keyboard, onEscape, onTab, includeInTrap })` khi mở và
-`release()` khi đóng. Số layer = token z (`LAYERS`: dropdown 100, overlay 300, lightbox 350, modal 400, popover 450,
-loading 480, toast 500, tooltip 510 — giữ đồng bộ với `tokens.css`).
+`release()` khi đóng. Số layer = token z (`LAYERS` trong `utils/layers.js`, giữ đồng bộ với `tokens.css`); bảng số + lớp nào dùng
+lớp nào: [tokens.md › Z-index](../reference/tokens.md#z-index).
 
 - **Inert** (`inert-lock.js`): `blocking` (modal, lightbox, loading) làm `inert` mọi con của `body` bên dưới, trừ phần
   tử đăng ký ở layer cao hơn; đăng ký floating (menu, tooltip, toast) không inert gì, chỉ được miễn khỏi lease thấp hơn.

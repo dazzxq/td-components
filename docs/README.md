@@ -90,21 +90,16 @@ Chung:
 - [Cảm ứng](guides/touch.md) — hover chỉ cho chuột, hình nhấn, tooltip khi chạm, bàn phím ảo trong dialog, vuốt lightbox; token `--td-*-pressed`.
 - [Bảo mật](guides/security.md) — text vs HTML, các "cửa" HTML tin cậy, URL, checklist cho site.
 - [CSP](guides/csp.md) — header nên dùng, nonce, những gì kit không bao giờ làm.
-- [Biến thể ảnh đã cắt](guides/media-renditions.md) — **bắt buộc** khi dùng crop / focal: URL ký HMAC, giới hạn biến thể,
-  cache, chống lạm dụng endpoint cắt ảnh (kit chỉ xuất toạ độ).
-- [Giới hạn khi upload ảnh](guides/image-upload-limits.md) — 0.90.0: `imageResize` thu nhỏ / nén / lọc metadata ảnh ngay trong
-  trình duyệt trước khi upload; policy mẫu, trần server đi kèm, giới hạn trình duyệt, hook `processor`.
+- [Biến thể ảnh đã cắt](guides/media-renditions.md) — **bắt buộc** khi dùng crop / focal: URL ký, giới hạn biến thể, chống lạm dụng endpoint cắt ảnh.
+- [Giới hạn khi upload ảnh](guides/image-upload-limits.md) — `imageResize`: thu nhỏ / nén ảnh trong trình duyệt trước khi upload.
 - [WordPress & PHP](guides/wordpress-php.md) — tích hợp vào dwp và 135.
-- [Adapter PHP](guides/php-adapter.md) — `php/td.php`: import map, `td.css`, markup render phía server (nút, ô nhập,
-  dropdown, switch, checkbox, icon, ô chọn ảnh `td_media_field`).
-- [Nhúng vào trang lạ (td embed)](guides/embed.md): 0.116.0, `@dazzxq/td-components/embed` đặt `td-button`,
-  `td-input-field`, `td-alert` vào shadow root có registry riêng trên trang của bên thứ ba (userscript, CMS); trình duyệt
-  hỗ trợ, mount, giới hạn.
+- [Adapter PHP](guides/php-adapter.md) — `php/td.php`: import map, `td.css`, markup render phía server.
+- [Nhúng vào trang lạ (td embed)](guides/embed.md) — đặt một số component vào shadow root trên trang của bên thứ ba (userscript, CMS).
 
 ## Nâng cấp
 
 - [Quy trình nâng cấp](upgrading/README.md) — chính sách version, từng bước, checklist sau nâng cấp.
-- [Thay đổi phá vỡ theo phiên bản](upgrading/breaking-changes.md) — 0.4 → 0.17, cần sửa gì.
+- [Thay đổi phá vỡ theo phiên bản](upgrading/breaking-changes.md) — từng phiên bản, cần sửa gì khi lên.
 - [Bảng đổi class](upgrading/class-map.md) — class cũ (Tailwind/DCMS) → class mới.
 
 ---

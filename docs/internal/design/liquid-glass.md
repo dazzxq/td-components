@@ -35,23 +35,12 @@ Mỗi bề mặt nổi = **nền + một viền mảnh + một shadow mềm** (+
 
 ### Bảng màu (0.21.0; màu ngữ nghĩa đặc 0.36.0)
 
-| Nhóm | Light | Dark |
-|---|---|---|
-| Primary (nền / chữ / hover) | `#18181b` / `#fff` / `#3f3f46` | `#f4f4f5` / `#18181b` / `#d4d4d8` |
-| Tooltip (nền / chữ / viền) | `#18181b` / `#fff` / trong suốt | `#3a3a3e` / `#fff` / `rgb(255 255 255 / 16%)` (0.41.0; trước `#18181b` 1.06:1 trên trang tối) |
-| Đặc success (nền / chữ / hover = viền) | `#15803d` / `#fff` / `#166534` (5.02 · 7.1) | như light |
-| Đặc danger | `#dc2626` / `#fff` / `#b91c1c` (4.83 · 6.47) | như light |
-| Đặc warning | `#f59e0b` / `#18181b` / `#d97706` (8.25 · 5.56) — **chữ tối** | như light |
-| Đặc info | `#2563eb` / `#fff` / `#1d4ed8` (5.17 · 6.70) | như light |
-| Badge nền tinted (neutral · accent · success · warning · danger · info), 0.76.0 | `#e4e4e7` · `#cfe0fd` · `#bbf7d0` · `#fed7aa` · `#fecaca` · `#bfdbfe` (chữ `#3f3f46` · `#1e3f8f` · `#166534` · `#9a3412` · `#991b1b` · `#1e40af`) | `#3f3f46` · `#1e3a8a` · `#14532d` · `#7c2d12` · `#7f1d1d` · `#1e3a8a` (chữ `#e4e4e7` · `#bfdbfe` · `#bbf7d0` · `#fed7aa` · `#fecaca` · `#bfdbfe`); viền trong suốt |
-| Badge mực outline / stamp (success · warning · danger · info) | `#15803d` · `#b45309` · `#b91c1c` · `#2563eb` | `#86efac` · `#fcd34d` · `#fca5a5` · `#93c5fd` |
-| Pastel (deprecated 0.36.0) success / danger / warning / info (nền / viền / chữ) | `#dcfce7`/`#bbf7d0`/`#14532d` · `#fee2e2`/`#fecaca`/`#7f1d1d` · `#fef3c7`/`#fde68a`/`#78350f` · `#dbeafe`/`#bfdbfe`/`#1e3a8a` | `#143121`/`#16472a`/`#bbf7d0` · `#391a1c`/`#542022`/`#fecaca` · `#3a2a12`/`#553b11`/`#fde68a` · `#19253c`/`#1e3357`/`#bfdbfe` |
-| Shadow `--td-glass-shadow` | `0 2px 6px /6%, 0 8px 24px /12%` | 24 % / 40 % (0.41.0; trước 12 / 24) |
-| Shadow `--td-glass-shadow-lg` | `0 4px 12px /8%, 0 20px 48px /18%` | 32 % / 56 % (0.41.0; trước 16 / 36) |
-| Viền bề mặt nổi `--td-glass-border` | `rgb(0 0 0 / 7%)` | `rgb(255 255 255 / 14%)` (0.41.0: trên nền tối viền sáng mảnh là thứ tách lớp, bóng gần như không thấy) |
-| Shadow `--td-btn-lift` | `0 1px 3px /10%, 0 4px 10px -2px /12%` | 20 % / 24 % |
-| Nhấn (0.36.2) | Bảng token nhấn đầy đủ (light / dark, nút, option, ghost, thao tác): [touch.md › Token nhấn](touch.md#token-nhấn) | |
-| Focus ô nhập (viền / quầng) | `color-mix(accent 85%, #fff)` / `0 0 0 3px` accent 12 % | cùng công thức / quầng 22 % |
+Giá trị hex / shadow chỉ ghi đầy đủ ở **chủ** của token (light / dark xem ở đó), không chép lại ở đây:
+
+- Primary, nút ngữ nghĩa, `--td-btn-lift`, nhấn: [tokens.md › Button](../../reference/tokens.md#button); token nhấn xem thêm [touch.md › Token nhấn](touch.md#token-nhấn).
+- Màu ngữ nghĩa đặc `--td-solid-*`, pastel (deprecated 0.36.0), focus ô nhập: [tokens.md](../../reference/tokens.md) (mục Màu ngữ nghĩa đặc / Màu pastel / Accent và focus).
+- Shadow `--td-glass-shadow` / `-lg`, viền `--td-glass-border`: [tokens.md › Bề mặt nổi](../../reference/tokens.md).
+- Tooltip: [tooltip.md](../../components/tooltip.md); badge tinted / mực outline, stamp: [badge.md](../../components/badge.md); alert: [alert.md](../../components/alert.md).
 
 Đặc (`--td-solid-{v}-bg/-fg/-hover/-border`, 0.36.0) dùng chung cho nút ngữ nghĩa và badge (toast: token riêng cùng
 tinh thần); dark giữ cùng giá trị. **Warning luôn chữ tối** trên mọi bề mặt đặc (vàng + chữ trắng không bao giờ đạt).

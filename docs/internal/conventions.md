@@ -85,6 +85,6 @@ và manifest giữ dạng máy đọc được. Đổi cấu trúc `manifest.jso
   (ngoại lệ: attribute `icon` của `td-button` nhận class icon của host).
 - Tabs đổi active bằng cập nhật DOM trực tiếp để indicator trượt mượt; toggle cập nhật DOM nhẹ để transition chạy.
 - `TdModal.loading()` đã bỏ, dùng `TdLoading.show()/hide()`.
-- `td-modal` không đóng khi click backdrop và không đóng bằng ESC ([ADR 0006](decisions/0006-modal-no-backdrop-close.md)).
+- `td-modal` mặc định không đóng khi click backdrop và không đóng bằng ESC; opt-in `backdropCloses` / `escapeCloses` ([ADR 0006](decisions/0006-modal-no-backdrop-close.md), [modal.md](../components/modal.md)).
 - Flag mặc định-bật (`searchable`, `allow-clear`) chỉ tắt bằng giá trị falsy tường minh (`"false"`/`"0"`/`"off"`); setter JS ghi `="false"` chứ không `removeAttribute`.
 - Không dùng class Tailwind trong markup component (guard test `src/styles/no-tailwind.test.js`); chỉ `td-*`.

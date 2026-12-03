@@ -5,12 +5,8 @@ Cửa vào cho mọi agent (Claude, Codex, …). Chỉ routing + luật cứng +
 
 ## Project
 
-**td-components**: UI kit duy nhất (single source of truth) cho mọi site: dwp (WordPress), 135 (PHP thuần) và site sau này.
-Web Components (Custom Elements v1) không Shadow DOM, CSP-strict, vanilla JS. Triết lý: **lõi nhỏ + hook/param**,
-site tuỳ biến qua token `--td-*`, hook và attribute/property, không sửa lõi. dcms2 đứng độc lập (không sync).
-
-**Core Value:** Drop vào bất kỳ project nào, import component cần dùng, chạy ngay — không cần config, không cần copy
-code, không global namespace pollution. Phạm vi + non-goals: [product-scope.md](docs/internal/product-scope.md).
+**td-components**: UI kit Web Components (không Shadow DOM, CSP strict, vanilla JS) dùng chung cho mọi site; lõi nhỏ + hook/param.
+Là gì, cho ai, giá trị cốt lõi, non-goals: [product-scope.md](docs/internal/product-scope.md).
 
 ## Ràng buộc (không thương lượng)
 

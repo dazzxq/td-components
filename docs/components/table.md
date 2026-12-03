@@ -120,7 +120,7 @@ Công thức theo việc nằm ở các trang hướng dẫn:
 | `per-page` | number | `10` | Số hàng mỗi trang, kẹp trong 1–10000. |
 | `active-color` | string (màu) | token của td-pagination | Màu nút trang hiện tại, chuyển cho cả hai `td-pagination`. Qua `safeColor`; giá trị không an toàn bị bỏ. |
 | `zebra` | tri-state | bật | Kẻ sọc hàng chẵn. **Không phải** boolean: vắng mặt = bật; tắt bằng `zebra="false"`, `"0"` hoặc `"off"`. |
-| `max-height` | CSS `max-height` | — | Bảng cuộn bên trong, header dính (xem trên). |
+| `max-height` | CSS `max-height` | — | Bảng cuộn bên trong, header dính ([xem hướng dẫn](../guides/table-layout.md#td-table-sticky)). |
 | `loading` | boolean | vắng | Trạng thái đang tải. |
 | `loading-rows` | number | `5` | Số hàng skeleton, kẹp 1–50. |
 | `empty-title` | string | `TdTable.labels.emptyTitle` | Tiêu đề trạng thái rỗng. |
@@ -199,18 +199,18 @@ Các attribute `title`, `heading-level`, `zebra`, `max-height`, `selectable`, `r
 | `label` | string | `''` | Tiêu đề cột, luôn được escape. |
 | `sortable` | boolean | `false` | Tiêu đề thành nút sort. |
 | `width` | CSS dimension | — | Chỉ áp làm độ rộng khi `widthType: 'fixed'`. |
-| `widthType` | `'fixed'` \| `'flexible'` | `'flexible'` | Xem cách dùng số 4. Mọi cột `'fixed'` → `table-layout: fixed`. |
+| `widthType` | `'fixed'` \| `'flexible'` | `'flexible'` | Xem [cột rộng cố định](../guides/table-layout.md#td-table-ellipsis). Mọi cột `'fixed'` → `table-layout: fixed`. |
 | `minWidth` / `maxWidth` | CSS dimension | — | Chỉ áp khi flexible. |
 | `align` | `'left'` \| `'center'` \| `'right'` \| `'justify'` | — | `text-align` cho cả `th` và `td` của cột. Giá trị khác bị bỏ. |
 | `ellipsis` | boolean | `false` | Một dòng, cắt `…` ở `maxWidth` hoặc `--td-table-ellipsis-max`, toàn văn trong `title`. |
 | `nowrap` | boolean | `true` nếu `align: 'right'`, còn lại `false` | Giá trị không xuống dòng (class `td-table__cell--nowrap`). Từ 0.34.0. |
-| `card` | `'lead'` \| `'primary'` \| `'secondary'` \| `'meta'` \| `'actions'` \| `false` | cột đầu `primary` (hoặc `lead` khi cột khác khai báo `primary` — 0.36.1), cột có `actions` → `actions`, còn lại `secondary` | Vai trò trên card (xem cách dùng số 9). Từ 0.34.0; `lead` từ 0.36.1. |
-| `actions` | `Array<{ id, label, icon?, variant?, hidden?, disabled? }>` | — | Nút thao tác theo hàng (xem cách dùng số 8). Từ 0.34.0. |
-| `render` | `(row, rowIdxInPage, ctx?) => Node \| string \| any` | — | Ô tuỳ biến (xem cách dùng số 3). Nội dung được **nối sau** nhãn card của ô. 0.57.0, bảng cây: tham số 3 `ctx = { level, parentKey, hasChildren, expanded }` (lúc vẽ dòng đó); ở bảng cây dùng `row`, đừng dựa vào `rowIdxInPage` (vị trí đổi khi mở / đóng nhánh phía trên). |
-| `hideable` | boolean | `true` (`false` cho cột `primary` và cột `actions`) | Cho phép ẩn cột (menu "Cột", `hiddenColumns`). Cần `key` duy nhất khác rỗng. Từ 0.39.0. |
+| `card` | `'lead'` \| `'primary'` \| `'secondary'` \| `'meta'` \| `'actions'` \| `false` | cột đầu `primary` (hoặc `lead` khi cột khác khai báo `primary` — 0.36.1), cột có `actions` → `actions`, còn lại `secondary` | Vai trò trên card (xem [card khi hẹp](../guides/table-layout.md#td-table-cards)). Từ 0.34.0; `lead` từ 0.36.1. |
+| `actions` | `Array<{ id, label, icon?, variant?, hidden?, disabled? }>` | — | Nút thao tác theo hàng (xem [nút theo hàng](../guides/table-layout.md#td-table-actions)). Từ 0.34.0. |
+| `render` | `(row, rowIdxInPage, ctx?) => Node \| string \| any` | — | Ô tuỳ biến (xem [ô tuỳ biến](../guides/table-layout.md#td-table-render)). Nội dung được **nối sau** nhãn card của ô. 0.57.0, bảng cây: tham số 3 `ctx = { level, parentKey, hasChildren, expanded }` (lúc vẽ dòng đó); ở bảng cây dùng `row`, đừng dựa vào `rowIdxInPage` (vị trí đổi khi mở / đóng nhánh phía trên). |
+| `hideable` | boolean | `true` (`false` cho cột `primary`, cột `actions` và cột cây của [bảng cây](../guides/table-tree.md)) | Cho phép ẩn cột (menu "Cột", `hiddenColumns`). Cần `key` duy nhất khác rỗng. Từ 0.39.0. |
 | `hidden` | boolean | `false` | Ẩn lúc đầu (và khi "Khôi phục mặc định" / `hiddenColumns = null`). Từ 0.39.0. |
 | `stickyMax` | number `(0, 1]` | `0.5` | Chỉ trên cột ghim: phần tối đa của khung cuộn mà cột được chiếm khi vẫn ghim; rộng hơn thì cột cuộn như thường. Từ 0.125.0. |
-| `sticky` | `'end'` | — | Ghim cột vào mép cuối khung cuộn ngang. Chỉ có hiệu lực trên cột **cuối cùng**; `'start'`, giá trị khác hoặc cột không cuối bị bỏ qua + một cảnh báo. Xem mục "Ghim cột cuối" trong cách dùng số 5. Từ 0.123.0. |
+| `sticky` | `'end'` | — | Ghim cột vào mép cuối khung cuộn ngang. Chỉ có hiệu lực trên cột **cuối cùng**; `'start'`, giá trị khác hoặc cột không cuối bị bỏ qua + một cảnh báo. Xem [ghim cột cuối](../guides/table-layout.md#td-table-sticky-end). Từ 0.123.0. |
 
 "CSS dimension" = số kèm đơn vị tuỳ chọn trong `px`, `em`, `rem`, `%`, `vh`, `vw`, `ch`, `fr` (ví dụ `120px`, `20%`,
 `12rem`). Giá trị khác (có `calc()`, `;`…) bị bỏ qua. Mọi style cột được áp bằng CSSOM, không có `style="…"`.
@@ -220,36 +220,10 @@ Các attribute `title`, `heading-level`, `zebra`, `max-height`, `selectable`, `r
 ```js
 import { TdTable } from '@dazzxq/td-components';
 Object.assign(TdTable.labels, {
-  table: 'Data table',
-  loading: 'Loading…',
-  paginationTop: 'Pagination (top)',
-  paginationBottom: 'Pagination (bottom)',
-  itemLabel: 'items',
   emptyTitle: 'No data',
   emptyText: 'Nothing to show yet.',
-  actions: 'Actions',
   selectRow: 'Select {label}',
-  rowFallback: 'row {n}',
-  selectAll: 'Select all on this page',
-  selectColumn: 'Select',
-  selectedCount: '{n} selected',
-  selectedRow: 'Selected {label}',
-  deselected: 'Selection cleared',
-  selectLimit: 'At most {max} rows',
-  columns: 'Columns',
-  columnsReset: 'Reset to default',
-  columnsMin: 'At least {n} columns',
-  expandRow: 'Expand {label}',
-  collapseRow: 'Collapse {label}',
-  treeLoading: 'Loading…',
-  treeLoadError: 'Could not load the child rows',
-  treeRetry: 'Retry',
-  treeLoadingRow: 'Loading the child rows of {label}…',
-  treeLoaded: 'Loaded {n} child rows of {label}',
-  treeLoadErrorRow: 'Could not load the child rows of {label}',
-  treeRetrying: 'Loading again…',
-  treeItemLabel: 'groups',
-  treePageInfo: '{info} · {rows} rows',
+  // … đủ khoá và mặc định tiếng Việt: bảng bên dưới
 });
 ```
 
@@ -566,7 +540,7 @@ Chuẩn chung: [Cảm ứng](../guides/touch.md).
   đổi theo.
 - **`render` chạy lại mỗi lần cập nhật** (đổi trang, sort, tắt loading, gán `data`…): `tbody` được dựng mới. Vì vậy hàm
   `render` phải tạo Node **mới** mỗi lần gọi (trả về cùng một Node sẽ bị "chuyển" giữa các ô) và nên rẻ.
-- **`width` không có tác dụng** nếu thiếu `widthType: 'fixed'`. Xem cách dùng số 4.
+- **`width` không có tác dụng** nếu thiếu `widthType: 'fixed'`. Xem [cột rộng cố định](../guides/table-layout.md#td-table-ellipsis).
 - **Bảng co về gần 0 / biến mất** (0.34.0): host là container `inline-size`, cần bề rộng từ cha — xem "Host cần bề rộng
   từ cha" ở [mục 9](../guides/table-layout.md#td-table-cards). Thường gặp khi bảng là con của flex `align-items: flex-start` hoặc hàng flex không có `flex: 1`.
 - **Bảng thành card trên trang cũ** (0.34.0): bảng hẹp hơn 720px giờ là card. Giữ dạng bảng: `layout="table"`.

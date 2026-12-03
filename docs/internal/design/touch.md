@@ -27,30 +27,19 @@
 
 ## Token nhấn
 
-Khai báo ở `tokens.css` / `theme-dark.css` (chung, nút), `action-button.css`, `lightbox.css`, `form-validation.css`, `chip-input.css`.
+Token nhấn là token công khai, mỗi token có **chủ** ở trang tham chiếu / trang component (một sự thật một chỗ, giá trị
+light / dark xem ở đó). Luật 5 áp cho mọi token: chỉ đổi màu, chữ ≥ 4.5:1 trên nền nhấn (contrast gate `v0362:*`).
 
-| Token | Light | Dark | Dùng cho |
-|---|---|---|---|
-| `--td-color-pressed` | `rgb(0 0 0 / 12%)` | `rgb(255 255 255 / 14%)` | nút icon, tab, trang, card, scroll-top (lớp phủ `background-image`); v0.95.0: `a.td-card` / `a.td-card.td-card--surface` (cả card là một link) và nút thường của `td-selection-bar`; v0.49.0: lựa chọn của `td-choice-group` (chữ phụ / ghi chú lấy màu chữ đầy đủ khi nhấn: chữ muted trên 12 % đen chỉ 4.0:1) và nút − / + của stepper |
-| `--td-option-pressed-bg` | `var(--td-color-pressed)` | — | hàng option / menu / tree / bánh xe datetime |
-| `--td-btn-primary-pressed` | `#52525b` | `#a1a1aa` | primary (đen sáng thêm một bậc; dark tối thêm) |
-| `--td-btn-secondary-pressed` | `--td-gray-300` | `#45454b` | |
-| `--td-btn-{success,danger,info}-pressed` | `#14532d` / `#991b1b` / `#1e40af` | như light | chữ trắng ≥ 8:1 |
-| `--td-btn-warning-pressed` | `#cc6d05` | như light | chữ tối 4.86:1 (amber-700 chỉ 3.5) |
-| `--td-btn-ghost-pressed` | `var(--td-color-pressed)` | — | ghost (chữ = `--td-btn-ghost-hover-fg`) |
-| `--td-action-btn-standard-pressed-bg` | `var(--td-color-pressed)` | — | |
-| `--td-action-btn-warning-pressed-bg` / `-fg` | `#fef3c7` / `#92400e` | `rgb(245 158 11 / 26%)` / như fg thường | không nền amber nào giữ `#b45309` ≥ 4.7, nên icon đậm thêm một bậc |
-| `--td-action-btn-danger-pressed-bg` | `#fdd5d5` | `rgb(220 38 38 / 30%)` | |
-| `--td-selection-bar-danger-pressed-bg` | `#fdd5d5` | `rgb(220 38 38 / 30%)` | nút nguy hiểm `.td-selection-bar__action--danger` (v0.95.0; như action-button danger) |
-| `--td-form-summary-pressed-bg` | `var(--td-color-pressed)` | `rgb(0 0 0 / 40%)` (0.42.1) | link trong khung tóm tắt lỗi — dark làm **tối** nền tint: không lớp trắng nào giữ chữ lỗi ≥ 4.7 (14 % = 3.30), đen 40 % = 6.34 |
-| `--td-chip-remove-hover` (nhấn = hai lớp) | `var(--td-color-hover-strong)` | `rgb(255 255 255 / 13%)` (0.42.1, trước 16 %) | nút × của chip-input: chữ chip 4.88 khi nhấn (trước 4.22) |
-| `--td-dropzone-bg-pressed` | `#f4f4f5` (+ viền `--td-dropzone-border-active`; gray-100 chỉ 4.64 với dòng phụ) | `#2c2c30` | vùng dropzone |
-| `--td-toast-{success,error,warning,info}-pressed-bg` | `--td-btn-{success,danger,warning,info}-pressed` | như light | toast (chữ ≥ 4.7) |
-| `--td-lb-btn-pressed` / `--td-lb-disc-bg-pressed` | `rgb(255 255 255 / 24%)` / `rgb(64 64 70 / 94%)` | — | nút / đĩa lightbox |
+- `--td-color-pressed` (lớp phủ chung), `--td-btn-{primary,secondary,success,danger,info,warning,ghost}-pressed`: [tokens.md › Button](../../reference/tokens.md#button) và [Bóng đổ / màu chung](../../reference/tokens.md).
+- `--td-option-pressed-bg` (hàng option / menu / tree / bánh xe datetime): [tokens.md › Hàng option](../../reference/tokens.md), [menu](../../components/menu.md), [dropdown](../../components/dropdown.md), [tree](../../components/tree.md).
+- Nút thao tác `--td-action-btn-*-pressed-*`: [action-button.md](../../components/action-button.md); `--td-selection-bar-danger-pressed-bg`: [selection-bar.md](../../components/selection-bar.md).
+- `--td-form-summary-pressed-bg`: [form-validation.md](../../components/form-validation.md); `--td-chip-remove-hover`: [chip-input.md](../../components/chip-input.md); `--td-dropzone-bg-pressed`: [dropzone.md](../../components/dropzone.md).
+- `--td-toast-{success,error,warning,info}-pressed-bg`: [toast.md](../../components/toast.md); `--td-lb-btn-pressed` / `--td-lb-disc-bg-pressed`: [lightbox.md](../../components/lightbox.md).
+- Danh sách cho người dùng site: [guides/touch.md](../../guides/touch.md).
 
 Nút `--custom` / alias `-tint`: nền tối 16 % (`color-mix`), trình duyệt không có `color-mix()` giữ nền hover / nghỉ.
 
-## Ngoại lệ `active-exempt` đã duyệt (19)
+## Ngoại lệ `active-exempt` đã duyệt (20)
 
 `.td-field__control`, `.td-chip-input__box`, `.td-tree-select__control`, `.td-number__box`, 0.55.0: `.td-field__box` (hộp
 tiền tố / hậu tố của `td-input-field` — ô nhập: focus ring là phản hồi; nút trong `[slot]` là của site), 0.63.0:
@@ -58,7 +47,7 @@ tiền tố / hậu tố của `td-input-field` — ô nhập: focus ring là ph
 · `td-dropdown > .td-dropdown__native` (0.51.1: cùng luật với `td-dropdown:not(:defined) > select`), `.td-multiselect__native`, `td-chip-input > .td-chip-input__native`,
 `.td-tree-select__native` (select native, UA tự vẽ) · `.td-slider__input` (range native, thumb theo ngón) · 0.48.0: `.td-color__box` (ô nhập màu: focus ring là phản hồi), `.td-color-panel__hue` (range native sắc độ) ·
 `.td-table .td-table__row` (hàng không kích hoạt được) · `.td-lightbox__grab` (tay nắm sheet, sheet theo ngón) ·
-`.td-media-grid__item` + luật trả lại `[data-selected] … --mark` (opener / tick mang hình nhấn) · tay nắm
+`.td-media-grid__item` + luật trả lại `[data-selected] … --mark` (opener / tick mang hình nhấn) · 0.79.0: `.td-media-field__frame[data-state="filled"]` (cạnh hover của khung ảnh `td-media-field`: khung không phải control, nút mở `.td-media-field__open` mang hình nhấn) · tay nắm
 `.td-tree__toggle` của mục disabled (hàng mang hình nhấn). `hover-exempt`: **0**.
 
 Không miễn (review vòng 1, ISSUE-1): **vùng `.td-dropzone__zone`** (chạm = mở chọn file) có hình nhấn
