@@ -112,286 +112,22 @@ const deleted = await TdModal.confirm({
 });
 ```
 
-### 3a. Nội dung nhiều dòng (`message` là mảng hoặc Node, 0.59.0)
+<a id="3a-nội-dung-nhiều-dòng-message-là-mảng-hoặc-node-0590"></a>
+<a id="3b-xác-nhận-bằng-cách-gõ-typetoconfirm-0440"></a>
+<a id="3c-khoá-nút-cho-tới-khi-dữ-liệu-sẵn-sàng-setactiondisabled-0950"></a>
 
-`message` của `confirm` / `success` / `error` / `info` nhận thêm **mảng** (mỗi chuỗi là một đoạn `<p>`, luôn là **text**)
-hoặc một **Node** (Element / DocumentFragment do bạn dựng — gắn nguyên trạng). Danh sách: đưa một `<ul>` vào mảng.
+→ Chuyển sang [Modal: xác nhận nhiều dòng, gõ để xác nhận, khoá nút](../guides/modal-confirm-recipes.md).
 
-```js
-const ul = document.createElement('ul');
-for (const p of selected) {
-  const li = document.createElement('li');
-  li.textContent = p.name;            // dữ liệu → textContent, không bao giờ innerHTML
-  ul.appendChild(li);
-}
-await TdModal.confirm({
-  title: 'Xoá sản phẩm?',
-  message: [`${selected.length} sản phẩm sau sẽ bị xoá:`, ul, 'Không thể hoàn tác.'],
-  confirmVariant: 'danger',
-});
-```
+<a id="4-footer-tự-dựng-đóng-bằng-code"></a>
+<a id="5-khởi-tạo-nội-dung-sau-khi-modal-đã-hiện-onshow"></a>
+<a id="6-chồng-modal"></a>
+<a id="7-đóng-tất-cả-ví-dụ-khi-đăng-xuất--đổi-route"></a>
+<a id="8-chặn-đóng-khi-có-thay-đổi-chưa-lưu-beforeclose-0440"></a>
+<a id="9-bấm-nền-để-đóng-backdropcloses-0780"></a>
+<a id="10-nền-kính-mờ-surface-glass-0960"></a>
+<a id="11-mở-ui-ngoài-chồng-lên-modal-registerexternaloverlay-0960"></a>
 
-- Chuỗi (trong mảng hay đứng riêng) **không bao giờ** được hiểu là HTML: `'<b>x</b>'` hiện đúng chữ `<b>x</b>`.
-- Phần tử mảng: chuỗi / số → một `<p>`; Node → gắn nguyên; `null` / `undefined` → bỏ qua.
-- Node bị **di chuyển** vào hộp thoại (không clone): mỗi lần gọi tạo node mới. Nội dung chỉ để đọc — cần form thì dùng
-  `TdModal.show({ body })`. Node của bạn phải sạch CSP (không `style="…"`).
-- `message` là chuỗi → y hệt trước 0.59.0. `messageHtml` vẫn thắng `message` và giữ nguyên giao diện.
-- Toàn bộ khối được đọc làm mô tả của hộp thoại (`aria-describedby`); `typeToConfirm` vẫn chạy bình thường.
-
-### 3b. Xác nhận bằng cách gõ (`typeToConfirm`, 0.44.0)
-
-Cho thao tác **không hoàn tác được** (xoá vĩnh viễn, purge media…): người dùng phải gõ đúng một chuỗi thì nút xác nhận
-mới hoạt động.
-
-```js
-const ok = await TdModal.confirm({
-  title: 'Xoá vĩnh viễn 12 ảnh?',
-  message: 'Ảnh sẽ bị xoá khỏi máy chủ, không thể hoàn tác.',
-  confirmText: 'Xoá vĩnh viễn',
-  confirmVariant: 'danger',        // nên dùng danger — kit không tự đổi màu
-  typeToConfirm: 'XOA',
-  onConfirm: () => api.purge(ids), // async: nút bận, ô gõ chỉ đọc; reject / false → mở lại, giữ chữ đã gõ
-});
-```
-
-Hành vi:
-
-- Dưới nội dung có một ô `.td-field` với nhãn `Gõ XOA để xác nhận` (phrase in đậm, font mono). **Focus đầu** vào ô
-  này (không phải nút Hủy như `confirm` thường) — nút xác nhận đang khoá nên Enter nhầm không gây hại.
-- Nút xác nhận có `aria-disabled="true"` (vẫn focus được, trình đọc màn hình đọc "mờ") cho tới khi gõ khớp. Khớp →
-  vùng `role="status"` đọc **một lần** `Đã khớp, có thể xác nhận`. Gõ lệch lại → khoá lại.
-- Bấm nút / Enter khi **chưa khớp**: không đóng, ô nhận `aria-invalid="true"` + lỗi `Chưa khớp — hãy gõ đúng XOA`,
-  focus về ô. Gõ tiếp → lỗi biến mất. Enter khi đã khớp = bấm xác nhận.
-- Kết quả Promise, `onConfirm` (đồng bộ / async), `onCancel`, `role="alertdialog"` **không đổi**.
-
-**Luật so khớp** (áp dụng cho cả phrase lẫn chữ đã gõ): chuẩn hoá Unicode NFC (bộ gõ macOS / một số IME cho dạng
-tổ hợp NFD — cùng chữ vẫn khớp) → bỏ khoảng trắng hai đầu → mọi chuỗi khoảng trắng (kể cả NBSP khi dán) thành một dấu
-cách. **Phân biệt hoa thường** (`xoa` ≠ `XOA`) và **phân biệt dấu** (`XOA` ≠ `XÓA`) — như GitHub / Vercel / AWS.
-
-- Được **dán**, kéo thả, đọc chính tả (mục đích là xác nhận ý định, không phải bí mật — phrase hiện ngay trên màn hình).
-- Bộ gõ tiếng Việt / CJK: chữ đang gõ dở (composition) không được tính; Enter để chốt chữ của bộ gõ không xác nhận.
-- Ô tắt gợi ý / tự sửa / tự viết hoa (`autocomplete="off"`, `autocapitalize="none"`, `autocorrect="off"`,
-  `spellcheck="false"`), không có `maxlength`.
-- **Fail closed:** có truyền `typeToConfirm` nhưng sai — không phải chuỗi (kể cả `null` / `undefined` viết rõ), rỗng
-  hoặc chỉ khoảng trắng sau chuẩn hoá, hay dài hơn 100 ký tự (code point) — thì `confirm()` trả Promise **bị reject**
-  (`TypeError`, thông điệp cố định, không lặp lại giá trị của bạn), **không mở** hộp thoại nào và **không gọi**
-  `onConfirm`. Không cắt ngắn ngầm. Không truyền option → `confirm` thường như cũ.
-
-**Chọn phrase bền với bộ gõ Telex / VNI:** dùng chữ IN, ngắn, **không dấu**, tránh cặp `aa / ee / oo / dd / w` và
-`s / f / r / x / j` ngay sau nguyên âm (Telex biến chúng thành dấu). `XOA`, `XOA-VINH-VIEN`, mã đơn `DH10240` là an
-toàn; `XOÁ`, `DELETE` (Telex `ee` → `ê`) thì không.
-
-Chỉ có trên `confirm()` — dialog khác cần kiểu này thì tự dựng bằng `footer`.
-
-### 3c. Khoá nút cho tới khi dữ liệu sẵn sàng (`setActionDisabled`, 0.95.0)
-
-Nút "Xoá" chỉ mở khi bản xem trước (tải async) đã xong. `TdModal.setActionDisabled(id, index, disabled)` đổi trạng
-thái **gốc** của nút: trạng thái này giữ nguyên qua mọi vòng bận của action khác (khi "Xem trước" chạy, mọi nút khác
-tạm `disabled`; xong thì từng nút về trạng thái gốc **hiện tại** của nó, không về `disabled` lúc `show()`).
-
-```js
-const id = TdModal.show({
-  title: 'Xoá album',
-  body,
-  actions: [
-    { label: 'Hủy' },
-    { label: 'Xem trước', close: false, onClick: () => loadPreview() },  // Promise → bận
-    { label: 'Xoá', variant: 'danger', disabled: true, onClick: () => api.remove() },
-  ],
-});
-
-// … bản xem trước đã sẵn sàng:
-TdModal.setActionDisabled(id, 2, false);
-// … dữ liệu đổi, cần khoá lại:
-TdModal.setActionDisabled(id, 2, true);
-```
-
-- `index` là vị trí trong **mảng `actions` bạn truyền** (phần tử không phải object vẫn giữ chỗ, chỉ số bạn thấy trong
-  code luôn đúng).
-- Trả `true` khi đã ghi nhận; `false` (không throw) khi id không có / modal đã đóng / modal không có `actions` (footer
-  tự dựng, `confirm()` / `success()` / `error()` / `info()`) / `index` không phải số nguyên hoặc không ứng với nút nào.
-- Modal rảnh → áp ngay. Đang bận → nút khác áp khi vòng bận kết thúc; chính nút đang bận giữ trạng thái bận, nhả xong mới
-  nhận giá trị mới.
-- Nút đang giữ focus mà bị khoá → focus chuyển về khung dialog trước (không rơi ra ngoài modal, Tab vẫn trong modal).
-- **Không** gán `ctx.button.disabled` trong `onClick`: kit ghi đè nó khi một vòng bận kết thúc. Dùng API này.
-
-### 4. Footer tự dựng, đóng bằng code
-
-```js
-const saveBtn = document.createElement('button');
-saveBtn.type = 'button';
-saveBtn.className = 'td-btn td-btn--primary';
-saveBtn.textContent = 'Xong';
-
-const id = TdModal.show({
-  title: 'Tuỳ chọn',
-  body: document.querySelector('#options-template').content.cloneNode(true),
-  footer: [saveBtn],
-});
-saveBtn.addEventListener('click', () => TdModal.closeById(id));
-```
-
-### 5. Khởi tạo nội dung sau khi modal đã hiện (`onShow`)
-
-`onShow(root, payload)` chạy **một lần**, sau khi modal chuyển sang `data-state="open"` (khung hình thứ hai), lúc đó
-nội dung đã được bố trí nên đo kích thước / khởi tạo thư viện khác là chính xác.
-
-```js
-TdModal.show({
-  title: 'Bản đồ',
-  body: mapContainer,
-  size: '3xl',
-  onShow: (root, payload) => initMap(root.querySelector('.map'), payload.lat, payload.lng),
-  onShowPayload: { lat: 21.03, lng: 105.85 },
-});
-```
-
-### 6. Chồng modal
-
-Mở modal trong modal hoàn toàn hợp lệ. Modal dưới bị phủ (`[data-covered]`) và bị `inert` (dialog nào cũng nền đặc
-từ 0.20.0); modal trên cùng nhận bàn phím. Đóng modal trên thì focus về lại nút đã mở nó trong modal dưới.
-
-```js
-TdModal.show({
-  title: 'Danh sách',
-  body: listEl,
-  actions: [{
-    label: 'Xoá mục đã chọn',
-    variant: 'danger',
-    close: false,                         // bấm không đóng modal ngoài
-    onClick: async () => {
-      if (await TdModal.confirm({ message: 'Xoá các mục đã chọn?' })) removeSelected();
-    },
-  }],
-});
-```
-
-### 7. Đóng tất cả (ví dụ khi đăng xuất / đổi route)
-
-```js
-TdModal.closeAll();   // đóng từ trên xuống; mỗi modal chạy onClose đúng 1 lần; focus về opener dưới cùng
-```
-
-### 8. Chặn đóng khi có thay đổi chưa lưu (`beforeClose`, 0.44.0)
-
-`beforeClose({ reason, value })` chạy **trước** khi modal đóng theo yêu cầu của **người dùng**. Trả `false` (đồng bộ
-hoặc Promise resolve `false`) → modal ở lại; ném lỗi / reject → ở lại + `console.error` (an toàn cho dữ liệu); giá trị
-khác → đóng. Nối với [`trackFormDirty()`](form-validation.md#9-theo-dõi-thay-đổi-chưa-lưu-trackformdirty-0440) chỉ bằng
-một dòng:
-
-```js
-import { trackFormDirty } from '@dazzxq/td-components/form-validation';
-
-const form = document.createElement('form');           // bọc thân modal trong <form>
-form.innerHTML = '…';
-const tracker = trackFormDirty(form);
-
-const id = TdModal.show({
-  title: 'Sửa sản phẩm',
-  body: form,
-  beforeClose: () => tracker.confirmDiscard(),          // bẩn → hỏi "Bỏ thay đổi?"; sạch → đóng ngay
-  actions: [
-    { label: 'Hủy', value: false },
-    { label: 'Lưu', variant: 'primary', value: true, onClick: async () => {
-      const res = await save(new FormData(form));
-      if (!res.ok) return false;                        // lỗi → giữ mở, vẫn bẩn
-      tracker.markClean();                              // BẮT BUỘC trước khi trả về, nếu không sẽ bị hỏi
-    } },
-  ],
-});
-```
-
-Đường đóng nào chạy guard:
-
-| Đường đóng | `reason` | Chạy `beforeClose`? |
-|---|---|---|
-| Nút X | `'button'` | Có |
-| Escape (chỉ khi `escapeCloses`) | `'escape'` | Có |
-| Action có đóng (kể cả "Lưu") | `'action'` (`value` = value của action) | Có — nhớ `markClean()` sau khi lưu thành công |
-| `TdModal.requestClose(id, value?)` | `'request'` | Có (cho footer tự dựng) |
-| `TdModal.close()` / `closeById()` / `closeAll()` | — | **Không** — code là ý định của app (đăng xuất, đổi route không được treo) |
-| Bấm nền (chỉ khi `backdropCloses`, 0.78.0) | `'backdrop'` | Có — không bật thì bấm nền không bao giờ đóng (ADR 0006) |
-
-Trong lúc guard đang chờ (ví dụ hộp hỏi đang mở): bấm X / action / Escape / `requestClose` thêm đều dùng chung lần
-chờ đó (action không chạy), modal **không** hiện spinner. Modal bị đóng bằng code trong lúc chờ → kết quả guard bị bỏ
-qua. Hộp hỏi là một `TdModal` mở **trên** modal hiện tại: Escape bị lớp trên nuốt, đóng hộp hỏi thì focus về modal
-dưới. Hộp thoại Promise (`confirm` / `success` / `error` / `info`) không nhận `beforeClose`.
-
-Footer tự dựng muốn đi qua guard thì dùng `requestClose` thay cho `closeById`:
-
-```js
-cancelBtn.addEventListener('click', async () => {
-  if (await TdModal.requestClose(id)) console.log('đã đóng');
-});
-```
-
-### 9. Bấm nền để đóng (`backdropCloses`, 0.78.0)
-
-Mặc định bấm ra nền mờ **không** đóng modal ([vì sao](#vì-sao-không-đóng-khi-click-nền-hoặc-escape)). Với hộp thoại mà
-đóng không mất gì (đăng nhập, xem ảnh, thông tin), bật `backdropCloses` (thường đi kèm `escapeCloses`):
-
-```js
-TdModal.show({
-  title: 'Đăng nhập',
-  body: loginForm,
-  backdropCloses: true, // cú bấm bắt đầu VÀ kết thúc trên nền mới đóng; kéo bôi chữ từ trong dialog ra nền không đóng
-  escapeCloses: true,
-  beforeClose: ({ reason }) => reason !== 'backdrop' || !loginForm.dataset.submitting, // tuỳ chọn: chặn khi đang gửi
-});
-```
-
-Chỉ modal trên cùng phản ứng; khi action đang bận thì không đóng. Hộp thoại Promise (`confirm` / `success` / `error` / `info`) bỏ qua option này.
-
-### 10. Nền kính mờ (`surface: 'glass'`, 0.96.0)
-
-Mặc định dialog **đục** (luật [minimal surfaces](../customization/theming.md)). Trang nào muốn dialog kính mờ thì bật
-từng modal:
-
-```js
-TdModal.show({ title: 'Xem nhanh', body: previewNode, surface: 'glass' }); // nền 94 % + blur 12px
-```
-
-- Chỉ `'glass'` bật; bỏ trống / giá trị khác = đục. Hộp thoại Promise (`confirm` / `success` / `error` / `info`) luôn đục.
-- Chỉnh độ trong / độ mờ cho riêng modal bằng token `--td-modal-glass-bg` / `--td-modal-glass-blur` (mặc định = `--td-glass-bg-strong`
-  / `--td-glass-blur`, cùng popup nhỏ). Đừng hạ nền dưới khoảng 85 % — chữ trên ảnh nền động sẽ khó đọc (trách nhiệm site).
-- Tự về **đục, không blur** khi: trình duyệt không có `backdrop-filter`, người dùng bật giảm trong suốt
-  (`prefers-reduced-transparency`), `<html data-td-glass="off">`, tăng tương phản, forced colors.
-- Với `fullViewport` thì dialog phủ kín màn hình, không còn gì phía sau để mờ — không thấy khác biệt.
-
-### 11. Mở UI ngoài chồng lên modal (`registerExternalOverlay`, 0.96.0)
-
-Khi modal mở, mọi thứ khác trên trang bị `inert`, Tab bị giữ trong dialog và Escape bị modal "nuốt". UI **không phải của
-kit** mở chồng lên modal (ví dụ trình chọn ảnh `wp.media` của WordPress, dialog của thư viện khác) gắn thẳng vào
-`<body>` nên trước 0.96.0 bị khoá theo: hiện ra nhưng không bấm, không gõ được. Khai báo nó là **UI ngoài**:
-
-```js
-import { registerExternalOverlay } from '@dazzxq/td-components/external-overlay';
-
-const off = registerExternalOverlay('.my-lib-dialog, .my-lib-backdrop'); // selector | Element | (el) => boolean
-// off(); // gỡ đăng ký (gọi nhiều lần không sao)
-```
-
-Hoặc không cần JS: gắn `data-td-external-overlay` lên phần tử con trực tiếp của `<body>` khi mở nó. Công thức cho
-`wp.media`: [WordPress & PHP › wp.media trong modal](../guides/wordpress-php.md#wpmedia-mở-từ-trong-modal--drawer-096).
-
-Khi một UI ngoài **đang hiện** và **nằm trên** lớp chặn trên cùng (so `z-index` tính toán của con trực tiếp của `<body>`;
-bằng nhau thì phần tử đứng sau trong DOM thắng; con `z-index: auto` lấy `z-index` cao nhất trong các con trực tiếp của nó):
-
-| | Hành vi |
-|---|---|
-| `inert` | UI ngoài không bị gắn `inert` (kể cả khi chèn vào sau, hiện lại sau khi ẩn, đăng ký sau, gắn attribute sau). Phần còn lại của trang vẫn `inert`. |
-| Tab / Shift+Tab | Kit không can thiệp. |
-| Escape | Kit bỏ qua hoàn toàn (không đóng modal, không gọi `beforeClose`, không chặn sự kiện) — handler của UI ngoài nhận phím. |
-| Bấm nền | Không đóng modal / drawer (kể cả `backdropCloses: true`). |
-| UI ngoài đóng / ẩn | Nếu nó mang focus đi theo (focus rơi về `<body>` hoặc ra ngoài mọi lớp đang mở), focus quay về phần tử cuối cùng đã có focus trong dialog (không có thì chính dialog). Thư viện tự trả focus vào dialog (wp.media làm thế) thì kit không làm gì. |
-
-UI ngoài **ẩn** (`display: none`, `[hidden]`, `visibility: hidden` — wp.media giữ DOM khi đóng) hoặc **nằm dưới** modal thì
-coi như không có: vẫn `inert`, modal giữ bàn phím như cũ. Không đăng ký gì → hành vi y như 0.95.0. Áp cho mọi lớp chặn
-của kit (modal, [drawer](drawer.md), lightbox, loading), không cần option riêng.
-
-Giới hạn (cố ý): chỉ xét **con trực tiếp của `<body>`**. UI lồng sâu (ô chọn Select2, lịch Flatpickr bọc trong một khung)
-thì đăng ký **khung ngoài cùng** nằm thẳng dưới `<body>`. Đừng đăng ký selector rộng (`'div'`): mọi khối con của body khớp
-sẽ thoát `inert` khi modal mở.
+→ Chuyển sang [Modal: footer tự dựng, chồng modal, chặn đóng, nền kính, UI ngoài](../guides/modal-lifecycle-recipes.md).
 
 ## Property & method
 
@@ -408,7 +144,7 @@ sẽ thoát `inert` khi modal mở.
 | `TdModal.closeById(id)` | `void` | Đóng modal theo id (ở bất kỳ vị trí nào trong chồng). Id không tồn tại → không làm gì. |
 | `TdModal.closeAll()` | `void` | Đóng mọi modal, trên cùng trước. |
 | `TdModal.requestClose(id, value?)` | `Promise<boolean>` | 0.44.0: xin đóng **qua** `beforeClose` (reason `'request'`). `true` = đã đóng; `false` = guard từ chối, action đang bận hoặc id không tồn tại. `close` / `closeById` / `closeAll` **không** qua guard. |
-| `TdModal.setActionDisabled(id, index, disabled)` | `boolean` | 0.95.0: đổi trạng thái `disabled` **gốc** của nút `actions[index]` lúc modal đang mở; bền qua vòng bận của action khác. `false` = id không có / đã đóng / không có `actions` / `index` sai. Xem [3c](#3c-khoá-nút-cho-tới-khi-dữ-liệu-sẵn-sàng-setactiondisabled-0950). |
+| `TdModal.setActionDisabled(id, index, disabled)` | `boolean` | 0.95.0: đổi trạng thái `disabled` **gốc** của nút `actions[index]` lúc modal đang mở; bền qua vòng bận của action khác. `false` = id không có / đã đóng / không có `actions` / `index` sai. Xem [3c](../guides/modal-confirm-recipes.md#3c-khoá-nút-cho-tới-khi-dữ-liệu-sẵn-sàng-setactiondisabled-0950). |
 | `TdModal.labels` | `object` | Nhãn mặc định, sửa được: `{ close: 'Đóng', confirm: 'Xác nhận', cancel: 'Hủy', ok: 'OK', confirmTitle: 'Xác nhận', confirmMessage: 'Bạn có chắc chắn?', successTitle: 'Thành công', errorTitle: 'Lỗi', infoTitle: 'Thông tin', typeToConfirmLabel: 'Gõ {phrase} để xác nhận', typeToConfirmMismatch: 'Chưa khớp — hãy gõ đúng {phrase}', typeToConfirmMatched: 'Đã khớp, có thể xác nhận' }` (`*Title` / `confirmMessage` từ 0.16.0, ba khoá `typeToConfirm*` từ 0.44.0). |
 
 Không có `TdModal.loading()` — đã bỏ, dùng [`TdLoading`](loading.md).
@@ -455,7 +191,7 @@ window.addEventListener('beforeunload', (e) => {
 | `height` | `string` | `null` | Chiều cao tuỳ ý, cùng luật như `width`. |
 | `fullViewport` | `boolean` | `false` | Dialog phủ kín màn hình, không bo góc, không thành bottom sheet trên điện thoại. `width`/`height` bị bỏ qua. Body mặc định không padding và `overflow: hidden`. Từ 0.33.0 có **safe area** (tai thỏ / thanh home): header / footer **cộng thêm** `env(safe-area-inset-*)` vào padding gốc, body chỉ nhận inset hai bên (khi không đặt `bodyPadding`); xem ghi chú dưới bảng class. |
 | `closable` | `boolean` | `true` | Hiện nút X. `false` chỉ **ẩn nút X** — người dùng phải chọn một nút footer. |
-| `escapeCloses` | `boolean` | `false` | Cho phép phím Escape đóng modal (trừ khi đang có action bận). Chỉ bật cho hộp thoại mà đóng không mất dữ liệu (ví dụ bộ chọn ngày). Xem [Vì sao không đóng khi click nền / Escape](#vì-sao-không-đóng-khi-click-nền-hoặc-escape). |
+| `escapeCloses` | `boolean` | `false` | Cho phép phím Escape đóng modal (trừ khi đang có action bận). Chỉ bật cho hộp thoại mà đóng không mất dữ liệu (ví dụ bộ chọn ngày). Xem [Vì sao không đóng khi click nền / Escape](../concepts/modal-closing.md#vì-sao-không-đóng-khi-click-nền-hoặc-escape). |
 | `backdropCloses` | `boolean` | `false` | 0.78.0: bấm vào nền mờ đóng modal. Chỉ tính cú bấm **bắt đầu và kết thúc trên nền** (bôi chữ trong dialog rồi kéo ra nền không đóng), chỉ modal trên cùng, không đóng khi đang có action bận, đi qua `beforeClose` (`reason: 'backdrop'`). Không áp dụng cho hộp thoại Promise (`confirm` / `success` / `error` / `info`). Cùng luật với `escapeCloses`: chỉ bật cho hộp thoại mà đóng không mất dữ liệu. |
 | `showHeader` | `boolean` | `true` | `false` → ẩn header (cả nút X); `title` trở thành `aria-label` của dialog. |
 | `showFooter` | `boolean` | `true` | `false` → không render `footer`/`actions`. Footer cũng tự ẩn khi rỗng. |
@@ -467,9 +203,9 @@ window.addEventListener('beforeunload', (e) => {
 | `bodyPadding` | `string` | — | Padding của body (giá trị CSS `padding` hợp lệ, ví dụ `'0'`, `'2rem 1rem'`). Dùng chuỗi có đơn vị: số trần như `16` bị từ chối (chỉ `0` hợp lệ). |
 | `bodyOverflow` | `string` | — | `visible` \| `hidden` \| `auto` \| `scroll` \| `clip`. Giá trị khác → bỏ qua + `console.warn`. |
 | `themeRoot` | `Element` | — | 0.42.0: hiển thị theo theme của vùng `[data-td-theme]` chứa phần tử này ([theming › Theme theo vùng](../customization/theming.md#popup-mở-từ-trong-vùng), ADR 0020). Không truyền → theme của trang. |
-| `surface` | `'solid' \| 'glass'` | `'solid'` | 0.96.0: `'glass'` = dialog kính mờ (class `td-modal--glass`, token `--td-modal-glass-bg` / `--td-modal-glass-blur`). Giá trị khác = đục. Hộp thoại Promise bỏ qua. Xem [Nền kính mờ](#10-nền-kính-mờ-surface-glass-0960). |
+| `surface` | `'solid' \| 'glass'` | `'solid'` | 0.96.0: `'glass'` = dialog kính mờ (class `td-modal--glass`, token `--td-modal-glass-bg` / `--td-modal-glass-blur`). Giá trị khác = đục. Hộp thoại Promise bỏ qua. Xem [Nền kính mờ](../guides/modal-lifecycle-recipes.md#10-nền-kính-mờ-surface-glass-0960). |
 | `motion` | `'default' \| 'fade'` | `'default'` | 0.102.0: `'fade'` = modal này chỉ mờ dần khi mở / đóng (không phóng, không trượt sheet; class `td-modal--fade`), ở mọi bề rộng. Giá trị khác = chuyển động mặc định, kể cả `fullViewport`. Hộp thoại Promise bỏ qua. Xem "Chuyển động" trong [Tuỳ biến giao diện](#tuỳ-biến-giao-diện). |
-| `beforeClose` | `({ reason, value }) => boolean \| void \| PromiseLike<boolean \| void>` | — | 0.44.0: guard của các đường đóng do người dùng (X, Escape khi `escapeCloses`, bấm nền khi `backdropCloses`, action có đóng, `requestClose`). `false` / throw / reject → ở lại. Xem [Chặn đóng khi có thay đổi chưa lưu](#8-chặn-đóng-khi-có-thay-đổi-chưa-lưu-beforeclose-0440). |
+| `beforeClose` | `({ reason, value }) => boolean \| void \| PromiseLike<boolean \| void>` | — | 0.44.0: guard của các đường đóng do người dùng (X, Escape khi `escapeCloses`, bấm nền khi `backdropCloses`, action có đóng, `requestClose`). `false` / throw / reject → ở lại. Xem [Chặn đóng khi có thay đổi chưa lưu](../guides/modal-lifecycle-recipes.md#8-chặn-đóng-khi-có-thay-đổi-chưa-lưu-beforeclose-0440). |
 
 ### Action (nút footer)
 
@@ -498,21 +234,21 @@ Trong lúc bận, bấm lại nút đó hay nút khác đều bị bỏ qua, và
 
 Khi vòng bận kết thúc, mỗi nút về trạng thái `disabled` **gốc** của nó: lúc đầu là `disabled` của action, sau đó là giá
 trị bạn đặt bằng `TdModal.setActionDisabled()` (0.95.0). Vì vậy gán thẳng `ctx.button.disabled` không bền (bị ghi đè sau
-vòng bận) — xem [3c](#3c-khoá-nút-cho-tới-khi-dữ-liệu-sẵn-sàng-setactiondisabled-0950).
+vòng bận) — xem [3c](../guides/modal-confirm-recipes.md#3c-khoá-nút-cho-tới-khi-dữ-liệu-sẵn-sàng-setactiondisabled-0950).
 
 ### Tuỳ chọn `confirm()`
 
 | Tuỳ chọn | Kiểu | Mặc định | Mô tả |
 |---|---|---|---|
 | `title` | `string` | `TdModal.labels.confirmTitle` (`'Xác nhận'`) | Tiêu đề (text). |
-| `message` | `string \| Node \| Array<string \| Node>` | `TdModal.labels.confirmMessage` (`'Bạn có chắc chắn?'`) | Nội dung (text). 0.59.0: mảng (mỗi chuỗi một đoạn, text) hoặc Node — [3a](#3a-nội-dung-nhiều-dòng-message-là-mảng-hoặc-node-0590). |
+| `message` | `string \| Node \| Array<string \| Node>` | `TdModal.labels.confirmMessage` (`'Bạn có chắc chắn?'`) | Nội dung (text). 0.59.0: mảng (mỗi chuỗi một đoạn, text) hoặc Node — [3a](../guides/modal-confirm-recipes.md#3a-nội-dung-nhiều-dòng-message-là-mảng-hoặc-node-0590). |
 | `messageHtml` | `string` | — | Nội dung HTML **tin cậy** (chỉ markup của developer); thắng `message`. |
 | `confirmText` | `string` | `TdModal.labels.confirm` (`'Xác nhận'`) | Nhãn nút xác nhận. |
 | `cancelText` | `string` | `TdModal.labels.cancel` (`'Hủy'`) | Nhãn nút huỷ. |
 | `confirmVariant` | `'primary' \| 'danger' \| 'success' \| 'warning'` | `'primary'` | Màu nút xác nhận. Giá trị khác → `primary`. |
 | `onConfirm` | `() => any` | — | Gọi khi bấm xác nhận. Đồng bộ: trả `false` hoặc ném lỗi (ghi `console.error`) → giữ mở (**đổi hành vi 0.16.0**, trước đó resolve `true` và đóng); giá trị khác → `true` và đóng. Trả Promise → nút bận; resolve `false` hoặc reject → giữ mở; giá trị khác → `true` và đóng. |
 | `onCancel` | `() => void` | — | Gọi đúng một lần khi bị huỷ (nút Hủy, X, `closeAll`). Lỗi bị nuốt. |
-| `typeToConfirm` | `string` | — | 0.44.0: phải gõ đúng chuỗi này (≤ 100 ký tự) thì nút xác nhận mới hoạt động. Có truyền mà sai → Promise reject `TypeError`, không mở hộp thoại. Xem [Xác nhận bằng cách gõ](#3b-xác-nhận-bằng-cách-gõ-typetoconfirm-0440). |
+| `typeToConfirm` | `string` | — | 0.44.0: phải gõ đúng chuỗi này (≤ 100 ký tự) thì nút xác nhận mới hoạt động. Có truyền mà sai → Promise reject `TypeError`, không mở hộp thoại. Xem [Xác nhận bằng cách gõ](../guides/modal-confirm-recipes.md#3b-xác-nhận-bằng-cách-gõ-typetoconfirm-0440). |
 | `themeRoot` | `Element` | — | 0.42.0: như `themeRoot` của `show()` ([bảng option `show`](#tuỳ-chọn-show)). |
 | `initialFocus` | `'cancel' \| 'confirm'` | `'cancel'` | 0.98.0: nút nhận focus ban đầu. `'confirm'` cho thao tác lặp lại, không nguy hiểm (bấm Enter là xong). Giá trị khác → `'cancel'`. Có `typeToConfirm` thì ô gõ luôn thắng. |
 
@@ -733,7 +469,7 @@ trong `<template>` rồi truyền `template.content.cloneNode(true)` làm `body`
 - **UI ngoài mở chồng (0.96.0):** khi một UI ngoài đã khai báo (`registerExternalOverlay` / `data-td-external-overlay`)
   đang hiện trên modal, Tab và Escape thuộc về nó, nó không bị `inert`, bấm nền không đóng modal; nó đóng mà mang focus
   đi thì focus quay về dialog. Hai `aria-modal` cùng lúc là chuyện của thư viện ngoài — kit không gắn `aria-hidden` lên
-  UI ngoài hay lên dialog. Xem [Mở UI ngoài chồng lên modal](#11-mở-ui-ngoài-chồng-lên-modal-registerexternaloverlay-0960).
+  UI ngoài hay lên dialog. Xem [Mở UI ngoài chồng lên modal](../guides/modal-lifecycle-recipes.md#11-mở-ui-ngoài-chồng-lên-modal-registerexternaloverlay-0960).
 - **Nền:** mọi thứ bên dưới (trang, modal thấp hơn, lightbox) bị `inert` — không click, không focus, trình đọc màn hình
   bỏ qua. Dropdown, menu, tooltip, toast mở ra từ bên trong modal vẫn dùng được.
 - **Đóng:** focus trả về phần tử đã mở modal (nếu modal này đang ở trên cùng), **trước** khi `onClose` chạy. Nếu phần tử
@@ -744,14 +480,9 @@ trong `<template>` rồi truyền `template.content.cloneNode(true)` làm `body`
 - Trên thiết bị cảm ứng (`pointer: coarse`) nút X có vùng chạm tối thiểu `--td-touch-min`.
 - Forced colors (Windows High Contrast): viền header/footer, nút X, icon dùng màu hệ thống.
 
-### Vì sao không đóng khi click nền hoặc Escape
+<a id="vì-sao-không-đóng-khi-click-nền-hoặc-escape"></a>
 
-Đây là lựa chọn có chủ đích ([ADR 0006](../internal/decisions/0006-modal-no-backdrop-close.md)): modal thường chứa form
-đang nhập dở, và một cú click nhầm ra ngoài hay một lần bấm Escape sẽ làm mất dữ liệu. Vì vậy modal chỉ đóng qua nút X,
-nút footer, hoặc `close` / `closeById` / `closeAll`. `escapeCloses` là ngoại lệ cho những hộp thoại mà đóng không mất gì
-(bộ chọn ngày giờ dùng nó). Từ 0.78.0, `backdropCloses: true` là ngoại lệ tương tự cho click nền (ví dụ hộp đăng nhập,
-hộp xem ảnh); không bật thì click nền **không bao giờ** đóng modal, kể cả khi bật `escapeCloses`. Ngược lại,
-[lightbox](lightbox.md) đóng khi click nền vì nó chỉ là trình xem ảnh.
+→ Chuyển sang [Modal: vì sao không đóng khi click nền hoặc Escape](../concepts/modal-closing.md).
 
 ## Bảo mật
 
@@ -815,7 +546,7 @@ Chuẩn chung: [Cảm ứng](../guides/touch.md).
 - [Loading](loading.md) (`--td-z-loading` 480) phủ lên trên modal; [toast](toast.md) (500) và [tooltip](tooltip.md)
   (510) hiện trên cả hai.
 - **UI ngoài (wp.media, dialog thư viện khác) mở từ trong modal không bấm được** → chưa khai báo nó là UI ngoài
-  ([mục 11](#11-mở-ui-ngoài-chồng-lên-modal-registerexternaloverlay-0960)), hoặc nó nằm lồng sâu (đăng ký khung ngoài cùng
+  ([mục 11](../guides/modal-lifecycle-recipes.md#11-mở-ui-ngoài-chồng-lên-modal-registerexternaloverlay-0960)), hoặc nó nằm lồng sâu (đăng ký khung ngoài cùng
   dưới `<body>`), hoặc `z-index` của nó thấp hơn modal (nâng `z-index` của nó).
 - **Khi wp.media mở trên modal, nền tối chồng hai lớp** (scrim của td + nền của wp.media) — cố ý, kit không đụng giao
   diện UI ngoài.

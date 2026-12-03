@@ -143,268 +143,19 @@ hàm `() => items` để mỗi lần mở đọc lại model.
   ở mục đang chọn) — ngữ nghĩa chọn một, không phải hộp.
 - Item có `checked` (boolean) mà không có `type` → được coi là `radio` (tương thích dwp).
 
-### 5. Registry tuỳ chọn: lõi định nghĩa, module/site thêm mục (0.14.0)
+<a id="5-registry-tuỳ-chọn-lõi-định-nghĩa-modulesite-thêm-mục-0140"></a>
+<a id="6-ngữ-cảnh-ctx"></a>
+<a id="7"></a>
 
-Đây là cơ chế "lõi nhỏ + hook" của menu: một module định nghĩa menu **theo tên**, module khác (plugin, site) chèn
-thêm mục mà không phải sửa code của module gốc.
+→ Chuyển sang [Menu: registry tuỳ chọn và ngữ cảnh ctx](../guides/menu-registry-and-context.md).
 
-```js
-// Module bài viết (lõi)
-TdMenu.define('post-actions', (ctx) => [
-  { label: 'Sửa', onSelect: (c) => editPost(c.postId) },                 // order mặc định 0
-  { label: 'Chia sẻ', onSelect: (c) => sharePost(c.postId) },             // order 10
-  { label: 'Xoá', danger: true, order: 2000,                              // luôn cuối
-    when: (c) => c.canDelete === '1', onSelect: (c) => deletePost(c.postId) },
-]);
+<a id="7-mục-tuỳ-biến--type-custom-0530"></a>
+<a id="chỉ-nhận-element-không-nhận-chuỗi-html"></a>
+<a id="công-thức-chuyển-theme-trong-menu-tài-khoản"></a>
+<a id="menu-panel-ngữ-nghĩa-và-bàn-phím"></a>
+<a id="8-menu-con--items-01180"></a>
 
-// Plugin thống kê (file khác, có thể chạy TRƯỚC hoặc SAU define)
-const unregister = TdMenu.register('post-actions', [
-  { label: 'Xem thống kê', icon: 'info', onSelect: (c) => openStats(c.postId) },
-], { group: 'stats', order: 500 });
-
-TdMenu.has('post-actions'); // true
-```
-
-Mở menu theo tên:
-
-```js
-TdMenu.open(anchor, 'post-actions', { ctx: { postId: 7, canDelete: '1' } });
-TdMenu.bind(trigger, 'post-actions', { ctx: { postId: 7 } });
-```
-
-Hoặc **khai báo trong HTML** (hợp với trang render server-side như dwp/135) và gọi `bindAll()` **một lần**:
-
-```html
-<button type="button" class="td-menu-btn" aria-label="Thao tác"
-        data-td-menu="post-actions" data-td-menu-post-id="7" data-td-menu-can-delete="1">···</button>
-```
-
-```js
-const unbindAll = TdMenu.bindAll();          // root mặc định = document
-// hoặc giới hạn trong một vùng: TdMenu.bindAll(document.querySelector('#feed'))
-```
-
-Quy tắc sắp xếp và nhóm:
-
-| Quy tắc | Chi tiết |
-|---|---|
-| `order` của mục base (`define`) | mặc định `vị trí × 10` (0, 10, 20…) nếu item không tự khai `order` |
-| `order` của mục `register` | `item.order` → `opts.order` → mặc định `1000` (nối cuối) |
-| Bằng `order` | giữ thứ tự khai báo/đăng ký |
-| `group` (tuỳ chọn của `register`) | đổi nhóm giữa hai mục liền nhau → tự chèn separator. Mục base và mục đăng ký không có `group` chung một nhóm mặc định |
-| `when(ctx)` | trả `false` → ẩn mục. `when` throw → ẩn mục + `console.warn`. Áp dụng cho **mọi** danh sách, kể cả mảng thường |
-| Separator | tự gộp: không có separator ở đầu, cuối, hay hai cái liền nhau |
-| `define` lần hai cùng tên | **thay** danh sách base (các mục `register` vẫn giữ) |
-| Tên chưa có gì | `open()` → `console.warn` + trả `null` (menu đang mở, nếu có, vẫn mở) |
-| Mọi mục bị ẩn | `open()` trả `null` |
-
-Mảng truyền vào `define`/`register` được **sao chép** tại thời điểm gọi; sửa mảng gốc sau đó không ảnh hưởng.
-`undefine()` / `unregister()` chỉ gỡ đúng phần đóng góp của chính nó (một `undefine` cũ không gỡ được định nghĩa mới
-hơn).
-
-### 6. Ngữ cảnh `ctx`
-
-`ctx` được dựng mỗi lần mở và truyền cho builder `(ctx) => items`, `when(ctx)` và `onSelect(ctx)`:
-
-```text
-ctx = {
-  ...opts.ctx,                      // dữ liệu bạn truyền qua open()/bind()
-  ...data-td-menu-* của anchor,     // camelCase, luôn là CHUỖI
-  anchor,                           // phần tử anchor
-  name,                             // tên menu đã đăng ký ('' nếu là danh sách thường)
-}
-onSelect nhận thêm: item (object item gốc của bạn), checked (boolean)
-```
-
-- `data-td-menu-post-id="7"` → `ctx.postId === '7'` (chuỗi; tự `Number()` nếu cần). `data-td-menu` (không hậu tố)
-  là tên menu, không vào `ctx`.
-- Thứ tự ghi đè: `data-td-menu-*` thắng `opts.ctx` khi trùng khoá.
-- Các khoá dành riêng bị bỏ qua nếu bạn truyền: `__proto__`, `constructor`, `prototype`, `anchor`, `name`, `item`,
-  `checked`.
-
-### 7. Mục tuỳ biến — `type: 'custom'` (0.53.0)
-
-Menu chứa được **nội dung bất kỳ** do bạn dựng: thanh chọn [`td-choice-group variant="segmented"`](choice-group.md),
-[`td-tabs`](tabs.md), một công tắc, một form nhỏ, khối thông tin (avatar + email)… Kit không có item cứng kiểu
-`segmented` / `theme`: bạn trả về một **Element**, kit đặt nó vào một hàng của menu.
-
-```js
-{
-  type: 'custom',                       // bắt buộc
-  render(ctx) { return element; },      // bắt buộc: Element MỚI, chưa gắn vào trang — hoặc null (không có hàng)
-  label: 'Giao diện',                   // tuỳ chọn: caption hiển thị (TEXT) + tên của hàng (role="group")
-  id: 'theme',                          // tuỳ chọn: data-item="theme" trên hàng
-  order: 500, when: (ctx) => true,      // như mọi item (registry / ẩn hiện)
-}
-```
-
-`render(ctx)` được gọi **mỗi lần mở** (giống danh sách dạng hàm: luôn đọc trạng thái hiện tại), với:
-
-```text
-ctx = {
-  ...opts.ctx, ...data-td-menu-*,   // như ctx của menu (mục 6)
-  anchor, name,
-  item,                             // object item của bạn (không bị sửa)
-  close(),                          // đóng menu (lý do 'select', focus về trigger); gọi sau khi đã đóng: không làm gì
-  signal,                           // AbortSignal — abort khi menu đóng (mọi lý do): gắn listener với { signal }
-}
-```
-
-`close` / `signal` thắng khoá trùng tên trong `opts.ctx`; `onSelect` / `when` của các mục khác không thấy chúng.
-
-- **Bấm / nhập trong nội dung không đóng menu.** Muốn đóng sau khi chọn → gọi `ctx.close()`.
-- **Dọn dẹp:** listener gắn với `{ signal: ctx.signal }` tự gỡ khi menu đóng; `signal` abort khi element **còn** trong
-  DOM, trước `onClose`.
-- `onSelect`, `href`, `icon`, `hint`, `danger`, `disabled`, `checked` trên item custom bị bỏ qua — nội dung tự lo.
-
-#### Chỉ nhận Element (không nhận chuỗi HTML)
-
-| `render` trả / làm | Kết quả |
-|---|---|
-| `Element` chưa gắn vào trang | Được đặt vào hàng **nguyên trạng** (không clone, không thêm attribute / class / style) |
-| `null` / `undefined` | Không có hàng, không cảnh báo (như `when` → `false`) |
-| Chuỗi (kể cả HTML) | Bỏ hàng + `console.warn` "…strings are not rendered (no HTML)" — **không bao giờ** thành DOM |
-| Số, `DocumentFragment`, Text node, Promise… | Bỏ hàng + `console.warn` "…must return an Element" |
-| Element **đang gắn** trong trang | Bỏ hàng + `console.warn` "…must return a detached Element" (đặt vào menu sẽ giật nó khỏi trang) |
-| Ném lỗi | Bỏ hàng + `console.warn` "…render() threw — row omitted" (chuỗi cố định, không ghi lỗi) |
-
-Mọi trường hợp bỏ hàng: `ctx.signal` của hàng đó abort ngay. Không còn hàng nào → `open()` trả `null`.
-
-Markup viết sẵn → dùng `<template>` rồi **clone** (không `innerHTML` từ chuỗi):
-
-```html
-<template id="tpl-quick-note">
-  <form class="quick-note"><td-input-field label="Ghi chú" name="note"></td-input-field>
-    <td-button type="submit" variant="primary" size="sm">Lưu</td-button></form>
-</template>
-```
-
-```js
-{ type: 'custom', label: 'Ghi chú nhanh', render: ({ close, signal }) => {
-  const form = document.importNode(document.getElementById('tpl-quick-note').content, true).firstElementChild;
-  form.addEventListener('submit', (e) => { e.preventDefault(); saveNote(new FormData(form)); close(); }, { signal });
-  return form;
-} }
-```
-
-#### Công thức: chuyển theme trong menu tài khoản
-
-Ghép mục custom với [segmented](choice-group.md#công-thức-chuyển-theme-tự-động--sáng--tối) và API theme của kit
-(`data-td-theme` trên `<html>` + cookie, [Theming › Light / dark / auto](../customization/theming.md#light--dark--auto)).
-Kit không có code theme riêng.
-
-```js
-import { TdMenu } from '@dazzxq/td-components/menu';
-import '@dazzxq/td-components/choice-group';
-
-const THEMES = [
-  { value: 'auto', label: 'Tự động', icon: 'monitor' },
-  { value: 'light', label: 'Sáng', icon: 'sun' },
-  { value: 'dark', label: 'Tối', icon: 'moon' },
-];
-const currentTheme = () => {
-  const v = document.documentElement.getAttribute('data-td-theme');
-  return THEMES.some((t) => t.value === v) ? v : 'auto';
-};
-
-TdMenu.bind(profileCard, () => [
-  { label: 'Hồ sơ', href: '/profile' },
-  { separator: true },
-  {
-    type: 'custom', id: 'theme', label: 'Giao diện',
-    render: ({ signal }) => {
-      const g = document.createElement('td-choice-group');
-      g.setAttribute('variant', 'segmented');
-      g.setAttribute('size', 'sm');
-      g.setAttribute('stretch', '');              // 0.53.1: thanh lấp hàng (bố cục một-cho-cả-thanh ở chỗ hẹp)
-      g.setAttribute('value', currentTheme());
-      g.options = THEMES;                         // không đặt aria-label: hàng đã mang tên "Giao diện"
-      g.addEventListener('change', (e) => {
-        const v = e.detail.value;                 // 'auto' | 'light' | 'dark'
-        // đặt data-td-theme + cookie td_theme: xem theming.md#không-chớp-trắng-no-fouc
-      }, { signal });                             // tự gỡ khi menu đóng
-      return g;
-    },
-  },
-  { separator: true },
-  { label: 'Đăng xuất', icon: 'log-out', danger: true, onSelect: logout },
-], { label: 'Tài khoản' });
-```
-
-- Đổi theme **không** đóng menu (người dùng thấy ngay kết quả); muốn đóng → `ctx.close()` trong `change`.
-- Lần vẽ đầu đúng theme nhờ PHP in `data-td-theme` từ cookie đã whitelist + `theme-boot.js` (công thức ở
-  [choice-group](choice-group.md#công-thức-chuyển-theme-tự-động--sáng--tối)); menu chỉ đổi attribute + cookie.
-- `label` của item **hoặc** tên của widget, không cả hai (tránh trình đọc màn hình đọc "Giao diện" hai lần).
-
-#### Menu panel: ngữ nghĩa và bàn phím
-
-Một menu có hàng custom **không còn là `role="menu"` thuần** (ARIA không cho radio / ô nhập nằm trong menu). Kit chuyển
-popup thành **menu panel** ([ADR 0026](../internal/decisions/0026-menu-panel-custom-rows.md)): hộp thoại không modal
-(`role="dialog"`, tên = trigger / `label`), các mục thường nằm trong khúc `role="menu"` (giữ nguyên vai trò, `aria-checked`,
-type-ahead), hàng custom là nhóm có tên. Trình đọc màn hình: "Tài khoản, hộp thoại" → "Hồ sơ, mục menu" → "Giao diện,
-nhóm, Sáng, nút radio, đã chọn". Menu **không** có hàng custom giữ đúng markup và hành vi cũ.
-
-| Phím | Trên mục thường | Trong nội dung custom |
-|---|---|---|
-| `↑` / `↓` | Hàng trước / sau (vòng lại). Hàng custom = **một điểm dừng**: vào ở control đầu (↓) / cuối (↑); nhóm radio vào ở radio đang chọn; hàng không có gì focus được (khối tĩnh) bị bỏ qua | Rời hàng — **trừ** control tự dùng ↑ ↓: ô chữ, `number`, `range`, `select`, `textarea`, `contenteditable`, `role` slider / spinbutton / listbox / combobox / textbox / tree / treegrid / grid, và mọi thứ trong `[data-td-menu-keys="content"]` |
-| `←` `→` `Home` `End` `Enter` `Space`, gõ chữ | Như menu thường (Home / End, kích hoạt, type-ahead — bỏ qua hàng custom) | Của nội dung (segmented ← → đổi chọn ngay; td-tabs ← → Home End) |
-| `Tab` / `Shift+Tab` | Điểm dừng kế / trước: **mỗi mục thường** + **mọi** control của hàng custom, theo thứ tự; qua mép → đóng, focus đi tiếp từ trigger (như menu thường) | như cột bên |
-| `Escape` | Đóng, focus trigger | **Luôn đóng** (kể cả trong ô nhập), focus trigger. Popup con đang mở (dropdown) → Escape đầu đóng popup con |
-
-- Bấm chuột / chạm vào control trong hàng: focus theo control đó ở mọi trình duyệt (Safari không tự focus radio / nút
-  khi bấm — kit bù). Bấm vào caption / chữ tĩnh → focus panel (↓ đi tiếp được).
-- Popup mở từ nội dung (`td-dropdown`, color picker…) được coi là bên trong panel: bấm trong danh sách của nó không đóng
-  panel; panel đóng thì popup con đóng trước. Mở **`TdMenu` khác** từ nội dung sẽ đóng panel (một menu một lúc).
-- Nội dung lớn lên / co lại (td-tabs đổi nội dung) → panel tự đặt lại vị trí.
-
-### 8. Menu con — `items` (0.118.0)
-
-Thêm `items` vào một mục → mục đó thành **mục cha**: có mũi tên `›` ở cuối và mở một menu con. Menu con thuộc **cùng
-phiên** với menu gốc (vẫn "một menu một lúc"), không phải một `TdMenu.open()` thứ hai
-([ADR 0046](../internal/decisions/0046-menu-submenu.md)).
-
-```js
-TdMenu.bind(button, (ctx) => [
-  { label: 'Sửa', icon: 'pencil', onSelect: edit },
-  { label: 'Chuyển sang', icon: 'folder', items: albums.map((a) => ({
-    label: a.title, onSelect: () => moveTo(a.id), when: () => a.id !== ctx.albumId,
-  })) },
-  { separator: true },
-  { label: 'Xoá', danger: true, onSelect: remove },
-], { ctx: { albumId } });
-```
-
-**Chỉ một cấp.** Apple Human Interface Guidelines ([Menus](https://developer.apple.com/design/human-interface-guidelines/menus),
-[Context menus](https://developer.apple.com/design/human-interface-guidelines/context-menus)) và hướng dẫn UX của Windows
-([Menus](https://learn.microsoft.com/en-us/windows/win32/uxguide/cmd-menus)) đều khuyên giữ menu con ở một cấp: menu lồng
-sâu khó với tới bằng chuột, khó dò và khó nhớ. `items` bên trong một mục con bị bỏ qua (cảnh báo một lần, mục vẫn là mục
-thường). Cần nhiều cấp hơn (cây thư mục, danh mục nhiều tầng) → mở một hộp thoại chọn ([`TdModal`](modal.md) kèm cây
-hoặc danh sách có tìm kiếm) thay vì menu.
-
-| Quy tắc | Chi tiết |
-|---|---|
-| Mục cha | Chỉ mở menu con: `onSelect` / `onClick` / `href` / `newTab` / `download` / `type: 'checkbox' \| 'radio'` / `checked` bị bỏ qua (**một** cảnh báo). Vẫn có `icon`, `hint`, `danger`, `disabled`, `id`, `when`, `order` |
-| Mục con | Như mục gốc: `onSelect`, `href` (cùng chính sách URL), `download`, checkbox, radio (nhóm radio chỉ tính trong menu con), `disabled`, `hint`, `danger`, `when(ctx)` với cùng `ctx`. `type: 'custom'` trong menu con bị bỏ (cảnh báo) |
-| Menu con rỗng | Mọi mục con bị ẩn / không hợp lệ → **mục cha bị bỏ**, separator quanh nó tự gộp |
-| `type: 'custom'` + `items` | Vẫn là hàng custom, `items` bị bỏ (cảnh báo) |
-| Registry | Mục `define` / `register` làm mục cha được |
-| Chọn mục con | Như chọn mục gốc: đóng **cả cây** (`onClose('select')`), focus trigger, rồi gọi `onSelect(ctx)` — `ctx` giống hệt mục gốc (không có trường `parent`). Checkbox con: bật / tắt tại chỗ, cây vẫn mở |
-| Menu không có `items` | Markup, id, focus, listener giữ nguyên như 0.117.0 |
-
-**Hai kiểu hiển thị**, chọn lúc mở menu con:
-
-- **Flyout** (chuột / trackpad, màn ≥ 480px): menu con nằm sát cạnh menu gốc, phía cuối dòng (bên phải ở LTR) nếu vừa,
-  không thì phía đầu dòng, không bên nào vừa thì bên rộng hơn và kẹp vào viewport (lề 8px, có thể đè menu gốc). Mục con
-  đầu tiên thẳng hàng với mục cha; sát đáy màn thì đẩy lên. Cao tối đa `min(448px, viewport − 16px)`, dài hơn thì cuộn.
-  Rê chuột lên mục cha **dừng ~120ms** thì mở (lướt qua thì không). Đi chéo từ mục cha sang menu con qua các mục khác
-  không làm đóng nhờ **tam giác an toàn** (ân hạn 300ms). Rê sang mục khác thẳng → menu con đóng; rê ra khoảng trống →
-  menu con vẫn mở. Bấm mục cha → mở ngay và focus mục con đầu. Mục cha đang mở giữ nền đậm (`aria-expanded="true"`).
-- **Drill-down** (màn < 480px, hoặc thiết bị cảm ứng không có con trỏ mịn — kể cả iPad ngang): menu con **thay** menu gốc
-  tại chỗ (cùng vị trí, cùng bề rộng, cao tối đa như menu gốc và không đè trigger), hàng đầu là `‹ {nhãn mục cha}` để quay
-  lại (tên truy cập "Quay lại: {nhãn}", tiền tố từ `TdMenu.labels.back`). Không có logic hover.
-
-Kiểu hiển thị không đổi khi đổi cỡ cửa sổ lúc menu con đang mở (đóng mở lại để đổi). Menu con đi theo menu gốc khi cuộn /
-đổi cỡ; mục cha bị cuộn khuất trong menu gốc → chỉ menu con đóng.
+→ Chuyển sang [Menu: mục tuỳ biến và menu con](../guides/menu-custom-items-and-submenus.md).
 
 ## Property & method
 
@@ -435,7 +186,7 @@ Named export phụ: `safeMenuHref(href, page = location)` → chuỗi href an to
 | `label` | `string` | — | Có → menu dùng `aria-label`; không có → `aria-labelledby` trỏ tới id của anchor (kit tự gán id `td-menu-trigger-{n}` nếu anchor chưa có) |
 | `focus` | `'first' \| 'last'` | `'first'` | Mục được focus khi mở (bỏ qua mục disabled; nếu tất cả disabled thì vẫn focus mục đầu/cuối) |
 | `onClose` | `(reason) => void` | — | Gọi sau khi đóng. `reason`: `'select'`, `'escape'`, `'tab'`, `'outside'`, `'hidden'`, `'api'`, `'covered'` (modal / lightbox mới phủ lên, xem [Lưu ý](#lưu-ý--lỗi-thường-gặp)). Lỗi trong hàm được log, không ném ra |
-| `ctx` | `object` | — | Dữ liệu ngữ cảnh (xem [ctx](#6-ngữ-cảnh-ctx)) |
+| `ctx` | `object` | — | Dữ liệu ngữ cảnh (xem [ctx](../guides/menu-registry-and-context.md#6-ngữ-cảnh-ctx)) |
 | `isAllowedUrl` | `(url) => boolean` | — | Chính sách URL riêng cho `href` của menu này: **thay** bộ lọc mặc định `safeMenuHref` (bạn chịu trách nhiệm). `false` / ném lỗi → mục disabled. `javascript:` luôn bị chặn. Xem [Mục tải xuống](#mục-tải-xuống-download) |
 | `themeRoot` | `Element` | — | 0.42.0: hiển thị theo theme của vùng `[data-td-theme]` chứa phần tử này ([theming › Theme theo vùng](../customization/theming.md#popup-mở-từ-trong-vùng), ADR 0020). Không truyền → theme của trang. |
 
@@ -458,14 +209,14 @@ dùng `bind()`.
 | `hint` | `string` | Dòng phụ dưới label (phím tắt, mô tả), là text; trở thành `aria-describedby` |
 | `danger` | `boolean` | Kiểu nguy hiểm (màu `--td-menu-danger-fg`) |
 | `disabled` | `boolean` | `aria-disabled="true"`: vẫn focus được bằng phím (theo APG) nhưng không kích hoạt được |
-| `type` | `'item' \| 'checkbox' \| 'radio' \| 'custom'` | Mặc định `'item'`. `'custom'` (0.53.0): hàng nội dung tuỳ biến — xem [mục 7](#7-mục-tuỳ-biến--type-custom-0530); giá trị lạ khác (vd. `'segmented'`) = `'item'` |
+| `type` | `'item' \| 'checkbox' \| 'radio' \| 'custom'` | Mặc định `'item'`. `'custom'` (0.53.0): hàng nội dung tuỳ biến — xem [mục 7](../guides/menu-custom-items-and-submenus.md#7-mục-tuỳ-biến--type-custom-0530); giá trị lạ khác (vd. `'segmented'`) = `'item'` |
 | `render` | `(ctx) => Element \| null` | Chỉ với `type: 'custom'` (bắt buộc): dựng nội dung của hàng, gọi mỗi lần mở |
 | `checked` | `boolean` | Trạng thái của checkbox/radio lúc mở |
 | `group` | `string` | Khoá nhóm radio (mặc định `''`) |
 | `id` | `string` | Xuất ra `data-item="{id}"` trên phần tử mục (để test/style) |
 | `order` | `number` | Chỉ dùng trong registry (menu đặt tên) |
 | `when` | `(ctx) => boolean` | Ẩn mục khi trả `false` |
-| `items` | `item[]` | 0.118.0: mục cha mở menu con với các mục này (một cấp; xem [mục 8](#8-menu-con--items-01180)). Chỉ nhận mảng |
+| `items` | `item[]` | 0.118.0: mục cha mở menu con với các mục này (một cấp; xem [mục 8](../guides/menu-custom-items-and-submenus.md#8-menu-con--items-01180)). Chỉ nhận mảng |
 | `{ separator: true }` | — | Đường kẻ phân cách |
 
 `href` chỉ có tác dụng với `type: 'item'`. Mục link vẫn gọi `onSelect` (sau khi trình duyệt bắt đầu điều hướng, với
@@ -674,7 +425,7 @@ Menu con (0.118.0). `←` / `→` theo chiều chữ (ở RTL đảo lại):
 
 - Rê chuột mở menu con **không** đổi focus; bàn phím vẫn ở mục đang focus.
 - Trong `TdModal`: menu con không bị `inert`, `Escape` đóng từng cấp trước khi tới modal; focus không bao giờ rơi về `<body>`.
-- Menu panel (có hàng `type: 'custom'`, 0.53.0): bảng phím riêng ở [mục 7](#menu-panel-ngữ-nghĩa-và-bàn-phím) — Tab đi qua
+- Menu panel (có hàng `type: 'custom'`, 0.53.0): bảng phím riêng ở [mục 7](../guides/menu-custom-items-and-submenus.md#menu-panel-ngữ-nghĩa-và-bàn-phím) — Tab đi qua
   các điểm dừng thay vì đóng ngay, phím trong nội dung thuộc về nội dung.
 - Focus thật di chuyển giữa các mục (roving focus, `tabindex="-1"`).
 - Chọn một mục thường/radio: đóng menu, **focus trigger trước** rồi mới gọi `onSelect` — nên nếu `onSelect` mở một

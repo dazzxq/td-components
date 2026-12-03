@@ -60,7 +60,7 @@ tags.addEventListener('change', (e) => {
   `label` thiếu/rỗng → dùng `value` làm chữ hiển thị. `description` (tuỳ chọn) hiện thành dòng phụ trong gợi ý.
   `swatch` (0.82.0, tuỳ chọn): một màu CSS → chấm tròn 12px trước nhãn ở dòng gợi ý (kể cả dòng multi-select có ô tick)
   và ở chip đã chọn; chip lấy `swatch` từ chính object mục (mục chỉ có `value` dạng chuỗi thì không có chấm, trừ
-  [multi-select](#11-chọn-nhiều-từ-danh-sách--multi-select-0280) nơi mục được khớp lại với option). Cổng màu **giống**
+  [multi-select](../guides/chip-input-multiselect.md#11-chọn-nhiều-từ-danh-sách--multi-select-0280) nơi mục được khớp lại với option). Cổng màu **giống**
   [`td-choice-group`](choice-group.md) (`safeColor`: hex, `rgb()` / `hsl()`, tên màu, ≤ 64 ký tự); sai → không chấm. Màu chỉ
   vào `fill` của SVG, không `style`. Chấm là trang trí (`aria-hidden`): **nhãn phải nói tên màu**.
 
@@ -142,81 +142,9 @@ Khi focus đi vào ô từ bên ngoài (không tính khi quay lại từ một c
 chạy khi disabled hoặc đã đủ `max-items`. Với `search`, hãy xử lý `query === ''` (ví dụ trả "hay dùng gần đây"). Kết quả rỗng với chuỗi rỗng →
 không mở popup.
 
-### 6. Tạo mục mới (`allow-create`, `create`)
+<a id="6-tạo-mục-mới-allow-create-create"></a>
 
-Có `allow-create`: khi chữ đã gõ không trùng (không phân biệt dấu) với gợi ý nào hay mục đã chọn nào, cuối danh sách có
-dòng `Thêm “{text}”`; `Enter` không có gợi ý active cũng tạo mục. Mặc định mục mới là `{ value: text, label: text }`
-(chữ đã gộp khoảng trắng, cắt theo `max-length`).
-
-Muốn lưu lên server trước (lấy id thật), gán `create`:
-
-```js
-authors.create = async (text) => {
-  const res = await fetch('/api/authors', {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ name: text }),
-  });
-  if (!res.ok) {
-    authors.setError('Không tạo được tác giả');
-    return null;                                   // null = từ chối, chữ vẫn giữ trong ô
-  }
-  const row = await res.json();
-  return { value: String(row.id), label: row.name };
-};
-```
-
-- Trả object (hoặc Promise object) → thêm như người dùng chọn (phát `change`).
-- Trả `null` / `undefined` → không thêm gì. `throw` → ghi `console.error`, coi như `null`.
-- Trong lúc `create` đang chạy, lần tạo khác bị bỏ qua. `setValue()`, reset form hoặc gỡ phần tử trong lúc chờ → kết
-  quả bị huỷ. Người dùng gõ tiếp trong lúc chờ → mục vẫn được thêm nhưng chữ mới không bị xoá.
-
-**Dòng hành động ngoài (`create-label`, 0.117.0).** Muốn vừa cho gõ tự do (chip thường) vừa có lối "tạo bản ghi thật" ở
-server, đặt thêm `create-label` cùng `allow-create` (không cần `selection-only`):
-
-```html
-<td-chip-input name="but_danh[]" label="Bút danh" allow-create create-label='Tạo bút danh “{text}”'></td-chip-input>
-```
-
-```js
-penNames.addEventListener('create', async (e) => {
-  const row = await api.createPenName(e.detail.query);
-  penNames.addItem({ value: String(row.id), label: row.name });
-});
-```
-
-- Sau dòng `Thêm “{text}”` có thêm một dòng ghim đáy (cùng kiểu dòng `create-label` của multi-select, màu
-  `--td-dropdown-create-fg`). Nhãn là `create-label` với **mọi** `{text}` thay bằng chữ đã gõ (đã làm sạch, cắt theo
-  `max-length`); nhãn không có `{text}` dùng nguyên văn. Nhãn đặt bằng text, không bao giờ là HTML.
-- Hiện khi cùng điều kiện với dòng `Thêm`: có chữ, không trùng (không phân biệt dấu) nhãn / value của mục đã chọn hay
-  gợi ý nào, chưa đầy `max-items`, không disabled. Không hiện lúc đang tải / lỗi tìm.
-- Gõ không bao giờ làm dòng nào active. `Enter` khi chưa có dòng active vẫn như cũ (khớp đúng → chọn; không thì tạo chip
-  thường qua `create` hook). ↑ / ↓ tới được cả hai dòng.
-- Bấm / Enter trên dòng này: popup đóng, chữ gõ bị xoá, focus ở lại ô, phát **một** event `create` `{ query }`. **Không**
-  thêm chip, **không** gọi hook `create(text)`, **không** phát `change`; app tạo bản ghi rồi gọi `addItem`.
-
-**Dòng hành động khi chưa gõ (`create-empty-label`, 0.127.0).** Muốn một lối "tạo mới" cố định ngay khi mở danh sách mà
-chưa gõ gì (thay cho nút rời bên cạnh ô), đặt `create-empty-label` cùng `show-on-focus` (chế độ thường, không cần
-`allow-create`):
-
-```html
-<td-chip-input name="but_danh[]" label="Bút danh" show-on-focus create-empty-label="Tạo bút danh mới"></td-chip-input>
-```
-
-```js
-penNames.addEventListener('create', (e) => {
-  if (e.detail.query === '') openPenNameForm(); // chưa gõ gì → host tự mở form
-});
-```
-
-- Khi danh sách mở với ô rỗng, cuối danh sách có một dòng ghim đáy (cùng kiểu dòng `create-label` ở trên: icon `+`,
-  `--td-dropdown-create-fg`). Nhãn đặt bằng text, không bao giờ là HTML. Có cả khi không có gợi ý nào (popup chỉ còn dòng
-  này, không có "Không có kết quả").
-- Bấm / Enter trên dòng này: popup đóng, phát **một** event `create` `{ query: '' }`. **Không** thêm chip, **không** phát
-  `change`. Gõ chữ → dòng biến mất, dòng `Thêm “{text}”` / dòng `create-label` như cũ.
-- Không hiện khi đã đầy `max-items`, disabled, đang tải / lỗi tìm. Bị bỏ qua ở `selection-only` (ở đó `create-label` đã có dòng
-  khi ô rỗng). Đổi / gỡ attribute khi popup đang mở → popup đóng.
-- Cỡ ảnh đại diện trong từng dòng gợi ý: kit **không** có token cho cỡ này; dùng `renderOption` và CSS của host.
+→ Chuyển sang [Chip input: tạo mục mới (allow-create)](../guides/chip-input-create.md).
 
 ### 7. Giới hạn số mục (`max-items`)
 
@@ -272,125 +200,10 @@ Các thao tác này **không** phát `change` và **không** thông báo cho tr�
 Có thể gán `options`, `search`, `create`, `renderOption`, `renderChip`, `messages`, `value`, `createLabel`, `createEmptyLabel` lên phần tử **trước** khi
 import module (ví dụ script không phải module chạy trước). Khi phần tử nâng cấp, các giá trị này được áp lại qua setter.
 
-### 11. Chọn nhiều từ danh sách — multi-select (0.28.0)
+<a id="11-chọn-nhiều-từ-danh-sách--multi-select-0280"></a>
+<a id="12-trước-khi-js-tải--td_multiselect-element-mode-0511"></a>
 
-Khi người dùng chỉ được **chọn** từ danh sách có sẵn (vai trò, thành phố, chuyên mục…), bật `selection-only`. Đây là
-"multi-select" của kit — `<td-dropdown>` vẫn chỉ chọn **một** giá trị.
-
-```html
-<td-chip-input id="roles" name="roles[]" label="Vai trò" placeholder="Lọc vai trò…"
-               selection-only select-all max-items="3"></td-chip-input>
-```
-
-```js
-document.getElementById('roles').options = [
-  { value: 'admin', label: 'Quản trị', description: 'Toàn quyền' },
-  { value: 'editor', label: 'Biên tập viên' },
-  { value: 'owner', label: 'Chủ sở hữu', disabled: true },            // không chọn được
-  { label: 'Cộng tác', options: [                                       // nhóm (một cấp, như <optgroup>)
-    { value: 'author', label: 'Tác giả' },
-    { value: 'guest', label: 'Khách mời' },
-  ] },
-  { label: 'Ngừng dùng', disabled: true, options: [{ value: 'old', label: 'Cũ' }] }, // cả nhóm bị khoá
-];
-```
-
-Khác với chế độ thường:
-
-- **Chữ gõ chỉ để lọc**, không bao giờ thành chip. Enter khi không có mục đang trỏ → không làm gì và **không
-  submit form** (kể cả khi ô trống). `allow-create` bị **bỏ qua** (cảnh báo `console.warn` một lần mỗi phần tử).
-- Listbox có `aria-multiselectable="true"`; mục **đã chọn vẫn hiện** trong danh sách với ô đã tick. Từ 0.36.0 mỗi mục có
-  [ô tick chung](checkbox.md#phần-hình-dùng-chung-td-check-0360) cỡ `sm` **luôn hiện** (hộp rỗng = chưa chọn, đúng hình
-  `td-checkbox`; trước là ✓ trần chỉ hiện khi chọn). Hai trạng thái tách
-  riêng: `aria-selected="true|false"` = **có trong lựa chọn**; mục bàn phím đang trỏ = `data-active` trên option +
-  `aria-activedescendant` trên ô nhập. Mũi tên chỉ di chuyển, **không** đổi lựa chọn.
-- **Enter / click lật chọn** mục đang trỏ (chưa chọn → thêm, đã chọn → bỏ). **Space là dấu cách** (ô nhập là ô gõ chữ).
-  Popup **giữ mở** sau mỗi lần chọn, chữ lọc giữ nguyên; thêm attribute `close-on-select` để đóng (và xoá chữ) sau mỗi lần
-  chọn. Xoá hết chữ lọc khi popup đang mở → hiện lại toàn bộ danh sách.
-- Backspace ở ô rỗng giữ hành vi cũ: focus nút xoá của chip cuối (không xoá).
-- **Mục bị khoá** — `disabled: true`, thuộc nhóm `disabled`, hoặc **chưa chọn** khi đã đủ `max-items` — có
-  `aria-disabled="true"`, chữ xám: click bị bỏ qua, mũi tên **nhảy qua**, chọn-tất-cả bỏ qua. Mục **đã chọn luôn bỏ chọn
-  được** (kể cả khi đầy, kể cả mục `disabled` được gán sẵn bằng code). Khi đầy, popup **không** đóng (để bỏ chọn được) và
-  trình đọc màn hình nghe "Đã đạt tối đa N mục".
-- **Nhóm**: object `{ label, disabled?, options: [mục…] }` (một cấp). Hiển thị: `div[role="group"]` có
-  `aria-labelledby` trỏ tới tiêu đề nhóm (`role="presentation"`), các mục bên trong. Lọc chữ chỉ áp lên **mục lá** (gõ tên
-  nhóm không khớp gì); nhóm rỗng sau lọc bị ẩn. `search()` cũng có thể trả nhóm theo cùng hình dạng. Ngoài
-  `selection-only`, nhóm **không** được hỗ trợ (giữ nguyên hành vi cũ: object không có `value` bị bỏ).
-- Gán `value` chỉ bằng value (`['editor']`, attribute `value='["editor"]'`) → chip lấy **label từ `options`** (kể cả khi
-  `options` được gán sau).
-
-**Chọn tất cả (`select-all`, chỉ có tác dụng cùng `selection-only`)**: dòng đầu listbox
-`.td-chip-input__option--all` (là một `role="option"`, tới được bằng bàn phím như mọi mục) ghi "Chọn tất cả (N)" — N = số
-mục **đang hiện** (sau lọc) không bị `disabled`. Chọn → thêm mọi mục đang hiện chưa chọn (dừng ở `max-items`, thông báo
-"Đã thêm n mục"). Khi không thêm được gì nữa (đã chọn hết, hoặc đã đầy) dòng đổi thành "Bỏ chọn tất cả (N)" → gỡ các mục
-**đang hiện** đã chọn (mục đã chọn nhưng đang bị lọc khuất thì giữ). Ô tick của dòng (0.36.0): rỗng khi chưa chọn mục
-đang hiện nào, **vạch ngang (lưng chừng)** khi đã chọn một phần và còn thêm được, đã tick khi dòng là "Bỏ chọn tất cả". Phát **một** `change` với `addedItems` /
-`removedItems`. Không bao giờ chọn mục chưa tải (kết quả server ngoài trang hiện tại là việc của app).
-
-**Nâng cấp từ `<select multiple>` (progressive enhancement)** — như `<td-dropdown>` 0.17 nhưng cho chọn nhiều:
-
-```html
-<label for="city">Thành phố</label>
-<td-chip-input select-all>
-  <select multiple id="city" name="cities[]" required>
-    <optgroup label="Miền Bắc">
-      <option value="hn" selected>Hà Nội</option>
-      <option value="hp">Hải Phòng</option>
-    </optgroup>
-    <optgroup label="Miền Nam" disabled><option value="hcm">TP Hồ Chí Minh</option></optgroup>
-    <option value="hue" data-description="Cố đô" data-swatch="#f59e0b">Huế</option>
-  </select>
-</td-chip-input>
-```
-
-- Lần connect đầu, `<select multiple>` là **con trực tiếp** → `options` (option → mục, `<optgroup>` → nhóm, `disabled`
-  giữ nguyên, `data-description` → `description`, `data-swatch` → `swatch` (0.82.0; qua cổng màu, sai → bỏ)), `name` / `required` / `disabled` / `aria-label` của select lên host (khi
-  host chưa có), `<label for="{id select}">` bên ngoài trỏ sang host, `selection-only` **tự bật**, rồi select bị gỡ
-  (component gửi form thay nó). Không có select (hoặc `<select>` không `multiple`) → hành vi như cũ.
-- **Lựa chọn ban đầu**, theo thứ tự ưu tiên: (1) property JS gán sớm (`value` / `options` gán trước khi phần tử nâng
-  cấp), (2) attribute `value` của host, (3) lựa chọn **đang sống** của select (người dùng đã chọn trước khi JS chạy). Option
-  `selected` nhưng `disabled` (hoặc trong `<optgroup disabled>`) **vẫn được giữ** trong lựa chọn (và trong mặc định
-  reset), kèm thông tin khoá: không thêm lại được, nhưng **bỏ chọn được** như mọi mục đã chọn bị khoá. Lưu ý: sau nâng
-  cấp component gửi cả giá trị đó, khác select native (native bỏ qua option disabled khi gửi form).
-- **Reset form** → các option có `selected` gốc (`defaultSelected`), như select đã thay; không có select → attribute
-  `value`.
-- Select **đang được focus** lúc module nạp (mọi `<select multiple>` con trực tiếp, có hay không vỏ PHP
-  `data-td-ssr="chip-input@1"`) → không đụng gì cho tới khi nó **blur**, rồi nâng cấp một lần với lựa chọn lúc đó.
-
-**PHP**: `td_multiselect('roles[]', $options, $selected, [...])` in sẵn `<select multiple>` (chạy không cần JS); chế độ
-element in `<td-chip-input data-td-ssr="chip-input@1" name="…" selection-only>` + select đó → component nâng cấp như trên. Xem
-[Adapter PHP › td_multiselect](../guides/php-adapter.md#td_multiselect-0280). Từ 0.92.0 host cũng mang `name` ngay từ server (form tách rời / clone tìm được `td-chip-input[name]` trước nâng cấp).
-
-**Dòng tạo mới trong multi-select (0.87.0).** `selection-only` không tạo chip từ chữ gõ (`allow-create` bị bỏ qua). Muốn
-có lối "thêm mục chưa có" thì đặt `create-label`: cuối danh sách có một dòng ghim đáy (luôn thấy khi cuộn), icon `+`.
-Ô gõ rỗng → dòng ghi `create-label`; có chữ → `Thêm “{chữ}”` (`labels.create`), hoặc, từ 0.117.0, nếu `create-label`
-chứa `{text}` thì chính `create-label` với `{text}` thay bằng chữ gõ. Bấm / Enter trên dòng đó → popup đóng,
-chữ lọc bị xoá, focus ở lại ô gõ, rồi phát event `create` với `{ query }` (chữ đã gõ, `''` nếu rỗng). Component **không**
-tự thêm gì và không phát `change`: site tự tạo bản ghi (mở form, gọi API…) rồi gán `options` + `value`.
-
-```js
-roles.setAttribute('create-label', 'Tạo vai trò mới');
-roles.addEventListener('create', async (e) => {
-  const item = await api.createRole(e.detail.query); // site tự hỏi tên nếu query rỗng
-  roles.options = [...roles.options, item];
-  roles.value = [...roles.getValue(), item];
-});
-```
-
-- Bàn phím: dòng tạo là mục cuối; ↓ đi tới, ↑ từ mục đầu vòng về nó. Home / End vẫn là phím con trỏ của ô gõ.
-- Dòng hiện cả khi lọc không ra kết quả và khi chưa có option nào; không hiện lúc đang tải / lỗi. Đầy `max-items` vẫn
-  bấm được. "Chọn tất cả" không tính dòng này.
-- Không có `selection-only` và cũng không có `allow-create` → `create-label` không có tác dụng (cảnh báo console một lần:
-  cần `selection-only` hoặc `allow-create`). Với `allow-create` xem [mục 6](#6-tạo-mục-mới-allow-create-create).
-
-### 12. Trước khi JS tải — `td_multiselect` element mode (0.51.1)
-
-Khi trình duyệt chạy JS (`@media (scripting: enabled)`), select `select.td-chip-input__native` của host chưa define cao
-**đúng một hộp chip** (`--td-field-h-md`, cuộn được) → nâng cấp không xô lệch **khi chip đã chọn vừa một dòng**.
-**Ngoại lệ có chủ đích** ([ADR 0025](../internal/decisions/0025-pre-upgrade-parity.md)): nhiều chip / chip dài xuống
-dòng sau nâng cấp → trang dịch xuống **đúng bằng số dòng chip thêm**, không có cú nhảy nào khác (nhãn, mép trên hộp, bề
-rộng giữ nguyên). CSS không biết trước số dòng nếu không in sẵn chip (đổi contract `chip-input@1`). Tắt JS: list giữ
-nguyên số dòng như cũ. Chế độ native (`div.td-multiselect`) không nâng cấp nên không liên quan.
+→ Chuyển sang [Chip input: chọn nhiều từ danh sách (multi-select)](../guides/chip-input-multiselect.md).
 
 ## Attribute
 
@@ -412,8 +225,8 @@ nguyên số dòng như cũ. Chế độ native (`div.td-multiselect`) không n�
 | `value-key` | string | `value` | Key giá trị trong object mục. |
 | `label-key` | string | `label` | Key chữ hiển thị. |
 | `max-length` | number | `200` | Độ dài tối đa chữ gõ / mục tạo mới (`maxlength` của ô). |
-| `create-label` | string | — | 0.87.0 (cùng `selection-only`): dòng "tạo mới" ghim đáy danh sách → event `create` `{ query }` ([mục 11](#11-chọn-nhiều-từ-danh-sách--multi-select-0280)). 0.117.0: cũng dùng được cùng `allow-create` (dòng hành động sau dòng `Thêm`, mọi `{text}` thay bằng chữ gõ; [mục 6](#6-tạo-mục-mới-allow-create-create)). |
-| `create-empty-label` | string | — | 0.127.0 (chế độ thường): dòng hành động ghim đáy khi danh sách mở mà ô còn rỗng (vd `show-on-focus`) → event `create` `{ query: '' }`, không chip, không `change`. Không hiện khi đầy / `selection-only`. Property `createEmptyLabel`. ([mục 6](#6-tạo-mục-mới-allow-create-create)) |
+| `create-label` | string | — | 0.87.0 (cùng `selection-only`): dòng "tạo mới" ghim đáy danh sách → event `create` `{ query }` ([mục 11](../guides/chip-input-multiselect.md#11-chọn-nhiều-từ-danh-sách--multi-select-0280)). 0.117.0: cũng dùng được cùng `allow-create` (dòng hành động sau dòng `Thêm`, mọi `{text}` thay bằng chữ gõ; [mục 6](../guides/chip-input-create.md#6-tạo-mục-mới-allow-create-create)). |
+| `create-empty-label` | string | — | 0.127.0 (chế độ thường): dòng hành động ghim đáy khi danh sách mở mà ô còn rỗng (vd `show-on-focus`) → event `create` `{ query: '' }`, không chip, không `change`. Không hiện khi đầy / `selection-only`. Property `createEmptyLabel`. ([mục 6](../guides/chip-input-create.md#6-tạo-mục-mới-allow-create-create)) |
 | `selection-only` | boolean | `false` | 0.28.0: chỉ chọn từ `options` / `search()`, mục lật chọn, ô tick trên mỗi mục (0.36.0: ô tick chung) (mục 11). Tự bật khi nâng cấp `<select multiple>`. |
 | `select-all` | boolean | `false` | 0.28.0 (cùng `selection-only`): dòng "Chọn tất cả (N)" đầu danh sách. |
 | `close-on-select` | boolean | `false` | 0.28.0 (cùng `selection-only`): đóng popup (và xoá chữ lọc) sau mỗi lần chọn. |

@@ -312,7 +312,7 @@ Nếu vẫn chưa rõ:
 
 ## Xem thêm
 
-- [breaking-changes.md](breaking-changes.md) — từng bản 0.4 → 0.17: cái gì đổi, site phải sửa gì.
+- [breaking-changes.md](breaking-changes.md) — từng bản từ 0.60 trở đi: cái gì đổi, site phải sửa gì. Bản cũ hơn: [0.36–0.59](breaking-changes-0.36-0.59.md) · [0.15–0.35](breaking-changes-0.15-0.35.md) · [0.4–0.14](breaking-changes-0.4-0.14.md).
 - [class-map.md](class-map.md) — class legacy → class BEM hiện tại.
 - [CHANGELOG.md](../../CHANGELOG.md) — nguồn sự thật cho mọi thay đổi.
 - [theming.md](../customization/theming.md) — token `--td-*`, glass, dark theme.

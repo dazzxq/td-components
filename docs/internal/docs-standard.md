@@ -320,19 +320,5 @@ và khi trang trong bảng đã ≤ 600 dòng (ngoại lệ lỗi thời: xoá h
 
 | Trang | Lý do | Hướng xử lý |
 |---|---|---|
-| docs/components/media-picker.md | reference thuần: hợp đồng adapter, bảng option / event, nhiều chế độ | chưa tách — ứng viên tách: Nhãn, Cấu trúc DOM & class → docs/reference/ |
-| docs/components/lightbox.md | reference thuần một component (bảng attribute / property / event / DOM) kèm hook và hướng dẫn chuyển từ dwp | chưa tách — ứng viên tách: Chuyển từ dwp lightbox → guides/, Cấu trúc DOM & class → reference |
-| docs/components/modal.md | reference thuần một component (bảng attribute / property / event / DOM) | chưa tách — ứng viên tách: Cấu trúc DOM & class, Hook & tuỳ chọn → reference |
-| docs/components/menu.md | reference thuần một component (bảng attribute / property / event / DOM) | chưa tách — ứng viên tách: Cấu trúc DOM & class, Hook & tuỳ chọn → reference |
-| docs/components/button.md | reference thuần một component (bảng attribute / property / event / DOM) | chưa tách — ứng viên tách: Responsive, Cấu trúc DOM & class → reference |
-| docs/components/dropdown.md | reference: định dạng options, select gốc có style, bảng, DOM | chưa tách — ứng viên tách: Cấu trúc DOM & class, Select gốc có style |
-| docs/components/input-field.md | reference thuần một component (bảng attribute / property / event / DOM) | chưa tách — ứng viên tách: Cấu trúc DOM & class → reference |
-| docs/components/media-field.md | reference thuần một component (bảng attribute / property / event / DOM) kèm hướng dẫn chuyển từ dcms2 | chưa tách — ứng viên tách: Chuyển từ dcms2, Nhãn → guides/ và reference |
-| docs/components/datetime-picker.md | reference thuần một component (bảng attribute / property / event / DOM) | chưa tách — ứng viên tách: Hook & tuỳ chọn, Cấu trúc DOM & class → reference |
-| docs/components/chip-input.md | reference thuần một component (bảng attribute / property / event / DOM) | chưa tách — ứng viên tách: Hook & tuỳ chọn, Cấu trúc DOM & class → reference |
-| docs/components/cropper.md | reference thuần một component (bảng attribute / property / event / DOM) (hai chế độ, hộp thoại, nhãn) | chưa tách — ứng viên tách: Nhãn, Cấu trúc DOM & class → reference |
-| docs/customization/hooks.md | reference-only: bảng hook theo từng component, một trang tra cứu | chưa tách — ứng viên tách: một trang hook theo nhóm component (overlay, form, media) |
-| docs/customization/theming.md | công thức how-to liên tục, mục lục nội bộ | Giữ nguyên; ứng viên tách: palette `td-theme`, theme theo vùng |
-| docs/guides/wordpress-php.md | how-to dài cho hai nền tảng (WordPress, PHP thuần) cùng hợp đồng markup | chưa tách — ứng viên tách: WordPress (dwp) / PHP thuần (135) / hợp đồng markup render |
-| docs/internal/security-model.md | mô hình bảo mật nội bộ, mục 6x theo từng tính năng | chưa tách — ứng viên tách: các mục 6, 6b… theo component → một trang con |
-| docs/upgrading/breaking-changes.md | reference-only: một mục mỗi phiên bản có thay đổi phá vỡ, tăng theo thời gian | Giữ nguyên (nhật ký tra cứu theo phiên bản); cân nhắc tách theo khoảng phiên bản khi đủ lớn |
+
+Hiện không có ngoại lệ.

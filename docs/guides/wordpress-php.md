@@ -22,7 +22,7 @@ markup SSR của nút/ô/dropdown/switch/checkbox/icon) nằm trong **adapter ch
 - [Import map cho PHP thuần](#import-map-cho-php-thuần) (adapter `php/td.php`)
 - [WordPress (dwp)](#wordpress-dwp)
 - [PHP thuần (135)](#php-thuần-135)
-- [Hợp đồng markup render phía server](#hợp-đồng-markup-render-phía-server)
+- [Hợp đồng markup render phía server](../reference/wordpress-php-markup.md#hợp-đồng-markup-render-phía-server)
 - [Truyền dữ liệu từ PHP sang component](#truyền-dữ-liệu-từ-php-sang-component)
 - [Form và lỗi server trong WordPress](#form-và-lỗi-server-trong-wordpress)
 - [Nâng cấp phiên bản](#nâng-cấp-phiên-bản)
@@ -304,116 +304,10 @@ add_filter('style_loader_tag', function (string $tag, string $handle): string {
 `'self'` trong `script-src` để chúng không bị chặn. Bề mặt tự in HTML (không qua `wp_head()`, như Photos) thì tự in
 import map có nonce như 135.
 
-### Lightbox với markup dwp sẵn có (`attrPrefix: 'dwp'`)
+### Công thức plugin và REST
 
-Nội dung dwp đã render `data-dwp-lightbox-*`. `TdLightbox.bind()` đọc được trực tiếp:
-
-```js
-import { TdLightbox } from '@dazzxq/td-components/lightbox';
-
-const CDN = new Set([location.host, 'cdn.aetv.vn']);
-TdLightbox.bind(document, {
-  attrPrefix: 'dwp', // đọc data-dwp-lightbox, -item, -group, -src, -caption, -type, -poster, -provider
-  isAllowedUrl: (url) => {
-    try {
-      const u = new URL(url, location.href);
-      return u.protocol === 'https:' && CDN.has(u.host);
-    } catch {
-      return false;
-    }
-  },
-  // Bỏ qua click mà module video của dwp tự xử lý (dwp đánh dấu nhóm bằng data-dwp-lightbox-video)
-  filter: (el) => !el.closest('[data-dwp-lightbox-video]'),
-  panel: true, // cột thông tin hiện caption
-});
-```
-
-Lưu ý khi chuyển:
-
-- td **không** đọc `data-dwp-lightbox-video` và `data-dwp-lightbox-extra` (hai cờ riêng của lightbox dwp). Loại video
-  lấy từ `data-dwp-lightbox-type="video"`; phần "extra" chuyển sang hook `toolbar`/`panel`.
-- **Đừng bật cùng lúc** `@dwp/lightbox` và `TdLightbox.bind({ attrPrefix: 'dwp' })` trên một trang: cả hai nghe cùng
-  một click. td bỏ qua click đã bị `preventDefault()`, nhưng thứ tự listener quyết định ai mở — chuyển từng trang một.
-- CSS con trỏ (zoom-in cho ảnh, pointer cho video) của td.css đã có cho cả prefix `td` và `dwp`.
-- `filter()` chỉ là UX, không phải phân quyền (xem [Bảo mật](security.md#những-thứ-kit-tin-tưởng-trust-assumptions)).
-
-Tooltip cũng nhận markup dwp nguyên trạng: `data-dwp-tooltip`, `data-tooltip-pos`, `data-dwp-tooltip-pos`.
-
-### wp.media mở từ trong modal / drawer (0.96)
-
-Mở trình chọn ảnh `wp.media` từ một nút trong `TdModal` / `td-drawer`: wp.media gắn khung của nó thẳng vào `<body>`, nên
-trước 0.96.0 nó bị modal làm `inert` (hiện ra nhưng không bấm được). Khai báo nó là UI ngoài **một lần** khi khởi động
-trang admin ([hợp đồng đầy đủ](../components/modal.md#11-mở-ui-ngoài-chồng-lên-modal-registerexternaloverlay-0960)):
-
-```js
-import { registerExternalOverlay } from '@dazzxq/td-components/external-overlay';
-
-// wp.media gắn một <div> bọc (z-index: auto) ngay dưới <body>, bên trong có .media-modal + .media-modal-backdrop.
-registerExternalOverlay((el) => el.querySelector(':scope > .media-modal') !== null);
-```
-
-- Khung bọc `z-index: auto` được xếp theo `z-index` cao nhất của con trực tiếp (`.media-modal` 160000) → nằm trên modal
-  td (`--td-z-modal` 400) → không `inert`, Tab / Escape thuộc về wp.media, bấm nền không đóng modal td.
-- Đóng wp.media (nó chỉ ẩn khung, giữ DOM) → modal td lấy lại bàn phím; focus về dialog nếu wp.media không tự trả.
-- Hai lớp nền tối chồng nhau (scrim td + nền wp.media) là cố ý.
-- Cấu trúc DOM trên đo ở WordPress 7.1; dwp xác nhận lại trên bản WP đang chạy. Nếu khác, đăng ký đúng khung ngoài cùng
-  nằm thẳng dưới `<body>` (không đăng ký selector rộng như `'div'`).
-
-### Menu registry cho plugin
-
-Mục đích: core định nghĩa menu, plugin **thêm** mục mà không sửa core.
-
-```js
-// dwp-core: assets/ui/post-menu.js (module của core)
-import { TdMenu } from '@dazzxq/td-components/menu';
-
-TdMenu.define('post-actions', (ctx) => [
-  { label: 'Sao chép liên kết', icon: 'link', onSelect: () => navigator.clipboard.writeText(ctx.url) },
-  { label: 'Báo cáo', onSelect: () => dwpReport(ctx.postId) },
-]);
-TdMenu.bindAll(document); // một lần, event delegation: nút render sau vẫn hoạt động
-```
-
-```js
-// dwp-members: assets/ui/member-post-menu.js (module của plugin)
-import { TdMenu } from '@dazzxq/td-components/menu';
-
-TdMenu.register('post-actions', [
-  { label: 'Lưu bài', onSelect: (ctx) => savePost(ctx.postId) },
-  { label: 'Xoá bài', danger: true, when: (ctx) => ctx.canDelete === '1', onSelect: (ctx) => deletePost(ctx.postId) },
-], { order: 500, group: 'member' });
-```
-
-```php
-<?php // template thẻ bài viết
-printf(
-    '<button type="button" class="td-menu-btn" aria-label="%s" data-td-menu="post-actions" data-td-menu-post-id="%d" data-td-menu-url="%s" data-td-menu-can-delete="%s"><span class="td-menu-btn__icon" data-td-icon="more" aria-hidden="true"></span></button>',
-    esc_attr__('Tùy chọn bài viết', 'dwp'),
-    (int) $post->ID,
-    esc_url(get_permalink($post)),
-    current_user_can('delete_post', $post->ID) ? '1' : '0'
-);
-```
-
-- `register()` gọi trước hay sau `define()` đều được. Mục `order` mặc định: mục gốc = chỉ số × 10, mục đăng ký = 1000;
-  `group` khác nhau có đường phân cách.
-- `ctx` = `data-td-menu-*` (camelCase, **luôn là chuỗi**) + `anchor` + `name`. `ctx.canDelete` ở trên chỉ để **ẩn** mục;
-  endpoint xoá vẫn phải `current_user_can()` (người dùng sửa được attribute).
-- Plugin phải import **cùng specifier** `@dazzxq/td-components/menu` (khai báo dependency khi đăng ký module) — registry
-  là biến cấp module, hai URL khác nhau = hai registry.
-- Icon `data-td-icon` trong markup PHP được component lấp khi mở menu nút `TdMenu.button()`; với nút tự render như trên,
-  gọi `fillIconSlots(root)` từ `@dazzxq/td-components/icons` sau khi DOM sẵn sàng (xem [Icons](../components/icons.md)).
-
-### Hovercard với REST của WordPress
-
-`TdHovercard` fetch cùng origin **kèm cookie** nhưng **không gửi header `X-WP-Nonce`**. REST API của WordPress với
-cookie mà thiếu nonce sẽ coi request là **chưa đăng nhập** (user 0). Nên:
-
-- Fragment công khai (hồ sơ công khai): REST route bình thường là được.
-- Fragment phụ thuộc người đang xem: dùng route riêng của dwp (`/dwp/…`) hoặc `admin-ajax.php` (xác thực bằng cookie),
-  hoặc dùng hook `content()` tự `fetch` kèm `X-WP-Nonce` rồi trả chuỗi/Node.
-- Endpoint trả `Cache-Control: no-store` nếu nội dung theo người dùng, và SPA gọi `TdHovercard.clearCache()` khi
-  đổi phiên (xem [Bảo mật](security.md#tdhovercard-sanitize-cache-và-đổi-phiên)).
+<a id="lightbox-với-markup-dwp-sẵn-có-attrprefix-dwp"></a><a id="wpmedia-mở-từ-trong-modal--drawer-096"></a><a id="menu-registry-cho-plugin"></a><a id="hovercard-với-rest-của-wordpress"></a>
+→ Chuyển sang [WordPress (dwp): lightbox, wp.media, menu registry, hovercard REST](wordpress-php-wp-recipes.md#wordpress-php-wp-recipes).
 
 ### Escaping trong template WordPress
 
@@ -519,74 +413,8 @@ Hoặc (gọn hơn, cache tốt hơn) đặt code vào file `public/assets/app/r
 `htmlspecialchars` với `ENT_QUOTES | ENT_SUBSTITUTE | ENT_HTML5` đủ cho text và attribute có ngoặc kép. Kit đọc
 attribute (trình duyệt đã decode) và tự escape lại khi render — không bị escape hai lần.
 
-## Hợp đồng markup render phía server
-
-Các attribute dưới đây là **API công khai** — server render sẵn, JS chỉ cần `bind`/`bindAll` một lần.
-
-### Lightbox (`TdLightbox.bind(root, { attrPrefix })`, mặc định prefix `td`)
-
-Bảng attribute `data-td-lightbox*` (kể cả `-width` / `-height`), thứ tự tìm `src` và `caption` ghi đầy đủ ở [lightbox.md › Markup + `bind()`](../components/lightbox.md#3-markup--bind). Server chỉ cần render sẵn các attribute đó; `attrPrefix: 'dwp'` đổi mọi tên thành `data-dwp-lightbox-*`.
-
-```html
-<div data-td-lightbox-group>
-  <figure>
-    <a href="https://cdn.example.com/p/1-full.jpg" data-td-lightbox-item>
-      <img src="https://cdn.example.com/p/1-thumb.jpg" alt="Hồ Gươm lúc bình minh">
-    </a>
-    <figcaption>Hồ Gươm, 6:10 sáng</figcaption>
-  </figure>
-  <a href="#" data-td-lightbox-item data-td-lightbox-type="video"
-     data-td-lightbox-src="https://cdn.example.com/v/2.mp4" data-td-lightbox-poster="https://cdn.example.com/v/2.jpg">
-    <img src="https://cdn.example.com/v/2-thumb.jpg" alt="Video phố cổ">
-  </a>
-</div>
-```
-
-### Menu (`TdMenu.bindAll(root)`)
-
-| Attribute | Ý nghĩa |
-|---|---|
-| `data-td-menu="tên"` | trigger mở menu đã `define`/`register` với tên đó |
-| `data-td-menu-*` | thêm vào `ctx` (camelCase, chuỗi): `data-td-menu-post-id="7"` → `ctx.postId === '7'` |
-| `disabled` / `aria-disabled="true"` | trigger không mở |
-
-Tên `anchor`, `name`, `item`, `checked`, `__proto__`, `constructor`, `prototype` bị bỏ qua trong ctx.
-
-### Hovercard (`TdHovercard.bindAll(root)`)
-
-Bốn attribute của trigger (`data-td-hovercard`, `-template`, `-label`, `-cache`): [Hovercard › Attribute](../components/hovercard.md#attribute-trên-trigger). Dùng `-template` khi có thể (clone `<template>`, không parse chuỗi).
-
-```php
-<a href="/u/<?= (int) $user['id'] ?>" data-td-hovercard-template="hc-user-<?= (int) $user['id'] ?>"
-   data-td-hovercard-label="<?= h('Hồ sơ ' . $user['name']) ?>"><?= h($user['name']) ?></a>
-<template id="hc-user-<?= (int) $user['id'] ?>">
-  <strong><?= h($user['name']) ?></strong>
-  <p><?= h($user['bio']) ?></p>
-</template>
-```
-
-### Tooltip (tự khởi tạo khi import `@dazzxq/td-components/tooltip`)
-
-| Attribute | Ý nghĩa |
-|---|---|
-| `data-tooltip="text"` (alias `data-dwp-tooltip`) | nội dung (text) |
-| `data-tooltip-position="top|bottom|left|right"` (alias `data-tooltip-pos`, `data-dwp-tooltip-pos`) | vị trí, mặc định `top` |
-| `data-tooltip-color`, `data-tooltip-text-color` | chip màu đặc (qua `safeColor`) |
-
-### Control form
-
-Cách nhanh nhất là helper của [adapter PHP](php-adapter.md): `td_button`/`td_link`/`td_field`/`td_checkbox`/`td_toggle`
-in control native đúng hợp đồng DOM (không cần JS), `td_dropdown` in `<td-dropdown>` bọc `<select>` (upgrade khi nạp
-module). Khi cần hành vi JS thì viết custom element:
-
-Mọi attribute trong trang component (`value`, `label`, `required`, `error-text`, `min`, `max`…) render được từ server.
-Đặc biệt:
-
-- `td-chip-input value` là **JSON**: `value="<?= h(json_encode($tags, JSON_UNESCAPED_UNICODE)) ?>"` (mảng chuỗi hoặc
-  `{ value, label }`). JSON sai → bị bỏ qua + `console.warn`.
-- `td-datetime-picker value` theo dạng hiển thị `dd/mm/yyyy - hh:mm`; từ DB dùng `setDBValue()` trong JS, hoặc format ở
-  PHP: `date('d/m/Y - H:i', strtotime($row['taken_at']))`.
-- Lỗi validate sau POST (không AJAX): render lại form với `error-text="<?= h($errors['x'] ?? '') ?>"` và `value` cũ.
+<a id="hợp-đồng-markup-render-phía-server"></a><a id="lightbox-tdlightboxbindroot--attrprefix--mặc-định-prefix-td"></a><a id="menu-tdmenubindallroot"></a><a id="7"></a><a id="hovercard-tdhovercardbindallroot"></a><a id="tooltip-tự-khởi-tạo-khi-import-dazzxqtd-componentstooltip"></a><a id="control-form"></a>
+→ Chuyển sang [Hợp đồng markup render phía server (WordPress / PHP thuần)](../reference/wordpress-php-markup.md#wordpress-php-markup).
 
 ## Truyền dữ liệu từ PHP sang component
 

@@ -1804,6 +1804,43 @@
     "đánh-đổi-2-nút-disabled-xám-đi--221",
     "đánh-đổi-3-cắt-ảnh-chỉ-dịch-được-bằng-kéo-hoặc-bàn-phím-wcag-257--chưa-đạt"
   ],
+  "docs/guides/button-async.md": [
+    "button-loading-run-và-nút-td-btn-thường",
+    "mẫu-ajax-với-nút-thường",
+    "nút-td-btn-thường-setbuttonbusy--runwithbutton-0960",
+    "submit-thường-không-ajax--bfcache",
+    "td-button-async-1",
+    "td-button-async-2",
+    "trạng-thái-loading-và-run-chống-bấm-hai-lần"
+  ],
+  "docs/guides/button-forms-and-aria.md": [
+    "button-disabled-form-nút-bậttắt-và-bề-mặt-dày-đặc",
+    "disabled",
+    "dùng-trong-form",
+    "nút-bậttắt-nút-mở-menu-aria-trạng-thái-0190",
+    "nút-trong-bảng-vùng-dày-đặc-hoặc-trên-bề-mặt-nổi",
+    "td-button-forms-1",
+    "td-button-forms-2",
+    "td-button-forms-3",
+    "td-button-forms-4"
+  ],
+  "docs/guides/chip-input-create.md": [
+    "6-tạo-mục-mới-allow-create-create",
+    "chip-input-tạo-mục-mới-allow-create",
+    "td-chip-create-1"
+  ],
+  "docs/guides/chip-input-multiselect.md": [
+    "11-chọn-nhiều-từ-danh-sách--multi-select-0280",
+    "12-trước-khi-js-tải--td_multiselect-element-mode-0511",
+    "chip-input-chọn-nhiều-từ-danh-sách-multi-select",
+    "td-chip-multi-1",
+    "td-chip-multi-2"
+  ],
+  "docs/guides/cropper-server-crop.md": [
+    "8-dùng-toạ-độ-ở-server-cắt-thật-bằng-tham-số-đã-ký",
+    "cropper-dùng-toạ-độ-ở-server-cắt-thật-bằng-tham-số-đã-ký",
+    "cropper-guide-server-crop"
+  ],
   "docs/guides/csp.md": [
     "content-security-policy-csp",
     "gắn-nonce-cho-link-import-map-và-script",
@@ -1817,6 +1854,11 @@
     "trusted-types",
     "xem-thêm",
     "xử-lý-sự-cố"
+  ],
+  "docs/guides/datetime-picker-editable.md": [
+    "11-gõ-tay-editable-0630",
+    "datetime-picker-guide-editable",
+    "datetime-picker-gõ-tay-editable"
   ],
   "docs/guides/dropdown-async-data.md": [
     "12-nạp-danh-sách-bất-đồng-bộ-load-0860",
@@ -1894,6 +1936,18 @@
     "{host-id}-error",
     "đọc-và-ghi-giá-trị-bằng-js"
   ],
+  "docs/guides/hooks-recipes.md": [
+    "1-lightbox-tải-ảnh-qua-proxy-cùng-origin",
+    "2-hovercard-lọc-html-bằng-sanitize--xoá-cache-khi-đăng-xuất",
+    "3-menu-plugin-thêm-mục-vào-menu-của-lõi",
+    "4-toast-thời-lượng-riêng-toast-dính-vị-trí",
+    "5-form-lỗi-từ-server-laravel-422",
+    "6-chip-input-gợi-ý-từ-api--tạo-mục-mới",
+    "7-table-server-mode-sắp-xếp-và-phân-trang-ở-server",
+    "8-nhãn-tiếng-anh-cho-một-site",
+    "công-thức-dùng-hook-lightbox-hovercard-menu-toast-form-chip-input-table-nhãn",
+    "hooks-recipes"
+  ],
   "docs/guides/image-upload-limits.md": [
     "bật-nhanh",
     "checklist",
@@ -1906,6 +1960,38 @@
     "trần-phía-server-đi-kèm-bắt-buộc",
     "vì-sao-thu-nhỏ-ở-client",
     "xem-thêm"
+  ],
+  "docs/guides/input-field-reveal-affixes.md": [
+    "hiện--ẩn-mật-khẩu-revealable-01150",
+    "input-field-guide-reveal-affixes",
+    "input-field-hiện--ẩn-mật-khẩu-và-tiền-tố--hậu-tố",
+    "tiền-tố--hậu-tố-chữ-icon-phần-tử-của-trang-0550"
+  ],
+  "docs/guides/lightbox-from-dwp.md": [
+    "chuyển-từ-dwp-lightbox",
+    "lightbox-chuyển-từ-dwp-lightbox",
+    "lightbox-from-dwp"
+  ],
+  "docs/guides/lightbox-panel-toolbar-video.md": [
+    "5-panel-thông-tin",
+    "6-nút-toolbar-riêng",
+    "7-video",
+    "lightbox-guide-panel-toolbar-video",
+    "lightbox-panel-thông-tin-nút-toolbar-riêng-video",
+    "mẫu-album-toàn-màn-hình--nút-thông-tin-ảnh-01140",
+    "nút-bậttắt-0960",
+    "panel-nằm-dưới-ảnh-trên-điện-thoại--sheet-stack-01140"
+  ],
+  "docs/guides/media-field-crop.md": [
+    "9-cắt-ảnh--croppable-0350",
+    "avatar-tròn-0750",
+    "chỉ-điểm-trọng-tâm--crop-modefocal-01130",
+    "crop--focal-đổi-khi-nào",
+    "cắt-thành-ảnh-mới--crop-outputnew-asset-01190",
+    "media-field-cắt-ảnh-croppable",
+    "media-field-guide-crop",
+    "nguồn-ảnh-cho-hộp-cắt",
+    "php"
   ],
   "docs/guides/media-picker-adapter-example.md": [
     "media-picker-adapter-example",
@@ -1967,6 +2053,27 @@
     "media-picker-dcms2-td-giong-gi-khac-gi",
     "media-picker-from-dcms2"
   ],
+  "docs/guides/media-picker-pagination.md": [
+    "cursor-mặc-định--hợp-đồng-dsuite",
+    "media-picker-pagination",
+    "media-picker-phân-trang-cursor-số-trang-tải-thêm",
+    "pages-tuỳ-chọn--số-trang-như-dcms2",
+    "pagesize-auto--maxpagesize-01100",
+    "phân-trang--hai-chế-độ",
+    "tải-thêm--loadmore-01100"
+  ],
+  "docs/guides/media-picker-selection-actions.md": [
+    "chọn-đơn--nhiều",
+    "copy-link",
+    "media-picker-chọn-đơn--nhiều-xoá-tải-về-copy-link",
+    "media-picker-copy-link",
+    "media-picker-delete",
+    "media-picker-download",
+    "media-picker-selection",
+    "tải-về-bản-gốc",
+    "tự-chọn-ảnh-đầu-khi-mở--autoselectfirst-0670",
+    "xoá"
+  ],
   "docs/guides/media-picker-upload.md": [
     "dialog-tải-lên",
     "media-picker-dialog-tai-len",
@@ -1995,6 +2102,52 @@
     "xem-thêm",
     "xoay-khoá",
     "ảnh-riêng-tư"
+  ],
+  "docs/guides/menu-custom-items-and-submenus.md": [
+    "7-mục-tuỳ-biến--type-custom-0530",
+    "8-menu-con--items-01180",
+    "chỉ-nhận-element-không-nhận-chuỗi-html",
+    "công-thức-chuyển-theme-trong-menu-tài-khoản",
+    "menu-mục-tuỳ-biến-và-menu-con",
+    "menu-panel-ngữ-nghĩa-và-bàn-phím",
+    "td-menu-custom-1",
+    "td-menu-custom-2"
+  ],
+  "docs/guides/menu-registry-and-context.md": [
+    "5-registry-tuỳ-chọn-lõi-định-nghĩa-modulesite-thêm-mục-0140",
+    "6-ngữ-cảnh-ctx",
+    "7",
+    "menu-registry-tuỳ-chọn-và-ngữ-cảnh-ctx",
+    "td-menu-registry-1",
+    "td-menu-registry-2"
+  ],
+  "docs/guides/modal-confirm-recipes.md": [
+    "3a-nội-dung-nhiều-dòng-message-là-mảng-hoặc-node-0590",
+    "3b-xác-nhận-bằng-cách-gõ-typetoconfirm-0440",
+    "3c-khoá-nút-cho-tới-khi-dữ-liệu-sẵn-sàng-setactiondisabled-0950",
+    "modal-xác-nhận-nhiều-dòng-gõ-để-xác-nhận-khoá-nút",
+    "td-modal-confirm-1",
+    "td-modal-confirm-2",
+    "td-modal-confirm-3"
+  ],
+  "docs/guides/modal-lifecycle-recipes.md": [
+    "10-nền-kính-mờ-surface-glass-0960",
+    "11-mở-ui-ngoài-chồng-lên-modal-registerexternaloverlay-0960",
+    "4-footer-tự-dựng-đóng-bằng-code",
+    "5-khởi-tạo-nội-dung-sau-khi-modal-đã-hiện-onshow",
+    "6-chồng-modal",
+    "7-đóng-tất-cả-ví-dụ-khi-đăng-xuất--đổi-route",
+    "8-chặn-đóng-khi-có-thay-đổi-chưa-lưu-beforeclose-0440",
+    "9-bấm-nền-để-đóng-backdropcloses-0780",
+    "modal-footer-tự-dựng-chồng-modal-chặn-đóng-nền-kính-ui-ngoài",
+    "td-modal-lifecycle-1",
+    "td-modal-lifecycle-2",
+    "td-modal-lifecycle-3",
+    "td-modal-lifecycle-4",
+    "td-modal-lifecycle-5",
+    "td-modal-lifecycle-6",
+    "td-modal-lifecycle-7",
+    "td-modal-lifecycle-8"
   ],
   "docs/guides/php-adapter.md": [
     "adapter-php-chính-thức-phptdphp",
@@ -2136,6 +2289,16 @@
     "td-table-guide-tree",
     "td-table-tree"
   ],
+  "docs/guides/theming-brand-and-scopes.md": [
+    "phần-tử-tự-gắn-vào-body-01300",
+    "popup-mở-từ-trong-vùng",
+    "theme-theo-vùng",
+    "theming-brand-and-scopes",
+    "theming-brand-example",
+    "theming-scopes",
+    "theming-đổi-màu-thương-hiệu-và-theme-theo-vùng",
+    "ví-dụ-đầu-cuối-đổi-màu-thương-hiệu-accent"
+  ],
   "docs/guides/touch.md": [
     "bàn-phím-ảo-và-interactive-widget",
     "chỉnh-lại",
@@ -2144,10 +2307,19 @@
     "tránh",
     "xem-thêm"
   ],
+  "docs/guides/wordpress-php-wp-recipes.md": [
+    "hovercard-với-rest-của-wordpress",
+    "lightbox-với-markup-dwp-sẵn-có-attrprefix-dwp",
+    "menu-registry-cho-plugin",
+    "wordpress-dwp-lightbox-wpmedia-menu-registry-hovercard-rest",
+    "wordpress-php-wp-recipes",
+    "wpmedia-mở-từ-trong-modal--drawer-096"
+  ],
   "docs/guides/wordpress-php.md": [
     "7",
     "chung-cho-mọi-site-php",
     "control-form",
+    "công-thức-plugin-và-rest",
     "dùng-trong-module-của-site",
     "escaping-trong-template-135",
     "escaping-trong-template-wordpress",

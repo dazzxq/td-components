@@ -80,8 +80,8 @@ Tra cứu xuyên component ([mục lục](reference/README.md)); tra từng comp
 [Mục lục đầy đủ](guides/README.md). Theo component:
 
 - Bảng dữ liệu — [dữ liệu client/server/URL](guides/table-data.md) · [ô, cột, header dính, card](guides/table-layout.md) · [chọn dòng](guides/table-selection.md) · [bảng cây](guides/table-tree.md).
-- Dropdown — [nạp bất đồng bộ](guides/dropdown-async-data.md) · [tự vẽ dòng](guides/dropdown-custom-render.md) · [portal](guides/dropdown-portal.md) · [trong form](guides/dropdown-forms.md) · [thêm mới / action](guides/dropdown-create-and-action.md).
-- Media picker — [tải lên](guides/media-picker-upload.md) · [album](guides/media-picker-collections.md) · [cắt ảnh và cổng](guides/media-picker-crop-and-gates.md) · [thẻ và lưới](guides/media-picker-card-options.md) · [adapter mẫu](guides/media-picker-adapter-example.md) · [từ dcms2](guides/media-picker-from-dcms2.md); giải thích: [bố cục](concepts/media-picker-layout.md) · [ranh giới kit / app](concepts/media-picker-boundary.md).
+- Dropdown — [nạp bất đồng bộ](guides/dropdown-async-data.md) · [tự vẽ dòng](guides/dropdown-custom-render.md) · [portal](guides/dropdown-portal.md) · [trong form](guides/dropdown-forms.md) · [thêm mới / action](guides/dropdown-create-and-action.md); tra cứu: [DOM](reference/dropdown-dom.md) · [dòng giàu thông tin](reference/dropdown-options-rich.md).
+- Media picker — [tải lên](guides/media-picker-upload.md) · [album](guides/media-picker-collections.md) · [cắt ảnh và cổng](guides/media-picker-crop-and-gates.md) · [thẻ và lưới](guides/media-picker-card-options.md) · [adapter mẫu](guides/media-picker-adapter-example.md) · [từ dcms2](guides/media-picker-from-dcms2.md) · [phân trang](guides/media-picker-pagination.md) · [chọn / xoá / tải về](guides/media-picker-selection-actions.md); tra cứu: [adapter](reference/media-picker-adapter.md) · [giới hạn dữ liệu](reference/media-picker-data-limits.md) · [nhãn, DOM](reference/media-picker-labels-dom.md); giải thích: [bố cục](concepts/media-picker-layout.md) · [ranh giới kit / app](concepts/media-picker-boundary.md).
 
 Chung:
 
@@ -99,7 +99,7 @@ Chung:
 ## Nâng cấp
 
 - [Quy trình nâng cấp](upgrading/README.md) — chính sách version, từng bước, checklist sau nâng cấp.
-- [Thay đổi phá vỡ theo phiên bản](upgrading/breaking-changes.md) — từng phiên bản, cần sửa gì khi lên.
+- [Thay đổi phá vỡ theo phiên bản](upgrading/breaking-changes.md) — từng phiên bản, cần sửa gì khi lên (bản cũ: [0.36–0.59](upgrading/breaking-changes-0.36-0.59.md) · [0.15–0.35](upgrading/breaking-changes-0.15-0.35.md) · [0.4–0.14](upgrading/breaking-changes-0.4-0.14.md)).
 - [Bảng đổi class](upgrading/class-map.md) — class cũ (Tailwind/DCMS) → class mới.
 
 ---

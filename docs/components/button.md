@@ -13,7 +13,7 @@ nền xám nhạt có viền mảnh, ghost là nút chữ không nền, plain (0
 |---|---|
 | Import | `import '@dazzxq/td-components/button';` (class: `import { TdButton } from '@dazzxq/td-components';`) |
 | Loại | Custom element |
-| Form-associated | không (nhưng nút `<button>` bên trong vẫn submit/reset được form bao quanh, xem [Dùng trong form](#dùng-trong-form)) |
+| Form-associated | không (nhưng nút `<button>` bên trong vẫn submit/reset được form bao quanh, xem [Dùng trong form](../guides/button-forms-and-aria.md#dùng-trong-form)) |
 | Từ phiên bản | 0.1.0 (token-native từ 0.7.0, Liquid Glass 0.14.0 → nút đặc từ 0.20.0, `run()` từ 0.13.0, `ghost` + `href` từ 0.17.0, `name`/`value` + alias icon từ 0.18.0, ARIA trạng thái chuyển xuống từ 0.19.0, hydrate SSR tại chỗ từ 0.25.0) |
 
 Cần nạp `td.css` một lần trên trang (xem [Cài đặt](../getting-started/installation.md)). Không có `td.css` thì nút
@@ -215,214 +215,19 @@ Khi có `full-width`, cả thẻ `td-button` chuyển thành `display: block` v�
 Giá trị áp vào bằng CSSOM (`el.style.setProperty('--td-btn-bg', …)`) trên thẻ host, không dùng `style="…"`, nên hợp
 lệ với CSP strict.
 
-### Trạng thái loading, và `run()` chống bấm hai lần
+<a id="trạng-thái-loading-và-run-chống-bấm-hai-lần"></a>
+<a id="nút-td-btn-thường-setbuttonbusy--runwithbutton-0960"></a>
+<a id="mẫu-ajax-với-nút-thường"></a>
+<a id="submit-thường-không-ajax--bfcache"></a>
 
-Cách đơn giản nhất là `run()`: truyền vào một hàm (thường là async), nút tự bật loading khi hàm chạy và tự tắt khi xong,
-kể cả khi hàm lỗi.
+→ Chuyển sang [Button: loading, run() và nút .td-btn thường](../guides/button-async.md).
 
-```js
-import '@dazzxq/td-components/button';
+<a id="disabled"></a>
+<a id="dùng-trong-form"></a>
+<a id="nút-bậttắt-nút-mở-menu-aria-trạng-thái-0190"></a>
+<a id="nút-trong-bảng-vùng-dày-đặc-hoặc-trên-bề-mặt-nổi"></a>
 
-const btn = document.querySelector('#save');
-btn.addEventListener('click', async () => {
-  try {
-    const data = await btn.run(() => fetch('/api/save', { method: 'POST' }).then((r) => r.json()));
-    console.log('Đã lưu', data);
-  } catch (err) {
-    console.error('Lưu lỗi', err); // run() ném lại lỗi của hàm → nhớ catch
-  }
-});
-```
-
-Quy tắc của `run(fn)`:
-
-- `fn` không phải hàm → trả về Promise bị reject với `TypeError('TdButton.run: a function is required')`.
-- Trong lúc đang chạy, gọi `run()` lần nữa (kể cả gọi lồng ngay bên trong `fn`) trả về **đúng Promise đang chạy**,
-  `fn` không chạy lần hai. Đây là cơ chế chống double submit.
-- `loading` được bật trước khi `fn` chạy và **luôn** được gỡ trong `finally` (kể cả khi trước đó bạn đã tự đặt
-  `loading`, hoặc nút bị gỡ khỏi trang giữa chừng).
-- `fn` bắt đầu chạy sau một microtask (không chạy đồng bộ ngay trong lời gọi `run()`).
-- Kết quả của `fn` được trả về qua Promise; lỗi của `fn` được ném lại.
-- `run()` **không** kiểm tra `disabled`: gọi bằng code trên nút disabled thì `fn` vẫn chạy.
-
-Bật/tắt loading bằng tay:
-
-```js
-btn.setLoading(true);   // = btn.setAttribute('loading', '')
-btn.setLoading(false);  // = btn.removeAttribute('loading')
-```
-
-```html
-<td-button loading>Đang gửi</td-button>
-```
-
-Khi loading: nút bên trong có `aria-busy="true"` và `aria-disabled="true"`, chữ và icon mờ hẳn (`opacity: 0`, giữ
-nguyên kích thước nút, tên nút vẫn đọc được cho trình đọc màn hình — 0.96.0, trước đó là `visibility: hidden`), spinner
-hiện ở giữa, con trỏ là `progress`, và **mọi click bị chặn** (không tới listener của bạn). Khác với `disabled`, nút
-loading **vẫn giữ focus** và vẫn nằm trong thứ tự Tab, nên người dùng bàn phím không bị mất vị trí.
-
-### Nút `.td-btn` thường: `setButtonBusy` / `runWithButton` (0.96.0)
-
-Nút in bằng PHP `td_button()` / `td_link()` hoặc viết tay (`<button class="td-btn …">`, `<a class="td-btn …">`) không có
-`run()` / `setLoading()`. Hai hàm tự do cho chúng **cùng một trạng thái bận** như `<td-button loading>` (td-button cũng
-dùng chung code này):
-
-```js
-import { setButtonBusy, runWithButton } from '@dazzxq/td-components/button-busy'; // hoặc từ barrel '@dazzxq/td-components'
-
-setButtonBusy(btn, true);   // bật bận
-setButtonBusy(btn, false);  // trả lại nguyên trạng
-await runWithButton(btn, () => fetch('/api/save', { method: 'POST' })); // bận trong lúc chạy, luôn gỡ trong finally
-```
-
-| Hàm | `target` | Hành vi |
-|---|---|---|
-| `setButtonBusy(target, busy)` | `button.td-btn`, `a.td-btn`, hoặc `<td-button>` / `<td-action-button>` (host, hay nút bên trong host — quy về host) | Host: gọi `setLoading()`. Nút thường: bật / gỡ trạng thái bận bên dưới. Khác các kiểu trên → ném `TypeError`. |
-| `runWithButton(target, fn)` | như trên | Bận **trước** khi `fn` chạy (`fn` chạy sau một microtask), luôn gỡ trong `finally`, trả kết quả / ném lại lỗi. Gọi lại khi đang chạy (kể cả lồng trong `fn`) → **đúng Promise đang chạy**. Host `<td-button>` → chuyển cho `run()` của nó (chung một Promise). `target` sai → ném `TypeError` đồng bộ; `fn` không phải hàm → reject `TypeError`. |
-
-Hợp đồng bận (giống hệt `loading`):
-
-- `aria-busy="true"` + `aria-disabled="true"`, **không bao giờ** `disabled` gốc: nút giữ focus, và nút submit vẫn có
-  `name=value` trong `new FormData(form, submitter)`.
-- Spinner `.td-btn__spinner` hiện ra; markup viết tay chưa có spinner thì được tạo một lần (bằng DOM, không `innerHTML`).
-  Chữ trần (`<button class="td-btn">Lưu</button>`) được gói một lần vào `<span class="td-btn__label">` để mờ đi dưới
-  spinner — code của bạn đọc `button.firstChild.nodeValue` sẽ thấy khác; muốn nguyên vẹn thì in sẵn `.td-btn__label` như
-  `td_button()`.
-- Link `a.td-btn`: `href` được gỡ tạm (đặt `tabindex` **trước** khi gỡ `href`, thêm `role="link"`), hết bận thì trả lại
-  đúng `href` / `tabindex` / `role` / `aria-disabled` đã có (khôi phục `href` **trước** khi gỡ `tabindex`). Link vốn không
-  dùng được (không `href`, hoặc `aria-disabled="true"` của bạn) giữ `tabindex="-1"` trong lúc bận.
-- Click bị nuốt bởi **một** listener capture trên `document` (cài lần đầu có nút bận, không bao giờ gỡ): chuột, chạm,
-  Enter / Space, click vào icon / SVG bên trong nút, và **implicit submission** (Enter trong ô nhập khi nút gửi mặc định
-  đang bận) đều không tới trang.
-- Bật bận hai lần không chụp lại trạng thái bận (idempotent). Nút `aria-busy` do server in sẵn: `setButtonBusy(b, false)`
-  chỉ gỡ dấu bận.
-
-Giới hạn của guard: chỉ có từ lần bận **đầu tiên** của document đó (nút `aria-busy` server in sẵn mà chưa từng qua helper /
-`td-button` thì chưa được bảo vệ); listener capture trên `window` hoặc đăng ký trên `document` trước đó vẫn chạy trước;
-`form.submit()` / `form.requestSubmit()` gọi bằng code không đi qua nút nên không bị chặn.
-
-#### Mẫu AJAX với nút thường
-
-```js
-form.addEventListener('submit', (e) => {
-  e.preventDefault();                                  // đồng bộ, TRƯỚC runWithButton
-  const submitter = e.submitter;                       // nút được bấm (null khi requestSubmit() không truyền nút)
-  runWithButton(submitter ?? form.querySelector('[type=submit]'), async () => {
-    // FormData(form, submitter) ném TypeError khi submitter là null → chỉ truyền khi có
-    const body = submitter ? new FormData(form, submitter) : new FormData(form);
-    const res = await fetch(form.action, { method: 'POST', body });
-    if (!res.ok) throw new Error(res.status);          // lỗi → bận được gỡ, caller catch
-  }).catch(showError);
-});
-```
-
-`new FormData(form, submitter)` lấy đúng `name=value` của nút được bấm vì nút bận **không** bị `disabled` gốc. Enter
-trong ô nhập cũng có `submitter` (nút gửi mặc định). `submitter` là `null` khi gọi `form.requestSubmit()` không đối số
-(hoặc `dispatchEvent` tay) — khi đó phải dùng `new FormData(form)` một tham số như mẫu trên.
-
-#### Submit thường (không AJAX) + bfcache
-
-```js
-form.addEventListener('submit', (e) => {
-  if (e.submitter) setButtonBusy(e.submitter, true);   // không preventDefault: trang sắp điều hướng
-});
-// Back / Forward trả trang từ bfcache với nút còn bận → gỡ
-addEventListener('pageshow', (e) => {
-  if (e.persisted) for (const b of document.querySelectorAll('.td-btn[aria-busy="true"]')) setButtonBusy(b, false);
-});
-```
-
-Giới hạn: **không** dùng công thức này cho `target="_blank"`, `download`, link mở cửa sổ khác hay form trả file (trang
-không điều hướng nên nút bận mãi — dùng `runWithButton` với thao tác thật). Validate native lỗi thì không có `submit`, nút
-không bận (đúng).
-
-> **Bận không thay cho idempotency phía server.** Chặn bấm hai lần chỉ bớt một nguồn yêu cầu trùng; nhiều tab, retry mạng,
-> bfcache restore vẫn gửi trùng được — server vẫn phải xử lý an toàn khi nhận lại cùng yêu cầu.
-
-### Disabled
-
-```html
-<td-button disabled>Không bấm được</td-button>
-```
-
-```js
-btn.setDisabled(true);  // = setAttribute('disabled', '')
-```
-
-`disabled` là disabled native của `<button>` (với link: xem [Nút dạng link](#nút-dạng-link-href)): không click,
-không focus, ra khỏi thứ tự Tab. Giao diện: nền nhạt đặc,
-chữ xám, viền nhạt, không bóng (xem [Tương phản](#tương-phản-và-các-đánh-đổi-có-chủ-đích)).
-
-### Dùng trong form
-
-`td-button` không phải form-associated, nhưng nó render một `<button>` thật trong light DOM, nên `type` hoạt động với
-`<form>` bao quanh như nút thường:
-
-```html
-<form id="profile" action="/profile" method="post">
-  <td-input-field name="name" label="Họ tên" required></td-input-field>
-  <td-button type="submit">Lưu</td-button>
-  <td-button type="reset" variant="secondary">Nhập lại</td-button>
-  <td-button variant="secondary">Không làm gì với form</td-button>
-</form>
-```
-
-- `type` mặc định là `button` (bấm **không** submit form). Chỉ nhận `button` | `submit` | `reset`; giá trị khác rơi
-  về `button`.
-- `name` / `value` (0.18.0) được chuyển xuống `<button>` bên trong — đó là **submitter thật**, nên submit native và
-  `new FormData(form, e.submitter)` có cặp `name=value` của **đúng nút được bấm**. Đổi / gỡ attribute cập nhật tại chỗ
-  (gỡ `name` → không gửi gì). Property `el.name` / `el.value` đọc/ghi attribute. Không có `name` thì nút không gửi dữ
-  liệu gì. `form` **không** được chuyển xuống (nút luôn thuộc `<form>` bao quanh).
-
-```html
-<form method="post" action="/don-hang/12">
-  <td-button type="submit" name="action" value="approve" variant="success">Duyệt</td-button>
-  <td-button type="submit" name="action" value="reject" variant="danger">Từ chối</td-button>
-</form>
-<!-- bấm "Từ chối" → POST action=reject -->
-```
-
-- Nút `disabled` với `type="submit"` không submit.
-
-### Nút bật/tắt, nút mở menu (ARIA trạng thái, 0.19.0)
-
-`aria-pressed`, `aria-expanded`, `aria-controls`, `aria-haspopup` đặt trên `<td-button>` được **chuyển xuống**
-`<button>` / `<a>` bên trong (phần tử có role mà trình đọc màn hình đọc). Đổi attribute → cập nhật tại chỗ (không
-render lại, không mất focus); gỡ attribute → gỡ ở dưới. Host vẫn giữ attribute của bạn.
-
-```html
-<!-- nút bật/tắt -->
-<td-button variant="secondary" aria-pressed="false" id="bold">Đậm</td-button>
-<!-- nút mở menu -->
-<td-button variant="secondary" aria-haspopup="menu" aria-expanded="false" aria-controls="user-menu">Tài khoản</td-button>
-```
-
-```js
-const b = document.getElementById('bold');
-b.addEventListener('click', () => b.setAttribute('aria-pressed', String(b.getAttribute('aria-pressed') !== 'true')));
-```
-
-| Attribute | Giá trị được chuyển |
-|---|---|
-| `aria-pressed` | `true` \| `false` \| `mixed` |
-| `aria-expanded` | `true` \| `false` |
-| `aria-haspopup` | `true` \| `false` \| `menu` \| `listbox` \| `tree` \| `grid` \| `dialog` |
-| `aria-controls` | nguyên văn (danh sách id cách nhau bởi dấu cách); rỗng / toàn khoảng trắng → không chuyển |
-
-Giá trị ngoài danh sách (ví dụ `aria-pressed="yes"`) **không** được chuyển xuống và có `console.warn` một lần. Chỉ
-đúng 4 attribute này (và `aria-label`) được chuyển; các `aria-*` khác nằm lại trên host.
-
-### Nút trong bảng, vùng dày đặc hoặc trên bề mặt nổi
-
-Từ 0.20.0 nút không bao giờ có `backdrop-filter`, nên đặt trong `.td-table`, trong `data-td-density="dense"` hay bên trong
-modal / menu đều giống nhau, không cần xử lý riêng (`data-td-density` vẫn đặt được, không còn tác dụng với nút):
-
-```html
-<div data-td-density="dense">
-  <td-button size="sm" variant="secondary">Sửa</td-button>
-  <td-button size="sm" variant="danger">Xoá</td-button>
-</div>
-```
+→ Chuyển sang [Button: disabled, form, nút bật/tắt và bề mặt dày đặc](../guides/button-forms-and-aria.md).
 
 ## Responsive (0.34.0)
 
@@ -451,7 +256,7 @@ trang hay bị cắt `…` — nhãn hành động bị cắt có thể đổi n
 | `download` | string | — | Chỉ với `href`: chuyển xuống `<a download>`; tên file được lọc ký tự đường dẫn. 0.17.0. |
 | `name` | string | — | Chuyển xuống `<button>` bên trong (submitter thật, gửi `name=value` khi submit). Không áp cho link. 0.18.0. |
 | `value` | string | — | Đi kèm `name`, chuyển xuống `<button>` bên trong. Không áp cho link. 0.18.0. |
-| `aria-pressed` | string | — | Chuyển xuống `<button>` / `<a>`; giá trị hợp lệ: xem [ARIA trạng thái](#nút-bậttắt-nút-mở-menu-aria-trạng-thái-0190). 0.19.0. |
+| `aria-pressed` | string | — | Chuyển xuống `<button>` / `<a>`; giá trị hợp lệ: xem [ARIA trạng thái](../guides/button-forms-and-aria.md#nút-bậttắt-nút-mở-menu-aria-trạng-thái-0190). 0.19.0. |
 | `aria-expanded` | string | — | Chuyển xuống (giá trị: xem mục ARIA trạng thái ở trên). 0.19.0. |
 | `aria-controls` | string (IDREF) | — | Chuyển xuống nguyên văn (rỗng → bỏ). 0.19.0. |
 | `aria-haspopup` | string | — | Chuyển xuống (giá trị: xem mục ARIA trạng thái ở trên). 0.19.0. |
@@ -474,7 +279,7 @@ boolean trả về `true/false`; property chuỗi trả về `''` khi không có
 
 Nút không phải `<td-button>` (PHP `td_button()`, markup viết tay): dùng hàm tự do `setButtonBusy` / `runWithButton`
 (module `@dazzxq/td-components/button-busy` hoặc barrel), xem
-[Nút `.td-btn` thường](#nút-td-btn-thường-setbuttonbusy--runwithbutton-0960).
+[Nút `.td-btn` thường](../guides/button-async.md#nút-td-btn-thường-setbuttonbusy--runwithbutton-0960).
 
 Muốn focus nút bằng code, focus phần tử `.td-btn` bên trong: `el.querySelector('.td-btn').focus()` (thẻ
 `td-button` tự nó không focus được; với `href` phần tử đó là `<a>`).
@@ -670,45 +475,9 @@ Không dùng PHP thì in tay đúng khối `<button class="td-btn …">` ở tr�
 có các tính năng JS (`run()`, loading tự động). Các file `test/contracts/*.html` trong repo kit chỉ là **fixture test** (không nằm trong gói npm, icon trong đó viết tắt) — đừng copy từ đó. Xem thêm [WordPress & PHP](../guides/wordpress-php.md) và
 [bảng class cũ](../upgrading/class-map.md).
 
-### Hợp đồng SSR `button@1` — hydrate tại chỗ (0.25.0)
+<a id="hợp-đồng-ssr-button1--hydrate-tại-chỗ-0250"></a>
 
-Muốn **cả** nút có dáng ngay khi chưa có JS **và** đủ tính năng component (`loading`, `run()`, đổi attribute…) mà
-không bị "nháy" chữ trần lúc module tải: dùng [chế độ element của adapter PHP](../guides/php-adapter.md#chế-độ-element-ssr--hydrate-tại-chỗ-0250)
-(`'element' => true` hoặc `Td::configure(…, ['ssr_elements' => true])`). PHP in host đánh dấu + đúng control mà
-`td-button` sẽ tự render:
-
-```html
-<td-button data-td-ssr="button@1" variant="primary" size="md" label="Lưu" type="submit" name="action" value="save">
-  <button class="td-btn td-btn--primary td-btn--md" type="submit" name="action" value="save"><span class="td-btn__label">Lưu</span><span class="td-btn__spinner td-spinner td-spinner--sm" aria-hidden="true" hidden>…</span></button>
-</td-button>
-```
-
-Khi module nạp, `td-button` **nhận** markup đó thay vì render lại:
-
-- **Điều kiện nhận** (`canHydrate()`): host có `data-td-ssr="button@1"`; con trực tiếp duy nhất là `.td-btn`; cấu trúc
-  bằng đúng cái `render()` sẽ sinh ra với attribute **hiện tại** của host (đọc sau khi đã áp property gán sớm, kể cả
-  attribute đổi trước khi define): thẻ (`<a>` ⇔ host có `href`), class variant / size / `full-width`, `type`,
-  `target` / `rel` / `download`, icon (tên registry + vị trí), text nhãn, spinner. Host có `color` / `text-color` →
-  không nhận. Mọi node được giữ (control, nhãn, ô icon, spinner) chỉ được mang attribute trong **allowlist** đúng với
-  những gì helper PHP / `render()` sinh ra — có `on*`, `style`, `formaction`, `form*`, `popovertarget`… → không nhận,
-  render lại sạch (hydrate chỉ tin markup của helper kit).
-- **Trạng thái áp tại chỗ** (không render lại): `loading`, `disabled`, `name` / `value`, `aria-label`,
-  `aria-pressed` / `aria-expanded` / `aria-haspopup` / `aria-controls`, giá trị `href`, spinner `hidden`. Không phát
-  sự kiện nào.
-- **Giữ nguyên:** node `<button>` / `<a>` (ai đang giữ tham chiếu vẫn đúng), focus, kích thước (không xô layout).
-- **Không khớp** → render như cũ, không lỗi. `data-td-ssr` bị gỡ sau lần kết nối đầu (nhận hay không).
-- **Gỡ ra rồi gắn lại** (di chuyển node): từ 0.25.0 `td-button` **gắn lại listener tại chỗ**, không render lại (giữ
-  node, không nhân đôi listener — kể cả khi attribute cấu trúc đổi trong lúc tách khỏi trang) — áp cho mọi
-  `td-button`, kể cả tạo bằng JS. Trước khi gắn lại, markup được **kiểm lại** (`canRebind()`): bị sửa lúc tách
-  (cấu trúc, hoặc attribute ngoài allowlist như `formaction`, `style`) → render lại.
-- Link SSR có `tabindex` / `role` riêng (qua `attrs` của `td_link`): giữ khi hydrate, `loading` / `disabled` tạm ghi
-  đè, tắt state thì **khôi phục** giá trị riêng đó.
-- `<td-button>` tạo bằng JS hoặc viết tay **không** có dấu: không đổi gì (render như trước). Trước khi module nạp,
-  host viết tay được `td.css` giữ chỗ chiều cao (`min-height` 2.5rem; `size="sm"` 2rem, `size="lg"` 3rem) để đỡ xô
-  layout — nhưng chỉ SSR mới hết nháy hẳn.
-
-`TdButton.SSR_SCHEMA` (= `1`) là phiên bản **cấu trúc markup**, không phải phiên bản gói; chỉ tăng khi giả định
-hydrate đổi.
+→ Chuyển sang [Button: hợp đồng SSR button@1](../reference/button-ssr.md).
 
 ## Bàn phím & trợ năng
 
@@ -720,7 +489,7 @@ hydrate đổi.
 - Disabled: disabled native, ra khỏi thứ tự Tab.
 - Icon luôn `aria-hidden`. Nút chỉ có icon phải có `aria-label` (được chuyển xuống `<button>`).
 - Nút bật/tắt / nút mở menu: đặt `aria-pressed` / `aria-expanded` / `aria-controls` / `aria-haspopup` trên host, kit
-  chuyển xuống control bên trong (0.19.0, xem [mục trên](#nút-bậttắt-nút-mở-menu-aria-trạng-thái-0190)). Site tự
+  chuyển xuống control bên trong (0.19.0, xem [mục trên](../guides/button-forms-and-aria.md#nút-bậttắt-nút-mở-menu-aria-trạng-thái-0190)). Site tự
   cập nhật giá trị khi trạng thái đổi.
 - Vùng bấm trên màn cảm ứng tối thiểu 44 px (`--td-touch-min`).
 - Tôn trọng `prefers-reduced-motion` (tắt transition và hiệu ứng nhấn), `prefers-reduced-transparency`,
@@ -755,7 +524,7 @@ Chuẩn chung: [Cảm ứng](../guides/touch.md).
 - **`text-color` không ăn**: chỉ có tác dụng cùng `color`.
 - **Đổi nội dung thẻ sau khi render không cập nhật chữ**: dùng `label`.
 - **Trang PHP: nút hiện chữ trần rồi mới thành nút**: đang in `<td-button>Nhãn</td-button>` tay — dùng chế độ element
-  của `td_button()` ([hợp đồng SSR](#hợp-đồng-ssr-button1--hydrate-tại-chỗ-0250)).
+  của `td_button()` ([hợp đồng SSR](../reference/button-ssr.md#hợp-đồng-ssr-button1--hydrate-tại-chỗ-0250)).
 - **Quên `catch` khi dùng `run()`**: lỗi của hàm được ném lại, không bắt sẽ thành unhandled rejection.
 - **Cần nút mờ đi khi disabled**: đừng tự đặt `opacity`; đổi các token `--td-btn-disabled-*`.
 
