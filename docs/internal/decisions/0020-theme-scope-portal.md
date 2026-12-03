@@ -1,6 +1,6 @@
 # ADR 0020 — Theme theo vùng + cầu portal
 
-- Trạng thái: Accepted 2026-10-05 (v0.42.0, plan [v0.41.0-theming.md](../plans/v0.41.0-theming.md) R2 — N5 / N6, QĐ15–QĐ17)
+- Trạng thái: Accepted 2026-10-05 (v0.42.0, plan v0.41.0-theming.md R2 — N5 / N6, QĐ15–QĐ17)
 - Liên quan: [ADR 0008](0008-drop-tailwind-token-css.md) (token + layer), [ADR 0011](0011-minimal-surfaces.md) (bề mặt),
   [ADR 0005](0005-csp-strict-cssom-adopted-sheets.md) (CSSOM dưới CSP strict)
 

@@ -1,6 +1,6 @@
 # ADR 0041 — Upload nền từ lưới của `td-media-picker` (bổ sung ADR 0013)
 
-Trạng thái: **chấp nhận** — 2026-11-03 (v0.95.0). Plan [v0.95.0-media-picker-bulk](../plans/v0.95.0-media-picker-bulk.md).
+Trạng thái: **chấp nhận** — 2026-11-03 (v0.95.0). Plan v0.95.0-media-picker-bulk.
 Liên quan: [ADR 0013](0013-media-picker-boundary.md) (ranh giới picker / adapter).
 
 ## Bối cảnh

@@ -99,7 +99,8 @@ rỗng) và có ghi chú "server nên gửi dạng chuỗi". **ID, mã, số ti�
 
 ### 4. Loại thay đổi (kit tính khi không có `kind`)
 
-*Rỗng* = thiếu, `undefined`, `null`, chuỗi chỉ có khoảng trắng, `[]`, `{}`.
+*Rỗng* = thiếu, `undefined`, `null`, chuỗi chỉ có khoảng trắng, `[]`, `{}`. `null → giá trị` là **Thêm** (không phải Đổi):
+đúng ngôn ngữ audit log ("trường có giá trị lần đầu"), và server không chắc giữ được khác biệt thiếu khoá / `null` qua JSON.
 
 | Trước | Sau | Kết quả |
 |---|---|---|

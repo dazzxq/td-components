@@ -1,6 +1,6 @@
 # ADR 0039 — Icon owner tự vẽ trong registry core (`"source": "td"`, `paint: "fill"`), bổ sung ADR 0010
 
-Trạng thái: **chấp nhận** — 2026-11-03 (v0.94.0). Plan [v0.94.0-icons-picker](../plans/v0.94.0-icons-picker.md) (Codex plan APPROVE r3); owner chốt 2026-11-03: "cứ cho vào" (chín glyph bố cục của dcms2, lấy nguyên hình).
+Trạng thái: **chấp nhận** — 2026-11-03 (v0.94.0). Plan v0.94.0-icons-picker (Codex plan APPROVE r3); owner chốt 2026-11-03: "cứ cho vào" (chín glyph bố cục của dcms2, lấy nguyên hình).
 Liên quan: [ADR 0010](0010-icon-registry.md) (registry, dữ liệu Lucide), [ADR 0007](0007-td-canonical-over-dcms.md) (dcms2 độc lập, kit là nguồn chuẩn).
 
 ## Bối cảnh

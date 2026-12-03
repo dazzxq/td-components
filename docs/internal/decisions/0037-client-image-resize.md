@@ -1,6 +1,6 @@
 # ADR 0037 — Resize ảnh ở trình duyệt trước khi upload: opt-in policy, canvas trên main thread, metadata byte-level, hàng đợi FIFO một slot
 
-Trạng thái: **chấp nhận** — 2026-11-01 (v0.90.0). Plan [v0.90.0-image-resize](../plans/v0.90.0-image-resize.md) (Codex plan APPROVE r3); nghiên cứu [image-resize-before-upload](../research/image-resize-before-upload-2026-10-31.md), [R3 kịch bản](../research/image-resize-codex-r3-2026-10-31.md), [metadata R1](../research/image-resize-metadata-codex-r1-2026-10-31.md), [metadata R2](../research/image-resize-metadata-codex-r2-2026-10-31.md) (hai phiên Codex think, đều CONSENSUS). Owner chốt 2026-10-31: "khi upload cần resize ở frontend; mỗi site một chất lượng", mặc định metadata `keep`.
+Trạng thái: **chấp nhận** — 2026-11-01 (v0.90.0). Plan v0.90.0-image-resize (Codex plan APPROVE r3); nghiên cứu [image-resize-before-upload](../research/image-resize-before-upload-2026-10-31.md), [R3 kịch bản](../research/image-resize-codex-r3-2026-10-31.md), [metadata R1](../research/image-resize-metadata-codex-r1-2026-10-31.md), [metadata R2](../research/image-resize-metadata-codex-r2-2026-10-31.md) (hai phiên Codex think, đều CONSENSUS). Owner chốt 2026-10-31: "khi upload cần resize ở frontend; mỗi site một chất lượng", mặc định metadata `keep`.
 Liên quan: [ADR 0013](0013-media-picker-boundary.md) (ranh giới picker / app: server là ranh giới tin cậy), [0015](0015-td-cropper.md) (kit không tạo pixel *sau* upload; crop vẫn chạy trên asset), [0008](0008-drop-tailwind-token-css.md) (CSP, không `<style>` / `style=""`).
 
 ## Bối cảnh

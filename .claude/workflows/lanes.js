@@ -15,7 +15,7 @@ export const meta = {
 //   tests   đối số của `node --test`, vd "src/form/td-button.test.js" (bắt buộc với kind 'code')
 //   browser file *.browser-test.js chạy MỘT lần trên Chromium (tuỳ chọn, cách nhau bằng dấu phẩy)
 //   notes, model ('sonnet' mặc định | 'opus' cho việc khó theo CLAUDE.md global),
-//   kind    'code' (mặc định) | 'plan' (chỉ viết plan ở docs/internal/plans/, phiên chính chạy /codex-plan-review)
+//   kind    'code' (mặc định) | 'plan' (chỉ viết plan ở docs/internal/work/active/, phiên chính chạy /codex-plan-review)
 //
 // KHÔNG có cổng trình duyệt nặng trong lane (test:browser đủ 3 engine, test:csp, test:engines, test:responsive, test:touch,
 // test:theme, contrast): hai bộ Playwright chạy cùng lúc trên máy này cho đỏ giả (load ~25, 09/10/2026). Phiên chính chạy
@@ -88,13 +88,13 @@ const setup = (l) => `Chuẩn bị worktree (bắt buộc):
 
 const planWork = (l) => `Bạn viết PLAN (không code) cho một việc của lô "${l.name}", trong worktree riêng. Không cần npm.
 - Nhánh đi từ \`${base}\` (KHÔNG từ HEAD của worktree): \`BASE_SHA=$(git rev-parse --verify '${base}^{commit}')\` phải ra SHA, rồi tạo nhánh từ ĐÚNG SHA đó: \`git switch -c ${l.name} "$BASE_SHA"\`. Nhánh \`${l.name}\` đã tồn tại hoặc base không có: DỪNG, ghi \`blocked\`, không xoá / ghi đè nhánh.
-- Bắt đầu từ docs/internal/README.md, đọc luật liên quan (conventions.md, design/liquid-glass.md, design/touch.md, security-model.md) + code để plan khớp code THẬT (đường dẫn, class, attribute / property / event / hook, token \`--td-*\` hiện có). Mẫu định dạng: plan mới nhất trong docs/internal/plans/ (\`ls -t\`). Con số trong docs (số test, số state) là ảnh chụp: đo lại, đừng chép.
-- Ghi plan vào docs/internal/plans/${l.name}.md (phiên chính đổi tên thành vX.Y.Z-… khi đánh version). Plan có: tóm tắt, phạm vi / không làm, thay đổi theo file, API công khai (attribute / property / event / hook / token) và tương thích ngược, bảo mật (escaping theo ngữ cảnh, CSP), trợ năng + cảm ứng, test (node / browser / cổng nào đổi baseline), docs sẽ sửa, rủi ro, ước lượng.
+- Bắt đầu từ docs/internal/README.md, đọc luật liên quan (conventions.md, design/liquid-glass.md, design/touch.md, security-model.md) + code để plan khớp code THẬT (đường dẫn, class, attribute / property / event / hook, token \`--td-*\` hiện có). Định dạng: docs/internal/docs-standard.md mục 6 (dòng đầu sau H1 là \`Status: active\`, ngay sau là \`Owner-decision: <YYYY-MM-DD> <tóm tắt>\`; \`npm run check:docs\` kiểm). Con số trong docs (số test, số state) là ảnh chụp: đo lại, đừng chép.
+- Ghi plan vào docs/internal/work/active/${l.name}.md (phiên chính đổi tên thành vX.Y.Z-… khi đánh version). Plan có: tóm tắt, phạm vi / không làm, thay đổi theo file, API công khai (attribute / property / event / hook / token) và tương thích ngược, bảo mật (escaping theo ngữ cảnh, CSP), trợ năng + cảm ứng, test (node / browser / cổng nào đổi baseline), docs sẽ sửa, rủi ro, ước lượng.
 - Lựa chọn UX người dùng nhìn thấy và mọi câu hỏi cần owner quyết: ghi mục "Câu hỏi mở" kèm mặc định đề xuất (không chôn vào "không làm"), KHÔNG dừng vì nó.
 
 Mục tiêu và ngữ cảnh:
 ${l.goal}
-${l.notes ? `Ghi chú: ${l.notes}\n` : ''}Commit trên nhánh (message tiếng Anh như git log: \`docs(plan): …\`, kết bằng dòng \`${who(l)}\`). KHÔNG push, KHÔNG code ngoài docs/internal/plans/. Mâu thuẫn lớn với docs / code: ghi vào \`blocked\`.`
+${l.notes ? `Ghi chú: ${l.notes}\n` : ''}Commit trên nhánh (message tiếng Anh như git log: \`docs(plan): …\`, kết bằng dòng \`${who(l)}\`). KHÔNG push, KHÔNG code ngoài docs/internal/work/active/. Mâu thuẫn lớn với docs / code: ghi vào \`blocked\`.`
 
 const work = (l) => `Bạn làm MỘT việc của lô "${l.name}" trong worktree riêng của td-components (Web Components không Shadow DOM, CSP strict, vanilla JS, ship source).
 

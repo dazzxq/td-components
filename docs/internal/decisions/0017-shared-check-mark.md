@@ -1,6 +1,6 @@
 # ADR 0017 — Ô tick chung: một phần hình `.td-check` = hình của `td-checkbox` cho mọi "tick để chọn"
 
-Trạng thái: chấp nhận (2026-10-05). Nguồn: plan [v0.36.0-polish](../plans/v0.36.0-polish.md) mục A, QĐ 1–5; yêu cầu
+Trạng thái: chấp nhận (2026-10-05). Nguồn: plan v0.36.0-polish mục A, QĐ 1–5; yêu cầu
 owner mục 1 ("mọi tick để chọn giống hệt `td-checkbox`").
 
 ## Bối cảnh

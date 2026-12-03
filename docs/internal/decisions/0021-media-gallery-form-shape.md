@@ -1,6 +1,6 @@
 # ADR 0021 — Gallery ảnh: element riêng, hai dạng FormData, fail closed không bao giờ "xoá hết"
 
-- Trạng thái: Accepted 2026-10-05 (v0.43.0, plan [v0.43.0-media-gallery.md](../plans/v0.43.0-media-gallery.md) — QĐ 1, 8,
+- Trạng thái: Accepted 2026-10-05 (v0.43.0, plan v0.43.0-media-gallery.md — QĐ 1, 8,
   14, 15, 15b, 19; owner O1 / O2)
 - Liên quan: [ADR 0013](0013-media-picker-boundary.md) (danh tính = `assetId`, FormData của media field là API công khai),
   [ADR 0012](0012-ssr-hydration.md) (SSR + hydrate tại chỗ), [ADR 0015](0015-td-cropper.md) (crop chỉ là toạ độ),
@@ -21,7 +21,7 @@ server** — đổi sau là phá site:
 
 ### 1. Element riêng `<td-media-gallery>` (+ PHP `td_media_gallery()`, hợp đồng SSR `media-gallery@1`)
 
-> **v0.81.0: hợp đồng SSR hiện là `media-gallery@2`** (bỏ `div.__bar`, X đỏ + `div.__actions` trong `__media`, nút Thêm thành `li.__add-cell` cuối lưới; hình dạng form không đổi). Markup `@1` đã cache được render lại an toàn. Xem plan [v0.81.0](../plans/v0.81.0-media-gallery-dcms2-grid.md). Phần dưới giữ nguyên lịch sử `@1`.
+> **v0.81.0: hợp đồng SSR hiện là `media-gallery@2`** (bỏ `div.__bar`, X đỏ + `div.__actions` trong `__media`, nút Thêm thành `li.__add-cell` cuối lưới; hình dạng form không đổi). Markup `@1` đã cache được render lại an toàn. Xem plan v0.81.0. Phần dưới giữ nguyên lịch sử `@1`.
 
 Không thêm `multiple` vào `<td-media-field>`: hợp đồng của field là **một giá trị** (`value: string`, sáu attribute đơn
 trị), và 1264 dòng state machine của field cho một ảnh sẽ thêm một chiều ở mọi nhánh. Gallery giữ **hợp đồng** của field
@@ -78,7 +78,7 @@ có ở 0.43 (owner O1) — thêm sau bằng opt-in `caption` → `name[i][capti
 
 ## Phụ lục v0.51.0 (2026-10-06) — chú thích theo ảnh + giới hạn độ dài mềm
 
-Plan [v0.51.0-gallery-caption](../plans/v0.51.0-gallery-caption.md) (QĐ 1–23, Codex plan-review r1–r3). Additive: không ADR
+Plan v0.51.0-gallery-caption (QĐ 1–23, Codex plan-review r1–r3). Additive: không ADR
 mới, không đổi version hình dạng form, hợp đồng SSR vẫn `media-gallery@1` (markup không bật tính năng mới giống từng byte
 0.50, nên markup 0.43–0.50 vẫn được nhận tại chỗ).
 

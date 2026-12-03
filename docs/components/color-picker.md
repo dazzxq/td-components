@@ -22,6 +22,8 @@ Form-associated: form gửi `name=#rrggbb`. Có helper PHP `td_color_picker()` (
 **Ngoài phạm vi (0.48.0):** màu trong suốt / alpha, `<input type="color">` của hệ điều hành trong popup, "màu gần đây"
 (kit không ghi `localStorage` — app tự đưa vào `presets`), nhập `hsl()` / `hwb()` / `lab()` / 148 tên màu CSS mở rộng,
 xuất dạng khác `#rrggbb`, chặn màu "không đạt tương phản", chọn nhiều màu, gradient.
+Không dùng `<input type="color">` vì popup của hệ điều hành mở chồng popup kit, khác nhau theo OS, không theme được, a11y
+không đều; nó cũng không có giá trị rỗng (luôn gửi `#000000`) nên không làm fallback không-JS được (dùng ô chữ có `pattern`).
 
 ## Ví dụ nhanh
 

@@ -203,7 +203,9 @@ table.columns = [
 
 - **Chỉ cột cuối.** `sticky: 'end'` trên cột không phải cột cuối, `'start'` (chưa hỗ trợ) hay giá trị khác → bỏ qua và
   một cảnh báo console cho mỗi loại. Không hỗ trợ nhiều cột ghim. Cột ghim bị ẩn (`hidden` / menu cột) thì không có gì
-  được ghim; cột đứng trước nó **không** được ghim thay.
+  được ghim; cột đứng trước nó **không** được ghim thay. Lý do chỉ cột cuối: ghim cột giữa làm các cột sau trượt dưới nó
+  (khó hiểu), nhiều cột ghim phải cộng dồn offset, còn `'start'` vướng cột chọn dòng đứng trước; dsuite (bên yêu cầu) chỉ
+  cần cột cuối.
 - **Nền đặc.** Ô thân dùng token `--td-table-sticky-col-bg` (mặc định `var(--td-table-bg)`) và phủ thêm đúng màu của
   dòng (zebra, hover / focus-within, dòng được chọn, chọn + hover) nên nhìn giống hệt ô thường cùng dòng. Ô tiêu đề luôn
   dùng `--td-table-head-sticky-bg`, có hay không `max-height`.

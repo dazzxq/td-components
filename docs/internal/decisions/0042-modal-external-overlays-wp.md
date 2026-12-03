@@ -1,6 +1,6 @@
 # ADR 0042 — Modal / drawer với UI ngoài mở chồng, kính opt-in, `compat/td-wp-admin.css`
 
-Trạng thái: **chấp nhận** — 2026-11-04 (v0.96.0). Plan [v0.96.0-modal-wp](../plans/v0.96.0-modal-wp.md).
+Trạng thái: **chấp nhận** — 2026-11-04 (v0.96.0). Plan v0.96.0-modal-wp.
 Liên quan: [ADR 0011](0011-minimal-surfaces.md) (minimal surfaces), [ADR 0008](0008-drop-tailwind-token-css.md) (`@layer`).
 
 ## Bối cảnh

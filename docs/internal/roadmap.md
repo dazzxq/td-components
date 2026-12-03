@@ -28,7 +28,7 @@ Chỉ làm khi có site cần (owner 2026-10-08), trừ khi ghi khác.
 - InputField helper `getById`
 - Preset Tailwind tuỳ chọn, chỉ khi có site Tailwind yêu cầu
 - Component dwp / 135 chưa quyết: chỉ mang khi owner chốt (đã có quyết định 05/11 cho từng component, xem CHANGELOG 0.105.0)
-- External: s3 dashboard re-vendor bản CSP-hardened (xem [history](history/README.md#v03--csp-strict-2026-06-10))
+- External: s3 dashboard re-vendor bản CSP-hardened (việc còn lại từ v0.3 CSP strict, xem CHANGELOG 0.3.0)
 
 ### Đã quyết không làm (giữ để khỏi hỏi lại)
 

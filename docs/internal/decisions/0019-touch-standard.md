@@ -1,6 +1,6 @@
 # ADR 0019 — Chuẩn hành vi cảm ứng toàn kit
 
-Trạng thái: chấp nhận (2026-10-05). Nguồn: plan [v0.36.2-touch](../plans/v0.36.2-touch.md) (Codex plan-review APPROVE
+Trạng thái: chấp nhận (2026-10-05). Nguồn: plan v0.36.2-touch (Codex plan-review APPROVE
 vòng 3), đồng thuận Claude × Codex `/codex-think-about` (luật 1–15); yêu cầu owner 2026-10-05 ("ngoài responsive chuẩn ra
 thì còn phải hỗ trợ behaviors touch chuẩn nhất có thể cho toàn bộ components"). Số 0018 đã giữ chỗ cho chọn dòng bảng
 (v0.37). Luật chi tiết (kiểm được): [design/touch.md](../design/touch.md).

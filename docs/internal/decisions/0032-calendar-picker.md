@@ -1,6 +1,6 @@
 # ADR 0032 — Lịch dạng lưới cho `<td-datetime-picker>`, thay tại chỗ; bỏ cửa sổ năm 2000–2099
 
-Trạng thái: **chấp nhận** — 2026-10-09 (v0.60.0). Plan [v0.60.0-calendar-picker](../plans/v0.60.0-calendar-picker.md); kết quả đo M0
+Trạng thái: **chấp nhận** — 2026-10-09 (v0.60.0). Plan v0.60.0-calendar-picker; kết quả đo M0
 ở mục "Kết quả M0" của plan.
 Nguồn: owner duyệt 2026-10-09 sau `/codex-think-about` (Claude × Codex, đồng thuận vòng 1).
 Liên quan: [ADR 0006](0006-modal-no-backdrop-close.md) (modal không đóng bằng nền),
@@ -66,7 +66,7 @@ Ba ô số gõ tay; dòng xem trước; hoạt ảnh bánh xe "cuộn từ 00" l
 
 ## Hệ quả
 
-> **Bổ sung v0.61.0 (plan [v0.61.0-range-calendar](../plans/v0.61.0-range-calendar.md); không ADR mới — cùng element, cùng lưới):**
+> **Bổ sung v0.61.0 (plan v0.61.0-range-calendar; không ADR mới — cùng element, cùng lưới):**
 > - Quyết định 9 **đã hiện thực**: lưới nhận hook `cellState` (`{ selected, role, preview, disabled, dimmed, label }`) + `refreshCells()`,
 >   `onFocusDate`, `onHoverDate`; `<td-datetime-range>` chọn khoảng trên cùng lưới (`src/utils/range-selection.js`). Quyết định 10 **hoàn tất**:
 >   `datetime-panel.js` và `.td-dtp-panel*` đã xoá; chỉ còn một bản bánh xe (`time-wheels.js`).

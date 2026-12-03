@@ -92,7 +92,7 @@ style với baseline, animation của spinner thực sự chạy. Danh mục con
 
 ## 5. Bí mật của td-masked-value (v0.31.0)
 
-Hợp đồng (plan [v0.31.0](plans/v0.31.0-sortable-masked.md) quyết định 15–21; trang người dùng
+Hợp đồng (plan v0.31.0 quyết định 15–21; trang người dùng
 [masked-value.md](../components/masked-value.md#bảo-mật)):
 
 - **Kit không bao giờ thấy giá trị thật ngoài kết quả `reveal()`.** Chuỗi che do server tính; kit không có hàm che, và PHP `td_masked_value()` không có tham số giá trị thật (lý do: [php-adapter › td_masked_value](../guides/php-adapter.md#td_masked_value-0310)).
@@ -150,7 +150,7 @@ tin cậy; adapter và descriptor do dev của site viết nhưng chạy trong t
 - **Không toàn cục**: không biến trên `window`; `configureDefaults` là registry cấp module.
 
 **Bổ sung v0.33** ([ADR 0013 › Bổ sung v0.33](decisions/0013-media-picker-boundary.md#bổ-sung-v033), plan
-[v0.33.0](plans/v0.33.0-media-picker-dcms-parity.md) quyết định 22-27, 31):
+v0.33.0 quyết định 22-27, 31):
 
 - **Tải từ URL (`uploadFromUrl`)**: kiểm URL ở client (`validateRemoteUrl`: trim, ≤ 2048 ký tự, `new URL()` hợp lệ,
   chỉ `http:` / `https:`, không `username` / `password`, có hostname) **chỉ là UX, không phải bảo mật**; giá trị gửi đi là
@@ -186,7 +186,7 @@ text, URL `javascript:` / `data:` / `file:` không thành `src`, không thuộc 
 
 **Bổ sung v0.35 — `td-cropper` + cắt ảnh trong picker / field** ([ADR 0015](decisions/0015-td-cropper.md),
 [ADR 0013 › Bổ sung v0.35](decisions/0013-media-picker-boundary.md#bổ-sung-v035), plan
-[v0.35.0](plans/v0.35.0-cropper.md) quyết định 2, 26, 28a, 29, 33):
+v0.35.0 quyết định 2, 26, 28a, 29, 33):
 
 - **Không bao giờ tạo pixel** (QĐ 2): `src/form/td-cropper.js`, `src/feedback/crop-dialog.js`, `src/utils/crop-geometry.js`
   không dùng `<canvas>`, `toBlob`, `toDataURL`, `getImageData`, `fetch(`, `createObjectURL` (guard test tĩnh trong
@@ -220,7 +220,7 @@ JS = PHP, engines a11y (`alt` = `<img src=x onerror=…>` chỉ là text; `src` 
 src`; không thuộc tính `style` ngoài `--_tdc-*` trên host), CSP gate state `td-cropper` + bước cắt picker.
 
 **Bổ sung v0.66 — bộ sưu tập (K8)** ([ADR 0013 › Bổ sung v0.66](decisions/0013-media-picker-boundary.md#bổ-sung-v066-k8), plan
-[v0.66.0](plans/v0.66.0-media-collections.md)): `adapter.collections()` trả dữ liệu do người dùng khác tạo (tên album, mô tả,
+v0.66.0): `adapter.collections()` trả dữ liệu do người dùng khác tạo (tên album, mô tả,
 ảnh bìa) → cùng mô hình không tin cậy:
 
 - **`normalizeCollections`** (`media-picker-core.js`) chạy trước DOM, trả **object mới** (không bao giờ object của adapter): kết
@@ -275,7 +275,7 @@ tạo; `rowKey` / `rowSelectable` / `onSelectChange` là callback của dev; l�
 
 ### 6b'. Bảng cây `td-table tree` (v0.57.0)
 
-[ADR 0030](decisions/0030-tree-table-treegrid.md), plan [v0.57.0-tree-table](plans/v0.57.0-tree-table.md). Mô hình đe
+[ADR 0030](decisions/0030-tree-table-treegrid.md), plan v0.57.0-tree-table. Mô hình đe
 doạ như 6b; thêm: dòng con (lồng, phẳng `parent-key`, hay trả từ `loadChildren`) cũng do người dùng khác tạo; thao tác
 hàng ("Xoá") phải luôn trúng **đúng dòng** sau khi cây đổi hình.
 
@@ -296,7 +296,7 @@ hàng ("Xoá") phải luôn trúng **đúng dòng** sau khi cây đổi hình.
 
 ## 6c. Bộ lọc ngoài, ẩn cột, `td-filter-chips` (v0.39.0)
 
-Plan [v0.39.0-filters-range](plans/v0.39.0-filters-range.md) QĐ 1–16. Mô hình đe doạ: giá trị bộ lọc đến từ **URL / form
+Plan v0.39.0-filters-range QĐ 1–16. Mô hình đe doạ: giá trị bộ lọc đến từ **URL / form
 của người dùng** (sửa được, chia sẻ được qua link) → không tin cậy ở mọi nơi kit chạm tới.
 
 - **`td-table` không đọc / ghi `location` / `history`** và không render `filters` ở đâu cả: chỉ sao nông + đóng băng
@@ -360,7 +360,7 @@ phục lại sẽ gửi `name=` = xoá). Danh sách điều kiện: [trang compo
   xác, text chính xác), hidden input đúng lớp / tên / giá trị / vị trí / `disabled`, ô alt chỉ thêm được `name` / `value`
   của bản no-JS. Lệch → render an toàn (không lấy node nào của markup lạ), chỉ giữ alt đang gõ + focus (theo id item).
 - **Server phải** kiểm lại toàn bộ (count, distinct, quyền, crop / focal): danh sách ở [trang component](../components/media-gallery.md#bảo-mật).
-- **v0.51.0 chú thích + giới hạn độ dài** (plan [v0.51.0-gallery-caption](plans/v0.51.0-gallery-caption.md), phụ lục ADR
+- **v0.51.0 chú thích + giới hạn độ dài** (plan v0.51.0-gallery-caption, phụ lục ADR
   0021):
   - **Chỉ là chữ:** control được render **rỗng**, giá trị gán bằng property `.value`; nhãn / bộ đếm / lỗi qua
     `textContent` / `escapeHtml`; PHP `Td::e` (textarea in `"\n" . Td::e($caption)` — `</textarea>` thành
@@ -395,7 +395,7 @@ phục lại sẽ gửi `name=` = xoá). Danh sách điều kiện: [trang compo
 
 ## 6g. `td-steps`, `td-timeline` (v0.45.0)
 
-Plan [v0.45.0-steps-timeline](plans/v0.45.0-steps-timeline.md). Dữ liệu (nhãn bước, tiêu đề / người làm / chi tiết sự
+Plan v0.45.0-steps-timeline. Dữ liệu (nhãn bước, tiêu đề / người làm / chi tiết sự
 kiện, `href`) đến từ app — thường từ dữ liệu người dùng nhập (ghi chú đơn, tên khách) → không tin cậy.
 
 - **Text, không HTML**: cả hai dựng bằng DOM API (`textContent` / `setAttribute`); không markdown, không `**bold**`, không
@@ -426,7 +426,7 @@ kiện, `href`) đến từ app — thường từ dữ liệu người dùng nh
 ## 6h. `td-diff` (v0.46.0)
 
 Bề mặt input: **dữ liệu audit không tin cậy** — giá trị do người dùng khác nhập, khoá JSON tuỳ ý, cấu trúc lớn / sâu /
-vòng lặp — đi vào DOM (JS) và HTML (PHP `td_diff` / `td_diff_snapshots`). Plan: `docs/internal/plans/v0.46.0-diff.md`.
+vòng lặp — đi vào DOM (JS) và HTML (PHP `td_diff` / `td_diff_snapshots`). Plan: v0.46.0-diff (git history).
 
 | Bề mặt | Luật | Ở đâu |
 |---|---|---|
@@ -669,7 +669,7 @@ Những thứ kit **cố ý không làm** và site phải làm, nếu không th�
 - Validate lại mọi giá trị form (`name[crop]`, `name[focal]`, `assetId`, OTP, checkbox) ở server — xem §6 và các ghi chú
   dưới.
 
-**Ghi chú v0.36.0** (plan [v0.36.0-polish](plans/v0.36.0-polish.md)):
+**Ghi chú v0.36.0** (plan v0.36.0-polish):
 
 - **`td-otp-input` chuẩn hoá input** khi gõ, dán, kéo thả, autofill (`otpNormalize` trong `src/utils/otp.js`; PHP
   `td__otp_value` cùng luật, bảng parity): luật chi tiết ở [otp-input.md](../components/otp-input.md). Đây là **UX**: server
@@ -684,7 +684,7 @@ Những thứ kit **cố ý không làm** và site phải làm, nếu không th�
   qua allowlist (`on*`, `style`, `data-td-*` bị chặn); `href` qua `Td::safeUrl` như `td_button`. Quyền của hành động là
   việc của server (nút chỉ là UI).
 
-**Ghi chú v0.38.0 — `td-scan-input`** (plan [v0.38.0-scan-input](plans/v0.38.0-scan-input.md) QĐ 7, 9, 18, 19; trang
+**Ghi chú v0.38.0 — `td-scan-input`** (plan v0.38.0-scan-input QĐ 7, 9, 18, 19; trang
 người dùng [scan-input.md](../components/scan-input.md#bảo-mật)):
 
 - **Giá trị quét là input người dùng** (máy quét = bàn phím; tem in có thể chứa bất cứ thứ gì, kể cả `<b>` / `"`): chuẩn
@@ -704,7 +704,7 @@ người dùng [scan-input.md](../components/scan-input.md#bảo-mật)):
 - **Âm báo** dùng Web Audio (không file, không `media-src`); không lưu gì vào storage. `validate` chạy ở trình duyệt nên
   **không phải kiểm soát bảo mật**: server chuẩn hoá + kiểm lại mọi mã khi lưu (và tự tách dòng của mục textarea không JS).
 
-**Ghi chú v0.40.0 — `td-datetime-range`** (plan [v0.39.0-filters-range](plans/v0.39.0-filters-range.md) QĐ 17–26; trang
+**Ghi chú v0.40.0 — `td-datetime-range`** (plan v0.39.0-filters-range QĐ 17–26; trang
 người dùng [datetime-range.md](../components/datetime-range.md#bảo-mật)):
 
 - **Không hatch HTML mới**: nhãn preset (`presets[].label`, có thể từ cấu hình site), thông báo, giá trị hiển thị đều qua
@@ -725,7 +725,7 @@ người dùng [datetime-range.md](../components/datetime-range.md#bảo-mật))
 - Kiểm tra thứ tự / `max-days` / `required` chạy ở trình duyệt → **không phải kiểm soát bảo mật**: server kiểm lại định
   dạng, thứ tự, độ dài khoảng (truy vấn dùng prepared statement — ví dụ trên trang component).
 
-**Ghi chú v0.48.0 — `td-color-picker`** (plan [v0.48.0-color-picker](plans/v0.48.0-color-picker.md) QĐ 1–4, 14–15, 19,
+**Ghi chú v0.48.0 — `td-color-picker`** (plan v0.48.0-color-picker QĐ 1–4, 14–15, 19,
 21; trang người dùng [color-picker.md](../components/color-picker.md#bảo-mật)):
 
 - **Input màu → CSS (bề mặt CSS injection):** chuỗi gõ / dán / `value` / preset / kết quả `EyeDropper` chỉ đi qua
@@ -749,7 +749,7 @@ người dùng [datetime-range.md](../components/datetime-range.md#bảo-mật))
   dài hơn thì **không in** (không phản chiếu chuỗi lớn), preset lỗi bị bỏ, `attrs` qua allowlist (tên của component + `data-td-*` giữ chỗ). Kiểm định dạng ở trình duyệt **không phải** kiểm
   soát bảo mật: server luôn gọi `td_color_value()` rồi mới lưu.
 
-**Ghi chú v0.94.0 — `td-icon-picker`, dữ liệu tìm kiếm icon** (plan [v0.94.0-icons-picker](plans/v0.94.0-icons-picker.md) §8.7;
+**Ghi chú v0.94.0 — `td-icon-picker`, dữ liệu tìm kiếm icon** (plan v0.94.0-icons-picker §8.7;
 trang người dùng [icon-picker.md](../components/icon-picker.md#bảo-mật-và-csp)):
 
 - **Metadata tìm kiếm là dữ liệu site → validator duy nhất.** `registerIconSearchData()` (JS), `Td::registerIconSearchData()`
@@ -768,7 +768,7 @@ trang người dùng [icon-picker.md](../components/icon-picker.md#bảo-mật-v
   Bề rộng popup + `max-height` ghi qua CSSOM.
 - **Registry:** icon `source: "td"` (ADR 0039) vẫn qua allowlist tag / thuộc tính, khung 24, ≤ 64 node như mọi icon.
 
-**Ghi chú v0.96.1 — `td-icon-picker` nhóm / nhãn / none / nạp lười** (plan [v0.96.0-icon-picker](plans/v0.96.0-icon-picker.md)):
+**Ghi chú v0.96.1 — `td-icon-picker` nhóm / nhãn / none / nạp lười** (plan v0.96.0-icon-picker):
 
 - `groups` là dữ liệu site → `validateIconGroups()` (`src/icons/icon-search-schema.js`, PHP không nhận groups); sai → bỏ cả danh sách + một cảnh báo. Giới hạn (số nhóm, luật `key`, tổng tên): [icon-picker › Nhóm và hàng lọc](../components/icon-picker.md#nhóm-và-hàng-lọc-groups).
 - Nhãn nhóm, `value-label`, "Không icon" vào DOM bằng `textContent`; id heading lấy từ bộ đếm, không từ `key`. PHP: `value_label` và nhãn tìm kiếm qua `Td::e()`; `value_label` sai bị bỏ.

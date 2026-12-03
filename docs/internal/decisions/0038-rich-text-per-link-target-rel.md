@@ -1,7 +1,7 @@
 # ADR 0038 — td-rich-text: `target` / `noreferrer` theo từng link, hộp thoại link bằng td-modal, `RichTextPolicy::sanitize()`
 
-Trạng thái: **chấp nhận** — 2026-11-02 (v0.91.0). Plan [v0.91.0-link-modal-gutter](../plans/v0.91.0-link-modal-gutter.md) (Codex plan APPROVE r3); khảo sát [v0.91.0-facts](../research/v0.91.0-facts-2026-11-01.md). Owner chốt 2026-11-01: "phải là mở modal ra để chèn link → dùng td modal… xử lý cái open new tab hay không, thêm cả no referer"; `link-target` thành giá trị tick sẵn; noreferrer là checkbox từng link, mặc định bỏ tick; modal có URL + văn bản hiển thị.
-Liên quan: plan [v0.88.0-rich-text](../plans/v0.88.0-rich-text.md) (policy JSON dùng chung client + PHP), [ADR 0011](0011-minimal-surfaces.md) (bề mặt UI).
+Trạng thái: **chấp nhận** — 2026-11-02 (v0.91.0). Plan v0.91.0-link-modal-gutter (Codex plan APPROVE r3); khảo sát [v0.91.0-facts](../research/v0.91.0-facts-2026-11-01.md). Owner chốt 2026-11-01: "phải là mở modal ra để chèn link → dùng td modal… xử lý cái open new tab hay không, thêm cả no referer"; `link-target` thành giá trị tick sẵn; noreferrer là checkbox từng link, mặc định bỏ tick; modal có URL + văn bản hiển thị.
+Liên quan: plan v0.88.0-rich-text (policy JSON dùng chung client + PHP), [ADR 0011](0011-minimal-surfaces.md) (bề mặt UI).
 
 ## Bối cảnh
 

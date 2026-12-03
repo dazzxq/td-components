@@ -1,6 +1,6 @@
 # ADR 0043 — Busy helper: một hàm trạng thái dùng chung, không `disabled` gốc
 
-Trạng thái: **chấp nhận** — 2026-11-04 (v0.96.0). Plan [v0.96.0-busy-button](../plans/v0.96.0-busy-button.md).
+Trạng thái: **chấp nhận** — 2026-11-04 (v0.96.0). Plan v0.96.0-busy-button.
 Liên quan: [Button](../../components/button.md#nút-td-btn-thường-setbuttonbusy--runwithbutton-0960),
 [security-model §6t](../security-model.md).
 

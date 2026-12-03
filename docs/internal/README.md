@@ -22,8 +22,8 @@ Thông tin nào nằm ở đâu (một sự thật một chỗ): [docs-standard.
 | [decisions/](decisions/README.md) | ADR: các quyết định kiến trúc (bất biến sau Accepted; đổi = ADR mới Amends / Supersedes) |
 | [work/active/](work/active/) | Plan **đang làm**, mỗi file mở đầu bằng `Status: active` + `Owner-decision: …` ([hợp đồng](docs-standard.md#plans)) |
 
-`plans/`, `research/`, `history/` đang được dọn (plan [docs-reorg](work/active/docs-reorg.md) Bước 2): không thêm file mới vào đó.
-Plan xong → rút sự thật (trang reference / ADR / test / CHANGELOG) rồi xoá file; git history là kho lưu trữ.
+Plan xong → rút sự thật (trang reference / ADR / test / CHANGELOG) rồi xoá file; git history là kho lưu trữ (không còn
+`plans/`, `history/`). `research/` chỉ giữ khảo sát được ADR link làm bằng chứng; không thêm file mới vào đó.
 
 Quy trình: một thay đổi = sửa code + test + cập nhật `roadmap.md` + `CHANGELOG.md` (+ ADR nếu là quyết định kiến
 trúc) + cập nhật trang tài liệu người dùng liên quan trong `docs/` ([checklist mỗi thay đổi](docs-standard.md#per-change)).

@@ -1,7 +1,7 @@
 # ADR 0033 — Lô polish 0.62.0: alert không vạch (ô icon), media-picker cùng chuyển động với modal
 
-Trạng thái: **chấp nhận** — 2026-10-09 (v0.62.0). Plan [v0.62.0-polish](../plans/v0.62.0-polish.md); mock alert
-`../plans/assets/v0.62-alert-mock.html` (owner duyệt nguyên trạng).
+Trạng thái: **chấp nhận** — 2026-10-09 (v0.62.0). Plan v0.62.0-polish; mock alert
+v0.62-alert-mock.html trong git history (owner duyệt nguyên trạng).
 Liên quan: [ADR 0011](0011-minimal-surfaces.md) (minimal surfaces), [0019](0019-touch-standard.md), [0020](0020-theme-scope-portal.md),
 [0006](0006-modal-no-backdrop-close.md).
 

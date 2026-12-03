@@ -61,6 +61,18 @@ kit không làm subset build, K4 huỷ). Vì vậy package phải tiếp tục s
 và manifest giữ dạng máy đọc được. Đổi cấu trúc `manifest.json`, đổi thứ tự `@layer`, tách / gộp / đổi tên file component CSS
 → ghi rõ trong `CHANGELOG.md` để tool của dwp báo lỗi thay vì âm thầm thiếu rule.
 
+## Vòng đời listener và rò rỉ
+
+- Component: listener / timer đăng ký qua `listen` / `setTimeout` / `setInterval` của base, gỡ khi rời DOM
+  ([base-element](../components/base-element.md#dọn-dẹp-listen-settimeout-setinterval)).
+- Util có API `destroy()` / `stop()` / `unmount()` gỡ đúng thứ nó đã thêm; gọi chúng khi tháo là việc của **bên gọi**.
+- Đã audit (v0.135.0) — **cố ý không gỡ**, có hạn, không phải rò rỉ; review sau khỏi báo lại:
+  - `utils/press.js` `ensurePressStates()`: một bộ listener mỗi document (`WeakSet`), dùng chung mọi instance.
+  - `utils/sortable-controller.js` `trackClicks()`: một capture listener mỗi window, chỉ giữ click cuối.
+  - `utils/form-dirty.js`: tracker sống tới `destroy()` tường minh (site sở hữu vòng đời); tự huỷ khi disconnect sẽ hỏng
+    form bị di chuyển.
+  - `utils/thumb-budget.js`: sổ broker theo `budgetKey` sống cả vòng đời trang.
+
 ## Quyết định bền vững (từ lịch sử phát triển)
 
 - `emit()` luôn `bubbles: true, composed: true`.

@@ -1,6 +1,6 @@
 # ADR 0025 — Parity trước nâng cấp: `:not(:defined)` + `@media (scripting: enabled)`
 
-Trạng thái: chấp nhận (2026-10-06). Nguồn: plan [v0.51.1-ssr-fouc](../plans/v0.51.1-ssr-fouc.md) (Codex plan-review
+Trạng thái: chấp nhận (2026-10-06). Nguồn: plan v0.51.1-ssr-fouc (Codex plan-review
 APPROVE vòng 3, quyết định release lead Q1–Q5). Bổ sung [ADR 0012](0012-ssr-hydration.md) QĐ 6 (lưới an toàn `:not(:defined)`).
 
 ## Bối cảnh

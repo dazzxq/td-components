@@ -1,6 +1,6 @@
 # ADR 0027 — Hợp đồng gợi ý chung (`helper-text`) + `<td-hint>`
 
-Trạng thái: chấp nhận (2026-10-07). Nguồn: plan [v0.54.0-hint](../plans/v0.54.0-hint.md) (owner duyệt phạm vi; Codex
+Trạng thái: chấp nhận (2026-10-07). Nguồn: plan v0.54.0-hint (owner duyệt phạm vi; Codex
 plan-review APPROVE vòng 3; quyết định release lead Q1–Q6).
 
 ## Bối cảnh

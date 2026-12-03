@@ -160,5 +160,4 @@ Hợp đồng (kit **không tin** kết quả, kiểm lại hết):
 
 - [Dropzone](../components/dropzone.md#7-tối-ưu-ảnh-trước-khi-upload--imageresize-0900) · [Media picker](../components/media-picker.md) ·
   [Bảo mật](security.md#td-dropzone-upload-file) · [CSP](csp.md) · [Biến thể ảnh đã cắt](media-renditions.md)
-- Nội bộ: [ADR 0037](../internal/decisions/0037-client-image-resize.md) ·
-  [plan v0.90.0](../internal/plans/v0.90.0-image-resize.md)
+- Nội bộ: [ADR 0037](../internal/decisions/0037-client-image-resize.md)

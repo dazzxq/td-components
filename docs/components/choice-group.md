@@ -244,6 +244,9 @@ minRail = Σ minᵢ + khung,   minᵢ = max(44 px khi cảm ứng / 0 khi chuộ
 - **Trước khi JS tải / tắt JS:** thanh dùng bậc `equal` (như 0.52), icon luôn cạnh nhãn (không bao giờ trộn); chỗ hẹp thì rãnh
   tự cuộn. Khi module tải, bậc đúng được chọn — **hộp của thanh không đổi** (mọi bậc cao bằng nhau: ở `stacked` icon tự thu
   nhỏ cho vừa chiều cao ô). Ngoại lệ duy nhất: `stacked` với nhãn phải xuống dòng → cao thêm đúng số dòng.
+- **Đo bằng `ResizeObserver`, không container query:** điều kiện phụ thuộc bề rộng nhãn thật (font / ngôn ngữ / `messages`
+  của site) mà `@container` không so được; và `container-type: inline-size` làm bề rộng nội tại của host bằng 0, phá rãnh
+  `fit-content` và menu panel co theo nội dung.
 - Đo lại tự động khi: bề rộng host đổi, font web tải xong (`document.fonts`), đổi `size` / `stretch` / `icon-only` /
   `variant` / `label` / `options`, chuột ↔ cảm ứng, cỡ chữ của thanh đổi. Đổi theme (`data-td-theme`) chỉ đổi màu nên không cần
   đo. **Site tự sửa token hình học / font bằng CSS lúc chạy mà bề rộng host không đổi → gọi `el.relayout()`.**

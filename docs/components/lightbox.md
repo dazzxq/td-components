@@ -1087,5 +1087,4 @@ TdLightbox.bind(document, {
 - [Icons](icons.md) · [Menu](menu.md) · [Modal](modal.md) · [Toast](toast.md)
 - [Bảo mật](../guides/security.md) · [CSP](../guides/csp.md) · [Trợ năng](../guides/accessibility.md)
 - [Tích hợp WordPress / PHP](../guides/wordpress-php.md) (render markup gallery server-side)
-- Nội bộ: [ADR 0009](../internal/decisions/0009-td-lightbox-hooks.md),
-  [plan v0.15.0](../internal/plans/v0.15.0-lightbox-parity.md)
+- Nội bộ: [ADR 0009](../internal/decisions/0009-td-lightbox-hooks.md)

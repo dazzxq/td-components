@@ -1,6 +1,6 @@
 # ADR 0030 — `td-table` chế độ cây: treegrid chỉ khi `tree`, focus theo dòng, kit không sửa dữ liệu
 
-Trạng thái: chấp nhận (2026-10-07). Nguồn: plan [v0.57.0-tree-table](../plans/v0.57.0-tree-table.md) QĐ 1–18 (Codex
+Trạng thái: chấp nhận (2026-10-07). Nguồn: plan v0.57.0-tree-table QĐ 1–18 (Codex
 duyệt vòng 3, `gpt-5.6-sol` + `high`); yêu cầu dsuite (danh mục cần cột "Thao tác" + toggle trạng thái mỗi dòng — không
 dùng được `td-tree`). **Sửa đổi một phần [ADR 0018](0018-table-row-selection.md) §1** (chỉ cho chế độ cây). Kéo thả
 (QĐ 19–22 của plan) là hợp đồng giữ chỗ cho v0.58.0 — ADR này sẽ được bổ sung khi đó.

@@ -1,6 +1,6 @@
 # ADR 0035 — Số đếm có màu của `td-tabs` (K9): dùng lại token badge, tên từ nội dung, cập nhật tại chỗ
 
-Trạng thái: **chấp nhận** — 2026-10-12 (v0.70.0). Plan [v0.70.0-tabs-counts](../plans/v0.70.0-tabs-counts.md); yêu cầu K9 của dsuite, owner kit duyệt.
+Trạng thái: **chấp nhận** — 2026-10-12 (v0.70.0). Plan v0.70.0-tabs-counts; yêu cầu K9 của dsuite, owner kit duyệt.
 Liên quan: [ADR 0011](0011-minimal-surfaces.md) (minimal surfaces), [0014](0014-breakpoints-container-queries.md) (responsive), [0019](0019-touch-standard.md).
 
 ## Bối cảnh

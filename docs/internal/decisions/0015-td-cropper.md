@@ -1,6 +1,6 @@
 # ADR 0015 — `td-cropper`: tự viết, chỉ xuất toạ độ, zoom = cỡ khung, không bao giờ tạo pixel
 
-Trạng thái: chấp nhận (2026-10-04). Nguồn: plan [v0.35.0-cropper](../plans/v0.35.0-cropper.md) quyết định 1-22, 33
+Trạng thái: chấp nhận (2026-10-04). Nguồn: plan v0.35.0-cropper quyết định 1-22, 33
 (owner uỷ quyền; `/codex-plan-review` 2 vòng — R1 bỏ API kích thước tối thiểu công khai, R2 field luôn đặt `crop` ở
 `open()`); yêu cầu dsuite #13 (`dienthoaihay/docs/06-TD-COMPONENTS-REQUESTS.md`); research dsuite
 `17-codex-media-picker-r2.md` §3-4; [ADR 0013](0013-media-picker-boundary.md) QĐ 3, 6.

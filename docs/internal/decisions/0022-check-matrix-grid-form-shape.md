@@ -1,6 +1,6 @@
 # ADR 0022 — `td-check-matrix`: `role=grid` + checkbox native, FormData đủ tập nhóm theo cột + marker + sentinel `_v`, fail closed không bao giờ "xoá hết"
 
-Trạng thái: chấp nhận (2026-10-06). Nguồn: plan [v0.47.0-check-matrix](../plans/v0.47.0-check-matrix.md) QĐ 1–32 (Codex
+Trạng thái: chấp nhận (2026-10-06). Nguồn: plan v0.47.0-check-matrix QĐ 1–32 (Codex
 plan-review APPROVE vòng 3; owner uỷ quyền 6 câu hỏi theo mặc định); yêu cầu dsuite #18. Số ADR có thể đổi khi merge
 (0021 = gallery v0.43).
 

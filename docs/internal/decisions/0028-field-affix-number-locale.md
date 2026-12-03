@@ -1,6 +1,6 @@
 # ADR 0028 — Affix chung cho ô nhập + `locale` của number chỉ suy dấu phân cách
 
-Trạng thái: chấp nhận (2026-10-07). Nguồn: plan [v0.55.0-affix-number](../plans/v0.55.0-affix-number.md) (owner duyệt phạm vi;
+Trạng thái: chấp nhận (2026-10-07). Nguồn: plan v0.55.0-affix-number (owner duyệt phạm vi;
 Codex plan-review APPROVE vòng 2; quyết định release lead Q1–Q8 + bổ sung A / B). Liên quan:
 [0003](0003-elementinternals-form-association.md), [0012](0012-ssr-hydration.md), [0019](0019-touch-standard.md),
 [0025](0025-pre-upgrade-parity.md), [0027](0027-shared-helper-contract.md).

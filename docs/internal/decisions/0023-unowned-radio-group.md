@@ -1,6 +1,6 @@
 # ADR 0023 — Nhóm radio không có form owner bên trong host form-associated
 
-Trạng thái: chấp nhận (2026-10-06). Nguồn: plan [v0.49.0-choice-stepper](../plans/v0.49.0-choice-stepper.md) QĐ 4 +
+Trạng thái: chấp nhận (2026-10-06). Nguồn: plan v0.49.0-choice-stepper QĐ 4 +
 spike M0 `test/engines/radio-unowned-group.spec.mjs` (Chromium / Firefox / WebKit, bàn phím thật qua Playwright).
 
 ## Bối cảnh

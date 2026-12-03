@@ -2,7 +2,7 @@
 
 Trạng thái: chấp nhận (2026-10-04). Nguồn: đồng thuận Claude × Codex 2026-10-04 (think-about, gpt-5.6-sol high, 2 vòng,
 CONSENSUS) + hợp đồng dsuite `dsuite/docs/research/17-codex-media-picker-r2.md` §1-3; plan
-[v0.32.0-media-picker](../plans/v0.32.0-media-picker.md) quyết định 1-4, 6, 24.
+v0.32.0-media-picker quyết định 1-4, 6, 24.
 
 ## Bối cảnh
 
@@ -86,7 +86,7 @@ mỗi lần một bộ lỗi.
 
 ## Bổ sung v0.33
 
-Ngày 2026-10-04. Nguồn: plan [v0.33.0-media-picker-dcms-parity](../plans/v0.33.0-media-picker-dcms-parity.md) quyết
+Ngày 2026-10-04. Nguồn: plan v0.33.0-media-picker-dcms-parity quyết
 định 1, 3, 13, 20-27, 40; kiểm kê [research/dcms2-media-picker-inventory](../research/dcms2-media-picker-inventory.md).
 
 Mục này **chỉ thêm**, không thay quyết định nào ở trên, nên ghi ngay trong ADR này thay vì viết ADR mới. Mọi phần thêm
@@ -146,7 +146,7 @@ cập nhật tương ứng.
 
 ## Bổ sung v0.35
 
-Ngày 2026-10-04. Nguồn: plan [v0.35.0-cropper](../plans/v0.35.0-cropper.md) quyết định 23-31; cropper ở
+Ngày 2026-10-04. Nguồn: plan v0.35.0-cropper quyết định 23-31; cropper ở
 [ADR 0015](0015-td-cropper.md).
 
 Mục này **chỉ thêm**, không đổi mặc định nào: site không bật option mới thì FormData, kết quả picker và hành vi field giữ
@@ -175,7 +175,7 @@ nguyên từng byte như v0.34.
 
 ## Bổ sung v0.36
 
-Plan [v0.36.0-polish](../plans/v0.36.0-polish.md) QĐ 49–51, 69 (owner, 2026-10-05). **Chỉ thêm**, không đổi hợp đồng
+Plan v0.36.0-polish QĐ 49–51, 69 (owner, 2026-10-05). **Chỉ thêm**, không đổi hợp đồng
 adapter / FormData / kết quả picker.
 
 1. **Tự chọn bị loại; tự xem trước được phép.** ≥ 720 px, sau **mỗi** lần tải danh sách (mở, tìm, lọc, đổi trang, tải
@@ -192,7 +192,7 @@ adapter / FormData / kết quả picker.
 
 ## Bổ sung v0.66 (K8)
 
-Ngày 2026-10-11. Nguồn: plan [v0.66.0-media-collections](../plans/v0.66.0-media-collections.md) quyết định 1-12; yêu cầu K8 của
+Ngày 2026-10-11. Nguồn: plan v0.66.0-media-collections quyết định 1-12; yêu cầu K8 của
 dsuite (album trong picker). Owner kit duyệt ngày 2026-10-10 / 2026-10-11. Mục này **chỉ thêm**: mọi phần mới đều tuỳ chọn, adapter
 v0.65 chạy y nguyên và phiên không dùng bộ sưu tập giữ DOM + request giống từng byte 0.65.
 
@@ -229,7 +229,7 @@ muốn ra khỏi album.
 
 ## Bổ sung v0.67
 
-Ngày 2026-10-11. Nguồn: plan [v0.67.0-auto-select-first](../plans/v0.67.0-auto-select-first.md); owner kit yêu cầu "khi mở cứ auto select
+Ngày 2026-10-11. Nguồn: plan v0.67.0-auto-select-first; owner kit yêu cầu "khi mở cứ auto select
 chọn cái ảnh đầu tiên". Mục này **chỉ thêm** một option, mặc định tắt: phiên không bật nó giữ DOM, request và hành vi giống từng
 byte 0.66.
 
@@ -252,7 +252,7 @@ thì một cú bấm "Chèn" nhầm ở các ô đó chèn ảnh mới nhất, �
 
 ## Bổ sung v0.68
 
-Ngày 2026-10-12. Nguồn: plan [v0.68.0-auto-select-default-on](../plans/v0.68.0-auto-select-default-on.md); owner kit trả lời trong chat
+Ngày 2026-10-12. Nguồn: plan v0.68.0-auto-select-default-on; owner kit trả lời trong chat
 ("bật đê") câu hỏi "`autoSelectFirst` mặc định tắt hay bật?" của bổ sung v0.67. Mục này **đổi một mặc định**, không đổi hợp đồng adapter,
 FormData hay kết quả picker.
 
@@ -271,7 +271,7 @@ hoặc từng lần mở). Phương án bác: giữ opt-in (đã làm ở 0.67).
 
 ## Bổ sung v0.72
 
-Ngày 2026-10-12. Nguồn: plan [v0.72.0-auto-select-single-only](../plans/v0.72.0-auto-select-single-only.md); owner kit trả lời trong chat ("ko nhé") câu hỏi riêng
+Ngày 2026-10-12. Nguồn: plan v0.72.0-auto-select-single-only; owner kit trả lời trong chat ("ko nhé") câu hỏi riêng
 "picker chọn nhiều ảnh (album, gallery) có nên chọn sẵn ảnh đầu không?". Câu "bật đê" của bổ sung v0.68 trả lời câu chung "mặc định tắt hay bật?", chưa nói riêng
 về `multiple` (plan 0.68 đã ghi đó là một rủi ro). Mục này **đổi một mặc định** nữa, không đổi hợp đồng adapter, FormData hay kết quả picker.
 

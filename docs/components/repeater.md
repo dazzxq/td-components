@@ -271,7 +271,7 @@ Tham số cuối là bộ đọc / ghi mặc định (gọi để giữ phần c
 - Đang khoá: bấm nút không làm gì (không thông báo), kéo / nhấc dở bị huỷ. **API vẫn chạy** (`addRow`, `removeRow`,
   `moveRow`, `value =`) như code gán `.value` cho input disabled; dòng mới nhận khoá ngay.
 - Focus đang ở nút / field vừa bị `disabled` → để trình duyệt xử lý như fieldset (Chromium chuyển focus về `body`; Firefox /
-  WebKit giữ nhưng không thao tác được).
+  WebKit giữ nhưng không thao tác được). Kit không dùng `inert` để khoá: `inert` không chặn gửi form nên sai nghĩa `disabled`.
 - **Phạm vi:** khoá áp khi đổi thuộc tính và mỗi lần dòng được vẽ lại (thêm, `sync`, `set`). Field app chèn **vào trong** một
   dòng đã có sau khi khoá không được theo dõi tới lần `rows-change` sau → tắt / bật lại thuộc tính.
 - **Không JS / server:** `disabled` / `readonly` trên host chỉ có hiệu lực **sau** nâng cấp. Muốn khoá từ đầu (kể cả khi JS

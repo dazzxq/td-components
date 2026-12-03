@@ -1,6 +1,6 @@
 # ADR 0016 — Toast: 6 vị trí logic, một portal root, giữ token neo cũ như "stack legacy"
 
-Trạng thái: chấp nhận (2026-10-05). Nguồn: plan [v0.36.0-polish](../plans/v0.36.0-polish.md) mục F, QĐ 28–40
+Trạng thái: chấp nhận (2026-10-05). Nguồn: plan v0.36.0-polish mục F, QĐ 28–40
 (đồng thuận Claude × Codex qua `/codex-think-about`, trạng thái CONSENSUS); yêu cầu owner mục 8 ("toast chọn vị trí").
 
 ## Bối cảnh

@@ -119,7 +119,8 @@ connectedCallback() lần sau (element bị di chuyển / gắn lại)
 - Attribute đổi **trước** khi element vào trang không gây render; lần connect đầu render với giá trị hiện tại.
 - Property gán khi element **chưa nâng cấp** (bản sao từ `<template>`, `createElement` trước `define`, node của
   `DOMParser`) không mất (0.54.1): lần connect đầu base gán lại qua **mọi setter của class** (tự dò trên prototype, không
-  cần khai báo), đúng thứ tự đã gán, trước lần render đầu. Setter mới của bạn tự được phủ.
+  cần khai báo), đúng thứ tự đã gán, trước lần render đầu. Setter mới của bạn tự được phủ. Tự dò thay danh sách tay vì danh
+  sách tay đã bỏ sót 5 component; `td-drawer` (không kế thừa base) dùng chung `replayPreUpgradeProps()`.
 - Di chuyển element (remove + append): component thường render lại một lần để gắn lại listener; component `hydratable` (input-field, toggle, checkbox…) còn qua được `canRebind()` thì chỉ gắn lại listener tại chỗ, giữ node và focus.
 - `afterRender()` chạy sau **mỗi** lần render (lần đầu, mỗi lần đổi attribute, mỗi lần connect lại).
 

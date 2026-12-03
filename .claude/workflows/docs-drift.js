@@ -80,7 +80,7 @@ const CHECKED = {
 }
 
 const HUBSPOKE = `Luật hub-spoke của repo: mỗi sự thật (attribute, mặc định, con số, luật, danh sách, chữ ký hook) chỉ ghi ĐẦY ĐỦ ở MỘT chỗ - trang component / trang chuyên đề; chỗ khác chỉ tóm một câu + dẫn link. Hub = docs/README.md, hub con = docs/components/README.md và docs/internal/README.md: là mục lục (link + mô tả ngắn), không chép lại chi tiết. docs/customization/hooks.md là DANH MỤC hook: một dòng / hook + link về trang component là đúng luật; chép lại cả chữ ký + hành vi chi tiết thì là lặp. Mỗi nan hoa phải được hub liệt kê và có dòng breadcrumb đầu trang (\`[Tài liệu](../README.md) › …\`) quay về hub.`
-const HISTORY = 'CHANGELOG.md, docs/upgrading/breaking-changes.md, docs/internal/plans/, docs/internal/decisions/ (ADR), docs/internal/history/, docs/internal/research/, docs/internal/roadmap.md là NHẬT KÝ theo thời điểm, không phải as-built: không soát, không sửa'
+const HISTORY = 'CHANGELOG.md, docs/upgrading/breaking-changes.md, docs/internal/work/active/ (plan đang làm), docs/internal/decisions/ (ADR), docs/internal/research/, docs/internal/roadmap.md là NHẬT KÝ theo thời điểm, không phải as-built: không soát, không sửa'
 
 const find = (a) => `Soát docs của vùng "${a.name}" trong ${REPO} so với code hiện tại. Chỉ đọc, không sửa gì, không chạy trình duyệt / Playwright / storybook.
 Docs: ${a.docs.join(', ')}. Code: ${a.code.join(', ')}.

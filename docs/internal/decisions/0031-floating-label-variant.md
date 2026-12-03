@@ -1,6 +1,6 @@
 # ADR 0031 — Nhãn nổi là variant CSS thuần của `td-input-field`
 
-Trạng thái: chấp nhận (2026-10-08). Nguồn: plan [v0.58.0-floating-label](../plans/v0.58.0-floating-label.md) (owner chốt:
+Trạng thái: chấp nhận (2026-10-08). Nguồn: plan v0.58.0-floating-label (owner chốt:
 variant, dùng lại thiết kế dwp; quyết định release lead Q1–Q7; Codex plan-review APPROVE vòng 3). Liên quan:
 [0011](0011-minimal-surfaces.md), [0012](0012-ssr-hydration.md), [0019](0019-touch-standard.md),
 [0025](0025-pre-upgrade-parity.md), [0027](0027-shared-helper-contract.md), [0028](0028-field-affix-number-locale.md).

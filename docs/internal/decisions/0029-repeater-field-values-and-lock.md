@@ -1,8 +1,8 @@
 # ADR 0029 — `td-repeater` đọc / ghi giá trị field `data-td-field` và khoá `disabled` / `readonly`
 
-Trạng thái: chấp nhận (2026-10-07). Nguồn: plan [v0.56.0-repeater-icons-date](../plans/v0.56.0-repeater-icons-date.md)
+Trạng thái: chấp nhận (2026-10-07). Nguồn: plan v0.56.0-repeater-icons-date
 R1–R11 (owner duyệt phạm vi; Codex plan-review APPROVE vòng 2; quyết định release lead Q2 / Q3 / Q5 / Q6 / Q7). Nới quyết
-định 7 của plan [v0.30.0](../plans/v0.30.0-number-repeater.md) ("kit không đọc / ghi `name` / `form` / `value` trong dòng").
+định 7 của plan v0.30.0 ("kit không đọc / ghi `name` / `form` / `value` trong dòng").
 (Plan ghi "ADR 0028" — số 0028 đã dùng cho v0.55, ADR này lấy 0029.)
 
 ## Bối cảnh

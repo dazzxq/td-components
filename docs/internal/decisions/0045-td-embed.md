@@ -1,7 +1,7 @@
 # ADR 0045 — td embed: kit chạy trong shadow root của một trang lạ (userscript)
 
 Trạng thái: **chấp nhận** — 2026-11-15 (v0.116.0). Codex (sol/high) đồng thuận sau 2 vòng, consumer review xong, owner consumer chốt mức sàn (BTV dùng trình duyệt tự cập nhật).
-Plan: [v0.116.0-td-embed](../plans/v0.116.0-td-embed.md).
+Plan: v0.116.0-td-embed.
 Liên quan: [ADR 0008](0008-drop-tailwind-token-css.md), [theme](../../customization/theming.md) (`data-td-theme`,
 0.41.0), [security-model](../security-model.md).
 

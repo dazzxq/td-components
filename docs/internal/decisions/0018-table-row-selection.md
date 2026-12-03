@@ -1,6 +1,6 @@
 # ADR 0018 — `td-table` chọn dòng: bảng tĩnh + một checkbox mỗi dòng, danh tính theo khoá, form-associated opt-in
 
-Trạng thái: chấp nhận (2026-10-05). Nguồn: plan [v0.37.0-table-row-selection](../plans/v0.37.0-table-row-selection.md)
+Trạng thái: chấp nhận (2026-10-05). Nguồn: plan v0.37.0-table-row-selection
 QĐ 1–30 (Codex duyệt vòng 2); yêu cầu dsuite #5 (P1).
 
 ## Bối cảnh

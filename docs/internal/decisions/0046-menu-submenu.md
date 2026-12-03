@@ -1,7 +1,7 @@
 # ADR 0046 — Menu con trong TdMenu: một cấp, cùng phiên
 
 Trạng thái: **chấp nhận** — 2026-11-20 (v0.118.0). Plan đã qua Codex plan review (APPROVED R4), owner chốt D1–D3.
-Plan: [v0.118.0-menu-submenu](../plans/v0.118.0-menu-submenu.md).
+Plan: v0.118.0-menu-submenu.
 Liên quan: [ADR 0026](0026-menu-panel-custom-rows.md) (menu panel), [ADR 0011](0011-minimal-surfaces.md) /
 [liquid-glass.md](../design/liquid-glass.md), [ADR 0019](0019-touch-standard.md) / [touch.md](../design/touch.md),
 [docs › Menu con](../../components/menu.md#8-menu-con--items-01180).

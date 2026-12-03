@@ -64,7 +64,7 @@ Workflow **không làm từng agent rẻ hơn** (mỗi agent vẫn là một req
   hub ([docs/README.md](../README.md), [components/README.md](../components/README.md), [README.md](README.md)) là mục
   lục; [hooks.md](../customization/hooks.md) là danh mục (một dòng / hook + link).
 - Không soát và không sửa nhật ký theo thời điểm: `CHANGELOG.md`, `breaking-changes.md`, `work/active/`, `decisions/`,
-  `roadmap.md` (và `plans/`, `history/`, `research/` trong lúc chúng còn đang được dọn).
+  `roadmap.md` (và `research/`).
 - `fix: true` chỉ sửa `.md` trong `docs/`, không commit; phát hiện ở `README.md` gốc, `php/README.md`, `AGENTS.md`, `CLAUDE.md` chỉ được liệt kê lại.
 - `since` tính cả file code đã xoá / đổi tên (docs còn nhắc tới chúng là `cũ`). Docs đúng ý định mà **code** sai thì agent không sửa docs cho khớp lỗi: nó báo
   lại để phiên chính xử lý.

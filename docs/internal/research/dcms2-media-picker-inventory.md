@@ -1,6 +1,6 @@
 # dcms2 media picker — kiểm kê UI + so sánh với `td-media-picker` v0.32.0
 
-Đầu vào của plan [v0.33.0-media-picker-dcms-parity](../plans/v0.33.0-media-picker-dcms-parity.md). Viết 2026-10-04.
+Đầu vào của plan v0.33.0-media-picker-dcms-parity. Viết 2026-10-04.
 
 **Nguồn:**
 

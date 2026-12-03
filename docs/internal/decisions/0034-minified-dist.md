@@ -1,6 +1,6 @@
 # ADR 0034 — Bản minify `dist/` cạnh source, đồ thị preload, PHP chọn `assets`
 
-Trạng thái: **chấp nhận** — 2026-10-10 (v0.64.0). Plan [v0.64.0-dist](../plans/v0.64.0-dist.md).
+Trạng thái: **chấp nhận** — 2026-10-10 (v0.64.0). Plan v0.64.0-dist.
 Liên quan: [ADR 0001](0001-web-components-no-shadow-dom.md) (ship source ES Modules — **bổ sung**, không thay),
 [0008](0008-drop-tailwind-token-css.md) (`td.css` sinh ra và commit).
 

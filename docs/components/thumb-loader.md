@@ -132,6 +132,10 @@ configureThumbBudget({ wafBudget: { limit: 2000 }, maxRate: 12 }); // dsuite
 configureThumbBudget({ wafBudget: { limit: 2000 } });                           // dcms2 (zmag)
 ```
 
+dwp giữ 750/10s có chủ đích (owner chốt 13/11): mỗi request, kể cả cache HIT, tốn một Worker invocation + một R2 head, và
+luật zone dùng chung với `/media/*` của site khác; nới luật là đánh đổi tiền Cloudflare. Vì thế nhịp mặc định chỉ dùng 40%
+luật và có trần `maxRate`.
+
 Media picker nhận cùng object qua `thumbLoader` (xem [media picker](media-picker.md#thumbnail-tải-có-nhịp--thumbloader-01110)).
 
 ### Ảnh SSR có sẵn (dsuite, dcms2)
@@ -178,3 +182,5 @@ riêng: `el.thumbLoader = { budgetKey: 'cdn', wafBudget: { limit: 2000 } }`. Tr�
 - Loader đo khoảng cách theo chiều dọc. Lưới cuộn ngang tải mọi ô trong vùng dọc.
 - Ảnh chờ quá 20 giây mà chưa có `load` / `error` thì bị huỷ và tính là một lần lỗi, để host treo không giữ hết slot.
 - Loader chỉ dùng class và attribute, không đụng `style` (CSP strict).
+- Ô hỏng (`is-thumb-failed`) **không có nút "Thử lại" riêng** (owner chốt 13/11): chỉ hiện khung ảnh mờ. Thử lại theo lưới
+  bằng `scan(root, { userInitiated: true })` (nút "Thử lại" của lưới, mở lại picker).

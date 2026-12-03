@@ -41,10 +41,37 @@ file `*.engines.browser-test.js` hoặc `test/engines/`, không để Chromium-o
 Chỉ những gì máy không đo được:
 
 - **iPhone thật**: chạm giữ, bàn phím ảo, VoiceOver, back-gesture, pinch ([checklist](release-process.md#checklist-iphone-that)); chạy cho bản đụng hành vi chạm.
+- Screen reader trên máy (VoiceOver, NVDA): [checklist](#kiem-tay-screen-reader).
 - Cảm nhận hoạt ảnh, độ "mượt" của lightbox / sortable.
 - Xem Storybook / demo (`npm run demo`, `npm run storybook`) khi đổi visual có chủ đích; sau đó chụp lại baseline (`capture:baseline`) và commit kèm lý do.
 
 Lỗi thấy khi kiểm tay → bản vá kèm test tự động nếu đo được; không hạ yêu cầu thành ghi chú docs.
+
+<a id="kiem-tay-screen-reader"></a>
+## Kiểm tay screen reader
+
+Chạy cho bản đụng tên / vai trò / thông báo của control phức tạp. Phần tự động (`test:a11y`, test `*.engines.browser-test.js`)
+kiểm cây ARIA; danh sách này chỉ phủ cái một screen reader thật mới cho thấy. Chạy một lần **VoiceOver + Safari (macOS)** và một
+lần **NVDA + Firefox (Windows)**; ghi nguyên câu đọc khi khác mong đợi.
+
+**Dropdown dòng giàu thông tin** (v0.84.0; fixture Storybook *Form/Dropdown → Dòng giàu thông tin + nhóm*; phần tự động:
+`src/form/td-v084-dropdown-rich.engines.browser-test.js`):
+
+| # | Bước | Mong đợi |
+|---|---|---|
+| 1 | Tab tới trigger | "Nơi xuất, combobox/pop-up button, Kho Hà Nội" — không đọc tên icon |
+| 2 | ↓ mở, vào nhóm đầu | Đọc tên nhóm "Kho hàng" khi vào nhóm |
+| 3 | Tại "Kho Hà Nội" | Tên = chỉ nhãn, rồi mô tả "Cầu Giấy Đang mở 128 SP"; không đọc nhãn hai lần |
+| 4 | ↓ tới "Kho Đà Nẵng" (disabled) | ↓ bỏ qua; con trỏ VO / chế độ duyệt NVDA đọc "dimmed / unavailable" |
+| 5 | ↓ sang nhóm "Cửa hàng" | Đọc tên nhóm mới; header nhóm không bao giờ là điểm dừng |
+| 6 | "Bán online" (chỉ icon) | Chỉ "Bán online" |
+| 7 | Gõ "saigon" vào ô tìm | Thông báo lịch sự "1 kết quả" |
+| 8 | Gõ "zzz" | "Không tìm thấy kết quả" |
+| 9 | Xoá tìm, story có `create-label`, bấm End | Hàng tạo tới cuối cùng và được đọc |
+| 10 | Enter chọn, rồi Escape trong `td-modal` | Menu đóng trước, focus về trigger, modal còn |
+
+Đã biết: cây a11y của Chromium liệt kê chữ trong dòng sau tên (là nội dung, không phải tên). Screen reader đọc nhãn hai lần
+(tên + mô tả) → ghi lại và sửa ở bản sau (do tách `aria-labelledby` + `aria-describedby`).
 
 ## Quy tắc khi thêm test
 

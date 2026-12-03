@@ -1,6 +1,6 @@
 # ADR 0040 — `td-check-matrix mode="override"`: ô ba trạng thái là `button`, FormData đủ tập `_v=2`, SSR `check-matrix@2` không nhận tại chỗ (bổ sung ADR 0022)
 
-Trạng thái: **chấp nhận** — 2026-11-03 (v0.95.0). Plan [v0.95.0-check-matrix](../plans/v0.95.0-check-matrix.md) (Codex
+Trạng thái: **chấp nhận** — 2026-11-03 (v0.95.0). Plan v0.95.0-check-matrix (Codex
 plan APPROVE); owner chốt 2026-11-03 Q1 + Q2 ("bấm xoay vòng kế thừa → cấp → cấm"), các câu còn lại theo đề xuất
 (plan §15). Số ADR do phiên chính gán lúc gộp lô (lane media-picker-bulk cũng thêm ADR).
 Liên quan: [ADR 0022](0022-check-matrix-grid-form-shape.md) (form shape hai trạng thái — **không sửa**), [ADR 0017](0017-shared-check-mark.md)

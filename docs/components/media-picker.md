@@ -1164,8 +1164,7 @@ Site quản lý ảnh theo **album** (bộ sưu tập, thư mục) có thể cho
 album khớp hiện thành một **dải thẻ** phía trên lưới, ảnh khớp ở dưới; bấm một album thì xem ảnh của album ngay trong picker,
 có breadcrumb và nút **Quay lại**. Tính năng **tuỳ chọn hoàn toàn**: adapter không có `collections` và không mở bằng
 `initialCollection` thì DOM, request và hành vi giống **từng byte** 0.65. Nguồn: yêu cầu K8 của dsuite; xem
-[ADR 0013 › Bổ sung v0.66](../internal/decisions/0013-media-picker-boundary.md) và plan
-[v0.66.0](../internal/plans/v0.66.0-media-collections.md).
+[ADR 0013 › Bổ sung v0.66](../internal/decisions/0013-media-picker-boundary.md).
 
 ### Hợp đồng — `adapter.collections`
 
@@ -1924,7 +1923,5 @@ Chuẩn chung: [Cảm ứng](../guides/touch.md).
 - [Media field](media-field.md) · [Cropper](cropper.md) · [Media grid](media-grid.md) · [Dropzone](dropzone.md) · [Modal](modal.md) ·
   [Pagination](pagination.md) · [Copy](copy.md) · [Giới hạn khi upload ảnh](../guides/image-upload-limits.md)
 - [Hook › TdMediaPicker](../customization/hooks.md#tdmediapicker) · [CSP](../guides/csp.md) · [Bảo mật](../guides/security.md)
-- [ADR 0013](../internal/decisions/0013-media-picker-boundary.md) (kèm "Bổ sung v0.33", "Bổ sung v0.35", "Bổ sung v0.66") · plan
-  [v0.33.0](../internal/plans/v0.33.0-media-picker-dcms-parity.md) ·
-  [v0.66.0](../internal/plans/v0.66.0-media-collections.md) ·
+- [ADR 0013](../internal/decisions/0013-media-picker-boundary.md) (kèm "Bổ sung v0.33", "Bổ sung v0.35", "Bổ sung v0.66") ·
   [security-model › Media picker](../internal/security-model.md#6-media-picker--media-field)

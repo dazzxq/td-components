@@ -1,6 +1,6 @@
 # ADR 0044 — Thanh chọn nền kính opt-in `surface="glass"` (ngoại lệ ADR 0011 luật 2)
 
-Trạng thái: **chấp nhận** — 2026-11-04 (v0.96.0). Plan [v0.96.0-action-fold](../plans/v0.96.0-action-fold.md) §5.3, §8.
+Trạng thái: **chấp nhận** — 2026-11-04 (v0.96.0). Plan v0.96.0-action-fold §5.3, §8.
 Liên quan: [ADR 0011](0011-minimal-surfaces.md) (minimal surfaces), [liquid-glass.md](../design/liquid-glass.md).
 
 ## Bối cảnh

@@ -1,6 +1,6 @@
 # ADR 0024 — td-carousel: cuộn native, không autoplay, không lặp, không kéo chuột
 
-Trạng thái: chấp nhận (2026-10-06). Nguồn: plan [v0.50.0-rating-carousel](../plans/v0.50.0-rating-carousel.md) (Codex
+Trạng thái: chấp nhận (2026-10-06). Nguồn: plan v0.50.0-rating-carousel (Codex
 plan-review APPROVE vòng 3, owner chốt D1–D7). Số ADR: 0021 = v0.43 (gallery), 0022 = v0.47 (check-matrix), 0023 = v0.49
 (choice-group radio).
 

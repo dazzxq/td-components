@@ -1,6 +1,6 @@
 # ADR 0026 — Menu có nội dung tuỳ biến là "menu panel" (`role="dialog"` + khúc `role="menu"`)
 
-Trạng thái: chấp nhận (2026-10-07). Nguồn: plan [v0.53.0-menu-custom-item](../plans/v0.53.0-menu-custom-item.md) QĐ 1–5b +
+Trạng thái: chấp nhận (2026-10-07). Nguồn: plan v0.53.0-menu-custom-item QĐ 1–5b +
 spike M0 `test/engines/menu-panel-a11y.spec.mjs` (Chromium CDP accessibility tree, Firefox / WebKit DOM-level, axe-core khi
 có — 58 kiểm tra, cả ba engine).
 

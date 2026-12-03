@@ -2,7 +2,7 @@
 
 - **Status:** Accepted
 - **Date:** 2026-10-02 (owner yêu cầu; Codex think-about `gpt-5.6-sol` + high, 2 vòng, đồng thuận; plan-review
-  APPROVE 2 vòng — [plan v0.20.0](../plans/v0.20.0-minimal-surfaces.md))
+  APPROVE 2 vòng — plan v0.20.0)
 - **Thay thế:** hướng Liquid Glass v1 (0.5.0) / v2 (0.14.0) trong
   [liquid-glass.md](../design/liquid-glass.md) (file nay chứa luật mới, giữ đường dẫn).
 
