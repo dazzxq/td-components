@@ -31,7 +31,7 @@ Workflow **không làm từng agent rẻ hơn** (mỗi agent vẫn là một req
 - **Cổng trình duyệt nặng không chạy trong lane** (`test:browser` đủ 3 engine, `test:csp*`, `test:engines`,
   `test:responsive`, `test:touch`, `test:theme`, contrast): hai bộ Playwright chạy cùng lúc trên một máy cho đỏ giả.
   Lane ghi cổng còn thiếu vào trường `gates`; phiên chính chạy chúng **tuần tự** sau khi gộp, hoặc đẩy nhánh lên CI
-  (`gh workflow run test.yml --ref <nhánh>`, xem [conventions › Test](conventions.md#test)).
+  (`gh workflow run test.yml --ref <nhánh>`, xem [test-strategy › Nơi chạy](test-strategy.md#nơi-chạy)).
 - **File của bản phát hành không thuộc lane**: `version`, `CHANGELOG.md`, `roadmap.md`, `breaking-changes.md`, các chỗ
   ghim version, `dist/`, `module-graph.json`, baseline CSP. Lane commit với message không có số version.
 - File dùng chung kiểu "nối thêm" mà lane đã sửa (`td.css` sinh lại, `test/tokens/golden.json`, fixture, `PRESS_TARGETS`,
@@ -41,8 +41,10 @@ Workflow **không làm từng agent rẻ hơn** (mỗi agent vẫn là một req
 - Đối số được chép vào lệnh shell của agent nên bị kiểm ngữ pháp: `base` / `since` là tên ref đơn; `tests` là các đường
   dẫn / glob cách nhau một dấu cách; `browser` là các đường dẫn cách nhau dấu phẩy; `files` là đường dẫn tương đối
   (không `..`, không tuyệt đối). Chạy từ hai việc code trở lên thì **mỗi việc phải khai `files`**.
-- `kind: 'plan'`: agent chỉ viết `docs/internal/plans/<name>.md` (phiên chính đổi tên thành `vX.Y.Z-…`, chạy
-  `/codex-plan-review`). Lựa chọn UX người dùng nhìn thấy phải nằm ở mục "Câu hỏi mở".
+- `kind: 'plan'`: agent chỉ viết `docs/internal/work/active/<name>.md`, mở đầu đúng
+  [hợp đồng metadata](docs-standard.md#plans) (`Status: active` + `Owner-decision: <YYYY-MM-DD> <tóm tắt>`); phiên chính
+  chạy `/codex-plan-review`. Lựa chọn UX người dùng nhìn thấy phải nằm ở mục "Câu hỏi mở". Plan xong → rút sự thật rồi
+  xoá file ([vòng đời plan](docs-standard.md#plans)).
 - Kết quả: mỗi việc `{lane, work: {branch, sha, files, checks, gates, shared, deviations, blocked}, review: {ok, problems, rerun}}`.
   Phiên chính vẫn tự đọc `git diff` và chạy lại cổng quan trọng trước khi tin.
 
@@ -58,12 +60,12 @@ Workflow **không làm từng agent rẻ hơn** (mỗi agent vẫn là một req
   `{name, docs: [...], code: [...]}`.
 - Kiểm những khẳng định đọc code là kiểm được: attribute + mặc định, property / method, event, hook, token `--td-*`,
   class BEM, subpath export, helper PHP, lệnh npm, đường dẫn, con số. Mức: `sai` / `thiếu` / `cũ` / `lặp` / `link`.
-- Luật hub-spoke: mỗi sự thật ghi đầy đủ ở một chỗ (trang component / trang chuyên đề), chỗ khác một câu tóm + link;
+- Luật hub-spoke: mỗi sự thật ghi đầy đủ ở một chỗ ([bảng chỗ duy nhất](docs-standard.md#ownership)), chỗ khác một câu tóm + link;
   hub ([docs/README.md](../README.md), [components/README.md](../components/README.md), [README.md](README.md)) là mục
   lục; [hooks.md](../customization/hooks.md) là danh mục (một dòng / hook + link).
-- Không soát và không sửa nhật ký theo thời điểm: `CHANGELOG.md`, `breaking-changes.md`, `plans/`, `decisions/`,
-  `history/`, `research/`, `roadmap.md`.
-- `fix: true` chỉ sửa `.md` trong `docs/`, không commit; phát hiện ở `README.md` gốc, `php/README.md`, `CLAUDE.md` chỉ được liệt kê lại.
+- Không soát và không sửa nhật ký theo thời điểm: `CHANGELOG.md`, `breaking-changes.md`, `work/active/`, `decisions/`,
+  `roadmap.md` (và `plans/`, `history/`, `research/` trong lúc chúng còn đang được dọn).
+- `fix: true` chỉ sửa `.md` trong `docs/`, không commit; phát hiện ở `README.md` gốc, `php/README.md`, `AGENTS.md`, `CLAUDE.md` chỉ được liệt kê lại.
 - `since` tính cả file code đã xoá / đổi tên (docs còn nhắc tới chúng là `cũ`). Docs đúng ý định mà **code** sai thì agent không sửa docs cho khớp lỗi: nó báo
   lại để phiên chính xử lý.
 

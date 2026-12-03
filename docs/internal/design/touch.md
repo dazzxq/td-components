@@ -119,4 +119,4 @@ Caller: `td-modal` (`.td-modal__body`), `td-drawer` (`.td-drawer__body`), media 
 | `node --test src/styles/css-touch.test.js src/styles/td-touch-action.test.js src/utils/{gesture,press,keyboard-viewport}.test.js src/feedback/dialog-layer-viewport.test.js` | luật thuần |
 | `npm run test:contrast` | cặp chữ / nền nhấn (`v0362:*`) |
 | `npm run test:touch` | Chromium 390×844 + CDP, WebKit iPhone 13 (≈ 30 s) |
-| [release-touch-checklist.md](../release-touch-checklist.md) | iPhone thật, ~10 phút mỗi bản đụng touch |
+| [release-process.md](../release-process.md#checklist-iphone-that) | iPhone thật, ~10 phút mỗi bản đụng touch |

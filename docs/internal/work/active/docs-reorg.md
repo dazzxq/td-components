@@ -1,6 +1,7 @@
 # Plan: tổ chức lại docs (docs reorg) + chuẩn docs dùng lại cho project khác
 
-Trạng thái: active (03/12/2026). Owner: "làm hết" (5 bước + một tài liệu quy chuẩn docs dùng lại được cho project sau).
+Status: active
+Owner-decision: 2026-12-03 "làm hết" (5 bước + một tài liệu quy chuẩn docs dùng lại được cho project sau).
 Nguồn quyết định: codex-think-about 02/12 (sol/high, đồng thuận vòng 1): hướng lai — Diátaxis cho docs người dùng,
 ADR cho lý do, test chạy được + CI làm bằng chứng, một lớp đảm bảo chất lượng gọn kiểu ISO 29119/29148 thay cho bộ SRS/SDD/test plan/test case/test report.
 

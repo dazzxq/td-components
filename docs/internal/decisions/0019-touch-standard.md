@@ -52,7 +52,7 @@ Tới v0.36.1 kit đã đúng kích thước trên điện thoại (ADR 0014: v�
 9. **Lane test touch** (`npm run test:touch`, nằm trong `npm test`): Chromium 390×844 `hasTouch` + CDP
    `Input.dispatchTouchEvent` (cử chỉ thật, timestamp tường minh), WebKit `iPhone 13` smoke. Firefox không có trong lane.
    Event pointer tổng hợp chỉ dùng cho state machine. Checklist iPhone thật mỗi bản đụng touch
-   ([release-touch-checklist.md](../release-touch-checklist.md)).
+   ([release-process.md](../release-process.md#checklist-iphone-that)).
 
 ## Hệ quả
 

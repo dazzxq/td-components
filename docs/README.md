@@ -8,7 +8,21 @@ token `--td-*` chạm được tới nó. Toàn bộ giao diện nằm trong **m
 Triết lý: **lõi nhỏ + hook**. Site tuỳ biến bằng token CSS, attribute/property và hook (callback) — không bao giờ sửa
 code của kit.
 
-Phiên bản hiện tại: **0.116.0** (tag git `v0.116.0`) · Lịch sử thay đổi: [CHANGELOG.md](../CHANGELOG.md)
+Phiên bản hiện tại: `version` trong [package.json](../package.json) · Lịch sử thay đổi: [CHANGELOG.md](../CHANGELOG.md)
+
+---
+
+## Thư mục nào để làm gì
+
+Mỗi trang có một vai trò ([Diátaxis](https://diataxis.fr)); thông tin nào ở đâu: [bảng chỗ duy nhất](internal/docs-standard.md#ownership).
+
+| Thư mục | Vai trò | Dùng khi |
+|---|---|---|
+| [getting-started/](getting-started/requirements.md) | Tutorial (học) | lần đầu dùng kit |
+| [guides/](#hướng-dẫn) · [customization/](#tuỳ-biến) · [upgrading/](upgrading/README.md) | How-to (làm) | cần làm xong một việc cụ thể |
+| [components/](components/README.md) | Reference (tra) | tra attribute / property / event / hook / token của một component |
+| [concepts/](concepts/how-it-works.md) | Explanation (hiểu) | hiểu mô hình, đánh đổi |
+| [internal/](internal/README.md) | Người phát triển kit | ADR, kiến trúc, quy ước, roadmap, lớp QA |
 
 ---
 
@@ -42,14 +56,8 @@ Phiên bản hiện tại: **0.116.0** (tag git `v0.116.0`) · Lịch sử thay 
 
 ## Component
 
-Xem [danh sách đầy đủ](components/README.md). Tóm tắt:
-
-| Nhóm | Component |
-|---|---|
-| Form | [Button](components/button.md) · [Action button](components/action-button.md) · [Input field](components/input-field.md) · [Rich text](components/rich-text.md) · [Checkbox](components/checkbox.md) · [Toggle](components/toggle.md) · [Slider](components/slider.md) · [Dropdown](components/dropdown.md) · [Datetime picker](components/datetime-picker.md) · [Datetime range](components/datetime-range.md) · [Color picker](components/color-picker.md) · [Color panel](components/color-panel.md) · [Icon picker](components/icon-picker.md) · [Chip input](components/chip-input.md) · [Tree](components/tree.md) · [Tree select](components/tree-select.md) · [Number input](components/number-input.md) · [OTP input](components/otp-input.md) · [Choice group](components/choice-group.md) · [Hint](components/hint.md) · [Scan input](components/scan-input.md) · [Check matrix](components/check-matrix.md) · [Repeater](components/repeater.md) · [Media field](components/media-field.md) · [Media gallery](components/media-gallery.md) · [Cropper](components/cropper.md) · [Password meter](components/password-meter.md) · [Dropzone](components/dropzone.md) · [Form validation](components/form-validation.md) |
-| Lớp nổi & phản hồi | [Modal](components/modal.md) · [Drawer](components/drawer.md) · [Media picker](components/media-picker.md) · [Toast](components/toast.md) · [Tooltip](components/tooltip.md) · [Loading](components/loading.md) · [Menu](components/menu.md) · [Hovercard](components/hovercard.md) · [Lightbox](components/lightbox.md) · [Progress](components/progress.md) · [Scroll to top](components/scroll-top.md) · [Alert](components/alert.md) |
-| Hiển thị | [Table](components/table.md) · [Tabs](components/tabs.md) · [Pagination](components/pagination.md) · [Empty state](components/empty-state.md) · [Media grid](components/media-grid.md) · [Selection bar](components/selection-bar.md) · [Page actions](components/page-actions.md) · [Toolbar](components/toolbar.md) · [Sortable](components/sortable.md) · [Masked value](components/masked-value.md) · [Copy](components/copy.md) · [Filter chips](components/filter-chips.md) · [Steps](components/steps.md) · [Timeline](components/timeline.md) · [Diff](components/diff.md) · [Rating](components/rating.md) · [Carousel](components/carousel.md) · [Badge](components/badge.md) · [Avatar](components/avatar.md) · [Card](components/card.md) · [Icons](components/icons.md) |
-| Nền tảng | [Base element (tự viết component)](components/base-element.md) · [Tiện ích](components/utilities.md) · [Thumb loader](components/thumb-loader.md) |
+[Danh sách component](components/README.md) là catalog duy nhất: nhóm (form, lớp nổi & phản hồi, hiển thị, nền tảng),
+dạng (thẻ / API tĩnh), import, form-associated và một dòng mô tả cho từng component, link tới trang reference.
 
 ## Tuỳ biến
 
@@ -93,4 +101,5 @@ Xem [danh sách đầy đủ](components/README.md). Tóm tắt:
 
 ## Cho người phát triển kit
 
-ADR, plan từng release, bộ luật minimal surfaces, kiến trúc, quy ước, roadmap: [docs/internal/](internal/README.md).
+ADR, bộ luật minimal surfaces + cảm ứng, kiến trúc, quy ước, lớp QA, roadmap, plan đang làm: [docs/internal/](internal/README.md).
+Chuẩn tổ chức tài liệu: [docs-standard.md](internal/docs-standard.md).

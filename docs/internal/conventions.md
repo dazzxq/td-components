@@ -2,6 +2,8 @@
 
 # Conventions
 
+Quy ước code của kit. Docs đặt ở đâu, vòng đời plan (`work/active/`), ADR: [docs-standard.md](docs-standard.md).
+
 ## File & đặt tên
 
 - Một component một file: `src/<nhóm>/td-<tên>.js` (nhóm: `form` / `feedback` / `display`; base ở `src/base`, helper ở `src/utils`).
@@ -44,34 +46,15 @@ Mỗi ngữ cảnh (text / attribute HTML, màu / kích thước CSS, class name
 
 ## Test
 
-| Lệnh | Tầng | File |
-|---|---|---|
-| `npm run test:node` | Node + DOM shim tối giản, logic thuần | `src/**/*.test.js` |
-| `npm run test:browser` | Chromium thật qua `@web/test-runner` (form association, XSS, CSP fallback) | `src/**/*.browser-test.js` |
-| `npm run test:csp` | Playwright + header CSP strict: 0 violation + parity computed style với baseline (`test/csp/baseline/`) + animation liveness | `test/csp/` |
-| `npm run test:touch` | Playwright: Chromium 390×844 hasTouch + CDP touch, WebKit iPhone 13 smoke (ADR 0019) | `test/touch/` |
-| `npm test` | chuỗi đủ cổng: `check:*` tĩnh, node, browser, các gate csp / tokens / golden / contrast / theme / engines / responsive / touch / a11y (danh sách chính xác: script `test` ở `package.json`) | |
+Các tầng test, mỗi cổng chứng minh gì, engine, CI, ranh giới test tay và quy tắc thêm test: [test-strategy.md](test-strategy.md).
+Lệnh chính xác: script `test`, `test:ci:*`, `test:*`, `check:*` ở `package.json`. Chỉ ghi ở đây những gì trang đó không có:
 
-- Đổi visual có chủ đích → chạy lại `npm run capture:baseline` và commit baseline mới kèm lý do.
 - Fixture Tailwind cho CSP gate (profile `legacy+td` = host Tailwind + td.css): `npm run build:csp-fixture` (CLI Tailwind pin version, devDependency).
-- **CI (GitHub-hosted, repo public = miễn phí, v0.62.1):** `.github/workflows/test.yml` chia thành job song song — `static`,
-  `browser` (ma trận shard `default` / `engines` × 3 engine / `groups` / `dist`), `csp` (`test:csp`, `test:csp:combined`, `test:csp:dist`), `engines` (spec) + `test:ci:misc`,
-  `responsive` (chromium, và webkit + firefox), `theme` (contrast / page-contrast × 3 engine), `visual`, `php80`, `php84-symfony`; wall time ≈ job dài nhất. Script shard ở `package.json` (`test:ci:*`); thêm gate mới vào `npm test` thì thêm cả vào một shard.
-  Chạy CI trên nhánh bất kỳ đã push (không chiếm trình duyệt của máy dev): `gh workflow run test.yml --ref <nhánh>`.
 - Storybook: `npm run storybook` (dev), `npm run build-storybook` (build tĩnh). Storybook 10 + Vite 8; addon duy nhất là `@storybook/addon-a11y` (controls / actions / viewport có sẵn trong core).
 
 ## Release
 
-1. Cập nhật [roadmap.md](roadmap.md) (đánh `done`) và `CHANGELOG.md` (mục `## x.y.z`: Fixed / Changed / Added / Breaking).
-2. Bump `version` trong `package.json` (+ `package-lock.json`).
-3. `npm run build` (0.64.0, [ADR 0034](decisions/0034-minified-dist.md)): sinh lại `td.css`, icon, engine + policy rich-text, `dist/` + `module-graph.json`, bản embed (xem script `build` ở `package.json`);
-   commit mọi đầu ra (các gate `check:*` — `check:css` / `check:icons` / `check:rich-text-*` / `check:dist` / `check:embed` — so từng byte). Nâng esbuild là **một thay đổi riêng** (sinh lại gần như cả
-   `dist/`), kiểm đủ gate, không gộp với tính năng.
-4. `npm test` xanh.
-5. Review theo quy trình Codex (impl-review, + security-review nếu đụng input/CSP) trước commit.
-6. Commit, merge vào `main`, tag `vX.Y.Z`.
-
-Consumer cài bằng `npm install github:dazzxq/td-components#vX.Y.Z`.
+Quy trình phát hành (bump version, build, CI, merge, tag, báo consumer, checklist iPhone thật): [release-process.md](release-process.md).
 
 **Hợp đồng nguồn CSS (05/11, dwp):** dwp photos tự build một file CSS con từ `src/styles/` của bản kit đã vendor (owner chốt:
 kit không làm subset build, K4 huỷ). Vì vậy package phải tiếp tục ship `src/styles/` + `manifest.json` (đã có qua `files: ["src", …]`),
