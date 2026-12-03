@@ -504,7 +504,7 @@ Chuẩn chung: [Cảm ứng](../guides/touch.md).
 - **`openPicker()` từ `setTimeout` không mở gì**: trình duyệt chỉ mở hộp chọn file trong một thao tác người dùng.
 - **Thumbnail trắng**: CSP thiếu `img-src blob:`.
 - **Reset không phát `files-change`**: đúng thiết kế (như input gốc); nghe `reset` của form nếu cần.
-- Helper PHP: xem mục [PHP](#php-0100) bên dưới.
+- Helper PHP: xem mục [PHP](#php-01000) bên dưới.
 
 ## PHP (0.100.0)
 

@@ -59,6 +59,7 @@ Danh sách chính xác ở `package.json` (`scripts`); chi tiết từng cổng:
 | Lệnh | Khi nào |
 |---|---|
 | `npm run test:node` | mọi thay đổi JS (nhanh, không trình duyệt) |
+| `npm run check:docs` | sau khi sửa `docs/` (link + anchor, bảng tag → trang, metadata `work/active`, anchor tương thích; `npm run docs:anchors` ghi lại `docs-anchors.json` khi chủ ý đổi anchor) |
 | `npm run check:css` | sau khi sửa `src/styles/` (`td.css` sinh ra khớp từng byte + lint hover / nhấn / breakpoint) |
 | `npm run build` | sinh lại `td.css`, icon, rich-text engine + policy, `dist/`, embed; commit đầu ra |
 | `npm run test:ci:static` | mọi cổng tĩnh (`check:*`) + node + golden |
