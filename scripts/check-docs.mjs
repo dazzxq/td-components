@@ -81,7 +81,7 @@ function anchorsOf(file) {
   return set;
 }
 
-// Links: [text](target) outside fences and inline code. Reference-style and bare URLs are not checked.
+// Links: [text](target) and reference definitions "[label]: target" outside fences and inline code. Bare URLs are not checked.
 function linksOf(file) {
   const out = [];
   stripFences(read(file)).forEach((line, i) => {
@@ -89,6 +89,8 @@ function linksOf(file) {
     for (const m of clean.matchAll(/\]\(\s*(<[^>]*>|[^)\s]*)(?:\s+(?:"[^"]*"|'[^']*'))?\s*\)/g)) {
       out.push({ line: i + 1, target: m[1].replace(/^<|>$/g, '') });
     }
+    const def = clean.match(/^\s{0,3}\[[^\]]+\]:\s*(<[^>]*>|\S+)/);
+    if (def) out.push({ line: i + 1, target: def[1].replace(/^<|>$/g, '') });
   });
   return out;
 }
