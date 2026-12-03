@@ -4626,7 +4626,7 @@ namespace {
     }
 
     /**
-     * v0.40.0 (CHANGELOG v0.39.0): a date (or date-time) RANGE — always the element
+     * v0.40.0 (CHANGELOG v0.40.0): a date (or date-time) RANGE — always the element
      * `<td-datetime-range data-td-ssr="datetime-range@1">`. Without JS it is two native `<input type="date|datetime-local">`
      * named `{name}[start]` / `{name}[end]` (or `start_name` / `end_name`) with min / max and the per-side `required`
      * (true / 'both' → both, 'start' / 'end' → that input only); with JS the element adopts the markup in place (its own

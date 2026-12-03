@@ -817,7 +817,7 @@ Plan v0.94.0-icons-picker.md (đã xoá; xem git history), [ADR 0039](docs/inter
   (đã quét 135 / dsuite / dcms2: không trùng). Đổi icon site sang tiền tố (`site-…`, `ds-…`); docs khuyên mọi icon site
   đặt tiền tố.
 - **dcms2:** đổi tên Font Awesome → tên kit là việc phía dcms2 (kit **không** có alias hay bảng FA; bảng đề xuất ở
-  v0.94.0-icon-list.md, không ship). Bỏ `registerIcons` riêng cho 9 glyph bố
+  plan v0.94.0-icon-list.md (đã xoá; xem git history), không ship). Bỏ `registerIcons` riêng cho 9 glyph bố
   cục sau khi nâng. Ghi chú: level-down-alt → `unpublish`, users-slash → `user-x`, stream → `activity`, rectangle-ad →
   `megaphone`, pdf / word → `file-text`, spinner → `td-loading`.
 - **Server:** dùng `td_icon_value()` trên mọi giá trị icon nhận từ client; picker không phải ranh giới an toàn.
@@ -1607,8 +1607,7 @@ plan v0.67.0-auto-select-first.md (đã xoá; xem git history), [ADR 0013 § B�
 **Bộ sưu tập (album) trong `td-media-picker`** — yêu cầu K8 của dsuite (A2.15, 2026-10-10), owner kit duyệt 2026-10-11.
 Hoàn toàn **opt-in**: adapter không có `collections` và không mở bằng `initialCollection` thì DOM, request và hành vi giống
 từng byte 0.65. Xem [docs/components/media-picker.md › Bộ sưu tập](docs/components/media-picker.md#bộ-sưu-tập-0660),
-[ADR 0013 › Bổ sung v0.66](docs/internal/decisions/0013-media-picker-boundary.md#bổ-sung-v066-k8), plan
-v0.66.0.
+[ADR 0013 › Bổ sung v0.66](docs/internal/decisions/0013-media-picker-boundary.md#bổ-sung-v066-k8), plan v0.66.0-media-collections.md (đã xoá; xem git history).
 
 ### Added
 

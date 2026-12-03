@@ -1,4 +1,4 @@
-// v0.40.0 (CHANGELOG v0.39.0) — pure helpers of <td-datetime-range>.
+// v0.40.0 (CHANGELOG v0.40.0) — pure helpers of <td-datetime-range>.
 // Runs in Vietnam time (UTC+7, no DST): the dcms2 bug was `toISOString()` turning 00:00–07:00 local into "yesterday".
 process.env.TZ = 'Asia/Ho_Chi_Minh';
 

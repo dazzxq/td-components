@@ -512,7 +512,7 @@ describe('td-number-input — precision (decimals)', () => {
     expect(el.value).to.equal('12.5');
     el.setValue(1e21);
     expect(el.value).to.equal('');
-    el.setValue(2 ** 60); // String(n) has no exponent → accepted as written (CHANGELOG v0.5.0: String(n), not the exact 2^60)
+    el.setValue(2 ** 60); // String(n) has no exponent → accepted as written (CHANGELOG v0.30.0: String(n), not the exact 2^60)
     expect(el.value).to.equal(String(2 ** 60));
     el.setValue(Number.NaN);
     expect(el.value).to.equal('');

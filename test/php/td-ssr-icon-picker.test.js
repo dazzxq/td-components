@@ -171,7 +171,7 @@ describe('php/td.php — td_icon_value / td_icon_picker / icon search data (v0.9
     assert.deepEqual(php, { placeholder: js.placeholder, clear: js.clear, none: js.none });
   });
 
-  // --- v0.96.1: trigger_text / value_label / none_option / none_value (CHANGELOG v0.96.0) ---
+  // --- v0.96.1: trigger_text / value_label / none_option / none_value (CHANGELOG v0.96.1) ---
 
   test('v0.96.1 defaults: no new option → no new attribute (markup of 0.94.0)', () => {
     const { out, warns } = one('td_icon_picker', 'i', { label: 'Icon', value: 'trash' });

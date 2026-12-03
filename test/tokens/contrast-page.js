@@ -234,7 +234,7 @@ CASES.push({ kind: 'card', v: 'card', state: 'rest', pageOnly: true });
 // translucent fill is composited over BOTH the page colour and the opposite (worst-case) backdrop, light + dark; the title /
 // body text, the drawer close icon and the bar's action label ≥ 4.7 (icon ≥ 3.2) on the page colour, ≥ 4.5 (icon ≥ 3) on the worst backdrop.
 for (const v of ['modal', 'drawer', 'selection-bar']) CASES.push({ kind: 'glass', v, state: 'rest', pageOnly: true });
-// v0.96.1 td-icon-picker group filter row (CHANGELOG v0.96.0), computed colours, light + dark: the button text
+// v0.96.1 td-icon-picker group filter row (CHANGELOG v0.96.1), computed colours, light + dark: the button text
 // ≥ 4.7 at rest (on the popup fill) and pressed (aria-pressed="true": --td-option-selected-bg over the popup fill), the popup
 // fill composited over the page colour; the pressed edge (--td-accent) ≥ 3 vs the popup fill (non-text).
 CASES.push({ kind: 'icon-filter', v: 'icon-picker', state: 'rest', pageOnly: true });

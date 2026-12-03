@@ -110,7 +110,7 @@ const SCENARIOS = [
   { name: 'datetime-range', act: (p) => p.click('#g-dtr .td-dtr__trigger'), panel: '.td-modal__dialog', see: ['.td-modal__close', '.td-modal__footer [data-action="clear"]'] }, // v0.40.0 (v0.61.0: the footer actions carry data-action; R-actions = whatever "Chọn" state, every shown action is in view)
   { name: 'color-picker', act: (p) => p.click('#g-color .td-color__trigger'), panel: '.td-color-panel' }, // v0.48.0
   { name: 'icon-picker', act: (p) => p.click('#g-icon .td-icon-picker__trigger'), panel: '.td-icon-picker-panel[data-state="open"]', ready: '.td-icon-picker-panel__cell', see: ['.td-icon-picker-panel__input'] }, // v0.94.0
-  // v0.96.1 (CHANGELOG v0.96.0): 13 groups at 360 — the filter row stays ONE row and scrolls inside the popup, the page never scrolls sideways
+  // v0.96.1 (CHANGELOG v0.96.1): 13 groups at 360 — the filter row stays ONE row and scrolls inside the popup, the page never scrolls sideways
   { name: 'icon-picker-groups', when: (c) => c.w === 360, iconFilters: true, act: async (p) => {
     await p.evaluate(() => {
       const n = ['close', 'check', 'prev', 'next', 'up', 'down', 'back', 'plus', 'minus', 'more', 'search', 'calendar', 'fullscreen', 'download',

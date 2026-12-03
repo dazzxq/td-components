@@ -32,7 +32,7 @@ const clamp = (n, lo, hi) => Math.min(hi, Math.max(lo, n));
 export { toNativeValue, fromNativeValue };
 
 /**
- * `<td-datetime-range>` — a date (or date-time) RANGE "from – to" with quick presets (v0.40.0, CHANGELOG v0.39.0). A
+ * `<td-datetime-range>` — a date (or date-time) RANGE "from – to" with quick presets (v0.40.0, CHANGELOG v0.40.0). A
  * separate element, not a `range` flag on `<td-datetime-picker>`: the value is a pair (`getValue()` → `{ start, end }`), the form gets
  * TWO entries, and the single picker stays untouched. Since v0.61.0 the dialog is the calendar of
  * v0.60.0: ONE grid (src/form/calendar-grid.js, painted through its `cellState` hook) for both endpoints, the "Từ | Đến" switch, and

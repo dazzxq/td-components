@@ -1,5 +1,5 @@
 /*
- * td-datetime-range (src/form/td-datetime-range.js) — v0.40.0, CHANGELOG v0.39.0.
+ * td-datetime-range (src/form/td-datetime-range.js) — v0.40.0, CHANGELOG v0.40.0.
  * Blocks: .td-dtr (host: label + field-look trigger, like .td-dtp), .td-dtr__natives (the no-JS block of php
  * td_datetime_range: two native date / datetime-local inputs, shown only while the element is not defined),
  * .td-dtr-panel (dialog body since v0.61.0: preset chips, the "Từ | Đến" switch, ONE calendar (.td-cal of calendar.css, painted

@@ -8,7 +8,7 @@ import { TdModal } from '../feedback/td-modal.js';
 import { openCropDialog } from '../feedback/crop-dialog.js';
 import { createMockAdapter } from '../../test/fixtures/media-adapter.js';
 
-// v0.75.0 (CHANGELOG v0.73.0, "Nơi nhúng") — `mode` / `shape` reach the
+// v0.75.0 (CHANGELOG v0.75.0, "Nơi nhúng") — `mode` / `shape` reach the
 // <td-cropper> of EVERY embed: openCropDialog (= TdCropper.openDialog), <td-media-field crop-mode crop-shape> (its own
 // "Cắt ảnh" dialog AND the picker's `crop` param), <td-media-gallery crop-mode crop-shape> and the media picker's crop
 // step (`crop.mode` / `crop.shape`). Absent / invalid options ⇒ the cropper carries NO mode / shape attribute (the 0.74

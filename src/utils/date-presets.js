@@ -1,5 +1,5 @@
 /**
- * INTERNAL pure helpers of `<td-datetime-range>` (v0.40.0, CHANGELOG v0.39.0): range modes, the
+ * INTERNAL pure helpers of `<td-datetime-range>` (v0.40.0, CHANGELOG v0.40.0): range modes, the
  * `required` table, empty sides, preset resolution (local wall clock — never `toISOString()`, the dcms2 time-zone bug),
  * clamping into min / max, matching and the span in days. No DOM; node-tested (date-presets.test.js).
  */
