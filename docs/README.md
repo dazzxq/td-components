@@ -19,9 +19,9 @@ Mỗi trang có một vai trò ([Diátaxis](https://diataxis.fr)); thông tin n�
 | Thư mục | Vai trò | Dùng khi |
 |---|---|---|
 | [getting-started/](getting-started/requirements.md) | Tutorial (học) | lần đầu dùng kit |
-| [guides/](#hướng-dẫn) · [customization/](#tuỳ-biến) · [upgrading/](upgrading/README.md) | How-to (làm) | cần làm xong một việc cụ thể |
-| [components/](components/README.md) | Reference (tra) | tra attribute / property / event / hook / token của một component |
-| [concepts/](concepts/how-it-works.md) | Explanation (hiểu) | hiểu mô hình, đánh đổi |
+| [guides/](guides/README.md) · [customization/](#tuỳ-biến) · [upgrading/](upgrading/README.md) | How-to (làm) | cần làm xong một việc cụ thể |
+| [components/](components/README.md) · [reference/](reference/README.md) | Reference (tra) | tra attribute / property / event / hook / token của một component; token và helper PHP xuyên component |
+| [concepts/](concepts/README.md) | Explanation (hiểu) | hiểu mô hình, đánh đổi |
 | [internal/](internal/README.md) | Người phát triển kit | ADR, kiến trúc, quy ước, roadmap, lớp QA |
 
 ---
@@ -51,6 +51,7 @@ Mỗi trang có một vai trò ([Diátaxis](https://diataxis.fr)); thông tin n�
 - [Yêu cầu hệ thống](getting-started/requirements.md) — trình duyệt hỗ trợ, cần gì / không cần gì, CSP.
 - [Cài đặt](getting-started/installation.md) — npm/GitHub, Vite, PHP thuần + import map, WordPress.
 - [Bắt đầu nhanh](getting-started/quick-start.md) — form + dropdown + toggle + nút + toast + modal.
+- [Khái niệm](concepts/README.md) — mục lục trang giải thích (kèm [mô hình adapter PHP](concepts/php-adapter-model.md)).
 - [Cách hoạt động](concepts/how-it-works.md) — light DOM, attribute vs property, event, vòng đời, form, lớp nổi, CSP.
 - [Responsive](concepts/responsive.md) — breakpoint kit, container query vs media query, vùng chạm 44px, lớp phủ theo màn hình.
 
@@ -59,14 +60,30 @@ Mỗi trang có một vai trò ([Diátaxis](https://diataxis.fr)); thông tin n�
 [Danh sách component](components/README.md) là catalog duy nhất: nhóm (form, lớp nổi & phản hồi, hiển thị, nền tảng),
 dạng (thẻ / API tĩnh), import, form-associated và một dòng mô tả cho từng component, link tới trang reference.
 
+## Tra cứu (reference)
+
+Tra cứu xuyên component ([mục lục](reference/README.md)); tra từng component ở [danh sách component](components/README.md).
+
+- [Token `--td-*`](reference/tokens.md) — mọi token theo nhóm.
+- [Helper PHP](reference/php-helpers.md) — tham số từng helper `php/td.php` ([điều khiển](reference/php-helpers-controls.md) · [ô nhập](reference/php-helpers-inputs.md) · [hiển thị](reference/php-helpers-display.md) · [media, ngày giờ](reference/php-helpers-media-datetime.md)).
+
 ## Tuỳ biến
 
+- [Mô hình theme](concepts/theming-model.md) — token, layer, cách kit tính palette (giải thích).
 - [Theming](customization/theming.md) — token `--td-*`, light / dark / auto, palette `td-theme` (CLI + builder), theme theo vùng, bề mặt nổi (`--td-glass-*`), viền, chuẩn tương phản.
 - [Styling](customization/styling.md) — `@layer`, cách đè CSS an toàn, class BEM ổn định, giá trị per-instance.
 - [Hook](customization/hooks.md) — danh mục mọi hook/callback/option theo component + công thức mẫu.
 - [Mở rộng](customization/extending.md) — viết component mới, đăng ký icon, registry menu, đổi ngôn ngữ nhãn.
 
 ## Hướng dẫn
+
+[Mục lục đầy đủ](guides/README.md). Theo component:
+
+- Bảng dữ liệu — [dữ liệu client/server/URL](guides/table-data.md) · [ô, cột, header dính, card](guides/table-layout.md) · [chọn dòng](guides/table-selection.md) · [bảng cây](guides/table-tree.md).
+- Dropdown — [nạp bất đồng bộ](guides/dropdown-async-data.md) · [tự vẽ dòng](guides/dropdown-custom-render.md) · [portal](guides/dropdown-portal.md) · [trong form](guides/dropdown-forms.md) · [thêm mới / action](guides/dropdown-create-and-action.md).
+- Media picker — [tải lên](guides/media-picker-upload.md) · [album](guides/media-picker-collections.md) · [cắt ảnh và cổng](guides/media-picker-crop-and-gates.md) · [thẻ và lưới](guides/media-picker-card-options.md) · [adapter mẫu](guides/media-picker-adapter-example.md) · [từ dcms2](guides/media-picker-from-dcms2.md); giải thích: [bố cục](concepts/media-picker-layout.md) · [ranh giới kit / app](concepts/media-picker-boundary.md).
+
+Chung:
 
 - [Form](guides/forms.md) — form-associated, FormData, validation, lỗi từ server, submit AJAX.
 - [Trợ năng (a11y)](guides/accessibility.md) — bàn phím, ARIA, focus, các đánh đổi có chủ đích.

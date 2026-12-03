@@ -16,6 +16,7 @@ cần một menu hành động (Sửa / Xoá…) chứ không phải một giá 
 | Form-associated | có (`ElementInternals`) |
 | Từ phiên bản | 0.1.0 (token-native + APG combobox từ 0.9.0) |
 
+<a id="td-dropdown-example"></a>
 ## Ví dụ nhanh
 
 ```html
@@ -46,6 +47,7 @@ native làm con trực tiếp — component đọc nó khi gắn vào trang (xem
 Gán `options` (và `onChange` / `onSelect`) **trước** khi script component được nạp cũng được: giá trị được nhận khi
 phần tử nâng cấp.
 
+<a id="td-dropdown-usage"></a>
 ## Cách dùng
 
 ### 1. Định dạng dữ liệu `options`
@@ -286,16 +288,8 @@ dd.setValue('dn');           // chọn theo giá trị (không phát event chang
 dd.setValue(null);           // bỏ chọn
 ```
 
-### 6. Dropdown phụ thuộc nhau (Tỉnh → Quận)
-
-```js
-const province = document.getElementById('province');
-const district = document.getElementById('district');
-province.addEventListener('change', async (e) => {
-  district.setValue(null);
-  district.updateData(e.detail.value ? await loadDistricts(e.detail.value) : []);
-});
-```
+<a id="6-dropdown-phụ-thuộc-nhau-tỉnh--quận"></a>
+→ Chuyển sang [6. Dropdown phụ thuộc nhau (Tỉnh → Quận)](../guides/dropdown-forms.md#6-dropdown-phụ-thuộc-nhau-tỉnh--quận).
 
 ### 7. Callback thay cho event
 
@@ -307,408 +301,34 @@ dd.onSelect = (item) => console.log('item', item);         // nhận cả object
 Đặt cả hai thì **cả hai** đều chạy: `onSelect` trước, rồi `onChange`, rồi event `change` (từ 0.16.0; trước đó chỉ
 `onChange` chạy). Callback ném lỗi → lỗi được ghi `console.error`, callback còn lại và event `change` vẫn chạy.
 
-### 8. Báo lỗi (lỗi server, lỗi tự kiểm)
+<a id="8-báo-lỗi-lỗi-server-lỗi-tự-kiểm"></a>
+→ Chuyển sang [8. Báo lỗi (lỗi server, lỗi tự kiểm)](../guides/dropdown-forms.md#8-báo-lỗi-lỗi-server-lỗi-tự-kiểm).
 
-```js
-dd.setError('Vui lòng chọn thành phố hợp lệ');   // viền đỏ + dòng lỗi + aria-invalid
-dd.clearError();
-```
+<a id="9-nâng-cấp-từ-select-native-ssr--không-js"></a>
+→ Chuyển sang [9. Nâng cấp từ `<select>` native (SSR / không JS)](../guides/dropdown-forms.md#9-nâng-cấp-từ-select-native-ssr--không-js).
 
-Hoặc bằng attribute: `<td-dropdown error-text="…">`. Xem [TdFormValidation](form-validation.md) để map lỗi server hàng loạt.
+<a id="10-dòng--thêm-mới-ở-cuối-menu-create-label-0220"></a>
+→ Chuyển sang [10. Dòng "＋ Thêm mới" ở cuối menu (`create-label`, 0.22.0)](../guides/dropdown-create-and-action.md#10-dòng--thêm-mới-ở-cuối-menu-create-label-0220).
 
-### 9. Nâng cấp từ `<select>` native (SSR / không JS)
+<a id="11-chế-độ-chọn-để-thêm-modeaction-0850"></a>
+→ Chuyển sang [11. Chế độ "chọn để thêm" (`mode="action"`, 0.85.0)](../guides/dropdown-create-and-action.md#11-chế-độ-chọn-để-thêm-modeaction-0850).
 
-Từ 0.17.0, in một `<select>` bình thường **bên trong** `<td-dropdown>`. Chưa có JS (hoặc JS lỗi): select native hoạt
-động và submit như thường. Khi component được nạp, nó **thay** select:
+<a id="12-nạp-danh-sách-bất-đồng-bộ-load-0860"></a>
+→ Chuyển sang [12. Nạp danh sách bất đồng bộ (`load`, 0.86.0)](../guides/dropdown-async-data.md#12-nạp-danh-sách-bất-đồng-bộ-load-0860).
 
-```html
-<label for="city-sel">Thành phố</label>
-<td-dropdown>
-  <select id="city-sel" name="city" required>
-    <option value="">Chọn…</option>
-    <optgroup label="Miền Bắc">
-      <option value="hn" selected>Hà Nội</option>
-      <option value="hp">Hải Phòng</option>
-    </optgroup>
-    <optgroup label="Miền Nam" disabled>
-      <option value="sg">Sài Gòn</option>
-    </optgroup>
-  </select>
-</td-dropdown>
-```
+<a id="12b-tìm-phía-server-search-01080"></a>
+→ Chuyển sang [12b. Tìm phía server (`search`, 0.108.0)](../guides/dropdown-async-data.md#12b-tìm-phía-server-search-01080).
 
-Khi gắn vào trang **lần đầu**, nếu host có con trực tiếp `<select>` và chưa có `options` gán bằng JS:
+<a id="13-tự-vẽ-nhãn-dòng-renderoption-0870"></a>
+→ Chuyển sang [13. Tự vẽ nhãn dòng (`renderOption`, 0.87.0)](../guides/dropdown-custom-render.md#13-tự-vẽ-nhãn-dòng-renderoption-0870).
 
-- **options**: mỗi `<option>` → `{ value, label }` (`label` = chữ hiển thị đã trim, hoặc attribute `label` của option
-  nếu có), theo đúng thứ tự. `data-swatch` của `<option>` → `swatch` (0.82.0; qua cùng cổng màu, sai → bỏ). Từ 0.84.0 `<optgroup label>` thành **nhóm** (`groups` tự sinh khoá `g0`, `g1`…; option nằm ngoài mọi optgroup xếp cuối,
-  không tiêu đề), và `<option>` đọc thêm `data-icon`, `data-icon-tone`, `data-description`, `data-status` +
-  `data-status-tone`, `data-meta`, `data-keywords` (trước 0.84.0 optgroup bị làm phẳng). Từ 0.95.0 `data-image` →
-  `image` (giữ nguyên chuỗi; cổng URL chạy lúc vẽ, sai → không ảnh). Từ 0.97.0 `data-font` → `font` (kiểm lúc vẽ). Option `disabled` hoặc nằm trong
-  `<optgroup disabled>` → `disabled: true`. Key theo `value-key` / `label-key` nếu host có đặt.
-- **lựa chọn**: (1) attribute `value` của host nếu có; (2) nếu không, giá trị **đang chọn** của select — gồm cả lựa chọn
-  người dùng đã đổi trước khi JS chạy, và option đầu tiên (không bị vô hiệu) khi không option nào `selected`, như native.
-- **reset form**: về mặc định theo luật `<select>` — option `selected` cuối cùng, không có thì option đầu tiên không bị
-  vô hiệu hoá.
-- `name`, `required`, `disabled`, `aria-label` lấy từ select nếu host chưa có.
-- `<label for="{id của select}">` được đổi `for` sang id của `<td-dropdown>` (host tự được gán id nếu chưa có) — nhãn
-  vẫn đặt tên và bấm vẫn focus dropdown.
-- Select bị **gỡ** khỏi DOM, nên không có giá trị gửi trùng.
-- `<select multiple>` **không** được nâng cấp (dropdown chỉ chọn một): select giữ nguyên, hoạt động native, có
-  `console.warn`. Dùng [`<td-chip-input>`](chip-input.md) nếu cần chọn nhiều có giao diện td.
-- Chỉ đọc **một lần**: đổi select sau đó (hoặc gắn lại host) không có tác dụng; dùng `options` / `updateData()`.
+<a id="13b-tự-vẽ-giá-trị-trên-trigger-rendervalue-01340"></a>
+→ Chuyển sang [13b. Tự vẽ giá trị trên trigger (`renderValue`, 0.134.0)](../guides/dropdown-custom-render.md#13b-tự-vẽ-giá-trị-trên-trigger-rendervalue-01340).
 
-**Trước khi JS tải (0.51.1, [ADR 0025](../internal/decisions/0025-pre-upgrade-parity.md)).** Khi host **chưa được
-define**, `td.css` cho select con trực tiếp (cả select trần lẫn `select.td-dropdown__native` của chế độ element) đúng
-**hộp và dáng của trigger đóng**: cao `--td-field-h-md`, padding, viền, bo góc, font, màu chữ placeholder khi đang chọn
-option `value=""`, **chevron vẽ bằng CSS gradient** (`appearance: none`; không ảnh, CSP không đổi), kiểu chữ nhãn của
-`.td-dropdown`. Nạp module thì select → trigger **không dịch pixel nào** (đo ở Chromium / Firefox / WebKit, 390 và 1280
-px). Không JS: vẫn là select native (chọn, submit, `required`), chỉ đẹp hơn. Cảm ứng: chữ select 16 px (iOS không
-phóng to khi chạm), sau nâng cấp trigger 14 px — hộp vẫn khớp. Forced colors: mũi tên hệ thống. Host **đã define** không
-bao giờ tạo kiểu cho một `<select>` con (chỉ trạng thái trước nâng cấp).
+<a id="14-menu-trong-shadow-root-portallocal--portalroot-01210"></a>
+→ Chuyển sang [14. Menu trong shadow root (`portal="local"` / `portalRoot`, 0.121.0)](../guides/dropdown-portal.md#14-menu-trong-shadow-root-portallocal--portalroot-01210).
 
-Nạp component bằng `<script type="module">` (mặc định chạy sau khi HTML parse xong). Nếu module được định nghĩa
-**trước** khi parser đọc tới `<select>` bên trong (ví dụ `async` chạy sớm trên trang dài), component sẽ render trước khi
-select tồn tại và không nâng cấp được.
-
-Option `value=""` **đứng đầu** (dạng "Chọn…") là **placeholder**, giống quy ước của `td_dropdown()` trong
-[adapter PHP](../guides/php-adapter.md#td_dropdown): nó không thành một mục chọn được; chữ của nó thành attribute
-`placeholder` của host (nếu host chưa đặt); nếu nó là lựa chọn mặc định thì dropdown = chưa có giá trị (không gửi,
-`required` báo thiếu, reset về chưa chọn). Option `value=""` ở vị trí khác vẫn là một mục bình thường.
-
-**Vỏ SSR không xô lệch (0.26.0, hợp đồng `dropdown@1`).** Select native mặc định cao / viền / font khác trigger, nên khi
-module tải xong trang bị xô lệch. Đánh dấu host `data-td-ssr="dropdown@1"` và cho select class `td-dropdown__native`
-(đây chính là markup `td_dropdown(…, ['element' => true])` của [adapter PHP](../guides/php-adapter.md#td_dropdown-ở-chế-độ-element-vỏ-không-xô-lệch-0260)
-in ra; từ 0.92.0 host cũng mang `name` ngay từ server, nên form tách rời / clone từ `<template>` tìm được `td-dropdown[name]` trước nâng cấp):
-
-```html
-<td-dropdown data-td-ssr="dropdown@1" id="city" name="city" label="Thành phố" searchable="false" allow-clear="false">
-  <label class="td-field__label" for="city-select">Thành phố</label>
-  <select class="td-dropdown__native" id="city-select" name="city">…</select>
-</td-dropdown>
-```
-
-- `td.css` tạo dáng select **đúng hộp của trigger** (chiều cao, padding, viền, bo góc, font, màu theo token
-  `--td-field-*`, rộng 100 %) và vẽ **chevron của trigger bằng CSS gradient** (từ 0.51.1: `appearance: none`, không ảnh `data:` — hợp CSP chặt; forced colors trả mũi tên hệ thống).
-  Hộp và chevron trùng trigger: thay select → trigger không dịch pixel nào (test 3 engine).
-- **Select đang focus khi module tới** (người dùng đang chọn): component không làm gì — không gỡ select, không render,
-  không gắn listener — cho tới khi select **blur**; lúc đó nâng cấp đúng **một lần** với lựa chọn tại thời điểm blur,
-  focus giữ ở chỗ người dùng vừa chuyển tới. Gỡ host khỏi trang trong lúc chờ → huỷ chờ; gắn lại → xét lại từ đầu.
-- Dấu bị gỡ khi nâng cấp. Không có dấu / dấu lệch (`dropdown@2`) → hành vi nâng cấp như trên, không hoãn.
-
-### 10. Dòng "＋ Thêm mới" ở cuối menu (`create-label`, 0.22.0)
-
-Cho người dùng thêm một mục **mới** ngay trong dropdown (ví dụ thêm film / máy / lab vào catalog rồi chọn luôn), thay
-cho nút riêng bên dưới hoặc option giả kiểu `__new__`:
-
-```html
-<td-dropdown id="film" name="film" label="Film" create-label="Thêm film mới"></td-dropdown>
-```
-
-Menu có thêm **một dòng hành động cố định ở đáy** (icon `plus`, chữ màu accent, đậm, có đường kẻ phía trên), nằm ngoài
-vùng cuộn nên danh sách dài cuộn tới đâu dòng này vẫn luôn thấy:
-
-- **Không bao giờ là một giá trị**: bấm vào không đổi lựa chọn, không phát `change`, không vào `FormData`, không ảnh
-  hưởng `required`.
-- **Không bị lọc** khi tìm, vẫn hiện khi danh sách rỗng / không có kết quả (thông báo "Không tìm thấy kết quả" nằm phía
-  trên danh sách, dòng tạo luôn ở cuối).
-- Chưa gõ gì → chữ là `create-label`. Đang gõ trong ô tìm kiếm → chữ là `TdDropdown.labels.createWithQuery` với
-  `{query}` = chữ đã gõ (trim hai đầu), mặc định `Thêm “Portra 400”`. Chữ luôn đưa vào dạng **text** (đã escape) — gõ
-  `<img onerror>` chỉ hiện ra đúng chuỗi đó.
-- Kích hoạt bằng chuột, hoặc `Enter` / `Space` khi dòng đang active (`↑` `↓` `Home` `End` `PageUp` `PageDown` đi tới
-  được như một mục cuối danh sách; type-ahead bỏ qua nó).
-
-Khi kích hoạt, **theo đúng thứ tự**:
-
-1. Chụp `query` = chữ trong ô tìm kiếm, **chỉ trim hai đầu**, giữ nguyên hoa / thường và dấu (`''` khi không có ô tìm
-   kiếm hoặc chưa gõ).
-2. Đóng menu (giải phóng lớp nổi của dropdown) và trả focus về trigger.
-3. Gọi `onCreate(query)` (nếu có) rồi phát event `create` với `detail: { query }` — **cùng** bản chụp ở bước 1.
-
-Vì menu đã đóng **trước** khi handler chạy, mở một modal chồng trong handler là an toàn (modal mới nằm trên cùng, nhận
-focus; đóng nó thì focus về lại trigger của dropdown). Luồng điển hình — dropdown nằm trong một modal phiếu, bấm
-"Thêm film mới" mở modal thứ hai, lưu xong thì mục mới được chọn:
-
-```js
-import { TdModal } from '@dazzxq/td-components/modal';
-
-const film = document.getElementById('film');
-film.addEventListener('create', (e) => {
-  const name = document.createElement('input');
-  name.value = e.detail.query;               // "Portra 400" nếu người dùng đã gõ trong ô tìm kiếm
-  TdModal.show({
-    title: 'Thêm film',
-    body: name,
-    actions: [
-      { label: 'Huỷ' },
-      {
-        label: 'Lưu',
-        variant: 'primary',
-        // trả Promise → nút "Lưu" bận tới khi xong, rồi modal tự đóng (ném lỗi / reject → modal giữ nguyên)
-        onClick: async () => {
-          const saved = await api.createFilm({ name: name.value });   // { id, name } từ server
-          film.options = [...film.options, { value: saved.id, label: saved.name }];
-          film.setValue(saved.id);                                    // chọn mục mới
-        },
-      },
-    ],
-  });
-});
-```
-
-**Lưu ý:** `setValue()` **không** phát `change` (cũng như `options = […]`). Nếu phần còn lại của form đang nghe
-`change` để cập nhật (giá, phụ thuộc…), hãy tự gọi lại logic đó sau `setValue()`, hoặc tự phát:
-`film.dispatchEvent(new CustomEvent('change', { bubbles: true, detail: { value: saved.id, item: film.getSelectedItem() } }))`.
-
-Gỡ attribute (`removeAttribute('create-label')` hoặc `createLabel = ''`) → dòng biến mất. Dropdown `disabled` không mở
-được nên dòng cũng không kích hoạt được. Adapter PHP: `td_dropdown(..., ['create_label' => 'Thêm film mới'])` (dòng chỉ
-có khi JS đã nạp — bản `<select>` native không có nó).
-
-### 11. Chế độ "chọn để thêm" (`mode="action"`, 0.85.0)
-
-Dùng khi dropdown là một **nút thêm**, không phải ô chọn giá trị. Ví dụ "+ Thêm mẫu khuyến mãi": mỗi lần chọn là thêm một mục vào danh sách bên dưới.
-
-```html
-<td-dropdown id="ds-campaign-add" mode="action" placeholder="Thêm mẫu khuyến mãi" trigger-meta="4/10"
-             aria-label="Thêm mẫu khuyến mãi" create-label="Tạo mẫu khuyến mãi mới" max-height="8"></td-dropdown>
-```
-
-```js
-const add = document.getElementById('ds-campaign-add');
-add.groups = [{ key: 'public', label: 'Đang hiện' }, { key: 'hidden', label: 'Đang tắt' }];
-add.options = templates.map((t) => ({ value: t.id, label: t.name, group: t.group, icon: t.icon }));
-add.addEventListener('pick', (e) => {
-  addTemplate(e.detail.item);                         // site tự thêm vào danh sách của mình
-  add.setAttribute('trigger-meta', `${count()}/10`);  // cập nhật số đếm trên trigger
-  if (count() >= 10) add.disabled = true;             // đủ trần → tắt cả ô
-});
-```
-
-Hợp đồng:
-
-- **Không giữ giá trị.** Chọn một option thì phát `pick` `{ value, item }` (và `onPick(item)` chạy trước). Sau đó menu đóng và focus về trigger. Ngoài ra:
-  - không phát `change`;
-  - không vào `FormData`, kể cả khi có `name`;
-  - `required` không có tác dụng;
-  - không có dòng "Không chọn" (`allow-clear` bị bỏ qua) và không có dấu tích.
-- `getValue()` / `value` luôn `null`. `setValue()`, attribute `value`, form reset và khôi phục trạng thái đều bị bỏ qua.
-- **Trigger** luôn hiện chữ `placeholder`, màu chữ thường (đây là nhãn của nút, không phải gợi ý mờ). Icon đầu:
-  - mặc định `plus`;
-  - `trigger-icon="tên-icon"` dùng icon khác (phải có trong registry);
-  - `trigger-icon="none"` thì không có icon.
-- **`trigger-meta`**: chữ phụ mờ ở cuối trigger (ví dụ `4/10`), dùng được ở cả hai chế độ. Trình đọc màn hình đọc nó như mô tả (`aria-describedby`), không gộp vào tên. Đổi attribute thì cập nhật tại chỗ.
-- **`keep-open`**: chọn xong menu vẫn mở để thêm nhiều mục liền:
-  - ô tìm giữ nguyên chữ đã gõ;
-  - dòng active nhảy sang option kế tiếp còn chọn được (bỏ qua dòng "Thêm mới"), không có thì lùi về option trước.
-  - Nếu site gán lại `options` ngay trong handler `pick` (ví dụ đánh dấu mục vừa thêm là `disabled` + `meta: 'Đã thêm'`), menu vẫn giữ chữ tìm và dòng active (từ 0.86.0 cũng vậy ở chế độ select).
-  - Dòng "Thêm mới" (`create-label`) vẫn đóng menu như 0.22.0.
-- Option `disabled` không phát `pick`. Host `disabled` thì không mở được.
-- **Trợ năng:**
-  - trigger vẫn là `role="combobox"`, nên luôn đặt `label` hoặc `aria-label`;
-  - sau mỗi lần chọn, một vùng `aria-live="polite"` ẩn với mắt đọc "Đã chọn {nhãn}" (`TdDropdown.labels.picked`; `''` = tắt).
-- Đổi `mode` lúc đang chạy sẽ đóng menu, render lại và bỏ lựa chọn cũ.
-- Adapter PHP không có chế độ này: dropdown hành động chỉ có khi JS chạy. Bản `<select>` native sẽ gửi giá trị, trái với hợp đồng.
-
-### 12. Nạp danh sách bất đồng bộ (`load`, 0.86.0)
-
-Danh sách lớn hoặc lấy từ API: gán một hàm trả `Promise` của mảng option. Dropdown gọi nó **một lần**, ở lần mở menu đầu
-tiên; trong lúc chờ, menu hiện "Đang tải…".
-
-```js
-const dd = document.querySelector('#customer');
-dd.load = async () => {
-  const res = await fetch('/api/customers');
-  if (!res.ok) throw new Error(res.statusText);
-  return res.json();           // mảng option như mục 1 / 1b
-};
-// danh sách đổi ở server → nạp lại (menu mở hay đóng đều được)
-const ok = await dd.reload();  // true = đã gán options; false = lỗi / bị lần nạp mới hơn thay / không có load
-```
-
-- **Chỉ tự gọi một lần.** Nạp xong thì các lần mở sau không gọi lại; muốn nạp lại dùng `reload()` hoặc gán `load` mới.
-- **Lỗi** (promise reject, hàm ném lỗi, kết quả không phải mảng hoặc có phần tử không phải object): menu hiện "Không tải được" và nút "Thử lại". Bấm nút
-  hoặc nhấn Enter (khi không có dòng nào đang active) để nạp lại. Focus vẫn ở trigger / ô tìm, menu không đóng. Lỗi được
-  ghi `console.warn('td-dropdown: load failed', err)`. Đóng rồi mở lại sau lỗi **không** tự gọi lại: menu vẫn hiện lỗi và
-  nút.
-- **Chỉ lần nạp mới nhất có hiệu lực.** Gọi `reload()` chồng nhau, gán `load` mới (kể cả `null`) hoặc `destroy()` → kết
-  quả của lần cũ bị bỏ (lần cũ trả `false`). Gán `load = null` xoá ngay chữ "Đang tải…" / lỗi.
-- Kết quả đi qua `options` như gán tay: attribute `value` hoặc `setValue()` gọi trước đó được áp khi danh sách về. Menu
-  đang mở thì giữ chữ tìm; chưa có dòng active thì đặt như lúc mở (↓ mở → dòng đầu, End → dòng cuối…).
-- Option đã có sẵn (gán trước `load`) vẫn hiện trong lúc tải.
-- Chữ: `TdDropdown.labels.loading`, `loadError`, `retry`. Dòng trạng thái là `role="status"` sẵn có của menu (trình đọc
-  màn hình đọc "Đang tải…" rồi kết quả), listbox mang `aria-busy="true"` khi đang tải.
-- Không có trong adapter PHP: muốn có danh sách khi không JS thì in `<select>` (mục 9).
-
-**Danh sách lớn (0.86.0).** Hơn 200 option (sau khi lọc) → trình duyệt bỏ qua dàn trang các dòng ngoài màn hình
-(`content-visibility: auto`); mọi dòng vẫn có trong DOM nên bàn phím, `aria-activedescendant` và tìm kiếm không đổi.
-2000 option có icon + mô tả + nhóm: mở menu và gõ tìm đều dưới mức người dùng thấy giật (số đo ở CHANGELOG 0.86.0).
-Trình duyệt cũ (Firefox < 125, Safari < 18) vẫn đúng, chỉ chậm hơn.
-
-### 12b. Tìm phía server (`search`, 0.108.0)
-
-Danh sách quá lớn để nạp hết (sản phẩm, khách hàng), cần tìm theo SKU / tên ngắn ở server mỗi lần gõ: gán `search` là hàm
-`(query, { signal }) => Promise<option[]>`. Không gán `search` → lọc cục bộ như cũ.
-
-```js
-const dd = document.querySelector('#related');   // <td-dropdown mode="action" keep-open min-chars="2" search-delay="250">
-dd.search = async (query, { signal }) => {
-  const res = await fetch(`/api/products?q=${encodeURIComponent(query)}`, { signal });
-  if (!res.ok) throw new Error(res.statusText);
-  return res.json();                              // mảng option như mục 1 / 1b (image, description, meta, disabled…)
-};
-dd.options = recentProducts;                      // tuỳ chọn: danh sách gốc hiện khi chưa gõ đủ ký tự
-```
-
-- **Khi nào gọi.** Mỗi lần gõ: chữ đã trim dài ≥ `min-chars` (mặc định 1) → gọi sau `search-delay` ms (mặc định 250)
-  kể từ phím cuối, với chữ đã trim. Gõ tiếp, `close()`, gán `search` mới, `destroy()` hay gỡ khỏi DOM → huỷ debounce và
-  `abort()` request đang chạy (`signal`); kết quả về muộn (kể cả khi hàm lờ `signal`) bị bỏ.
-- **Dưới ngưỡng** (kể cả chữ rỗng khi vừa mở): không gọi server; menu hiện **danh sách gốc** (`options` / `<select>` /
-  `load`, đúng thứ tự nhóm, không lọc; không đưa thì rỗng) và dòng gợi ý `labels.searchMinChars` (dòng `role="status"`,
-  trình đọc màn hình đọc). `min-chars="0"` → mở menu là gọi `search('')` ngay.
-- **Kết quả** hiện đúng thứ tự server trả: **không** lọc cục bộ, **không** chia nhóm (kể cả khi có `groups`), không dùng
-  `search-fields`. Kết quả **không** vào `options` (`el.options` giữ nguyên danh sách gốc). Dòng active = dòng bật đầu tiên.
-- **Trong lúc chờ.** Đang hiện kết quả của chữ trước → giữ các dòng đó tới khi kết quả mới về; quá 400 ms thì hiện
-  "Đang tìm…" + `aria-busy`. Vừa vượt ngưỡng (chưa có kết quả nào) → danh sách trống và "Đang tìm…" ngay (danh sách gốc
-  không bao giờ được hiện như kết quả của một chữ tìm).
-- **Lỗi** (reject, ném lỗi, kết quả không phải mảng object): "Không tìm được." + nút "Thử lại" (bấm, hoặc Enter khi không
-  có dòng active → chạy lại chữ hiện tại, không debounce) + event `search-error` `{ query, error }` + `console.warn`.
-  Trạng thái của `load` không bị đụng tới.
-- **Chọn ở chế độ select:** chọn một kết quả → nó là mục đang chọn (chữ trigger + giá trị form lấy từ nó) dù không có
-  trong `options`. Lưu ý: giá trị ban đầu (`value`, `setValue()`) vẫn tra trong `options`, và gán `options` mới vẫn bỏ
-  lựa chọn không còn trong danh sách → muốn có giá trị sẵn thì đưa mục đó vào `options` / `<select>`.
-- **`mode="action"` + `keep-open`:** chọn xong menu vẫn mở, giữ chữ tìm và kết quả (không gọi lại server), dòng active
-  nhảy sang dòng kế. Option `disabled: true` trong kết quả hiện mờ, không chọn được.
-- **Công thức: đánh dấu dòng đã chọn** — đặt `item.disabled = true` trong `onPick` (hoặc listener `pick`). Với kết quả
-  server, sau khi `onPick` + `pick` chạy xong dropdown vẽ lại các dòng từ **chính** các object đó (giữ vị trí cuộn), nên
-  dòng vừa chọn mờ ngay; dòng active nhảy sang dòng chọn được kế tiếp (không có thì dòng trước, không có nữa thì không
-  dòng nào), tính theo trạng thái sau handler.
-
-  ```js
-  dd.onPick = (item) => { item.disabled = true; addRelated(item.value); };
-  ```
-- **Ô tìm luôn có** khi gán `search`, kể cả `searchable="false"`. Gán / gỡ `search` lúc menu đang mở: ô tìm hiện / biến
-  mất tại chỗ (menu vẫn mở, focus vào ô tìm / về trigger); gỡ `search` → lọc cục bộ lại theo chữ đang gõ.
-- Type-ahead trên trigger đóng giữ nguyên (chạy trên các dòng đang có, không gọi server). Gán trước khi define vẫn nhận.
-- Chữ: `TdDropdown.labels.searchMinChars` (`{n}` = `min-chars`), `searching`, `searchError`; nút dùng `retry`.
-
-### 13. Tự vẽ nhãn dòng (`renderOption`, 0.87.0)
-
-`renderOption(item, { query, selected })` trả nội dung cho phần **nhãn** của mỗi dòng option (dòng thường và dòng giàu
-thông tin). Icon, mô tả, trạng thái, meta, dấu tích vẫn dựng từ field như cũ.
-
-```js
-dd.renderOption = (item, { query }) => {
-  const i = query ? item.label.toLowerCase().indexOf(query.toLowerCase()) : -1;
-  if (i < 0) return null; // nhãn chữ mặc định
-  const span = document.createElement('span');
-  const mark = document.createElement('mark');
-  mark.textContent = item.label.slice(i, i + query.length);
-  span.append(item.label.slice(0, i), mark, item.label.slice(i + query.length));
-  return span;
-};
-```
-
-- Trả **Node** → chèn vào nhãn; trả **chuỗi** → chèn dạng chữ (không bao giờ là HTML); `null` / `''` / ném lỗi → nhãn chữ
-  mặc định (lỗi ghi `console.error`).
-- Không áp cho trigger (trigger dùng `renderValue`, [mục 13b](#13b-tự-vẽ-giá-trị-trên-trigger-rendervalue-01340)), dòng "Không chọn", dòng "Thêm mới". Tìm kiếm, type-ahead và tên đọc cho trình đọc màn hình vẫn
-  theo `label` / `keywords`.
-- Node **không được chứa phần tử nhận focus** (link, nút, input): cả dòng là một `option`. Site chịu trách nhiệm nội dung
-  Node của mình (dựng bằng DOM API, đừng gán `innerHTML` từ dữ liệu người dùng).
-- Có `renderOption` thì chiều cao menu luôn đo thật (Node có thể cao hơn dòng chuẩn).
-
-### 13b. Tự vẽ giá trị trên trigger (`renderValue`, 0.134.0)
-
-`renderValue(item, { label })` trả nội dung cho **giá trị đang chọn** trên trigger (`label` = chữ mặc định, đã theo
-`label-key`). Ví dụ "Tình trạng" dùng cùng một huy hiệu màu ở dòng menu và trên trigger:
-
-```js
-const TONE = { new: '#16a34a', used: '#ca8a04', broken: '#dc2626' }; // màu do site quyết
-
-function statusBadge(item) {
-  const b = document.createElement('span');
-  b.className = 'site-status-badge'; // padding / bo góc: CSS của site
-  b.textContent = item.label;
-  b.style.backgroundColor = TONE[item.value] || '#6b7280'; // CSSOM: hợp lệ dưới CSP strict
-  b.style.color = '#fff';
-  return b; // mỗi lần gọi một Node MỚI
-}
-
-dd.renderOption = (item) => statusBadge(item);
-dd.renderValue = (item) => statusBadge(item);
-```
-
-- Trả **Node** → chèn vào giá trị; trả **chuỗi** → chèn dạng chữ (không bao giờ là HTML); `null` / `''` / ném lỗi → chữ
-  mặc định (lỗi ghi `console.error`).
-- Chỉ áp khi **đang chọn một option** ở chế độ chọn. Placeholder (chưa chọn) và `mode="action"` vẫn là chữ. Dropdown chỉ
-  chọn một giá trị (`<select multiple>` không được nâng cấp), nên không có trigger nhiều giá trị.
-- Ảnh / chấm màu / icon đầu trigger vẫn giữ (tắt bằng `trigger-icon="none"` nếu huy hiệu đã đủ). Nội dung của site được
-  `aria-hidden`; một bản chữ ẩn (`td-sr-only`) của nhãn giữ nguyên giá trị trình đọc màn hình đọc, và `title` khi bị
-  cắt `…` vẫn là nhãn. Tên của trigger (`<label>` / `aria-label`) không đổi.
-- Màu và kích thước của Node: chỉ qua CSSOM (`el.style.x = …`) hoặc class + CSS của site — không `style="…"`, không
-  `innerHTML` từ dữ liệu. Node **không được chứa phần tử nhận focus** (trigger là một nút). Giữ Node cao một dòng: trigger
-  không tự cao lên cho vừa; phần rộng quá bị cắt.
-- Mỗi lần gọi trả một Node mới: một Node chỉ nằm được một chỗ (dùng chung một Node cho dòng menu và trigger thì nó bị
-  chuyển đi).
-- Được gọi lại khi giá trị đổi (người dùng chọn, `setValue`, `options` / `updateData`), khi vẽ lại và khi gán / gỡ hàm.
-  Gán trước khi define vẫn nhận.
-
-### 14. Menu trong shadow root (`portal="local"` / `portalRoot`, 0.121.0)
-
-Mặc định menu là con của `document.body` (thoát `overflow` / `transform` của khung chứa). Khi dropdown nằm trong một
-**shadow root** (ví dụ UI của userscript trong shadow root closed trên trang lạ), menu ở `<body>` là chỗ script của
-trang chạm được (giả `input` vào ô tìm, `.click()` option). Bật tuỳ chọn để menu nằm ngay trong shadow root đó:
-
-> **Đây là đóng gói DOM, không phải biện pháp bảo mật.** `portal="local"` giữ menu khỏi các truy vấn ở cấp document
-> (`document.querySelector…`) và khỏi script chỉ duyệt light DOM. Nó **không** cô lập được script của trang khi trang và
-> userscript chạy chung một JS realm: trang có thể bọc `Element.prototype.attachShadow` trước khi userscript chạy để giữ
-> lại cả root closed, hoặc vá prototype của kit. Cần cô lập thật thì chạy trong một **isolated world**: content script
-> của extension, hoặc sandbox của trình quản lý userscript (ví dụ một `@grant` khác `none`).
-
-```js
-const shell = document.createElement('div');
-document.body.append(shell);
-const root = shell.attachShadow({ mode: 'closed' }); // giữ tham chiếu `root` ở phía mình
-const css = document.createElement('link');
-css.rel = 'stylesheet';
-css.href = TD_CSS_URL;   // kit KHÔNG tự chèn stylesheet: tự nạp td.css vào shadow root
-root.append(css);
-
-const dd = document.createElement('td-dropdown');
-dd.setAttribute('aria-label', 'Chuyên mục');
-dd.setAttribute('portal', 'local');   // menu = con của `root`, không phải của <body>
-dd.options = [{ value: 'a', label: 'Thời sự' }, { value: 'b', label: 'Thể thao' }];
-root.append(dd);
-```
-
-- Thứ tự chọn chỗ đặt menu: property `portalRoot` (một **Element hoặc ShadowRoot đang trong DOM**) → `portal="local"`
-  khi host nằm trong một ShadowRoot → `document.body`. Giá trị `portalRoot` không hợp lệ (Text, Document, node đã
-  tách khỏi DOM…) bị bỏ qua kèm **một** `console.warn`, rồi xét tiếp attribute. `portal` mang giá trị khác, hoặc
-  `portal="local"` khi host ở light DOM → `<body>` như cũ.
-- Đổi `portal` / `portalRoot` khi đang gắn DOM: menu đang mở thì đóng, rồi **chính node menu đó** chuyển sang chỗ mới.
-  Chuyển host sang chỗ khác (disconnect + connect) → menu dựng lại ở chỗ được chọn lúc đó.
-- Click / chạm ngoài, focus, bàn phím (mũi tên, Enter, Esc, Tab), tìm kiếm chạy y như ở `<body>`, cả với root closed.
-- Vị trí: menu vẫn `position: fixed`; nếu host (hoặc tổ tiên của nó) có `transform` (dịch, **thu phóng** như hiệu ứng
-  mở của modal), menu tự bù để nằm đúng dưới trigger.
-- Theme: menu theo `data-td-theme` của tổ tiên host (ngoài shadow root, qua kế thừa) và của phần tử bên trong root.
-
-**Giới hạn:**
-- Kit không chèn stylesheet nào: phải tự nạp `td.css` trong shadow root. Token khai trên `:root` không khớp bên trong
-  shadow root; trang lạ thì dùng bản embed ([ADR 0045](../internal/decisions/0045-td-embed.md), token đặt trên
-  `.td-embed-root`), hoặc trang đã nạp `td.css` ở document để token kế thừa vào.
-- Mới áp cho `td-dropdown`. Các popup khác (td-tree-select, td-chip-input, td-datetime-picker, td-color-picker,
-  td-icon-picker, td-menu, tooltip, hovercard) và overlay như `TdModal.open()` vẫn portal ra `<body>`: menu trong shadow
-  root **không** nổi lên trên một overlay nằm ở `<body>`. Modal của bạn cần nằm cùng shadow root (khi đó menu ở trên nó).
-- inert-lock chỉ đụng con của `<body>`; một overlay chặn ở `<body>` làm host inert thì menu cũng inert (đúng ý).
-- Bù vị trí chỉ cho dịch + thu phóng; **xoay / skew** không hỗ trợ.
-- Chạm vào chính hộp của shadow host (padding của nó, ngoài mọi phần tử con) đóng menu nhờ listener pha bubble ở
-  `document`; nếu app gọi `stopPropagation()` cho `pointerdown` trong root thì riêng loại chạm này không đóng menu.
-- Host và menu có thể ở hai root khác nhau (host trong root A, `portalRoot` là root B hoặc một phần tử light DOM):
-  click / chạm ngoài và bấm lại trigger để đóng vẫn đúng.
-- Cuộn, transition / animation của tổ tiên **bên trong** root được theo dõi (menu đặt lại).
-- Root lồng nhau (một shadow root nằm trong shadow root khác, ví dụ `portalRoot` là root B bên trong root A) **không**
-  hỗ trợ: chỉ một tầng root cho host và một tầng cho menu.
-- Transition / animation của tổ tiên **ngoài** root (phần tử chứa shadow host) không được theo dõi: menu đặt lại ở lần
-  cuộn / resize kế tiếp.
-
+<a id="td-dropdown-native-select"></a>
 ## Select gốc có style (td-native-select), 0.116.0
 
 Cần một `<select>` **native** (không menu tự vẽ, không tìm kiếm) nhưng trông như ô chọn của kit? Thêm class
@@ -732,6 +352,7 @@ Cần một `<select>` **native** (không menu tự vẽ, không tìm kiếm) nh
   `src/styles/components/native-select.css` (đã có trong `td.css`). Markup và giao diện của `td-dropdown` không đổi.
 - Dùng được cả trong [td embed](../guides/embed.md) (bản embed không có `td-dropdown`).
 
+<a id="td-dropdown-attributes"></a>
 ## Attribute
 
 | Attribute | Kiểu | Mặc định | Mô tả |
@@ -764,6 +385,7 @@ Cần một `<select>` **native** (không menu tự vẽ, không tìm kiếm) nh
 `trigger-meta`, `keep-open` được cập nhật **tại chỗ** (giữ focus; menu đang mở vẫn mở). Đổi `label`, `searchable`, `allow-clear`,
 `max-height`, `value-key`, `label-key`, `mode` sẽ đóng menu và render lại.
 
+<a id="td-dropdown-properties-methods"></a>
 ## Property & method
 
 | Thành viên | Chữ ký | Mô tả |
@@ -830,6 +452,7 @@ Object.assign(TdDropdown.labels, {
 Tất cả được escape / đưa vào bằng `textContent`. Placeholder của trigger ("Chọn một tùy chọn") đổi bằng attribute
 `placeholder`.
 
+<a id="td-dropdown-events"></a>
 ## Event
 
 | Event | detail | Khi nào | bubbles? |
@@ -839,6 +462,7 @@ Tất cả được escape / đưa vào bằng `textContent`. Placeholder của 
 | `search-error` | `{ query, error }` | **0.108.0** Hàm `search` reject / ném lỗi / trả thứ không phải mảng object. Không phát cho request đã bị huỷ hay bị thay. | có (`composed: true`) |
 | `pick` | `{ value, item }` | **0.85.0** Chỉ ở `mode="action"`: người dùng chọn một option (chuột, Enter, Space, Alt+↑). Đúng **một** event mỗi lần. Phát sau `onPick`, sau khi menu đóng và focus về trigger (`keep-open`: menu vẫn mở, focus giữ nguyên). Không kèm `change`. | có (`composed: true`) |
 
+<a id="td-dropdown-form"></a>
 ## Form
 
 - **Giá trị gửi**: `String(value)` của mục đang chọn dưới `name`. Chưa chọn → không có entry trong `FormData`.
@@ -856,6 +480,7 @@ Tất cả được escape / đưa vào bằng `textContent`. Placeholder của 
 
 Chi tiết chung về form: [Hướng dẫn form](../guides/forms.md).
 
+<a id="td-dropdown-styling"></a>
 ## Tuỳ biến giao diện
 
 Token riêng của dropdown (khai báo trong `@layer td.tokens`, file `components/dropdown.css`):
@@ -899,6 +524,7 @@ nhắm theo id menu: `#city-menu { --td-dropdown-option-selected: #fef3c7; }`.
 
 Xem thêm: [Theming](../customization/theming.md), [Styling](../customization/styling.md).
 
+<a id="td-dropdown-dom"></a>
 ## Cấu trúc DOM & class
 
 ```html
@@ -1019,6 +645,7 @@ Trạng thái dùng để style (không có class JS bật/tắt):
 JS chỉ ghi toạ độ/độ rộng menu và `max-height` của vùng cuộn (`.td-dropdown__scroller`) qua CSSOM. Host không có `id` sẽ được gán tự động
 (`td-td-dropdown-N`).
 
+<a id="td-dropdown-keyboard-a11y"></a>
 ## Bàn phím & trợ năng
 
 Giá trị bị cắt `…` (ô hẹp, 0.34.0): `.td-dropdown__value` có `title` = nhãn đầy đủ (rê chuột để xem); không có khi vừa chỗ hoặc đang là placeholder.
@@ -1067,6 +694,7 @@ Khác:
 
 Chi tiết: [Trợ năng](../guides/accessibility.md).
 
+<a id="td-dropdown-security"></a>
 ## Bảo mật
 
 - `label`, `placeholder`, label và value của mọi option đều được **escape** trước khi render — chuỗi `<img onerror>`
@@ -1081,12 +709,14 @@ Chi tiết: [Trợ năng](../guides/accessibility.md).
 
 Xem [Bảo mật](../guides/security.md).
 
+<a id="td-dropdown-touch"></a>
 ## Cảm ứng
 
 - Trigger và hàng option có hình nhấn (`--td-option-pressed-bg`); hover chỉ trên con trỏ mịn — không còn hàng "dính" màu sau khi chạm. `<select>` native (chế độ nâng cấp) do trình duyệt vẽ.
 
 Chuẩn chung: [Cảm ứng](../guides/touch.md).
 
+<a id="td-dropdown-pitfalls"></a>
 ## Lưu ý & lỗi thường gặp
 
 - **Menu đi theo "chủ" của nó (0.21.1).** Popup tự đóng khi trigger bị khung cuộn cắt, bị ẩn mà không cần
@@ -1113,6 +743,7 @@ Chuẩn chung: [Cảm ứng](../guides/touch.md).
 - **Object có sẵn khoá `image` (0.95.0).** Trước 0.95.0 khoá này bị bỏ qua; từ 0.95.0 nó hiện ảnh. Nếu dữ liệu API có
   `image` mà không muốn hiện, map sang object mới không có khoá đó.
 
+<a id="td-dropdown-see-also"></a>
 ## Xem thêm
 
 - [Chip input](chip-input.md) — chọn nhiều, tìm từ server

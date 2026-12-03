@@ -301,6 +301,7 @@ trong CI:
 - Ngôn ngữ docs: tiếng Việt; tên file và anchor ASCII tiếng Anh.
 - Trang reference: `docs/components/<tên>.md` (đường dẫn này consumer link tới — **không đổi**); catalog:
   [docs/components/README.md](../components/README.md). Hub người dùng: [docs/README.md](../README.md).
+- `docs/reference/` = Diátaxis reference cho tra cứu xuyên component (token `--td-*`, helper PHP); mục lục: [docs/reference/README.md](../reference/README.md). Mỗi thư mục user có `README.md` làm mục lục một dòng/trang.
 - Hub nội bộ: [README.md](README.md). Bộ luật thiết kế bắt buộc: [design/liquid-glass.md](design/liquid-glass.md)
   (minimal surfaces), [design/touch.md](design/touch.md) (cảm ứng).
 - Lớp QA: [product-scope.md](product-scope.md), [quality-requirements.md](quality-requirements.md),
@@ -315,4 +316,6 @@ Trang vượt ~600 dòng mà chưa tách được ghi ở đây (trang, lý do, 
 
 | Trang | Lý do | Hướng |
 |---|---|---|
-| _(chưa có — điền khi tách trang dài xong)_ | | |
+| docs/components/media-picker.md (1090 dòng) | reference thuần: hợp đồng adapter, bảng option / event | Ứng viên tách tiếp: Nhãn, DOM & class → docs/reference/ |
+| docs/components/dropdown.md (738 dòng) | reference: định dạng options, bảng, DOM | Ứng viên: DOM & class → reference |
+| docs/customization/theming.md (646 dòng) | công thức how-to liên tục | Giữ nguyên |

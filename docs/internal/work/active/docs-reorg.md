@@ -57,7 +57,13 @@ docs-standard.md định nghĩa chuẩn này; check-docs.mjs từ chối file th
 - docs/components/dropdown.md (reference) → guides/dropdown-*.md.
 - docs/guides/php-adapter.md (how-to) → giữ how-to; phần tra cứu helper tách sang docs/reference/php-helpers.md (reference); giải thích → concepts/.
 - docs/customization/theming.md (how-to) → giữ how-to; danh sách token tách sang docs/reference/tokens.md (reference); giải thích mô hình theme → concepts/theming-model.md.
-Tên file đích chốt khi làm, ghi vào manifest.
+Tên file đích thực tế (đã tách, một dòng mỗi trang):
+- table.md → guides/table-data.md (client/server/lọc/URL) · guides/table-layout.md (ô, cột, header dính, card, thao tác hàng) · guides/table-selection.md · guides/table-tree.md.
+- dropdown.md → guides/dropdown-async-data.md · dropdown-custom-render.md · dropdown-portal.md · dropdown-forms.md · dropdown-create-and-action.md.
+- media-picker.md → guides/media-picker-upload.md · -collections.md · -crop-and-gates.md · -card-options.md · -adapter-example.md · -from-dcms2.md; concepts/media-picker-layout.md · concepts/media-picker-boundary.md.
+- php-adapter.md → reference/php-helpers.md (+ -controls, -inputs, -display, -media-datetime) · concepts/php-adapter-model.md.
+- theming.md → reference/tokens.md · concepts/theming-model.md.
+- Mục lục thư mục: guides/README.md, concepts/README.md, reference/README.md. Ngoại lệ độ dài còn lại ghi ở docs-standard (#td-exceptions).
 Hoàn tất mỗi trang: mọi trang kết quả được hub phù hợp link; mỗi sự thật một chủ; ≤ ~600 dòng hoặc ghi ngoại lệ có lý do trong docs-standard (mục ngoại lệ).
 
 media-picker.md, php-adapter.md, table.md, theming(customization), dropdown.md: trang component giữ reference theo khung mục chuẩn; công thức → guides/<component>-*.md, giải thích → concepts/. Thêm anchor ASCII tường minh (`<a id="td-table-events"></a>`) cho mục chính; giữ anchor cũ đang được link (kiểm bằng grep link trong repo).

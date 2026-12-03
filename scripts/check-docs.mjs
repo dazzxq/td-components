@@ -2,7 +2,7 @@
 //   node scripts/check-docs.mjs                     check everything
 //   node scripts/check-docs.mjs --snapshot-anchors  rewrite scripts/docs-anchors.json from the CURRENT pages
 //   node scripts/check-docs.mjs --list-tags         print the tags defined in src/ (to extend docs-map.json)
-// Rules: 1 internal links + anchors  2 tag/export -> page map  3 work/active metadata  4 anchor compatibility.
+// Rules: 1 internal links + anchors  2 tag/export -> page map  3 work/active metadata  4 anchor compatibility  5 orphan pages.
 import { readFileSync, readdirSync, statSync, existsSync, writeFileSync } from 'node:fs';
 import { join, dirname, resolve, relative, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -184,6 +184,21 @@ for (const [page, list] of Object.entries(recorded)) {
   if (!existsSync(abs)) { fail('anchors: recorded page missing', page); continue; }
   const have = anchorsOf(abs);
   for (const a of list) if (!have.has(a)) fail('anchors: recorded anchor gone', page + '#' + a);
+}
+
+// ---- 5. orphans: every docs/**/*.md outside docs/internal/ must be linked from at least one OTHER .md
+const linked = new Set();
+for (const abs of mdFiles) {
+  if (/^CHANGELOG\.md$/.test(rel(abs))) continue;
+  for (const { target } of linksOf(abs)) {
+    if (!target || /^[a-z][a-z0-9+.-]*:/i.test(target) || target.startsWith('//')) continue;
+    const dest = target.split('#')[0] ? resolve(dirname(abs), decodeURI(target.split('#')[0].split('?')[0])) : abs;
+    if (dest !== abs) linked.add(rel(dest));
+  }
+}
+for (const abs of mdFiles) {
+  const f = rel(abs);
+  if (f.startsWith('docs/') && !f.startsWith('docs/internal/') && !linked.has(f)) fail('orphan: page not linked from any other .md', f);
 }
 
 // ---- report
