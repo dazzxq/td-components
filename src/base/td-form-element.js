@@ -63,7 +63,7 @@ export const ssrIsErrorNote = (n) => n.nodeType === 1 && n.localName === 'span' 
   && [...n.attributes].every((a) => ['class', 'id', 'data-for'].includes(a.name)) && n.children.length === 0;
 
 /**
- * v0.54.0 (plan v0.54.0-hint QĐ 11): the helper note php/td.php prints for a control (`div.td-field__note#{host}-note`,
+ * v0.54.0: the helper note php/td.php prints for a control (`div.td-field__note#{host}-note`,
  * text only, optionally `hidden` while an error shows) — the SSR checks accept it right before the error note.
  * @param {Node} n @param {string} hostId
  */
@@ -110,7 +110,7 @@ export class TdFormElement extends TdBaseElement {
 
   /** @returns {string[]} Base observed attributes. Subclasses must spread these in. */
   static get observedAttributes() {
-    // v0.54.0 (plan v0.54.0-hint QĐ 1): `helper-text` is part of every form control's contract (in place, never a render)
+    // v0.54.0: `helper-text` is part of every form control's contract (in place, never a render)
     return ['name', 'disabled', 'required', 'helper-text'];
   }
 
@@ -331,7 +331,7 @@ export class TdFormElement extends TdBaseElement {
     return this.getAttribute('error-text') || '';
   }
 
-  // --- Helper contract (v0.54.0, CHANGELOG v0.54.0 QĐ 1–4) ---
+  // --- Helper contract (v0.54.0) ---
 
   /**
    * Set the helper text ('' clears it). A later `helper-text` attribute value replaces it.

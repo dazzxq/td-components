@@ -2,7 +2,7 @@ import { expect } from '@esm-bundle/chai';
 import { sendKeys } from '@web/test-runner-commands';
 import './td-number-input.js';
 
-// v0.55.0 (CHANGELOG v0.55.0 QĐ 9–11, M1) — <td-number-input>: `locale` (separators
+// v0.55.0 — <td-number-input>: `locale` (separators
 // only — the value is still formatted by number-format.js, never by Intl), the virtual-keyboard decimal key (QĐ 10b),
 // IME composition (QĐ 10a, synthetic sequence in every engine; the real Chromium IME is test/engines/number-ime.spec.mjs)
 // and the "maximum decimals — no padding, no rounding" behaviour (QĐ 9) with real key presses, Chromium / Firefox /

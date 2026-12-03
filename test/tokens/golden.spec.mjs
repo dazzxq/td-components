@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Golden token gate (v0.41.0, plan M0 / QĐ5). Every `--td-*` custom property declared in src/styles (read from the
+ * Golden token gate (v0.41.0,  / QĐ5). Every `--td-*` custom property declared in src/styles (read from the
  * sources, never a hand-kept list) is resolved in Chromium on `:root` and compared with test/tokens/golden.json —
  * captured on v0.40.0 BEFORE any theming change:
  *   - colour tokens → `color: var(--x)` on a probe (a sentinel parent colour detects "not a colour"), normalised through

@@ -150,7 +150,7 @@
 		padding-inline: 0.5rem;
 	}
 
-	/* v0.36.0 (plan QĐ 58, mobile UX audit — replaces v0.33 decision 20's full viewport): < 720 the upload dialog is the
+	/* v0.36.0 (mobile UX audit — replaces v0.33 decision 20's full viewport): < 720 the upload dialog is the
 	   kit's ordinary bottom sheet, as tall as its content (≤ 90dvh, safe-area from modal.css); the footer held only
 	   "Đóng" — the header × does that, so the footer is dropped. */
 	@media (max-width: 719.98px) {

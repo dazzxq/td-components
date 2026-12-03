@@ -1,5 +1,5 @@
 /*
- * td-choice-group (src/form/td-choice-group.js, v0.49.0 — plan v0.49.0-choice-stepper) — one of N as buttons or swatches.
+ * td-choice-group (src/form/td-choice-group.js, v0.49.0 — CHANGELOG v0.49.0) — one of N as buttons or swatches.
  * Minimal surfaces (ADR 0011): solid control fill, one thin border, no shadow; selected = a 2px INK ring (shape, not only
  * colour — WCAG 1.4.1) drawn without layout shift; focus = the kit focus colour as an outline outside the face.
  * State (never visual classes): the native radio's :checked / :disabled / :focus-visible, read on its sibling face
@@ -17,14 +17,14 @@
 		/* v0.80.0 corner tick of the selected option: size, and `display` value (`none` turns it off) */
 		--td-choice-mark-size: 18px;
 		--td-choice-mark: block;
-		/* v0.52.0 segmented (plan v0.52.0 QĐ 15): trough padding, pill radius, segment height (md; sm / lg on the variant) */
+		/* v0.52.0 segmented (CHANGELOG v0.52.0): trough padding, pill radius, segment height (md; sm / lg on the variant) */
 		/* v0.87.0 tiles: the narrowest tile (the grid fills the row with equal square tiles) + the icon size */
 		--td-choice-tile-min: 5.5rem;
 		--td-choice-tile-icon: 1.75rem;
 		--td-choice-seg-pad: 3px;
 		--td-choice-seg-radius: var(--td-radius-full);
 		--td-choice-seg-h: 2.5rem;
-		/* v0.53.1 (plan v0.53.1-segmented-layout QĐ 4): segment geometry — md values = v0.52; sm / lg set again on the
+		/* v0.53.1: segment geometry — md values = v0.52; sm / lg set again on the
 		   variant (.td-choice--sm / --lg) */
 		--td-choice-seg-gap: 2px;
 		--td-choice-seg-px: 0.875rem;
@@ -38,7 +38,7 @@
 		--td-choice-bg: var(--td-control-bg);
 		--td-choice-border: var(--td-control-border-soft);
 		--td-choice-border-hover: var(--td-control-border-hover);
-		/* v0.80.0: the selected option follows the site accent — tint + 2px ring + a corner tick (plan v0.80.0). Keep the old
+		/* v0.80.0: the selected option follows the site accent — tint + 2px ring + a corner tick (CHANGELOG v0.80.0). Keep the old
 		   ink look: --td-choice-selected: var(--td-color-text); --td-choice-selected-bg: var(--td-choice-bg); --td-choice-mark: none */
 		--td-choice-selected: var(--td-accent);
 		--td-choice-selected-bg: color-mix(in srgb, var(--td-accent) 10%, var(--td-choice-bg));
@@ -454,11 +454,11 @@
 		}
 	}
 
-	/* --- segmented (v0.52.0, plan v0.52.0-toggle-tone-segmented QĐ 12–15) — a compact pill bar for ONE value (theme
+	/* --- segmented (v0.52.0) — a compact pill bar for ONE value (theme
 	   switcher: Tự động / Sáng / Tối). Radio-group semantics (ADR 0023), NOT a tablist. Equal-width segments (= the
 	   widest), a STATIC pill per selected segment (no sliding indicator): control surface + a 1px ring ≥ 3:1 against the
 	   trough AND the pill + semibold text (shape + weight, not only colour — WCAG 1.4.1 / 1.4.11). --- */
-	/* v0.53.1 (plan v0.53.1-segmented-layout): sm is tighter (px 0.375rem, icon 1rem, icon gap 0.25rem — RL5) */
+	/* v0.53.1: sm is tighter (px 0.375rem, icon 1rem, icon gap 0.25rem — RL5) */
 	.td-choice--sm {
 		--td-choice-seg-h: 2rem;
 		--td-choice-seg-px: 0.375rem;

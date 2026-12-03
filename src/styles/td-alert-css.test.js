@@ -1,4 +1,4 @@
-// v0.62.0 (plan A): td-alert has no side stripe — a 1px hairline on all four sides, an icon tile tinted from the
+// v0.62.0: td-alert has no side stripe — a 1px hairline on all four sides, an icon tile tinted from the
 // theme-contract tokens (--td-alert-{v}-icon / -bg), the old stripe tokens kept declared but inert. Static checks of the
 // CSS source; the rendered pairs (icon on the tile, text, heading) are measured by the contrast gate in the browser.
 import { test } from 'node:test';

@@ -1,5 +1,5 @@
 /*
- * td-datetime-range (src/form/td-datetime-range.js) — v0.40.0, plan v0.39.0-filters-range QĐ 17–26.
+ * td-datetime-range (src/form/td-datetime-range.js) — v0.40.0, CHANGELOG v0.39.0.
  * Blocks: .td-dtr (host: label + field-look trigger, like .td-dtp), .td-dtr__natives (the no-JS block of php
  * td_datetime_range: two native date / datetime-local inputs, shown only while the element is not defined),
  * .td-dtr-panel (dialog body since v0.61.0: preset chips, the "Từ | Đến" switch, ONE calendar (.td-cal of calendar.css, painted
@@ -148,7 +148,7 @@
 	}
 
 	/*
-	 * v0.63.0 `editable` (plan v0.63.0-typed-dates B): [label] / [start input | "–" | end input | calendar button] on one grid;
+	 * v0.63.0 `editable` (CHANGELOG v0.63.0 B): [label] / [start input | "–" | end input | calendar button] on one grid;
 	 * the box's ::before draws the 0.62 trigger's field look across the control row (like .td-dtp--editable), its states read
 	 * from the parts: :focus-within (ring), open, an error on either input, disabled. Inputs and button are transparent on top.
 	 */
@@ -359,7 +359,7 @@
 	}
 
 	/*
-	 * v0.51.1 pre-upgrade parity (ADR 0025, plan v0.51.1 D4): JS expected → the two native inputs sit in ONE field box
+	 * v0.51.1 pre-upgrade parity (ADR 0025, CHANGELOG v0.51.1 D4): JS expected → the two native inputs sit in ONE field box
 	 * styled like the closed trigger (border, radius, height, padding, focus ring), "Từ" a name for assistive tech only,
 	 * "Đến" shown as a "–" separator (generated, empty alt text) — the box matches the upgraded trigger's box. Accepted
 	 * difference: the date text inside is the browser's own format (and its calendar icon). No JS (scripting: none): the

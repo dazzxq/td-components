@@ -1,7 +1,7 @@
 import { expect } from '@esm-bundle/chai';
 import { sendKeys, setViewport } from '@web/test-runner-commands';
 
-// v0.33.0 (plan v0.33.0-media-picker-dcms-parity, Test → "Dialog tải lên" + "URL") — the nested upload dialog module
+// v0.33.0 (Test → "Dialog tải lên" + "URL") — the nested upload dialog module
 // (media-picker-upload.js) driven directly, in Chromium, Firefox AND WebKit (group `engines`). Mock adapter
 // (test/fixtures/media-adapter.js, manual mode: the test settles each call), stub callbacks; no network. Waits on real
 // signals (events / polled conditions), never fixed sleeps before an assertion. DOM nodes compared as booleans.

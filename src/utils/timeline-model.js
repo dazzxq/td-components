@@ -1,5 +1,5 @@
 /**
- * v0.45.0 (plan v0.45.0-steps-timeline QĐ T1–T5, T10) — pure model of `<td-timeline>`: instants (QĐ T3: a time is an
+ * v0.45.0 — pure model of `<td-timeline>`: instants (QĐ T3: a time is an
  * INSTANT — Date, epoch, or ISO 8601 WITH `Z` / offset; anything else is "unknown time", never guessed), item
  * normalisation, stable sort, day grouping in an explicit IANA zone (QĐ T4 / T5), "Xem thêm" merging (review R1-2).
  * Shared by the component, its SSR gate and the node / PHP parity tests (INSTANT_CASES, DAY_CASES).

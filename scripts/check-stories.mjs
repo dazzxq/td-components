@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Story XSS check (plan v0.12.0, review ISSUE-7): imports every src/**\/*.stories.js (CSS + custom-element modules
+ * Story XSS check (CHANGELOG v0.12.0, review ISSUE-7): imports every src/**\/*.stories.js (CSS + custom-element modules
  * stubbed by ./check-stories/hooks.mjs), renders EVERY exported story with an HTML payload in every declared arg /
  * argType (plus common text args) and fails when the payload's `<img` survives as markup.
  *

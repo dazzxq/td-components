@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * v0.64.0 (ADR 0034, plan v0.64.0-dist M1): the minified mirror of the package root + the static module graph.
+ * v0.64.0 (ADR 0034): the minified mirror of the package root + the static module graph.
  *   node scripts/build-dist.mjs          → write dist/ (index.js, src/**\/*.js, td.css, each + .map) and module-graph.json
  *   node scripts/build-dist.mjs --check  → exit 1 when dist/ or module-graph.json is stale, incomplete or has extra files;
  *                                          also checks the maps, the graph, the export parity and the packed file set

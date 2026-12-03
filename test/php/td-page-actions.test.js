@@ -1,4 +1,4 @@
-// v0.96.0 td_page_actions() (CHANGELOG v0.96.0 §6.7 / §10.5): marker contract
+// v0.96.0 td_page_actions() (CHANGELOG v0.96.0 / §10.5): marker contract
 // page-actions@1, primary printed last, null skipped, > 1 primary → one warning, rejected href → button + warning,
 // `_blank` rel, the site's `data-td-*` dropped, label escaped; kit markers on the DIRECT child — the <td-button> host in
 // element mode (the control keeps no data-td-*), the <button> / <a> itself otherwise.

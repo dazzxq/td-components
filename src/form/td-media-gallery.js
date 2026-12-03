@@ -51,8 +51,8 @@ const LOAD_BOUND = new WeakSet();
  */
 
 /**
- * <td-media-gallery> — an ORDERED LIST of media assets as one form value (v0.43.0, plan
- * CHANGELOG v0.43.0, ADR 0021). Token-native: needs td.css
+ * <td-media-gallery> — an ORDERED LIST of media assets as one form value (v0.43.0:
+ * ADR 0021). Token-native: needs td.css
  * (src/styles/components/media-gallery.css). Form-associated (TdFormElement), hydratable (contract media-gallery@2, v0.81.0).
  *
  * - The value is the ordered list of opaque `assetId`s; `src` / `name` / `kind` of an item only DISPLAY it. The `items`
@@ -70,7 +70,7 @@ const LOAD_BOUND = new WeakSet();
  *   not validate is dropped, `value =` / `setSelection()` that do not validate are refused (state unchanged).
  * - SSR (ADR 0012): php/td.php td_media_gallery() prints exactly render()'s tree + the no-JS inputs — adopted IN PLACE;
  *   anything else → safe render keeping the alts being typed + the focus.
- * - v0.51.0 (plan v0.51.0-gallery-caption, ADR 0021 addendum): `caption` (usage only; `""` / `line` → one-line input,
+ * - v0.51.0 (ADR 0021 addendum): `caption` (usage only; `""` / `line` → one-line input,
  *   `multiline` → textarea) adds `name[i][caption]` right after `[alt]` (the projection of the raw caption: line = LF
  *   runs → one space); off → never a `[caption]` (the server keeps its caption). `alt-maxlength` / `caption-maxlength`
  *   (strict 1…500 / 1…1000): counter from 80 %, inline error + aria on the control, `customError` — the text is never cut
@@ -1462,7 +1462,7 @@ export class TdMediaGallery extends TdFormElement {
   _restoreState(state) {
     if (typeof state !== 'string') return;
     const raw = decodeGalleryState(state);
-    // v0.51.0 QĐ 15 (Codex plan-review r2): a caption key present ("" included) is the value; absent (an old / off
+    // v0.51.0 QĐ 15: a caption key present ("" included) is the value; absent (an old / off
     // state) → the live caption of the same id
     for (const x of raw || []) {
       if (x && typeof x === 'object' && x.caption === undefined) {
@@ -1503,7 +1503,7 @@ export class TdMediaGallery extends TdFormElement {
         return; // read when the dialog opens / CSS only
       case 'alt-maxlength':
       case 'caption-maxlength': {
-        // v0.51.0 QĐ 8 (Codex plan-review r1 #5): on ↔ off → render (render() alone builds counters / errors: the tree
+        // v0.51.0 QĐ 8: on ↔ off → render (render() alone builds counters / errors: the tree
         // equals a gallery never limited); a number → another number → texts / states only (tiles + focus kept)
         const field = name === 'alt-maxlength' ? 'alt' : 'caption';
         const prev = this._curLimits();
@@ -1911,7 +1911,7 @@ export class TdMediaGallery extends TdFormElement {
       return lis.length === this._items.length ? this._items[i]?.id ?? null : null;
     };
     const alts = new Map();
-    // v0.51.0 QĐ 19 (Codex plan-review r1 #2): a caption is carried over ONLY when its control differs from the expected
+    // v0.51.0 QĐ 19: a caption is carried over ONLY when its control differs from the expected
     // projection (edited before define) — an untouched line control holds "a b", the state keeps the raw "a\nb"
     const captions = new Map();
     const mode = this._captionMode();

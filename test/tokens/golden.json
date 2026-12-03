@@ -1510,34 +1510,34 @@
     "@color-scheme": "dark"
   },
   "added": {
-    "--td-toolbar-gap": { "light": "4px", "dark": "4px", "why": "v0.133.0 td-toolbar: gap between items / groups (= .td-action-group; plan v0.133.0-toolbar)" },
+    "--td-toolbar-gap": { "light": "4px", "dark": "4px", "why": "v0.133.0 td-toolbar: gap between items / groups (= .td-action-group; CHANGELOG v0.133.0)" },
     "--td-toolbar-gap-coarse": { "light": "8px", "dark": "8px", "why": "v0.133.0 td-toolbar: gap under (pointer: coarse) — 44px targets never touch" },
     "--td-toolbar-sep-color": { "light": "rgb(228, 228, 231)", "dark": "rgb(51, 51, 56)", "why": "v0.133.0 td-toolbar: separator rule (= --td-color-border)" },
     "--td-toolbar-on-bg": { "light": "rgba(0, 0, 0, 0.08)", "dark": "rgba(255, 255, 255, 0.1)", "why": "v0.133.0 td-toolbar: fill of a pressed toggle .td-btn--action (= --td-color-hover-strong)" },
     "--td-toolbar-on-fg": { "light": "rgb(28, 28, 30)", "dark": "rgb(245, 245, 247)", "why": "v0.133.0 td-toolbar: icon of a pressed toggle (= --td-color-text)" },
-    "--td-media-gallery-radius": { "light": "8px", "dark": "8px", "why": "v0.130.2 td-media-gallery: corner radius of a tile and of the Add tile; 0 = square tiles (aetv-garagesale; plan v0.130.2-media-gallery-add-tile)" },
-    "--td-empty-state-intrinsic-w": { "light": "16rem", "dark": "16rem", "why": "v0.124.0 td-empty-state: intrinsic width reported to a shrink-to-fit parent (dsuite K-EMPTY-1; plan v0.124.0-empty-width-sticky-narrow QĐ1)" },
-    "--td-table-sticky-col-bg": { "light": "rgb(255, 255, 255)", "dark": "rgb(28, 28, 30)", "why": "v0.123.0 td-table pinned last column (sticky: 'end'): opaque body-cell fill (= --td-table-bg; plan v0.123.0-table-sticky-column QĐ3)" },
-    "--td-lb-stack-image-min": { "light": "40dvh", "dark": "40dvh", "why": "v0.114.0 td-lightbox sheet: 'stack': minimum image height left when the sheet is open (plan v0.114.0-lightbox-fill-sheet QĐ5)" },
-    "--td-tooltip-white-space": { "light": "pre-line", "dark": "pre-line", "why": "v0.107.0 td-tooltip: line breaks in the text (plan v0.107.0-tooltip-line-breaks QĐ1)" },
-    "--td-tooltip-multiline-align": { "light": "start", "dark": "start", "why": "v0.107.0 td-tooltip: multi-line text aligns start (plan v0.107.0-tooltip-line-breaks QĐ3)" },
-    "--td-media-picker-fixed-card-min": { "light": "135px", "dark": "135px", "why": "v0.106.0 media picker columns 'fixed': card-width threshold (plan v0.106.0-media-picker-grid-dedupe QĐ2)" },
-    "--td-avatar-fg": { "light": "rgb(28, 28, 30)", "dark": "rgb(245, 245, 247)", "why": "v0.105.0 .td-avatar: fg (plan v0.105.0-avatar QĐ3)" },
-    "--td-avatar-bg": { "light": "rgb(240, 240, 242)", "dark": "rgb(44, 44, 48)", "why": "v0.105.0 .td-avatar: bg (plan v0.105.0-avatar QĐ3)" },
-    "--td-avatar-font-family": { "light": "-apple-system, BlinkMacSystemFont, \"SF Pro Text\", \"Segoe UI\", Inter, Roboto, \"Helvetica Neue\", Arial, sans-serif", "dark": "-apple-system, BlinkMacSystemFont, \"SF Pro Text\", \"Segoe UI\", Inter, Roboto, \"Helvetica Neue\", Arial, sans-serif", "why": "v0.105.0 .td-avatar: font-family (plan v0.105.0-avatar QĐ3)" },
-    "--td-avatar-font-size": { "light": "1.375rem", "dark": "1.375rem", "why": "v0.105.0 .td-avatar: font-size (plan v0.105.0-avatar QĐ3)" },
-    "--td-avatar-font-size-lg": { "light": "clamp(2.25rem, 4.5vw, 3.25rem)", "dark": "clamp(2.25rem, 4.5vw, 3.25rem)", "why": "v0.105.0 .td-avatar: font-size-lg (plan v0.105.0-avatar QĐ3)" },
-    "--td-avatar-font-size-sm": { "light": "0.875rem", "dark": "0.875rem", "why": "v0.105.0 .td-avatar: font-size-sm (plan v0.105.0-avatar QĐ3)" },
-    "--td-avatar-font-size-xs": { "light": "11px", "dark": "11px", "why": "v0.105.0 .td-avatar: font-size-xs (plan v0.105.0-avatar QĐ3)" },
-    "--td-avatar-font-weight": { "light": "800", "dark": "800", "why": "v0.105.0 .td-avatar: font-weight (plan v0.105.0-avatar QĐ3)" },
-    "--td-avatar-ring-color": { "light": "rgb(228, 228, 231)", "dark": "rgb(51, 51, 56)", "why": "v0.105.0 .td-avatar: ring-color (plan v0.105.0-avatar QĐ3)" },
-    "--td-avatar-ring-gap": { "light": "rgb(255, 255, 255)", "dark": "rgb(28, 28, 30)", "why": "v0.105.0 .td-avatar: ring-gap (plan v0.105.0-avatar QĐ3)" },
-    "--td-avatar-ring-gap-width": { "light": "2px", "dark": "2px", "why": "v0.105.0 .td-avatar: ring-gap-width (plan v0.105.0-avatar QĐ3)" },
-    "--td-avatar-ring-width": { "light": "1px", "dark": "1px", "why": "v0.105.0 .td-avatar: ring-width (plan v0.105.0-avatar QĐ3)" },
-    "--td-avatar-size": { "light": "40px", "dark": "40px", "why": "v0.105.0 .td-avatar: size (plan v0.105.0-avatar QĐ3)" },
-    "--td-avatar-size-lg": { "light": "96px", "dark": "96px", "why": "v0.105.0 .td-avatar: size-lg (plan v0.105.0-avatar QĐ3)" },
-    "--td-avatar-size-sm": { "light": "32px", "dark": "32px", "why": "v0.105.0 .td-avatar: size-sm (plan v0.105.0-avatar QĐ3)" },
-    "--td-avatar-size-xs": { "light": "22px", "dark": "22px", "why": "v0.105.0 .td-avatar: size-xs (plan v0.105.0-avatar QĐ3)" },
+    "--td-media-gallery-radius": { "light": "8px", "dark": "8px", "why": "v0.130.2 td-media-gallery: corner radius of a tile and of the Add tile; 0 = square tiles (aetv-garagesale; CHANGELOG v0.130.2)" },
+    "--td-empty-state-intrinsic-w": { "light": "16rem", "dark": "16rem", "why": "v0.124.0 td-empty-state: intrinsic width reported to a shrink-to-fit parent (dsuite K-EMPTY-1; CHANGELOG v0.124.0)" },
+    "--td-table-sticky-col-bg": { "light": "rgb(255, 255, 255)", "dark": "rgb(28, 28, 30)", "why": "v0.123.0 td-table pinned last column (sticky: 'end'): opaque body-cell fill (= --td-table-bg; CHANGELOG v0.123.0)" },
+    "--td-lb-stack-image-min": { "light": "40dvh", "dark": "40dvh", "why": "v0.114.0 td-lightbox sheet: 'stack': minimum image height left when the sheet is open (CHANGELOG v0.114.0)" },
+    "--td-tooltip-white-space": { "light": "pre-line", "dark": "pre-line", "why": "v0.107.0 td-tooltip: line breaks in the text (CHANGELOG v0.107.0)" },
+    "--td-tooltip-multiline-align": { "light": "start", "dark": "start", "why": "v0.107.0 td-tooltip: multi-line text aligns start (CHANGELOG v0.107.0)" },
+    "--td-media-picker-fixed-card-min": { "light": "135px", "dark": "135px", "why": "v0.106.0 media picker columns 'fixed': card-width threshold (CHANGELOG v0.106.0)" },
+    "--td-avatar-fg": { "light": "rgb(28, 28, 30)", "dark": "rgb(245, 245, 247)", "why": "v0.105.0 .td-avatar: fg (CHANGELOG v0.105.0)" },
+    "--td-avatar-bg": { "light": "rgb(240, 240, 242)", "dark": "rgb(44, 44, 48)", "why": "v0.105.0 .td-avatar: bg (CHANGELOG v0.105.0)" },
+    "--td-avatar-font-family": { "light": "-apple-system, BlinkMacSystemFont, \"SF Pro Text\", \"Segoe UI\", Inter, Roboto, \"Helvetica Neue\", Arial, sans-serif", "dark": "-apple-system, BlinkMacSystemFont, \"SF Pro Text\", \"Segoe UI\", Inter, Roboto, \"Helvetica Neue\", Arial, sans-serif", "why": "v0.105.0 .td-avatar: font-family (CHANGELOG v0.105.0)" },
+    "--td-avatar-font-size": { "light": "1.375rem", "dark": "1.375rem", "why": "v0.105.0 .td-avatar: font-size (CHANGELOG v0.105.0)" },
+    "--td-avatar-font-size-lg": { "light": "clamp(2.25rem, 4.5vw, 3.25rem)", "dark": "clamp(2.25rem, 4.5vw, 3.25rem)", "why": "v0.105.0 .td-avatar: font-size-lg (CHANGELOG v0.105.0)" },
+    "--td-avatar-font-size-sm": { "light": "0.875rem", "dark": "0.875rem", "why": "v0.105.0 .td-avatar: font-size-sm (CHANGELOG v0.105.0)" },
+    "--td-avatar-font-size-xs": { "light": "11px", "dark": "11px", "why": "v0.105.0 .td-avatar: font-size-xs (CHANGELOG v0.105.0)" },
+    "--td-avatar-font-weight": { "light": "800", "dark": "800", "why": "v0.105.0 .td-avatar: font-weight (CHANGELOG v0.105.0)" },
+    "--td-avatar-ring-color": { "light": "rgb(228, 228, 231)", "dark": "rgb(51, 51, 56)", "why": "v0.105.0 .td-avatar: ring-color (CHANGELOG v0.105.0)" },
+    "--td-avatar-ring-gap": { "light": "rgb(255, 255, 255)", "dark": "rgb(28, 28, 30)", "why": "v0.105.0 .td-avatar: ring-gap (CHANGELOG v0.105.0)" },
+    "--td-avatar-ring-gap-width": { "light": "2px", "dark": "2px", "why": "v0.105.0 .td-avatar: ring-gap-width (CHANGELOG v0.105.0)" },
+    "--td-avatar-ring-width": { "light": "1px", "dark": "1px", "why": "v0.105.0 .td-avatar: ring-width (CHANGELOG v0.105.0)" },
+    "--td-avatar-size": { "light": "40px", "dark": "40px", "why": "v0.105.0 .td-avatar: size (CHANGELOG v0.105.0)" },
+    "--td-avatar-size-lg": { "light": "96px", "dark": "96px", "why": "v0.105.0 .td-avatar: size-lg (CHANGELOG v0.105.0)" },
+    "--td-avatar-size-sm": { "light": "32px", "dark": "32px", "why": "v0.105.0 .td-avatar: size-sm (CHANGELOG v0.105.0)" },
+    "--td-avatar-size-xs": { "light": "22px", "dark": "22px", "why": "v0.105.0 .td-avatar: size-xs (CHANGELOG v0.105.0)" },
     "--td-tabs-fg-disabled": { "light": "rgb(139, 139, 148)", "dark": "rgb(133, 133, 141)", "why": "v0.99.0 td-tabs: locked tab text (disabled fg pulled toward muted text, 2.2:1 on the trough)" },
     "--td-card-badge-inset": { "light": "0.5rem", "dark": "0.5rem", "why": "v0.95.0 td-card: badges inset from the image corner (= --td-space-xs)" },
     "--td-card-bg": { "light": "rgb(255, 255, 255)", "dark": "rgb(28, 28, 30)", "why": "v0.95.0 td-card: --surface variant fill (= --td-color-surface)" },
@@ -1855,47 +1855,47 @@
     "--td-check-matrix-cell-size": {
       "light": "2.25rem",
       "dark": "2.25rem",
-      "why": "v0.47.0 td-check-matrix (plan QĐ 31): cell size (2.75rem on coarse pointers)"
+      "why": "v0.47.0 td-check-matrix: cell size (2.75rem on coarse pointers)"
     },
     "--td-check-matrix-label-w": {
       "light": "clamp(10rem, 28cqi, 18rem)",
       "dark": "clamp(10rem, 28cqi, 18rem)",
-      "why": "v0.47.0 td-check-matrix (plan QĐ 31): sticky label column"
+      "why": "v0.47.0 td-check-matrix: sticky label column"
     },
     "--td-check-matrix-col-w": {
       "light": "5.5rem",
       "dark": "5.5rem",
-      "why": "v0.47.0 td-check-matrix (plan QĐ 31): data column width"
+      "why": "v0.47.0 td-check-matrix: data column width"
     },
     "--td-check-matrix-max-height": {
       "light": "70vh",
       "dark": "70vh",
-      "why": "v0.47.0 td-check-matrix (plan QĐ 31): scroll box height (sticky header)"
+      "why": "v0.47.0 td-check-matrix: scroll box height (sticky header)"
     },
     "--td-check-matrix-head-bg": {
       "light": "rgb(247, 247, 248)",
       "dark": "rgb(36, 36, 39)",
-      "why": "v0.47.0 td-check-matrix (plan QĐ 31): header + sticky columns = --td-color-surface-muted"
+      "why": "v0.47.0 td-check-matrix: header + sticky columns = --td-color-surface-muted"
     },
     "--td-check-matrix-group-bg": {
       "light": "rgb(247, 247, 248)",
       "dark": "rgb(36, 36, 39)",
-      "why": "v0.47.0 td-check-matrix (plan QĐ 31): group rows = --td-color-surface-muted"
+      "why": "v0.47.0 td-check-matrix: group rows = --td-color-surface-muted"
     },
     "--td-check-matrix-row-active": {
       "light": "rgba(0, 0, 0, 0.05)",
       "dark": "rgba(255, 255, 255, 0.06)",
-      "why": "v0.47.0 td-check-matrix (plan QĐ 31): crosshair row / column header = --td-color-hover"
+      "why": "v0.47.0 td-check-matrix: crosshair row / column header = --td-color-hover"
     },
     "--td-check-matrix-changed": {
       "light": "rgb(37, 99, 235)",
       "dark": "rgb(75, 141, 248)",
-      "why": "v0.47.0 td-check-matrix (plan QĐ 31): changed-cell triangle = --td-accent"
+      "why": "v0.47.0 td-check-matrix: changed-cell triangle = --td-accent"
     },
     "--td-check-matrix-note-mark": {
       "light": "rgb(107, 107, 115)",
       "dark": "rgb(172, 172, 180)",
-      "why": "v0.47.0 td-check-matrix (plan QĐ 31): note dot = --td-color-text-muted (theme contract; the plan said gray-500 / gray-400)"
+      "why": "v0.47.0 td-check-matrix: note dot = --td-color-text-muted (theme contract; the design said gray-500 / gray-400)"
     },
     "--td-color-picker-width": {
       "light": "17.5rem",
@@ -1960,32 +1960,32 @@
     "--td-choice-selected": {
       "light": "rgb(37, 99, 235)",
       "dark": "rgb(75, 141, 248)",
-      "why": "v0.80.0 td-choice-group selected state: accent tint + accent ring + corner tick (plan v0.80.0-choice-selected-floating-spacing, owner-approved preview C) (v0.49.0–0.79: --td-color-text)"
+      "why": "v0.80.0 td-choice-group selected state: accent tint + accent ring + corner tick (CHANGELOG v0.80.0, owner-approved preview C) (v0.49.0–0.79: --td-color-text)"
     },
     "--td-choice-mark": {
       "light": "block",
       "dark": "block",
-      "why": "v0.80.0 td-choice-group selected state: accent tint + accent ring + corner tick (plan v0.80.0-choice-selected-floating-spacing, owner-approved preview C): --td-choice-mark"
+      "why": "v0.80.0 td-choice-group selected state: accent tint + accent ring + corner tick (CHANGELOG v0.80.0, owner-approved preview C): --td-choice-mark"
     },
     "--td-choice-mark-fg": {
       "light": "rgb(255, 255, 255)",
       "dark": "rgb(255, 255, 255)",
-      "why": "v0.80.0 td-choice-group selected state: accent tint + accent ring + corner tick (plan v0.80.0-choice-selected-floating-spacing, owner-approved preview C): --td-choice-mark-fg"
+      "why": "v0.80.0 td-choice-group selected state: accent tint + accent ring + corner tick (CHANGELOG v0.80.0, owner-approved preview C): --td-choice-mark-fg"
     },
     "--td-choice-mark-size": {
       "light": "18px",
       "dark": "18px",
-      "why": "v0.80.0 td-choice-group selected state: accent tint + accent ring + corner tick (plan v0.80.0-choice-selected-floating-spacing, owner-approved preview C): --td-choice-mark-size"
+      "why": "v0.80.0 td-choice-group selected state: accent tint + accent ring + corner tick (CHANGELOG v0.80.0, owner-approved preview C): --td-choice-mark-size"
     },
     "--td-choice-selected-bg": {
       "light": "rgb(233, 239, 253)",
       "dark": "rgb(33, 39, 52)",
-      "why": "v0.80.0 td-choice-group selected state: accent tint + accent ring + corner tick (plan v0.80.0-choice-selected-floating-spacing, owner-approved preview C): --td-choice-selected-bg"
+      "why": "v0.80.0 td-choice-group selected state: accent tint + accent ring + corner tick (CHANGELOG v0.80.0, owner-approved preview C): --td-choice-selected-bg"
     },
     "--td-choice-selected-fg": {
       "light": "rgb(28, 28, 30)",
       "dark": "rgb(245, 245, 247)",
-      "why": "v0.80.0 td-choice-group selected state: accent tint + accent ring + corner tick (plan v0.80.0-choice-selected-floating-spacing, owner-approved preview C): --td-choice-selected-fg"
+      "why": "v0.80.0 td-choice-group selected state: accent tint + accent ring + corner tick (CHANGELOG v0.80.0, owner-approved preview C): --td-choice-selected-fg"
     },
     "--td-choice-swatch-edge": {
       "light": "rgb(212, 212, 216)",
@@ -2250,11 +2250,11 @@
     "--td-alert-success-tile": {"light": "rgb(222, 243, 229)", "dark": "rgb(23, 52, 36)", "why": "v0.62.0: fill of the alert icon tile = color-mix(srgb, --td-alert-success-icon 8%, --td-alert-success-bg); derived from the theme-contract tokens, not itself a contract token"},
     "--td-alert-warning-tile": {"light": "rgb(249, 238, 217)", "dark": "rgb(55, 42, 14)", "why": "v0.62.0: fill of the alert icon tile = color-mix(srgb, --td-alert-warning-icon 8%, --td-alert-warning-bg); derived from the theme-contract tokens, not itself a contract token"},
     "--td-alert-danger-tile": {"light": "rgb(251, 226, 226)", "dark": "rgb(59, 29, 29)", "why": "v0.62.0: fill of the alert icon tile = color-mix(srgb, --td-alert-danger-icon 8%, --td-alert-danger-bg); derived from the theme-contract tokens, not itself a contract token"},
-    "--td-alert-pad-y": {"light": "0.75rem", "dark": "0.75rem", "why": "v0.62.0 (plan A): td-alert density / icon-tile token — vertical padding (= --td-space-sm)"},
-    "--td-alert-pad-x": {"light": "1rem", "dark": "1rem", "why": "v0.62.0 (plan A): td-alert density / icon-tile token — horizontal padding (= --td-space-md)"},
-    "--td-alert-icon-box": {"light": "1.75rem", "dark": "1.75rem", "why": "v0.62.0 (plan A): td-alert density / icon-tile token — side of the icon tile"},
-    "--td-alert-icon-radius": {"light": "8px", "dark": "8px", "why": "v0.62.0 (plan A): td-alert density / icon-tile token — tile radius (= --td-radius-md)"},
-    "--td-alert-tile-mix": {"light": "8%", "dark": "8%", "why": "v0.62.0 (plan A): td-alert density / icon-tile token — share of the icon colour in the tile fill"},
+    "--td-alert-pad-y": {"light": "0.75rem", "dark": "0.75rem", "why": "v0.62.0: td-alert density / icon-tile token — vertical padding (= --td-space-sm)"},
+    "--td-alert-pad-x": {"light": "1rem", "dark": "1rem", "why": "v0.62.0: td-alert density / icon-tile token — horizontal padding (= --td-space-md)"},
+    "--td-alert-icon-box": {"light": "1.75rem", "dark": "1.75rem", "why": "v0.62.0: td-alert density / icon-tile token — side of the icon tile"},
+    "--td-alert-icon-radius": {"light": "8px", "dark": "8px", "why": "v0.62.0: td-alert density / icon-tile token — tile radius (= --td-radius-md)"},
+    "--td-alert-tile-mix": {"light": "8%", "dark": "8%", "why": "v0.62.0: td-alert density / icon-tile token — share of the icon colour in the tile fill"},
     "--td-media-field-frame-w": {"light": "100%", "dark": "100%", "why": "v0.71.0 (K10 of dsuite): td-media-field — inline size of the image FRAME alone; the label, buttons, helper and error keep the host width"},
     "--td-cropper-pan-inset": {"light": "24px", "dark": "24px", "why": "v0.73.0: td-cropper mode=pan — the dim margin around the fixed frame (padding of the stage; the frame is the largest rect of the ratio inside it)"},
     "--td-badge-accent-glass-fg": {"light": "rgb(17, 45, 106)", "dark": "rgb(219, 234, 254)", "why": "v0.76.0 td-badge --glass (opt-in): --td-badge-accent-glass-fg"},
@@ -2291,71 +2291,71 @@
     },
     "--td-badge-accent-bg": {
       "to": "rgb(207, 221, 251)",
-      "why": "v0.76.0 td-badge tinted: ~200 pastel fill, ~800 label, no visible edge, two-layer soft shadow (plan v0.76.0-badge-tinted-glass, owner-approved preview C)"
+      "why": "v0.76.0 td-badge tinted: ~200 pastel fill, ~800 label, no visible edge, two-layer soft shadow (CHANGELOG v0.76.0, owner-approved preview C)"
     },
     "--td-badge-accent-border": {
       "to": "rgba(0, 0, 0, 0)",
-      "why": "v0.76.0 td-badge tinted: ~200 pastel fill, ~800 label, no visible edge, two-layer soft shadow (plan v0.76.0-badge-tinted-glass, owner-approved preview C)"
+      "why": "v0.76.0 td-badge tinted: ~200 pastel fill, ~800 label, no visible edge, two-layer soft shadow (CHANGELOG v0.76.0, owner-approved preview C)"
     },
     "--td-badge-danger-bg": {
       "to": "rgb(254, 202, 202)",
-      "why": "v0.76.0 td-badge tinted: ~200 pastel fill, ~800 label, no visible edge, two-layer soft shadow (plan v0.76.0-badge-tinted-glass, owner-approved preview C)"
+      "why": "v0.76.0 td-badge tinted: ~200 pastel fill, ~800 label, no visible edge, two-layer soft shadow (CHANGELOG v0.76.0, owner-approved preview C)"
     },
     "--td-badge-danger-border": {
       "to": "rgba(0, 0, 0, 0)",
-      "why": "v0.76.0 td-badge tinted: ~200 pastel fill, ~800 label, no visible edge, two-layer soft shadow (plan v0.76.0-badge-tinted-glass, owner-approved preview C)"
+      "why": "v0.76.0 td-badge tinted: ~200 pastel fill, ~800 label, no visible edge, two-layer soft shadow (CHANGELOG v0.76.0, owner-approved preview C)"
     },
     "--td-badge-danger-fg": {
       "to": "rgb(153, 27, 27)",
-      "why": "v0.76.0 td-badge tinted: ~200 pastel fill, ~800 label, no visible edge, two-layer soft shadow (plan v0.76.0-badge-tinted-glass, owner-approved preview C)"
+      "why": "v0.76.0 td-badge tinted: ~200 pastel fill, ~800 label, no visible edge, two-layer soft shadow (CHANGELOG v0.76.0, owner-approved preview C)"
     },
     "--td-badge-info-bg": {
       "to": "rgb(191, 219, 254)",
-      "why": "v0.76.0 td-badge tinted: ~200 pastel fill, ~800 label, no visible edge, two-layer soft shadow (plan v0.76.0-badge-tinted-glass, owner-approved preview C)"
+      "why": "v0.76.0 td-badge tinted: ~200 pastel fill, ~800 label, no visible edge, two-layer soft shadow (CHANGELOG v0.76.0, owner-approved preview C)"
     },
     "--td-badge-info-border": {
       "to": "rgba(0, 0, 0, 0)",
-      "why": "v0.76.0 td-badge tinted: ~200 pastel fill, ~800 label, no visible edge, two-layer soft shadow (plan v0.76.0-badge-tinted-glass, owner-approved preview C)"
+      "why": "v0.76.0 td-badge tinted: ~200 pastel fill, ~800 label, no visible edge, two-layer soft shadow (CHANGELOG v0.76.0, owner-approved preview C)"
     },
     "--td-badge-info-fg": {
       "to": "rgb(30, 64, 175)",
-      "why": "v0.76.0 td-badge tinted: ~200 pastel fill, ~800 label, no visible edge, two-layer soft shadow (plan v0.76.0-badge-tinted-glass, owner-approved preview C)"
+      "why": "v0.76.0 td-badge tinted: ~200 pastel fill, ~800 label, no visible edge, two-layer soft shadow (CHANGELOG v0.76.0, owner-approved preview C)"
     },
     "--td-badge-neutral-bg": {
       "to": "rgb(228, 228, 231)",
-      "why": "v0.76.0 td-badge tinted: ~200 pastel fill, ~800 label, no visible edge, two-layer soft shadow (plan v0.76.0-badge-tinted-glass, owner-approved preview C)"
+      "why": "v0.76.0 td-badge tinted: ~200 pastel fill, ~800 label, no visible edge, two-layer soft shadow (CHANGELOG v0.76.0, owner-approved preview C)"
     },
     "--td-badge-neutral-border": {
       "to": "rgba(0, 0, 0, 0)",
-      "why": "v0.76.0 td-badge tinted: ~200 pastel fill, ~800 label, no visible edge, two-layer soft shadow (plan v0.76.0-badge-tinted-glass, owner-approved preview C)"
+      "why": "v0.76.0 td-badge tinted: ~200 pastel fill, ~800 label, no visible edge, two-layer soft shadow (CHANGELOG v0.76.0, owner-approved preview C)"
     },
     "--td-badge-shadow": {
       "to": "rgba(0, 0, 0, 0.1) 0px 1px 2px 0px, rgba(0, 0, 0, 0.1) 0px 2px 6px -1px",
-      "why": "v0.76.0 td-badge tinted: ~200 pastel fill, ~800 label, no visible edge, two-layer soft shadow (plan v0.76.0-badge-tinted-glass, owner-approved preview C)"
+      "why": "v0.76.0 td-badge tinted: ~200 pastel fill, ~800 label, no visible edge, two-layer soft shadow (CHANGELOG v0.76.0, owner-approved preview C)"
     },
     "--td-badge-success-bg": {
       "to": "rgb(187, 247, 208)",
-      "why": "v0.76.0 td-badge tinted: ~200 pastel fill, ~800 label, no visible edge, two-layer soft shadow (plan v0.76.0-badge-tinted-glass, owner-approved preview C)"
+      "why": "v0.76.0 td-badge tinted: ~200 pastel fill, ~800 label, no visible edge, two-layer soft shadow (CHANGELOG v0.76.0, owner-approved preview C)"
     },
     "--td-badge-success-border": {
       "to": "rgba(0, 0, 0, 0)",
-      "why": "v0.76.0 td-badge tinted: ~200 pastel fill, ~800 label, no visible edge, two-layer soft shadow (plan v0.76.0-badge-tinted-glass, owner-approved preview C)"
+      "why": "v0.76.0 td-badge tinted: ~200 pastel fill, ~800 label, no visible edge, two-layer soft shadow (CHANGELOG v0.76.0, owner-approved preview C)"
     },
     "--td-badge-success-fg": {
       "to": "rgb(22, 101, 52)",
-      "why": "v0.76.0 td-badge tinted: ~200 pastel fill, ~800 label, no visible edge, two-layer soft shadow (plan v0.76.0-badge-tinted-glass, owner-approved preview C)"
+      "why": "v0.76.0 td-badge tinted: ~200 pastel fill, ~800 label, no visible edge, two-layer soft shadow (CHANGELOG v0.76.0, owner-approved preview C)"
     },
     "--td-badge-warning-bg": {
       "to": "rgb(254, 215, 170)",
-      "why": "v0.76.0 td-badge tinted: ~200 pastel fill, ~800 label, no visible edge, two-layer soft shadow (plan v0.76.0-badge-tinted-glass, owner-approved preview C)"
+      "why": "v0.76.0 td-badge tinted: ~200 pastel fill, ~800 label, no visible edge, two-layer soft shadow (CHANGELOG v0.76.0, owner-approved preview C)"
     },
     "--td-badge-warning-border": {
       "to": "rgba(0, 0, 0, 0)",
-      "why": "v0.76.0 td-badge tinted: ~200 pastel fill, ~800 label, no visible edge, two-layer soft shadow (plan v0.76.0-badge-tinted-glass, owner-approved preview C)"
+      "why": "v0.76.0 td-badge tinted: ~200 pastel fill, ~800 label, no visible edge, two-layer soft shadow (CHANGELOG v0.76.0, owner-approved preview C)"
     },
     "--td-badge-warning-fg": {
       "to": "rgb(154, 52, 18)",
-      "why": "v0.76.0 td-badge tinted: ~200 pastel fill, ~800 label, no visible edge, two-layer soft shadow (plan v0.76.0-badge-tinted-glass, owner-approved preview C)"
+      "why": "v0.76.0 td-badge tinted: ~200 pastel fill, ~800 label, no visible edge, two-layer soft shadow (CHANGELOG v0.76.0, owner-approved preview C)"
     }
   },
   "darkDeltas": {
@@ -2685,67 +2685,67 @@
     },
     "--td-badge-accent-border": {
       "to": "rgba(0, 0, 0, 0)",
-      "why": "v0.76.0 td-badge tinted: ~200 pastel fill, ~800 label, no visible edge, two-layer soft shadow (plan v0.76.0-badge-tinted-glass, owner-approved preview C)"
+      "why": "v0.76.0 td-badge tinted: ~200 pastel fill, ~800 label, no visible edge, two-layer soft shadow (CHANGELOG v0.76.0, owner-approved preview C)"
     },
     "--td-badge-danger-bg": {
       "to": "rgb(127, 29, 29)",
-      "why": "v0.76.0 td-badge tinted: ~200 pastel fill, ~800 label, no visible edge, two-layer soft shadow (plan v0.76.0-badge-tinted-glass, owner-approved preview C)"
+      "why": "v0.76.0 td-badge tinted: ~200 pastel fill, ~800 label, no visible edge, two-layer soft shadow (CHANGELOG v0.76.0, owner-approved preview C)"
     },
     "--td-badge-danger-border": {
       "to": "rgba(0, 0, 0, 0)",
-      "why": "v0.76.0 td-badge tinted: ~200 pastel fill, ~800 label, no visible edge, two-layer soft shadow (plan v0.76.0-badge-tinted-glass, owner-approved preview C)"
+      "why": "v0.76.0 td-badge tinted: ~200 pastel fill, ~800 label, no visible edge, two-layer soft shadow (CHANGELOG v0.76.0, owner-approved preview C)"
     },
     "--td-badge-danger-fg": {
       "to": "rgb(254, 202, 202)",
-      "why": "v0.76.0 td-badge tinted: ~200 pastel fill, ~800 label, no visible edge, two-layer soft shadow (plan v0.76.0-badge-tinted-glass, owner-approved preview C)"
+      "why": "v0.76.0 td-badge tinted: ~200 pastel fill, ~800 label, no visible edge, two-layer soft shadow (CHANGELOG v0.76.0, owner-approved preview C)"
     },
     "--td-badge-info-bg": {
       "to": "rgb(30, 58, 138)",
-      "why": "v0.76.0 td-badge tinted: ~200 pastel fill, ~800 label, no visible edge, two-layer soft shadow (plan v0.76.0-badge-tinted-glass, owner-approved preview C)"
+      "why": "v0.76.0 td-badge tinted: ~200 pastel fill, ~800 label, no visible edge, two-layer soft shadow (CHANGELOG v0.76.0, owner-approved preview C)"
     },
     "--td-badge-info-border": {
       "to": "rgba(0, 0, 0, 0)",
-      "why": "v0.76.0 td-badge tinted: ~200 pastel fill, ~800 label, no visible edge, two-layer soft shadow (plan v0.76.0-badge-tinted-glass, owner-approved preview C)"
+      "why": "v0.76.0 td-badge tinted: ~200 pastel fill, ~800 label, no visible edge, two-layer soft shadow (CHANGELOG v0.76.0, owner-approved preview C)"
     },
     "--td-badge-info-fg": {
       "to": "rgb(191, 219, 254)",
-      "why": "v0.76.0 td-badge tinted: ~200 pastel fill, ~800 label, no visible edge, two-layer soft shadow (plan v0.76.0-badge-tinted-glass, owner-approved preview C)"
+      "why": "v0.76.0 td-badge tinted: ~200 pastel fill, ~800 label, no visible edge, two-layer soft shadow (CHANGELOG v0.76.0, owner-approved preview C)"
     },
     "--td-badge-neutral-bg": {
       "to": "rgb(63, 63, 70)",
-      "why": "v0.76.0 td-badge tinted: ~200 pastel fill, ~800 label, no visible edge, two-layer soft shadow (plan v0.76.0-badge-tinted-glass, owner-approved preview C)"
+      "why": "v0.76.0 td-badge tinted: ~200 pastel fill, ~800 label, no visible edge, two-layer soft shadow (CHANGELOG v0.76.0, owner-approved preview C)"
     },
     "--td-badge-neutral-border": {
       "to": "rgba(0, 0, 0, 0)",
-      "why": "v0.76.0 td-badge tinted: ~200 pastel fill, ~800 label, no visible edge, two-layer soft shadow (plan v0.76.0-badge-tinted-glass, owner-approved preview C)"
+      "why": "v0.76.0 td-badge tinted: ~200 pastel fill, ~800 label, no visible edge, two-layer soft shadow (CHANGELOG v0.76.0, owner-approved preview C)"
     },
     "--td-badge-shadow": {
       "to": "rgba(0, 0, 0, 0.5) 0px 1px 2px 0px, rgba(0, 0, 0, 0.45) 0px 2px 6px -1px",
-      "why": "v0.76.0 td-badge tinted: ~200 pastel fill, ~800 label, no visible edge, two-layer soft shadow (plan v0.76.0-badge-tinted-glass, owner-approved preview C)"
+      "why": "v0.76.0 td-badge tinted: ~200 pastel fill, ~800 label, no visible edge, two-layer soft shadow (CHANGELOG v0.76.0, owner-approved preview C)"
     },
     "--td-badge-success-bg": {
       "to": "rgb(20, 83, 45)",
-      "why": "v0.76.0 td-badge tinted: ~200 pastel fill, ~800 label, no visible edge, two-layer soft shadow (plan v0.76.0-badge-tinted-glass, owner-approved preview C)"
+      "why": "v0.76.0 td-badge tinted: ~200 pastel fill, ~800 label, no visible edge, two-layer soft shadow (CHANGELOG v0.76.0, owner-approved preview C)"
     },
     "--td-badge-success-border": {
       "to": "rgba(0, 0, 0, 0)",
-      "why": "v0.76.0 td-badge tinted: ~200 pastel fill, ~800 label, no visible edge, two-layer soft shadow (plan v0.76.0-badge-tinted-glass, owner-approved preview C)"
+      "why": "v0.76.0 td-badge tinted: ~200 pastel fill, ~800 label, no visible edge, two-layer soft shadow (CHANGELOG v0.76.0, owner-approved preview C)"
     },
     "--td-badge-success-fg": {
       "to": "rgb(187, 247, 208)",
-      "why": "v0.76.0 td-badge tinted: ~200 pastel fill, ~800 label, no visible edge, two-layer soft shadow (plan v0.76.0-badge-tinted-glass, owner-approved preview C)"
+      "why": "v0.76.0 td-badge tinted: ~200 pastel fill, ~800 label, no visible edge, two-layer soft shadow (CHANGELOG v0.76.0, owner-approved preview C)"
     },
     "--td-badge-warning-bg": {
       "to": "rgb(124, 45, 18)",
-      "why": "v0.76.0 td-badge tinted: ~200 pastel fill, ~800 label, no visible edge, two-layer soft shadow (plan v0.76.0-badge-tinted-glass, owner-approved preview C)"
+      "why": "v0.76.0 td-badge tinted: ~200 pastel fill, ~800 label, no visible edge, two-layer soft shadow (CHANGELOG v0.76.0, owner-approved preview C)"
     },
     "--td-badge-warning-border": {
       "to": "rgba(0, 0, 0, 0)",
-      "why": "v0.76.0 td-badge tinted: ~200 pastel fill, ~800 label, no visible edge, two-layer soft shadow (plan v0.76.0-badge-tinted-glass, owner-approved preview C)"
+      "why": "v0.76.0 td-badge tinted: ~200 pastel fill, ~800 label, no visible edge, two-layer soft shadow (CHANGELOG v0.76.0, owner-approved preview C)"
     },
     "--td-badge-warning-fg": {
       "to": "rgb(254, 215, 170)",
-      "why": "v0.76.0 td-badge tinted: ~200 pastel fill, ~800 label, no visible edge, two-layer soft shadow (plan v0.76.0-badge-tinted-glass, owner-approved preview C)"
+      "why": "v0.76.0 td-badge tinted: ~200 pastel fill, ~800 label, no visible edge, two-layer soft shadow (CHANGELOG v0.76.0, owner-approved preview C)"
     }
   }
 }

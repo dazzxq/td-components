@@ -2,7 +2,7 @@ import { expect } from '@esm-bundle/chai';
 import { sendKeys, sendMouse, resetMouse } from '@web/test-runner-commands';
 import './td-media-gallery.js';
 
-// v0.81.0 (CHANGELOG v0.81.0) — the dcms2-style grid of <td-media-gallery>:
+// v0.81.0 — the dcms2-style grid of <td-media-gallery>:
 // the Add cell is the LAST cell of the list, the red round X, the tools row (Mô tả / Cắt / Đặt làm ảnh bìa), the usage
 // fields collapsed until the tile is open (data-td-open), a whole-tile MOUSE drag (surface of the shared controller)
 // whose ending click never toggles the tile, fine-pointer tools shown on hover / focus. Chromium, Firefox AND WebKit.

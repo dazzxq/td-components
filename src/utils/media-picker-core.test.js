@@ -1,4 +1,4 @@
-// v0.32.0 (CHANGELOG v0.32.0 M1) — pure core of <td-media-picker>: DTO normalisation,
+// v0.32.0 — pure core of <td-media-picker>: DTO normalisation,
 // error normalisation (decision 8), capabilities (2, 5), option resolution + defaults registry (6), list requests,
 // latest-request-wins (9), selection model + capacity (13), initialIds transaction (15), debouncer, caches, scalar
 // tokens (22), outcome (7). No DOM.
@@ -1007,7 +1007,7 @@ describe('bounded PROCESSING (review SEC-3 round 2)', () => {
 });
 
 // ---------------------------------------------------------------------------------------------------------------------
-// v0.33.0 (CHANGELOG v0.33.0 M1, "Test > Node") — URL upload, delete,
+// v0.33.0 ("Test > Node") — URL upload, delete,
 // download, filenames, titles, upload results, paging, the new capabilities / options.
 
 describe('v0.33 validateRemoteUrl (decision 22 — UX only, not security)', () => {
@@ -1530,7 +1530,7 @@ describe('v0.33 PageState (decision 13)', () => {
   });
 });
 
-describe('v0.110.0 loadMore / pageSize auto / maxPageSize (plan v0.110.0-media-picker-load-more QĐ1, QĐ4)', () => {
+describe('v0.110.0 loadMore / pageSize auto / maxPageSize (CHANGELOG v0.110.0)', () => {
   it('normalizeLoadMore: off by default; true → auto 600; object trigger + maxItems bounds', () => {
     assert.equal(normalizeLoadMore(undefined), null);
     assert.equal(normalizeLoadMore(null), null);
@@ -1578,7 +1578,7 @@ describe('v0.110.0 loadMore / pageSize auto / maxPageSize (plan v0.110.0-media-p
   });
 
   it('autoPageSize: cols × (rows + 1), multiple of cols, maxPageSize always wins', () => {
-    // plan boundary cases
+    // design boundary cases
     assert.equal(autoPageSize({ cols: 8, height: 600, rowH: 200, maxPageSize: 5 }), 5, 'max < cols → max (partial row)');
     assert.equal(autoPageSize({ cols: 6, height: 600, rowH: 200, maxPageSize: 72 }), 24, '3 rows fit → 4 rows of 6');
     assert.equal(autoPageSize({ cols: 6, height: 600, rowH: 200, maxPageSize: 20 }), 18, 'capped then rounded down');
@@ -1626,7 +1626,7 @@ describe('v0.110.0 loadMore / pageSize auto / maxPageSize (plan v0.110.0-media-p
   });
 });
 
-describe('v0.113.0 cropResolved: crop.mode = focal (plan v0.113.0-focal-only-mode QĐ3 / QĐ3a / QĐ3b)', () => {
+describe('v0.113.0 cropResolved: crop.mode = focal (CHANGELOG v0.113.0)', () => {
   const FOCAL = { aspectRatio: null, allowFocalPoint: true, mode: 'focal', shape: 'rect' };
   const run = (crop, sel) => {
     _resetCoreWarnings();

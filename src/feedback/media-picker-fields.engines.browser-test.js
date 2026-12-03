@@ -7,7 +7,7 @@ import {
   createFieldControl, createFacetControl, FieldForm, FIELD_LABELS, _resetFieldWarnings,
 } from './media-picker-fields.js';
 
-// v0.32.0 (CHANGELOG v0.32.0, decisions 18, 21, 22; tests "Sửa" + "Scalar") — the
+// v0.32.0 (CHANGELOG v0.32.0; tests "Sửa" + "Scalar") — the
 // descriptor → control factory, facet controls and the metadata form model of <td-media-picker>. Chromium, Firefox AND
 // WebKit (web-test-runner group `engines`). DOM nodes are compared as booleans (a failing chai assertion carrying DOM
 // nodes hangs the runner).

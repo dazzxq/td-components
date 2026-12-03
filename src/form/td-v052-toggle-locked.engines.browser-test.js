@@ -3,7 +3,7 @@ import { sendKeys, sendMouse, resetMouse } from '@web/test-runner-commands';
 import { TdToggle } from './td-toggle.js';
 import { trackFormDirty } from '../utils/form-dirty.js';
 
-// v0.52.0 (CHANGELOG v0.52.0 M3, Codex plan-review r1 #1) — <td-toggle locked> in
+// v0.52.0 — <td-toggle locked> in
 // Chromium, Firefox AND WebKit with real keys / mouse. The lock description (messages.locked + ": " + reason) is the
 // state carrier — checked exactly in every engine; aria-readonly is kept on the input.
 const link = document.createElement('link');

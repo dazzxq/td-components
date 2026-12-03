@@ -3,7 +3,7 @@ import { sendKeys } from '@web/test-runner-commands';
 // NO static import of the component: <td-tree> is defined LATE (dynamic import below), after the pre-define property
 // assignment scenario.
 
-// v0.29.0 (CHANGELOG v0.29.0 M2–M6) — <td-tree> in Chromium, Firefox AND WebKit (group
+// v0.29.0 — <td-tree> in Chromium, Firefox AND WebKit (group
 // `engines`): ARIA tree structure, roving tabindex, APG keyboard (+ RTL), selection none / single / multiple / cascade,
 // locked nodes, lazy children (latest-request-wins), filtering, events, form participation, XSS, size smoke.
 // DOM nodes are compared as booleans (`a === b`): a failing chai assertion carrying DOM nodes hangs the runner.

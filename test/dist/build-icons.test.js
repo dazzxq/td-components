@@ -1,4 +1,4 @@
-// v0.94.0 (plan v0.94.0-icons-picker §5.3, §9.1): scripts/build-icons.mjs — origin rule (`lucide` xor `source: "td"`),
+// v0.94.0: scripts/build-icons.mjs — origin rule (`lucide` xor `source: "td"`),
 // search metadata keys == icon names, entries through the shared validator, `--check` names each stale file. Runs the
 // real script on a tiny fixture package (--root) and the exported builder on in-memory sources.
 import { test, describe } from 'node:test';

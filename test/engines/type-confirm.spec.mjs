@@ -1,6 +1,6 @@
 /**
- * TdModal.confirm({ typeToConfirm }) with REAL input in Chromium, Firefox and WebKit (v0.44.0, plan
- * v0.44.0-confirm-dirty M2). The WTR engines test (src/feedback/td-v044-type-confirm.engines.browser-test.js) covers the
+ * TdModal.confirm({ typeToConfirm }) with REAL input in Chromium, Firefox and WebKit (v0.44.0).
+ * The WTR engines test (src/feedback/td-v044-type-confirm.engines.browser-test.js) covers the
  * behaviour with sendKeys + a synthetic composition; this spec covers what only Playwright's page API produces:
  *
  *   type       keyboard.type('XOA') → unlocked; Enter → resolves true.

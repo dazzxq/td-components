@@ -1,5 +1,5 @@
 /**
- * Responsive gate (v0.34.0, ADR 0014, plan M6) — Chromium, WebKit, Firefox. Deterministic: geometry only, no pixel
+ * Responsive gate (v0.34.0, ADR 0014) — Chromium, WebKit, Firefox. Deterministic: geometry only, no pixel
  * diff (OS fonts differ). Screenshots of the 8 acceptance widths go to test/responsive/__out__/ (gitignored; CI
  * uploads them as an artifact) — they are for humans, never compared.
  *
@@ -78,7 +78,7 @@ const MIME = { '.js': 'text/javascript', '.mjs': 'text/javascript', '.json': 'ap
 
 /** Elements exempt from the touch-target rule (each with the reason). */
 const ALLOW = [
-  '.td-toast__close', // visually hidden until focused; the whole toast is the tap target (plan QĐ 5)
+  '.td-toast__close', // visually hidden until focused; the whole toast is the tap target (CHANGELOG v0.95.0)
   '.td-sr-only, .td-sr-only *',
   // v0.45.0: links INSIDE a line of text (timeline title / actor) — the WCAG 2.5.8 "inline" exception (pressed colour kept)
   'a.td-timeline__title, a.td-timeline__actor',
@@ -110,7 +110,7 @@ const SCENARIOS = [
   { name: 'datetime-range', act: (p) => p.click('#g-dtr .td-dtr__trigger'), panel: '.td-modal__dialog', see: ['.td-modal__close', '.td-modal__footer [data-action="clear"]'] }, // v0.40.0 (v0.61.0: the footer actions carry data-action; R-actions = whatever "Chọn" state, every shown action is in view)
   { name: 'color-picker', act: (p) => p.click('#g-color .td-color__trigger'), panel: '.td-color-panel' }, // v0.48.0
   { name: 'icon-picker', act: (p) => p.click('#g-icon .td-icon-picker__trigger'), panel: '.td-icon-picker-panel[data-state="open"]', ready: '.td-icon-picker-panel__cell', see: ['.td-icon-picker-panel__input'] }, // v0.94.0
-  // v0.96.1 (plan v0.96.0-icon-picker §10): 13 groups at 360 — the filter row stays ONE row and scrolls inside the popup, the page never scrolls sideways
+  // v0.96.1 (CHANGELOG v0.96.0): 13 groups at 360 — the filter row stays ONE row and scrolls inside the popup, the page never scrolls sideways
   { name: 'icon-picker-groups', when: (c) => c.w === 360, iconFilters: true, act: async (p) => {
     await p.evaluate(() => {
       const n = ['close', 'check', 'prev', 'next', 'up', 'down', 'back', 'plus', 'minus', 'more', 'search', 'calendar', 'fullscreen', 'download',
@@ -278,7 +278,7 @@ async function runConfig(browser, c) {
       if (wantCard !== isCard) modeErr.push(`${m.id} (${m.layout}, host ${m.width}px): ${isCard ? 'card' : 'table'}, want ${wantCard ? 'card' : 'table'}`);
     }
     check(tag, 'td-table mode', modeErr);
-    // v0.57.0 (plan v0.57.0-tree-table Gate): tree table — cards: 6 levels never overflow the host (the card indent stops
+    // v0.57.0 (CHANGELOG v0.57.0 Gate): tree table — cards: 6 levels never overflow the host (the card indent stops
     // at 3 levels = 3 × 0.75rem), the toggle ≥ 44 × 44 on a coarse pointer (≥ 24 mouse); layout="table": the tree scrolls
     // sideways inside its region; treegrid semantics in both (aria snapshot).
     const treeErr = await page.evaluate((coarse) => {
@@ -310,7 +310,7 @@ async function runConfig(browser, c) {
       if (!tSnap.includes('- treegrid')) treeErr.push(`#${id}: aria snapshot lacks "- treegrid"`);
     }
     check(tag, 'td-table tree (v0.57.0)', treeErr);
-    // v0.36.1 (plan QĐ 10): card density budgets — phone (360 / 393) and the 700 px card column at 768. Each card ≤ the
+    // v0.36.1: card density budgets — phone (360 / 393) and the 700 px card column at 768. Each card ≤ the
     // budget, the sort bar ONE row (same chip top) ≤ 52 coarse / 44 mouse, the `lead` ≥ 14 px coarse (12 px mouse).
     if ([360, 393, 768].includes(c.w)) {
       const dens = await page.evaluate(() => ['rsp-table-density', 'rsp-table'].map((id) => {
@@ -324,9 +324,9 @@ async function runConfig(browser, c) {
           lead: lead ? parseFloat(getComputedStyle(lead).fontSize) : null };
       }));
       const coarse = c.touch && c.engine !== 'firefox';
-      // 9-column phone budget 212 (plan: 176 provisional, "M0 records"): customer (≈ 207px) + phone (≈ 182px) pairs
+      // 9-column phone budget 212 (176 provisional, "M0 records"): customer (≈ 207px) + phone (≈ 182px) pairs
       // cannot share a 250–283px line, so 4 pair lines + meta + a 44px action line is the floor (before: 294 / 306)
-      // v0.37.0: #rsp-table-density is selectable (plan allowance 136); measured 115 at 360 coarse — the 44px control fits
+      // v0.37.0: #rsp-table-density is selectable (budget allowance 136); measured 115 at 360 coarse — the 44px control fits
       // the first line, so the v0.36.1 budget 120 stays
       const budget = { 'rsp-table-density': c.w < 720 ? 120 : 96, 'rsp-table': c.w < 720 ? 212 : 140 };
       const densErr = [];
@@ -377,7 +377,7 @@ async function runConfig(browser, c) {
         check(tag, 'td-table icon actions (coarse, v0.36.1)', actErr);
       }
       if (c.touch && c.engine !== 'firefox') {
-        // v0.37.0 (plan QĐ 23): row selection controls of #rsp-table-density in card mode — a REAL 44 × 44 box (padding,
+        // v0.37.0: row selection controls of #rsp-table-density in card mode — a REAL 44 × 44 box (padding,
         // no ::before), the centre and 2px inside each edge hit the control (elementFromPoint), ≥ 8px from the next target
         const sel = await page.evaluate(() => {
           const host = document.getElementById('rsp-table-density');
@@ -411,7 +411,7 @@ async function runConfig(browser, c) {
       check(tag, `td-table card density (v0.36.1)${c.shots ? ` (screenshot ${join(OUT, tag, 'page.png')})` : ''}`, densErr);
     }
     const snap = await page.locator('#rsp-table-narrow table').ariaSnapshot();
-    // v0.36.0 (plan QĐ 13): td-action-button — coarse = a REAL 44 × 44 box (no ::before extension), mouse = 32 / 36 / 40;
+    // v0.36.0: td-action-button — coarse = a REAL 44 × 44 box (no ::before extension), mouse = 32 / 36 / 40;
     // inside .td-action-group no two targets overlap and (coarse) they are ≥ 8 px apart.
     const ab = await page.evaluate(() => [...document.querySelectorAll('#rsp-action-group .td-btn--action')].map((b) => {
       const r = b.getBoundingClientRect();
@@ -432,7 +432,7 @@ async function runConfig(browser, c) {
       }
     });
     check(tag, 'td-action-button targets', abErr);
-    // v0.43.0 (plan QĐ 21-22): td-media-gallery — a fixed grid: 2 columns below 480 px of viewport, ≥ 4 from 768; every
+    // v0.43.0: td-media-gallery — a fixed grid: 2 columns below 480 px of viewport, ≥ 4 from 768; every
     // tile inside its list; the tile buttons ≥ 44 × 44 on a coarse pointer (the handle too); 2 columns in a 280 px column
     const gal = await page.evaluate(() => ['rsp-gallery', 'rsp-gallery-narrow'].map((id) => {
       const g = document.getElementById(id);
@@ -448,7 +448,7 @@ async function runConfig(browser, c) {
         const has = bf.content !== 'none' && bf.content !== 'normal';
         return [Math.max(r.width, has ? parseFloat(bf.width) || 0 : 0), Math.max(r.height, has ? parseFloat(bf.height) || 0 : 0)];
       });
-      // v0.51.0 (plan v0.51.0-gallery-caption M6): the alt / caption controls + counters stay inside their tile; their
+      // v0.51.0: the alt / caption controls + counters stay inside their tile; their
       // text size (≥ 16 px on a coarse pointer: no iOS zoom). v0.81.0: the fields show only on an open tile — open each
       // tile (Mô tả) in turn and measure its own fields
       const texts = [];
@@ -483,7 +483,7 @@ async function runConfig(browser, c) {
     if (gal[1].cols !== 2) galErr.push(`#rsp-gallery-narrow: ${gal[1].cols} columns in the 280px column (want 2)`);
     check(tag, 'td-media-gallery grid (v0.43.0)', galErr);
     check(tag, 'card-mode table semantics', ['- table', '- columnheader', '- row', '- cell'].filter((s) => !snap.includes(s)).map((s) => `aria snapshot lacks "${s}"`));
-    // v0.37.0 (plan QĐ 5–8): selection keeps role=table — the header and every row control are checkboxes with names,
+    // v0.37.0: selection keeps role=table — the header and every row control are checkboxes with names,
     // the selected one checked; no grid / radio / aria-selected
     const selSnap = await page.locator('#rsp-table-density table').ariaSnapshot();
     check(tag, 'td-table selection semantics (v0.37.0)', [
@@ -492,7 +492,7 @@ async function runConfig(browser, c) {
         .filter((s) => !selSnap.includes(s)).map((s) => `aria snapshot lacks "${s}"`),
       ...['- grid', '- radio', '[selected]'].filter((s) => selSnap.includes(s)).map((s) => `aria snapshot has "${s}"`),
     ]);
-    // v0.39.0 (plan v0.39.0-filters-range M4): the filter bar. Hidden column (`hiddenColumns`) out of the accessibility
+    // v0.39.0: the filter bar. Hidden column (`hiddenColumns`) out of the accessibility
     // tree (no columnheader / cell); every chip on ONE line; under 480px of chips container ONE scrolling row with
     // "Xoá tất cả" fully inside the section; the "Cột" button visible.
     const fSnap = await page.locator('#rsp-table-filters table').ariaSnapshot();
@@ -518,7 +518,7 @@ async function runConfig(browser, c) {
       return errs;
     });
     check(tag, 'td-filter-chips + column menu (v0.39.0)', chipErr);
-    // v0.54.0 (plan v0.54.0-hint gate "responsive"): long hints wrap inside the section (no horizontal overflow), the toggle /
+    // v0.54.0 (CHANGELOG v0.54.0 gate "responsive"): long hints wrap inside the section (no horizontal overflow), the toggle /
     // checkbox notes start under the label text, the state text stays on the switch row in a narrow table cell
     const hintErr = await page.evaluate(() => {
       const errs = [];
@@ -541,7 +541,7 @@ async function runConfig(browser, c) {
       return errs;
     });
     check(tag, 'hints + toggle state text (v0.54.0)', hintErr);
-    // v0.46.0 (plan v0.46.0-diff M5): td-diff — layout by host width, the forced table scrolls INSIDE its box, rows and
+    // v0.46.0: td-diff — layout by host width, the forced table scrolls INSIDE its box, rows and
     // values inside the section, summaries ≥ 44 (coarse) / ≥ 24 (mouse)
     const diffErr = await page.evaluate((coarse) => {
       const errs = [];
@@ -595,7 +595,7 @@ async function runConfig(browser, c) {
       return errs;
     });
     check(tag, 'td-carousel section (v0.50.0)', carErr);
-    // v0.95.0 (plan v0.95.0-card §11.4): .td-card in the site's own @container grid and in .td-card-grid, full width and in
+    // v0.95.0: .td-card in the site's own @container grid and in .td-card-grid, full width and in
     // the 280 px column — every card inside its column, the image box at its ratio, the badges inside the image box, the
     // title (≤ --td-card-title-lines lines) above the meta, the meta one line inside the card; the link name (aria snapshot)
     // = title, badge, meta (separator hidden). Targets / overflow: the generic checks above.
@@ -643,7 +643,7 @@ async function runConfig(browser, c) {
       if (!snap.includes('link "Tết 2026 Live 42 ảnh 12/02/2026"')) cardErr.push(`#${id}: aria snapshot ${snap.slice(0, 120)}`);
     }
     check(tag, 'td-card section (v0.95.0)', cardErr);
-    // v0.95.0 (plan v0.95.0-selection-bar §11.3): two grids of one selection-group + td-selection-bar (the section's last
+    // v0.95.0: two grids of one selection-group + td-selection-bar (the section's last
     // child). Empty at load → hidden; 3 selected across both grids → the bar shows "Đã chọn 3", sticks to the viewport bottom
     // while its section runs below it, never overflows sideways, its padding keeps max(pad, safe-area) at the bottom and
     // --td-selection-bar-offset = its height; under 36rem it is compact (icon-only, label kept as the button name) and the
@@ -723,7 +723,7 @@ async function runConfig(browser, c) {
       return errs;
     }, !!c.touch && c.engine !== 'firefox');
     check(tag, 'td-selection-bar section (v0.95.0)', selErr);
-    // v0.96.0 td-page-actions (plan v0.96.0-action-fold §6): the title row's buttons — the host never overflows its row or the page,
+    // v0.96.0 td-page-actions (CHANGELOG v0.96.0): the title row's buttons — the host never overflows its row or the page,
     // the primary is the LAST shown button and always shown, every shown button ≥ 44 (coarse) / ≥ 24, none overlap; the parent row
     // < 480 px → primary + "…" only (no secondary shown), else at most 2 secondaries; "…" shown (an in-menu action always exists).
     const paErr = await page.evaluate(async (coarse) => {
@@ -809,7 +809,7 @@ async function runConfig(browser, c) {
       return errs;
     }, !!c.touch && c.engine !== 'firefox');
     check(tag, 'td-selection-bar glass + primary (v0.96.0)', glassErr);
-    // v0.95.0 (plan v0.95.0-check-matrix §13.3): td-check-matrix mode="override" — the bar (column picker + its bulk in the
+    // v0.95.0: td-check-matrix mode="override" — the bar (column picker + its bulk in the
     // one-column mode < 720, the "Đặt lại về kế thừa" reset button) never overflows sideways: bar inside the host, its
     // scroll width = its box, every visible bar control inside the bar and the viewport, no two of them overlap; < 720 the
     // grid is in its one-column mode with the picker + bulk shown. Targets ≥ 44 coarse are the generic probe's job.
@@ -849,7 +849,7 @@ async function runConfig(browser, c) {
       return errs;
     });
     check(tag, 'td-check-matrix override bar (v0.95.0)', ovErr);
-    // v0.36.0 (plan QĐ 41): td-otp-input cells keep their shape — in columns of 320 / 360 / 390 / 240 px (and the page
+    // v0.36.0: td-otp-input cells keep their shape — in columns of 320 / 360 / 390 / 240 px (and the page
     // width when narrower), 6 / 8 / 10 digits and 5 alphanumerics: each cell width / height = 44 / 52 ± 4 % (except a
     // touch cell narrower than 37 px, which grows to the 44 px touch minimum), nothing wider than its column.
     const otpErr = await page.evaluate(async () => {
@@ -1215,7 +1215,7 @@ async function runConfig(browser, c) {
 }
 
 /**
- * v0.53.1 (plan v0.53.1-segmented-layout QĐ 1, QĐ 5): in-page check of every segmented rail under `sel` — one relation
+ * v0.53.1: in-page check of every segmented rail under `sel` — one relation
  * icon ↔ label for every segment (never mixed) matching data-layout, equal widths in `equal`, the rail inside its host, the
  * page never overflowing horizontally, labels never cut, and data-overflow ⇔ the shared formula fed with the component's
  * own measurements (src/utils/segmented-layout.js, imported in the page).
@@ -1295,7 +1295,7 @@ async function runOverlays(page, c, tag, shot) {
         const near = (a, b) => Math.abs(a - b) <= 1;
         const err = [];
         if (!(near(m.left, 0) && near(m.top, 0) && near(m.width, vp.w) && near(m.height, vp.h))) err.push(`dialog ${Math.round(m.left)},${Math.round(m.top)} ${Math.round(m.width)}×${Math.round(m.height)} ≠ viewport ${vp.w}×${vp.h}`);
-        // v0.36.0 (plan QĐ 49–52, 55): the toolbar is ONE row at every width; below 720 the chrome has a height budget
+        // v0.36.0: the toolbar is ONE row at every width; below 720 the chrome has a height budget
         const chrome = await page.evaluate(() => {
           const h = (sel) => { const el = document.querySelector(sel); return el ? el.getBoundingClientRect().height : 0; };
           return { wrap: getComputedStyle(document.querySelector('.td-media-picker__toolbar')).flexWrap,
@@ -1375,7 +1375,7 @@ async function runOverlays(page, c, tag, shot) {
         check(tag, `${s.name}: strip + section headings`, err);
       }
       if (s.crop) {
-        // v0.35.0 (plan decision 21): the crop stage keeps ≥ 200 px of height, even in the short band (≤ 500 tall)
+        // v0.35.0: the crop stage keeps ≥ 200 px of height, even in the short band (≤ 500 tall)
         const stageH = await page.evaluate(() => {
           const st = [...document.querySelectorAll('.td-crop-dialog .td-cropper__stage')].pop();
           return st ? st.getBoundingClientRect().height : 0;
@@ -1402,7 +1402,7 @@ async function runOverlays(page, c, tag, shot) {
         else checks += 1;
       }
       if (s.name === 'modal-confirm' && vp.w < 720 && vp.h > 500) {
-        // v0.36.0 (plan QĐ 60): compact chrome below 720 — header ≤ 56, footer ≤ 64
+        // v0.36.0: compact chrome below 720 — header ≤ 56, footer ≤ 64
         const hf = await page.evaluate(() => {
           const d = [...document.querySelectorAll('.td-modal__dialog')].pop();
           return { h: d.querySelector('.td-modal__header')?.getBoundingClientRect().height || 0, f: d.querySelector('.td-modal__footer')?.getBoundingClientRect().height || 0 };
@@ -1429,7 +1429,7 @@ async function runOverlays(page, c, tag, shot) {
         check(tag, `${s.name}: sheet height budget`, m.height <= vp.h * 0.7 + 0.5 ? [] : [`sheet ${Math.round(m.height)} > 70 % of ${vp.h}`]);
       }
       if (s.name === 'datetime-range') {
-        // v0.61.0 (plan v0.61.0-range-calendar E): ONE calendar for both endpoints; the "Từ | Đến" switch shows at every width;
+        // v0.61.0 (CHANGELOG v0.61.0 E): ONE calendar for both endpoints; the "Từ | Đến" switch shows at every width;
         // ≥ 720 the presets are a column beside the grid; presets never wider than the dialog, one scrolling row < 480 / short;
         // the calendar fits the dialog and (coarse) the seven day cells are ≥ 43.5 px wide
         const dr = await page.evaluate(() => {
@@ -1456,7 +1456,7 @@ async function runOverlays(page, c, tag, shot) {
         check(tag, `${s.name}: layout`, err);
       }
       if (s.name === 'lightbox' || s.name === 'lightbox-panel') {
-        // v0.36.0 (plan QĐ 59 revised): < 480 the bottom rail holds ‹ counter › (inside the viewport, ≥ 44 px, not over the
+        // v0.36.0 (revised): < 480 the bottom rail holds ‹ counter › (inside the viewport, ≥ 44 px, not over the
         // grabber); a coarse pointer from 480 / the short band → 48 px side discs; nav is never hidden on touch
         const nv = await page.evaluate(() => {
           const o = document.querySelector('.td-lightbox');
@@ -1483,7 +1483,7 @@ async function runOverlays(page, c, tag, shot) {
         check(tag, `${s.name}: persistent navigation`, err);
       }
       if (s.name === 'lightbox-panel') {
-        // v0.36.0 (plan QĐ 59): the counter / back area never under the toolbar
+        // v0.36.0: the counter / back area never under the toolbar
         const hit = await page.evaluate(() => {
           const a = document.querySelector('.td-lightbox__lead');
           const b = document.querySelector('.td-lightbox__toolbar');
@@ -1553,7 +1553,7 @@ async function hoverSelfTest(browser, engine) {
   }
 }
 
-/** v0.50.0 (plan C13 / C21): PHP carousel markup → module → same box, right rows, every control a real target. */
+/** v0.50.0: PHP carousel markup → module → same box, right rows, every control a real target. */
 async function runCarouselPhp(browser, c) {
   const tag = `carousel-${tagOf(c)}`;
   const opts = { viewport: { width: c.w, height: c.h }, deviceScaleFactor: 1, reducedMotion: 'reduce' };

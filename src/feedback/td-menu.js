@@ -1,5 +1,5 @@
 /**
- * TdMenu — action menu (WAI-ARIA APG "Menu Button" + "Menu"). Static helper, no custom element (plan v0.12.0 D1).
+ * TdMenu — action menu (WAI-ARIA APG "Menu Button" + "Menu"). Static helper, no custom element (CHANGELOG v0.12.0 D1).
  * Token-native: needs td.css (src/styles/components/menu.css). No side effects on import.
  *
  *   import { TdMenu } from '@dazzxq/td-components/menu';
@@ -37,7 +37,7 @@
  *   buttons with role menuitemcheckbox/menuitemradio + aria-checked; caller items are NEVER mutated — the new state
  *   arrives as onSelect(ctx) → ctx.checked (update your model to persist it across opens).
  *
- * Submenu (v0.118.0, plan v0.118.0-menu-submenu, ADR 0046) — exactly ONE level, part of the same session:
+ * Submenu (v0.118.0, ADR 0046) — exactly ONE level, part of the same session:
  *   { label, icon, iconNode, hint, danger, disabled, id, when, order, items: [ ...plain items ] } is a PARENT: a plain
  *   menuitem with a trailing chevron that only opens its child list (onSelect / href / type / checked on it are
  *   ignored + one console.warn). Children: the same item spec (href policy, checkbox, radio — groups scoped to the
@@ -110,7 +110,7 @@ import { MQ_COARSE, matches, matchesBelow } from '../utils/breakpoints-internal.
 const TYPEAHEAD_MS = 500;
 const LIST_MAX = 448; // px, 28rem at 16px: the menu itself scrolls beyond this (or the room on the chosen side)
 const ALIGNS = ['start', 'center', 'end'];
-// v0.118.0 (plan v0.118.0-menu-submenu QĐ 4): hover intent + safe triangle of a flyout submenu
+// v0.118.0: hover intent + safe triangle of a flyout submenu
 const SUB_OPEN_MS = 120;
 const SUB_GRACE_MS = 300;
 const TRI_PAD = 4;
@@ -304,7 +304,7 @@ function normalise(list, isAllowedUrl, ctx, depth = 0) {
         continue;
       }
     }
-    if (it.type === 'custom') { // v0.53.0 (plan v0.53.0-menu-custom-item QĐ 6): render(ctx) → Element, called at open
+    if (it.type === 'custom') { // v0.53.0: render(ctx) → Element, called at open
       if (!isFn(it.render)) {
         console.warn('TdMenu: custom item needs a render(ctx) function — row omitted');
         continue;
@@ -354,7 +354,7 @@ function normalise(list, isAllowedUrl, ctx, depth = 0) {
 }
 
 /**
- * v0.118.0 (plan v0.118.0-menu-submenu QĐ 1): a submenu parent — always a plain menuitem that only opens its child
+ * v0.118.0: a submenu parent — always a plain menuitem that only opens its child
  * list. Children pass the same `when(ctx)` filter and normalise() (href policy, checkable, radio groups) one level
  * down. Acting / link / checkable fields are ignored (one fixed warning); empty after filtering → null (row omitted).
  */
@@ -430,7 +430,7 @@ function build(entries, menuId) {
 }
 
 /**
- * v0.53.0 (plan v0.53.0-menu-custom-item QĐ 1, ADR 0026): a menu hosting custom rows is a non-modal DIALOG ("menu
+ * v0.53.0 (ADR 0026): a menu hosting custom rows is a non-modal DIALOG ("menu
  * panel"): runs of plain items live in unnamed role="menu" sections (item markup unchanged), a separator next to a
  * custom row sits at panel level, a custom row is role="group" named by its caption (or a plain div without a
  * label) and holds the caller's Element as is. Icons are filled per section — never inside the caller's content.
@@ -547,7 +547,7 @@ function buildItem(e, i, menuId) {
     const hint = el('span', 'td-menu__hint');
     hint.id = `${menuId}-hint-${i}`;
     hint.textContent = e.hint;
-    // v0.36.0 (plan QĐ 65): a 1–3 character hint is a keyboard shortcut → hidden on touch screens (CSS)
+    // v0.36.0: a 1–3 character hint is a keyboard shortcut → hidden on touch screens (CSS)
     if (/^\S{1,3}$/.test(String(e.hint).trim())) hint.classList.add('td-menu__hint--kbd');
     node.appendChild(hint);
     node.setAttribute('aria-labelledby', label.id);
@@ -680,7 +680,7 @@ function scheduleReposition(s, full) {
   });
 }
 
-/* ---- v0.118.0 submenu (plan v0.118.0-menu-submenu, ADR 0046): one child level, part of the same session ---- */
+/* ---- v0.118.0 submenu (CHANGELOG v0.118.0, ADR 0046): one child level, part of the same session ---- */
 
 /** QĐ 3: a flyout child beside its parent row (placeBeside); QĐ 5: a drill-down child takes the root's geometry. */
 function placeSub(s) {
@@ -1007,7 +1007,7 @@ function activate(s, L, idx) {
 }
 
 /**
- * v0.39.0 (plan v0.39.0-filters-range QĐ 10): lock / unlock the item with `id` (its `data-item`) while the menu is
+ * v0.39.0: lock / unlock the item with `id` (its `data-item`) while the menu is
  * open — `aria-disabled` + the session entry (inert like any disabled item). `hint` (optional): a string replaces the
  * item's hint (TEXT; '' removes it), anything else leaves it. Unknown id / closed menu → nothing.
  */
@@ -1215,7 +1215,7 @@ function onPanelTab(s, e) {
 }
 
 /**
- * v0.53.0 QĐ 5b (Codex plan-review r1 #1): after a click inside a custom row, if focus did not land in that row
+ * v0.53.0 QĐ 5b: after a click inside a custom row, if focus did not land in that row
  * (WebKit / Safari iOS do not focus a clicked radio / button), focus the clicked control — the nearest focus stop on
  * the click path (a <label> → its control) — else the panel. Controls that took focus themselves are never touched.
  */

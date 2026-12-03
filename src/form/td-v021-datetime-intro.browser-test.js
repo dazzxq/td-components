@@ -5,7 +5,7 @@ import './td-datetime-picker.js';
 import './td-datetime-range.js';
 
 // v0.21.0 P6 — the wheels started at the top and smoothly scrolled to the value once the dialog had entered (like dcms).
-// v0.60.0 (plan v0.60.0-calendar-picker D / Drop): <td-datetime-picker> NO LONGER animates — its wheels (src/form/time-wheels.js)
+// v0.60.0 (CHANGELOG v0.60.0 D / Drop): <td-datetime-picker> NO LONGER animates — its wheels (src/form/time-wheels.js)
 // are centred at once, with or without reduced motion. v0.61.0: <td-datetime-range> uses the same wheels — the opening scroll
 // is gone there too (the last describe).
 const link = document.createElement('link');
@@ -78,7 +78,7 @@ describe('v0.60.0 — the picker wheels are centred at once (no opening animatio
   });
 });
 
-// v0.61.0 (plan v0.61.0-range-calendar B8 / B9): <td-datetime-range> uses the same wheels — centred at once on open and when the
+// v0.61.0 (CHANGELOG v0.61.0 B8 / B9): <td-datetime-range> uses the same wheels — centred at once on open and when the
 // endpoint switch swaps the time; the opening scroll "from 00" is gone for it too (the v0.21.0 range cases were removed).
 describe('v0.61.0 — the RANGE wheels are centred at once (no opening scroll)', () => {
   const wheel = (part) => openModal().querySelector(`.td-dtp-wheel__list[data-part="${part}"]`);

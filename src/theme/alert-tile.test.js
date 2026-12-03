@@ -1,4 +1,4 @@
-// v0.62.0 (plan A, risk 1): the alert icon tile is color-mix(icon 8 %, bg) (src/styles/components/alert.css). The generator
+// v0.62.0 (risk 1): the alert icon tile is color-mix(icon 8 %, bg) (src/styles/components/alert.css). The generator
 // guarantees the icon on the alert FILL (palette.js: ink(--td-alert-{v}-icon) >= GATE.icon); the tile is a little further from
 // the icon, so this seeded fuzz measures icon-on-TILE over generated palettes (kit presets included). Floor: the kit icon gate (GATE.icon, 3.2:1) — Codex impl r1: the 12 % tile bottomed at 3.128; 8 % keeps every generated palette >= 3.3.
 import { test } from 'node:test';

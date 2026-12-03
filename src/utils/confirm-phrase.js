@@ -1,5 +1,5 @@
 /**
- * Type-to-confirm phrase rules (v0.44.0, plan v0.44.0-confirm-dirty QĐ 1 / 4) — pure, no DOM. Used by
+ * Type-to-confirm phrase rules (v0.44.0) — pure, no DOM. Used by
  * `TdModal.confirm({ typeToConfirm })` for both the phrase and what the user typed:
  *   String → NFC → trim → every run of Unicode whitespace (\s, incl. NBSP) → one space.
  * Case-sensitive and accent-sensitive (`xoa` ≠ `XOA`, `XOA` ≠ `XÓA`); compared with `===`.

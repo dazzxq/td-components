@@ -6,13 +6,13 @@
  * .td-tabs), never by inline style markup.
  * AA: inactive text gray-600 on the trough ≥ 4.5:1 (light + dark); selected = text colour + weight + pill;
  * forced colours: selected tab gets a 2px Highlight border (the pill disappears).
- * v0.34.0 (plan QĐ 9): labels NEVER truncate. Equal-width segments while the widest tab fits the slot; otherwise JS
+ * v0.34.0: labels NEVER truncate. Equal-width segments while the widest tab fits the slot; otherwise JS
  * sets [data-overflow] on .td-tabs → natural-width tabs in a horizontally scrolling trough (snap, hidden scrollbar,
  * edge fade by mask-image from [data-scroll-start] / [data-scroll-end]). [data-measuring] exists only inside one
  * synchronous JS pass (never painted): every tab at its natural width in the active (semibold) style.
- * v0.83.0 (plan v0.83.0-tabs-links): link mode = <nav class="td-tabs"> of <a class="td-tabs__tab">; the current page
+ * v0.83.0: link mode = <nav class="td-tabs"> of <a class="td-tabs__tab">; the current page
  * [aria-current="page"] looks exactly like [aria-selected="true"]; no current page → no data-state → no pill.
- * v0.92.0 (plan v0.92.0-tabs-fit-layout): .td-tabs--fit (host layout="fit") = natural-width tabs in a fit-content trough
+ * v0.92.0: .td-tabs--fit (host layout="fit") = natural-width tabs in a fit-content trough
  * (start of the row, clamped to the host; JS decides [data-overflow] from the HOST width). --td-tabs-tab-px = the tab's
  * inline padding in both layouts (default 12px = the previous md / sm value).
  */
@@ -149,7 +149,7 @@
 		}
 	}
 
-	/* v0.99.0 (plan v0.99.0-tabs-disabled): a locked tab stays visible and focusable (aria-disabled, never native
+	/* v0.99.0: a locked tab stays visible and focusable (aria-disabled, never native
 	   [disabled]); muted with --td-tabs-fg-disabled, no hover / pressed look. The icon inherits the colour. */
 	.td-tabs__tab[aria-disabled="true"] {
 		color: var(--td-tabs-fg-disabled);
@@ -182,7 +182,7 @@
 		white-space: nowrap;
 	}
 
-	/* v0.36.0 (plan QĐ 16): reserve the width of the SEMIBOLD label in every state — the label box = max(regular, bold),
+	/* v0.36.0: reserve the width of the SEMIBOLD label in every state — the label box = max(regular, bold),
 	   so the active tab turning bold never moves its text or its neighbours (equal-slot and overflow modes). 0 px tall +
 	   visibility: hidden keeps it out of layout height and of the accessibility tree; `/ ""` (empty alt text) is a second
 	   layer where supported (older engines drop that declaration and keep the first). Not text: find-in-page / copy
@@ -198,7 +198,7 @@
 		pointer-events: none;
 	}
 
-	/* v0.70.0 (K9, plan v0.70.0-tabs-counts): a count pill after the label. Its colours are the td-badge tinted pairs (v0.76.0; solid before) of its tone,
+	/* v0.70.0 (K9): a count pill after the label. Its colours are the td-badge tinted pairs (v0.76.0; solid before) of its tone,
 	   read through PRIVATE custom properties (no new public token: a site recolours it with --td-badge-{tone}-bg / -fg / -border,
 	   which already re-resolve per theme scope and whose contrast the gates measure). A pill carries its own fill, so it does not
 	   follow the tab's selected / hover colour. It never wraps or shrinks (a wide count widens the tab and may switch the row to the
@@ -307,7 +307,7 @@
 	}
 
 	@media (pointer: coarse) {
-		/* v0.36.0 (plan QĐ 67): tab labels ≥ 14px on touch screens (the overflow measurement follows the computed size) */
+		/* v0.36.0: tab labels ≥ 14px on touch screens (the overflow measurement follows the computed size) */
 		.td-tabs {
 			font-size: var(--td-text-sm);
 		}

@@ -1,6 +1,6 @@
 <?php
 /**
- * v0.51.1 (plan v0.51.1-ssr-fouc, ADR 0025) — HTML fixture of test/engines/ssr-fouc.spec.mjs: every case of
+ * v0.51.1 (ADR 0025) — HTML fixture of test/engines/ssr-fouc.spec.mjs: every case of
  * test/ssr/fouc.fixtures.json rendered by php/td.php (helper default = native, or per call `element`), one
  * `<section class="fouc-case" …>` per line carrying the case id / kind / module / container width / host tag.
  * Regenerate with `node test/ssr/build-fouc-fixture.mjs` (test/php/td-ssr-fouc.test.js fails when

@@ -3,7 +3,7 @@ import { sendKeys, emulateMedia } from '@web/test-runner-commands';
 import { TdTable } from './td-table.js';
 import { TdButton } from '../form/td-button.js';
 
-// Batch 4 — td-table token-native (CHANGELOG v0.10.0 step 2: D11–D22). td.css only.
+// Batch 4 — td-table token-native (CHANGELOG v0.10.0: D11–D22). td.css only.
 const link = document.createElement('link');
 link.rel = 'stylesheet';
 link.href = '/td.css';
@@ -542,7 +542,7 @@ describe('batch 4 — td-table columns + render hatch (D20, 2.8.4)', () => {
         { key: 'r', label: 'R2', ellipsis: true, render: () => '<span title="riêng">y</span>' }],
       data: [{ id: 1, t: long }],
     });
-    // v0.34.0 (plan QĐ 14): ellipsis no longer forces table-layout fixed (it split every column evenly)
+    // v0.34.0: ellipsis no longer forces table-layout fixed (it split every column evenly)
     expect(el.querySelector('.td-table').classList.contains('td-table--fixed')).to.equal(false);
     expect(getComputedStyle(el.querySelector('table')).tableLayout).to.equal('auto');
     const cells = rows(el)[0].children;

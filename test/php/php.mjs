@@ -1,4 +1,4 @@
-// Node helpers for the PHP adapter tests (plan v0.17.0 E5): run php/td.php through test/php/harness.php.
+// Node helpers for the PHP adapter tests (CHANGELOG v0.17.0 E5): run php/td.php through test/php/harness.php.
 import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';

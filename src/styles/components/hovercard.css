@@ -1,5 +1,5 @@
 /*
- * TdHovercard (src/feedback/td-hovercard.js) — plan v0.14.0 G10; 135 kit td-ui.css `.td-hovercard` translated to td
+ * TdHovercard (src/feedback/td-hovercard.js) — CHANGELOG v0.14.0 G10; 135 kit td-ui.css `.td-hovercard` translated to td
  * tokens. Body-portaled non-modal small popup (v0.20.0 minimal surfaces: .td-glass-surface--strong = 94 % +
  * blur(12px) + thin border + soft shadow — fallbacks come from the recipe), radius --td-glass-radius. Fades in.
  * v0.62.0: the loading state is a skeleton (avatar + title + 2 lines) with a fixed size budget; no spinner.

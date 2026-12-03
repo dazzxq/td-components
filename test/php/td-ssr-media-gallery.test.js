@@ -1,4 +1,4 @@
-// v0.43.0 (ADR 0012, ADR 0021, plan v0.43.0-media-gallery decisions 8, 14-15b, 19, M2) — PHP side of the SSR contract
+// v0.43.0 (ADR 0012, ADR 0021) — PHP side of the SSR contract
 // `media-gallery@2`:
 //   - td_media_gallery(): ALWAYS the element + the exact tree <td-media-gallery> renders + the no-JS form parts (hidden
 //     inputs per item, the alt input name / value) with the component's FormData shape (reference name[] / usage

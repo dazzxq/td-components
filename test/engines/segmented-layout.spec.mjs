@@ -1,5 +1,5 @@
 /**
- * v0.53.1 (CHANGELOG v0.53.1 QĐ 1, QĐ 5; Codex plan-review r1 #1, r2, r3) — the
+ * v0.53.1 (r2, r3) — the
  * segmented rail on a COARSE pointer (Chromium hasTouch + isMobile: `pointer: coarse`, 44 px segments), PHP markup
  * (td_choice_group, rendered at run time through test/php/harness.php):
  *

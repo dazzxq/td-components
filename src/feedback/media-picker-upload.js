@@ -1,5 +1,5 @@
 /**
- * Upload dialog of td-media-picker — v0.33.0 (plan v0.33.0-media-picker-dcms-parity, decisions 20-23). A nested dialog
+ * Upload dialog of td-media-picker — v0.33.0. A nested dialog
  * ("Tải lên media") on top of the picker: optional uploadFields (shared by both sources), `<td-tabs size="sm">` "Tải file"
  * (td-dropzone multiple, presentation API) / "Tải từ URL" (adapter.uploadFromUrl), footer "Đóng".
  *

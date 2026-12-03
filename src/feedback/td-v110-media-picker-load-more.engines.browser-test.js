@@ -1,7 +1,7 @@
 import { expect } from '@esm-bundle/chai';
 import { sendKeys, setViewport } from '@web/test-runner-commands';
 
-// v0.110.0 (plan v0.110.0-media-picker-load-more QĐ1-5) — `loadMore` appends the next page (sentinel + "Tải thêm"),
+// v0.110.0 — `loadMore` appends the next page (sentinel + "Tải thêm"),
 // single-flight among appends with reset supersession, dedupe by id, re-check after an append, `maxItems`, an append
 // error keeps the cards, delete / save without a list reload, the "n/total" count from the adapter's (filtered) total,
 // `pageSize: 'auto'` + `maxPageSize` measured once per reset. The default (no loadMore, numeric pageSize) is unchanged.

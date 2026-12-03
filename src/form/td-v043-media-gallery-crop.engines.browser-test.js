@@ -6,7 +6,7 @@ import { TdMediaPicker } from '../feedback/td-media-picker.js';
 import { createMockAdapter } from '../../test/fixtures/media-adapter.js';
 import { serializeCrop, parseCrop } from '../utils/media-field-model.js';
 
-// v0.43.0 (CHANGELOG v0.43.0 M5, decisions 12, 12b, 13, 18; acceptance 3b, 5, 6) —
+// v0.43.0 —
 // per-tile crop / focal with the REAL crop dialog (src/feedback/crop-dialog.js), the race contract of decision 12b
 // (a manual adapter whose get() is settled by hand), the crop preview, the lazy get (≤ 4 at once, aborted, stale results
 // never written). Chromium, Firefox AND WebKit. Waits are real signals, polled — never a fixed sleep.

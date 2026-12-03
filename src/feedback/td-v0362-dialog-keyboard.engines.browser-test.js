@@ -1,4 +1,4 @@
-// v0.36.2 (ADR 0019, plan QĐ 15–17, A7): full-screen dialogs follow the on-screen keyboard. window.visualViewport is
+// v0.36.2 (ADR 0019): full-screen dialogs follow the on-screen keyboard. window.visualViewport is
 // replaced by a fake (EventTarget) whose `resize` simulates the keyboard: the overlay root shrinks to the visual
 // viewport (--td-vv-top / --td-vv-height), the focused field (label + error) and the footer stay visible, nothing is
 // focused or window-scrolled by the kit, pinch zoom is left alone, and closing removes everything. Every engine.

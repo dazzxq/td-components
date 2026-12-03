@@ -1,5 +1,5 @@
 /*
- * td-media-picker (src/feedback/td-media-picker.js) — v0.33.0 dcms2 parity (plan v0.33.0-media-picker-dcms-parity,
+ * td-media-picker (src/feedback/td-media-picker.js) — v0.33.0 dcms2 parity (CHANGELOG v0.33.0,
  * decisions 4-19). The shell IS the td-modal DOM + modal.css (`.td-modal--viewport`: full viewport at every size, fade
  * only, safe-area); this file lays out the content. Content layer: solid surfaces, no glass. State only through
  * attributes set by JS:
@@ -244,7 +244,7 @@
 		container-type: normal;
 	}
 
-	/* --- v0.36.0 (plan QĐ 49): < 1024 the facets leave the toolbar for ONE "Bộ lọc" button (+ committed-count badge)
+	/* --- v0.36.0: < 1024 the facets leave the toolbar for ONE "Bộ lọc" button (+ committed-count badge)
 	   opening the filter sheet (media-picker-filters.js); ≥ 1024 the dcms2 one-row toolbar is unchanged --- */
 	.td-media-picker__filter {
 		position: relative;
@@ -301,7 +301,7 @@
 		}
 	}
 
-	/* review ISSUE-4 (plan QĐ 57): 720–1023 the detail column collapses while nothing is viewed (empty state) — the grid
+	/* review ISSUE-4: 720–1023 the detail column collapses while nothing is viewed (empty state) — the grid
 	   takes the full width; it comes back as soon as a manual / auto preview sets an asset */
 	@media (min-width: 720px) and (max-width: 1023.98px) {
 		.td-media-picker[data-detail-empty] .td-media-picker__detail {
@@ -583,7 +583,7 @@
 	}
 
 	/*
-	 * v0.93.0 (plan v0.93.0-media-picker-grid-drop): files dropped on the picker. The results pane shows the drag state
+	 * v0.93.0: files dropped on the picker. The results pane shows the drag state
 	 * ([data-drop="over"], the dropzone's active tokens; information, never hover-dependent) + the lazily created hint;
 	 * a dropped file is a placeholder card first in the grid (.td-media-picker__card--upload [data-upload]) — greyed
 	 * canvas preview under a veil, progress bar, Thử lại / × — then a regular card once [data-upload="done"].
@@ -681,7 +681,7 @@
 		padding-inline: 0.5rem;
 	}
 
-	/* v0.95.0 (plan E): ≥ 2 failed dropped files → one strip right before the grid (td-alert--danger look) */
+	/* v0.95.0: ≥ 2 failed dropped files → one strip right before the grid (td-alert--danger look) */
 	.td-media-picker__upload-failed {
 		flex: none;
 		flex-wrap: wrap;
@@ -707,7 +707,7 @@
 		display: none;
 	}
 
-	/* v0.95.0 (plan F): "Đã có trong thư viện" — an exact-reused drop resolved to this asset */
+	/* v0.95.0: "Đã có trong thư viện" — an exact-reused drop resolved to this asset */
 	.td-media-picker__reused {
 		align-self: flex-start;
 	}
@@ -794,7 +794,7 @@
 		padding-inline-end: 1rem; /* v0.89.0: symmetric while empty, so the empty state sits on the pane's centre line */
 	}
 
-	/* v0.89.0 (plan v0.89.0-media-picker-empty): both panes' empty states — centred in what is left of the pane (flex 1
+	/* v0.89.0: both panes' empty states — centred in what is left of the pane (flex 1
 	   + a floor so a short pane scrolls instead of squashing it), no card (no dashed border, no fill), a 40px icon in a
 	   soft round tile, then title, one hint line, optional action. Scoped here: td-empty-state itself is unchanged. */
 	.td-media-picker__empty:not([hidden]),
@@ -829,7 +829,7 @@
 		overflow-wrap: anywhere;
 	}
 
-	/* review ISSUE-3 (plan QĐ 56): the "Quay lại" arrow lives in the dialog header — only < 720 while the pane is open */
+	/* review ISSUE-3 (CHANGELOG v0.89.0): the "Quay lại" arrow lives in the dialog header — only < 720 while the pane is open */
 	.td-media-picker__back {
 		display: none;
 		flex: none;
@@ -1323,7 +1323,7 @@
 	}
 
 	/*
-	 * v0.66.0 (K8, plan v0.66.0-media-collections): collections. Breadcrumb `.td-media-picker__crumbs` (inside a collection)
+	 * v0.66.0 (K8): collections. Breadcrumb `.td-media-picker__crumbs` (inside a collection)
 	 * and the collection strip `.td-media-picker__colls` (top level), both before the grid in the results scroller; built
 	 * only in collection-enabled sessions. The strip is ONE row of 120–160px cards that scrolls inline when it overflows
 	 * (native scroll, no touch-action — like td-carousel); cover 4:3, one-line name, muted count.

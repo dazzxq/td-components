@@ -4,7 +4,7 @@ import { LAYERS, register as registerLayer } from '../utils/layers.js';
 // NO static import of the component: <td-tree-select> is defined LATE (dynamic import below), after the pre-define
 // property assignment and the focused-select scenarios.
 
-// v0.29.0 (CHANGELOG v0.29.0 M7, with M3 / M4 / M6) — <td-tree-select> in Chromium, Firefox AND
+// v0.29.0 (with M3 / M4 / M6) — <td-tree-select> in Chromium, Firefox AND
 // WebKit (group `engines`): the two ARIA patterns (single = combobox + popup tree with virtual focus, multiple =
 // disclosure + roving tree), keyboard, the shared model, early properties, layers, lifecycle, the <select> upgrade,
 // locks, accessible names. DOM nodes are compared as booleans (`a === b`): a failing chai assertion carrying DOM nodes

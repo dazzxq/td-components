@@ -1,4 +1,4 @@
-// v0.38.0 (plan v0.38.0-scan-input QĐ 15, M1) — Web Audio beeps of <td-scan-input>: no AudioContext → silent no-op,
+// v0.38.0 — Web Audio beeps of <td-scan-input>: no AudioContext → silent no-op,
 // parameters clamped, one oscillator per tone, the context created lazily once and resumed.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';

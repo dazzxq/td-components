@@ -1,4 +1,4 @@
-// v0.82.0 (plan v0.82.0-option-swatch) — PHP side: a `swatch` on a td_dropdown / td_multiselect option prints
+// v0.82.0 — PHP side: a `swatch` on a td_dropdown / td_multiselect option prints
 // `data-swatch="…"` on the <option> (Td::safeColor gate, escaped); an invalid one is not printed.
 import { test, describe } from 'node:test';
 import assert from 'node:assert/strict';

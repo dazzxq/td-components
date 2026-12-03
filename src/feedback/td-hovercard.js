@@ -1,5 +1,5 @@
 /**
- * TdHovercard — rich, non-modal popover shown on hover-intent or keyboard focus (plan v0.14.0 G10; port of dwp
+ * TdHovercard — rich, non-modal popover shown on hover-intent or keyboard focus (CHANGELOG v0.14.0 G10; port of dwp
  * engine/dwp-core/assets/ui/hovercard.js + the 135 kit variant). Static helper, no custom element. Token-native:
  * needs td.css (src/styles/components/hovercard.css + the .td-glass-surface recipe). No side effects on import.
  *

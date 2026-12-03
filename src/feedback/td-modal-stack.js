@@ -2,7 +2,7 @@
  * TdModalStackManager — bookkeeping for stacked TdModal dialogs (static, no TdBaseElement).
  *
  * - z-index comes from the token `--td-z-modal` (components/modal.css); every modal shares it and later modals
- *   stack by DOM order (plan v0.9.0 D5). `BASE_Z_INDEX` is an OPT-IN override: when a consumer sets it to a number,
+ *   stack by DOM order (CHANGELOG v0.9.0 D5). `BASE_Z_INDEX` is an OPT-IN override: when a consumer sets it to a number,
  *   each root gets an inline `z-index` (CSSOM, CSP-allowed) of `BASE + i·INCREMENT` and one console warning points to
  *   the `--td-z-*` token set (override the set, not one layer).
  * - `instance.zIndex / backdropOpacity / stackIndex` are still computed (read-only compatibility); the backdrop

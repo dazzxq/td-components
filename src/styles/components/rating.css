@@ -1,5 +1,5 @@
 /*
- * td-rating (src/display/td-rating.js) — v0.50.0, plan v0.50.0-rating-carousel R1–R13. Read-only stars, content layer
+ * td-rating (src/display/td-rating.js) — v0.50.0 R1–R13. Read-only stars, content layer
  * (minimal surfaces, ADR 0011): no surface, no shadow. Works without JS (PHP td_rating prints the full tree).
  * Each star = two registry `star` icons stacked: `.td-rating__off` (decorative light fill — the value is always given as
  * text) + `.td-rating__on` clipped to `--_td-rating-fill` from the inline-start edge. The fill comes from `data-fill`

@@ -1,4 +1,4 @@
-// v0.45.0 (plan v0.45.0-steps-timeline QĐ T4, M1) — isTimeZone / zonedParts / dayKey in src/utils/datetime.js: calendar
+// v0.45.0 — isTimeZone / zonedParts / dayKey in src/utils/datetime.js: calendar
 // parts of an INSTANT in an explicit IANA zone (never the machine's zone: CI runs in UTC, dev machines in
 // Asia/Ho_Chi_Minh — every case names its zone).
 import { test, describe } from 'node:test';

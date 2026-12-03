@@ -20,7 +20,7 @@ const tick = () => new Promise((r) => setTimeout(r, 0));
 const wait = (ms) => new Promise((r) => setTimeout(r, ms));
 const frame = () => new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
 
-/** One item in the plan's markup contract (button opener + a site ⋯ control + a badge). */
+/** One item in the design's markup contract (button opener + a site ⋯ control + a badge). */
 function item(id, { open = 'button', label = true, siteTick = false, src = '/test/fixtures/1.svg' } = {}) {
   const name = label ? ` aria-label="Khung ${id}"` : '';
   const opener = open === 'a'

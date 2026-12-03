@@ -1,5 +1,5 @@
 /**
- * Colour helpers shared by the token / contrast / page gates (v0.41.0, plan M0). Pure: runs in Node (golden + page
+ * Colour helpers shared by the token / contrast / page gates (v0.41.0). Pure: runs in Node (golden + page
  * gates, unit test) and in the browser (contrast-page.js imports it from `/test/tokens/color-parse.js`).
  *
  * Computed colours come back from engines in several serialisations: `rgb(r, g, b)`, `rgba(r, g, b, a)`, the

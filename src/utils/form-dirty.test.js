@@ -2,7 +2,7 @@ import { describe, it } from 'node:test';
 import assert from 'node:assert/strict';
 import { snapshotOf, sameSnapshot } from './form-dirty.js';
 
-// v0.44.0 (plan v0.44.0-confirm-dirty QĐ 19): the snapshot is an ORDERED list of [name, value]; strings compare verbatim,
+// v0.44.0: the snapshot is an ORDERED list of [name, value]; strings compare verbatim,
 // File-like objects by identity (two files with the same metadata are different).
 class FakeFile { constructor(name, size) { this.name = name; this.size = size; this.type = 'image/png'; this.lastModified = 1; } }
 

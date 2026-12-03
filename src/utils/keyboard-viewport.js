@@ -1,5 +1,5 @@
 /**
- * On-screen keyboard and full-screen dialogs (v0.36.2, ADR 0019, plan QĐ 15–17). Internal module.
+ * On-screen keyboard and full-screen dialogs (v0.36.2, ADR 0019). Internal module.
  *
  * iOS Safari and Android Chrome ≥ 108 (`interactive-widget=resizes-visual`, the default) do NOT shrink the layout
  * viewport when the keyboard opens — a `position: fixed; inset: 0` overlay keeps its full height and the keyboard

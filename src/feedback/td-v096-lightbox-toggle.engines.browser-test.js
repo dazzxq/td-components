@@ -1,7 +1,7 @@
 // v0.96.0 (dwp K10) — lightbox toggle toolbar buttons: `pressed(ctx)` (kit-owned aria-pressed, per slide), `pressedIcon`,
 // `busy` (default = has `pressed`: an onClick thenable → aria-busy + aria-disabled until it settles, the button-busy contract
 // without a spinner), handle.refreshToolbar(), the "Thêm" menu (< 480 px) as a plain item with a hint.
-// CHANGELOG v0.96.0 §7. Chromium + Firefox + WebKit, no real mouse. DOM nodes are compared
+// CHANGELOG v0.96.0 Chromium + Firefox + WebKit, no real mouse. DOM nodes are compared
 // as booleans (a failing chai assertion carrying DOM nodes hangs the runner).
 import { expect } from '@esm-bundle/chai';
 import { setViewport, sendKeys } from '@web/test-runner-commands';

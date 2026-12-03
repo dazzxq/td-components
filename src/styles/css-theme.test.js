@@ -1,4 +1,4 @@
-// v0.41.0 (plan QĐ3 / QĐ4): the auto theme is generated from the dark rules at build time (scripts/css-theme.mjs).
+// v0.41.0 (/ QĐ4): the auto theme is generated from the dark rules at build time (scripts/css-theme.mjs).
 // v0.42.0 (QĐ15, ADR 0020): scoped selectors (src/theme/selectors.js) + the colour / geometry scope lint.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';

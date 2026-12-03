@@ -1,5 +1,5 @@
 /**
- * v0.49.0 (CHANGELOG v0.49.0 QĐ 8, 9, 12) — the ONE gate for the options of
+ * v0.49.0 — the ONE gate for the options of
  * `<td-choice-group>`: the `options` property AND the data read back from server markup on hydrate go through
  * `normalizeOptions()`, so a colour reaching the SVG `fill` sink and a URL reaching `<img src>` are always re-checked.
  * Pure (no DOM): the colour / URL gates are passed in. Internal module (no package subpath).

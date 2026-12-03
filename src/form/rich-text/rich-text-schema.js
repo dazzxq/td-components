@@ -1,5 +1,5 @@
 /**
- * v0.88.0 (plan v0.88.0-rich-text, lane B): the ProseMirror schema of <td-rich-text>, built from the policy allowlist.
+ * v0.88.0 (lane B): the ProseMirror schema of <td-rich-text>, built from the policy allowlist.
  * The document is paragraphs + hard breaks; only the ENABLED marks exist, so anything else in the input is dropped by
  * the parser itself (its text is kept). Parsing reads tags only — never `style` (no `font-weight` → bold).
  *

@@ -67,7 +67,7 @@ export const OpenEnd = {
 };
 
 /**
- * v0.63.0 `editable` (plan v0.63.0-typed-dates): both sides typed on desktop (`20031994`, `20/3/1994`…); each side commits on
+ * v0.63.0 `editable` (CHANGELOG v0.63.0): both sides typed on desktop (`20031994`, `20/3/1994`…); each side commits on
  * Enter / leaving it, one `change` whenever the whole range is valid. Touch devices keep tap-to-open.
  */
 export const Editable = {

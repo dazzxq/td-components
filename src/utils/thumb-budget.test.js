@@ -1,4 +1,4 @@
-// v0.111.0 (plan v0.111.0-media-picker-thumb-loader, C1/C3/C11–C14) — the page-wide thumbnail broker: pace, caps,
+// v0.111.0 (C1/C3/C11–C14) — the page-wide thumbnail broker: pace, caps,
 // queue order, gate (cooldown → canary → backoff), rate factor lifecycle, per-tab storage records and the page
 // registry. Deterministic fake clock / timers / storages / BroadcastChannel only.
 import { test } from 'node:test';

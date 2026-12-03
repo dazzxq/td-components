@@ -1,6 +1,6 @@
 import { expect } from '@esm-bundle/chai';
 
-// v0.132.0 (CHANGELOG v0.132.0) — the `badges` / `detailFacts` hooks and
+// v0.132.0 — the `badges` / `detailFacts` hooks and
 // `MediaAsset.extra` of <td-media-picker> in Chromium, Firefox AND WebKit.
 const link = document.createElement('link');
 link.rel = 'stylesheet';

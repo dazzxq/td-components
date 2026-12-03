@@ -1,6 +1,6 @@
 /**
- * SortableController — pointer + keyboard reordering shared by <td-sortable> and <td-repeater sortable> (v0.31.0, plan
- * CHANGELOG v0.31.0 M2). Internal util (not a public export).
+ * SortableController — pointer + keyboard reordering shared by <td-sortable> and <td-repeater sortable> (v0.31.0).
+ * Internal util (not a public export).
  *
  * The controller NEVER reorders the DOM itself: it handles pointer / keyboard / transforms / the placeholder /
  * announcements and calls the consumer's adapter `move(from, to)` (neighbour moves + model.move — the moved item stays

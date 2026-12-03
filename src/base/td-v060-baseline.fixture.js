@@ -2,7 +2,7 @@ import '../form/td-datetime-picker.js';
 import '../form/td-datetime-range.js';
 
 /**
- * v0.60.0 (plan v0.60.0-calendar-picker C1, acceptance 8) + v0.61.0 (plan v0.61.0-range-calendar, acceptance 10): what must NOT
+ * v0.60.0 (CHANGELOG v0.60.0 C1, acceptance 8) + v0.61.0: what must NOT
  * change while the calendar dialogs are redesigned and the implicit 2000–2099 year window goes away: the CLOSED box of
  * <td-datetime-picker> (every mode, clearable, error, disabled, required) and of <td-datetime-range> (date / datetime / open end /
  * empty) — character-identical to the v0.59.0 markup. (The range DIALOG was character-identical in v0.60.0 and was redesigned in

@@ -1,4 +1,4 @@
-// v0.116.0 (ADR 0045 QĐ4/Q8, plan v0.116.0 "Tests"): the embed CSS. Rewrite units (selectors, rem, the tokenizer's
+// v0.116.0 (ADR 0045 QĐ4/Q8, CHANGELOG v0.116.0 "Tests"): the embed CSS. Rewrite units (selectors, rem, the tokenizer's
 // comments / strings / url()), the static checks on the built text, the custom-property quarantine (and its one
 // exemption) and the token gate (consumer tokens ∪ tokens the embed uses, light and dark).
 import { test } from 'node:test';

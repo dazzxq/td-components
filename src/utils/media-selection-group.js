@@ -1,5 +1,5 @@
 /**
- * Selection group of `td-media-grid` (plan v0.95.0-selection-bar §4) — the coordinator behind
+ * Selection group of `td-media-grid` (CHANGELOG v0.95.0) — the coordinator behind
  * `<td-media-grid selection-group="lib">` and `<td-selection-bar group="lib" | for="a b">`. Internal module (no package
  * subpath): only td-media-grid imports the store; td-selection-bar reaches it through
  * `customElements.get('td-media-grid')._selectionGroup(…)`, so a bar from a second bundle talks to the store of the
@@ -112,7 +112,7 @@ export function fitActions(widths, avail, moreWidth, prevCount, gap = 0) {
 }
 
 /**
- * Step 2 of the shared fold policy (plan v0.96.0-action-fold §4.5, owner Q1 = auto-hide): how many of the secondaries
+ * Step 2 of the shared fold policy (CHANGELOG v0.96.0, owner Q1 = auto-hide): how many of the secondaries
  * that `planActions()` SHOWS still fit in the measured frame. Row model `[s1 g s2 g … g "…" g primary]`: each shown
  * secondary carries one gap (folded into its width, so `fitActions` runs with gap 0), `fixed` = primary + the other
  * fixed parts WITH their gaps (not the gap before the primary). The primary is never folded here.

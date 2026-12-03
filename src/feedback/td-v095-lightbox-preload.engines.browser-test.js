@@ -1,6 +1,6 @@
 // v0.95.0 (dwp request) — lightbox `preload: { ahead, behind, allowCrossOrigin }`, in-flight requests cancelled when
 // they leave the window, a preload in flight taken over by the main load (and a main load of a passed slide kept as a
-// preload), Save-Data, bind(). CHANGELOG v0.95.0 §6. A fake Image (the kit's contract:
+// preload), Save-Data, bind(). CHANGELOG v0.95.0 A fake Image (the kit's contract:
 // `new Image()`, `.src`, `.onload` / `.onerror`, `.referrerPolicy`) records every request; `manual` keeps them in flight.
 // Chromium + Firefox + WebKit, no real mouse.
 import { expect } from '@esm-bundle/chai';

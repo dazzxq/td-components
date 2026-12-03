@@ -1,5 +1,5 @@
 /*
- * td-tree (src/form/td-tree.js) — v0.29.0, plan v0.29.0-tree M9. Content-layer control: solid, never glass.
+ * td-tree (src/form/td-tree.js) — v0.29.0 Content-layer control: solid, never glass.
  * Indent = nested `ul[role=group]` (padding-inline-start: --td-tree-indent; never style=""); rows --td-tree-row-h.
  * State: [aria-expanded] (arrow turned 90° — a FUNCTIONAL transform, minimal-surfaces rule 4), [aria-busy] (the arrow
  * spins; reduced motion → static), [data-load="error"], [aria-selected] (single), [aria-checked="true|false|mixed"]

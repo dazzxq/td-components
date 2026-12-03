@@ -3,7 +3,7 @@ import { setViewport, sendKeys } from '@web/test-runner-commands';
 import { TdModal } from '../feedback/td-modal.js';
 import './td-datetime-range.js';
 
-// v0.63.0 (CHANGELOG v0.63.0 M2 — B, D range, D2, D3, E) — `editable` on <td-datetime-range> in
+// v0.63.0 (CHANGELOG v0.63.0 — B, D range, D2, D3, E) — `editable` on <td-datetime-range> in
 // Chromium, Firefox AND WebKit: criterion 5 with the explicit `change` counter (0 → 1 → 1 → 2; required 0, 0, 1) by Enter AND
 // blur, the order / max-days / min–max / format errors on the input they are about, `allow-open-end`, the host never sees the
 // inputs' own `input` / `change`, the dialog opening at the typed range, touch (coarse → readonly, a tap opens), implicit
@@ -68,7 +68,7 @@ afterEach(async () => {
 });
 before(async () => { await vp({ width: 1024, height: 768 }); });
 
-describe('v0.63.0 editable range — markup (plan B)', () => {
+describe('v0.63.0 editable range — markup', () => {
   it('two inputs (data-side) + separator + icon button; hidden side names; no name; trigger id kept', async () => {
     const m = mount('mode="date" editable required="start" start="20/03/1994"');
     await settle();
@@ -119,7 +119,7 @@ describe('v0.63.0 editable range — markup (plan B)', () => {
 });
 
 for (const how of ['enter', 'blur']) {
-  describe(`v0.63.0 editable range — criterion 5 by ${how} (plan D range, D2, D3)`, () => {
+  describe(`v0.63.0 editable range — criterion 5 by ${how} `, () => {
     it('not required: 0 → 1 { start, end: "" } → order error on Đến, still 1 → fixed, 2', async () => {
       const m = mount('mode="date" editable start="" end=""');
       await settle();
@@ -325,7 +325,7 @@ describe('v0.63.1 editable range — live mask on both sides', () => {
   });
 });
 
-describe('v0.63.0 editable range — touch (plan E)', () => {
+describe('v0.63.0 editable range — touch', () => {
   let real;
   beforeEach(() => {
     real = window.matchMedia;

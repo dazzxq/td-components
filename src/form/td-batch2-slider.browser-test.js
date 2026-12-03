@@ -3,7 +3,7 @@ import './td-slider.js';
 import { TdButton } from './td-button.js';
 import { sendKeys, sendMouse, resetMouse, emulateMedia } from '@web/test-runner-commands';
 
-// Batch 2 — td-slider (CHANGELOG v0.8.0 step 3: D11/D12/D14/D16). td.css only, no Tailwind.
+// Batch 2 — td-slider (CHANGELOG v0.8.0: D11/D12/D14/D16). td.css only, no Tailwind.
 const link = document.createElement('link');
 link.rel = 'stylesheet';
 link.href = '/td.css';
@@ -45,7 +45,7 @@ const scaleOf = (el) => {
   return Math.hypot(a, b);
 };
 
-/* Contract shape with the a11y attributes of plan step 7 (ISSUE-10). */
+/* Contract shape with the a11y attributes of  (ISSUE-10). */
 const KEEP = ['type', 'role', 'aria-selected', 'aria-current', 'aria-disabled', 'aria-controls', 'aria-labelledby',
   'aria-describedby', 'aria-errormessage', 'aria-invalid', 'aria-required', 'aria-live', 'aria-hidden', 'aria-label',
   'data-state', 'for', 'id', 'tabindex', 'hidden', 'data-td-icon', 'data-icon'];

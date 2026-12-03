@@ -1,4 +1,4 @@
-// v0.32.0 (ADR 0012, plan v0.32.0-media-picker decisions 24-25, 29, M5) — PHP side of the SSR contract `media-field@2`:
+// v0.32.0 (ADR 0012) — PHP side of the SSR contract `media-field@2`:
 //   - td_media_field(): ALWAYS the element + the exact tree <td-media-field> renders + the no-JS form parts (hidden
 //     value / crop inputs, the alt input name) with the component's FormData shape (reference / usage);
 //   - aspect ratio / crop / accept_kind parsing = src/utils/media-field-model.js (ASPECT_CASES / CROP_CASES / parseKinds);

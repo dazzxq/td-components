@@ -1,6 +1,6 @@
 /**
- * INTERNAL (not exported from the package): the pure calendar arithmetic behind src/form/calendar-grid.js (plan
- * v0.60.0-calendar-picker A2). No DOM and — on purpose — no `Date`: `new Date(y, m, d)` / `Date.UTC(y, …)` map the years
+ * INTERNAL (not exported from the package): the pure calendar arithmetic behind src/form/calendar-grid.js (CHANGELOG
+ * v0.60.0). No DOM and — on purpose — no `Date`: `new Date(y, m, d)` / `Date.UTC(y, …)` map the years
  * 0–99 to 1900–1999, and the picker's domain is every proleptic-Gregorian date from 0001-01-01 to 9999-12-31. Days are
  * counted from 0001-01-01 (day 0, a Monday), so the weekday is `n % 7` with Monday = 0.
  *

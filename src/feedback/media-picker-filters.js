@@ -1,5 +1,5 @@
 /**
- * Media picker filter sheet (internal, v0.36.0 plan QĐ 49–50) — below 1024px the picker toolbar shows one "Bộ lọc"
+ * Media picker filter sheet (internal, v0.36.0) — below 1024px the picker toolbar shows one "Bộ lọc"
  * button instead of the facets; this dialog holds every facet the adapter declares. Sheet-session model:
  *
  * - the picker's COMMITTED filters / descriptors / toolbar controls are never touched while the sheet is open;

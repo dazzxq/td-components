@@ -1,5 +1,5 @@
 /**
- * v0.46.0 (CHANGELOG v0.46.0 QĐ 1–10) — pure model of `<td-diff>`: no DOM. Shared by the
+ * v0.46.0 — pure model of `<td-diff>`: no DOM. Shared by the
  * component, the node tests and the PHP parity tests (php/td.php `Td::diffModel()` implements the SAME rules and must
  * produce the same model byte for byte — test/ssr/diff.fixtures.json). Internal module (no package subpath).
  *

@@ -1,4 +1,4 @@
-// v0.45.0 (plan v0.45.0-steps-timeline QĐ S1–S5, M1) — pure model of <td-steps>: normalisation, the single state
+// v0.45.0 — pure model of <td-steps>: normalisation, the single state
 // derivation rule (review R1-1), clickability, the compact summary (review R2-5). STATE_CASES / SUMMARY_CASES are the
 // parity tables PHP td_steps is tested against (test/php/td-ssr-steps-timeline.test.js).
 import { test, describe } from 'node:test';

@@ -3,9 +3,9 @@ import { TdBaseElement } from '../base/td-base-element.js';
 let _hintIdCounter = 0;
 
 /**
- * v0.54.0 (CHANGELOG v0.54.0 QĐ 5): one MutationObserver per tree root (the document or an open
- * shadow root), alive while that root holds at least one connected `<td-hint for>` — waiting OR linked (Codex
- * plan-review r1 #2). Every batch of records re-validates every hint of the root (microtask-batched).
+ * v0.54.0: one MutationObserver per tree root (the document or an open
+ * shadow root), alive while that root holds at least one connected `<td-hint for>` — waiting OR linked.
+ * Every batch of records re-validates every hint of the root (microtask-batched).
  * @type {Map<Node, { observer: MutationObserver, hints: Set<TdHint>, queued: boolean }>}
  */
 const ROOTS = new Map();
@@ -96,7 +96,7 @@ const tokens = (el) => (el.getAttribute('aria-describedby') || '').split(/\s+/).
  * `<td-hint>` — a helper text with rich content (links, `<code>`): the PAGE's own nodes, never an HTML string
  * (security-model §2). Styles: src/styles/components/hint.css (by tag: looks the same before the module loads).
  *
- * Two placements (plan QĐ 4):
+ * Two placements:
  * - **Direct child of a kit form control** (no `for`): `<td-input-field …><td-hint>Xem <a href="…">quy định</a></td-hint>`
  *   — the control takes it out before its first render and mounts it where its helper note goes (it wins over
  *   `helper-text`, takes the note id, follows the error rule). This element then does nothing itself.

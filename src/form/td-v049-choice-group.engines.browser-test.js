@@ -2,7 +2,7 @@ import { expect } from '@esm-bundle/chai';
 import { sendKeys, sendMouse, resetMouse } from '@web/test-runner-commands';
 import { TdChoiceGroup } from './td-choice-group.js';
 
-// v0.49.0 (CHANGELOG v0.49.0 M2) — <td-choice-group> in Chromium, Firefox AND WebKit with
+// v0.49.0 — <td-choice-group> in Chromium, Firefox AND WebKit with
 // real key presses. DOM nodes are compared as booleans (`a === b`): a failing chai assertion carrying DOM nodes hangs the
 // runner. WebKit on macOS moves Tab between text fields only (Safari default) — Option+Tab reaches radios (ADR 0023).
 const link = document.createElement('link');

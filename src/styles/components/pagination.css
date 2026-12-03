@@ -4,7 +4,7 @@
  * · :hover · :focus-visible.
  * Per-instance colours: host custom properties --td-pagination-active / --td-pagination-active-fg (from `active-color`;
  * the fg is chosen by WCAG contrast in JS).
- * v0.34.0 (plan QĐ 8, ADR 0014): the host is the size container `td-pagination` (needs its width from the parent).
+ * v0.34.0 (ADR 0014): the host is the size container `td-pagination` (needs its width from the parent).
  * Nothing can stick out on the left any more: every flex level may wrap as a last resort and shrink to 0
  * (justify-content: flex-end only pushes LEFT when an item is wider than its line — now impossible above ~50px).
  * Compact form below 480px of container width: info on its own row, pages reduced to first / current / last (JS marks
@@ -121,7 +121,7 @@
 		border-color: var(--td-control-border);
 	}
 
-	/* v0.36.0 (plan QĐ 17, measured: the semibold current page was up to 2.3 px wider): the same reservation as
+	/* v0.36.0 (measured: the semibold current page was up to 2.3 px wider): the same reservation as
 	   .td-tabs__label — a 0 px tall, hidden semibold copy of the number (data-page) sets the column width, so the page
 	   buttons keep their widths when the current page changes. */
 	.td-pagination__page {

@@ -1,5 +1,5 @@
 /**
- * v0.55.0 (CHANGELOG v0.55.0 QĐ 4, M0.1 / M1): accessible name and description of the
+ * v0.55.0 (CHANGELOG v0.55.0.1 / M1): accessible name and description of the
  * prefix / suffix of <td-input-field> and <td-number-input> in Chromium, Firefox and WebKit. Playwright has no
  * accessibility snapshot API, so:
  *

@@ -1,4 +1,4 @@
-// v0.28.0 (plan v0.28.0-multiselect M5) — PHP side of td_multiselect():
+// v0.28.0 — PHP side of td_multiselect():
 //   - NATIVE by default: `div.td-multiselect` + [label] + `select.td-multiselect__native` multiple (works without JS:
 //     every selected value is submitted under the caller name, verbatim — `roles[]`);
 //   - ELEMENT mode opt-in per call `element` + global Td::configure(..., ['ssr_elements' => true]):

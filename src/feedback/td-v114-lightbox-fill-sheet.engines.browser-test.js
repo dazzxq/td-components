@@ -1,4 +1,4 @@
-// v0.114.0 (CHANGELOG v0.114.0) — td-lightbox `fit: 'fill'`, `sheet: 'stack'`,
+// v0.114.0 — td-lightbox `fit: 'fill'`, `sheet: 'stack'`,
 // handle.setSheet(open) / handle.sheetOpen, item.width / item.height, in Chromium, Firefox AND WebKit.
 // Only real signals (image decoded, animations finished, rAF). Booleans in assertions (DOM nodes in a failing chai
 // assertion hang the runner). Pointer input is synthetic (this file runs in the shared engines group).

@@ -3,7 +3,7 @@ import { sendKeys, emulateMedia } from '@web/test-runner-commands';
 import { TdTabs } from './td-tabs.js';
 import { parseColor, contrast } from '../../test/tokens/color-parse.js';
 
-// v0.99.0 (CHANGELOG v0.99.0, tests 1-9) — per-tab `disabled` / `disabledReason` on td-tabs in
+// v0.99.0 (tests 1-9) — per-tab `disabled` / `disabledReason` on td-tabs in
 // Chromium, Firefox AND WebKit: aria-disabled markup, the `tab-blocked` event, keyboard (real keys), the select API, runtime toggle,
 // link mode (no href, re-match), colours in both themes, forced colours. The URL moves with history.replaceState in the SAME
 // document and is restored after every test. DOM nodes are compared as booleans/strings (a failing chai assertion carrying DOM nodes

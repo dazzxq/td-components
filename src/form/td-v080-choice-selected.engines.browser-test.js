@@ -1,7 +1,7 @@
 import { expect } from '@esm-bundle/chai';
 import { TdChoiceGroup } from './td-choice-group.js';
 
-// v0.80.0 (CHANGELOG v0.80.0) — selected option = accent tint + accent
+// v0.80.0 — selected option = accent tint + accent
 // ring + corner tick, all overridable by tokens. Computed styles in Chromium, Firefox and WebKit.
 const link = document.createElement('link');
 link.rel = 'stylesheet';

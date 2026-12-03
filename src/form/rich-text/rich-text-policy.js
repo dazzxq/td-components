@@ -1,11 +1,11 @@
 /**
- * v0.88.0 (plan v0.88.0-rich-text): the ONE allowlist behind <td-rich-text> — the client schema is built from it, and
+ * v0.88.0: the ONE allowlist behind <td-rich-text> — the client schema is built from it, and
  * rich-text-policy.json (generated from RICH_TEXT_POLICY, read by php/td-rich-text-policy.php) gives the server the same
  * rules. Pure: no DOM, runs under node.
  *
  * The server never trusts the client: it picks the features / allowHttp of ITS field and sanitizes again.
  *
- * v0.91.0 (plan v0.91.0-link-modal-gutter, B): `target` / `noreferrer` are chosen PER LINK. A link keeps `target`
+ * v0.91.0 (B): `target` / `noreferrer` are chosen PER LINK. A link keeps `target`
  * only when it is exactly `_blank`, and `noreferrer` only as a `rel` token; `rel="nofollow noopener"` is always there.
  */
 

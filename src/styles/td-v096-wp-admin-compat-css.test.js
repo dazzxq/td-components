@@ -1,4 +1,4 @@
-// v0.96.0 (plan v0.96.0-modal-wp §6.4, ADR 0042): lint of compat/td-wp-admin.css — unlayered on purpose, only
+// v0.96.0 (ADR 0042): lint of compat/td-wp-admin.css — unlayered on purpose, only
 // `.td-*` selectors (each compound is `:is(.td-…)` repeated three times → 0,3,0), only `revert-layer` values, no
 // !important (not even for the checkbox / radio padding leak), no @import / url( / @layer, every referenced class
 // exists in td.css, the package ships it. Rendering: src/styles/td-v096-wp-admin-compat.engines.browser-test.js.
@@ -92,7 +92,7 @@ test('compat file: every referenced class exists in td.css (no typo)', () => {
   assert.ok(tdCss.includes('td-dropdown:not(:defined) > select'), 'td.css still styles the SSR <select> this way');
 });
 
-test('compat file: covers the controls measured on wp-admin 7.1 (plan §6.2)', () => {
+test('compat file: covers the controls measured on wp-admin 7.1 (CHANGELOG v0.96.0)', () => {
   const measured = ['.td-field__control', '.td-dropdown__native', '.td-otp__input', '.td-chip-input__input',
     '.td-checkbox__input', '.td-switch__input', '.td-check-matrix__input', '.td-choice__input', '.td-btn'];
   for (const c of measured) assert.ok(ALL_CLASSES.includes(c), `${c} covered`);

@@ -1,4 +1,4 @@
-// v0.94.0 (plan v0.94.0-icons-picker §5.2–5.3, §9.1): the generated search metadata matches its source and covers
+// v0.94.0 (CHANGELOG v0.94.0.3, §9.1): the generated search metadata matches its source and covers
 // exactly the icons of icons.json.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';

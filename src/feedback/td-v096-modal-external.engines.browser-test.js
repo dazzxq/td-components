@@ -1,4 +1,4 @@
-// v0.96.0 (plan v0.96.0-modal-wp §4.5, ADR 0042) — a declared external overlay (wp.media-like UI appended to <body>)
+// v0.96.0 (ADR 0042) — a declared external overlay (wp.media-like UI appended to <body>)
 // opened over a blocking kit layer: not inert, Tab / Escape reach it, the td scrim does not close under it, focus comes
 // back when it goes away. Nothing declared → the 0.95.0 behaviour (inert, trap, Escape consumed). Chromium + Firefox +
 // WebKit; real keyboard (sendKeys) and mouse (sendMouse); waits on real signals.

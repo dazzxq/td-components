@@ -4,7 +4,7 @@ import { TdMediaField } from './td-media-field.js';
 import { TdMediaPicker } from '../feedback/td-media-picker.js';
 import { createMockAdapter } from '../../test/fixtures/media-adapter.js';
 
-// v0.68.0 (CHANGELOG v0.68.0) — the REAL consumer path of `autoSelectFirst` (ON by default):
+// v0.68.0 — the REAL consumer path of `autoSelectFirst` (ON by default):
 // an EMPTY <td-media-field> opens the real <td-media-picker> with the first asset already selected, "Chèn" enabled; a field that
 // already has a value keeps its own asset (selection.initialIds wins); `pickerOptions.autoSelectFirst = false` and
 // `TdMediaPicker.configureDefaults({ autoSelectFirst: false })` turn it off. td-media-field.engines.browser-test.js STUBS

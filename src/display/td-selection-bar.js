@@ -3,13 +3,13 @@ import { tdIcon } from '../icons/td-icon.js';
 import { TdMenu } from '../feedback/td-menu.js';
 // pure helper only — the group STORE is never reached from here (§4.1: always through the defined grid class)
 import { fitActions, fitSecondaries } from '../utils/media-selection-group.js';
-// v0.96.0 (plan v0.96.0-action-fold §4 / §5): the shared page-action fold policy (fold="count")
+// v0.96.0 (CHANGELOG v0.96.0 / §5): the shared page-action fold policy (fold="count")
 import { planActions, narrowState } from '../utils/action-fold.js';
-// side effect on purpose (plan v0.95.0-selection-bar §4.1): with plain ESM the grid is defined before / with the bar
+// side effect on purpose (CHANGELOG v0.95.0): with plain ESM the grid is defined before / with the bar
 import './td-media-grid.js';
 
 /**
- * `<td-selection-bar>` (v0.95.0, CHANGELOG v0.95.0 §5) — the action bar of a selection
+ * `<td-selection-bar>` (v0.95.0) — the action bar of a selection
  * made in one or more `td-media-grid` (a selection group: `group="lib"` ↔ `<td-media-grid selection-group="lib">`, or
  * `for="grid-a grid-b"`). Upgrades the site's markup in place (no innerHTML, no Shadow DOM, CSP-strict):
  *
@@ -37,7 +37,7 @@ import './td-media-grid.js';
  * @attr {string} label - Name of the panel (`role="group"`); default `TdSelectionBar.labels.region`.
  * @attr {boolean} disabled - Lock the bar.
  * @attr {string} fold - `width` (default; v0.95.0 behaviour: actions that do not fit go, from the end, into "…") |
- *   `count` (v0.96.0 shared policy, plan v0.96.0-action-fold §4 / §5.1: the first 2 secondaries + the primary last,
+ *   `count` (v0.96.0 shared policy, CHANGELOG v0.96.0 / §5.1: the first 2 secondaries + the primary last,
  *   after "…"; the rest and every `data-td-in-menu` action in "…"; bar < 480px → primary + "…" only; then step 2 folds
  *   the shown secondaries that do not fit — never the primary). Unknown → `width`.
  * @attr {string} surface - `solid` (default) | `glass` (v0.96.0, opt-in exception to ADR 0011 rule 2 — ADR 0044:
@@ -66,7 +66,7 @@ const IN_MENU = 'data-td-in-menu';
 const TONE = 'data-td-tone';
 const GLASS_CLASSES = ['td-glass-surface', 'td-glass-surface--strong', 'td-glass-surface--lg'];
 
-// --- --td-selection-bar-offset: ONE writer per page (the module of the defined class, plan §5.3) ---
+// --- --td-selection-bar-offset: ONE writer per page (the module of the defined class, CHANGELOG v0.96.0) ---
 
 /** @type {Set<HTMLElement>} connected bars */
 const liveBars = new Set();
@@ -179,7 +179,7 @@ export class TdSelectionBar extends TdBaseElement {
     this._warnedGroupFor = false;
     this._announceQueued = false;
     this._pendingAnnounce = '';
-    // v0.96.0 fold="count" (plan v0.96.0-action-fold §5.1)
+    // v0.96.0 fold="count" (CHANGELOG v0.96.0)
     /** @type {HTMLButtonElement|null} the primary that won the last count layout (kept across rebuilds, §4.2 rule 2) */
     this._winner = null;
     this._narrow = false;
@@ -873,7 +873,7 @@ export class TdSelectionBar extends TdBaseElement {
   }
 
   /**
-   * @private v0.96.0 fold="count" (plan v0.96.0-action-fold §5.1 + §4.5). Step 1 = planActions (narrow = the bar itself
+   * @private v0.96.0 fold="count" (CHANGELOG v0.96.0 + §4.5). Step 1 = planActions (narrow = the bar itself
    * < 480px, with hysteresis); the winning primary is moved after "…" and kept across rebuilds (`keep`). Step 2 =
    * fitSecondaries over the shown secondaries (frame = the tray, which flex-grows into the room left by × + count;
    * fixed = the other site children with their gaps + the primary). Widths are measured in one pass (cache) when dirty.

@@ -1,4 +1,4 @@
-// v0.121.0 (plan v0.121.0-portal-root QĐ1): resolvePortalRoot(host) — the connected `portalRoot` property wins (an
+// v0.121.0: resolvePortalRoot(host) — the connected `portalRoot` property wins (an
 // Element or a ShadowRoot); an invalid / disconnected one is ignored with ONE warning per host + value; then
 // `portal="local"` inside a ShadowRoot; else document.body. Plain stand-ins for Element / ShadowRoot / document.
 import { test, beforeEach, afterEach } from 'node:test';

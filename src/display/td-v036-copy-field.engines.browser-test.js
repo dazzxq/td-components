@@ -1,7 +1,7 @@
 import { expect } from '@esm-bundle/chai';
 import '../form/td-input-field.js';
 
-// v0.36.0 (plan QĐ 53) — td-copy `for` pointing at a kit field host (<td-input-field readonly>): the copied text is the
+// v0.36.0  — td-copy `for` pointing at a kit field host (<td-input-field readonly>): the copied text is the
 // host's value; a refused copy selects the text of the host's inner native control. Chromium + Firefox + WebKit.
 const link = document.createElement('link');
 link.rel = 'stylesheet';

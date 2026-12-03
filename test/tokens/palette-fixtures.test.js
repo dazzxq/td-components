@@ -1,4 +1,4 @@
-// v0.42.0 (plan R2 acceptance): the generated palette fixtures of the full-page gate are exactly the generator's output
+// v0.42.0 (acceptance): the generated palette fixtures of the full-page gate are exactly the generator's output
 // (regenerate: node -e "…toCss(generatePalette(seeds))" — see the seeds below).
 import { test } from 'node:test';
 import assert from 'node:assert/strict';

@@ -1,4 +1,4 @@
-// v0.96.0 (plan v0.96.0-modal-wp §5) — opt-in frosted surface: TdModal.show({ surface: 'glass' }), <td-drawer
+// v0.96.0 — opt-in frosted surface: TdModal.show({ surface: 'glass' }), <td-drawer
 // surface="glass"> / TdDrawer.open({ surface }). Default stays solid; any other value = solid; the glass.css fallbacks
 // (data-td-glass="off", forced colours, more contrast, no backdrop-filter) bring it back to solid. Chromium + Firefox +
 // WebKit; emulateMedia branches only where the engine supports them.

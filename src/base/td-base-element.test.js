@@ -467,7 +467,7 @@ describe('TdBaseElement hydrate lifecycle (v0.25.0)', () => {
   });
 });
 
-// --- v0.26.0 (ADR 0012, plan F0): early-property provenance (the focus deferral was removed in review round 3) ---
+// --- v0.26.0 (ADR 0012): early-property provenance (the focus deferral was removed in review round 3) ---
 describe('TdBaseElement F0 (v0.26.0): _earlyProps (no deferral since review round 3)', () => {
   it('_earlyProps records the names replayed from properties assigned before connect (empty Set otherwise)', () => {
     class El extends TdBaseElement {

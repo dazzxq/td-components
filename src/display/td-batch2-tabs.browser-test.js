@@ -401,7 +401,7 @@ describe('batch 2 — td-tabs contrast', () => {
 });
 
 describe('batch 2 — td-tabs golden contract (test/contracts/tabs.html)', () => {
-  // Expanded a11y shape (plan v0.8.0 step 7, review ISSUE-10). Mirrors the shared contract helper.
+  // Expanded a11y shape (CHANGELOG v0.8.0, review ISSUE-10). Mirrors the shared contract helper.
   const KEEP = ['type', 'role', 'aria-hidden', 'hidden', 'data-td-icon', 'data-icon', 'tabindex', 'aria-live',
     'aria-selected', 'aria-current', 'aria-disabled', 'aria-controls', 'aria-labelledby', 'aria-describedby',
     'aria-errormessage', 'aria-invalid', 'aria-required', 'aria-label', 'data-state', 'for', 'id'];

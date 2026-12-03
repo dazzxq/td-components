@@ -1,5 +1,5 @@
 /**
- * v0.54.0 (CHANGELOG v0.54.0 QĐ 3, 5, 10, M0 / M1; Codex plan-review r2 #13): the accessible name
+ * v0.54.0: the accessible name
  * and description of the helper text in Chromium, Firefox and WebKit. Playwright has no accessibility snapshot API, so:
  *
  *   Chromium  CDP Accessibility.getFullAXTree: name / description of the real controls — a hint is in the description,

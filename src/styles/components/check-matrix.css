@@ -1,5 +1,5 @@
 /*
- * td-check-matrix (src/form/td-check-matrix.js) — v0.47.0, plan v0.47.0-check-matrix QĐ 15–26, 31–32. Content-layer
+ * td-check-matrix (src/form/td-check-matrix.js) — v0.47.0. Content-layer
  * control: solid, never glass (minimal surfaces). `<table role="grid">` inside one scroll box (both axes, max-height
  * token, QĐ 20): sticky header rows + sticky bulk / label columns on OPAQUE fills, hairline at the sticky edges.
  * Each cell = a native checkbox covering the cell (opacity 0 → the touch target is the whole cell) + the shared tick

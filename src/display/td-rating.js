@@ -16,7 +16,7 @@ function el(tag, cls, attrs, text) {
 }
 
 /**
- * Read-only star rating — v0.50.0 (plan v0.50.0-rating-carousel R1–R13). Token-native: td.css (`components/rating.css`).
+ * Read-only star rating — v0.50.0 (CHANGELOG v0.50.0 R1–R13). Token-native: td.css (`components/rating.css`).
  * Light DOM, built with DOM APIs (every text is TEXT — no innerHTML).
  *
  * Markup (= PHP `td_rating()`, SSR contract `rating@1`, adopted IN PLACE when it is exactly what this element builds):
@@ -149,7 +149,7 @@ export class TdRating extends TdBaseElement {
     });
   }
 
-  // --- SSR (ADR 0012, contract rating@1, plan R12) ---
+  // --- SSR (ADR 0012, contract rating@1) ---
 
   /** Marker `rating@1` + children equal to what this element builds from its attributes (labels included) → adopt. */
   canHydrate() {

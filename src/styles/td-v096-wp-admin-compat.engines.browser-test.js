@@ -1,4 +1,4 @@
-// v0.96.0 (plan v0.96.0-modal-wp §6.5, ADR 0042) — compat/td-wp-admin.css. A SYNTHETIC unlayered sheet mimics the
+// v0.96.0 (ADR 0042) — compat/td-wp-admin.css. A SYNTHETIC unlayered sheet mimics the
 // wp-admin rules measured on WordPress 7.1 (written from the measured properties, not copied from WP's GPL files).
 // Three states per control: td only (baseline) → + wp (must leak: proves the fixture breaks something) → + wp +
 // compat (must equal the baseline). Also: checkbox / radio padding stays 0 (accepted !important leak), a site token

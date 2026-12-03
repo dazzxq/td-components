@@ -1,5 +1,5 @@
 /**
- * Pure core of <td-scan-input> (v0.38.0, plan v0.38.0-scan-input QĐ 3–11). Internal module (no package subpath).
+ * Pure core of <td-scan-input> (v0.38.0). Internal module (no package subpath).
  *
  * - `createBurst()` — rhythm of the characters typed since the last scan, measured on `beforeinput` time stamps
  *   (never on `keydown.key`: Android / DataWedge send keyCode 229 through the IME). Classifies the end of a scan as

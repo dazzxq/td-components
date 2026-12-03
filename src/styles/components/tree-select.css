@@ -1,5 +1,5 @@
 /*
- * td-tree-select (src/form/td-tree-select.js) — v0.29.0, plan v0.29.0-tree M9.
+ * td-tree-select (src/form/td-tree-select.js) — v0.29.0
  * Control box = the field look (solid, --td-field-* tokens like td-dropdown): input / trigger + clear button + arrow.
  * Popup = body-portaled small popup (minimal surfaces: .td-glass-surface--strong = 94 % + blur(12px) + thin border +
  * soft shadow), fade only; the tree inside is a <td-tree> (components/tree.css), its scroller capped by JS (CSSOM).

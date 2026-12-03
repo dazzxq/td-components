@@ -2,7 +2,7 @@ import { expect } from '@esm-bundle/chai';
 import { sendKeys, emulateMedia } from '@web/test-runner-commands';
 import './td-tabs.js';
 
-// v0.34.0 (CHANGELOG v0.34.0 QĐ 9, M2) — td-tabs overflow rule in Chromium, Firefox AND
+// v0.34.0 — td-tabs overflow rule in Chromium, Firefox AND
 // WebKit: equal slots while the widest tab (active style) fits, else a scrolling row; hysteresis 4px; labels never cut.
 // Only real signals (ResizeObserver → rAF → MutationObserver) — no fixed sleeps before geometry.
 // DOM nodes are compared as booleans: a failing chai assertion carrying DOM nodes hangs the runner.

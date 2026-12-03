@@ -1,7 +1,7 @@
 import { expect } from '@esm-bundle/chai';
 import { sendKeys, setViewport, emulateMedia } from '@web/test-runner-commands';
 
-// v0.27.0 (plan v0.27.0-dsuite-p0a §C) — <td-drawer> / TdDrawer.open in Chromium, Firefox AND WebKit (group `engines`).
+// v0.27.0 (CHANGELOG v0.27.0 §C) — <td-drawer> / TdDrawer.open in Chromium, Firefox AND WebKit (group `engines`).
 // DOM nodes are compared as booleans (`a === b`): a failing chai assertion carrying DOM nodes hangs the runner.
 const link = document.createElement('link');
 link.rel = 'stylesheet';
@@ -569,7 +569,7 @@ describe('td-drawer — layout', () => {
     host.show();
     expect(Math.round(openRoot().querySelector('.td-drawer__panel').getBoundingClientRect().width)).to.equal(333);
     await host.close();
-    // v0.36.0 (plan QĐ 66): below 720 — phones included — at most 100% − 3rem (a strip of the page stays visible)
+    // v0.36.0: below 720 — phones included — at most 100% − 3rem (a strip of the page stays visible)
     await setViewport({ width: 400, height: 700 });
     const h = TdDrawer.open({ label: 'm', size: 'xl', body: 'x' });
     await nextEvent(h.element, 'open');

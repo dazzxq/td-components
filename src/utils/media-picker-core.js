@@ -1,5 +1,5 @@
 /**
- * v0.32.0 (plan v0.32.0-media-picker M1) — the pure core of `<td-media-picker>`: the adapter contract (JSDoc typedefs,
+ * v0.32.0 — the pure core of `<td-media-picker>`: the adapter contract (JSDoc typedefs,
  * names / fields of the dsuite contract `17-codex-media-picker-r2.md` §2-3 — FINAL from v0.32), DTO normalisation,
  * error normalisation, capabilities, option resolution, list requests, latest-request-wins, selection, the initialIds
  * transaction, debounce, per-session caches and typed option tokens. No DOM, no globals.
@@ -7,12 +7,12 @@
  * ADR 0013: the kit owns the reusable interaction shell; the APP owns endpoints, envelopes, auth, permissions, DTO
  * mapping, upload security and storage. The adapter is an object of callbacks — never an endpoint string.
  *
- * v0.33.0 (plan v0.33.0-media-picker-dcms-parity M1) — additive only (decision 3): `uploadFromUrl`, the
+ * v0.33.0 — additive only (decision 3): `uploadFromUrl`, the
  * `uploadFromUrl` / `copyLink` capabilities, `pagination: 'cursor'|'pages'` + `MediaListRequest.page`, `upload.acceptLabel`,
  * page size 30; pure helpers for URL upload (`validateRemoteUrl`), delete / download results, filenames, default titles,
  * upload results and paging (`PageState`). v0.32 adapters keep working unchanged.
  *
- * v0.66.0 (plan v0.66.0-media-collections M1, K8) — additive only: optional `adapter.collections()` + the `collections`
+ * v0.66.0 — additive only: optional `adapter.collections()` + the `collections`
  * capability, `normalizeCollections`, `collectionId` in list requests / request keys of collection-enabled sessions,
  * `initialCollection` / `collections` options. Other sessions keep the v0.65 request / key shape exactly.
  *
@@ -361,7 +361,7 @@ function normalizeBadgeList(list, max) {
 }
 
 /**
- * v0.132.0 (plan v0.132.0-media-picker-hooks §1): `MediaAsset.extra` → a frozen flat copy, or null when `v` is not a
+ * v0.132.0: `MediaAsset.extra` → a frozen flat copy, or null when `v` is not a
  * plain object. Own keys only (walked lazily, at most 4 × 50 inspected), at most 50 kept; values string (capped) |
  * finite number | boolean, anything else and `__proto__` / `constructor` / `prototype` dropped silently.
  * @param {unknown} v @returns {Readonly<Record<string, string|number|boolean>>|null}
@@ -391,7 +391,7 @@ const isThenable = (v) => !!v && (typeof v === 'object' || typeof v === 'functio
   && typeof /** @type {any} */ (v).then === 'function';
 
 /**
- * v0.132.0 (plan §2 / §4): run the site's `badges(asset, { defaults, place })` hook. `defaults` = a fresh copy of the
+ * v0.132.0: run the site's `badges(asset, { defaults, place })` hook. `defaults` = a fresh copy of the
  * asset's badges. Returns the list to render and, when the hook's answer was refused, `error` (then `badges` = the
  * defaults): a throw, a non-array other than undefined, a thenable, more than 10 badges, a non-empty key used twice.
  * @param {Function|undefined} fn @param {MediaAsset} asset @param {'card'|'detail'} place
@@ -427,7 +427,7 @@ export function resolveBadgesHook(fn, asset, place) {
 }
 
 /**
- * v0.132.0 (plan §3 / §4): run the site's `detailFacts(asset, { defaults, formatSize, formatDate, now })` hook.
+ * v0.132.0: run the site's `detailFacts(asset, { defaults, formatSize, formatDate, now })` hook.
  * `defaults` (built by the picker: label without the colon, value a non-empty string) are copied before the call.
  * A row = `{ key: non-empty string, label: string, value: string | finite number }` (number → String; '' → skipped).
  * Refused (→ `error` + the defaults): a throw, a non-array other than undefined, a thenable, a row of another shape,
@@ -793,7 +793,7 @@ let warnedCropInitial = false;
 let warnedCropOutput = false;
 
 /**
- * v0.110.0 (plan v0.110.0-media-picker-load-more QĐ1): the `loadMore` option → `null` (off: each page replaces the grid)
+ * v0.110.0: the `loadMore` option → `null` (off: each page replaces the grid)
  * or `{ trigger, maxItems }`. `false` / `undefined` / `null` → null; `true` → `{ trigger: 'auto', maxItems: 600 }`; an
  * object → its `trigger` ('auto' default | 'button') + `maxItems` (an integer 60-2000, anything else → 600). Any other
  * value (a string, a number, an unknown `trigger`) → ONE warning per module + null.
@@ -817,7 +817,7 @@ export function normalizeLoadMore(v, warn = console.warn) {
 }
 
 /**
- * v0.118.0 (plan v0.118.0-media-picker-card-meta QĐ1): the `cardMeta` option → `'absolute'` (today's text) | `'relative'` |
+ * v0.118.0: the `cardMeta` option → `'absolute'` (today's text) | `'relative'` |
  * the app's function. Absent / null / 'absolute' → 'absolute'; any other value → ONE warning per module + 'absolute'.
  * @param {unknown} v @param {(...a: unknown[]) => void} [warn]
  * @returns {'absolute'|'relative'|((asset: unknown, ctx: unknown) => unknown)}
@@ -1805,7 +1805,7 @@ export function formatLabel(labels, messages, key, params = {}) {
 }
 
 // ---------------------------------------------------------------------------------------------------------------------
-// v0.33.0 (plan v0.33.0-media-picker-dcms-parity, M1)
+// v0.33.0
 
 /** Longest remote URL accepted by the URL upload tab (decision 22, invariant 31d). */
 export const REMOTE_URL_MAX = 2048;

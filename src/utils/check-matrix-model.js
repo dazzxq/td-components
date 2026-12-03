@@ -1,5 +1,5 @@
 /**
- * Pure model of <td-check-matrix> (v0.47.0, CHANGELOG v0.47.0 QĐ 2–14). Internal (no
+ * Pure model of <td-check-matrix> (v0.47.0). Internal (no
  * package subpath); php/td.php `td__check_matrix_data()` applies the same rules (parity table MATRIX_CASES).
  *
  * - `validateMatrix({ columns, rows, cells, value })` — the ONE validation path (QĐ 6). A structural error fails CLOSED
@@ -275,7 +275,7 @@ function build({ columns, rows, cells, value }, mode) {
 }
 
 /**
- * v0.95.0 override `value` (plan §5): `{ col: { row: 'inherit'|'grant'|'deny' } }`; a missing column / row = inherit.
+ * v0.95.0 override `value`: `{ col: { row: 'inherit'|'grant'|'deny' } }`; a missing column / row = inherit.
  * Exact strings only (no trim, no case folding). An empty array counts as an empty map (PHP cannot tell `[]` from `{}`);
  * any other array (the check-mode `{ col: [row…] }` shape) → value-shape.
  * @returns {Uint8Array} state codes
@@ -593,7 +593,7 @@ export class MatrixState {
 }
 
 /**
- * v0.95.0 FormData of the override mode (plan §6): `name[col]=''` for every column (first, column order),
+ * v0.95.0 FormData of the override mode: `name[col]=''` for every column (first, column order),
  * `name[col][row]=inherit|grant|deny` for EVERY applicable cell incl. locked ones (row-major display order), `name[_v]=2`
  * last. null (= no entry at all) when `name` is empty or ends with `[]`.
  * @param {string} name
@@ -632,7 +632,7 @@ function setCells(m, kind, a, b) {
 }
 
 /**
- * v0.95.0 live states of the override mode (plan §7) + incremental counters (O(1) per cell, like MatrixState). Every set
+ * v0.95.0 live states of the override mode  + incremental counters (O(1) per cell, like MatrixState). Every set
  * keeps `total` (applicable cells), `n[0..2]` (cells per state, locked included), `free` (applicable + not locked) and
  * `f[0..2]` (free cells per state). A change list is `[[index, from, to], …]` (state codes).
  */
@@ -778,7 +778,7 @@ export class OverrideState {
   }
 
   /**
-   * Bulk click (plan §7, owner Q5): the free cells of the set all in one state → all to the next one (`dir` -1: the
+   * Bulk click (Q5): the free cells of the set all in one state → all to the next one (`dir` -1: the
    * previous one); mixed → all to inherit. Locked / n/a cells never change (so the cycle never sticks).
    */
   cycleSet(kind, a, b, dir = 1) {
@@ -937,7 +937,7 @@ export const MATRIX_CASES = Object.freeze([
 ].map((c) => Object.freeze(c)));
 
 /**
- * v0.95.0 parity table of the override mode (plan §13.1): validateMatrix(data, 'override') in JS and
+ * v0.95.0 parity table of the override mode: validateMatrix(data, 'override') in JS and
  * td__check_matrix_data(…, 'override') in PHP give the same `reason`; the ok cases also the same canonical data and
  * FormData entries for name `p` (`entries` when listed). `json: false` = not expressible in JSON (JS only).
  */

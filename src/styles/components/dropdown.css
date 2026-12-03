@@ -1,5 +1,5 @@
 /*
- * td-dropdown (src/form/td-dropdown.js) — plan v0.9.0-batch3 step 4 (D17–D19), inventory §7.4, 135 kit §10.5.
+ * td-dropdown (src/form/td-dropdown.js) — CHANGELOG v0.9.0 (D17–D19), inventory §7.4, 135 kit §10.5.
  * Trigger = field look (content layer, solid): reuses the --td-field-* tokens from field.css.
  * Menu = body-portaled small popup (v0.20.0 minimal surfaces: .td-glass-surface--strong = 94 % + blur(12px) + thin
  * border + soft shadow), pad --td-glass-pad, radius --td-glass-radius, options concentric (--td-glass-radius-inner)
@@ -405,7 +405,7 @@
 	}
 
 	/*
-	 * v0.84.0 rich rows (plan v0.84.0-dropdown-rich): [icon tile] [label / description · status] [meta] [✓]. Only rows with
+	 * v0.84.0 rich rows (CHANGELOG v0.84.0): [icon tile] [label / description · status] [meta] [✓]. Only rows with
 	 * an icon / description / status / meta carry --rich and these parts — a plain row is the 0.83.0 row, untouched. Tile
 	 * and dot colours are the td-badge tinted pairs of the tone, read through PRIVATE props (the tabs.css count pattern:
 	 * no new colour token, a site recolours with --td-badge-{tone}-bg / -fg / -border, already contrast-gated); the

@@ -1,6 +1,6 @@
 import { expect } from '@esm-bundle/chai';
 
-// v0.127.0 (plan v0.127.0-chip-input-empty-action) — td-chip-input create-empty-label: a pinned action row on an empty
+// v0.127.0 — td-chip-input create-empty-label: a pinned action row on an empty
 // query (show-on-focus) emitting `create` { query: '' }. Chromium, Firefox AND WebKit.
 const link = document.createElement('link');
 link.rel = 'stylesheet';

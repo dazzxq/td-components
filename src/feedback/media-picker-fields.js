@@ -1,5 +1,5 @@
 /**
- * v0.32.0 (CHANGELOG v0.32.0, decisions 18, 21, 22) — INTERNAL module of
+ * v0.32.0 — INTERNAL module of
  * <td-media-picker> (not exported from index.js): descriptor → control factory, facet controls and the metadata /
  * upload-fields form model.
  *
@@ -517,7 +517,7 @@ export function createFieldControl(descriptor, { idPrefix, signal, warn = consol
  */
 
 /**
- * Facet → control, v0.33 compact toolbar (plan v0.33.0 decision 8 — no visible label; the descriptor label becomes
+ * Facet → control, v0.33 compact toolbar (CHANGELOG v0.33.0 — no visible label; the descriptor label becomes
  * `aria-label` / placeholder): `single` → td-dropdown `searchable="false" allow-clear="false"` whose FIRST option is
  * "Tất cả" (value '' → no filter); `multiple` → td-chip-input selection-only; `toggle` → td-toggle size="sm" with the
  * label inline (on = `options[0].value ?? true`, off = undefined). `count` → "Album A (12)".

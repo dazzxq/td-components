@@ -1,5 +1,5 @@
 /**
- * Number rules of <td-number-input> (v0.30.0, CHANGELOG v0.30.0 M1) — pure, no DOM;
+ * Number rules of <td-number-input> (v0.30.0) — pure, no DOM;
  * `node --test` covers every rule. The component is only a DOM layer on top of it.
  *
  * Values are CANONICAL decimal strings: `-?(0|[1-9][0-9]*)(\.[0-9]+)?` — `.` as the decimal point, no grouping, no
@@ -100,7 +100,7 @@ function groupInt(int, group) {
  * 3. Cut the fraction past `decimals` and the digits past MAX_DIGITS.
  * 4. display = formatted (a trailing decimal kept while typing: `12,`); caret right after the k-th meaningful
  *    character. value: canonical (`12,` → `12`); only `-` and / or the decimal → `''` + bad.
- * v0.59.0 `signed` (plan v0.59.0-dsuite-small QĐ C3, Codex plan r1 #1): ONE leading `+` (no token before it) is an
+ * v0.59.0 `signed` (CHANGELOG v0.59.0): ONE leading `+` (no token before it) is an
  * editing-only sign token; every other `+` (not leading, a second one, after `-`, or any `+` without `signed`) is dropped
  * at step 1 like any foreign character. A lone `+` (and / or the decimal) stays shown: `+`, value `''`, bad — like a
  * lone `-`. With digits: a value > 0 shows a `+` (a synthetic one when the input had none, counted before the caret

@@ -2,7 +2,7 @@ import { expect } from '@esm-bundle/chai';
 import { sendKeys } from '@web/test-runner-commands';
 import { TdNumberInput } from './td-number-input.js';
 
-// v0.30.0 (CHANGELOG v0.30.0 M2) — <td-number-input> in Chromium, Firefox AND WebKit
+// v0.30.0 — <td-number-input> in Chromium, Firefox AND WebKit
 // with real key presses. DOM nodes are compared as booleans (`a === b`): a failing chai assertion carrying DOM nodes
 // hangs the runner.
 const link = document.createElement('link');
@@ -512,7 +512,7 @@ describe('td-number-input — precision (decimals)', () => {
     expect(el.value).to.equal('12.5');
     el.setValue(1e21);
     expect(el.value).to.equal('');
-    el.setValue(2 ** 60); // String(n) has no exponent → accepted as written (plan M1: String(n), not the exact 2^60)
+    el.setValue(2 ** 60); // String(n) has no exponent → accepted as written (CHANGELOG v0.5.0: String(n), not the exact 2^60)
     expect(el.value).to.equal(String(2 ** 60));
     el.setValue(Number.NaN);
     expect(el.value).to.equal('');

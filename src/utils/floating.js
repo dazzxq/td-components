@@ -1,12 +1,12 @@
 /**
- * Floating panel placement shared by td-dropdown (menu) and td-tooltip (plan v0.9.0 step 0). Panels are portaled
+ * Floating panel placement shared by td-dropdown (menu) and td-tooltip (CHANGELOG v0.9.0). Panels are portaled
  * to `<body>` with `position: fixed`; geometry is written through CSSOM (CSP-safe), never `style=""` markup.
  */
 
 const EDGE = 8;
 
 /**
- * The visible part of the layout viewport (v0.34.0, plan QĐ 7): `visualViewport` when available — the on-screen
+ * The visible part of the layout viewport (v0.34.0): `visualViewport` when available — the on-screen
  * keyboard (and pinch zoom) shrink it, so a popup placed in it is never hidden under the keyboard. Coordinates are
  * layout-viewport (getBoundingClientRect / position: fixed) coordinates.
  * @param {{ innerWidth: number, innerHeight: number, visualViewport?: { offsetTop: number, offsetLeft: number,
@@ -239,7 +239,7 @@ export function placeFloating(trigger, panel, opts = {}) {
 const rectOf = (r) => (r && typeof r.getBoundingClientRect === 'function' ? r.getBoundingClientRect() : r);
 
 /**
- * v0.118.0 (plan v0.118.0-menu-submenu QĐ 3, ADR 0046): place a submenu `panel` BESIDE its parent row `ref`:
+ * v0.118.0 (ADR 0046): place a submenu `panel` BESIDE its parent row `ref`:
  * - horizontally against `opts.edge` (the root menu's rect, else `ref`), abutting it (0 gap): the inline-end side
  *   (right in LTR, left with `dir: 'rtl'`) when it fits in the viewport box ± margin, else the inline-start side when
  *   it fits, else the side with more room, clamped into the box (it may then overlap the root);

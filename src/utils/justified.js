@@ -1,6 +1,6 @@
 /**
  * Justified rows (v0.33.0) — pure math, no DOM. Port of dwp `PhotosSurface::pack_rows()` + `rows_markup()`
- * (plan v0.33.0 decision 33). Used by `td-media-grid layout="justified"`; node-tested in justified.test.js.
+ * (CHANGELOG v0.33.0). Used by `td-media-grid layout="justified"`; node-tested in justified.test.js.
  *
  * Model: every item has an aspect ratio `ar` (w / h, clamped to [0.2, 5]). Items are packed in order into rows whose
  * ratio sum Σ stays as close as possible to the target Σ (row height = (W − gaps) / Σ). Each cell gets
@@ -14,7 +14,7 @@
  *     row width = Σ/Σ_prev × (W − (n_prev − 1)·gap) + (n − 1)·gap ≤ W;
  *   - otherwise (first / only row, Σ > Σ_prev, or n > n_prev) → denom = target, as dwp rows_markup() does: row width =
  *     ΣP% × W ≤ W (P rounded DOWN), and the height may differ from the previous row's (lower when Σ > Σ_prev).
- * Contract (plan decision 33): equal height to the previous row only when it fits; never overflow; never repack.
+ * Contract (CHANGELOG v0.2.0): equal height to the previous row only when it fits; never overflow; never repack.
  * Full rows: P rounded to 3 decimals, the remainder goes to the last cell (ΣP = 100.000 by addition) and the last cell
  * takes 0.5px MORE off (never less), so the row never exceeds the container and flex-wrap never breaks it early.
  */

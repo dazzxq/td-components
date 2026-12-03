@@ -1,5 +1,5 @@
 /*
- * td-carousel (src/display/td-carousel.js) — v0.50.0, plan v0.50.0-rating-carousel C1–C21, ADR 0024.
+ * td-carousel (src/display/td-carousel.js) — v0.50.0 C1–C21, ADR 0024.
  * A native horizontal scroller with CSS scroll-snap; no autoplay, no loop, no drag, no custom gesture. The strip has no
  * surface of its own (minimal surfaces, ADR 0011): the slides are the site's cards. Buttons = solid secondary discs
  * (one lift shadow); page dots = buttons (current one = a longer pill, not only a colour).

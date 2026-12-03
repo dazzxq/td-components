@@ -1,7 +1,7 @@
 import { expect } from '@esm-bundle/chai';
 import { sendKeys, setViewport } from '@web/test-runner-commands';
 
-// v0.33.0 (CHANGELOG v0.33.0, "Test > Engines > td-media-picker") — the
+// v0.33.0 ("Test > Engines > td-media-picker") — the
 // full-viewport shell, the toolbar and the shell geometry in Chromium, Firefox AND WebKit. Waits on real signals
 // (data-state, finished animations, polled conditions) — never a fixed sleep before a geometry assertion.
 const link = document.createElement('link');
@@ -327,7 +327,7 @@ describe('v0.33 td-media-picker — toolbar (decisions 7-10)', () => {
   });
 });
 
-describe('v0.33 td-media-picker — shell geometry (plan "Hình học")', () => {
+describe('v0.33 td-media-picker — shell geometry', () => {
   const colCount = (el) => getComputedStyle(el).gridTemplateColumns.split(' ').filter(Boolean).length;
   for (const [w, h, min] of [[1440, 900, 220], [1024, 768, 200], [390, 844, 150]]) {
     it(`${w}px: grid column minimum ${min}px, gap 16px; detail ${w >= 720 ? '400px' : 'off-canvas'}`, async () => {

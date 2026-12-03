@@ -1,4 +1,4 @@
-// PHP SSR adapter php/td.php (plan v0.17.0 E5): snapshots, escaping (XSS payloads), whitelists, import map, icons,
+// PHP SSR adapter php/td.php (CHANGELOG v0.17.0 E5): snapshots, escaping (XSS payloads), whitelists, import map, icons,
 // fixture freshness. Runs the php CLI; skipped WITH A WARNING when php >= 8.0 is missing.
 //   node --test test/php/            (TD_UPDATE_SNAPSHOTS=1 rewrites test/php/snapshots.json)
 import { test, describe } from 'node:test';
@@ -349,7 +349,7 @@ describe('php/td.php', opts, () => {
     assert.deepEqual(json.aliases, {
       x: 'close', 'chevron-left': 'prev', 'chevron-right': 'next', 'chevron-up': 'up', 'chevron-down': 'down',
       ellipsis: 'more', 'external-link': 'external', expand: 'fullscreen', pen: 'pencil',
-      // v0.56.0 (plan A1)
+      // v0.56.0
       'archive-restore': 'restore', 'folder-tree': 'category', tag: 'brand', trademark: 'brand', package: 'product',
       banknote: 'price', // v0.59.0
       command: 'key-command', option: 'key-option', 'arrow-big-up': 'key-shift', // v0.101.0 (dcms2)

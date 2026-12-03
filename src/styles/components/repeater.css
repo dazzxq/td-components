@@ -25,7 +25,7 @@
 	td-repeater {
 		display: block;
 		min-inline-size: 0; /* shrink in grid / flex tracks (ADR 0014 §5, v0.34.0) */
-		container: td-repeater / inline-size; /* v0.34.0 (plan QĐ 12): needs its width from the parent */
+		container: td-repeater / inline-size; /* v0.34.0: needs its width from the parent */
 	}
 
 	/* same look as a field label (.td-field__label); explicit metrics: a host reset never changes them */
@@ -151,12 +151,12 @@
 	}
 
 	/*
-	 * v0.34.0 (plan QĐ 12): below 480px of repeater width the tool cluster (drag / ↑ / ↓ / ×) is its own row, aligned to
+	 * v0.34.0: below 480px of repeater width the tool cluster (drag / ↑ / ↓ / ×) is its own row, aligned to
 	 * the end, under the fields — in the default flex row (full-width flex item) and in an app grid row (spans every
 	 * track → auto-placed on a new grid row). An app rule placing the cluster explicitly (unlayered) still wins.
 	 */
 	@container td-repeater (width < 480px) {
-		/* v0.36.0 (plan QĐ 63, mobile UX audit: 180 px per row at 360): in a flex row the cluster SHARES the last line
+		/* v0.36.0 (mobile UX audit: 180 px per row at 360): in a flex row the cluster SHARES the last line
 		   with the short field before it (e.g. quantity) when it fits, aligned to the end — a line of its own only when
 		   it does not; in an app grid row it still spans every track */
 		.td-repeater__actions {

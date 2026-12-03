@@ -1,5 +1,5 @@
 /**
- * Theme selector table (v0.42.0, plan "Bảng selector" + ADR 0020) — the ONE source for the kit's own token blocks
+ * Theme selector table (v0.42.0,  + ADR 0020) — the ONE source for the kit's own token blocks
  * (scripts/css-theme.mjs checks / generates them) and the palette serializer (serialize.js). Locked by tests.
  *
  * Two specificity tiers, so the cascade never depends on file order between "base" and "variant" blocks:

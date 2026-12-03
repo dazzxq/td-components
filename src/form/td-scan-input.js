@@ -37,7 +37,7 @@ const make = (tag, cls, attrs = {}) => {
 };
 
 /**
- * <td-scan-input> — a field for KEYBOARD-WEDGE barcode scanners (v0.38.0, plan v0.38.0-scan-input). Token-native: needs
+ * <td-scan-input> — a field for KEYBOARD-WEDGE barcode scanners (v0.38.0). Token-native: needs
  * td.css (src/styles/components/scan-input.css). Form-associated (TdFormElement).
  *
  * - One real `<input type="text">` (autocomplete / autocapitalize / autocorrect off, spellcheck false, enterkeyhint

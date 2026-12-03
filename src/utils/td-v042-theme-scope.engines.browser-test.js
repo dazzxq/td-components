@@ -1,4 +1,4 @@
-// v0.42.0 R2-7 (plan N5 / N6, QĐ15–QĐ16, ADR 0020) — every engine:
+// v0.42.0 R2-7 (–QĐ16, ADR 0020) — every engine:
 //   scopes: a dark section in a light page (and light in dark, nested) re-resolves the semantic AND component tokens,
 //   color-scheme per scope; geometry overrides on :root still reach inside; colour overrides on :root do not (opt-in
 //   change); a generated light file loaded after td.css never repaints a dark scope; a generated named theme applies.

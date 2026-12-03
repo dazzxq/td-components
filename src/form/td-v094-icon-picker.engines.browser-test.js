@@ -1,4 +1,4 @@
-// v0.94.0 (CHANGELOG v0.94.0 §9.2) — <td-icon-picker> in Chromium, Firefox AND WebKit:
+// v0.94.0 — <td-icon-picker> in Chromium, Firefox AND WebKit:
 // 1 form value, 2 open / close, 3 grid keyboard, 4 pick / clear events, 5 search, 6 lazy metadata load, 7 site icons +
 // registerIconSearchData, 8 suggestions, 9 XSS, 10 scale (600 site icons, node identity), 11 touch, 12 theme bridge.
 // Booleans / strings in assertions (DOM nodes hang the runner).

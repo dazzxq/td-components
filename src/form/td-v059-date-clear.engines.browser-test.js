@@ -3,7 +3,7 @@ import { sendKeys } from '@web/test-runner-commands';
 import { TdModal } from '../feedback/td-modal.js';
 import { TdDatetimePicker } from './td-datetime-picker.js';
 
-// v0.59.0 (plan v0.59.0-dsuite-small §E, QĐ E1) — <td-datetime-picker clearable>: a clear button (a SIBLING of the
+// v0.59.0 (CHANGELOG v0.59.0 §E, QĐ E1) — <td-datetime-picker clearable>: a clear button (a SIBLING of the
 // trigger) shown while there is a value and the field is neither required nor disabled; mouse / touch / Enter / Space
 // clear the value: no FormData entry (an empty picker submits nothing — unchanged), ONE `change` { value: '', dbValue: '' },
 // no `input`, the focus on the trigger, no dialog. WebKit does not Tab to buttons by default (macOS "keyboard navigation"

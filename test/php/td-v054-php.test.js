@@ -1,4 +1,4 @@
-// v0.54.0 (CHANGELOG v0.54.0 QĐ 3, 10–12, Codex plan-review r2 #13) — PHP side:
+// v0.54.0 — PHP side:
 //   - `helper_text` on every td_* form helper: host `helper-text`, the note (`div.td-field__note#{host}-note`; media keep
 //     their `-help` span), the control's aria-describedby — the note hidden + out of the description while an error shows;
 //   - WITHOUT helper_text (and on_text / off_text) the markup is byte-identical to v0.53.1 (test/ssr/hint.baseline.json,

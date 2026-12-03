@@ -76,7 +76,7 @@ const SKIP_TEXT_METRICS = process.platform !== BASELINE_PLATFORM;
 const MIME = { '.js': 'text/javascript', '.mjs': 'text/javascript', '.css': 'text/css', '.html': 'text/html', '.json': 'application/json', '.svg': 'image/svg+xml' };
 
 /**
- * v0.64.0 (ADR 0034, plan M3): TD_DIST=1 serves the committed minified dist/ bytes for td.css and every shipped kit module
+ * v0.64.0 (ADR 0034): TD_DIST=1 serves the committed minified dist/ bytes for td.css and every shipped kit module
  * (index.js, src/**\/*.js without tests / stories) — compared against the SAME source baselines. DIST_SERVED counts them
  * (the run fails when nothing came from dist/).
  */

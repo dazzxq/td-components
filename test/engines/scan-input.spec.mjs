@@ -1,5 +1,5 @@
 /**
- * <td-scan-input> with REAL input in Chromium, Firefox and WebKit (v0.38.0, plan v0.38.0-scan-input M2, review R1-5).
+ * <td-scan-input> with REAL input in Chromium, Firefox and WebKit (v0.38.0, review R1-5).
  * The web-test-runner engines test (src/form/td-v038-scan-input.engines.browser-test.js) covers the behaviour; this
  * spec covers what only Playwright's page API can produce:
  *

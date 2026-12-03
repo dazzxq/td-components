@@ -1,5 +1,5 @@
 /**
- * Scoped custom element registry of the embed (ADR 0045 Q5, plan v0.116.0 QĐ2). Built from the PAGE realm
+ * Scoped custom element registry of the embed (ADR 0045 Q5, CHANGELOG v0.116.0). Built from the PAGE realm
  * (`host.ownerDocument.defaultView.CustomElementRegistry`), never from this module's own global, lazily on the first
  * mount, once per (module instance, Document). The page's global registry is never touched: a page that defines its
  * own `td-button`, a re-injected userscript (a new module instance → a new registry) or two kit versions side by side

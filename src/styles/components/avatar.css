@@ -1,5 +1,5 @@
 /*
- * .td-avatar — CSS-only round avatar (v0.105.0, plan v0.105.0-avatar; PHP td_avatar(), JS tdAvatar()). No JS element.
+ * .td-avatar — CSS-only round avatar (v0.105.0; PHP td_avatar(), JS tdAvatar()). No JS element.
  *   <img class="td-avatar td-avatar--sm" src="…" alt="" width="32" height="32">
  *   <span class="td-avatar td-avatar--empty" aria-hidden="true">A</span>   (initial, or a .td-icon)
  * Default look = the 135 site's own .td-avatar: 40 px circle, cover-cropped, double box-shadow ring (a gap in the

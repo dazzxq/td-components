@@ -1,5 +1,5 @@
 /**
- * Separators of <td-number-input locale> (v0.55.0, CHANGELOG v0.55.0 QĐ 11, ADR 0028) —
+ * Separators of <td-number-input locale> (v0.55.0, ADR 0028) —
  * pure, no DOM; node tests: src/utils/number-locale.test.js (cases shared with php/td.php: test/ssr/number-locale.cases.json).
  *
  * `locale` only derives the GROUP and DECIMAL separators. The value is still formatted by number-format.js (BigInt,
@@ -8,7 +8,7 @@
  *
  * 1. The fixed table NUMBER_LOCALES (lower-case BCP 47 tag → [group, decimal]; the SAME table as Td::NUMBER_LOCALES in
  *    php/td.php, so server-rendered markup never depends on the browser's ICU). Looked up on the WHOLE tag, case-insensitive:
- *    a regional tag is listed explicitly or it is not in the table (de-AT is not de — Codex plan r1 #1).
+ *    a regional tag is listed explicitly or it is not in the table (de-AT is not de).
  * 2. JS only, a tag outside the table: derived from `Intl.NumberFormat(tag).formatToParts(1234567.5)` (NBSP / NNBSP → ' '),
  *    accepted when the group is one of GROUPS, the decimal ',' or '.', they differ, and Intl did not fall back to another
  *    language; else null (the caller warns once and keeps the default).
@@ -79,7 +79,7 @@ export function localeSeparators(locale) {
 const decimalFor = (g) => (g === ',' ? '.' : ',');
 
 /**
- * Resolve the separators (pairwise — Codex plan r1 #2). `pair` = the locale pair (null = no locale: the v0.54 rules,
+ * Resolve the separators (pairwise). `pair` = the locale pair (null = no locale: the v0.54 rules,
  * unchanged). `group` / `decimal` = the explicit host values (null = absent). `invalid` lists what the caller warns about:
  * 'group' / 'decimal' (an explicit value that is not allowed — ignored) and 'clash' (both explicit and equal).
  *   no locale: group = explicit ?? '.'; decimal = explicit when allowed and ≠ group, else decimalFor(group)

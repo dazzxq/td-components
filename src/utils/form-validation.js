@@ -3,7 +3,7 @@
  * Token-native: the only styles it needs are `.td-field-error` (field.css) and `.td-form-summary`
  * (form-validation.css) in td.css. CSP-strict: no inline styles, no `<style>`, every message/label is TEXT.
  *
- * Rules (plan v0.12.0 D15–D20):
+ * Rules (CHANGELOG v0.12.0 D15–D20):
  * - **Native constraint attributes are the rules** (`required`, `min`/`max`, `minlength`/`maxlength`, `pattern`,
  *   `type`, td `max-length`/`min`/`max`…). `validate()` only READS `validity`. Optional JS `rules`
  *   (`{ [name]: (value, control, root) => message | '' }`) are pushed into the same API with
@@ -708,5 +708,5 @@ export class TdFormValidation {
   }
 }
 
-// v0.44.0: unsaved-changes tracking lives in its own file, exported from this subpath (plan QĐ 18)
+// v0.44.0: unsaved-changes tracking lives in its own file, exported from this subpath
 export { trackFormDirty } from './form-dirty.js';

@@ -1,7 +1,7 @@
 import { expect } from '@esm-bundle/chai';
 import { setViewport } from '@web/test-runner-commands';
 
-// v0.112.0 (plan v0.112.0-media-field-gallery-thumb-loader) — td-media-field / td-media-gallery previews through the
+// v0.112.0 — td-media-field / td-media-gallery previews through the
 // thumbnail loader by ADOPTION (render() / PHP markup unchanged: `src` + `loading="lazy"`): loaded cells, a failing URL
 // never keeps a src, far tiles wait for the viewport, hidden ones (no layout box) never load, crop preview from the
 // natural size, `thumbLoader` false / toggle / pre-definition, teardown restores render()'s markup (same node on

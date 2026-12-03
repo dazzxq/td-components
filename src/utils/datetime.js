@@ -376,7 +376,7 @@ export class TdDateTime {
 }
 
 // ─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
-// Pure date-time PARTS helpers (plan v0.10.0-batch4 D6) — used by td-datetime-picker. No Date-string parsing (engine-
+// Pure date-time PARTS helpers (CHANGELOG v0.10.0 D6) — used by td-datetime-picker. No Date-string parsing (engine-
 // dependent), no time zone: a "parts" object is a local wall-clock value `{ day, month, year, hour, minute }`.
 // Parsers are SYNTACTIC (strict regexes, numbers only); range/calendar checks live in `invalidReason`/`isValidParts`.
 // ─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
@@ -520,7 +520,7 @@ export function parseBound(str, kind) {
 }
 
 // ─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
-// Picker MODES (plan v0.18.0 F3): datetime (default) | date | month | year. A mode's value only carries its own
+// Picker MODES (CHANGELOG v0.18.0 F3): datetime (default) | date | month | year. A mode's value only carries its own
 // components; the parts object stays complete — components outside the mode hold fixed defaults (month 1, day 1,
 // 00:00) so validation / comparison work unchanged. `datetime` delegates to the functions above (v0.17.0 output).
 // ─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
@@ -616,7 +616,7 @@ export function parseModeDb(str, mode) {
   return y ? mkParts(y[1], 1, 1, 0, 0) : null;
 }
 
-// v0.63.0 (plan v0.63.0-typed-dates § C): what a user TYPES into an `editable` picker / range. Lenient on separators, strict
+// v0.63.0 (CHANGELOG v0.63.0 § C): what a user TYPES into an `editable` picker / range. Lenient on separators, strict
 // on the year (always 4 digits: "15/3/94" is refused, never guessed). No mask while typing — this runs when the text is
 // committed (Enter / blur / before the calendar opens).
 const T_SEP = String.raw`(?:\s*[\/.\-]\s*|\s+)`;
@@ -645,7 +645,7 @@ function typedDatePrefix(s) {
 }
 
 /**
- * Read a TYPED value of `mode` (plan v0.63.0 § C). Trims and collapses white space; day separators `/ . -` or a space.
+ * Read a TYPED value of `mode` (CHANGELOG v0.63.0 § C). Trims and collapses white space; day separators `/ . -` or a space.
  *   date      `d{1,2} SEP d{1,2} SEP yyyy` · 8 digits `ddmmyyyy` · ISO `yyyy-mm-dd`
  *   datetime  the date as above + (a space / ` - `) + `h{1,2}[:h.]mm` or `hhmm` · 12 digits `ddmmyyyyhhmm` · ISO `yyyy-mm-ddThh:mm`
  *   month     `m{1,2} SEP yyyy` · 6 digits `mmyyyy` · ISO `yyyy-mm`
@@ -708,7 +708,7 @@ const MASK = {
 };
 
 /**
- * The masked text for the digits of `str` (plan v0.63.1): `11122026` → `11/12/2026`, `111` → `11/1`, `11` → `11`,
+ * The masked text for the digits of `str` (CHANGELOG v0.63.1): `11122026` → `11/12/2026`, `111` → `11/1`, `11` → `11`,
  * `111220260930` (datetime) → `11/12/2026 - 09:30`. Every non-digit is ignored.
  * @param {string} str
  * @param {unknown} mode
@@ -836,7 +836,7 @@ export function partsFromDate(date) {
   };
 }
 
-// --- v0.45.0 (plan v0.45.0-steps-timeline QĐ T4): calendar parts of an INSTANT in an IANA time zone ---
+// --- v0.45.0: calendar parts of an INSTANT in an IANA time zone ---
 
 /** @type {Map<string, Intl.DateTimeFormat>} one formatter per zone ('' = the runtime's zone) */
 const ZONED_FORMATS = new Map();
@@ -859,7 +859,7 @@ function zonedFormat(tz) {
 /**
  * Is `name` an IANA time zone name this runtime knows (`Asia/Ho_Chi_Minh`, `UTC`, `Europe/Berlin`)? Offsets (`+07:00`),
  * empty / non-strings and names the runtime's ICU rejects → false. (PHP accepts DateTimeZone::listIdentifiers() only —
- * plan QĐ T4.)
+ * CHANGELOG v0.45.0.)
  * @param {unknown} name
  * @returns {boolean}
  */

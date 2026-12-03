@@ -4,7 +4,7 @@ import { TdMediaGallery } from './td-media-gallery.js';
 import { TdMediaPicker } from '../feedback/td-media-picker.js';
 import { createMockAdapter } from '../../test/fixtures/media-adapter.js';
 
-// v0.43.0 (CHANGELOG v0.43.0 M3, decisions 4-9, 14-18) — <td-media-gallery> core in
+// v0.43.0 — <td-media-gallery> core in
 // Chromium, Firefox and WebKit (group `engines`): render from `items`, FormData (two shapes + empty), add through the
 // picker (STUBBED: TdMediaPicker.open replaced by a controllable deferred), remove + focus, validity (required / min /
 // max / overflow), disabled + fieldset, reset, restore, fail closed, events, `value =` / setSelection(), no adapter.

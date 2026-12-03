@@ -9,7 +9,7 @@ import { HAS_PHP, ROOT, runPhp } from '../../test/php/php.mjs';
 
 const json = JSON.parse(readFileSync(join(ROOT, 'src/icons/icons.json'), 'utf8'));
 
-// The table 135 relies on (plan F6) — same names PHP accepted since v0.17.0.
+// The table 135 relies on  — same names PHP accepted since v0.17.0.
 const EXPECTED = {
   x: 'close',
   'chevron-left': 'prev',
@@ -20,13 +20,13 @@ const EXPECTED = {
   'external-link': 'external',
   expand: 'fullscreen',
   pen: 'pencil',
-  // v0.56.0 (plan A1): Lucide names of the new core icons + `trademark` (Lucide has no trademark glyph)
+  // v0.56.0: Lucide names of the new core icons + `trademark` (Lucide has no trademark glyph)
   'archive-restore': 'restore',
   'folder-tree': 'category',
   tag: 'brand',
   trademark: 'brand',
   package: 'product',
-  // v0.59.0 (plan QĐ D3): the Lucide name of the new core icon `price`
+  // v0.59.0: the Lucide name of the new core icon `price`
   banknote: 'price',
   // v0.101.0 (dcms2): Lucide names of the modifier-key icons (Lucide `chevron-up` is already `up`)
   command: 'key-command',
@@ -34,7 +34,7 @@ const EXPECTED = {
   'arrow-big-up': 'key-shift',
 };
 
-// v0.56.0 (plan A1): core icons for archive / restore / category tree / brand / product / ban (Lucide 1.52.0 geometry)
+// v0.56.0: core icons for archive / restore / category tree / brand / product / ban (Lucide 1.52.0 geometry)
 const V056 = { archive: 'archive', restore: 'archive-restore', category: 'folder-tree', brand: 'tag', product: 'package', ban: 'ban' };
 
 test('v0.56.0: the 6 new core icons exist with their Lucide source name', () => {
@@ -94,7 +94,7 @@ test('PHP: every alias renders the same SVG as its target', { skip: !HAS_PHP && 
   });
 });
 
-// v0.94.0 (plan v0.94.0-icons-picker §4.1): 113 new core icons → `lucide` canonical name of lucide-static 1.66.0, or
+// v0.94.0: 113 new core icons → `lucide` canonical name of lucide-static 1.66.0, or
 // 'td' = owner-drawn (`"source": "td"`, ADR 0039, painted with fill).
 const V094 = {
   'arrow-left': 'arrow-left', 'arrow-right': 'arrow-right', swap: 'arrow-left-right',

@@ -73,7 +73,7 @@ test('no hand-written width/height thresholds in component JS', async () => {
   assert.deepEqual(bad, []);
 });
 
-test('public API (review #6): ./breakpoints and the barrel export exactly the plan names', async () => {
+test('public API (review #6): ./breakpoints and the barrel export exactly the design names', async () => {
   const pub = await import('./breakpoints.js');
   assert.deepEqual(Object.keys(pub).sort(), ['BREAKPOINTS', 'SHORT_MAX', 'isCoarsePointer', 'isShort', 'matchesBelow', 'mqBelow']);
   const src = await readFile(new URL('../../index.js', import.meta.url), 'utf8');

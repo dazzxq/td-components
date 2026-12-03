@@ -1,7 +1,7 @@
 import { expect } from '@esm-bundle/chai';
 import { CAPTURES, BASELINE } from './td-v059-baseline.fixture.js';
 
-// v0.59.0 (plan v0.59.0-dsuite-small, acceptance 1): without the new options (`hide-single-page`, Node / array `message`,
+// v0.59.0: without the new options (`hide-single-page`, Node / array `message`,
 // `signed`, `clearable`, `allow-open-end`) every touched component renders EXACTLY the v0.58.0 markup — Chromium, Firefox
 // AND WebKit. Strings are compared as booleans + a short diff hint (long strings in a failing chai diff are unreadable).
 const link = document.createElement('link');

@@ -3,7 +3,7 @@ import { sendKeys } from '@web/test-runner-commands';
 import { TdDropdown } from './td-dropdown.js';
 import { TdModal } from '../feedback/td-modal.js';
 
-// v0.84.0 (CHANGELOG v0.84.0, Step 4 a–n) — td-dropdown rich rows (icon tile, description,
+// v0.84.0 (Step 4 a–n) — td-dropdown rich rows (icon tile, description,
 // status, meta, keywords), groups (`groups` property + <optgroup>), search over description / keywords (`search-fields`),
 // the screen-reader result count, the trigger icon and the measured max-height, in Chromium, Firefox AND WebKit. Plain
 // options must stay the exact 0.83.0 row string. DOM nodes are compared as booleans / strings (a failing chai assertion

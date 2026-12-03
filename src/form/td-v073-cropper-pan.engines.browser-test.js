@@ -2,7 +2,7 @@ import { expect } from '@esm-bundle/chai';
 import { sendMouse, resetMouse, sendKeys } from '@web/test-runner-commands';
 import { TdCropper } from './td-cropper.js';
 
-// v0.73.0 (CHANGELOG v0.73.0 M1) — <td-cropper mode="pan">: the frame stands still in the
+// v0.73.0 — <td-cropper mode="pan">: the frame stands still in the
 // middle of the stage, the image moves / zooms under it. Real mouse drags (sendMouse + pointer capture), synthetic
 // touch pinch, wheel, keyboard, the zoom slider, the Tab order. Runs in its own browser instances (POINTER_FILES of
 // web-test-runner.config.js). Every wait is on a real signal (image-ready, events, animation frames) — never a fixed

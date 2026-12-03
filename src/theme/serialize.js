@@ -1,5 +1,5 @@
 /**
- * Palette serializer (v0.42.0, plan N2) — one function for the CLI, the builder page and tests, so the three produce the
+ * Palette serializer (v0.42.0) — one function for the CLI, the builder page and tests, so the three produce the
  * SAME bytes for the same seeds (differential test).
  *
  * `toCss(result, { acceptAaFailure })` → a static CSS file wrapped in `@layer td.tokens` with the selector of the

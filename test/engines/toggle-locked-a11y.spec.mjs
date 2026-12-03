@@ -1,5 +1,5 @@
 /**
- * v0.52.0 M0 (CHANGELOG v0.52.0 QĐ 7 / QĐ 8, Codex plan-review r1 #1 + #4): the
+ * v0.52.0 M0 (CHANGELOG v0.52.0 / QĐ 8 + #4): the
  * accessibility of a LOCKED switch in Chromium, Firefox and WebKit. Playwright has no accessibility snapshot API, so:
  *
  *   Chromium  CDP Accessibility.getFullAXTree: role switch, checked, name = the label text only, description =
@@ -14,7 +14,7 @@
  *
  * Two fixtures: `proto` = the M0 prototype markup (the design, hand-written), `real` = the shipped <td-toggle locked>
  * (src/form/td-toggle.js + td.css) — the same evidence for both. A manual VoiceOver / NVDA checklist completes the
- * evidence (plan, "Kết quả M0").
+ * evidence .
  *
  * Run: npm run test:engines (or node test/engines/toggle-locked-a11y.spec.mjs)
  */

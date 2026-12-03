@@ -5,7 +5,7 @@ import '../form/td-input-field.js';
 import '../form/td-number-input.js';
 import { TdMenu } from '../feedback/td-menu.js';
 
-// v0.36.0 mobile UX pass (plan QĐ 63–65) — measured in fixed-width wrappers (container behaviour), Chromium + Firefox +
+// v0.36.0 mobile UX pass  — measured in fixed-width wrappers (container behaviour), Chromium + Firefox +
 // WebKit; waits on real signals (rAF-polled layout), never fixed sleeps.
 const link = document.createElement('link');
 link.rel = 'stylesheet';

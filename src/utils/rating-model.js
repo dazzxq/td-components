@@ -1,5 +1,5 @@
 /**
- * Pure model of `<td-rating>` and PHP `td_rating()` — v0.50.0 (plan v0.50.0-rating-carousel R2 / R3 / R5 / R6). Internal
+ * Pure model of `<td-rating>` and PHP `td_rating()` — v0.50.0 (CHANGELOG v0.50.0 R2 / R3 / R5 / R6). Internal
  * module (no package subpath). PHP (`php/td.php` td__rating_*) mirrors every function byte for byte — no `Intl`: the
  * Vietnamese number format is written out here (shared fixtures test/ssr/rating.fixtures.json).
  */

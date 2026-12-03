@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 
-// v0.133.0 (CHANGELOG v0.133.0) — td-toolbar's pure key helpers. Roving focus, labels and
+// v0.133.0 — td-toolbar's pure key helpers. Roving focus, labels and
 // layout: td-v1330-toolbar.engines.browser-test.js.
 class MockHTMLElement {
   getAttribute() { return null; }

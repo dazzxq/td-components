@@ -4,7 +4,7 @@ import { TdInputField } from './td-input-field.js';
 import './td-number-input.js';
 import { trackFormDirty } from '../utils/form-dirty.js';
 
-// v0.55.0 (CHANGELOG v0.55.0 QĐ 1–7, M1) — prefix / suffix (text, icon, page Element in
+// v0.55.0 — prefix / suffix (text, icon, page Element in
 // [slot]) on <td-input-field> and <td-number-input>, one matrix for both, Chromium / Firefox / WebKit. DOM nodes are
 // compared as booleans (`a === b`): a failing chai assertion carrying DOM nodes hangs the runner.
 const link = document.createElement('link');

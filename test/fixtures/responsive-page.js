@@ -1,5 +1,5 @@
 /**
- * Responsive fixture (v0.34.0, plan M5/M6): every non-media component in the situations the audit found hard —
+ * Responsive fixture (v0.34.0): every non-media component in the situations the audit found hard —
  * long labels, two equal columns at 360 px, a 280 px column, 8 tabs, 2000-item pagination, a 9-column order table.
  * Used by the responsive gate (test/responsive/responsive.spec.mjs) and by demo.html ("Responsive" section).
  * Layout: test/fixtures/responsive-page.css. Exposes `openers` for the overlay scenarios.
@@ -180,7 +180,7 @@ const POSTS = [
 const STATUS = { published: ['Đã đăng', 'td-badge--success'], draft: ['Nháp', 'td-badge--neutral'], archived: ['Lưu trữ', 'td-badge--warning'] };
 
 /**
- * v0.36.1 (plan QĐ 10): the demo's 5 short columns — `id` first WITHOUT a card role, `title` explicit primary (→ the id
+ * v0.36.1: the demo's 5 short columns — `id` first WITHOUT a card role, `title` explicit primary (→ the id
  * becomes the `lead`), a badge render column and a right-aligned number. Card density budget fixture.
  */
 export const densityColumns = () => [

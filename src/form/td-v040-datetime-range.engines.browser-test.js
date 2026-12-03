@@ -1,4 +1,4 @@
-// v0.40.0 (CHANGELOG v0.39.0 QĐ 17–25, M2) — <td-datetime-range> in Chromium, Firefox
+// v0.40.0 (CHANGELOG v0.40.0) — <td-datetime-range> in Chromium, Firefox
 // AND WebKit with real keys / clicks: opening, presets (+ aria-pressed, announcement), order / span / required errors in
 // the dialog, one `change`, FormData (two entries, names, reset, <fieldset disabled>, state restore), validity flags,
 // TdFormValidation, the calendar dialog (v0.61.0: one grid + the "Từ | Đến" switch, sheet < 720), the short landscape footer,

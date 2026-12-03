@@ -1,5 +1,5 @@
 /**
- * Logical scroll coordinates of `<td-carousel>` — v0.50.0 (plan v0.50.0-rating-carousel C5a). Internal module.
+ * Logical scroll coordinates of `<td-carousel>` — v0.50.0 (CHANGELOG v0.50.0 C5a). Internal module.
  *
  * `pos` = distance (px, ≥ 0) from the inline-start edge of the content to the inline-start edge of the viewport,
  * 0 … maxPos (= scrollWidth − clientWidth). This file is the ONLY place that reads / writes `scrollLeft` or uses

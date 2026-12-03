@@ -1,6 +1,6 @@
 <?php
 /**
- * td-components — server side of <td-rich-text> (plan v0.88.0-rich-text, lane B; per-link rel / target since v0.91.0).
+ * td-components — server side of <td-rich-text> (CHANGELOG v0.88.0, lane B; per-link rel / target since v0.91.0).
  * PHP >= 8.0 (CI job `php80` lints it), NO composer dependency: the Symfony classes are only touched when sanitize() or
  * symfonyConfig() is called, and a site that calls them has already required symfony/html-sanitizer ^8.1.
  *

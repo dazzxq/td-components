@@ -1,7 +1,7 @@
 import './td-table.js';
 
 /**
- * v0.57.0 (plan QĐ G, risk R3): one flat td-table (no `tree`) exercising columns, sort, render, ellipsis, actions (> 2 →
+ * v0.57.0: one flat td-table (no `tree`) exercising columns, sort, render, ellipsis, actions (> 2 →
  * card menu), row selection and pagination. Its body + head markup must stay byte-identical to v0.54
  * (td-v057-tree-table.engines.browser-test.js compares it with FLAT_SNAPSHOT, captured before v0.57).
  * @returns {Promise<string>} the table element's outerHTML

@@ -1,5 +1,5 @@
 /**
- * Theme CSS tooling for scripts/build-css.mjs (v0.41.0 plan QĐ3 / QĐ4; v0.42.0 QĐ15 + ADR 0020). Pure functions —
+ * Theme CSS tooling for scripts/build-css.mjs (v0.41.0  / QĐ4; v0.42.0 QĐ15 + ADR 0020). Pure functions —
  * unit-tested by src/styles/css-theme.test.js. Selectors come from src/theme/selectors.js (the one table the palette
  * serializer uses too).
  *

@@ -1,4 +1,4 @@
-// v0.115.0 (CHANGELOG v0.115.0 QĐ 6, 8) — PHP side of `revealable`:
+// v0.115.0 — PHP side of `revealable`:
 //   - element mode + type password: host `revealable`, `td-field--affix` box (even without prefix / suffix), the eye
 //     button AFTER the suffix and BEFORE the hidden unit span — the exact markup <td-input-field revealable> renders
 //     (adoption in Chromium / Firefox / WebKit: src/form/td-v115-password-reveal.engines.browser-test.js);

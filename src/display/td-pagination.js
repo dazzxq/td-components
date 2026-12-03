@@ -15,7 +15,7 @@ const format = (tpl, vars = {}) => String(tpl ?? '').replace(/\{(\w+)\}/g, (m, k
  * `ul.td-pagination__pages` of `button.td-pagination__page[data-page]`, current = `[aria-current="page"]`).
  * Page changes keep the nav + live region and rebuild only the controls, restoring keyboard focus.
  *
- * Responsive (v0.34.0, plan QĐ 8): the host is a size container (`container: td-pagination / inline-size` — it needs
+ * Responsive (v0.34.0): the host is a size container (`container: td-pagination / inline-size` — it needs
  * its width from the parent). Every `<li>` carries a static `data-rel`: `current` | `edge` (first / last page) |
  * `adjacent` (current ± 1) | `far` (the rest of the window) | `ellipsis` (a regular gap, always shown) | `gap` (an ellipsis only the compact form shows). Below
  * 480px of container width CSS hides `adjacent` + `far` and shows `gap` → "‹ 1 … 57 … 200 ›" with exactly one

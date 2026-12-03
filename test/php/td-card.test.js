@@ -1,4 +1,4 @@
-// v0.95.0 (plan v0.95.0-card §7, §9, §11.1) — PHP td_card(): the CSS-only `a.td-card` / static `div.td-card` tree.
+// v0.95.0 — PHP td_card(): the CSS-only `a.td-card` / static `div.td-card` tree.
 // Markup order and whitespace (the link name reads "title badge meta"), href policy (mailto: / tel: refused → static
 // card), image / srcset fail-closed, attrs reserved names, escaping. No snapshot file: the expectations are inline.
 import { test, describe } from 'node:test';

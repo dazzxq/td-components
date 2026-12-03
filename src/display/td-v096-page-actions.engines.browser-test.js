@@ -3,7 +3,7 @@ import { TdPageActions } from './td-page-actions.js';
 import { TdMenu } from '../feedback/td-menu.js';
 import '../form/td-button.js';
 
-// v0.96.0 (CHANGELOG v0.96.0 §6 / §10.2) — <td-page-actions>: count fold, narrow by the
+// v0.96.0 (CHANGELOG v0.96.0 / §10.2) — <td-page-actions>: count fold, narrow by the
 // PARENT row (+ hysteresis), step-2 width fold, "…" menu → original.click(), data-td-menu anchors + ctx (original,
 // proxy, folded item), mirror proxies (safeClone allowlist, click → original, disabled at click, middle click on a link
 // proxy, focus out of the aria-hidden mirror), > 1 primary, disconnect. Strict style-src-attr: no violation.

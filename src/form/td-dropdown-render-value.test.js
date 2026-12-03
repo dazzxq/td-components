@@ -1,7 +1,7 @@
 import { describe, it } from 'node:test';
 import assert from 'node:assert/strict';
 
-// v0.134.0 (CHANGELOG v0.134.0) — the `renderValue` property contract under a
+// v0.134.0 — the `renderValue` property contract under a
 // minimal DOM shim (the trigger drawing itself is covered by td-v1340-dropdown-render-value.engines.browser-test.js).
 class MockHTMLElement {
   constructor() { this._attributes = new Map(); }

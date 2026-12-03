@@ -2,7 +2,7 @@ import { expect } from '@esm-bundle/chai';
 import { sendMouse, resetMouse, sendKeys } from '@web/test-runner-commands';
 import { TdActionButton } from './td-action-button.js';
 
-// v0.36.0 (plan QĐ 8–14, M3) — <td-action-button> in Chromium, Firefox AND WebKit: presets, tooltip name, tones / sizes,
+// v0.36.0  — <td-action-button> in Chromium, Firefox AND WebKit: presets, tooltip name, tones / sizes,
 // inherited disabled / loading / href, registerPreset, name precedence surviving every _syncState(), in-place label,
 // forwarded ARIA. Real signals only (rAF, the tooltip's own state) — no fixed sleeps; real mouse / keyboard input.
 // DOM nodes are compared as booleans: a failing chai assertion carrying DOM nodes hangs the runner.

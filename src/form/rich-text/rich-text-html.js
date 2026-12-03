@@ -1,5 +1,5 @@
 /**
- * v0.88.0 (plan v0.88.0-rich-text, lane B): HTML in / out of a <td-rich-text> document.
+ * v0.88.0 (lane B): HTML in / out of a <td-rich-text> document.
  *
  * Input is parsed by the browser into an INERT document (DOMParser `text/html`: no script runs, nothing loads), active
  * content is removed, and only the body goes through the schema parser — which keeps the allowed tags and nothing else

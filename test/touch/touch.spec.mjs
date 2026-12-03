@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Touch lane (v0.36.2, ADR 0019, plan M7 / G23). Deterministic, no pixel diff, no sleeps (CDP timestamps drive gesture
+ * Touch lane (v0.36.2, ADR 0019). Deterministic, no pixel diff, no sleeps (CDP timestamps drive gesture
  * speed; waits are rAF / attribute / animation signals).
  *
  * (a) Chromium 390×844 hasTouch + isMobile — semantics: a tap acts once; hover never sticks after a tap; the pressed
@@ -247,14 +247,14 @@ const PRESS_TYPES = [
   // case of its own in chromiumSemantics)
   { name: 'icon-picker filter', sel: '.td-icon-picker-panel[data-state="open"] .td-icon-picker-panel__filter[aria-pressed="false"]',
     token: '--td-color-pressed', noTap: true, open: (page) => iconFilterOpen(page) },
-  // v0.95.0 td-selection-bar (plan v0.95.0-selection-bar §11.3): 3 selected across the two grouped grids → the bar shows; ×,
+  // v0.95.0 td-selection-bar (CHANGELOG v0.95.0): 3 selected across the two grouped grids → the bar shows; ×,
   // an action and "…" (6 actions overflow at 390) take the ghost pressed fill, the danger action its own pressed fill (the
   // site hides 3 actions by permission so it stays in the tray). Pressed only: a tap clears / acts (auto-clear) / opens the menu.
   { name: 'selection-bar ×', sel: '#rsp-selbar .td-selection-bar__clear', token: '--td-btn-ghost-pressed', noTap: true, open: (page) => selBarOpen(page) },
   { name: 'selection-bar action', sel: '#rsp-selbar .td-selection-bar__action:not(.td-selection-bar__action--danger)', token: '--td-btn-ghost-pressed', noTap: true, open: (page) => selBarOpen(page) },
   { name: 'selection-bar "…"', sel: '#rsp-selbar .td-selection-bar__more', token: '--td-btn-ghost-pressed', noTap: true, open: (page) => selBarOpen(page) },
   { name: 'selection-bar danger', sel: '#rsp-selbar .td-selection-bar__action--danger', token: '--td-selection-bar-danger-pressed-bg', noTap: true, open: (page) => selBarOpen(page, true) },
-  // v0.95.0 .td-card (plan v0.95.0-card §11.5): the whole-card link — pressed = the --td-color-pressed layer over the image
+  // v0.95.0 .td-card (CHANGELOG v0.95.0): the whole-card link — pressed = the --td-color-pressed layer over the image
   // (the ::after of .td-card__media); a tap follows the link (an in-page hash)
   { name: 'card', sel: '#rsp-card-link', look: '#rsp-card-link .td-card__media', token: '--td-color-pressed', pseudo: '::after' },
 ];
@@ -398,7 +398,7 @@ async function controlMatrix(tag, page, input) {
     });
   }
 
-  // v0.56.0 (plan R7): a button of a `disabled` repeater has no pressed look (it is disabled like in a fieldset)
+  // v0.56.0: a button of a `disabled` repeater has no pressed look (it is disabled like in a fieldset)
   await it(tag, 'pressed: disabled td-repeater button keeps its own fill', async () => {
     await load(page);
     const sel = '#rsp-rep-dis .td-repeater__btn--remove';
@@ -479,7 +479,7 @@ async function pressedMatches(page, t) {
 
 /* ------------------------------------------------------------------ (a) Chromium semantics */
 
-/** v0.95.0 td-check-matrix mode="override" (plan v0.95.0-check-matrix §8.3 / §13.3): two quick taps on one inherit cell =
+/** v0.95.0 td-check-matrix mode="override" (CHANGELOG v0.95.0 / §13.3): two quick taps on one inherit cell =
  * two steps (inherit → grant → deny) + two `change`, never a double-tap zoom (`.td-check-matrix__tri` touch-action
  * manipulation, visualViewport.scale stays 1). Chromium semantics + WebKit iPhone smoke. */
 const ovCell = '#rsp-matrix-ov tr[data-r="3"] .td-check-matrix__cell[data-col-active]';
@@ -513,7 +513,7 @@ async function chromiumSemantics(browser) {
   try {
     await controlMatrix(tag, page, cdpInput(page, cdp));
 
-    // v0.79.0 (plan v0.79.0-media-field-placeholder): td-media-field corner tools on a real coarse pointer
+    // v0.79.0: td-media-field corner tools on a real coarse pointer
     const mfTools = async () => {
       await load(page);
       await page.evaluate(() => {
@@ -756,7 +756,7 @@ async function chromiumSemantics(browser) {
       expect(!s.includes('dragging') && !s.includes('lifted'), `item state ${s}`);
     });
 
-    // v0.43.0 (plan M7): td-media-gallery — a touch drag on the handle reorders (one change), tap-to-move, and a
+    // v0.43.0: td-media-gallery — a touch drag on the handle reorders (one change), tap-to-move, and a
     // vertical swipe on the tile body scrolls the page (touch-action only on the handle)
     const gal = '#rsp-gallery';
     const galIds = () => page.evaluate((s) => document.querySelector(s).value.join(','), gal);
@@ -979,7 +979,7 @@ async function chromiumSemantics(browser) {
       expect(st.ta === 'manipulation', `touch-action ${st.ta}`);
     });
 
-    // v0.58.0 floating labels (QĐ 6, 6b, 6c — Codex plan r1 #3, r2 #5)
+    // v0.58.0 floating labels (QĐ 6, 6b, 6c —, r2 #5)
     await it(tag, 'floating: field ≥ 44 px + value ≥ 16 px; a tap on the resting / raised label focuses the control; a tap on the value text hits the control', async () => {
       await load(page);
       const m = await page.evaluate(() => ['#rsp-fl-empty', '#rsp-fl-value', '#rsp-fl-date', '#rsp-fl-prefix'].map((id) => {
@@ -1250,7 +1250,7 @@ async function chromiumSemantics(browser) {
       expect(st.on === true && st.changes === 0, `locked tap: ${JSON.stringify(st)}`);
     });
 
-    // v0.53.0 (plan v0.53.0-menu-custom-item M4): the account menu PANEL — segmented row in a TdMenu custom item
+    // v0.53.0: the account menu PANEL — segmented row in a TdMenu custom item
     await it(tag, 'menu panel: segmented segments ≥ 44 × 44, a tap selects, the panel stays open, no pressed fill on the row, a tap outside closes', async () => {
       await load(page);
       await page.evaluate(() => document.querySelector('#rsp-menu-panel').scrollIntoView({ block: 'start' }));
@@ -1280,7 +1280,7 @@ async function chromiumSemantics(browser) {
       expect(!(await page.evaluate(() => !!document.querySelector('body > .td-menu--panel'))), 'a tap outside did not close the panel');
     });
 
-    // v0.118.0 (plan v0.118.0-menu-submenu QĐ5 / D2): a touch-first device gets the drill-down even when a flyout fits
+    // v0.118.0: a touch-first device gets the drill-down even when a flyout fits
     await it(tag, 'menu submenu: coarse pointer at 800px wide drills down in place; Back row ≥ 44px, a tap goes back; a child tap closes all', async () => {
       await load(page);
       await page.setViewportSize({ width: 800, height: 844 });
@@ -1450,7 +1450,7 @@ async function chromiumSemantics(browser) {
       expect(await page.evaluate(() => window.__tabs) === 0, 'a swipe switched the tab');
     });
 
-    // v0.47.0 td-check-matrix (plan M5): at 390 the grid is in its one-column mode inside a 24rem scroll box
+    // v0.47.0 td-check-matrix: at 390 the grid is in its one-column mode inside a 24rem scroll box
     const matrixCell = '#rsp-matrix tr[data-r="1"] .td-check-matrix__cell[data-col-active]';
     const matrixChanges = (page) => page.evaluate(() => {
       window.__cm = [];
@@ -1505,7 +1505,7 @@ async function chromiumSemantics(browser) {
     // v0.95.0 td-check-matrix override: two quick taps (ovDoubleTap above)
     await it(tag, 'check-matrix override: two quick taps on a cell = two steps (inherit → grant → deny), two changes, no zoom', () => ovDoubleTap(page));
 
-    // v0.95.0 td-selection-bar (plan v0.95.0-selection-bar §11.3): grid A has a selection → a tap on a tile of grid B (same
+    // v0.95.0 td-selection-bar (CHANGELOG v0.95.0): grid A has a selection → a tap on a tile of grid B (same
     // group) extends the group's selection (no activate); a tap on an action fires ONE selection-action, the bar clears itself
     // and hides; selected again, the action shows its resting fill (no hover stuck under the finger).
     await it(tag, 'selection-bar: a tap on grid B extends the group selection; a tap on an action acts once, clears, no hover stuck', async () => {
@@ -1537,7 +1537,7 @@ async function chromiumSemantics(browser) {
       expect(again === rest, `action fill after the tap ${again} ≠ rest ${rest} (hover stuck)`);
     });
 
-    // v0.96.0 td-page-actions (plan v0.96.0-action-fold §6) on a real coarse pointer at 390: the page row is < 480 → primary + "…"
+    // v0.96.0 td-page-actions (CHANGELOG v0.96.0) on a real coarse pointer at 390: the page row is < 480 → primary + "…"
     // only, both ≥ 44 × 44 (--td-touch-min); a tap on the primary acts ONCE; a tap on "…" opens the menu whose items hold the
     // folded actions (data-td-in-menu + the two secondaries).
     await it(tag, 'page-actions: primary + "…" ≥ 44 × 44; a tap on the primary acts once; "…" opens a menu with the folded actions', async () => {
@@ -1588,7 +1588,7 @@ async function chromiumSemantics(browser) {
       expect(after.act === 'share' && after.empty, `after the primary tap: ${JSON.stringify(after)}`);
     });
 
-    // v0.95.0 .td-card (plan v0.95.0-card §11.5): a finger down holds data-td-pressed + the pressed layer over the image; a
+    // v0.95.0 .td-card (CHANGELOG v0.95.0): a finger down holds data-td-pressed + the pressed layer over the image; a
     // drag past the slop lifts it and the PAGE scrolls (the card never blocks scrolling); after a tap the image edge is at rest.
     const cardSel = '#rsp-card-link';
     const cardLook = () => page.evaluate((s) => {
@@ -2035,7 +2035,7 @@ async function webkitSmoke(browser) {
       expect(await reachable('.td-modal__footer .td-btn:last-child'), 'confirm button not reachable');
     });
 
-    // v0.51.0 (plan v0.51.0-gallery-caption QĐ 21, M6): the caption textarea / alt input on a phone — a tap focuses, ≥ 44 px
+    // v0.51.0: the caption textarea / alt input on a phone — a tap focuses, ≥ 44 px
     // tall, ≥ 16 px text (no iOS zoom); the counter / error ≥ 14 px; a typed caption reaches FormData
     await it(tag, 'gallery caption: tap focuses, ≥ 44 px, ≥ 16 px; counter ≥ 14 px; typing reaches the value', async () => {
       await load(page);
@@ -2062,7 +2062,7 @@ async function webkitSmoke(browser) {
       expect(m.sw <= m.vw, `horizontal overflow ${m.sw} > ${m.vw}`);
     });
 
-    // v0.54.0 (plan v0.54.0-hint gate "touch"): every hint ≥ 14 px on a coarse pointer (footer note, host note, <td-hint>);
+    // v0.54.0 (CHANGELOG v0.54.0 gate "touch"): every hint ≥ 14 px on a coarse pointer (footer note, host note, <td-hint>);
     // a tap on the toggle's state text flips it (it sits in the label); a tap on a link inside a <td-hint> child of a
     // checkbox does NOT tick it (the hint is outside the label)
     await it(tag, 'hints ≥ 14 px; tap on the state text flips the toggle; a link in a checkbox hint does not tick it', async () => {

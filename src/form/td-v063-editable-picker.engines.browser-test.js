@@ -3,7 +3,7 @@ import { setViewport, sendKeys } from '@web/test-runner-commands';
 import { TdModal } from '../feedback/td-modal.js';
 import { TdDatetimePicker } from './td-datetime-picker.js';
 
-// v0.63.0 (CHANGELOG v0.63.0 M1 — B, D, D2, D3, E, F) — `editable` on <td-datetime-picker> in
+// v0.63.0 (CHANGELOG v0.63.0 — B, D, D2, D3, E, F) — `editable` on <td-datetime-picker> in
 // Chromium, Firefox AND WebKit: the typed commit table (Enter AND blur), the host never sees the input's own `input` / `change`,
 // the typed error through the error contract (site error wins), min / max without clamping, the calendar opening at the
 // typed value + focus back on the input, touch (coarse → readonly, a tap opens), implicit form submission, required + empty,
@@ -69,7 +69,7 @@ afterEach(async () => {
   await settle();
 });
 
-describe('v0.63.0 editable picker — markup (plan B)', () => {
+describe('v0.63.0 editable picker — markup', () => {
   it('editable: input combobox + icon button (same .td-dtp__trigger id), label for the input, no name on the input', async () => {
     const m = mount('mode="date" editable value="15/03/1994" required clearable');
     await settle();
@@ -115,7 +115,7 @@ describe('v0.63.0 editable picker — markup (plan B)', () => {
 });
 
 for (const how of ['enter', 'blur']) {
-  describe(`v0.63.0 editable picker — commit table by ${how} (plan D, D2, D3)`, () => {
+  describe(`v0.63.0 editable picker — commit table by ${how}`, () => {
     it('criterion 2: 15031994 → 15/03/1994, ONE change { value, dbValue }; the same again → 0 change', async () => {
       const m = mount();
       await settle();
@@ -409,7 +409,7 @@ describe('v0.63.0 editable picker — typing never leaks (D2)', () => {
   });
 });
 
-describe('v0.63.0 editable picker — Escape / ArrowDown / calendar (plan D, F)', () => {
+describe('v0.63.0 editable picker — Escape / ArrowDown / calendar', () => {
   beforeEach(async () => { await vp({ width: 1024, height: 768 }); });
 
   it('Escape (calendar closed) puts the committed text back — no commit, no event', async () => {
@@ -508,7 +508,7 @@ describe('v0.63.0 editable picker — Escape / ArrowDown / calendar (plan D, F)'
   });
 });
 
-describe('v0.63.0 editable picker — touch (plan E, criterion 7)', () => {
+describe('v0.63.0 editable picker — touch', () => {
   let real;
   /** a controllable matchMedia: MQ_COARSE answers `coarse.on`, listeners get `change` */
   const coarse = { on: true, listeners: new Set() };
@@ -685,7 +685,7 @@ describe('v0.63.0 editable picker — programmatic + attributes', () => {
   });
 });
 
-describe('v0.63.0 editable picker — SSR (plan A: markup unchanged, safe render)', () => {
+describe('v0.63.0 editable picker — SSR (markup unchanged, safe render)', () => {
   // exactly what php td_date('d', '1994-03-15', ['id' => …, 'label' => 'Ngày', 'editable' => true]) prints (minus the host attribute)
   const php = (id, editable) => `<td-datetime-picker data-td-ssr="datetime-picker@2" id="${id}" name="d" mode="date" value="15/03/1994" label="Ngày"${editable ? ' editable' : ''}>`
     + `<div class="td-dtp" data-state="closed"><label class="td-field__label" id="${id}-label" for="${id}-native">Ngày</label>`

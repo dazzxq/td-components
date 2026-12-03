@@ -188,7 +188,7 @@ function safeMaxHeight(value) {
  * @fires row-action - `{ id, row, rowIndex }` (rowIndex = index in the current page, like `render`), bubbling, then
  *   `onRowAction(detail)` (property; a throw is logged)
  *
- * v0.37.0 row selection (plan v0.37.0-table-row-selection, ADR 0018): the table stays `role="table"` (no APG grid);
+ * v0.37.0 row selection (CHANGELOG v0.37.0, ADR 0018): the table stays `role="table"` (no APG grid);
  * each row gets `td.td-table__cell--select.td-table__card-select > button.td-table__select[role=checkbox][aria-checked]`
  * (both modes — `single` is an EXCLUSIVE checkbox, never role=radio) holding the shared `.td-check` mark; `multiple`
  * adds `th.td-table__th--select > button.td-table__select-all[role=checkbox][aria-checked=false|true|mixed]` (this
@@ -206,7 +206,7 @@ function safeMaxHeight(value) {
  * @fires select-change - `{ keys, added, removed, trigger: 'toggle'|'range'|'page'|'reset'|'api' }`
  * @fires select-limit - `{ max }` — a USER add stopped at `max-selected`
  *
- * v0.39.0 external filters + controlled mode (plan v0.39.0-filters-range QĐ 1–5): the table STATE is
+ * v0.39.0 external filters + controlled mode (CHANGELOG v0.39.0): the table STATE is
  * `{ page, perPage, sort: { key, direction }, filters }` — `filters` is opaque to the kit (shallow-copied + frozen;
  * the kit never filters rows, not even in client mode). Every user page / sort change and every `setFilters()` fires
  * `request-change` `{ state, reason: 'page'|'sort'|'filters', requestId }` (`state` = the REQUESTED state, frozen;
@@ -355,7 +355,7 @@ export class TdTable extends TdBaseElement {
     this._hidden = new Set();
     /** Per column: its key as a string when hideable (unique non-empty key), else null. */
     this._hideKeys = [];
-    // v0.57.0 tree table (plan v0.57.0-tree-table): the model lives for the element's lifetime (expandedKeys before
+    // v0.57.0 tree table (CHANGELOG v0.57.0): the model lives for the element's lifetime (expandedKeys before
     // the first render); it is rebuilt from `data` when `_treeDirty`.
     this._tree = new TableTreeModel({ keyOf: (row) => this._keyOf(row), warn: (msg) => console.warn(msg) });
     this._treeDirty = true;
@@ -502,7 +502,7 @@ export class TdTable extends TdBaseElement {
     return out;
   }
 
-  // --- v0.57.0 tree table: properties (plan v0.57.0-tree-table QĐ 4, 13, 18) ---
+  // --- v0.57.0 tree table: properties (CHANGELOG v0.57.0) ---
 
   /** Expanded keys: the known ones in preorder, then remembered ones not in the tree now. Set = replace, silent. */
   get expandedKeys() { return this._tree.expandedKeys(); }
@@ -605,7 +605,7 @@ export class TdTable extends TdBaseElement {
     return cols.length > 0 && cols.every((c) => c && c.widthType === 'fixed' && safeCssDimension(c.width, ''));
   }
 
-  // --- v0.39.0 column show / hide (plan v0.39.0-filters-range QĐ 6–10) ---
+  // --- v0.39.0 column show / hide (CHANGELOG v0.39.0) ---
 
   /** `min-visible` (integer ≥ 1, default 1), never above the number of columns. */
   _minVisible() {
@@ -675,7 +675,7 @@ export class TdTable extends TdBaseElement {
       }
     });
     this._stickyCi = ci;
-    // v0.125.0 (plan v0.125.0-sticky-max-share): `stickyMax` on the pinned column = largest share (0, 1] of the scroll frame it
+    // v0.125.0: `stickyMax` on the pinned column = largest share (0, 1] of the scroll frame it
     // may take and stay pinned; default 0.5 (the v0.124.0 rule)
     this._stickyMax = 0.5;
     if (ci >= 0 && cols[ci].stickyMax !== undefined) {
@@ -1259,7 +1259,7 @@ export class TdTable extends TdBaseElement {
     if (sel) this._bindSelectRows(trs);
   }
 
-  // --- v0.37.0 row selection (plan v0.37.0-table-row-selection, ADR 0018) ---
+  // --- v0.37.0 row selection (CHANGELOG v0.37.0, ADR 0018) ---
 
   /** @private `th` of the selection column; multiple → the tri-state "select all on this page" checkbox button. */
   _selectHeadHtml() {
@@ -1771,7 +1771,7 @@ export class TdTable extends TdBaseElement {
     if (this._isServerMode()) this._safeCall(this._onPageChange, page, 'onPageChange');
   }
 
-  // --- v0.39.0 external filters + controlled mode (plan v0.39.0-filters-range QĐ 1–5) ---
+  // --- v0.39.0 external filters + controlled mode (CHANGELOG v0.39.0) ---
 
   /** @private `controlled` counts only with `server-mode` (else one warning, ignored). */
   _isControlled() {
@@ -2120,7 +2120,7 @@ export class TdTable extends TdBaseElement {
   /** Is this key selected (1 and "1" are the same row)? */
   isSelected(key) { return this._sel.has(key); }
 
-  // --- v0.57.0 tree table: public API (plan v0.57.0-tree-table QĐ 4, 17) — all silent (no event) ---
+  // --- v0.57.0 tree table: public API (CHANGELOG v0.57.0) — all silent (no event) ---
 
   /** Open a row's branch (a lazy one loads). An unknown key is remembered (opened when it shows up). */
   expand(key) {

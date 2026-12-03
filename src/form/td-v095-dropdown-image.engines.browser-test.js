@@ -1,7 +1,7 @@
 import { expect } from '@esm-bundle/chai';
 import { TdDropdown } from './td-dropdown.js';
 
-// v0.95.0 (CHANGELOG v0.95.0 §4, K6) — td-dropdown option `image`: a rich row led by
+// v0.95.0 — td-dropdown option `image`: a rich row led by
 // <img class="td-dropdown__image"> (wins over the dot and the icon tile), the selected option's image on the trigger
 // (`td-dropdown__value-image`, off with trigger-icon="none"), the safeMediaUrl gate (same as td-choice-group), escaping,
 // the <select data-image> upgrade, the trigger height / one-line label, and the measured 5-row window. Chromium, Firefox
@@ -78,7 +78,7 @@ describe('v0.95.0 td-dropdown option image — rows', () => {
 
   it('a host reset (img { max-width: 100%; height: auto }) does not change the image box', async () => {
     const sheet = new CSSStyleSheet();
-    // the plan's reset (Tailwind v3 preflight, UNLAYERED → it beats every td.component rule by design, ADR 0008): the box
+    // the design's reset (Tailwind v3 preflight, UNLAYERED → it beats every td.component rule by design, ADR 0008): the box
     // must hold through the fixed width + the width/height attributes, not by out-ranking the host
     sheet.replaceSync('img { max-width: 100%; height: auto; }');
     document.adoptedStyleSheets = [...document.adoptedStyleSheets, sheet];

@@ -317,7 +317,7 @@ describe('TdDateTime._pad', () => {
   });
 });
 
-// --- Pure parts helpers (plan v0.10.0-batch4 D6) ---
+// --- Pure parts helpers (CHANGELOG v0.10.0 D6) ---
 const dt = await import('./datetime.js');
 const P = (day, month, year, hour, minute) => ({ day, month, year, hour, minute });
 
@@ -497,7 +497,7 @@ describe('minute step (D7)', () => {
   });
 });
 
-// v0.60.0 (plan v0.60.0-calendar-picker B2): without min / max every representable date is valid — years 1–9999. The
+// v0.60.0 (CHANGELOG v0.60.0 B2): without min / max every representable date is valid — years 1–9999. The
 // parts helpers never needed the 2000–2099 window (it lived in the picker); these cases lock the whole domain down.
 describe('years 1–9999 (v0.60.0 B2)', () => {
   const YEARS = [1, 4, 99, 100, 999, 1000, 1582, 1999, 2100, 9999];

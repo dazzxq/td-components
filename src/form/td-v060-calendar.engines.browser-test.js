@@ -3,7 +3,7 @@ import { setViewport, sendKeys } from '@web/test-runner-commands';
 import { TdModal } from '../feedback/td-modal.js';
 import './td-datetime-picker.js';
 
-// v0.60.0 (CHANGELOG v0.60.0 M1b — C2, C4, D1–D9, F2) — the calendar dialog of
+// v0.60.0 (CHANGELOG v0.60.0 — C2, C4, D1–D9, F2) — the calendar dialog of
 // <td-datetime-picker> in Chromium, Firefox AND WebKit: shells (popover ≥ 720 / sheet < 720), what each activation commits,
 // the view-transition table D2 (every row by click AND by Enter / Space), the APG keyboard of the day grid, bounds,
 // clear-while-open, attributes changing while open. Booleans in assertions (DOM nodes in a failing chai assertion hang the
@@ -382,7 +382,7 @@ describe('v0.60.0 calendar — what commits (C4, D9)', () => {
   });
 });
 
-describe('v0.60.0 calendar — clear while the popover is open (C4, Codex plan r3)', () => {
+describe('v0.60.0 calendar — clear while the popover is open', () => {
   it('date: the clear button → draft dropped, value cleared, EXACTLY one change, popover removed, focus on the trigger', async () => {
     const { el, rec, trigger } = await open('mode="date" value="15/06/2026" clearable', (h) => `<form>${h}</form>`);
     const order = [];
@@ -574,7 +574,7 @@ describe('v0.60.0 calendar — view transitions (D2)', () => {
     });
   }
 
-  it('the dsuite recipe (plan F2): 15/03/1999 from a dialog opened at 10/2026, step by step', async () => {
+  it('the dsuite recipe (CHANGELOG v0.61.0): 15/03/1999 from a dialog opened at 10/2026, step by step', async () => {
     const { rec } = await open('mode="date" open-at="2026-10-09"');
     q('[data-pick="year"]').click();
     await settle();

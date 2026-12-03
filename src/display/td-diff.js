@@ -15,7 +15,7 @@ const WARN = {
 };
 
 /**
- * Before / after comparison by field — v0.46.0 (CHANGELOG v0.46.0). Display only: no event, no
+ * Before / after comparison by field — v0.46.0. Display only: no event, no
  * form. Token-native: td.css (`components/diff.css`). Light DOM; every string is TEXT (escaped template).
  *
  * Data (JS properties, assigned silently; one render per task):
@@ -132,7 +132,7 @@ export class TdDiff extends TdBaseElement {
     return diffMarkup(m, { labels: L, label: this.getAttribute('label'), unchanged: this.getAttribute('unchanged'), json });
   }
 
-  // --- SSR (ADR 0012, contract diff@1, plan QĐ 20) ---
+  // --- SSR (ADR 0012, contract diff@1) ---
 
   /** Marker exactly `diff@1`, no data assigned early, and the minimal shape → keep the server markup as it is. */
   canHydrate() {

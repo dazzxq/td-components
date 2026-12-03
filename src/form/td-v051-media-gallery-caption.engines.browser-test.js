@@ -6,7 +6,7 @@ import { TdMediaPicker } from '../feedback/td-media-picker.js';
 import { createMockAdapter } from '../../test/fixtures/media-adapter.js';
 import { encodeGalleryState } from '../utils/media-field-model.js';
 
-// v0.51.0 (CHANGELOG v0.51.0 M3 + M4, QĐ 1-17) — the per-item caption (line /
+// v0.51.0 (CHANGELOG v0.51.0 + M4, QĐ 1-17) — the per-item caption (line /
 // multiline) and the soft length limits of <td-media-gallery>, in Chromium, Firefox and WebKit (group `engines`):
 // render + FormData, events (reason 'caption'), API (value / setSelection / selection / picker), reset / restore (the
 // state bytes with the feature off / on, a cleared caption never comes back), runtime mode switches (the raw caption
@@ -229,7 +229,7 @@ describe('td-media-gallery caption — events, API, picker (QĐ 5, 14)', () => {
   });
 });
 
-describe('td-media-gallery caption — restore state (QĐ 15, Codex plan-review r1 #3 / r2)', () => {
+describe('td-media-gallery caption — restore state', () => {
   const v050 = (items) => encodeGalleryState(items.map((x) => ({ id: x.id, alt: x.alt ?? '', cropRaw: null, focalRaw: null })));
 
   it('feature off: the state bytes of v0.50 even with captions in items; on: EVERY item carries the raw caption', () => {

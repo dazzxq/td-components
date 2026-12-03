@@ -691,7 +691,7 @@ describe('v0.12 TdMenu — golden contract', () => {
   });
 });
 
-describe('v0.39.0 TdMenu — checkbox ctx.setDisabled(id, disabled, hint?) (plan v0.39.0 QĐ 10)', () => {
+describe('v0.39.0 TdMenu — checkbox ctx.setDisabled(id, disabled, hint?) (CHANGELOG v0.39.0)', () => {
   it('locks / unlocks another item while the menu stays open; the hint follows; ids are data-item', async () => {
     const b = btn();
     const list = [

@@ -1,5 +1,5 @@
 /**
- * Ordered collection of OPAQUE keys + count limits (v0.30.0, CHANGELOG v0.30.0 M4).
+ * Ordered collection of OPAQUE keys + count limits (v0.30.0).
  * Internal util (not a public export): no DOM, no events — `node --test` covers every rule. <td-repeater> keeps one
  * (keys = its row elements); v0.31 td-sortable reuses `move` / `keys`.
  *

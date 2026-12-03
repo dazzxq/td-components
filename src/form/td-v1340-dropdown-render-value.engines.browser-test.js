@@ -1,7 +1,7 @@
 import { expect } from '@esm-bundle/chai';
 import './td-dropdown.js';
 
-// v0.134.0 (CHANGELOG v0.134.0) — td-dropdown `renderValue` (the trigger's
+// v0.134.0 — td-dropdown `renderValue` (the trigger's
 // value drawn by the site), in Chromium, Firefox AND WebKit. DOM nodes are compared as booleans / strings (a failing
 // chai assertion carrying DOM nodes hangs the runner).
 const link = document.createElement('link');

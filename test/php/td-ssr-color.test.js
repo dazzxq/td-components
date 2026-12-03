@@ -1,4 +1,4 @@
-// v0.48.0 (plan v0.48.0-color-picker QĐ 1, 19, 19b, M2) — PHP side of the SSR contract `color-picker@1`:
+// v0.48.0 — PHP side of the SSR contract `color-picker@1`:
 //   - td_color_value(): the ONE server normalisation (#rgb / #rrggbb, `#` optional, trimmed → #rrggbb lowercase; '' / null
 //     → ''; anything else → null = the site answers 422), agreeing with the JS parseColorInput() on every hex input;
 //   - td_color_picker(): NATIVE by default (a text input with pattern #RRGGBB — works without JS, never type=color), ELEMENT
@@ -42,7 +42,7 @@ const FIXED = 'inputmode="text" autocomplete="off" autocapitalize="none" autocor
 const NOJS = 'pattern="#[0-9a-fA-F]{6}" title="Dạng #RRGGBB, ví dụ #1d4ed8"';
 const SWATCH = '<span class="td-color__swatch" aria-hidden="true"></span>';
 
-/** [input, td_color_value() result] — plan M2 table + extras */
+/** [input, td_color_value() result] —  table + extras */
 export const COLOR_VALUE_CASES = [
   ['#AABBCC', '#aabbcc'], ['abc', '#aabbcc'], [' #AbC ', '#aabbcc'], ['#1d4ed8', '#1d4ed8'], ['1D4ED8', '#1d4ed8'],
   ['\t#fff\n', '#ffffff'], ['', ''], [null, ''], ['   ', ''],

@@ -1,6 +1,6 @@
 <?php
 /**
- * td-components — official PHP SSR adapter (plan v0.17.0 E5). PHP >= 8.0 (CI job `php80`), no framework, no composer
+ * td-components — official PHP SSR adapter (CHANGELOG v0.17.0 E5). PHP >= 8.0 (CI job `php80`), no framework, no composer
  * dependency.
  * Docs: docs/guides/php-adapter.md.
  *
@@ -194,7 +194,7 @@ namespace TdComponents {
         /** v0.30.0: td_number_input element mode (<td-number-input> + the native type=number control). */
         public const SSR_NUMBER = 'number-input@1';
         /**
-         * v0.55.0 (plan v0.55.0-affix-number QĐ 11, ADR 0028): td_number_input `locale` → [group, decimal] — the SAME table
+         * v0.55.0 (ADR 0028): td_number_input `locale` → [group, decimal] — the SAME table
          * as NUMBER_LOCALES in src/utils/number-locale.js (lower-case BCP 47 tag, whole tag; test/ssr/number-locale.cases.json
          * checks both). Never Intl / ext-intl: the server markup does not depend on any ICU.
          */
@@ -366,8 +366,8 @@ namespace TdComponents {
         public const ACTION_SIZES = ['sm', 'md', 'lg'];
         /**
          * v0.36.0: the 23 dcms2 action presets — name => [icon, label, tone]. MUST equal TdActionButton.presets
-         * (src/form/td-action-button.js; parity: test/php/td-action-button.test.js). Plan v0.36.0 QĐ 11.
-         * v0.56.0 (plan A2): + the kit presets archive / restore / discontinue (JS KIT_PRESETS), after the dcms2 ones.
+         * (src/form/td-action-button.js; parity: test/php/td-action-button.test.js). CHANGELOG v0.36.0
+         * v0.56.0: + the kit presets archive / restore / discontinue (JS KIT_PRESETS), after the dcms2 ones.
          * A site adds / replaces presets with Td::registerActionPresets() (and the same in JS: TdActionButton.registerPreset).
          */
         public const ACTION_PRESETS = [
@@ -419,7 +419,7 @@ namespace TdComponents {
         public const SSR_MEDIA_GALLERY = 'media-gallery@2';
         /** v0.43.0 (decision 6, owner O2): hard ceiling of a gallery = the default max (TdMediaGallery.MAX_ITEMS). */
         public const MEDIA_GALLERY_MAX_ITEMS = 100;
-        /** v0.51.0 (plan v0.51.0-gallery-caption QĐ 7 / 8): the alt / caption hard ceilings (code points) = GALLERY_ALT_MAX / GALLERY_CAPTION_MAX. */
+        /** v0.51.0: the alt / caption hard ceilings (code points) = GALLERY_ALT_MAX / GALLERY_CAPTION_MAX. */
         public const MEDIA_GALLERY_ALT_MAX = 500;
         public const MEDIA_GALLERY_CAPTION_MAX = 1000;
         /** v0.43.0: default texts of td_media_gallery = TdMediaGallery.labels (a site overriding the JS labels gets a safe re-render). */
@@ -1000,7 +1000,7 @@ namespace TdComponents {
         }
 
         /**
-         * v0.94.0 (plan v0.94.0-icons-picker §7): the registered (canonical) name of `$name` — itself when registered
+         * v0.94.0: the registered (canonical) name of `$name` — itself when registered
          * (core / site), else the target of a kit alias, else null. Same rule as resolveIconName() in JS.
          */
         public static function iconName(string $name): ?string
@@ -1010,7 +1010,7 @@ namespace TdComponents {
         }
 
         /**
-         * v0.94.0 (plan §7): the icon search metadata — `[name => ['label' => …, 'keywords' => ['en' => […], 'vi' => […]]]` —
+         * v0.94.0: the icon search metadata — `[name => ['label' => …, 'keywords' => ['en' => […], 'vi' => […]]]` —
          * of the kit (src/icons/icons-search.json, read lazily on the FIRST call, then cached) merged with the site's
          * (registerIconSearchData). A missing / broken file → the site entries only + one E_USER_WARNING. An explicit API for
          * the server's own use (a server-side list / search); td_icon_picker() and Td::icon() never read it.
@@ -1057,7 +1057,7 @@ namespace TdComponents {
         }
 
         /**
-         * v0.94.0 (plan §7, twin of registerIconSearchData() in JS): search metadata for SITE icons. Rules of
+         * v0.94.0 (of registerIconSearchData() in JS): search metadata for SITE icons. Rules of
          * src/icons/icon-search-schema.js: name = icon name rule, not a core icon, not already given metadata; entry exactly
          * `label` + `keywords` (`en` + `vi`); every text a string, NFC (without intl: no combining mark at all), trimmed, 1–48 characters, no control
          * character; 1–12 keywords per language, no two equal after folding; at most 2000 entries per call. Anything invalid
@@ -1265,7 +1265,7 @@ namespace TdComponents {
         }
 
         /**
-         * v0.56.0 (plan A3): register (or replace) action presets of td_action_button — the PHP twin of
+         * v0.56.0: register (or replace) action presets of td_action_button — the PHP twin of
          * `TdActionButton.registerPreset()` (same rules: kebab-case name, non-empty label (trimmed), tone standard |
          * warning | danger (default standard), an icon Td::hasIcon() knows). Anything invalid → InvalidArgumentException
          * and NOTHING of the batch is registered. A site preset wins over the kit preset of the same name. Register the
@@ -1765,7 +1765,7 @@ namespace {
 
     /**
      * v0.96.0 — the page's action buttons next to its title: `<td-page-actions data-td-ssr="page-actions@1">` + one
-     * td_button() / td_link() per action (plan v0.96.0-action-fold §6.7). Works without JS (every button shown, the row
+     * td_button() / td_link() per action (CHANGELOG v0.96.0). Works without JS (every button shown, the row
      * wraps); `@dazzxq/td-components/page-actions` folds them (2 secondaries + the primary last; the rest in "…").
      * $actions: list of arrays (a `null` entry is skipped — handy for permission checks) with `label` (required; empty →
      * action dropped + E_USER_WARNING), `href` (through Td::safeUrl; rejected → printed as a button + E_USER_WARNING),
@@ -2418,7 +2418,7 @@ namespace {
     }
 
     /**
-     * v0.29.0 tree select (plan v0.29.0-tree M8). A native `<select>` that works without JS, inside `<td-tree-select>`
+     * v0.29.0 tree select (CHANGELOG v0.29.0). A native `<select>` that works without JS, inside `<td-tree-select>`
      * (upgraded by `@dazzxq/td-components/tree-select`): options in PREORDER, the indent is NBSP at the start of the
      * text (2 per level — never a dash in the label) + `data-level` + `data-label` (clean label) + `data-description`.
      * $tree: nodes ['value' => string|int|float, 'label' => …, 'children' => [...], 'disabled' => bool, 'description' => …];
@@ -2692,7 +2692,7 @@ namespace {
     }
 
     /**
-     * v0.54.0 (CHANGELOG v0.54.0 QĐ 12): `<td-hint for="{for}" id="{id}">…</td-hint>` — a helper line
+     * v0.54.0: `<td-hint for="{for}" id="{id}">…</td-hint>` — a helper line
      * for a control that is NOT a kit form control (a site's own input, select, group). $content: a string is TEXT
      * (escaped); markup only through the explicit trusted wrapper `Td::html($markup)` (TdTrustedHtml — the site's own
      * template, never user input; security-model §2). The id defaults to `{for}-hint`; PHP cannot edit the control's
@@ -2762,7 +2762,7 @@ namespace {
     }
 
     /**
-     * CSS-only round avatar (v0.105.0, plan v0.105.0-avatar; src/styles/components/avatar.css). $src through
+     * CSS-only round avatar (v0.105.0; src/styles/components/avatar.css). $src through
      * td__media_url (https / http / scheme-less; javascript: / data: / mailto: refused) → `img.td-avatar` (alt="",
      * width / height = the size in px, lazy, async decode); no usable $src → `span.td-avatar.td-avatar--empty`
      * (aria-hidden) with Td::avatarInitial($name) ('?' when empty). $size xs | sm | m | lg (unknown → m). No options:
@@ -2782,7 +2782,7 @@ namespace {
     }
 
     /**
-     * CSS-only card with a cover image (plan v0.95.0-card): `a.td-card` (the whole card is ONE link) or, without a
+     * CSS-only card with a cover image (CHANGELOG v0.95.0): `a.td-card` (the whole card is ONE link) or, without a
      * usable link, the same tree on a `div.td-card` (static card — no dead link, no warning). No JS, no custom element.
      * Tree: `span.td-card__media` (img or placeholder icon) · `span.td-card__body` (title, `span.td-card__badges`, meta).
      * $title is TEXT (escaped). Options: href (Td::safeUrl; mailto: / tel: refused), target (Td::TARGETS; _blank →
@@ -3188,7 +3188,7 @@ namespace {
     }
 
     /**
-     * v0.30.0 number / money field (contract number-input@1, plan v0.30.0 M3). Default: a NATIVE field that works
+     * v0.30.0 number / money field (contract number-input@1, CHANGELOG v0.30.0). Default: a NATIVE field that works
      * without JS — `div.td-field.td-number` > [label] + `div.td-number__box` > [prefix] `input.td-number__control`
      * (type number: the browser checks range / step / characters and submits the clean number; no thousands grouping
      * without JS) [suffix] [hidden unit text] + footer (error / hint) + status region. `element` (bool, default
@@ -3387,7 +3387,7 @@ namespace {
     }
 
     /**
-     * @internal v0.55.0 (plan v0.55.0-affix-number QĐ 11) — the table pair of a `locale` option (whole tag, case-insensitive;
+     * @internal v0.55.0 — the table pair of a `locale` option (whole tag, case-insensitive;
      * a regional tag is listed or it is not in the table), else null. Same rules as tableSeparators() in
      * src/utils/number-locale.js.
      * @return array{0:string,1:string}|null
@@ -3402,7 +3402,7 @@ namespace {
     }
 
     /**
-     * @internal v0.55.0 (Codex plan r1 #2) — resolveSeparators() of src/utils/number-locale.js: [group, decimal] from the
+     * @internal v0.55.0 — resolveSeparators() of src/utils/number-locale.js: [group, decimal] from the
      * locale pair (null = no locale: the v0.54 rules) and the explicit separators (anything not allowed = absent). An explicit
      * side wins; the inferred other side moves off it when they would be equal; both explicit and equal → the group wins.
      * @return array{0:string,1:string}
@@ -3461,7 +3461,7 @@ namespace {
      * @return array{prefix:array{0:?string,1:?string},suffix:array{0:?string,1:?string},unit:?string,attrs:array<string,?string>}|null
      */
     /**
-     * @internal v0.58.0 (plan v0.58.0-floating-label QĐ 2, 5, 13 + M0 F1): `label_mode => 'floating'` with a non-empty label
+     * @internal v0.58.0 (CHANGELOG v0.58.0 + M0 F1): `label_mode => 'floating'` with a non-empty label
      * (anything else: null = the top label, byte-identical). Root classes ` td-field--floating` [+ ` td-field--always-float`
      * for the date family / an affix] [+ ` td-field--ph-label` without a real placeholder] and the control placeholder (the
      * real one, else the label text — hidden by td.css, it equals the accessible name). Same rule as <td-input-field>.
@@ -3559,7 +3559,7 @@ namespace {
     }
 
     /**
-     * v0.32.0 media field (contract media-field@2 since v0.79.0, plan v0.32.0-media-picker decisions 24-25, 29) — ALWAYS the element:
+     * v0.32.0 media field (contract media-field@2 since v0.79.0, CHANGELOG v0.32.0) — ALWAYS the element:
      * `<td-media-field data-td-ssr="media-field@2" …>` + the exact tree <td-media-field> renders (label, frame with the
      * SVG ratio sizer + the open button showing the empty prompt / preview image / file name + the corner tools (crop
      * icon, X) inside the frame, the ratio text below it, the alt
@@ -3578,7 +3578,7 @@ namespace {
      * crop (array x / y / width / height in 0..1, or the JSON v1 string → printed / submitted as JSON v1; invalid → null +
      * one E_USER_WARNING), prompt, id (host id; inner ids derive from it), class, attrs (host: allowlisted; owned names
      * and data-td-* reserved). `usage` + a name ending in `[]` → nothing is named (not submitted) + one E_USER_WARNING.
-     * v0.35 (plan v0.35.0-cropper decisions 27-31; `usage` only — without it: dropped + ONE E_USER_WARNING): croppable
+     * v0.35 (CHANGELOG v0.35.0; `usage` only — without it: dropped + ONE E_USER_WARNING): croppable
      * (bool: prints the "Cắt ảnh" button, hidden by td.css until the element is defined like Đổi / Gỡ, and `hidden`
      * unless the field holds an image with a preview_src; then preview_src MUST be the whole, un-cropped image — any
      * size), crop_ratio (`W/H`, `W:H`, one number or `free`; invalid → dropped + one E_USER_WARNING), crop_mode / crop_shape
@@ -4009,7 +4009,7 @@ namespace {
     }
 
     /**
-     * v0.43.0 media gallery (contract media-gallery@1, plan v0.43.0-media-gallery decisions 8, 14-15b, 19; ADR 0021) —
+     * v0.43.0 media gallery (contract media-gallery@1, CHANGELOG v0.43.0; ADR 0021) —
      * ALWAYS the element `<td-media-gallery data-td-ssr="media-gallery@1" …>` + the exact tree <td-media-gallery>
      * renders (head with label + count, `ul.td-media-gallery__list` with one `li` per item — sizer, preview, handle,
      * Cắt / Gỡ buttons, the alt input in `usage` mode —, the Add button, the live regions, the sort help, helper + error
@@ -4091,7 +4091,7 @@ namespace {
             }
         }
 
-        // v0.51.0 (plan v0.51.0-gallery-caption QĐ 1-2, 8, 18): the caption (usage only; true | 'line' | 'multiline',
+        // v0.51.0: the caption (usage only; true | 'line' | 'multiline',
         // anything else → line + a warning) and the soft length limits (strict integers; invalid → off + ONE warning each,
         // never the value)
         $captionMode = null;
@@ -4353,7 +4353,7 @@ namespace {
         foreach ($items as $x) {
             $id = $x['id'] ?? null;
             if (is_int($id)) {
-                $id = (string) $id; // decision 19 (plan review r2 #4): 0 → "0", -1 → "-1"
+                $id = (string) $id; // decision 19: 0 → "0", -1 → "-1"
             }
             // review round 1 SEC-1: bytes bounded BEFORE any scan (512 UTF-16 units ≤ 2048 UTF-8 bytes), valid UTF-8 only
             if (!is_string($id) || $id === '' || strlen($id) > 2048 || preg_match('//u', $id) !== 1 || td__utf16_length($id) > 512) {
@@ -4388,7 +4388,7 @@ namespace {
 
     /** @internal v0.43.0: length of a UTF-8 string in UTF-16 code units (JS `String#length`); invalid UTF-8 → PHP_INT_MAX. */
     /**
-     * @internal v0.51.0 (plan v0.51.0-gallery-caption QĐ 3) = normCaption() of src/utils/media-field-model.js
+     * @internal v0.51.0 = normCaption() of src/utils/media-field-model.js
      * (test/ssr/media-text.cases.json): not a string / invalid UTF-8 within the first 4000 code points → ''; only those 4000 code points read; CRLF / CR → LF; C0 except TAB / LF, DEL and C1
      * dropped; cut at 1000 code points (Td::MEDIA_GALLERY_CAPTION_MAX). Never trimmed.
      */
@@ -4440,7 +4440,7 @@ namespace {
     }
 
     /**
-     * @internal v0.51.0 QĐ 8 (Codex plan-review r1 #4) = parseLimit() (test/ssr/media-limit.cases.json): an int (not a
+     * @internal v0.51.0 QĐ 8 = parseLimit() (test/ssr/media-limit.cases.json): an int (not a
      * bool) or a string matching exactly `^[1-9][0-9]{0,6}$`, within 1..$ceiling → [n, false]; null → [null, false]
      * (absent: off, silent); anything else → [null, true] (off + the caller's warning).
      * @return array{0: ?int, 1: bool}
@@ -4466,7 +4466,7 @@ namespace {
     }
 
     /**
-     * v0.31.0 masked value (contract masked-value@1, plan v0.31.0-sortable-masked M6): ALWAYS the element
+     * v0.31.0 masked value (contract masked-value@1, CHANGELOG v0.31.0): ALWAYS the element
      * `<td-masked-value data-td-ssr="masked-value@1" class="td-masked">` + `span.td-masked__text` (the masked string) + the
      * toggle (hidden while the element is undefined — no dead button) + the live region, exactly as <td-masked-value>
      * renders them; hydrated IN PLACE by `@dazzxq/td-components/masked-value`.
@@ -4508,7 +4508,7 @@ namespace {
     }
 
     /**
-     * v0.38.0 scan input for keyboard-wedge barcode scanners (contract scan-input@1, plan v0.38.0-scan-input QĐ 19).
+     * v0.38.0 scan input for keyboard-wedge barcode scanners (contract scan-input@1, CHANGELOG v0.38.0).
      * SINGLE (default): a NATIVE text field that works without JS (Enter submits the form — accepted without JS) —
      * `div.td-scan` > [label] + `div.td-scan__box` > `input.td-scan__input` (autocomplete / autocapitalize / autocorrect off,
      * spellcheck false, enterkeyhint done, name / value / required…) [+ the error note]; `element` (bool, default
@@ -4626,7 +4626,7 @@ namespace {
     }
 
     /**
-     * v0.40.0 (plan v0.39.0-filters-range QĐ 26): a date (or date-time) RANGE — always the element
+     * v0.40.0 (CHANGELOG v0.39.0): a date (or date-time) RANGE — always the element
      * `<td-datetime-range data-td-ssr="datetime-range@1">`. Without JS it is two native `<input type="date|datetime-local">`
      * named `{name}[start]` / `{name}[end]` (or `start_name` / `end_name`) with min / max and the per-side `required`
      * (true / 'both' → both, 'start' / 'end' → that input only); with JS the element adopts the markup in place (its own
@@ -4636,7 +4636,7 @@ namespace {
      * minute_step, form_value_format (iso | display | db), start_name, end_name, placeholder, error, attrs (host),
      * class, id. v0.59.0 `allow_open_end` (bool): host `allow-open-end`; the end is never required (required / both →
      * the start native only; 'end' → none); start without end → trigger "{start} – Không hạn".
-     * v0.63.0 `editable` (bool): host `editable` only (typed dates on desktop, plan v0.63.0-typed-dates § A) — the SSR markup is
+     * v0.63.0 `editable` (bool): host `editable` only (typed dates on desktop, CHANGELOG v0.63.0 § A) — the SSR markup is
      * unchanged; the element does not adopt it (another markup) and takes the safe-render path with the live native values.
      */
     function td_datetime_range(string $name, ?string $start = null, ?string $end = null, array $o = []): string
@@ -4750,14 +4750,14 @@ namespace {
     }
 
     /**
-     * v0.56.0 (plan v0.56.0-repeater-icons-date D1–D9) — ONE date (or date-time) field: always the element
+     * v0.56.0 (CHANGELOG v0.56.0 D1–D9) — ONE date (or date-time) field: always the element
      * `<td-datetime-picker data-td-ssr="datetime-picker@2">` (like td_datetime_range). Without JS it is a native
      * `<input type="date|datetime-local">` named `$name` (min / max / step / required / disabled checked by the browser,
      * styled like the trigger); with JS the element adopts the markup in place (its own gate), takes the LIVE native value
      * and removes the native input (FormData keeps one entry — the host's). Default mode `datetime` = the element's;
      * `td_date()` forces `date`. Values / bounds: `dd/mm/yyyy[ - hh:mm]`, `yyyy-mm-dd`, `yyyy-mm-ddThh:mm[:ss]`, DB
      * `yyyy-mm-dd hh:mm[:ss]` (td__dtr_parts); an invalid value / bound is dropped.
-     * v0.60.0 (contract `datetime-picker@2`, plan v0.60.0-calendar-picker B3 / B5): the implicit 2000–2099 year window of
+     * v0.60.0 (contract `datetime-picker@2`, CHANGELOG v0.60.0 B3 / B5): the implicit 2000–2099 year window of
      * v0.56–v0.59 is GONE — every representable date (years 1–9999, td__dtr_parts) is printed, nothing is dropped for its
      * year and no warning is raised. The native input gets no implicit `min`; its `max` is the site's, else `9999-12-31`
      * (`T23:59` in datetime mode): the limit of what the kit represents — a native date input without `max` accepts a
@@ -4767,7 +4767,7 @@ namespace {
      * No JS the browser submits its own format: date `yyyy-mm-dd` (= iso), datetime `yyyy-mm-ddThh:mm`.
      * v0.59.0 `clearable` (bool): host `clearable` + `div.td-dtp--clearable` + the clear button after the trigger
      * (`hidden` without a value / when required / disabled; invisible until the element is defined — no dead control).
-     * v0.63.0 `editable` (bool): host `editable` only (typed dates on desktop, plan v0.63.0-typed-dates § A) — the SSR markup is
+     * v0.63.0 `editable` (bool): host `editable` only (typed dates on desktop, CHANGELOG v0.63.0 § A) — the SSR markup is
      * unchanged; the element does not adopt it (another markup) and takes the safe-render path with the live native value.
      */
     function td_datetime_picker(string $name, ?string $value = null, array $o = []): string
@@ -4876,7 +4876,7 @@ namespace {
     }
 
     /**
-     * v0.56.0 (plan D1, Q1): one DATE field (no time) — td_datetime_picker() with `mode` forced to `date` (whatever the
+     * v0.56.0: one DATE field (no time) — td_datetime_picker() with `mode` forced to `date` (whatever the
      * options say). Submits `yyyy-mm-dd` with or without JS (form_value_format iso / db).
      */
     function td_date(string $name, ?string $value = null, array $o = []): string
@@ -4980,7 +4980,7 @@ namespace {
     }
 
     /**
-     * v0.39.0 active filter chips (contract filter-chips@1, plan v0.39.0-filters-range QĐ 11–16) — ALWAYS the element
+     * v0.39.0 active filter chips (contract filter-chips@1, CHANGELOG v0.39.0) — ALWAYS the element
      * `<td-filter-chips data-td-ssr="filter-chips@1">` + the exact tree <td-filter-chips> builds, hydrated IN PLACE by
      * `@dazzxq/td-components/filter-chips`: `div.td-filter-chips[role=group][aria-label]` > `ul.td-filter-chips__list`
      * > one `li.td-filter-chips__item[data-id][data-key][data-removable]` per item = `span.td-filter-chips__label` +
@@ -5187,10 +5187,10 @@ namespace {
         return preg_match('/^.{0,' . $max . '}/su', $s, $m) === 1 ? $m[0] : '';
     }
 
-    // --- v0.45.0 td_steps / td_timeline (plan v0.45.0-steps-timeline) ------------------------------------------------
+    // --- v0.45.0 td_steps / td_timeline (CHANGELOG v0.45.0) ------------------------------------------------
 
     /**
-     * v0.45.0 multi-step progress (contract steps@1, plan v0.45.0-steps-timeline QĐ S1–S6, G3) — ALWAYS the element
+     * v0.45.0 multi-step progress (contract steps@1, CHANGELOG v0.45.0) — ALWAYS the element
      * `<td-steps data-td-ssr="steps@1">` + the exact tree <td-steps> builds, hydrated IN PLACE by
      * `@dazzxq/td-components/steps`: `div.td-steps[role=group][aria-label]` (navigation none) | `nav.td-steps[aria-label]`
      * > `ol.td-steps__list[role=list]` > `li.td-steps__item[data-key][data-state][data-disabled?]` > the step
@@ -5422,7 +5422,7 @@ namespace {
     }
 
     /**
-     * v0.45.0 event timeline (contract timeline@1, plan v0.45.0-steps-timeline QĐ T1–T10, G3) — ALWAYS the element
+     * v0.45.0 event timeline (contract timeline@1, CHANGELOG v0.45.0) — ALWAYS the element
      * `<td-timeline data-td-ssr="timeline@1" time-zone="…">` + the exact tree <td-timeline> builds, hydrated IN PLACE by
      * `@dazzxq/td-components/timeline`: `div.td-timeline` > day groups `div.td-timeline__day[data-day]` (heading
      * `h{n}.td-timeline__day-title` > `time.td-timeline__day-label[datetime]`; group "none": one `data-day="all"` group
@@ -5791,7 +5791,7 @@ namespace {
     }
 
     /**
-     * v0.50.0 read-only star rating (contract rating@1, plan v0.50.0-rating-carousel R1–R13) — ALWAYS the element
+     * v0.50.0 read-only star rating (contract rating@1, CHANGELOG v0.50.0 R1–R13) — ALWAYS the element
      * `<td-rating data-td-ssr="rating@1">` + the full tree <td-rating> builds (no JS needed: td.css paints it; the module
      * adopts it in place): [`span.td-rating__value[aria-hidden]` "4,5" when show_value] + `span.td-rating__stars[aria-hidden]`
      * > `max` × `span.td-rating__star[data-fill=0|10|…|100]` > two `svg.td-icon[data-icon=star]` (`td-rating__off`,
@@ -5876,7 +5876,7 @@ namespace {
     }
 
     /**
-     * v0.50.0 horizontal carousel (contract carousel@1, plan v0.50.0-rating-carousel C1–C21, ADR 0024) — ALWAYS the
+     * v0.50.0 horizontal carousel (contract carousel@1, CHANGELOG v0.50.0 C1–C21, ADR 0024) — ALWAYS the
      * element `<td-carousel data-td-ssr="carousel@1" role="region" aria-roledescription="băng chuyền" aria-label>` + the
      * frame <td-carousel> builds: `div.td-carousel__viewport` > `div.td-carousel__track` > one `div.td-carousel__slide
      * [role=group][aria-roledescription=mục][aria-label="n / total"]` per slide; `div.td-carousel__controls[data-td-js-only]`
@@ -6045,7 +6045,7 @@ namespace {
     }
 
     /**
-     * @internal v0.54.0 (plan v0.54.0-hint QĐ 11): the helper text option of a form helper — `helper_text` (canonical,
+     * @internal v0.54.0: the helper text option of a form helper — `helper_text` (canonical,
      * every td_* form helper), else `hint` where it was the historical name (td_field / td_number_input). Text only.
      */
     function td__helper_opt(array $o, bool $hintAlias = false): ?string
@@ -6291,7 +6291,7 @@ namespace {
             $locked = !empty($o['locked']);
             $lockReason = $cut($o['locked_reason'] ?? null);
             // v0.54.0 (QĐ 10): visible state texts (CSS shows the current one; never wired into aria-describedby here —
-            // without JS the description could not follow a flip: Codex plan-review r2 #13)
+            // without JS the description could not follow a flip:)
             $onText = $cut($o['on_text'] ?? null);
             $offText = $cut($o['off_text'] ?? null);
         }
@@ -8148,7 +8148,7 @@ namespace {
         return $html;
     }
 
-    // --- v0.47.0 td_check_matrix (CHANGELOG v0.47.0 QĐ 4–6, 10–13, 27–30) -------------
+    // --- v0.47.0 td_check_matrix (CHANGELOG v0.47.0) -------------
 
     /**
      * @internal Text rule of src/utils/check-matrix-model.js normalizeMatrixText() (byte parity): tab / CR / LF / FF /
@@ -8707,7 +8707,7 @@ namespace {
 
     /**
      * Permission-style checkbox grid rows × columns (v0.47.0) — `<td-check-matrix data-td-ssr="check-matrix@1">` + the FULL
-     * no-JS form (plan QĐ 27–30): one hidden marker `name[col]=""` per column first, a checkbox `name[col][]=row` per
+     * no-JS form (CHANGELOG v0.47.0): one hidden marker `name[col]=""` per column first, a checkbox `name[col][]=row` per
      * applicable cell (a locked-ticked cell: disabled checkbox + a hidden input right after it), the sentinel
      * `name[_v]=1` last. PHP reads `['col' => ['row', …], 'empty-col' => '', '_v' => '1']`. The server MUST reject a post
      * without `_v` (max_input_vars cut it) and enforce locks itself.
@@ -8912,7 +8912,7 @@ namespace {
     }
 
     /**
-     * v0.48.0 (plan v0.48.0-color-picker QĐ 1, 19b): THE server normalisation of a colour setting — call it on every POSTed
+     * v0.48.0: THE server normalisation of a colour setting — call it on every POSTed
      * value BEFORE validating / storing. `#rgb` / `#rrggbb` (the `#` optional, case-insensitive, surrounding white space
      * ignored) → `#rrggbb` lowercase; `''` / null / white space → `''` (no colour); anything else (another type, longer
      * than 64, rgb(), names, alpha) → null — answer 422. Contract: the stored value is the RESULT of this function, which
@@ -8944,7 +8944,7 @@ namespace {
     }
 
     /**
-     * v0.48.0 (plan v0.48.0-color-picker QĐ 19): a colour field. NATIVE by default (works without JS): `div.td-color` >
+     * v0.48.0: a colour field. NATIVE by default (works without JS): `div.td-color` >
      * [label] + `div.td-color__box` > grey swatch + `input.td-color__input[type=text]` with name / value / `pattern`
      * `#[0-9a-fA-F]{6}` (only #RRGGBB without JS — never type=color, which cannot be empty). ELEMENT mode (`element => true`
      * or Td::configure ssr_elements) wraps the same field in `<td-color-picker data-td-ssr="color-picker@1">`, adopted IN
@@ -9171,7 +9171,7 @@ namespace {
     }
 
     /**
-     * v0.100.0 (ADR 0012, plan v0.100.0-batch C; contract `dropzone@1`): a file field.
+     * v0.100.0 (ADR 0012, CHANGELOG v0.100.0 C; contract `dropzone@1`): a file field.
      * NATIVE by default (works without JS): a `div.td-field` > [label] + `input.td-field__control[type=file]` (name, accept,
      * multiple, required, disabled; the browser validates `required`) + the hint as helper text. `max_size` / `max_files` /
      * `accept_label` / `prompt_*` / `hint_style` / `preview` need the element and are dropped here. ELEMENT mode
@@ -9300,7 +9300,7 @@ namespace {
     }
 
     /**
-     * v0.94.0 (plan v0.94.0-icons-picker §7): THE server normalisation of an icon setting (td_icon_picker) — call it on
+     * v0.94.0: THE server normalisation of an icon setting (td_icon_picker) — call it on
      * every POSTed value BEFORE validating / storing (the picker is not a safety boundary). A string matching the icon
      * name rule AND known to Td::hasIcon() → its canonical name (alias → target); `''` / null → `''` (no icon); anything
      * else (unknown name, bad format, another type) → null — answer 422.
@@ -9386,7 +9386,7 @@ namespace {
     }
 
     /**
-     * v0.94.0 (plan v0.94.0-icons-picker §7, contract icon-picker@1): an icon field — ALWAYS the element
+     * v0.94.0 (contract icon-picker@1): an icon field — ALWAYS the element
      * `<td-icon-picker data-td-ssr="icon-picker@1">` + the tree <td-icon-picker> builds (adopted IN PLACE by
      * `@dazzxq/td-components/icon-picker`), plus a hidden input carrying name / value for the form until the upgrade (then
      * removed: ElementInternals submits). The trigger shows the icon + its CANONICAL name (never the search metadata, except
@@ -9516,7 +9516,7 @@ namespace {
     }
 
     /**
-     * v0.49.0 choice group (contract choice-group@1, plan v0.49.0-choice-stepper QĐ 22, ADR 0023) — ALWAYS the element
+     * v0.49.0 choice group (contract choice-group@1, CHANGELOG v0.49.0, ADR 0023) — ALWAYS the element
      * `<td-choice-group data-td-ssr="choice-group@1">` + the exact tree <td-choice-group> renders, with NATIVE radios that
      * carry the real `name` (+ `required` on every radio, `checked` on the selected one): the form submits `name=value`,
      * arrows / Space / Tab work, no JS. `@dazzxq/td-components/choice-group` adopts it IN PLACE (same radio nodes: checked +

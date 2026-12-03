@@ -1,4 +1,4 @@
-// v0.94.0 (plan v0.94.0-icons-picker §5.3, §9.1): the one validator of icon search metadata.
+// v0.94.0: the one validator of icon search metadata.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import {
@@ -9,7 +9,7 @@ import { fold } from '../utils/typeahead.js';
 const ok = () => ({ label: 'Thùng rác', keywords: { en: ['trash', 'delete', 'bin'], vi: ['xoá', 'thùng rác'] } });
 const bad = (entry, re, name = 'trash') => assert.throws(() => validateSearchEntry(name, entry), (e) => e instanceof TypeError && re.test(e.message));
 
-test('limits are the plan numbers', () => {
+test('limits are the design numbers', () => {
   assert.deepEqual({ ...ICON_SEARCH_LIMITS }, { textMax: 48, keywordsMax: 12, entriesMax: 2000, queryMax: 64, queryWordsMax: 8 });
   assert.deepEqual([...ICON_SEARCH_LANGS], ['en', 'vi']);
   assert.ok(Object.isFrozen(ICON_SEARCH_LIMITS));
@@ -90,12 +90,12 @@ test('security: a multi-MB label / keyword is refused by the UTF-16 length guard
   assert.ok(validateSearchEntry('trash', { ...ok(), label: '😀'.repeat(48) }));
 });
 
-// --- v0.96.1: validateIconGroups / isSearchText (plan v0.96.0-icon-picker D5, §10) ---
+// --- v0.96.1: validateIconGroups / isSearchText (CHANGELOG v0.96.0 D5, §10) ---
 
 const grp = (over = {}) => ({ key: 'actions', label: 'Thao tác', icons: ['home', 'trash'], ...over });
 const badGroups = (groups) => assert.throws(() => validateIconGroups(groups), (e) => e instanceof TypeError);
 
-test('groups: limits are the plan numbers', () => {
+test('groups: limits are the design numbers', () => {
   assert.ok(Object.isFrozen(ICON_GROUP_LIMITS));
   assert.ok(Object.values(ICON_GROUP_LIMITS).every((n) => Number.isInteger(n) && n > 0));
 });

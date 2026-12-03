@@ -1,5 +1,5 @@
 /**
- * v0.32.0 (plan v0.32.0-media-picker, decision 30) — the ONE URL gate for every `src` the media picker and the media
+ * v0.32.0 — the ONE URL gate for every `src` the media picker and the media
  * field set (thumbnails, previews, posters, the field's `preview-src`). Adapter URLs are display-only: never identity,
  * never a form value.
  *
@@ -61,7 +61,7 @@ export function safeMediaUrl(url, opts = {}) {
 }
 
 /**
- * v0.33.0 (plan v0.33.0-media-picker-dcms-parity, decision 24 / invariant 31b) — the gate for the usage links of a
+ * v0.33.0 (CHANGELOG v0.33.0 / invariant 31b) — the gate for the usage links of a
  * blocked delete (`<a href target="_blank" rel="noopener noreferrer">`). Same allowlist as `safeMediaUrl` — `https:`,
  * `http:` only on an `http:` page, relative input resolving to those — and NEVER `blob:` (`allowBlob` is ignored).
  * Refused → '' (render the label as plain text, without a link).

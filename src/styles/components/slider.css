@@ -1,5 +1,5 @@
 /*
- * td-slider (src/form/td-slider.js) — plan v0.8.0-batch2 D11/D12/D14. Content-layer control: the track is a fill,
+ * td-slider (src/form/td-slider.js) — CHANGELOG v0.8.0 D11/D12/D14. Content-layer control: the track is a fill,
  * the thumb is SOLID with one soft shadow — also while dragged ([data-dragging]): v0.20.0 minimal surfaces, no lens,
  * no blur, no glow, no lift scale. Only its position moves.
  * Geometry: the native range (opacity 0) covers the whole .td-slider__control (≥ 24 px, 44 px on touch) and its
@@ -250,7 +250,7 @@
 	}
 
 	/*
-	 * v0.137.0 range mode (plan v0.137.0-slider-range): two native ranges stacked over the control. Only their native
+	 * v0.137.0 range mode (CHANGELOG v0.137.0): two native ranges stacked over the control. Only their native
 	 * thumbs take the pointer (a thumb drag stays native); the track is the component's own pointer target (nearest
 	 * thumb jumps + follows) → touch-action none on the control, like the single range input.
 	 * Host custom properties: --td-slider-pct-start / --td-slider-pct-end (0…1, CSSOM).

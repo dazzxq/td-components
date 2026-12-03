@@ -1,5 +1,5 @@
 /**
- * Selection model of td-table row selection (v0.37.0, plan v0.37.0-table-row-selection QĐ 3–4, 10–15). Pure (no DOM),
+ * Selection model of td-table row selection (v0.37.0). Pure (no DOM),
  * internal (no subpath export); unit-tested by key-selection.test.js.
  *
  * Identity: a key is valid when it is a non-empty string, a finite number or a bigint; its identity is `String(key)`

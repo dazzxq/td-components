@@ -5,7 +5,7 @@ import { renderMatrix, MATRIX_LABELS } from '../utils/check-matrix-render.js';
 // DOM nodes are compared as booleans (`a === b`): a failing chai assertion carrying DOM nodes hangs the runner.
 // NO static import of the component: <td-check-matrix> is defined LATE (dynamic import below), after the no-JS checks.
 
-// v0.47.0 (ADR 0012 + 0022, plan v0.47.0-check-matrix QĐ 28–29, M6) — td_check_matrix() / <td-check-matrix> hydrate,
+// v0.47.0 (ADR 0012 + 0022) — td_check_matrix() / <td-check-matrix> hydrate,
 // contract `check-matrix@1`, in Chromium, Firefox AND WebKit. The markup is EXACTLY what php/td.php prints for every case
 // of test/ssr/check-matrix.fixtures.json (test/ssr/fixtures/check-matrix.html, kept fresh by
 // test/php/td-ssr-check-matrix.test.js; the PHP test also proves it equals renderMatrix({ ssr }) byte for byte).

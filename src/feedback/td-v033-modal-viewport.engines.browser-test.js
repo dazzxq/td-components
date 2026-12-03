@@ -2,7 +2,7 @@ import { expect } from '@esm-bundle/chai';
 import { setViewport } from '@web/test-runner-commands';
 import { TdModal } from './td-modal.js';
 
-// v0.33.0 — .td-modal--viewport safe area (CHANGELOG v0.33.0, decisions 4 + 5).
+// v0.33.0 — .td-modal--viewport safe area (CHANGELOG v0.33.0 + 5).
 // Test browsers have env(safe-area-inset-*) = 0, so the ADDED inset must leave exactly the base padding: proof that the
 // header / footer never lose their padding to a bare env(). The body gets only the (zero) side insets.
 const link = document.createElement('link');
@@ -108,7 +108,7 @@ for (const [w, h] of [[390, 844], [1440, 900]]) {
       const header = getComputedStyle(root.querySelector('.td-modal__header'));
       const footer = getComputedStyle(root.querySelector('.td-modal__footer'));
       const body = getComputedStyle(root.querySelector('.td-modal__body'));
-      // v0.36.0 (plan QĐ 60): below 720 the chrome is compact — header 6px, footer 8px block padding
+      // v0.36.0: below 720 the chrome is compact — header 6px, footer 8px block padding
       const hp = innerWidth < 720 ? '6px' : sm;
       const fp = innerWidth < 720 ? '8px' : sm;
       expect(header.paddingTop).to.equal(hp);

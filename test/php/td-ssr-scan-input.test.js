@@ -1,4 +1,4 @@
-// v0.38.0 (plan v0.38.0-scan-input QĐ 19, M3) — PHP side of the SSR contract `scan-input@1`:
+// v0.38.0 — PHP side of the SSR contract `scan-input@1`:
 //   - td__scan_value() == src/utils/scan-burst.js normalizeScan() on SCAN_NORMALIZE_CASES (parity), td__scan_values() ==
 //     normalizeValues();
 //   - single: NATIVE by default (works without JS), ELEMENT mode opt-in; multiple: always the element + textarea + list +

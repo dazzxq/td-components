@@ -4,7 +4,7 @@ import { TdSelectionBar } from './td-selection-bar.js';
 import './td-media-grid.js';
 import { fillIconSlots } from '../icons/td-icon.js';
 
-// v0.95.0 (CHANGELOG v0.95.0 §5 / §11.2) — <td-selection-bar>: group / for, count,
+// v0.95.0 (CHANGELOG v0.95.0 / §11.2) — <td-selection-bar>: group / for, count,
 // empty, selection-change, × / Esc, selection-action + auto-clear (§5.7) and preventDefault(), lock, site-disabled
 // buttons, compact + overflow + "…", --td-selection-bar-offset, live region, XSS. Chromium + Firefox + WebKit.
 // Synthetic clicks (not in POINTER_FILES); keys through sendKeys; waits on rAF-polled conditions.
@@ -101,7 +101,7 @@ describe('td-selection-bar — markup + count', () => {
     const ev = record(bar, 'selection-change');
     select(a, 'a1');
     click(openOf(b, 'b2'), { shiftKey: true }); // a1 → b2: 5
-    // both clicks run in one task → one microtask batch → ONE event carrying the final total (plan §4.6)
+    // both clicks run in one task → one microtask batch → ONE event carrying the final total (CHANGELOG v0.95.0)
     await waitFor(() => ev.length >= 1, 2000, 'selection-change');
     await settle();
     expect(ev.length).to.equal(1);

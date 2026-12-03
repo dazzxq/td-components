@@ -1,6 +1,6 @@
 /*
- * td-cropper (src/form/td-cropper.js) + the shared crop dialog (src/feedback/crop-dialog.js) — v0.35.0, plan
- * v0.35.0-cropper decisions 19-22 (ADR 0014 responsive, ADR 0011 minimal surfaces).
+ * td-cropper (src/form/td-cropper.js) + the shared crop dialog (src/feedback/crop-dialog.js) — v0.35.0:
+ * (ADR 0014 responsive, ADR 0011 minimal surfaces).
  * Content layer → solid toolbar controls; the box = a 1 px light line + a 1 px dark outer line (visible on any image),
  * the outside dimmed by the box's own spread shadow inside the overflow-hidden stage; no blur, no decorative shadow.
  * State (JS, never visual classes): host [data-state="loading|ready|error"] [data-error] [data-locked] (4 corners only)
@@ -9,7 +9,7 @@
  * CSSOM (JS, on the host, display px): --_tdc-img-x/y/w/h (image rect in the stage padding box), --_tdc-box-x/y/w/h
  * (relative to the image), --_tdc-focal-x/y (relative to the image). Physical coordinates (left / top) also under RTL.
  * Dialog: root .td-modal.td-modal--lg.td-crop-dialog — lg box from 720 px; full viewport below 720 px and when short.
- * v0.73.0 pan mode (plan cropper-pan-mode M1): host [data-mode="pan"] (the frame stands still, the image moves under it)
+ * v0.73.0 pan mode: host [data-mode="pan"] (the frame stands still, the image moves under it)
  * and [data-shape="circle"] — constants set by JS, absent in box mode, so every rule of them is at the end of this file
  * and no older rule changes. Same CSSOM properties: the image rect is larger than the stage, the box sits inside it.
  * v0.113.0 focal mode: host [data-mode="focal"] (JS constant) — the box, ratios, zoom and focal toggle are hidden; rules
@@ -579,7 +579,7 @@
 	}
 }
 
-/* ===== v0.73.0 pan mode: a fixed frame, the image is dragged / zoomed under it (plan cropper-pan-mode M1) ===== */
+/* ===== v0.73.0 pan mode: a fixed frame, the image is dragged / zoomed under it  ===== */
 @layer td.component {
 	/* the frame = the content box of the stage; (0,2,1) also beats the coarse-pointer padding above */
 	td-cropper[data-mode="pan"] .td-cropper__stage {
@@ -624,7 +624,7 @@
 	}
 }
 
-/* ===== v0.113.0 focal mode: a focal point only, no crop (plan v0.113.0-focal-only-mode QĐ1) ===== */
+/* ===== v0.113.0 focal mode: a focal point only, no crop (CHANGELOG v0.113.0) ===== */
 @layer td.component {
 	/* no box: its line, dim, grid and handles go with it (the whole image stays undimmed); no ratios, no zoom, and the
 	   focal tool is always on (no toggle) — "Đặt lại" is the only tool left */

@@ -1,4 +1,4 @@
-/* v0.42.0 R2-3 (plan N2): palette.js — golden palettes, dead-band boundaries (4.5 / 4.7 gate / 7), DESIGN steps, owner
+/* v0.42.0 R2-3: palette.js — golden palettes, dead-band boundaries (4.5 / 4.7 gate / 7), DESIGN steps, owner
  * decisions, hierarchy, determinism, presets = the kit's own values, and a seeded fuzz of ≥ 10 000 seed sets: every
  * token finite + in sRGB, every mandatory pair passes OR carries exactly the TD_THEME_CONTRAST_UNSATISFIABLE code, and
  * no "unsatisfiable" claim is false (an independent luminance grid search finds no colour that would pass).

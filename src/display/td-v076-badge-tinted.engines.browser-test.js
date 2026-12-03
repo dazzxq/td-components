@@ -1,8 +1,8 @@
 import { expect } from '@esm-bundle/chai';
 import { parseColor } from '../../test/tokens/color-parse.js';
 
-// v0.76.0 (CHANGELOG v0.76.0) — td-badge in Chromium, Firefox AND WebKit:
-//  1. the six variants are TINTED by default (light + dark): fill / label from the plan table, transparent 1px edge, a soft
+// v0.76.0 — td-badge in Chromium, Firefox AND WebKit:
+//  1. the six variants are TINTED by default (light + dark): fill / label from the design table, transparent 1px edge, a soft
 //     two-layer shadow;
 //  2. `--glass` (opt-in): label = --td-badge-{v}-glass-fg, translucent fill (alpha < 1), blur(12px) saturate when the engine
 //     supports it, the light edge token; next to --outline / --stamp it does nothing;
@@ -47,7 +47,7 @@ const CAN_BLUR = !!(window.CSS && (CSS.supports('backdrop-filter', 'blur(1px)') 
 const CAN_MIX = !!(window.CSS && CSS.supports('color', 'color-mix(in srgb, red 50%, blue)'));
 const GLASS_ON = CAN_BLUR && CAN_MIX;
 
-// plan table (light bg / label, dark bg / label); accent is static only when color-mix() is missing, so it is measured as
+// design table (light bg / label, dark bg / label); accent is static only when color-mix() is missing, so it is measured as
 // the token's own computed value instead
 const LIGHT = { neutral: ['#e4e4e7', '#3f3f46'], success: ['#bbf7d0', '#166534'], warning: ['#fed7aa', '#9a3412'], danger: ['#fecaca', '#991b1b'], info: ['#bfdbfe', '#1e40af'] };
 const DARK = { neutral: ['#3f3f46', '#e4e4e7'], success: ['#14532d', '#bbf7d0'], warning: ['#7c2d12', '#fed7aa'], danger: ['#7f1d1d', '#fecaca'], info: ['#1e3a8a', '#bfdbfe'] };

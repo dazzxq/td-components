@@ -2,7 +2,7 @@ import { expect } from '@esm-bundle/chai';
 // DOM nodes are compared as booleans (`a === b`): a failing chai assertion carrying DOM nodes hangs the runner.
 // NO static import of the components: they are defined LATE (dynamic imports below), after the pre-upgrade checks.
 
-// v0.92.0 (CHANGELOG v0.92.0, phần 2) — php/td.php prints `name` on the <td-*> host,
+// v0.92.0 (phần 2) — php/td.php prints `name` on the <td-*> host,
 // not only on the native control inside, so a DETACHED / cloned form (template content before a modal attaches it)
 // finds `td-dropdown[name="x"]` before the upgrade (the JS copies the same value at upgrade, only when connected).
 // The markup is EXACTLY what php/td.php prints: test/ssr/fixtures/{dropdown,tree-select,multiselect}.html (generated, kept

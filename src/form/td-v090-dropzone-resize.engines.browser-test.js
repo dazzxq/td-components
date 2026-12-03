@@ -3,7 +3,7 @@ import { sendKeys } from '@web/test-runner-commands';
 import { TdDropzone } from './td-dropzone.js';
 import { buildJpeg, segment } from '../../test/fixtures/image-builders.js';
 
-// v0.90.0 (CHANGELOG v0.90.0, step 3) — td-dropzone `imageResize` + the media picker
+// v0.90.0 — td-dropzone `imageResize` + the media picker
 // upload dialog, in Chromium, Firefox AND WebKit (group `engines`). Deterministic jobs use a site `processor` (the
 // public hook that replaces the engine on the "over the caps" branch, held open by a gate); two tests run the REAL
 // canvas engine end to end. Synthetic images only. Waits on real signals (polled conditions), never fixed sleeps

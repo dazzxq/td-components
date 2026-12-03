@@ -1,4 +1,4 @@
-// v0.31.0 (ADR 0012, CHANGELOG v0.31.0 M6) — PHP side of the SSR contract
+// v0.31.0 (ADR 0012) — PHP side of the SSR contract
 // `masked-value@1`: td_masked_value() always prints the element + the masked text + the toggle + the live region, exactly
 // as <td-masked-value> renders them. Its signature has NO parameter for the real value (it can never leak it): the real
 // value only ever comes from the app's permission-checked endpoint through `reveal()`.

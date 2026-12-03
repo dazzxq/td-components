@@ -7,7 +7,7 @@ import './td-toggle.js';
 import './td-number-input.js';
 import { TdModal } from '../feedback/td-modal.js';
 
-// v0.30.0 (CHANGELOG v0.30.0 M5) — <td-repeater> in Chromium, Firefox AND WebKit.
+// v0.30.0 — <td-repeater> in Chromium, Firefox AND WebKit.
 // DOM nodes are compared as booleans (`a === b`): a failing chai assertion carrying DOM nodes hangs the runner.
 const link = document.createElement('link');
 link.rel = 'stylesheet';

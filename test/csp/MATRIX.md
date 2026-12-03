@@ -224,7 +224,7 @@ States: `open`. (1)
 (`.td-dtp-pop`, `.td-cal*`; no injected `<style>`, geometry only through CSSOM). Open states: `open` (datetime), `open-invalid`
 (draft before `min` → the error line), `open-date`, `open-month`, `open-year`, `wheel-active`, `open-months-view`,
 `open-bounds`, `open-day-focus`; SSR: `ssr-pre-date(-v2)`, `ssr-adopted(-v2)`. `line-height`, `margin-left`, `width`, `height`,
-`grid-template-columns` are excluded up front (plan G1), plus `top`, `left`, `max-height` (placement geometry). The
+`grid-template-columns` are excluded up front, plus `top`, `left`, `max-height` (placement geometry). The
 open-state baselines were recaptured for the new UI (the closed / SSR / clearable baselines are byte-identical to v0.59.0).
 
 ## EXCLUDED components (no blocking construct → not in matrix)

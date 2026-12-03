@@ -1,5 +1,5 @@
 /**
- * Pressed state for touch / pen (v0.36.2, ADR 0019, plan QĐ 7). Internal module (no package subpath).
+ * Pressed state for touch / pen (v0.36.2, ADR 0019). Internal module (no package subpath).
  *
  * The kit CSS paints every interactive control's pressed look on `:is(:active, [data-td-pressed])`. WebKit on iOS only
  * applies `:active` when the page has a `touchstart` listener, so the look must not depend on that quirk:

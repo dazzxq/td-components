@@ -1,4 +1,4 @@
-// v0.36.2 (ADR 0019, plan QĐ 16): every openDialogLayer() caller in src/ follows the on-screen keyboard (passes
+// v0.36.2 (ADR 0019): every openDialogLayer() caller in src/ follows the on-screen keyboard (passes
 // `viewport`) or is a reviewed exclusion with its reason.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';

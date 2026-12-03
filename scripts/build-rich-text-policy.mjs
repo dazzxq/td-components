@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * v0.88.0 (plan v0.88.0-rich-text, lane B): generate src/form/rich-text/rich-text-policy.json from RICH_TEXT_POLICY
+ * v0.88.0 (lane B): generate src/form/rich-text/rich-text-policy.json from RICH_TEXT_POLICY
  * (src/form/rich-text/rich-text-policy.js is the single source; php/td-rich-text-policy.php reads the JSON).
  *   node scripts/build-rich-text-policy.mjs          → write
  *   node scripts/build-rich-text-policy.mjs --check  → exit 1 if stale

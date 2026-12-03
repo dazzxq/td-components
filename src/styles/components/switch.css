@@ -233,7 +233,7 @@
 		}
 	}
 
-	/* v0.52.0 tone (plan v0.52.0-toggle-tone-segmented QĐ 1–3): the ON colour from the theme contract — status colour
+	/* v0.52.0 tone (CHANGELOG v0.52.0): the ON colour from the theme contract — status colour
 	   track, on-status knob (both ≥ 4.7 by the palette solver), the ✓ / clock icon in the status colour on the knob.
 	   Host attribute selectors: the server prints `tone` on the host, so the colour is right before the upgrade too.
 	   `color` (an inline CSSOM custom property) wins the track; `:not([color])` keeps the default knob with it. */
@@ -286,7 +286,7 @@
 	}
 }
 
-/* v0.54.0 (CHANGELOG v0.54.0 QĐ 8–10) — APPEND-ONLY block (v0.53.2 owns the host / .td-switch rules
+/* v0.54.0 — APPEND-ONLY block (v0.53.2 owns the host / .td-switch rules
    above; nothing here changes a toggle without a hint, an error or on/off text). */
 @layer td.tokens {
 	:root, [data-td-theme] {
@@ -347,7 +347,7 @@
 	}
 }
 
-/* v0.54.0 (dsuite, plan "Lệch" #12): a toggle WITH on-text / off-text shares the baseline of the surrounding text — the
+/* v0.54.0 (dsuite): a toggle WITH on-text / off-text shares the baseline of the surrounding text — the
    host's baseline is the state text's. A flex container's baseline comes from its baseline-aligned items, so the label
    and the state text are `align-self: baseline` (the track stays centred); their common line is pushed down by half the
    free row height (row = max(min-height, track); text line = 1.4em, the switch's line-height) so text and track keep the
@@ -371,7 +371,7 @@
 	}
 }
 
-/* v0.59.1 (CHANGELOG v0.59.1) — APPEND-ONLY block: `label-position="start"` puts the
+/* v0.59.1 — APPEND-ONLY block: `label-position="start"` puts the
    label before the switch. CSS only: `order` on the label span (DOM order, name, focus order and the SSR skeleton are the
    same), so it follows the writing direction (RTL: label on the right). Element mode = the host attribute (printed by
    php td_toggle → applies before the upgrade, ADR 0025; a runtime change runs no JS); native mode = the modifier class

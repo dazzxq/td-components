@@ -1,4 +1,4 @@
-// v0.38.0 (plan v0.38.0-scan-input M1, QĐ 3–11) — the pure core of <td-scan-input>: keystroke rhythm, normalisation,
+// v0.38.0 — the pure core of <td-scan-input>: keystroke rhythm, normalisation,
 // dedupe, validate-result shape and the ordered validate queue (generation, cancel, timeout, cap). The same
 // SCAN_NORMALIZE_CASES run against php/td.php td__scan_value() in test/php/td-ssr-scan-input.test.js (parity).
 import { test } from 'node:test';

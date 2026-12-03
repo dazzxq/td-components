@@ -89,7 +89,7 @@ test('controlsLayout (C21): the full table — narrow 6 / row, wide inline ≤ 8
   for (const [P, dots, narrow, wide] of LAYOUT_TABLE) {
     assert.deepEqual(controlsLayout(P, dots), { hidden: P <= 1, narrow, wide }, `${P} ${dots}`);
   }
-  // the plan's examples
+  // the design's examples
   assert.deepEqual(controlsLayout(3, 'auto'), { hidden: false, narrow: 1, wide: 'inline' });
   assert.deepEqual(controlsLayout(8, 'auto'), { hidden: false, narrow: 2, wide: 'inline' });
   assert.deepEqual(controlsLayout(12, 'auto'), { hidden: false, narrow: 2, wide: 2 });

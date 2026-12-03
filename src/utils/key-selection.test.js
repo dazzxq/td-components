@@ -2,7 +2,7 @@ import { describe, it } from 'node:test';
 import assert from 'node:assert/strict';
 import { keyId, KeySelection } from './key-selection.js';
 
-// v0.37.0 (CHANGELOG v0.37.0 QĐ 3–4, 10–11, 13, 15): the pure selection model of
+// v0.37.0: the pure selection model of
 // td-table row selection. Two tiers: USER (userToggle / userRange / userPage — the `max` cap applies) and API
 // (replace / add / remove / clear — never reads `max`).
 const all = () => true;

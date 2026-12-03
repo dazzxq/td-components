@@ -1,6 +1,6 @@
 /*
  * The calendar dialog of td-datetime-picker (src/form/td-datetime-picker.js, src/form/calendar-grid.js, src/form/time-wheels.js)
- * — plan v0.60.0-calendar-picker (C2, C6, C7), ADR 0032. Blocks: .td-dtp-pop (the popover on <body> ≥ 720 px; `--sheet` =
+ * — CHANGELOG v0.60.0 (C2, C6, C7), ADR 0032. Blocks: .td-dtp-pop (the popover on <body> ≥ 720 px; `--sheet` =
  * the same tree inside the TdModal bottom sheet), .td-cal (the month / year / day grids). The hour / minute wheels reuse
  * `.td-dtp-wheel*` of datetime-picker.css.
  * Minimal surfaces (ADR 0011): the popover is a small popup → `td-glass-surface td-glass-surface--strong` (set by the

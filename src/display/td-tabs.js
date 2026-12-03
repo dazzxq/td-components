@@ -60,16 +60,16 @@ const FOCUSABLE = [
  *       <span class="td-tabs__label" data-label="{label}">{label}</span>
  *       [<span class="td-tabs__count" data-tone="neutral|info|success|warning|danger"><span class="td-tabs__count-sep">, </span>{count}</span>]
  *     </button>…
- *   v0.70.0 (K9, plan v0.70.0-tabs-counts): the optional count pill only exists for a tab that has a `count`; the visually hidden ", "
+ *   v0.70.0 (K9): the optional count pill only exists for a tab that has a `count`; the visually hidden ", "
  *   makes the accessible name read "{label}, {count}" (name from content, no aria-label). Colours = the td-badge tone pairs.
- *   v0.36.0 (plan QĐ 16): `data-label` feeds `.td-tabs__label::after` (0 px tall, hidden, semibold) — every label is as
+ *   v0.36.0: `data-label` feeds `.td-tabs__label::after` (0 px tall, hidden, semibold) — every label is as
  *   wide as its bold rendering, so switching the active (bold) tab never moves text or neighbours.
  *   </div>
  *   Empty: <div class="td-tabs td-tabs--{size}" data-state="empty"></div>
- *   v0.92.0 (plan v0.92.0-tabs-fit-layout): `layout="fit"` adds ` td-tabs--fit` to the trough class (every render path; never
+ *   v0.92.0: `layout="fit"` adds ` td-tabs--fit` to the trough class (every render path; never
  *   present for `equal`).
  *
- * Link mode (v0.83.0, plan v0.83.0-tabs-links) — at least one tab has a valid `href` (gate: safeLinkUrl; tabs without one
+ * Link mode (v0.83.0) — at least one tab has a valid `href` (gate: safeLinkUrl; tabs without one
  * are dropped with a console.warn):
  *   <nav class="td-tabs td-tabs--{sm|md}" aria-label="…" [data-state="ready"] [data-overflow] …>
  *     <span class="td-tabs__indicator" aria-hidden="true"></span>
@@ -84,7 +84,7 @@ const FOCUSABLE = [
  *   read as the tabs at the first render when `tabs` was never assigned (`data-tab-id`, `data-icon`, `data-count`,
  *   `data-tone`; `aria-current="page"` → initial `active-tab`).
  *
- * Disabled tabs (v0.99.0, plan v0.99.0-tabs-disabled): `disabled: true` (strictly `=== true`) locks a tab; `disabledReason` (text,
+ * Disabled tabs (v0.99.0): `disabled: true` (strictly `=== true`) locks a tab; `disabledReason` (text,
  *   trimmed, ≤ 200 chars) becomes its native `title`. Tablist: `aria-disabled="true"` (never native `disabled`: the tab stays focusable
  *   and arrows / Home / End reach it), not selected. Link mode: `<a role="link" tabindex="0" aria-disabled="true">` with NO href.
  *   Server markup: `<a href aria-disabled="true">` or `<a href data-disabled>` + `data-disabled-reason`. Click / Enter / Space on a locked
@@ -93,7 +93,7 @@ const FOCUSABLE = [
  *   removed or locked at runtime) is the first ENABLED tab, silently; all locked = none selected, no panel shown. Link mode: a URL match on
  *   a locked tab never becomes current (the previous enabled current stays; on the first resolve there is none).
  *
- * Responsive (v0.34.0, plan QĐ 9): equal-width segments (`flex: 1 1 0`) while they fit, else `data-overflow` on the
+ * Responsive (v0.34.0): equal-width segments (`flex: 1 1 0`) while they fit, else `data-overflow` on the
  * trough → natural-width tabs in a horizontally scrolling row (snap, hidden scrollbar, edge fade driven by
  * `data-scroll-start` / `data-scroll-end`). Rule: slot = (content width − gap × (n − 1)) / n; overflow when the widest
  * tab (measured once per render in the ACTIVE style via `data-measuring`) > slot, back when it is ≤ slot − 4px
@@ -549,7 +549,7 @@ export class TdTabs extends TdBaseElement {
     list.setAttribute('data-state', 'ready');
   }
 
-  // --- Overflow mode (v0.34.0, plan QĐ 9) ---
+  // --- Overflow mode (v0.34.0) ---
 
   /**
    * ONE synchronous pass: `data-measuring` makes every tab `flex: 0 0 auto` in the active (heaviest) style; read each

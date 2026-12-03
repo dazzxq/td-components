@@ -1,5 +1,5 @@
 /**
- * TdMenu Tab / Shift+Tab (plan v0.12.0 D4, review ISSUE-6) in Chromium, Firefox and WebKit.
+ * TdMenu Tab / Shift+Tab (CHANGELOG v0.12.0 D4, review ISSUE-6) in Chromium, Firefox and WebKit.
  *
  * The menu's layer onTab closes the menu, re-focuses the trigger and returns 'pass' WITHOUT preventDefault: the
  * browser's native Tab (or a lower TdModal focus trap) must then continue from the trigger. Whether a native Tab

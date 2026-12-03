@@ -249,7 +249,7 @@
 		}
 	}
 
-	/* v0.36.0 (plan QĐ 66, mobile UX audit): no full screen below 480 any more — the < 720 strip of page (3rem) stays
+	/* v0.36.0 (mobile UX audit): no full screen below 480 any more — the < 720 strip of page (3rem) stays
 	   visible on phones too, so the drawer reads as a drawer and the backdrop edge is reachable. */
 
 	@media (pointer: coarse) {

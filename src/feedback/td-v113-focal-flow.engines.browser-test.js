@@ -1,6 +1,6 @@
 import { expect } from '@esm-bundle/chai';
 
-// v0.113.0 (CHANGELOG v0.113.0 QĐ2 / QĐ3 / QĐ3b / QĐ4a / QĐ4b) — the REAL focal-only
+// v0.113.0 (CHANGELOG v0.113.0 / QĐ3 / QĐ3b / QĐ4a / QĐ4b) — the REAL focal-only
 // chain in Chromium, Firefox AND WebKit: <td-media-picker crop: { mode: 'focal' }> → nested crop dialog (cropper
 // mode="focal") → outcome usage { crop: null, focalPoint }; and <td-media-field crop-mode="focal"> → picker → dialog →
 // FormData ([crop] null, [focal] JSON v1). No stub: the picker, the dialog and the cropper are the shipped ones.

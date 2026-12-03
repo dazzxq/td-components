@@ -1,5 +1,5 @@
 /**
- * Markup of <td-check-matrix> (v0.47.0, plan QĐ 15–17, 28) — a pure string function shared by the component render,
+ * Markup of <td-check-matrix> (v0.47.0) — a pure string function shared by the component render,
  * its SSR hydrate gate (expected server markup) and the PHP parity test. Internal (no package subpath).
  *
  * `renderMatrix(o)` prints the JS markup; with `o.ssr = { name }` it prints EXACTLY what php/td.php td_check_matrix()
@@ -32,7 +32,7 @@ export const MATRIX_LABELS = Object.freeze({
   na: 'Không áp dụng',
   broken: 'Không đọc được dữ liệu ma trận',
   changed: 'Đã đổi {n} ô',
-  // v0.95.0 mode="override" (CHANGELOG v0.95.0 §9)
+  // v0.95.0 mode="override" (CHANGELOG v0.95.0)
   inherit: 'Kế thừa',
   inheritOn: 'Kế thừa (có quyền)',
   inheritOff: 'Kế thừa (không có quyền)',
@@ -204,7 +204,7 @@ export function renderMatrix(o) {
 }
 
 /**
- * v0.95.0 markup of the override mode (CHANGELOG v0.95.0 §8–9, §11): a data cell holds a
+ * v0.95.0 markup of the override mode (CHANGELOG v0.95.0): a data cell holds a
  * `<button class="td-check-matrix__tri">` named by `aria-labelledby="{row} {col} {state}"` (the state is real text —
  * never `aria-checked="mixed"`), described by the ONE shared keys line `{h}-keys`; a bulk cell holds the same kind of
  * button (label + state spans). The bar is always there (the reset button; + the column picker in the narrow mode).

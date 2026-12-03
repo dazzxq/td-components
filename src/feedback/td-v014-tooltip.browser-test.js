@@ -2,7 +2,7 @@ import { expect } from '@esm-bundle/chai';
 import { sendKeys, sendMouse, resetMouse, emulateMedia, setViewport } from '@web/test-runner-commands';
 import { tdTooltip } from './td-tooltip.js';
 
-// v0.14.0 plan G8 — dwp tooltip port (look + behaviour) in glass, td a11y kept. td.css only.
+// v0.14.0  — dwp tooltip port (look + behaviour) in glass, td a11y kept. td.css only.
 const link = document.createElement('link');
 link.rel = 'stylesheet';
 link.href = '/td.css';

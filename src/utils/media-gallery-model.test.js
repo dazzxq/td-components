@@ -1,4 +1,4 @@
-// v0.43.0 (CHANGELOG v0.43.0 M1, decisions 14-17) — the pure model of
+// v0.43.0 — the pure model of
 // <td-media-gallery>: FormData entries (two shapes), the one validation path (validateItems), the `items` attribute
 // parser, the restore state, and the parity table GALLERY_CASES shared with php/td.php td__media_gallery_items()
 // (test/php/td-ssr-media-gallery.test.js runs the same cases).

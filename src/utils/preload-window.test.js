@@ -2,7 +2,7 @@ import { describe, it } from 'node:test';
 import assert from 'node:assert/strict';
 import { normalizePreload, preloadWindow, PRELOAD_MAX } from './preload-window.js';
 
-// v0.95.0 (plan v0.95.0-small-kit §6.1 / §6.6): the lightbox preload window and option — pure, node-tested.
+// v0.95.0 (CHANGELOG v0.95.0 / §6.6): the lightbox preload window and option — pure, node-tested.
 describe('preloadWindow (v0.95.0)', () => {
   it('default ±1: next first, then previous; wraps', () => {
     assert.deepEqual(preloadWindow(0, 10, 1, 1), [1, 9]);

@@ -1,7 +1,7 @@
 import { expect } from '@esm-bundle/chai';
 import { sendKeys, setViewport } from '@web/test-runner-commands';
 
-// v0.93.0 (CHANGELOG v0.93.0) — OS files dropped on an open td-media-picker, in
+// v0.93.0 — OS files dropped on an open td-media-picker, in
 // Chromium, Firefox AND WebKit (group `engines`). Site without uploadFields → placeholder cards first in the grid,
 // uploaded in place (max 3 adapter.upload picker-wide, shared with the upload dialog); site with any uploadFields → the
 // upload dialog with the files HELD until its button. Drops use a real DataTransfer on the picker dialog; an engine
@@ -1076,7 +1076,7 @@ describe('v0.93.0 td-media-picker — grid drop, Codex impl r2 regressions', () 
     }
   });
 
-  // --- v0.93.1: cover preview (plan v0.93.1-preview-cover) ---
+  // --- v0.93.1: cover preview (CHANGELOG v0.93.1) ---
 
   /** w×h image in three bands along its long side: red | green | blue (the centred square is all green) */
   async function bands(w, h, type = 'image/png') {

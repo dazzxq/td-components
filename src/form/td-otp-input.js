@@ -24,8 +24,8 @@ export function otpDigits(raw) {
 }
 
 /**
- * <td-otp-input> — a one-time code field (v0.27.0, plan v0.27.0-dsuite-p0a §B; v0.36.0: `length` 1–10, `charset`,
- * `case` — plan v0.36.0-polish QĐ 41–48). Token-native: needs td.css
+ * <td-otp-input> — a one-time code field (v0.27.0 §B; v0.36.0: `length` 1–10, `charset`,
+ * `case` — CHANGELOG v0.36.0). Token-native: needs td.css
  * (src/styles/components/otp-input.css). Form-associated (TdFormElement): one value under `name`.
  *
  * ONE real `<input type="text" inputmode="numeric" autocomplete="one-time-code">` carries everything native (typing,

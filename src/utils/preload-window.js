@@ -1,5 +1,5 @@
 /**
- * Lightbox preload window (v0.95.0, plan v0.95.0-small-kit §6) — pure, no DOM. Used by `TdLightbox`:
+ * Lightbox preload window (v0.95.0) — pure, no DOM. Used by `TdLightbox`:
  *   - `normalizePreload(opt)` reads the `preload` option once per session;
  *   - `preloadWindow(index, n, ahead, behind)` lists the gallery positions to fetch ahead of time.
  */

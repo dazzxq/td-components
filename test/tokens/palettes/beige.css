@@ -1,5 +1,5 @@
 /*
- * Palette fixture "beige" (v0.41.0, plan M5) — the 135 recipe of docs/customization/theming.md: warm paper page
+ * Palette fixture "beige" (v0.41.0) — the 135 recipe of docs/customization/theming.md: warm paper page
  * (#ece5d8) with WHITE surfaces (tables, menus, inputs, popups — owner decision 1, set explicitly in R1). Unlayered
  * :root, contract tokens only (src/theme/tokens.js THEME_TOKENS); everything else follows. Light scheme.
  * Measured: text-muted #5c5850 5.65 on the paper, 4.75 on paper + hover-strong, 5.94 on white + hover-strong;

@@ -1,7 +1,7 @@
 import { expect } from '@esm-bundle/chai';
 import { sendMouse, resetMouse, sendKeys } from '@web/test-runner-commands';
 
-// v0.95.0 (CHANGELOG v0.95.0 §11.2) — the CSS-only `.td-card` in Chromium, Firefox AND WebKit.
+// v0.95.0 — the CSS-only `.td-card` in Chromium, Firefox AND WebKit.
 // Markup by hand = the PHP td_card() tree. This file is in POINTER_FILES (web-test-runner.config.js): headless Firefox only
 // updates :hover for the focused page, so a real-hover file cannot share a browser with other files. Real signals only
 // (rAF; conditions, never fixed sleeps). DOM nodes are compared as booleans (a failing chai assertion carrying DOM
@@ -36,7 +36,7 @@ const PHOTO = '/test/fixtures/photo.svg';
 const ICON = '<svg class="td-icon td-icon--l" data-icon="image" viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/></svg>';
 const RATIOS = { '': 4 / 3, '1x1': 1, '4x3': 4 / 3, '3x2': 3 / 2, '16x9': 16 / 9, '3x4': 3 / 4 };
 
-/** The tree of plan §5, whitespace between the children like the PHP helper prints it. */
+/** The tree of CHANGELOG v0.95.0 between the children like the PHP helper prints it. */
 function html({ tag = 'a', cls = '', title = 'Tết 2026', img = 'photo', badges = [], meta = ['42 ảnh', '12/02/2026'], href = '#tet' } = {}) {
   const media = img === 'photo' ? `<img src="${PHOTO}" alt="" loading="lazy" decoding="async" width="640" height="480">`
     : img === 'picture' ? `<picture><source type="image/svg+xml" srcset="${PHOTO}"><img src="${PHOTO}" alt=""></picture>`

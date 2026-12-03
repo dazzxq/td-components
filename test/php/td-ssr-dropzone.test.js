@@ -1,4 +1,4 @@
-// v0.100.0 (ADR 0012, plan v0.100.0-batch C) — PHP side of the SSR contract `dropzone@1`:
+// v0.100.0 (ADR 0012, CHANGELOG v0.100.0 C) — PHP side of the SSR contract `dropzone@1`:
 //   - td_dropzone(): NATIVE by default (div.td-field > label + input[type=file] + helper text — works and posts without JS),
 //     ELEMENT mode opt-in per call `element` + Td::configure ssr_elements (<td-dropzone data-td-ssr="dropzone@1"> + exactly
 //     the markup <td-dropzone> renders for an empty dropzone, the file input carrying the no-JS-only attributes);

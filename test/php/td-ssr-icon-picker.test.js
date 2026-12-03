@@ -1,4 +1,4 @@
-// v0.94.0 (plan v0.94.0-icons-picker §7, §9.3) — PHP side of the SSR contract `icon-picker@1`:
+// v0.94.0 — PHP side of the SSR contract `icon-picker@1`:
 //   - td_icon_value(): the ONE server normalisation of a POSTed icon name (alias → canonical, '' / null → '', unknown /
 //     malformed / non-string → null = the site answers 422);
 //   - td_icon_picker(): ALWAYS the element + the tree <td-icon-picker> builds + a no-JS hidden input; escaping; suggestions
@@ -171,7 +171,7 @@ describe('php/td.php — td_icon_value / td_icon_picker / icon search data (v0.9
     assert.deepEqual(php, { placeholder: js.placeholder, clear: js.clear, none: js.none });
   });
 
-  // --- v0.96.1: trigger_text / value_label / none_option / none_value (plan v0.96.0-icon-picker §5, §10) ---
+  // --- v0.96.1: trigger_text / value_label / none_option / none_value (CHANGELOG v0.96.0) ---
 
   test('v0.96.1 defaults: no new option → no new attribute (markup of 0.94.0)', () => {
     const { out, warns } = one('td_icon_picker', 'i', { label: 'Icon', value: 'trash' });

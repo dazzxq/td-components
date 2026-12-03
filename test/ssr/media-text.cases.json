@@ -1,5 +1,5 @@
 {
- "//": "v0.51.0 (plan v0.51.0-gallery-caption QĐ 3 / 9): the caption normaliser + the length rule, JS (src/utils/media-field-model.js normCaption / captionValue / limitCount) = PHP (td__media_caption / td__media_caption_value / td__media_text_count). count = limitCount(input) (the alt rule: no normalisation); countNorm = limitCount(norm); countLine = limitCount(line). js_only: a lone surrogate, given as UTF-16 `units` (PHP json_decode refuses an unpaired \\uD800; `same`: norm = line = the input); php_hex: raw bytes for PHP only (invalid UTF-8).",
+ "//": "v0.51.0: the caption normaliser + the length rule, JS (src/utils/media-field-model.js normCaption / captionValue / limitCount) = PHP (td__media_caption / td__media_caption_value / td__media_text_count). count = limitCount(input) (the alt rule: no normalisation); countNorm = limitCount(norm); countLine = limitCount(line). js_only: a lone surrogate, given as UTF-16 `units` (PHP json_decode refuses an unpaired \\uD800; `same`: norm = line = the input); php_hex: raw bytes for PHP only (invalid UTF-8).",
  "cases": [
   {
    "input": "a\r\nb\rc",

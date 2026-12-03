@@ -1,5 +1,5 @@
 {
-  "//": "v0.51.0 (plan QĐ 8, Codex plan-review r1 #4): alt-maxlength / caption-maxlength, JS parseLimit (attribute strings) = PHP td__media_limit_opt (int or string). expect = the limit or null (off); warn = PHP warns (JS: the attribute is present). php_only: a non-string input (JS attributes are always strings).",
+  "//": "v0.51.0: alt-maxlength / caption-maxlength, JS parseLimit (attribute strings) = PHP td__media_limit_opt (int or string). expect = the limit or null (off); warn = PHP warns (JS: the attribute is present). php_only: a non-string input (JS attributes are always strings).",
   "cases": [
     { "input": "255", "ceiling": 500, "expect": 255, "warn": false },
     { "input": "1", "ceiling": 500, "expect": 1, "warn": false },

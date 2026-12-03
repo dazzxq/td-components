@@ -1,5 +1,5 @@
 /**
- * td-theme builder page (v0.42.0, plan N4) — the same generator + serializer as the CLI (`../index.js`), in the
+ * td-theme builder page (v0.42.0) — the same generator + serializer as the CLI (`../index.js`), in the
  * browser, no Node. Relative imports only: works from any static server that serves the package folder.
  *
  * CSP-strict: the preview theme is a CONSTRUCTABLE stylesheet (adoptedStyleSheets, `@layer td.tokens`); every output
@@ -7,7 +7,7 @@
  * innerHTML with input. User input only ever reaches generatePalette() (strict seed parser: hex / rgb, ≤ 64 chars);
  * the emitted CSS never contains it (seeds re-serialised as hex, the name whitelisted).
  *
- * Export rule (plan N4): with a mandatory AA failure the Download / Copy buttons stay disabled until "Xuất dù trượt AA"
+ * Export rule (CHANGELOG v0.42.0): with a mandatory AA failure the Download / Copy buttons stay disabled until "Xuất dù trượt AA"
  * is ticked; the exported file then starts with the same warning comment as `td-theme --allow-aa-failure`.
  */
 import { generatePalette, toCss, toJson, formatDiagnostics, hasAaFailure, contrast, ThemeInputError } from '../index.js';

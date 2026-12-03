@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Visual gate — td-media-picker + td-media-grid justified (v0.33.0, CHANGELOG v0.33.0 "Ảnh chụp / so sánh trực quan").
+ * Visual gate — td-media-picker + td-media-grid justified (v0.33.0 "Ảnh chụp / so sánh trực quan").
  *
  * Chromium only. Screenshots the picker (driven through its PUBLIC API: TdMediaPicker.open + the mock adapter of
  * test/fixtures/media-adapter.js, no network) at 1440×900 and 390×844 in 6 states — open, selected, multiple, upload

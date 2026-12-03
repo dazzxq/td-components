@@ -83,7 +83,7 @@ function keywordsOf(v) {
 
 /**
  * Dropdown (select-only combobox) with a searchable popup, keyboard navigation and auto-positioning.
- * Token-native since 0.9.0 (plan v0.9.0-batch3 step 4, D17–D19): styles come from td.css
+ * Token-native since 0.9.0 (CHANGELOG v0.9.0): styles come from td.css
  * (`components/dropdown.css`, block `.td-dropdown`); state lives in `aria-*`, `[hidden]`, `data-state`,
  * `data-active`, `data-placement` — no Tailwind classes, only menu geometry is written through CSSOM.
  *
@@ -1246,7 +1246,7 @@ export class TdDropdown extends TdFormElement {
   }
 
   /**
-   * v0.121.0 (plan v0.121.0-portal-root QĐ2): the node the menu is appended to — a connected Element or ShadowRoot;
+   * v0.121.0: the node the menu is appended to — a connected Element or ShadowRoot;
    * wins over `portal="local"`. null (default) → the attribute, else document.body. An invalid value is ignored with one
    * warning. Changing it while connected moves the same menu node (an open menu closes first).
    * @type {Element|ShadowRoot|null}
@@ -1437,7 +1437,7 @@ export class TdDropdown extends TdFormElement {
   }
 
   /**
-   * @private v0.34.0 (plan QĐ 11): the value span gets `title` = the full value while its text is cut (…). One
+   * @private v0.34.0: the value span gets `title` = the full value while its text is cut (…). One
    * ResizeObserver on the span (re-checks on resize, no polling), released on disconnect by the cleanups.
    */
   _watchValueTitle() {

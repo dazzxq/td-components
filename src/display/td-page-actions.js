@@ -2,12 +2,12 @@ import { TdBaseElement } from '../base/td-base-element.js';
 import { tdIcon, SVG_TAGS, SVG_ATTRS, SVG_VIEWBOX } from '../icons/td-icon.js';
 import { TdMenu } from '../feedback/td-menu.js';
 import { safeButtonHref } from '../form/td-button.js';
-// pure helpers only (plan v0.96.0-action-fold §4 / §4.5)
+// pure helpers only (CHANGELOG v0.96.0 / §4.5)
 import { fitSecondaries } from '../utils/media-selection-group.js';
 import { planActions, narrowState } from '../utils/action-fold.js';
 
 /**
- * `<td-page-actions>` (v0.96.0, CHANGELOG v0.96.0 §6) — the page's action buttons next to
+ * `<td-page-actions>` (v0.96.0) — the page's action buttons next to
  * its title, folded by the shared policy (src/utils/action-fold.js). Upgrades the site's markup in place (no innerHTML,
  * no Shadow DOM, CSP-strict; the site's buttons keep their node + listeners):
  *
@@ -47,7 +47,7 @@ const MEASURING = 'data-td-measuring';
 /** = td-menu.js RESERVED_CTX: keys TdMenu itself owns in a menu ctx */
 const RESERVED_CTX = new Set(['__proto__', 'constructor', 'prototype', 'anchor', 'name', 'item', 'checked']);
 const HOSTS = new Set(['TD-BUTTON', 'TD-ACTION-BUTTON']);
-/** HTML attributes a proxy keeps (plan §6.5); href / target / rel / download only on a link proxy */
+/** HTML attributes a proxy keeps (CHANGELOG v0.96.0); href / target / rel / download only on a link proxy */
 const KEEP_ATTRS = ['class', 'aria-label', 'aria-disabled', 'aria-hidden', 'title'];
 const LINK_ATTRS = ['target', 'rel', 'download'];
 /** never rebuilt, never flattened to text (their text is code, not a label) */
@@ -55,7 +55,7 @@ const DROP_TAGS = new Set(['SCRIPT', 'STYLE', 'TEMPLATE', 'NOSCRIPT', 'IFRAME', 
   'SELECT', 'INPUT', 'VIDEO', 'AUDIO', 'CANVAS']);
 const MAX_DEPTH = 8;
 const MAX_ATTR = 8000;
-/** root <svg> attributes td-icon.js sets itself (plan §6.5) → value check */
+/** root <svg> attributes td-icon.js sets itself (CHANGELOG v0.96.0) → value check */
 const SVG_ROOT = {
   class: /^[A-Za-z0-9_ -]{0,512}$/,
   viewBox: SVG_VIEWBOX,
@@ -164,7 +164,7 @@ function cloneSvg(svg) {
   return out;
 }
 
-/** rebuild the children of `from` into `to` (allowlist, plan §6.5) */
+/** rebuild the children of `from` into `to` (allowlist) */
 function cloneKids(from, to, depth) {
   for (const n of from.childNodes) {
     if (n.nodeType === 3) {
@@ -214,7 +214,7 @@ export function activateControl(control) {
 }
 
 /**
- * A proxy of `control` built with createElement / createElementNS + an attribute allowlist (plan §6.5): no id, no data-*,
+ * A proxy of `control` built with createElement / createElementNS + an attribute allowlist (CHANGELOG v0.96.0): no id, no data-*,
  * no ARIA idref, no `style` attribute, no on*, no tabindex / name / form* / value.
  * @param {HTMLElement} control
  * @param {HTMLElement} host the direct child (a td-button host), or the control itself
@@ -451,7 +451,7 @@ export class TdPageActions extends TdBaseElement {
     };
   }
 
-  /** @private the fold build (§6.3): plan → order → measure → step 2 → marks → binds → mirror */
+  /** @private the fold build: plan → order → measure → step 2 → marks → binds → mirror */
   _build() {
     const more = this._more;
     if (!more || !this.isConnected) return;
@@ -554,7 +554,7 @@ export class TdPageActions extends TdBaseElement {
     }
   }
 
-  /** @private the "…" menu (built at open): folded actions, DOM order of the plan */
+  /** @private the "…" menu (built at open): folded actions, DOM order of the design */
   _menuItems(anchor) {
     const fromMirror = anchor !== this._more;
     return this._over.filter((it) => it.el.parentElement === this && !it.el.hidden).map((it) => ({

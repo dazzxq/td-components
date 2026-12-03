@@ -1,20 +1,20 @@
 import { expect } from '@esm-bundle/chai';
 import { sendKeys, setViewport } from '@web/test-runner-commands';
 
-// v0.67.0 (CHANGELOG v0.67.0, "Test") — the `autoSelectFirst` option of <td-media-picker>
+// v0.67.0 ("Test") — the `autoSelectFirst` option of <td-media-picker>
 // in Chromium, Firefox AND WebKit (group `engines`). v0.68.0 (CHANGELOG v0.68.0,
 // decision 7) FLIPPED this suite: the option is ON BY DEFAULT, so the cases that exercise the behaviour open WITHOUT it (the
 // default; 1b, 2b…), the off switch is an explicit `autoSelectFirst: false` (1, 9b, 9d, 9e), and `true` is spelled out where
 // the explicit value is the point (2a, 9a, 9f). Only a boolean `false` turns it off (9c); `null` / `undefined` = absent (9e).
 // The "first load only" cases (6–8) run ON on purpose: with `false` they would prove nothing.
-// v0.72.0 (CHANGELOG v0.72.0) made the DEFAULT follow selection.mode: ON for a single picker,
+// v0.72.0 made the DEFAULT follow selection.mode: ON for a single picker,
 // OFF for a `multiple` one (1c). A present value still wins in both modes, so every `multiple` case below that exercises the selection
 // MECHANICS (1b, 2c, 3, 4, 6, 8e, 11c, 9g) opens with an explicit `autoSelectFirst: true`.
 // Mock adapter: test/fixtures/media-adapter.js (newest first: m60, m59, …;
 // m7 processing; videos i % 10 = 4; files i % 15 = 11; with `collections: true` asset m{i} lives in c{((i - 1) % n) + 1}).
 // Helpers copied from td-media-picker.engines.browser-test.js / td-v066-media-picker-collections.engines.browser-test.js.
 // DOM nodes are compared as booleans (a failing chai assertion carrying DOM nodes hangs the runner). "Chèn" resolves
-// `{ status: 'selected', selection }` (PickerOutcome, see buildOutcome) — the plan/brief wording "confirmed" is the action,
+// `{ status: 'selected', selection }` (PickerOutcome, see buildOutcome) — the design/brief wording "confirmed" is the action,
 // not the status. A test that must tell "first load only" from the `model.size` guard clears the selection as the USER
 // first (the auto-selection is programmatic, so only that click emits `selection-change`).
 const link = document.createElement('link');
@@ -951,7 +951,7 @@ describe('v0.67.0 media picker autoSelectFirst — defaults, announcement, colle
   });
 });
 
-describe('v0.67.0 media picker autoSelectFirst — beyond the plan (initialQuery, phone width)', () => {
+describe('v0.67.0 media picker autoSelectFirst — beyond the design (initialQuery, phone width)', () => {
   it('initialQuery: the first list is already filtered, it is still the session\'s first load → its first selectable asset is selected', async () => {
     const { ad, promise } = await open({ initialQuery: 'anh-1' });
     await until(() => ticked() === 'm19', 3000, 'm19 auto-selected'); // newest image whose name holds "anh-1"

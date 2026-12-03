@@ -1,4 +1,4 @@
-// v0.26.0 (ADR 0012, plan v0.26.0 F1) — PHP side of the SSR contracts `input-field@1`, `toggle@1`, `checkbox@1`:
+// v0.26.0 (ADR 0012, CHANGELOG v0.26.0 F1) — PHP side of the SSR contracts `input-field@1`, `toggle@1`, `checkbox@1`:
 // td_field / td_toggle / td_checkbox ELEMENT mode (opt-in per call `element` + global Td::configure(..., ['ssr_elements'
 // => true])), the host ↔ control projection table, id rules, reservation of owned names (case-insensitive), `data-td-*`,
 // escaping, native output byte-identical. Shared fixtures: test/ssr/form.fixtures.json (also consumed by
@@ -16,7 +16,7 @@ const opts = { skip: !HAS_PHP && 'php >= 8.0 CLI not found' };
 const BASE = '/vendor/td/0.26.0';
 const NATIVE_V025 = JSON.parse(readFileSync(join(SSR_DIR, 'form.native.json'), 'utf8'));
 /**
- * v0.54.0 (plan v0.54.0-hint QĐ 3 — a deliberate change, breaking-changes): a hint WITH an error → the note is hidden and
+ * v0.54.0 (CHANGELOG v0.54.0 — a deliberate change, breaking-changes): a hint WITH an error → the note is hidden and
  * leaves aria-describedby. Every other byte of the v0.25 native baseline is unchanged.
  */
 const v054 = (html) => (!/class="td-field-error"/.test(html) ? html : html

@@ -1,5 +1,5 @@
 /**
- * trackFormDirty(form) — "unsaved changes" for a <form> (v0.44.0, plan v0.44.0-confirm-dirty §C, QĐ 18-24). Re-exported
+ * trackFormDirty(form) — "unsaved changes" for a <form> (v0.44.0 §C, QĐ 18-24). Re-exported
  * by ./form-validation.js (subpath `./form-validation`) and index.js. No element, no CSS; the discard dialog
  * (`confirmDiscard`) loads TdModal lazily.
  *
@@ -333,7 +333,7 @@ export function trackFormDirty(form, opts = {}) {
 }
 
 /**
- * User-change events observed (plan QĐ 20a): native `input` / `change`, and the td events that change FormData without
+ * User-change events observed: native `input` / `change`, and the td events that change FormData without
  * a `change` (td-table `select-change`, td-dropzone `files-change`, td-repeater `rows-change`, td-sortable
  * `order-change`, td-cropper `crop-change` / `focal-change`). `detail.trigger === 'api'` / `detail.source === 'api'`
  * never count. Extend per form with `opts.events`, or here for the whole site.

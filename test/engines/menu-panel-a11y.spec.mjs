@@ -1,5 +1,5 @@
 /**
- * v0.53.0 M0 (CHANGELOG v0.53.0 QĐ 1 / QĐ 2, ADR 0026): the accessibility of the
+ * v0.53.0 M0 (CHANGELOG v0.53.0 / QĐ 2, ADR 0026): the accessibility of the
  * TdMenu "panel" — a menu that hosts a custom row — in Chromium, Firefox and WebKit. Playwright has no accessibility
  * snapshot API, so (same approach as toggle-locked-a11y.spec.mjs):
  *
@@ -15,7 +15,7 @@
  *
  * Fixtures: `proto` = the M0 prototype markup of QĐ 1 (hand-written), `real` = the shipped TdMenu.open() with a
  * `type: 'custom'` item, `alt` = the REJECTED option (a) (role="menu" hosting the widget) — notes only, so the record
- * shows why (b) was chosen. A manual VoiceOver / NVDA checklist completes the evidence (plan, "Kết quả M0").
+ * shows why (b) was chosen. A manual VoiceOver / NVDA checklist completes the evidence .
  *
  * Run: npm run test:engines (or node test/engines/menu-panel-a11y.spec.mjs; TD_PANEL_FIXTURES=proto,alt,real)
  */

@@ -1,5 +1,5 @@
 /**
- * Dialog layer controller (internal, v0.27.0 plan v0.27.0-dsuite-p0a §A) — the blocking-overlay mechanics shared by
+ * Dialog layer controller (internal, v0.27.0 §A) — the blocking-overlay mechanics shared by
  * TdModal and td-drawer, extracted from TdModal without changing its behaviour:
  *
  * - mount: the root becomes a child of <body> (when it is not connected yet);

@@ -12,19 +12,19 @@
  * @typedef {{ type?: 'image'|'video', src: string, poster?: string, thumb?: string, caption?: string, alt?: string,
  *             provider?: string, data?: *, width?: number, height?: number }} TdLightboxItem
  *
- * v0.24.0 (CHANGELOG v0.24.0): side navigation (the SAME prev / next buttons move between the
+ * v0.24.0: side navigation (the SAME prev / next buttons move between the
  * toolbar and a nav mount in the column — `data-nav="side|side-compact|toolbar"`), adjacent preload, an error state with
  * Retry / Next, an optional filmstrip (`filmstrip: false|true|'auto'`, `item.thumb`) and a direction-aware slide.
  *
- * v0.95.0 (CHANGELOG v0.95.0 §6): `preload` also takes `{ ahead, behind, allowCrossOrigin }`
+ * v0.95.0: `preload` also takes `{ ahead, behind, allowCrossOrigin }`
  * (0..5 positions each side, default ±1; a cross-origin gate hook run after `isAllowedUrl`); in-flight requests that
  * leave the window are cancelled on every slide change; a preload in flight is taken over by the main load.
  *
- * v0.96.0 (CHANGELOG v0.96.0, K10): toolbar spec `pressed(ctx) => boolean` (the kit owns
+ * v0.96.0 (K10): toolbar spec `pressed(ctx) => boolean` (the kit owns
  * `aria-pressed`, per slide), `pressedIcon` (registry name while on), `busy` (default: has `pressed`; an onClick thenable →
  * aria-busy + aria-disabled until it settles), handle.refreshToolbar(); labels `pressedOn` / `busy` ("Thêm" menu hints).
  *
- * v0.114.0 (CHANGELOG v0.114.0): `fit: 'fill'` (images scaled to the largest size of the
+ * v0.114.0: `fit: 'fill'` (images scaled to the largest size of the
  * remaining image area; overlay [data-fit="fill"] + [data-fit-active] while an IMAGE slide shows; size written as CSSOM
  * custom properties --td-lb-fit-w/h on the img), `item.width/height`, `sheet: 'stack'` (< 1024 px with a panel: the panel
  * in flow below the image, overlay [data-sheet-mode="stack"]), handle.setSheet(open) / handle.sheetOpen.
@@ -375,7 +375,7 @@ let tokenSeq = 0;
 /** Timers of transient UI states (cleared on navigate/close so they never touch another session). */
 const timers = { zoom: 0, closeDown: 0 };
 /**
- * v0.36.2 (ADR 0019, plan QĐ 19b): the ONE swipe settle (slide out after a committed swipe / spring back) —
+ * v0.36.2 (ADR 0019): the ONE swipe settle (slide out after a committed swipe / spring back) —
  * `{ kind: 'out' | 'back', dir, token, session, timer }`. Every exit goes through clearSwipe().
  */
 let swipeSettle = null;
@@ -458,7 +458,7 @@ function build() {
   const nav = h('div', { class: 'td-lightbox__nav' });
   // v0.24.0 N4: optional filmstrip (second row of the column).
   const filmstrip = h('div', { class: 'td-lightbox__filmstrip', hidden: true });
-  // v0.36.0 (plan QĐ 59 revised): the phone rail "‹ 3 / 12 ›" — below 480 px the SAME prev / next buttons and the SAME
+  // v0.36.0 (revised): the phone rail "‹ 3 / 12 ›" — below 480 px the SAME prev / next buttons and the SAME
   // counter (one live region) are MOVED here (never cloned); a row of the column, above the filmstrip / sheet grabber.
   const rail = h('div', { class: 'td-lightbox__rail td-glass-surface td-glass-surface--clear', hidden: true });
   const col = h('div', { class: 'td-lightbox__col' }, [stage, nav, rail, filmstrip]);
@@ -470,13 +470,13 @@ function build() {
   const panel = h('aside', { class: 'td-lightbox__panel', hidden: true }, [grab, panelBody]);
   const prevBtn = btn('', 'prev', { 'data-action': 'prev' });
   const nextBtn = btn('', 'next', { 'data-action': 'next' });
-  // v0.36.0 (plan QĐ 59): `data-overflow` → moved into the "Thêm" menu below 480 px (CSS); never shown there itself.
+  // v0.36.0: `data-overflow` → moved into the "Thêm" menu below 480 px (CSS); never shown there itself.
   const fsBtn = btn('', 'fullscreen', { 'data-action': 'fullscreen', 'data-overflow': true });
   const dlBtn = h('a', { class: 'td-lightbox__btn', 'data-action': 'download', hidden: true });
   dlBtn.appendChild(icon('download'));
   // ≥ 2 download variants (E6): the same icon, but a menu button opening a TdMenu of `<a download>` items.
   const dlMenuBtn = btn('', 'download', { 'data-action': 'downloads', hidden: true });
-  // v0.36.0 (plan QĐ 59): overflow menu button, shown only below 480 px (CSS) AND while something overflows (JS).
+  // v0.36.0: overflow menu button, shown only below 480 px (CSS) AND while something overflows (JS).
   const moreBtn = btn('td-lightbox__more', 'more', { 'data-action': 'more', hidden: true });
   const closeBtn = btn('td-lightbox__close', 'close', { 'data-action': 'close' });
   const toolbar = h('div', { class: 'td-lightbox__toolbar td-glass-surface td-glass-surface--clear' }, [
@@ -547,7 +547,7 @@ function mountToolbar(specs) {
 /**
  * Build one extra toolbar button (spec validated); returns its button or null. Replaces nothing.
  *
- * v0.96.0 (CHANGELOG v0.96.0, K10): a spec with `pressed(ctx)` is a TOGGLE — the kit owns
+ * v0.96.0 (K10): a spec with `pressed(ctx)` is a TOGGLE — the kit owns
  * its `aria-pressed` (re-read on open, every slide change, addToolbarButton, refreshToolbar() and after onClick); `pressedIcon`
  * swaps the registry icon while on. `busy` (default: a toggle) → an onClick thenable makes the button busy until it settles:
  * `aria-busy` + `aria-disabled`, focus kept, activation swallowed — the busy contract of setButtonBusy (src/form/button-busy.js,
@@ -726,7 +726,7 @@ function overflowMenuItems() {
     const ex = b.hasAttribute('data-extra') ? extras.get(b.getAttribute('data-extra')) : null;
     const label = b.getAttribute('aria-label') || '';
     if (ex && (ex.pressed || ex.busy)) {
-      // v0.96.0 (plan D11): a PLAIN item (not a checkbox — that one flips at once and stays open): the icon on show, the
+      // v0.96.0: a PLAIN item (not a checkbox — that one flips at once and stays open): the icon on show, the
       // state as a hint, disabled while busy; selecting it closes the menu and clicks the button (its busy guard holds)
       const on = !!ex.pressed && b.getAttribute('aria-pressed') === 'true';
       const hint = ex.busy ? session.labels.busy : on ? session.labels.pressedOn : undefined;
@@ -1587,7 +1587,7 @@ function fineMq() {
 function navModeFor() {
   const mq = fineMq();
   if (!session || session.items.length < 2) return 'toolbar';
-  // v0.36.0 (plan QĐ 59 revised, owner + Codex think-about): phones (< 480) → the persistent bottom rail; a coarse pointer
+  // v0.36.0 (revised, owner + Codex think-about): phones (< 480) → the persistent bottom rail; a coarse pointer
   // from 480, and the short landscape band, → persistent 48 px side discs inset from the edges (never the top toolbar)
   if (matchesBelow('sm')) return 'rail';
   if (isCoarsePointer() || isShort()) return 'side-compact';

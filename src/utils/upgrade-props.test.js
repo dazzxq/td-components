@@ -1,4 +1,4 @@
-// v0.54.1 (plan v0.54.1-preupgrade-props): pre-upgrade own properties are found by the class setters, in assignment
+// v0.54.1: pre-upgrade own properties are found by the class setters, in assignment
 // order; internal (`_`), getter-only and accessor own properties are left alone.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';

@@ -10,8 +10,8 @@ let _uid = 0;
 
 /**
  * <td-sortable> — reorder the app's own items by drag (from a handle) AND keyboard (Space / Enter lifts, arrows move,
- * Space / Enter drops, Escape cancels), announced to screen readers; lists and grids alike (v0.31.0, plan
- * CHANGELOG v0.31.0 M3). Styles: src/styles/components/sortable.css. Upgrades the app markup
+ * Space / Enter drops, Escape cancels), announced to screen readers; lists and grids alike (v0.31.0).
+ * Styles: src/styles/components/sortable.css. Upgrades the app markup
  * IN PLACE (like td-media-grid / td-repeater — `_doRender()` override, never `innerHTML`). Saving the order is the app's
  * job: the element only fires `order-change` on a drop.
  *

@@ -3,7 +3,7 @@ import './td-cropper.js';
 import '../styles/story-layout.css';
 import './td-cropper.stories.css';
 
-// v0.35.0 (plan v0.35.0-cropper M2) — <td-cropper>: coordinates only (no pixels are ever created). The image is the
+// v0.35.0 — <td-cropper>: coordinates only (no pixels are ever created). The image is the
 // local fixture .storybook/public/cropper/crop-16x9.svg (1600 × 900).
 export default {
   title: 'Form/Cropper',

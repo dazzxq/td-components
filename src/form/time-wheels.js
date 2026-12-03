@@ -1,6 +1,6 @@
 /**
- * INTERNAL (not exported from the package): the hour / minute wheels of the calendar dialog in datetime mode (plan
- * v0.60.0-calendar-picker A1). Same behaviour and the same DOM / CSS (`.td-dtp-wheel*`) as the wheels of the old one-moment
+ * INTERNAL (not exported from the package): the hour / minute wheels of the calendar dialog in datetime mode (CHANGELOG
+ * v0.60.0). Same behaviour and the same DOM / CSS (`.td-dtp-wheel*`) as the wheels of the old one-moment
  * editor (src/form/datetime-panel.js, which only <td-datetime-range> still uses until v0.61.0) — minus the opening
  * animation: the wheels are centred immediately (`centre()`), never scrolled "from 00".
  *

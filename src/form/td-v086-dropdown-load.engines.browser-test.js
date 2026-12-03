@@ -2,7 +2,7 @@ import { expect } from '@esm-bundle/chai';
 import { sendMouse, resetMouse } from '@web/test-runner-commands';
 import { TdDropdown } from './td-dropdown.js';
 
-// v0.86.0 (CHANGELOG v0.86.0, Step 3) — td-dropdown `load` / `reload()` (async options
+// v0.86.0 (Step 3) — td-dropdown `load` / `reload()` (async options
 // loader: one automatic run at the first open, loading / error UI with a retry button, only the latest run applies),
 // the open-menu options refresh in SELECT mode (query, active row, scrollTop kept) and the 2000-row list
 // (`data-many` + CSS content-visibility: End key, aria-activedescendant, scroll stability, exact N-row height) — in

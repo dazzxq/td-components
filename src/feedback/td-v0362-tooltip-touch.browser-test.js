@@ -1,4 +1,4 @@
-// v0.36.2 (ADR 0019, plan QĐ 9): td-tooltip never opens from a touch — neither on a touch pointerenter nor on the
+// v0.36.2 (ADR 0019): td-tooltip never opens from a touch — neither on a touch pointerenter nor on the
 // focus a tap gives the trigger (Chromium / Android focus a tapped <button>). Keyboard, programmatic and mouse focus,
 // mouse hover and pen keep showing it; a tap elsewhere still hides a shown tooltip.
 import { expect } from '@esm-bundle/chai';

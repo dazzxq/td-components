@@ -2,7 +2,7 @@ import { expect } from '@esm-bundle/chai';
 import { sendKeys, setViewport } from '@web/test-runner-commands';
 // NO static import of the component: SSR markup is measured BEFORE <td-otp-input> is defined (dynamic import below).
 
-// v0.36.0 (CHANGELOG v0.36.0 QĐ 41–48) — <td-otp-input> length / charset / case, IME safety,
+// v0.36.0 — <td-otp-input> length / charset / case, IME safety,
 // input attributes per charset, SSR otp-input@1 additive agreement, and the cell SHAPE (aspect-ratio, never a pill) in
 // Chromium, Firefox AND WebKit. Real input via sendKeys; DOM nodes compared as booleans (chai + DOM nodes hangs).
 const link = document.createElement('link');

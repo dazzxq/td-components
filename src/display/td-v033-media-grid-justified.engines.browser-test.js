@@ -4,7 +4,7 @@ import './td-media-grid.js';
 import './td-sortable.js';
 import { packRows, rowStyles } from '../utils/justified.js';
 
-// v0.33.0 — td-media-grid layout="justified" (plan v0.33.0 decisions 32-36). Chromium + Firefox + WebKit.
+// v0.33.0 — td-media-grid layout="justified" (CHANGELOG v0.33.0). Chromium + Firefox + WebKit.
 // Geometry is measured only after real signals (rAF-polled conditions, resize observations, load events) — never after
 // fixed sleeps (CI WebKit is slow).
 const link = document.createElement('link');

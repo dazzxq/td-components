@@ -2,7 +2,7 @@ import { expect } from '@esm-bundle/chai';
 import { TdTable } from './td-table.js';
 import { TdButton } from '../form/td-button.js';
 
-// v0.71.0 (CHANGELOG v0.71.0, K11 of dsuite) — the "no rows" message of a td-table that
+// v0.71.0 (K11 of dsuite) — the "no rows" message of a td-table that
 // scrolls sideways sits in the VISIBLE area (and stays there while the table scrolls), not centred on the scroll width where a phone
 // never sees it. A table that does not scroll, and the card layout, are unchanged. Chromium, Firefox AND WebKit.
 // Measures real boxes after real layout; DOM nodes are compared as booleans (`a === b`).

@@ -1,4 +1,4 @@
-// v0.46.0 (ADR 0012, CHANGELOG v0.46.0 QĐ 19–21, M4) — PHP side of td-diff, contract `diff@1`:
+// v0.46.0 (ADR 0012) — PHP side of td-diff, contract `diff@1`:
 // (a) MODEL parity byte for byte — Td::diffModel() = normalize() of src/utils/diff-model.js (JSON.stringify vs
 //     json_encode Td::DIFF_JSON), for every case of test/ssr/diff.fixtures.json (snapshot sides are JSON strings: JS
 //     JSON.parse, PHP decodes the string) + the generated limit cases of test/ssr/diff-cases.mjs;

@@ -99,7 +99,7 @@ CASES.push({ kind: 'lb-thumb', v: 'current', state: 'ring', pageOnly: true });
 // only has to stay visible on the page / a surface, ≥ 1.05:1) — computed colours (`pairs`), light + dark.
 for (const state of ['rest', 'active', 'error']) CASES.push({ kind: 'otp', v: 'cell', state, pageOnly: true });
 for (const state of ['rest', 'copied', 'error']) CASES.push({ kind: 'copy', v: 'button', state, pageOnly: true });
-// v0.36.0 toast/OTP: solid toast colours (plan QĐ 18 / 20) from computed colours — ink ≥ 4.7 on the fill, the ink on the
+// v0.36.0 toast/OTP: solid toast colours  from computed colours — ink ≥ 4.7 on the fill, the ink on the
 // close button's hover wash (composited over the fill) ≥ 3.2; + OTP letters (charset alphanumeric) ≥ 4.7 on the cell.
 for (const t of TOASTS) CASES.push({ kind: 'toast-pairs', v: t, state: 'solid', pageOnly: true });
 CASES.push({ kind: 'otp', v: 'cell', state: 'alpha', pageOnly: true });
@@ -115,7 +115,7 @@ CASES.push({ kind: 'chip-multi', v: 'locked', state: 'disabled' });
 // ≥ 3:1 vs the page) and the treeitem focus ring (≥ 3:1 vs the page) — computed colours (`pairs`), light + dark.
 CASES.push({ kind: 'tree', v: 'selected', state: 'rest', pageOnly: true });
 CASES.push({ kind: 'tree', v: 'locked', state: 'disabled', pageOnly: true });
-// v0.99.0 (plan v0.99.0-tabs-disabled): a LOCKED td-tabs tab — its label + icon on the trough, and its count pill (neutral fill,
+// v0.99.0: a LOCKED td-tabs tab — its label + icon on the trough, and its count pill (neutral fill,
 // disabled text colour, whatever the tone) on its own fill — measured at the 2.2:1 disabled floor like any disabled control.
 for (const v of ['label', 'pill']) CASES.push({ kind: 'tabs-disabled', v, state: 'disabled', pageOnly: true });
 for (const v of ['active', 'selected']) CASES.push({ kind: 'tree-popup', v, state: 'rest' });
@@ -144,31 +144,31 @@ for (const state of ['row', 'card']) CASES.push({ kind: 'table-select', v: 'sele
 // v0.37.0 review ISSUE-5: pressed selection controls (data-td-pressed = the real pressed rule) — the card chip label ≥ 4.7
 // and the ticked mark fill ≥ 3 on the pressed fill, the pressed fill differs from rest — light + dark.
 for (const state of ['row-pressed', 'chip-pressed']) CASES.push({ kind: 'table-select', v: 'selected', state, pageOnly: true });
-// v0.57.0 (plan v0.57.0-tree-table Gate): tree toggle icon ≥ 3 on the row fill, the zebra row, the selected row (+ hover
+// v0.57.0 (CHANGELOG v0.57.0 Gate): tree toggle icon ≥ 3 on the row fill, the zebra row, the selected row (+ hover
 // wash) and its pressed fill, on a card; status rows "Đang tải…" (muted) and the error text ≥ 4.7 on the table fill — light
 // + dark. The child-card guide line is decorative (the level is aria-level) — exempt, not measured.
 for (const state of ['toggle', 'card', 'status']) CASES.push({ kind: 'table-tree', v: 'tree', state, pageOnly: true });
-// v0.39.0 (plan v0.39.0-filters-range M4): td-filter-chips — chip label (bold) + value ≥ 4.7 on the chip fill, × icon ≥ 3.2
+// v0.39.0: td-filter-chips — chip label (bold) + value ≥ 4.7 on the chip fill, × icon ≥ 3.2
 // on the chip fill and on its hover / pressed fills, chip edge vs page; the td-table "Cột" ghost button label ≥ 4.7 vs the
 // page, rest + pressed — computed colours (`pairs`), light + dark.
 for (const state of ['chip', 'remove-hover', 'remove-pressed', 'columns-btn']) CASES.push({ kind: 'v039', v: 'filters', state, pageOnly: true });
-// v0.45.0 (plan v0.45.0-steps-timeline M5): td-steps — number ≥ 4.7 on the current / upcoming discs, ✓ / ! icons ≥ 3.2 on
+// v0.45.0: td-steps — number ≥ 4.7 on the current / upcoming discs, ✓ / ! icons ≥ 3.2 on
 // the done / error discs, the current ring and the upcoming disc edge ≥ 3 vs the page (WCAG 1.4.11), label / description /
 // error description / summary ≥ 4.7 and the disabled label ≥ 2.2 on the page, a clickable step label ≥ 4.7 on its pressed
 // fill; td-timeline — day heading, title, link, actor, time, meta, detail text, summary ≥ 4.7 on the page (summary also on
 // its pressed fill), the neutral + four tone icons ≥ 3.2 on their discs — computed colours (`pairs`), light + dark.
 for (const state of ['markers', 'text', 'pressed']) CASES.push({ kind: 'v045', v: 'steps', state, pageOnly: true });
 for (const state of ['text', 'tones', 'summary']) CASES.push({ kind: 'v045', v: 'timeline', state, pageOnly: true });
-// v0.46.0 (plan v0.46.0-diff M3 / QĐ 16–18): td-diff — value / side label / muted text on the two cell tints (table and
+// v0.46.0 (CHANGELOG v0.46.0 / QĐ 16–18): td-diff — value / side label / muted text on the two cell tints (table and
 // inline layouts), kind labels (Thêm / Xoá / Đổi) vs the real --td-color-bg and --td-color-surface, the <summary> label at
 // rest and on its pressed fill — computed colours (`pairs`), light + dark.
 for (const state of ['table', 'inline', 'summary']) CASES.push({ kind: 'v046', v: 'diff', state, pageOnly: true });
-// v0.50.0 (plan v0.50.0-rating-carousel R7 / C15): td-rating — the filled star's edge ≥ 3.2 (the amber fill alone is 2.15
+// v0.50.0 (CHANGELOG v0.50.0 R7 / C15): td-rating — the filled star's edge ≥ 3.2 (the amber fill alone is 2.15
 // on white), count / "Chưa có đánh giá" / shown value ≥ 4.7; td-carousel — resting dot ≥ 3.2, current dot ≥ 4.7, the button
 // chevron ≥ 3.2 on its rest / pressed fill, a disabled (end) chevron ≥ 2.2 — over the page, --td-color-bg and
 // --td-color-surface (computed colours, light + dark).
 for (const state of ['rating', 'carousel']) CASES.push({ kind: 'v050', v: state, state, pageOnly: true });
-// v0.36.0 colours/action-button (plan QĐ 12, 18–26): computed-colour pairs (page only, light + dark). Solid semantic
+// v0.36.0 colours/action-button: computed-colour pairs (page only, light + dark). Solid semantic
 // tokens: label vs fill and vs hover ≥ 4.7 (buttons / badges read them); badge -ink (outline / stamp) vs the page ≥ 4.7;
 // badge edge vs its own fill / white / #f4f4f5 ≥ 1.6 (light theme); alert icon vs the alert fill ≥ 3.2 and the
 // inline-start bar vs the fill ≥ 3; td-action-button icon (3 tones) vs the page and vs its hover fill (composited on the
@@ -177,13 +177,13 @@ for (const v of ['success', 'danger', 'warning', 'info']) CASES.push({ kind: 'v0
 for (const v of ['neutral', 'accent', 'success', 'danger', 'warning', 'info']) CASES.push({ kind: 'v036', v, state: 'badge', pageOnly: true });
 for (const v of ['info', 'success', 'warning', 'danger']) CASES.push({ kind: 'v036', v, state: 'alert', pageOnly: true });
 for (const v of ['standard', 'warning', 'danger']) CASES.push({ kind: 'v036', v, state: 'action-button', pageOnly: true });
-// v0.62.0 <td-scroll-top color=…> (plan E): the auto icon colour vs the fill, vs the hover fill (the host var) ≥ 3.2 and vs the
+// v0.62.0 <td-scroll-top color=…>: the auto icon colour vs the fill, vs the hover fill (the host var) ≥ 3.2 and vs the
 // pressed overlay composited on the fill ≥ 4.7 — a spread of fills incl. the worst mid-tones for black / white
 for (const v of ['#ffffff', '#000000', '#f59e0b', '#1e40af', '#7c3aed', '#777777', '#888888', '#fef3c7', '#15803d', '#dc2626', '#0ea5e9', '#e5e7eb']) CASES.push({ kind: 'v036', v, state: 'scroll-top', pageOnly: true });
 // v0.36.0 popup option rows (dcms2): the keyboard-active row's inline-start bar ≥ 3:1 vs the popup surface, the label ≥ 4.7
 // on the active / selected fills (composited on the surface)
 for (const v of ['active', 'selected']) CASES.push({ kind: 'v036', v, state: 'option-row' });
-// v0.36.2 pressed states (ADR 0019, plan M2): the REAL pressed rule (a control carrying data-td-pressed, the attribute
+// v0.36.2 pressed states (ADR 0019): the REAL pressed rule (a control carrying data-td-pressed, the attribute
 // ensurePressStates() sets for touch / pen) — computed colours: every td-button variant + ghost label ≥ 4.7 on its
 // pressed fill (composited on the page), td-action-button icon (3 tones) ≥ 4.7 on its pressed fill, a popup option
 // row label ≥ 4.7 on the pressed fill (composited on the popup surface) — light + dark.
@@ -220,12 +220,12 @@ for (const state of ['day', 'outside', 'ring', 'selected', 'hover', 'pressed', '
 // description ≥ 4.7 on the crosshair row (focus), group label / count ≥ 4.7 on the group fill, the note line ≥ 4.7 on the
 // page; the changed triangle and the note dot ≥ 3 on the cell (graphics); a locked-ticked mark (50 %) ≥ 2.2 on the cell.
 for (const state of ['head', 'crosshair', 'group', 'note', 'marks']) CASES.push({ kind: 'matrix', v: 'check-matrix', state, pageOnly: true });
-// v0.95.0 td-check-matrix mode="override" (plan v0.95.0-check-matrix §11): the grant ✓ (--td-accent-contrast on
+// v0.95.0 td-check-matrix mode="override" (CHANGELOG v0.95.0): the grant ✓ (--td-accent-contrast on
 // --td-check-matrix-grant-bg) and the deny ✕ (--td-check-matrix-deny-fg on --td-check-matrix-deny-bg) ≥ 3.2 on their solid
 // square, each square ≥ 3 vs the cell (non-text); the inherited ✓ ≥ 3.2 on the cell and on the focused (crosshair) row; the
 // inherit square edge ≥ 3 vs the cell — computed colours, light + dark (the fills are not palette tokens, so measured here).
 CASES.push({ kind: 'matrix', v: 'check-matrix', state: 'override', pageOnly: true });
-// v0.95.0 .td-card (CSS only; plan v0.95.0-card §11.6), computed colours, light + dark: the title ≥ 4.7 and the meta ≥ 4.7
+// v0.95.0 .td-card (CSS only; CHANGELOG v0.95.0), computed colours, light + dark: the title ≥ 4.7 and the meta ≥ 4.7
 // on 4 page colours (the theme page, --td-color-bg, --td-color-surface, --td-color-surface-muted), on the --surface card
 // fill (--td-card-bg) and on its hover fill (--td-card-hover-bg); the placeholder icon ≥ 3.2 on the image tile
 // (--td-card-media-bg). The badge over the image keeps its own fill (badge gate).
@@ -234,7 +234,7 @@ CASES.push({ kind: 'card', v: 'card', state: 'rest', pageOnly: true });
 // translucent fill is composited over BOTH the page colour and the opposite (worst-case) backdrop, light + dark; the title /
 // body text, the drawer close icon and the bar's action label ≥ 4.7 (icon ≥ 3.2) on the page colour, ≥ 4.5 (icon ≥ 3) on the worst backdrop.
 for (const v of ['modal', 'drawer', 'selection-bar']) CASES.push({ kind: 'glass', v, state: 'rest', pageOnly: true });
-// v0.96.1 td-icon-picker group filter row (plan v0.96.0-icon-picker §10), computed colours, light + dark: the button text
+// v0.96.1 td-icon-picker group filter row (CHANGELOG v0.96.0), computed colours, light + dark: the button text
 // ≥ 4.7 at rest (on the popup fill) and pressed (aria-pressed="true": --td-option-selected-bg over the popup fill), the popup
 // fill composited over the page colour; the pressed edge (--td-accent) ≥ 3 vs the popup fill (non-text).
 CASES.push({ kind: 'icon-filter', v: 'icon-picker', state: 'rest', pageOnly: true });
@@ -252,9 +252,9 @@ for (const state of ['rest', 'pressed', 'bound']) CASES.push({ kind: 'v049', v: 
 for (const state of ['empty', 'video', 'error']) CASES.push({ kind: 'media-field', v: 'frame', state, pageOnly: true });
 // v0.43.0: td-media-gallery (content layer → page only): the empty Add prompt / ratio ≥ 4.7 and its icon ≥ 3.2 on the
 // muted fill, the dashed edge ≥ 3.2 vs the page and the fill; the count line ≥ 4.7 on the page; tile buttons / handle
-// icon ≥ 3.2 on their surface; the cover badge ≥ 4.7; the alt placeholder ≥ 4.5 (plan QĐ 11) on the input; the broken
+// icon ≥ 3.2 on their surface; the cover badge ≥ 4.7; the alt placeholder ≥ 4.5 (CHANGELOG v0.43.0) on the input; the broken
 // note ≥ 4.7 — computed colours (`pairs`), light + dark.
-// v0.51.0 (plan v0.51.0-gallery-caption M6): + `limits` — the counter (shown / over) and the inline error ≥ 4.7 on the
+// v0.51.0: + `limits` — the counter (shown / over) and the inline error ≥ 4.7 on the
 // tile, the caption placeholder ≥ 4.5 on its control.
 for (const state of ['empty', 'filled', 'broken', 'limits']) CASES.push({ kind: 'media-gallery', v: 'gallery', state, pageOnly: true });
 // v0.33.0 (dcms2 parity): the picker card state borders (hover / viewing / checked tokens) ≥ 3:1 vs the card surface and
@@ -272,13 +272,13 @@ for (const state of ['light-image', 'dark-image']) CASES.push({ kind: 'cropper',
 // v0.44.0: TdModal.confirm({ typeToConfirm }) — the label, the phrase (<strong>), the typed text and the mismatch error
 // vs the dialog surface, ≥ 4.7 (computed colours composited, light + dark).
 for (const state of ['label', 'mismatch']) CASES.push({ kind: 'type-confirm', v: 'modal', state, pageOnly: true });
-// v0.52.0 (plan v0.52.0-toggle-tone-segmented M6): td-toggle tone track ≥ 3 vs the page, --td-color-bg and the surface; the
+// v0.52.0: td-toggle tone track ≥ 3 vs the page, --td-color-bg and the surface; the
 // tone knob ≥ 3 on the track; the ✓ / clock / lock icon ≥ 3 on the knob (ON and OFF); td-choice-group segmented: idle label
 // ≥ 4.7 on the trough (also pressed), selected label ≥ 4.7 on the pill, the selected ring ≥ 3 vs the trough AND the pill,
 // a disabled segment ≥ 2.2 — computed colours (`pairs`), light + dark.
 for (const state of ['tone-success', 'tone-warning', 'locked-on', 'locked-off', 'locked-tone']) CASES.push({ kind: 'v052', v: 'toggle', state, pageOnly: true });
 for (const state of ['rest', 'pressed', 'disabled']) CASES.push({ kind: 'v052', v: 'segmented', state, pageOnly: true });
-// v0.53.0 (plan v0.53.0-menu-custom-item M4, risk R2): a REAL TdMenu panel (translucent strong glass) hosting a custom row
+// v0.53.0 (risk R2): a REAL TdMenu panel (translucent strong glass) hosting a custom row
 // over every backdrop — the row caption ≥ 4.7; the td-choice-group segmented inside it: idle label ≥ 4.7 + icon ≥ 3.2 on
 // the trough as it renders over the glass, selected label + icon on the pill, a disabled segment ≥ 2.2 (screenshot
 // interior, ink hidden) — and the selected ring ≥ 3 vs the trough and vs the pill with the glass composited over a black

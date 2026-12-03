@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * v0.116.0 (ADR 0045, plan v0.116.0-td-embed QĐ4): the td embed artifact, one self-contained ES module for a page the
+ * v0.116.0 (ADR 0045): the td embed artifact, one self-contained ES module for a page the
  * kit does not own (an IMS4 userscript). It carries the embed CSS text, the icon subset, the component classes, the
  * mount helper and the build id.
  *   node scripts/build-embed.mjs          → write dist/embed/td-embed.js + dist/embed/td-embed.css (inspection only:

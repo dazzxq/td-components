@@ -1,8 +1,8 @@
-// v0.44.0 (plan v0.44.0-confirm-dirty QĐ 20a) — CONTRACT: every td custom element that is form-associated
+// v0.44.0 — CONTRACT: every td custom element that is form-associated
 // (`formAssociated === true`, registered, exported from index.js) has a fixture here in which a REAL user action
 // (click / sendKeys / file pick) changes its value and trackFormDirty() sees it (`isDirty() === true`), or an entry in
 // EXEMPT with the reason. A new form-associated component whose change event the tracker does not observe turns this red.
-// Plan M4 step 0 (re-run after v0.43 merged): td-media-gallery emits bubbling input + change (detail.reason add / remove /
+//  step 0 (re-run after v0.43 merged): td-media-gallery emits bubbling input + change (detail.reason add / remove /
 // reorder / alt / crop — v0.51.0: + caption) for every user change and none for value= / setSelection() — covered by the
 // default events (the tracker listens in capture on `document` and compares FormData; nothing to change in it).
 import { expect } from '@esm-bundle/chai';
@@ -272,7 +272,7 @@ describe('trackFormDirty contract — every form-associated td element (v0.44.0 
     } finally { tracker.destroy(); }
   });
 
-  // v0.51.0 (plan v0.51.0-gallery-caption QĐ 6, M3): a typed caption (line AND multiline) makes the form dirty, typing
+  // v0.51.0: a typed caption (line AND multiline) makes the form dirty, typing
   // it back clean; value= / setSelection() carrying captions from code never does.
   for (const mode of ['line', 'multiline']) {
     it(`td-media-gallery caption (${mode}): typing → dirty, back to the original → clean, from code → not dirty`, async () => {
@@ -318,7 +318,7 @@ describe('trackFormDirty contract — every form-associated td element (v0.44.0 
     const tracker = trackFormDirty(form);
     try {
       expect(el.changedCount).to.equal(0);
-      // changedCount = cells off the FIRST valid data (plan §5, as before): a code setValue() moves it, never dirty
+      // changedCount = cells off the FIRST valid data (CHANGELOG v0.95.0 before): a code setValue() moves it, never dirty
       el.setValue({ a: { r1: 'grant' }, b: { r1: 'grant' } });
       await frames(3);
       expect(tracker.isDirty(), 'setValue() from code').to.equal(false);

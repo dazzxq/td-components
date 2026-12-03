@@ -62,7 +62,7 @@ function asSlide(n) {
 const reEsc = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 
 /**
- * Horizontal strip of slides with native scrolling + CSS scroll-snap — v0.50.0 (plan v0.50.0-rating-carousel C1–C21,
+ * Horizontal strip of slides with native scrolling + CSS scroll-snap — v0.50.0 (CHANGELOG v0.50.0 C1–C21,
  * ADR 0024). Token-native: td.css (`components/carousel.css`). Light DOM. NO autoplay, NO loop, NO mouse drag, NO custom
  * gestures: the strip is a native scroller; the controls only call `scrollTo()`.
  *

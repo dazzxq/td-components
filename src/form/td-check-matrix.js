@@ -8,7 +8,7 @@ import {
   renderMatrix, renderMatrixState, fillMatrixLabel, overrideStateText, overrideBulkText, MATRIX_LABELS, MATRIX_LAYOUTS,
 } from '../utils/check-matrix-render.js';
 
-/** max-height attribute (plan QĐ 20): stricter than the table's — no calc() / var() / url() / `;`. */
+/** max-height attribute: stricter than the table's — no calc() / var() / url() / `;`. */
 const MAX_HEIGHT = /^(none|\d{1,4}(\.\d{1,2})?(px|rem|em|vh|svh|dvh|lvh|%))$/;
 /** Data properties a page may set before the element upgrades (replayed through the class setters). */
 const UPGRADE_PROPS = ['columns', 'rows', 'cells', 'value'];
@@ -26,7 +26,7 @@ const modeOf = (v) => (v === 'override' ? 'override' : 'check');
 const isSpace = (k) => k === ' ' || k === 'Spacebar';
 
 /**
- * Checkbox grid rows × columns (v0.47.0, CHANGELOG v0.47.0; ADR 0022) — e.g. permissions ×
+ * Checkbox grid rows × columns (v0.47.0; ADR 0022) — e.g. permissions ×
  * roles. Form-associated, light DOM, token-native (`components/check-matrix.css`). `<table role="grid">`, one native
  * checkbox per applicable cell (no name in JS mode), one tab stop + APG grid keys (roving tabindex).
  *
@@ -603,7 +603,7 @@ export class TdCheckMatrix extends TdFormElement {
     });
     this.listen(root, 'click', (e) => this._onClick(e));
     if (this._model.mode === 'override') {
-      // v0.95.0: the override buttons' keys (grid cells + the bar's column button) — Space never goes native (plan §8.2)
+      // v0.95.0: the override buttons' keys (grid cells + the bar's column button) — Space never goes native
       this.listen(root, 'keydown', (e) => this._onTriKey(e));
       this.listen(root, 'keyup', (e) => this._onTriKeyUp(e));
     }
@@ -985,7 +985,7 @@ export class TdCheckMatrix extends TdFormElement {
       const tri = e.target.closest?.('.td-check-matrix__tri, .td-check-matrix__reset');
       if (tri && this._root.contains(tri)) {
         if (this._spaceKey === tri) {
-          this._spaceKey = null; // the click a Space keyup still synthesised: the keydown already acted (plan §8.2)
+          this._spaceKey = null; // the click a Space keyup still synthesised: the keydown already acted (CHANGELOG v0.95.0)
           return;
         }
         if (tri.classList.contains('td-check-matrix__reset')) this._overrideReset(tri);
@@ -1219,7 +1219,7 @@ export class TdCheckMatrix extends TdFormElement {
   }
 
   /**
-   * @private v0.95.0 keys of an override button (plan §8.2): Space = next state, Shift+Space = previous — handled HERE,
+   * @private v0.95.0 keys of an override button: Space = next state, Shift+Space = previous — handled HERE,
    * never natively (a button fires its Space click at keyup even with Shift: a step back at keydown + the native click
    * would undo it and fire two `change`s); `+` / `=` grant, `-` deny, Delete / Backspace / `0` inherit (a bulk button:
    * every free cell of its set). Nothing with Alt / Meta; Ctrl+key is left alone.
@@ -1283,7 +1283,7 @@ export class TdCheckMatrix extends TdFormElement {
     return this._live() ? this._activeTarget() : null;
   }
 
-  // --- SSR (contract check-matrix@1, plan QĐ 29) -------------------------------------------------------------------
+  // --- SSR (contract check-matrix@1) -------------------------------------------------------------------
 
   /**
    * Marker `check-matrix@1` + a valid `data` attribute + EVERY node equal to renderMatrix({ ssr }) of that data (the

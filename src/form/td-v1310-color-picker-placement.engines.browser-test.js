@@ -1,4 +1,4 @@
-// v0.131.0 (CHANGELOG v0.131.0) — <td-color-picker placement="auto|bottom|top"> in
+// v0.131.0 — <td-color-picker placement="auto|bottom|top"> in
 // Chromium, Firefox AND WebKit: auto flips (today), bottom / top stay on their side, a short room caps the popup and
 // scrolls it inside (re-measured on reposition), < 160px falls back to auto, the focused control stays visible while capped
 // (Tab, no page scroll), unknown value = auto, property get / set, attribute change while open. Booleans in assertions.

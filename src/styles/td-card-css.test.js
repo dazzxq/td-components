@@ -1,4 +1,4 @@
-// v0.95.0 (plan v0.95.0-card §11.1): static checks of components/card.css — container-sized (no viewport query), no
+// v0.95.0: static checks of components/card.css — container-sized (no viewport query), no
 // scale / lift, ratio modifiers, interaction rules only on `a.td-card`, tap highlight off. The rendered geometry is
 // measured by src/display/td-v095-card.engines.browser-test.js.
 import { test } from 'node:test';

@@ -292,7 +292,7 @@ All notable changes to **td-components** are documented here.
 
 ## 0.114.0
 
-dsuite 14/11 (album lightbox toàn màn hình + panel thông tin ảnh). Plan [v0.114.0](docs/internal/plans/v0.114.0-lightbox-fill-sheet.md).
+dsuite 14/11 (album lightbox toàn màn hình + panel thông tin ảnh). Plan v0.114.0.
 
 ### Thêm
 - `TdLightbox.open(items, { fit: 'fill' })` (mặc định `'contain'`, không đổi): ảnh (cả ảnh nhỏ) phóng tới lớn nhất trong vùng
@@ -309,7 +309,7 @@ dsuite 14/11 (album lightbox toàn màn hình + panel thông tin ảnh). Plan [v
 
 **Chế độ chỉ chọn điểm trọng tâm: `crop.mode = 'focal'` / `crop-mode="focal"`** (dcms2 13/11, owner dcms2 bỏ cắt tay).
 Người dùng chỉ đặt một điểm, kết quả luôn `crop = null` + `focalPoint`; site tự cắt ở server theo điểm đó. Plan:
-`docs/internal/plans/v0.113.0-focal-only-mode.md`.
+plan v0.113.0-focal-only-mode.md (đã xoá; xem git history).
 
 - `<td-cropper mode="focal">`: không khung, không tỉ lệ, không zoom, không nút bật / tắt điểm; điểm luôn bật (mặc định
   giữa ảnh, không phát `focal-change` cho giá trị mặc định); nhấn / chạm bất kỳ đâu trên ảnh đặt điểm và kéo tiếp trong
@@ -443,7 +443,7 @@ sau"); chỉ CSS, không đổi API. Chế độ `pages` đã dùng `td-paginati
 
 ## 0.106.0
 
-**Media picker: lưới đủ hàng + toast báo tệp trùng** (yêu cầu dsuite 10/11; plan `docs/internal/plans/v0.106.0-media-picker-grid-dedupe.md`). Mặc định không đổi.
+**Media picker: lưới đủ hàng + toast báo tệp trùng** (yêu cầu dsuite 10/11; plan v0.106.0-media-picker-grid-dedupe.md (đã xoá; xem git history)). Mặc định không đổi.
 
 - Option `columns: 'fixed'` (mặc định `'auto'`): số cột trong 8/6/4/3/2/1 theo bề rộng vùng kết quả, thẻ ≥
   `--td-media-picker-fixed-card-min` (token mới, `135px`), cột đều; `pageSize: 24` → mọi trang trừ trang cuối đủ hàng.
@@ -454,7 +454,7 @@ sau"); chỉ CSS, không đổi API. Chế độ `pages` đã dùng `td-paginati
 
 ## 0.105.0
 
-**Avatar `.td-avatar` thuần CSS + helper** (owner 08/11; plan `docs/internal/plans/v0.105.0-avatar.md`). Thêm mới.
+**Avatar `.td-avatar` thuần CSS + helper** (owner 08/11; plan v0.105.0-avatar.md (đã xoá; xem git history)). Thêm mới.
 
 - `.td-avatar` (ảnh tròn 40px, vòng kép), `--xs` 22 / `--sm` 32 / `--lg` 96, `--empty` (chữ cái đầu hoặc `.td-icon`,
   căn giữa sẵn). Hình mặc định = `.td-avatar` của 135 (135 xoá khối riêng trong `base.css` là xong).
@@ -489,7 +489,7 @@ sau"); chỉ CSS, không đổi API. Chế độ `pages` đã dùng `td-paginati
   `printer`, `redo-2`, `remove-formatting`, `settings-2`, `shield-check`, `shopping-cart`, `ticket-percent`, `truck`,
   `wallet`. Hình Lucide 1.70.0 (tên kit = tên Lucide), có nhãn + từ khoá cho `td-icon-picker`. Kit giờ có 222 icon.
 - 31 icon `ds-*` khác của dsuite đã trùng icon có sẵn (vd `ds-chart-column` → `chart`, `ds-home` → `home`,
-  `ds-square-pen` → `edit`). Bảng đầy đủ `tên app → id kit`: `docs/internal/plans/v0.103.0-icon-standardization.md`.
+  `ds-square-pen` → `edit`). Bảng đầy đủ `tên app → id kit`: plan v0.103.0-icon-standardization.md (đã xoá; xem git history).
 - Glyph tô đặc gốc Font Awesome (`ds-fa-*`, `ds-flame`) giữ ở app: kit chỉ có icon nét.
 
 ## 0.102.0
@@ -517,7 +517,7 @@ sau"); chỉ CSS, không đổi API. Chế độ `pages` đã dùng `td-paginati
 
 ## 0.100.0
 
-**Bản dọn việc tồn: dropzone SSR, kiểm thử "Bây giờ" ngoài min–max, nâng dev deps** ([plan](docs/internal/plans/v0.100.0-batch.md)).
+**Bản dọn việc tồn: dropzone SSR, kiểm thử "Bây giờ" ngoài min–max, nâng dev deps** (plan).
 Thêm mới, không đổi hành vi cũ.
 
 - **Dropzone SSR (ADR 0012, contract `dropzone@1`):** helper PHP mới `td_dropzone($name, $o)`. Mặc định in
@@ -539,7 +539,7 @@ Thêm mới, không đổi hành vi cũ.
 ## 0.99.0
 
 **`<td-tabs>` khoá từng thẻ + sửa dải thanh cuộn khi site tự đặt `scrollbar-gutter: stable`** (yêu cầu + báo lỗi của
-dsuite 07/11; [plan](docs/internal/plans/v0.99.0-tabs-disabled.md)). Thêm mới, thẻ không khoá giữ nguyên hành vi cũ.
+dsuite 07/11; plan). Thêm mới, thẻ không khoá giữ nguyên hành vi cũ.
 
 - Thẻ `{ disabled: true, disabledReason: '…' }` (chỉ `=== true` mới khoá; lý do là text, cắt gọn, tối đa 200 ký tự,
   thành `title` native). Thẻ khoá có `aria-disabled="true"` (không dùng `disabled` native), vẫn focus được và phím mũi
@@ -558,7 +558,7 @@ dsuite 07/11; [plan](docs/internal/plans/v0.99.0-tabs-disabled.md)). Thêm mới
 
 ## 0.98.0
 
-**`TdModal.confirm({ initialFocus })`** (yêu cầu dsuite 07/11; [plan](docs/internal/plans/v0.98.0-confirm-initial-focus.md)).
+**`TdModal.confirm({ initialFocus })`** (yêu cầu dsuite 07/11; plan).
 Thêm mới, mặc định giữ nguyên hành vi cũ.
 
 - `initialFocus: 'cancel' | 'confirm'`, mặc định `'cancel'`. `'confirm'`: focus ban đầu ở nút xác nhận (thao tác lặp
@@ -570,7 +570,7 @@ Thêm mới, mặc định giữ nguyên hành vi cũ.
 ## 0.97.0
 
 **`<td-scroll-top>` vòng tiến độ đọc + `<td-dropdown>` xem trước phông chữ** (yêu cầu owner 05/11, mang từ dwp;
-[plan](docs/internal/plans/v0.97.0-scroll-progress-dropdown-font.md)). Thêm mới, không đổi hành vi cũ.
+plan). Thêm mới, không đổi hành vi cũ.
 
 - `<td-scroll-top progress-target="…">` (CSS selector, phần tử đầu tiên đang hiển thị) hoặc `el.progressTarget = el`:
   vòng quanh nút đầy dần theo phần bài đã đọc (công thức của dwp). Hết bài: mũi tên thành dấu tích 3 giây và phát
@@ -588,7 +588,7 @@ Thêm mới, mặc định giữ nguyên hành vi cũ.
 ## 0.96.3
 
 **`<td-datetime-range>`: dải khoảng trên lịch gọn và liền** (yêu cầu dsuite 05/11;
-[plan](docs/internal/plans/v0.96.3-range-calendar.md)). Chỉ đổi CSS trong hộp range, picker đơn không đổi.
+plan). Chỉ đổi CSS trong hộp range, picker đơn không đổi.
 
 - Mỗi tuần là một dải liền (nền ô), vuông trong hàng, chỉ bo ở đầu / cuối khoảng và đầu / cuối hàng. Bỏ hai đường kẻ
   trên / dưới của phần xem trước: xem trước chỉ còn màu nhạt hơn, ô cuối xem trước bo phía cuối, không có khung riêng.
@@ -613,7 +613,7 @@ nút primary nhãn dài "Thêm vào album" + "…", nút "…" nằm chồng lê
 ## 0.96.1
 
 **`<td-icon-picker>`: nhãn tiếng Việt trên ô, nhóm + hàng lọc, ô "Không icon", nạp lười icon của site** (yêu cầu dsuite 04/11;
-[plan](docs/internal/plans/v0.96.0-icon-picker.md)). Mọi thứ đều **opt-in**: không bật thì popup và markup SSR giống 0.94.0.
+plan). Mọi thứ đều **opt-in**: không bật thì popup và markup SSR giống 0.94.0.
 
 - `trigger-text="label"` + `value-label`: ô hiện nhãn VI (`value-label` → nhãn trong dữ liệu tìm kiếm → tên). PHP
   `td_icon_picker()` nhận `trigger_text`, `value_label` và in sẵn nhãn nên JS nhận tại chỗ.
@@ -628,7 +628,7 @@ nút primary nhãn dài "Thêm vào album" + "…", nút "…" nằm chồng lê
 ## 0.96.0
 
 **Thanh nút đầu trang tự gấp, nút "đang chờ" cho mọi `.td-btn`, nút bật/tắt trong lightbox, modal chạy chung wp.media**
-(yêu cầu dwp K10–K12, dsuite; một lô song song, 2026-11-05). [Plan lô](docs/internal/plans/v0.96.0-batch.md),
+(yêu cầu dwp K10–K12, dsuite; một lô song song, 2026-11-05). Plan lô,
 [ADR 0042](docs/internal/decisions/0042-modal-external-overlays-wp.md),
 [ADR 0043](docs/internal/decisions/0043-button-busy-helper.md),
 [ADR 0044](docs/internal/decisions/0044-glass-selection-bar.md).
@@ -670,7 +670,7 @@ nút primary nhãn dài "Thêm vào album" + "…", nút "…" nằm chồng lê
 ## 0.95.0
 
 **Thanh thao tác hàng loạt, ma trận quyền ba trạng thái, upload nền của media picker, `.td-card` và ba nâng cấp nhỏ**
-(yêu cầu dwp K5–K9, dcms2, dsuite; một lô song song, 2026-11-04). [Plan lô](docs/internal/plans/v0.95.0-batch.md),
+(yêu cầu dwp K5–K9, dcms2, dsuite; một lô song song, 2026-11-04). Plan lô,
 [ADR 0040](docs/internal/decisions/0040-check-matrix-override-mode.md),
 [ADR 0041](docs/internal/decisions/0041-media-picker-background-uploads.md).
 
@@ -765,7 +765,7 @@ nút primary nhãn dài "Thêm vào album" + "…", nút "…" nằm chồng lê
 ## 0.94.0
 
 **+113 icon, dữ liệu tìm kiếm EN + VI cho mọi icon, và `<td-icon-picker>`** (yêu cầu dcms2 02–03/11/2026, 2026-11-03).
-[Plan](docs/internal/plans/v0.94.0-icons-picker.md), [ADR 0039](docs/internal/decisions/0039-owner-drawn-icons.md).
+Plan, [ADR 0039](docs/internal/decisions/0039-owner-drawn-icons.md).
 
 ### Added
 
@@ -817,7 +817,7 @@ nút primary nhãn dài "Thêm vào album" + "…", nút "…" nằm chồng lê
   (đã quét 135 / dsuite / dcms2: không trùng). Đổi icon site sang tiền tố (`site-…`, `ds-…`); docs khuyên mọi icon site
   đặt tiền tố.
 - **dcms2:** đổi tên Font Awesome → tên kit là việc phía dcms2 (kit **không** có alias hay bảng FA; bảng đề xuất ở
-  [v0.94.0-icon-list.md](docs/internal/plans/v0.94.0-icon-list.md), không ship). Bỏ `registerIcons` riêng cho 9 glyph bố
+  v0.94.0-icon-list.md, không ship). Bỏ `registerIcons` riêng cho 9 glyph bố
   cục sau khi nâng. Ghi chú: level-down-alt → `unpublish`, users-slash → `user-x`, stream → `activity`, rectangle-ad →
   `megaphone`, pdf / word → `file-text`, spinner → `td-loading`.
 - **Server:** dùng `td_icon_value()` trên mọi giá trị icon nhận từ client; picker không phải ranh giới an toàn.
@@ -832,7 +832,7 @@ nút primary nhãn dài "Thêm vào album" + "…", nút "…" nằm chồng lê
   JPEG, JPEG xoay theo EXIF như trình duyệt), rồi giải mã **một lần** với cả hai chiều ≤ 320 (giữ giới hạn bảo mật của
   0.93.0). Không đọc được kích thước, định dạng khác, hoặc PNG có EXIF xoay / WebP có EXIF (hướng xoay không chắc giữa
   các trình duyệt) → giữ icon loại, không giải mã. Không đổi CSS / token / CSP.
-  [Plan](docs/internal/plans/v0.93.1-preview-cover.md).
+  Plan.
 
 ### Internal
 
@@ -840,7 +840,7 @@ nút primary nhãn dài "Thêm vào album" + "…", nút "…" nằm chồng lê
 
 ## 0.93.0
 
-**Thả file thẳng vào lưới `td-media-picker` đang mở** (owner chốt 31/10 + 02/11/2026). [Plan](docs/internal/plans/v0.93.0-media-picker-grid-drop.md).
+**Thả file thẳng vào lưới `td-media-picker` đang mở** (owner chốt 31/10 + 02/11/2026). Plan.
 
 - **Added (`td-media-picker`): thả file vào picker.** Kéo file từ máy vào picker đang mở (khi adapter có `upload`):
   - Site **không** khai báo `uploadFields` → tải ngay tại chỗ: mỗi file thành một card giữ chỗ đầu lưới, ảnh xem trước
@@ -861,7 +861,7 @@ nút primary nhãn dài "Thêm vào album" + "…", nút "…" nằm chồng lê
 
 ## 0.92.0
 
-Hai yêu cầu từ dsuite (01–02/11/2026). [Plan](docs/internal/plans/v0.92.0-tabs-fit-layout.md).
+Hai yêu cầu từ dsuite (01–02/11/2026). Plan.
 
 - **Added (`td-tabs`): `layout="equal|fit"`** (owner dsuite: "hỗ trợ 2 mode là tận dụng full width của tabs hoặc adapt
   theo width của text"). `equal` (mặc định, giá trị lạ / vắng) = hành vi cũ từng byte. `fit`: mỗi tab rộng theo chữ,
@@ -878,7 +878,7 @@ Hai yêu cầu từ dsuite (01–02/11/2026). [Plan](docs/internal/plans/v0.92.0
 
 **Hộp thoại chèn link bằng td-modal + `target` / `noreferrer` theo từng link** (owner 2026-11-01: "phải là mở modal ra để
 chèn link… xử lý open new tab hay không, thêm cả no referer"), và **dải thanh cuộn sáng khi mở overlay** (dsuite báo).
-[Plan](docs/internal/plans/v0.91.0-link-modal-gutter.md), [ADR 0038](docs/internal/decisions/0038-rich-text-per-link-target-rel.md).
+Plan, [ADR 0038](docs/internal/decisions/0038-rich-text-per-link-target-rel.md).
 
 ### Cho site đang dùng `td-rich-text` (đọc trước khi nâng)
 
@@ -909,7 +909,7 @@ chèn link… xử lý open new tab hay không, thêm cả no referer"), và **d
 ## 0.90.0
 
 **Resize / tối ưu ảnh ngay trong trình duyệt trước khi upload** (owner 2026-10-31: "mỗi site một chất lượng, ảnh Sony 30 MB về trần";
-[plan](docs/internal/plans/v0.90.0-image-resize.md), [ADR 0037](docs/internal/decisions/0037-client-image-resize.md),
+plan, [ADR 0037](docs/internal/decisions/0037-client-image-resize.md),
 [hướng dẫn](docs/guides/image-upload-limits.md)). **Opt-in và không phá vỡ**: không đặt policy = hành vi 0.89 từng byte
 (kit không đọc file, hook upload nhận đúng `{ onProgress, signal }`, không đổi DOM / event).
 
@@ -998,7 +998,7 @@ attribute / event. Giao diện trạng thái rỗng đổi (hết viền đứt,
 
 ## 0.88.0
 
-**`<td-rich-text>` — trình soạn thảo bình luận (ProseMirror), cho dsuite** ([plan](docs/internal/plans/v0.88.0-rich-text.md),
+**`<td-rich-text>` — trình soạn thảo bình luận (ProseMirror), cho dsuite** (plan,
 Codex plan APPROVE r2; [thiết kế](docs/internal/research/rich-text-design-2026-10-30.md)). Không phá vỡ: component mới,
 subpath opt-in, KHÔNG vào barrel gốc.
 
@@ -1027,7 +1027,7 @@ subpath opt-in, KHÔNG vào barrel gốc.
 ## 0.87.0
 
 **P3 của yêu cầu dsuite: ô icon lớn, dòng tạo trong multi-select, tự vẽ nhãn dòng dropdown**
-([plan](docs/internal/plans/v0.87.0-p3-tiles-chip-create-render-option.md), Codex plan APPROVE r2). Không phá vỡ: không
+(plan, Codex plan APPROVE r2). Không phá vỡ: không
 dùng ba tính năng mới → DOM và hành vi y như 0.86.0.
 
 ### Added
@@ -1057,7 +1057,7 @@ dùng ba tính năng mới → DOM và hành vi y như 0.86.0.
 ## 0.86.0
 
 **`td-dropdown` nạp danh sách bất đồng bộ, danh sách lớn** (yêu cầu dsuite-40 R5;
-[plan](docs/internal/plans/v0.86.0-dropdown-load.md), Codex plan APPROVE r3). Không phá vỡ: không gán `load` và danh
+plan, Codex plan APPROVE r3). Không phá vỡ: không gán `load` và danh
 sách ≤ 200 dòng → DOM và hành vi y như 0.85.0, trừ một sửa lỗi lệch ở mục Changed.
 
 ### Added
@@ -1085,7 +1085,7 @@ sách ≤ 200 dòng → DOM và hành vi y như 0.85.0, trừ một sửa lỗi 
 ## 0.85.0
 
 **`td-dropdown` chế độ "chọn để thêm"** (yêu cầu dsuite-40: ô "+ Thêm mẫu khuyến mãi" chọn từ danh mục;
-[plan](docs/internal/plans/v0.85.0-dropdown-action.md), Codex plan APPROVE r3). Không phá vỡ: không có `mode="action"` và
+plan, Codex plan APPROVE r3). Không phá vỡ: không có `mode="action"` và
 `trigger-meta` → DOM, event và form y như 0.84.0.
 
 ### Added
@@ -1104,7 +1104,7 @@ sách ≤ 200 dòng → DOM và hành vi y như 0.85.0, trừ một sửa lỗi 
 ## 0.84.0
 
 **`td-dropdown` dòng giàu thông tin, nhóm có tiêu đề, tìm rộng hơn** (yêu cầu dsuite-40: các ô "+ Thêm …" chọn từ danh mục;
-[plan](docs/internal/plans/v0.84.0-dropdown-rich.md), Codex plan APPROVE r3). Không phá vỡ: option không dùng trường mới → DOM, hành vi
+plan, Codex plan APPROVE r3). Không phá vỡ: option không dùng trường mới → DOM, hành vi
 và chiều cao menu y như 0.83.0.
 
 ### Added
@@ -1133,7 +1133,7 @@ và chiều cao menu y như 0.83.0.
 
 ## 0.83.0
 
-**`td-tabs` chế độ link — điều hướng giữa trang** (yêu cầu dsuite-40: thay thanh điều hướng phụ tự viết; [plan](docs/internal/plans/v0.83.0-tabs-links.md), Codex plan APPROVE r3).
+**`td-tabs` chế độ link — điều hướng giữa trang** (yêu cầu dsuite-40: thay thanh điều hướng phụ tự viết; plan, Codex plan APPROVE r3).
 Không phá vỡ: không thẻ nào có `href` → tablist y như 0.82.0.
 
 ### Added
@@ -1156,7 +1156,7 @@ Không phá vỡ: không thẻ nào có `href` → tablist y như 0.82.0.
 
 ## 0.82.0
 
-**`swatch` cho option `td-dropdown` và `td-chip-input`** (yêu cầu dsuite-40: chọn màu sản phẩm; [plan](docs/internal/plans/v0.82.0-option-swatch.md), Codex plan APPROVE r3).
+**`swatch` cho option `td-dropdown` và `td-chip-input`** (yêu cầu dsuite-40: chọn màu sản phẩm; plan, Codex plan APPROVE r3).
 Không phá vỡ: option không có `swatch` cho DOM y như 0.81.0; marker SSR `dropdown@1` / `chip-input@1` giữ nguyên.
 
 ### Added
@@ -1172,7 +1172,7 @@ Không phá vỡ: option không có `swatch` cho DOM y như 0.81.0; marker SSR `
 
 ## 0.81.0
 
-**`td-media-gallery` lưới gọn kiểu dcms2** (owner 2026-10-20; [plan](docs/internal/plans/v0.81.0-media-gallery-dcms2-grid.md), Codex plan APPROVE r2).
+**`td-media-gallery` lưới gọn kiểu dcms2** (owner 2026-10-20; plan, Codex plan APPROVE r2).
 **Phá vỡ DOM**: marker SSR `media-gallery@2`. FormData, event, `value`, `items`, `selection`, API công khai giữ nguyên.
 
 ### Breaking
@@ -1214,7 +1214,7 @@ Không phá vỡ: option không có `swatch` cho DOM y như 0.81.0; marker SSR `
 ## 0.80.0
 
 **`td-choice-group` ô đang chọn nổi bật theo accent + floating label có khoảng thở** (owner 2026-10-16, chọn mẫu C;
-[plan](docs/internal/plans/v0.80.0-choice-selected-floating-spacing.md)). Chỉ CSS: DOM, SSR, JS, PHP, API không đổi.
+plan). Chỉ CSS: DOM, SSR, JS, PHP, API không đổi.
 
 ### Changed (visual)
 
@@ -1241,7 +1241,7 @@ Không phá vỡ: option không có `swatch` cho DOM y như 0.81.0; marker SSR `
 
 ## 0.79.2
 
-**`td-media-field` `hide-alt`** (yêu cầu dsuite K-A5-5; hướng chốt qua Codex think-about; [plan](docs/internal/plans/v0.79.2-media-field-hide-alt.md)). Không phá vỡ.
+**`td-media-field` `hide-alt`** (yêu cầu dsuite K-A5-5; hướng chốt qua Codex think-about; plan). Không phá vỡ.
 
 ### Added
 
@@ -1250,7 +1250,7 @@ Không phá vỡ: option không có `swatch` cho DOM y như 0.81.0; marker SSR `
 
 ## 0.79.1
 
-**`td-media-field` y hệt dcms2** (owner 2026-10-18: "làm giống như bên dcms2 đi"; [plan](docs/internal/plans/v0.79.1-media-field-dcms2-exact.md)). Chỉ CSS: DOM, marker `media-field@2`, PHP, JS, API không đổi.
+**`td-media-field` y hệt dcms2** (owner 2026-10-18: "làm giống như bên dcms2 đi"; plan). Chỉ CSS: DOM, marker `media-field@2`, PHP, JS, API không đổi.
 
 ### Changed (visual)
 
@@ -1260,7 +1260,7 @@ Không phá vỡ: option không có `swatch` cho DOM y như 0.81.0; marker SSR `
 ## 0.79.0
 
 **`td-media-field` kiểu placeholder dcms2: bỏ nút "Đổi ảnh" / "Gỡ", X đỏ ở góc khung, nút cắt dạng icon; thêm `hide-label` / `hide-hints` / `--td-media-field-frame-radius`**
-(yêu cầu dsuite K-A5-4, owner duyệt 2026-10-17; [plan](docs/internal/plans/v0.79.0-media-field-placeholder.md)). Mặc định mới của cả kit (không opt-in).
+(yêu cầu dsuite K-A5-4, owner duyệt 2026-10-17; plan). Mặc định mới của cả kit (không opt-in).
 Form (FormData, event, `value`, picker) không đổi.
 
 ### Breaking
@@ -1298,7 +1298,7 @@ Form (FormData, event, `value`, picker) không đổi.
 ## 0.78.0
 
 **`TdModal.show({ backdropCloses: true })`: bấm nền mờ đóng modal — opt-in, mặc định tắt** (yêu cầu của dwp khi port sang td,
-2026-10-17; [plan](docs/internal/plans/v0.78.0-modal-backdrop-closes.md); [ADR 0006](docs/internal/decisions/0006-modal-no-backdrop-close.md) § Addendum v0.78.0).
+2026-10-17; plan; [ADR 0006](docs/internal/decisions/0006-modal-no-backdrop-close.md) § Addendum v0.78.0).
 Mặc định không đổi: không có option thì bấm nền vẫn không bao giờ đóng.
 
 ### Added
@@ -1322,7 +1322,7 @@ Mặc định không đổi: không có option thì bấm nền vẫn không bao
 ## 0.77.0
 
 **`td-media-field`: khung xem trước luôn là ô vuông 1:1, ảnh `contain` bên trong (mặc định mới); tắt bằng `preview-shape="ratio"`**
-(owner qua dsuite, 2026-10-16; [plan](docs/internal/plans/v0.77.0-media-field-square.md)). Mẫu là placeholder của dcms2 media picker
+(owner qua dsuite, 2026-10-16; plan). Mẫu là placeholder của dcms2 media picker
 (`aspectRatio` mặc định `1/1`, ảnh `object-contain`). Trước đây khung theo `aspect-ratio` (hoặc theo tỉ lệ ảnh khi không đặt) và ảnh `cover`.
 
 ### Changed
@@ -1355,7 +1355,7 @@ Không ảnh hưởng: `td-media-gallery` (ô gallery vốn vuông), `td-media-p
 ## 0.76.0
 
 **`td-badge` đổi kiểu mặc định sang "tinted" (nền pastel đậm vừa, chữ đậm, không viền nhìn thấy, bóng đổ mềm hai lớp) và thêm biến thể kính `--glass` (opt-in)**
-(owner kit, 2026-10-16; [plan](docs/internal/plans/v0.76.0-badge-tinted-glass.md), [ADR 0011 › Bổ sung v0.76](docs/internal/decisions/0011-minimal-surfaces.md)). Badge success / warning / danger / info
+(owner kit, 2026-10-16; plan, [ADR 0011 › Bổ sung v0.76](docs/internal/decisions/0011-minimal-surfaces.md)). Badge success / warning / danger / info
 trước đây là nền đặc (`--td-solid-*`, chữ trắng, warning chữ đen trên amber `#f59e0b`); nay là nền ~200 + chữ ~800 (tối: nền ~900 + chữ ~200). Chữ trắng trên cam `#f97316` chỉ đạt 2.8:1
 nên không làm kiểu "đặc + chữ trắng" nữa. Mọi cặp chữ / nền vẫn ≥ 4.7:1, sáng và tối.
 
@@ -1404,7 +1404,7 @@ Site đang dựa vào badge đặc kiểu cũ thì đặt lại token (không c�
 ## 0.75.0
 
 **Cropper `pan` (M2): `mode` / `shape` đi qua mọi nơi nhúng `td-cropper` — hộp thoại, `td-media-field`, `td-media-gallery`, media picker và helper PHP**
-(owner kit, 2026-10-14; [plan](docs/internal/plans/v0.73.0-cropper-pan-mode.md), [ADR 0036](docs/internal/decisions/0036-cropper-pan-mode.md)). Ví dụ avatar tròn:
+(owner kit, 2026-10-14; plan, [ADR 0036](docs/internal/decisions/0036-cropper-pan-mode.md)). Ví dụ avatar tròn:
 `<td-media-field usage croppable crop-ratio="1" crop-mode="pan" crop-shape="circle">`. Hoàn toàn opt-in: vắng tham số thì `<td-cropper>` trong hộp thoại
 không có attribute `mode` / `shape` (DOM và hành vi giống từng byte 0.74.0).
 
@@ -1429,7 +1429,7 @@ không có attribute `mode` / `shape` (DOM và hành vi giống từng byte 0.74
 ## 0.74.0
 
 **`td-media-picker`: hai khu "Album" và "Ảnh" ở cấp ngoài nhận ra ngay, bìa album không bị cắt, thẻ album kiểu "chồng ảnh"** (yêu cầu từ site dsuite, owner kit đã duyệt phương án B;
-[plan](docs/internal/plans/v0.74.0-media-picker-album-sections.md)). Không đổi API JS, adapter, request hay event.
+plan). Không đổi API JS, adapter, request hay event.
 
 ### Changed
 
@@ -1456,7 +1456,7 @@ không có attribute `mode` / `shape` (DOM và hành vi giống từng byte 0.74
 ## 0.73.0
 
 **`td-cropper` kiểu `mode="pan"`: khung cố định, kéo / phóng ảnh bên dưới (avatar) — mốc M1; kiểu cũ `box` không đổi** (owner kit, 2026-10-14;
-[plan](docs/internal/plans/v0.73.0-cropper-pan-mode.md), [ADR 0036](docs/internal/decisions/0036-cropper-pan-mode.md)). Option cho hộp thoại, media field / gallery / picker và PHP là mốc M2, xong ở [0.75.0](#0750) (dời sang 0.75.0 vì 0.74.0 dành cho picker).
+plan, [ADR 0036](docs/internal/decisions/0036-cropper-pan-mode.md)). Option cho hộp thoại, media field / gallery / picker và PHP là mốc M2, xong ở [0.75.0](#0750) (dời sang 0.75.0 vì 0.74.0 dành cho picker).
 
 ### Added
 
@@ -1484,7 +1484,7 @@ không có attribute `mode` / `shape` (DOM và hành vi giống từng byte 0.74
 ## 0.72.0
 
 **`td-media-picker`: `autoSelectFirst` mặc định chỉ bật cho picker chọn MỘT ảnh — picker `multiple` (album, `td-media-gallery`) mở ra chưa chọn gì** (owner kit: "ko nhé";
-[plan](docs/internal/plans/v0.72.0-auto-select-single-only.md), [ADR 0013 § Bổ sung v0.72](docs/internal/decisions/0013-media-picker-boundary.md#bổ-sung-v072)).
+plan, [ADR 0013 § Bổ sung v0.72](docs/internal/decisions/0013-media-picker-boundary.md#bổ-sung-v072)).
 
 ### Changed
 
@@ -1508,7 +1508,7 @@ không có attribute `mode` / `shape` (DOM và hành vi giống từng byte 0.74
 ## 0.71.0
 
 **`td-media-field`: bề rộng riêng cho khung ảnh (`--td-media-field-frame-w`) · `td-table`: thông báo rỗng canh theo vùng đang nhìn thấy** (yêu cầu K10 / K11 của dsuite,
-owner kit duyệt; [plan](docs/internal/plans/v0.71.0-field-frame-table-empty.md)).
+owner kit duyệt; plan).
 
 ### Added
 
@@ -1531,7 +1531,7 @@ owner kit duyệt; [plan](docs/internal/plans/v0.71.0-field-frame-table-empty.md
 ## 0.70.0
 
 **`td-tabs`: số đếm có màu cạnh nhãn thẻ (`count`, `tone`, `setTabCount`)** (yêu cầu K9 của dsuite, owner kit duyệt;
-[plan](docs/internal/plans/v0.70.0-tabs-counts.md), [ADR 0035](docs/internal/decisions/0035-tabs-count-pill.md)).
+plan, [ADR 0035](docs/internal/decisions/0035-tabs-count-pill.md)).
 
 ### Added
 
@@ -1549,7 +1549,7 @@ owner kit duyệt; [plan](docs/internal/plans/v0.71.0-field-frame-table-empty.md
 ## 0.69.0
 
 **`td-button` / `td_button`: biến thể `plain`, nút chữ cho hành động nằm trong dòng chữ** (owner kit, 2026-10-12, từ ảnh chụp của dsuite;
-[plan](docs/internal/plans/v0.69.0-button-plain.md)).
+plan).
 
 ### Added
 
@@ -1565,7 +1565,7 @@ owner kit duyệt; [plan](docs/internal/plans/v0.71.0-field-frame-table-empty.md
 ## 0.68.0
 
 **`td-media-picker`: `autoSelectFirst` bật mặc định** (owner kit, 2026-10-12: "bật đê";
-[plan](docs/internal/plans/v0.68.0-auto-select-default-on.md), [ADR 0013 § Bổ sung v0.68](docs/internal/decisions/0013-media-picker-boundary.md)).
+plan, [ADR 0013 § Bổ sung v0.68](docs/internal/decisions/0013-media-picker-boundary.md)).
 
 ### Changed
 
@@ -1583,7 +1583,7 @@ owner kit duyệt; [plan](docs/internal/plans/v0.71.0-field-frame-table-empty.md
 ## 0.67.0
 
 **`td-media-picker`: chọn sẵn ảnh đầu khi mở (`autoSelectFirst`, opt-in)** (owner kit, 2026-10-11;
-[plan](docs/internal/plans/v0.67.0-auto-select-first.md), [ADR 0013 § Bổ sung v0.67](docs/internal/decisions/0013-media-picker-boundary.md)).
+plan, [ADR 0013 § Bổ sung v0.67](docs/internal/decisions/0013-media-picker-boundary.md)).
 
 ### Added
 
@@ -1608,7 +1608,7 @@ owner kit duyệt; [plan](docs/internal/plans/v0.71.0-field-frame-table-empty.md
 Hoàn toàn **opt-in**: adapter không có `collections` và không mở bằng `initialCollection` thì DOM, request và hành vi giống
 từng byte 0.65. Xem [docs/components/media-picker.md › Bộ sưu tập](docs/components/media-picker.md#bộ-sưu-tập-0660),
 [ADR 0013 › Bổ sung v0.66](docs/internal/decisions/0013-media-picker-boundary.md#bổ-sung-v066-k8), plan
-[v0.66.0](docs/internal/plans/v0.66.0-media-collections.md).
+v0.66.0.
 
 ### Added
 
@@ -1653,7 +1653,7 @@ từng byte 0.65. Xem [docs/components/media-picker.md › Bộ sưu tập](docs
 
 
 **Bản minify `dist/` và preload cả chuỗi module** (đề nghị của dsuite, owner duyệt; [ADR 0034](docs/internal/decisions/0034-minified-dist.md),
-plan [v0.64.0-dist](docs/internal/plans/v0.64.0-dist.md)). Source vẫn là nguồn sự thật: `exports` không đổi, Vite / npm dùng như cũ.
+plan v0.64.0-dist (đã xoá; xem git history)). Source vẫn là nguồn sự thật: `exports` không đổi, Vite / npm dùng như cũ.
 
 ### Added
 
@@ -1718,7 +1718,7 @@ impl-review APPROVE r3 (sol / high), security-review sạch. Không đổi API /
 ## 0.63.0
 
 **Gõ ngày bằng tay trong `td-datetime-picker` / `td-datetime-range` — attribute `editable` (opt-in)** (yêu cầu của 135, owner duyệt
-2026-10-09). Plan `docs/internal/plans/v0.63.0-typed-dates.md`, Codex plan-review APPROVE r4, impl-review APPROVE r3 (sol / high),
+2026-10-09). Plan v0.63.0-typed-dates.md (đã xoá; xem git history), Codex plan-review APPROVE r4, impl-review APPROVE r3 (sol / high),
 security-review sạch. Không có thay đổi phá vỡ — `docs/upgrading/breaking-changes.md#0630`.
 
 ### Added
@@ -1760,7 +1760,7 @@ trên WebKit). Codex impl-review. Không đổi API / markup.
 
 **Đợt chỉnh giao diện: `td-alert` bỏ vạch trái, guard drawer dùng hộp xác nhận của kit, hovercard skeleton, media-picker mở như
 modal, API màu cho `td-scroll-top`** (owner 2026-10-09; thiết kế alert qua Hallmark, owner duyệt mock). Plan
-`docs/internal/plans/v0.62.0-polish.md`, Codex plan-review APPROVE r3, impl-review APPROVE r2, security-review sạch;
+plan v0.62.0-polish.md (đã xoá; xem git history), Codex plan-review APPROVE r3, impl-review APPROVE r2, security-review sạch;
 [ADR 0033](docs/internal/decisions/0033-polish-batch.md). Đổi giao diện — `docs/upgrading/breaking-changes.md#0620`.
 
 ### Changed
@@ -1788,7 +1788,7 @@ modal, API màu cho `td-scroll-top`** (owner 2026-10-09; thiết kế alert qua 
 
 **Lịch cho `<td-datetime-range>` + hộp thoại `datetime` hai bước (ngày → giờ) cho cả picker và range** (owner sau khi xem
 demo 0.60: "date + time đang bị gom cả calendar và chọn giờ vào cùng 1 màn → rối, cao quá phải scroll, scroll còn lỗi"). Plan
-`docs/internal/plans/v0.61.0-range-calendar.md`, Codex plan-review APPROVE (r4 + delta r6), impl-review APPROVE r3,
+plan v0.61.0-range-calendar.md (đã xoá; xem git history), Codex plan-review APPROVE (r4 + delta r6), impl-review APPROVE r3,
 security-review sạch; [ADR 0032](docs/internal/decisions/0032-calendar-picker.md) (hệ quả). Đổi giao diện + luồng hộp thoại
 — `docs/upgrading/breaking-changes.md#0610`.
 
@@ -1815,7 +1815,7 @@ security-review sạch; [ADR 0032](docs/internal/decisions/0032-calendar-picker.
 
 **Date picker dạng lịch: `<td-datetime-picker>` thiết kế lại tại chỗ — bấm chọn trên lịch, không còn gõ ngày / tháng / năm**
 (owner: "cái hiện tại nhập khó quá vì phải type"; phương án chốt sau tranh luận Claude × Codex dựa trên chuẩn ngành —
-MUI / Ant / Polaris / react-aria / USWDS / APG). Plan `docs/internal/plans/v0.60.0-calendar-picker.md`, Codex plan-review
+MUI / Ant / Polaris / react-aria / USWDS / APG). Plan v0.60.0-calendar-picker.md (đã xoá; xem git history), Codex plan-review
 APPROVE 4 vòng, impl-review APPROVE (mốc M2 + toàn nhánh 2 vòng) + security-review APPROVE;
 [ADR 0032](docs/internal/decisions/0032-calendar-picker.md). Đổi giao diện + hợp đồng SSR — `docs/upgrading/breaking-changes.md#0600`.
 
@@ -1867,7 +1867,7 @@ sản phẩm chỉ cần nhãn "Hiển thị" bên trái). Codex impl-review APP
 ## 0.59.0
 
 **Năm việc nhỏ từ dsuite (owner duyệt, đều opt-in): phân trang một trang, hộp thoại nhiều dòng, số có dấu `+`, cảnh báo icon
-lạ + icon giá, nút xoá ngày / "Không hạn"**. Plan `docs/internal/plans/v0.59.0-dsuite-small.md`, Codex plan-review APPROVE
+lạ + icon giá, nút xoá ngày / "Không hạn"**. Plan v0.59.0-dsuite-small.md (đã xoá; xem git history), Codex plan-review APPROVE
 2 vòng, impl-review APPROVE 2 vòng + security-review APPROVE 3 vòng. Không breaking — `docs/upgrading/breaking-changes.md#0590`.
 
 ### Added
@@ -1895,7 +1895,7 @@ lạ + icon giá, nút xoá ngày / "Không hạn"**. Plan `docs/internal/plans/
 ## 0.58.0
 
 **Nhãn nổi (floating label) cho `td-input-field`: `label-mode="floating"`** (owner: biến thể của input-field, dùng lại thiết kế
-`label_mode=floating` của dwp). Plan `docs/internal/plans/v0.58.0-floating-label.md`, Codex plan-review APPROVE 3 vòng,
+`label_mode=floating` của dwp). Plan v0.58.0-floating-label.md (đã xoá; xem git history), Codex plan-review APPROVE 3 vòng,
 impl-review APPROVE 2 vòng + security-review APPROVE; [ADR 0031](docs/internal/decisions/0031-floating-label-variant.md).
 Opt-in, không breaking — `docs/upgrading/breaking-changes.md#0580`.
 
@@ -1956,7 +1956,7 @@ Có đổi hành vi nhỏ — `docs/upgrading/breaking-changes.md#0571`.
 
 **Bảng cây: `<td-table tree>` — dòng lồng nhau có cột thao tác / toggle, mở–đóng, tải con lười, `moveRow`** (owner duyệt danh
 sách Catalog của dsuite: danh mục cần cột "Thao tác" + toggle trạng thái mà `td-tree` không có). Plan
-`docs/internal/plans/v0.57.0-tree-table.md`, Codex plan-review APPROVE 3 vòng, impl-review APPROVE 3 vòng + security-review
+plan v0.57.0-tree-table.md (đã xoá; xem git history), Codex plan-review APPROVE 3 vòng, impl-review APPROVE 3 vòng + security-review
 APPROVE 3 vòng; [ADR 0030](docs/internal/decisions/0030-tree-table-treegrid.md). Kéo thả để đổi cha: v0.58.0 (tên đã giữ chỗ).
 Có đổi hành vi nhỏ — `docs/upgrading/breaking-changes.md#0570`.
 
@@ -1988,7 +1988,7 @@ Có đổi hành vi nhỏ — `docs/upgrading/breaking-changes.md#0570`.
 ## 0.56.0
 
 **`td-repeater` `value` / `disabled` / `readonly`, icon + preset nút thao tác cho catalog, PHP `td_date()`** (owner duyệt danh
-sách Catalog của dsuite). Plan `docs/internal/plans/v0.56.0-repeater-icons-date.md`, Codex plan-review APPROVE 2 vòng,
+sách Catalog của dsuite). Plan v0.56.0-repeater-icons-date.md (đã xoá; xem git history), Codex plan-review APPROVE 2 vòng,
 impl-review APPROVE 2 vòng + security-review APPROVE 2 vòng; [ADR 0029](docs/internal/decisions/0029-repeater-field-values-and-lock.md).
 Có đổi hành vi nhỏ — `docs/upgrading/breaking-changes.md#0560`.
 
@@ -2015,7 +2015,7 @@ Có đổi hành vi nhỏ — `docs/upgrading/breaking-changes.md#0560`.
 ## 0.55.0
 
 **Chữ / icon đứng trước – sau ô nhập (`prefix` / `suffix`) cho `td-input-field` + `td-number-input`, `locale` cho số, token cỡ
-chữ gợi ý** (owner duyệt danh sách Catalog của dsuite). Plan `docs/internal/plans/v0.55.0-affix-number.md`, Codex plan-review
+chữ gợi ý** (owner duyệt danh sách Catalog của dsuite). Plan v0.55.0-affix-number.md (đã xoá; xem git history), Codex plan-review
 APPROVE 2 vòng, impl-review APPROVE 3 vòng + security-review APPROVE 2 vòng; [ADR 0028](docs/internal/decisions/0028-field-affix-number-locale.md).
 Có đổi hành vi nhỏ — `docs/upgrading/breaking-changes.md#0550`.
 
@@ -2046,7 +2046,7 @@ Có đổi hành vi nhỏ — `docs/upgrading/breaking-changes.md#0550`.
 ## 0.54.1
 
 **Vá: property gán trước khi phần tử kit được nâng cấp không còn bị mất** (dsuite: `td-table` clone từ `<template>`, gán
-`columns` / `data` rồi mới gắn vào modal → bảng rỗng). Plan `docs/internal/plans/v0.54.1-preupgrade-props.md`, Codex
+`columns` / `data` rồi mới gắn vào modal → bảng rỗng). Plan v0.54.1-preupgrade-props.md (đã xoá; xem git history), Codex
 impl-review APPROVE 2 vòng. Không đổi API; site có thể bỏ mẹo "gán lại trong `onShow`".
 
 ### Fixed
@@ -2066,7 +2066,7 @@ impl-review APPROVE 2 vòng. Không đổi API; site có thể bỏ mẹo "gán 
 ## 0.54.0
 
 **Hint thống nhất cho mọi form control + `<td-hint>` + chữ trạng thái của `td-toggle`** (owner, qua dsuite: "hỗ trợ td hint cho
-tất cả các component có thể cần tới hint … hoặc cho td hint làm một component riêng"). Plan `docs/internal/plans/v0.54.0-hint.md`,
+tất cả các component có thể cần tới hint … hoặc cho td hint làm một component riêng"). Plan v0.54.0-hint.md (đã xoá; xem git history),
 Codex plan-review APPROVE 3 vòng, impl-review 5 vòng + security-review 3 vòng APPROVE; [ADR 0027](docs/internal/decisions/0027-shared-helper-contract.md).
 Có thay đổi hành vi — `docs/upgrading/breaking-changes.md#0540`.
 
@@ -2110,7 +2110,7 @@ Có thay đổi hành vi — `docs/upgrading/breaking-changes.md#0540`.
 ## 0.53.1
 
 **Vá: `td-choice-group variant="segmented"` trong container hẹp** (dsuite: sidebar 216 px — các ô xuống dòng không đều, thanh
-không giãn hết chiều rộng). Plan `docs/internal/plans/v0.53.1-segmented-layout.md` (Codex plan-review APPROVE 7 vòng,
+không giãn hết chiều rộng). Plan v0.53.1-segmented-layout.md (đã xoá; xem git history) (Codex plan-review APPROVE 7 vòng,
 impl-review 2 vòng APPROVE). Đổi giao diện nhỏ ở `size="sm"` — `docs/upgrading/breaking-changes.md#0531`.
 
 ### Fixed
@@ -2134,7 +2134,7 @@ impl-review 2 vòng APPROVE). Đổi giao diện nhỏ ở `size="sm"` — `docs
 ## 0.53.0
 
 **`TdMenu`: item `type: 'custom'` — đặt bất kỳ Element nào vào menu** (dsuite: thanh chọn theme trong menu tài khoản; owner:
-kit phải linh động, không fix cứng một loại item riêng). Plan `docs/internal/plans/v0.53.0-menu-custom-item.md`, Codex
+kit phải linh động, không fix cứng một loại item riêng). Plan v0.53.0-menu-custom-item.md (đã xoá; xem git history), Codex
 plan-review APPROVE 2 vòng, impl-review 4 vòng + security-review 4 vòng APPROVE; [ADR 0026](docs/internal/decisions/0026-menu-panel-custom-rows.md).
 Không phá vỡ: menu không có item custom giống từng byte với 0.52.
 
@@ -2158,7 +2158,7 @@ Không phá vỡ: menu không có item custom giống từng byte với 0.52.
 ## 0.52.0
 
 **`<td-toggle>` tone + locked, `<td-choice-group variant="segmented">`** (dsuite màn Users / 2FA + bộ chọn theme; plan
-`docs/internal/plans/v0.52.0-toggle-tone-segmented.md`, Codex plan-review APPROVE 2 vòng, impl-review 3 vòng + security-review
+plan v0.52.0-toggle-tone-segmented.md (đã xoá; xem git history), Codex plan-review APPROVE 2 vòng, impl-review 3 vòng + security-review
 2 vòng APPROVE). Không phá vỡ; palette `td-theme` algorithm 4 — `docs/upgrading/breaking-changes.md#0520`.
 
 ### Added
@@ -2185,7 +2185,7 @@ Không phá vỡ: menu không có item custom giống từng byte với 0.52.
 ## 0.51.1
 
 **Vá: form in từ PHP không còn "nháy" control gốc của trình duyệt trước khi JS nạp** (dsuite: dropdown trạng thái hiện
-`<select>` thô ~1 s rồi nhảy sang nút trigger). Plan `docs/internal/plans/v0.51.1-ssr-fouc.md` (Codex plan-review APPROVE
+`<select>` thô ~1 s rồi nhảy sang nút trigger). Plan v0.51.1-ssr-fouc.md (đã xoá; xem git history) (Codex plan-review APPROVE
 3 vòng, impl-review APPROVE); [ADR 0025](docs/internal/decisions/0025-pre-upgrade-parity.md). **Chỉ CSS** — không đổi
 markup PHP, JS hay hợp đồng hydrate; site chỉ cần nâng version.
 
@@ -2206,7 +2206,7 @@ markup PHP, JS hay hợp đồng hydrate; site chỉ cần nâng version.
 ## 0.51.0
 
 **`<td-media-gallery>`: chú thích từng ảnh + giới hạn độ dài alt / chú thích** (dsuite A2.10; plan
-`docs/internal/plans/v0.51.0-gallery-caption.md`, Codex plan-review APPROVE 3 vòng, impl-review 3 vòng + security-review 4
+plan v0.51.0-gallery-caption.md (đã xoá; xem git history), Codex plan-review APPROVE 3 vòng, impl-review 3 vòng + security-review 4
 vòng APPROVE; phụ lục [ADR 0021](docs/internal/decisions/0021-media-gallery-form-shape.md)). Không có thay đổi phá vỡ: không
 bật thuộc tính mới thì markup, FormData và state giống từng byte với 0.50.
 
@@ -2228,7 +2228,7 @@ bật thuộc tính mới thì markup, FormData và state giống từng byte v�
 
 ## 0.50.0
 
-**`<td-rating>` + `<td-carousel>`** (dsuite; plan `docs/internal/plans/v0.50.0-rating-carousel.md`, Codex plan-review APPROVE,
+**`<td-rating>` + `<td-carousel>`** (dsuite; plan v0.50.0-rating-carousel.md (đã xoá; xem git history), Codex plan-review APPROVE,
 impl-review 4 vòng + security-review 3 vòng APPROVE; [ADR 0024](docs/internal/decisions/0024-carousel-native-scroll.md)). Không
 có thay đổi phá vỡ cho component cũ.
 
@@ -2248,7 +2248,7 @@ có thay đổi phá vỡ cho component cũ.
 
 ## 0.49.0
 
-**`<td-choice-group>` + chế độ `stepper` của `<td-number-input>`** (dsuite; plan `docs/internal/plans/v0.49.0-choice-stepper.md`,
+**`<td-choice-group>` + chế độ `stepper` của `<td-number-input>`** (dsuite; plan v0.49.0-choice-stepper.md (đã xoá; xem git history),
 Codex plan-review APPROVE, impl-review + security-review APPROVE 7 vòng; [ADR 0023](docs/internal/decisions/0023-unowned-radio-group.md)).
 Đổi hành vi rất nhỏ: `safeColor()` từ chối chuỗi màu > 64 ký tự — chi tiết `docs/upgrading/breaking-changes.md#0490`.
 
@@ -2269,7 +2269,7 @@ Codex plan-review APPROVE, impl-review + security-review APPROVE 7 vòng; [ADR 0
 
 ## 0.48.0
 
-**`<td-color-picker>` — trường chọn màu `#rrggbb`** (dsuite; plan `docs/internal/plans/v0.48.0-color-picker.md`, Codex plan-review
+**`<td-color-picker>` — trường chọn màu `#rrggbb`** (dsuite; plan v0.48.0-color-picker.md (đã xoá; xem git history), Codex plan-review
 APPROVE, impl-review + security-review APPROVE 3 vòng; phụ lục [ADR 0007](docs/internal/decisions/0007-td-canonical-over-dcms.md): color-picker không còn là phần riêng của CMS).
 Không có thay đổi phá vỡ.
 
@@ -2289,7 +2289,7 @@ Không có thay đổi phá vỡ.
 
 ## 0.47.0
 
-**`<td-check-matrix>` — lưới quyền × vai trò** (dsuite, ưu tiên cao; plan `docs/internal/plans/v0.47.0-check-matrix.md`,
+**`<td-check-matrix>` — lưới quyền × vai trò** (dsuite, ưu tiên cao; plan v0.47.0-check-matrix.md (đã xoá; xem git history),
 Codex plan-review APPROVE, impl-review + security-review APPROVE 2 vòng; [ADR 0022](docs/internal/decisions/0022-check-matrix-grid-form-shape.md)).
 Không có thay đổi phá vỡ.
 
@@ -2310,7 +2310,7 @@ Không có thay đổi phá vỡ.
 
 ## 0.46.0
 
-**`<td-diff>` — so sánh trước / sau cho audit log** (dsuite; plan `docs/internal/plans/v0.46.0-diff.md`, Codex plan-review
+**`<td-diff>` — so sánh trước / sau cho audit log** (dsuite; plan v0.46.0-diff.md (đã xoá; xem git history), Codex plan-review
 APPROVE, impl-review 4 vòng + security-review 3 vòng APPROVE). Không có thay đổi phá vỡ. Chi tiết nâng cấp:
 `docs/upgrading/breaking-changes.md#0460`.
 
@@ -2332,7 +2332,7 @@ APPROVE, impl-review 4 vòng + security-review 3 vòng APPROVE). Không có thay
 ## 0.45.0
 
 **`<td-steps>` + `<td-timeline>`** (dsuite #21 wizard nhiều bước, #16 lịch sử sự kiện; plan
-`docs/internal/plans/v0.45.0-steps-timeline.md`, Codex plan-review APPROVE 3 vòng, impl-review + security-review APPROVE).
+plan v0.45.0-steps-timeline.md (đã xoá; xem git history), Codex plan-review APPROVE 3 vòng, impl-review + security-review APPROVE).
 Không có thay đổi phá vỡ.
 
 ### Added
@@ -2353,7 +2353,7 @@ Không có thay đổi phá vỡ.
 ## 0.44.0
 
 **Gõ chữ để xác nhận + theo dõi form chưa lưu + chặn đóng modal / drawer** (dsuite #19, #20; plan
-`docs/internal/plans/v0.44.0-confirm-dirty.md`, Codex plan-review APPROVE 2 vòng, impl-review + security-review APPROVE;
+plan v0.44.0-confirm-dirty.md (đã xoá; xem git history), Codex plan-review APPROVE 2 vòng, impl-review + security-review APPROVE;
 phụ lục [ADR 0006](docs/internal/decisions/0006-modal-no-backdrop-close.md)). Không có thay đổi phá vỡ; PHP / SSR không đổi.
 
 ### Added
@@ -2375,7 +2375,7 @@ phụ lục [ADR 0006](docs/internal/decisions/0006-modal-no-backdrop-close.md))
 
 ## 0.43.0
 
-**`<td-media-gallery>` — trường nhiều ảnh** (roadmap "field gallery"; plan `docs/internal/plans/v0.43.0-media-gallery.md`,
+**`<td-media-gallery>` — trường nhiều ảnh** (roadmap "field gallery"; plan v0.43.0-media-gallery.md (đã xoá; xem git history),
 Codex plan-review APPROVE 3 vòng; [ADR 0021](docs/internal/decisions/0021-media-gallery-form-shape.md)). Không có thay đổi
 phá vỡ.
 
@@ -2411,7 +2411,7 @@ phá vỡ.
 
 ## 0.42.0
 
-**Bộ sinh màu tự cân tương phản + theme theo vùng** (theming R2; plan `docs/internal/plans/v0.41.0-theming.md` phần R2;
+**Bộ sinh màu tự cân tương phản + theme theo vùng** (theming R2; plan v0.41.0-theming.md (đã xoá; xem git history) phần R2;
 [ADR 0020](docs/internal/decisions/0020-theme-scope-portal.md)). Không đặt `data-td-theme` hoặc chỉ đặt trên `<html>`:
 mọi token giữ giá trị như 0.41 (golden light + dark không đổi). Chi tiết nâng cấp: `docs/upgrading/breaking-changes.md#0420`.
 
@@ -2442,7 +2442,7 @@ mọi token giữ giá trị như 0.41 (golden light + dark không đổi). Chi 
 ## 0.41.0
 
 **Theme chính thức: light / dark / auto** (theming R1; owner: "hỗ trợ cả dark mode và light mode" + màu nền tuỳ biến;
-đồng thuận Codex think-about; plan `docs/internal/plans/v0.41.0-theming.md`, Codex plan-review APPROVE 2 vòng). Không
+đồng thuận Codex think-about; plan v0.41.0-theming.md (đã xoá; xem git history), Codex plan-review APPROVE 2 vòng). Không
 đặt `data-td-theme` → light **giữ y nguyên từng pixel** như 0.40 (golden test khoá), trừ hai thay đổi đã duyệt: vòng focus
 bàn phím ≥ 3:1 và viền checkbox chọn dòng của bảng. Chi tiết nâng cấp:
 `docs/upgrading/breaking-changes.md#0410`; hướng dẫn `docs/customization/theming.md`.
@@ -2475,7 +2475,7 @@ bàn phím ≥ 3:1 và viền checkbox chọn dòng của bảng. Chi tiết nâ
 
 ## 0.40.0
 
-**`<td-datetime-range>` — chọn khoảng ngày / giờ + preset** (plan `docs/internal/plans/v0.39.0-filters-range.md` phần
+**`<td-datetime-range>` — chọn khoảng ngày / giờ + preset** (plan v0.39.0-filters-range.md (đã xoá; xem git history) phần
 v0.40, Codex plan-review APPROVE 3 vòng). Trang: `docs/components/datetime-range.md`. Không có thay đổi phá vỡ. Xong P1.
 
 ### Added
@@ -2489,7 +2489,7 @@ v0.40, Codex plan-review APPROVE 3 vòng). Trang: `docs/components/datetime-rang
 
 ## 0.39.0
 
-**Bộ lọc ngoài, ẩn / hiện cột, chip bộ lọc** (plan `docs/internal/plans/v0.39.0-filters-range.md` phần v0.39, Codex
+**Bộ lọc ngoài, ẩn / hiện cột, chip bộ lọc** (plan v0.39.0-filters-range.md (đã xoá; xem git history) phần v0.39, Codex
 plan-review APPROVE 3 vòng). Chi tiết nâng cấp: `docs/upgrading/breaking-changes.md#0390`.
 
 ### Added
@@ -2517,7 +2517,7 @@ plan-review APPROVE 3 vòng). Chi tiết nâng cấp: `docs/upgrading/breaking-c
 
 ## 0.38.0
 
-**`<td-scan-input>` — ô quét mã vạch** (dsuite A3; plan `docs/internal/plans/v0.38.0-scan-input.md`, Codex plan-review
+**`<td-scan-input>` — ô quét mã vạch** (dsuite A3; plan v0.38.0-scan-input.md (đã xoá; xem git history), Codex plan-review
 APPROVE 3 vòng). Trang: `docs/components/scan-input.md`. Không có thay đổi phá vỡ.
 
 ### Added
@@ -2532,7 +2532,7 @@ APPROVE 3 vòng). Trang: `docs/components/scan-input.md`. Không có thay đổi
 
 ## 0.37.0
 
-**`<td-table>` chọn dòng** (plan `docs/internal/plans/v0.37.0-table-row-selection.md`, Codex plan-review APPROVE 2 vòng;
+**`<td-table>` chọn dòng** (plan v0.37.0-table-row-selection.md (đã xoá; xem git history), Codex plan-review APPROVE 2 vòng;
 [ADR 0018](docs/internal/decisions/0018-table-row-selection.md)). Chi tiết nâng cấp:
 `docs/upgrading/breaking-changes.md#0370`.
 
@@ -2561,7 +2561,7 @@ APPROVE 3 vòng). Trang: `docs/components/scan-input.md`. Không có thay đổi
 ## 0.36.2
 
 **Chuẩn cảm ứng toàn kit** (owner: "hỗ trợ behaviors touch chuẩn nhất có thể cho toàn bộ components"; đồng thuận Codex
-think-about; plan `docs/internal/plans/v0.36.2-touch.md`, Codex plan-review APPROVE 3 vòng;
+think-about; plan v0.36.2-touch.md (đã xoá; xem git history), Codex plan-review APPROVE 3 vòng;
 [ADR 0019](docs/internal/decisions/0019-touch-standard.md), hướng dẫn `docs/guides/touch.md`). Chi tiết nâng cấp:
 `docs/upgrading/breaking-changes.md#0362`.
 
@@ -2586,7 +2586,7 @@ think-about; plan `docs/internal/plans/v0.36.2-touch.md`, Codex plan-review APPR
 
 ## 0.36.1
 
-**`<td-table>` dạng card gọn hơn** (plan `docs/internal/plans/v0.36.1-table-card-density.md`, Codex plan-review APPROVE 2
+**`<td-table>` dạng card gọn hơn** (plan v0.36.1-table-card-density.md (đã xoá; xem git history), Codex plan-review APPROVE 2
 vòng; QĐ 62 của 0.36.0). Đo ở 360 / 393 / 768: card 5 cột 220 → 115px, card 9 cột 294 → 174px (chuột) / 208px (cảm
 ứng), thanh sắp xếp 2–3 hàng → 1 hàng. Chi tiết nâng cấp: `docs/upgrading/breaking-changes.md#0361`.
 
@@ -2607,7 +2607,7 @@ vòng; QĐ 62 của 0.36.0). Đo ở 360 / 393 / 768: card 5 cột 220 → 115px
 
 **Polish theo owner** — tick chung, phím tắt chọn, màu ngữ nghĩa đặc, toast 6 vị trí, OTP tuỳ độ dài / ký tự, nút thao
 tác, picker / modal gọn trên di động, lightbox điện thoại, hàng option kiểu dcms2 (plan
-`docs/internal/plans/v0.36.0-polish.md`, Codex plan-review APPROVE 3 vòng; [ADR 0016](docs/internal/decisions/0016-toast-placement.md),
+plan v0.36.0-polish.md (đã xoá; xem git history), Codex plan-review APPROVE 3 vòng; [ADR 0016](docs/internal/decisions/0016-toast-placement.md),
 [ADR 0017](docs/internal/decisions/0017-shared-check-mark.md)). Chi tiết nâng cấp: `docs/upgrading/breaking-changes.md#0360`.
 
 ### Added
@@ -2652,7 +2652,7 @@ tác, picker / modal gọn trên di động, lightbox điện thoại, hàng opt
 
 ## 0.35.0
 
-**Cắt ảnh — chỉ toạ độ** (dsuite #13; plan `docs/internal/plans/v0.35.0-cropper.md`, Codex plan-review APPROVE 3 vòng;
+**Cắt ảnh — chỉ toạ độ** (dsuite #13; plan v0.35.0-cropper.md (đã xoá; xem git history), Codex plan-review APPROVE 3 vòng;
 [ADR 0015](docs/internal/decisions/0015-td-cropper.md); ADR 0013 mục "Bổ sung v0.35").
 
 ### Added
@@ -2687,7 +2687,7 @@ tác, picker / modal gọn trên di động, lightbox điện thoại, hàng opt
 
 **Responsive chuẩn toàn kit** — điện thoại → máy gập → tablet dọc (iPad mini) → desktop (owner + yêu cầu dsuite; audit đo ở
 360/393/430/600/700/744/768/884/1024/1280/1440 + ngang 844×390, chuột và cảm ứng; plan
-`docs/internal/plans/v0.34.0-responsive.md`, Codex plan-review APPROVE 3 vòng; quy ước:
+plan v0.34.0-responsive.md (đã xoá; xem git history), Codex plan-review APPROVE 3 vòng; quy ước:
 [ADR 0014](docs/internal/decisions/0014-breakpoints-container-queries.md)).
 
 ### Added
@@ -2727,7 +2727,7 @@ tác, picker / modal gọn trên di động, lightbox điện thoại, hàng opt
 ## 0.33.0
 
 **Media picker giống dcms2** + phần nợ v0.32.1 (xoá / tải bản gốc) + **lưới justified** cho `td-media-grid` (học từ lưới
-album photos.aetv.vn của dwp). Plan `docs/internal/plans/v0.33.0-media-picker-dcms-parity.md` (Codex plan-review APPROVE
+album photos.aetv.vn của dwp). Plan v0.33.0-media-picker-dcms-parity.md (đã xoá; xem git history) (Codex plan-review APPROVE
 3 vòng); kiểm kê dcms2: `docs/internal/research/dcms2-media-picker-inventory.md`.
 
 ### Changed
@@ -2763,7 +2763,7 @@ album photos.aetv.vn của dwp). Plan `docs/internal/plans/v0.33.0-media-picker-
 
 **Media picker** dùng chung cho dcms2 / 135 / dwp / dsuite (yêu cầu dsuite, contract adapter của dsuite research/17; owner:
 port ý tưởng `MediaPickerPlaceholder` của dcms2; phạm vi chốt qua Claude × Codex think-about; plan
-`docs/internal/plans/v0.32.0-media-picker.md`, Codex plan-review APPROVE 3 vòng; ranh giới:
+plan v0.32.0-media-picker.md (đã xoá; xem git history), Codex plan-review APPROVE 3 vòng; ranh giới:
 [ADR 0013](docs/internal/decisions/0013-media-picker-boundary.md)).
 
 ### Added
@@ -2793,7 +2793,7 @@ port ý tưởng `MediaPickerPlaceholder` của dcms2; phạm vi chốt qua Clau
 ## 0.31.0
 
 dsuite P1 lô 3 — **sắp xếp + che giá trị nhạy cảm** (yêu cầu dienthoaihay.vn #8, #10; plan
-`docs/internal/plans/v0.31.0-sortable-masked.md`, Codex plan-review APPROVE 3 vòng).
+plan v0.31.0-sortable-masked.md (đã xoá; xem git history), Codex plan-review APPROVE 3 vòng).
 
 ### Added
 
@@ -2822,7 +2822,7 @@ dsuite P1 lô 3 — **sắp xếp + che giá trị nhạy cảm** (yêu cầu di
 ## 0.30.0
 
 dsuite P1 lô 2 — **dòng động + ô số / tiền** (yêu cầu dienthoaihay.vn #14, #11; plan
-`docs/internal/plans/v0.30.0-number-repeater.md`, Codex plan-review APPROVE 3 vòng).
+plan v0.30.0-number-repeater.md (đã xoá; xem git history), Codex plan-review APPROVE 3 vòng).
 
 ### Added
 
@@ -2855,7 +2855,7 @@ dsuite P1 lô 2 — **dòng động + ô số / tiền** (yêu cầu dienthoaiha
 
 ## 0.29.0
 
-dsuite P1 lô 1 — **cây phân cấp** (yêu cầu dienthoaihay.vn #9; plan `docs/internal/plans/v0.29.0-tree.md`, Codex
+dsuite P1 lô 1 — **cây phân cấp** (yêu cầu dienthoaihay.vn #9; plan v0.29.0-tree.md (đã xoá; xem git history), Codex
 plan-review APPROVE 3 vòng). Viết mới (dcms2 / dwp không có cây thật).
 
 ### Added
@@ -2884,7 +2884,7 @@ plan-review APPROVE 3 vòng). Viết mới (dcms2 / dwp không có cây thật).
 
 ## 0.28.0
 
-dsuite P0 lô 2 — **chọn nhiều** (yêu cầu dienthoaihay.vn #3; plan `docs/internal/plans/v0.28.0-multiselect.md`, Codex
+dsuite P0 lô 2 — **chọn nhiều** (yêu cầu dienthoaihay.vn #3; plan v0.28.0-multiselect.md (đã xoá; xem git history), Codex
 plan-review APPROVE 3 vòng). Nâng cấp `<td-chip-input>` thay vì thêm `multiple` vào `<td-dropdown>`. Hết P0 của dsuite.
 
 ### Added
@@ -2914,7 +2914,7 @@ plan-review APPROVE 3 vòng). Nâng cấp `<td-chip-input>` thay vì thêm `mult
 
 ## 0.27.0
 
-dsuite P0 lô 1 (yêu cầu dienthoaihay.vn; lộ trình chốt với Codex; plan `docs/internal/plans/v0.27.0-dsuite-p0a.md`,
+dsuite P0 lô 1 (yêu cầu dienthoaihay.vn; lộ trình chốt với Codex; plan v0.27.0-dsuite-p0a.md (đã xoá; xem git history),
 plan-review APPROVE 4 vòng).
 
 ### Added
@@ -2986,7 +2986,7 @@ plan-review APPROVE 4 vòng).
 ## 0.25.0
 
 **Hết "flash" lúc tải trang SSR** — bước 1: nền tảng hydrate tại chỗ + `<td-button>` / link (đề xuất site 135; ADR 0012,
-Codex think-about CONSENSUS; plan `docs/internal/plans/v0.25.0-ssr-button.md`, plan-review APPROVE 3 vòng).
+Codex think-about CONSENSUS; plan v0.25.0-ssr-button.md (đã xoá; xem git history), plan-review APPROVE 3 vòng).
 
 ### Added
 
@@ -3010,7 +3010,7 @@ Codex think-about CONSENSUS; plan `docs/internal/plans/v0.25.0-ssr-button.md`, p
 ## 0.24.0
 
 Lightbox: điều hướng bằng chuột ở hai bên ảnh + tải sẵn ảnh kề + màn báo lỗi + filmstrip tuỳ chọn + trượt khi chuyển
-(plan `docs/internal/plans/v0.24.0-lightbox-nav.md`; thiết kế: Codex think-about nghiên cứu iCloud / Google Photos /
+(plan v0.24.0-lightbox-nav.md (đã xoá; xem git history); thiết kế: Codex think-about nghiên cứu iCloud / Google Photos /
 PhotoSwipe / Fancybox… CONSENSUS; plan-review APPROVE 3 vòng).
 
 ### Added
@@ -3039,7 +3039,7 @@ PhotoSwipe / Fancybox… CONSENSUS; plan-review APPROVE 3 vòng).
 ## 0.23.0
 
 Component mới `<td-media-grid>` — lưới ảnh / media chọn được (đề xuất của site 135, kiểu dwp photos; plan
-`docs/internal/plans/v0.23.0-media-grid.md`, Codex plan-review APPROVE 2 vòng).
+plan v0.23.0-media-grid.md (đã xoá; xem git history), Codex plan-review APPROVE 2 vòng).
 
 ### Added
 
@@ -3079,7 +3079,7 @@ Component mới `<td-media-grid>` — lưới ảnh / media chọn được (đ�
 ## 0.22.0
 
 `<td-dropdown>` dòng hành động "＋ Thêm … mới…" ở đáy menu (đề xuất của site 135; plan
-`docs/internal/plans/v0.22.0-dropdown-create.md`, Codex plan-review APPROVE 3 vòng).
+plan v0.22.0-dropdown-create.md (đã xoá; xem git history), Codex plan-review APPROVE 3 vòng).
 
 ### Added
 
@@ -3098,7 +3098,7 @@ Component mới `<td-media-grid>` — lưới ảnh / media chọn được (đ�
 
 ## 0.21.1
 
-Sửa lỗi khi kết hợp component (popup / modal / lightbox) — plan `docs/internal/plans/v0.21.1-combination-fixes.md`
+Sửa lỗi khi kết hợp component (popup / modal / lightbox) — plan v0.21.1-combination-fixes.md (đã xoá; xem git history)
 (Codex plan-review APPROVE 3 vòng; audit bằng probe test).
 
 ### Fixed
@@ -3124,7 +3124,7 @@ Sửa lỗi khi kết hợp component (popup / modal / lightbox) — plan `docs/
 ## 0.21.0
 
 Màu pastel, primary + tooltip đen, shadow rõ hơn, toast kiểu dcms, modal có animation, wheel datetime cuộn khi mở,
-tooltip căn chữ, viền focus ô nhập nhạt hơn (plan `docs/internal/plans/v0.21.0-pastel-toast-modal.md`, Codex plan-review
+tooltip căn chữ, viền focus ô nhập nhạt hơn (plan v0.21.0-pastel-toast-modal.md (đã xoá; xem git history), Codex plan-review
 APPROVE 3 vòng).
 
 ### Changed (đổi giao diện)
@@ -3162,7 +3162,7 @@ APPROVE 3 vòng).
 ## 0.20.0
 
 **Minimal surfaces** — bỏ hiệu ứng Liquid Glass giả bằng CSS, chỉ giữ nền + một viền mảnh + một shadow mềm (+ blur 12px
-cho popup nhỏ), tham khảo dcms (plan `docs/internal/plans/v0.20.0-minimal-surfaces.md`, Codex think-about CONSENSUS,
+cho popup nhỏ), tham khảo dcms (plan v0.20.0-minimal-surfaces.md (đã xoá; xem git history), Codex think-about CONSENSUS,
 plan-review APPROVE 2 vòng; ADR 0011). Markup, class công khai và API JS **không đổi**.
 
 ### Changed (đổi giao diện lớn)
@@ -3192,7 +3192,7 @@ plan-review APPROVE 2 vòng; ADR 0011). Markup, class công khai và API JS **kh
 
 ## 0.19.0
 
-Đề xuất đợt 3 của site 135 sau khi áp v0.18.0 (plan `docs/internal/plans/v0.19.0-135-feedback-3.md`, Codex plan-review
+Đề xuất đợt 3 của site 135 sau khi áp v0.18.0 (plan v0.19.0-135-feedback-3.md (đã xoá; xem git history), Codex plan-review
 APPROVE 2 vòng).
 
 ### Added
@@ -3218,7 +3218,7 @@ APPROVE 2 vòng).
 
 ## 0.18.0
 
-Đề xuất đợt 2 của site 135 sau khi áp v0.17.0 (plan `docs/internal/plans/v0.18.0-135-feedback-2.md`, Codex plan-review
+Đề xuất đợt 2 của site 135 sau khi áp v0.17.0 (plan v0.18.0-135-feedback-2.md (đã xoá; xem git history), Codex plan-review
 APPROVE 4 vòng).
 
 ### Added
@@ -3246,7 +3246,7 @@ APPROVE 4 vòng).
 
 ## 0.17.0
 
-Đề xuất của site 135 sau khi chuyển sang v0.16.0 (plan `docs/internal/plans/v0.17.0-135-feedback.md`, Codex plan-review
+Đề xuất của site 135 sau khi chuyển sang v0.16.0 (plan v0.17.0-135-feedback.md (đã xoá; xem git history), Codex plan-review
 APPROVE 3 vòng).
 
 ### Added
@@ -3284,7 +3284,7 @@ APPROVE 3 vòng).
 
 ## 0.16.0
 
-Sửa toàn bộ backlog phát hiện khi viết docs 0.15.1 (plan `docs/internal/plans/v0.16.0-backlog.md`, Codex plan-review
+Sửa toàn bộ backlog phát hiện khi viết docs 0.15.1 (plan v0.16.0-backlog.md (đã xoá; xem git history), Codex plan-review
 APPROVE 3 vòng). Trusted Types cho toàn kit vẫn ở backlog (owner đồng ý).
 
 ### Changed (đổi hành vi — xem `docs/upgrading/breaking-changes.md` 0.16.0)
@@ -3360,7 +3360,7 @@ APPROVE 3 vòng). Trusted Types cho toàn kit vẫn ở backlog (owner đồng �
 
 **TdLightbox — dwp parity.** A read-only comparison with the current dwp lightbox showed every dwp change predates the
 port (two-column panel, bottom sheet, grab, swipes were already there); the gaps were API. Plan
-`docs/internal/plans/v0.15.0-lightbox-parity.md` (Codex plan-review APPROVE, 2 rounds).
+plan v0.15.0-lightbox-parity.md (đã xoá; xem git history) (Codex plan-review APPROVE, 2 rounds).
 
 ### Added
 
@@ -3432,7 +3432,7 @@ port (two-column panel, bottom sheet, grab, swipes were already there); the gaps
 
 **Real Liquid Glass.** The owner found the kit "not liquid glass at all"; the rules were re-derived in a Codex
 think-about debate (Apple sources: WWDC25 219/323/356, HIG Materials/Color, SwiftUI Glass APIs) and every value is now
-accepted by a rendered contrast gate. Plan: `docs/internal/plans/v0.14.0-liquid-glass.md` (Codex plan-review APPROVE, 3 rounds);
+accepted by a rendered contrast gate. Plan: plan v0.14.0-liquid-glass.md (đã xoá; xem git history) (Codex plan-review APPROVE, 3 rounds);
 rules: `docs/internal/design/liquid-glass.md` v2.
 
 ### Changed (visual / behaviour)
@@ -3473,7 +3473,7 @@ rules: `docs/internal/design/liquid-glass.md` v2.
 
 ## 0.13.0
 
-Backlog quick wins (all additive, opt-in). Plan: `docs/internal/plans/v0.13.0-backlog.md` (Codex plan-review APPROVE, 2 rounds).
+Backlog quick wins (all additive, opt-in). Plan: plan v0.13.0-backlog.md (đã xoá; xem git history) (Codex plan-review APPROVE, 2 rounds).
 
 ### Added
 
@@ -3491,7 +3491,7 @@ Backlog quick wins (all additive, opt-in). Plan: `docs/internal/plans/v0.13.0-ba
 ## 0.12.0
 
 **New components** (token-native, Vietnamese defaults): `TdMenu`, `<td-chip-input>`, `TdFormValidation`. Plan:
-`docs/internal/plans/v0.12.0-new-components.md` (Codex plan-review APPROVE, 2 rounds; inventory + decisions D1–D25 in
+plan v0.12.0-new-components.md (đã xoá; xem git history) (Codex plan-review APPROVE, 2 rounds; inventory + decisions D1–D25 in
 `v0.12.0-new-components-inventory.md`). Built by three agents in isolated worktrees on a shared base, integrated here.
 
 ### Added
@@ -3523,7 +3523,7 @@ Backlog quick wins (all additive, opt-in). Plan: `docs/internal/plans/v0.13.0-ba
 ## 0.11.0
 
 **Tailwind is no longer needed.** Every component has been token-native since 0.10.0; this release removes what was
-left. A site needs only `td.css` (plus a bundler for the ES modules). Plan: `docs/internal/plans/v0.11.0-drop-tailwind.md`
+left. A site needs only `td.css` (plus a bundler for the ES modules). Plan: plan v0.11.0-drop-tailwind.md (đã xoá; xem git history)
 (Codex plan-review APPROVE, 2 rounds). ADR 0008 is done; ADR 0002 stays superseded.
 
 ### Breaking
@@ -3549,7 +3549,7 @@ left. A site needs only `td.css` (plus a bundler for the ES modules). Plan: `doc
 
 Migration **batch 4 — the last legacy components**: `td-datetime-picker` and `td-table` are now **token-native**
 (td.css only). Every component is now token-native; the Tailwind peer dependency is dropped in 1.0.0. Plan:
-`docs/internal/plans/v0.10.0-batch4.md` (Codex plan-review APPROVE, 3 rounds; inventory + decisions D1–D25 in
+plan v0.10.0-batch4.md (đã xoá; xem git history) (Codex plan-review APPROVE, 3 rounds; inventory + decisions D1–D25 in
 `v0.10.0-batch4-inventory.md`). Built by two agents in isolated worktrees on a shared base, integrated here.
 
 ### Breaking (internal DOM / classes)
@@ -3599,7 +3599,7 @@ Migration **batch 4 — the last legacy components**: `td-datetime-picker` and `
 ## 0.9.0
 
 Migration **batch 3 — the floating layer**: `TdModal` / `TdModalStackManager`, `TdToast`, `TdTooltip`, `td-dropdown`
-are now **token-native** (td.css only) and Liquid Glass. Plan: `docs/internal/plans/v0.9.0-batch3.md` (Codex plan-review
+are now **token-native** (td.css only) and Liquid Glass. Plan: plan v0.9.0-batch3.md (đã xoá; xem git history) (Codex plan-review
 APPROVE, 4 rounds; inventory + decisions D1–D24 in `v0.9.0-batch3-inventory.md`). Built by four agents in isolated
 worktrees on a shared base (`utils/layers.js`, `utils/floating.js`), integrated here.
 
@@ -3662,7 +3662,7 @@ worktrees on a shared base (`utils/layers.js`, `utils/floating.js`), integrated 
 ## 0.8.0
 
 Migration **batch 2**: `td-input-field`, `td-slider`, `td-pagination`, `td-tabs`, `td-empty-state` are now
-**token-native** (td.css only). Plan: `docs/internal/plans/v0.8.0-batch2.md` (Codex plan-review APPROVE, 3 rounds; inventory +
+**token-native** (td.css only). Plan: plan v0.8.0-batch2.md (đã xoá; xem git history) (Codex plan-review APPROVE, 3 rounds; inventory +
 decisions D1–D19 in `v0.8.0-batch2-inventory.md`). Built in parallel by four agents in isolated worktrees, integrated here.
 
 ### Breaking (internal DOM / classes)
@@ -3719,7 +3719,7 @@ decisions D1–D19 in `v0.8.0-batch2-inventory.md`). Built in parallel by four a
 ## 0.7.0
 
 Migration **batch 1**: `td-button`, `td-checkbox`, `td-toggle`, `TdLoading` are now **token-native** (td.css only,
-no Tailwind, no adopted stylesheets). Plan: `docs/internal/plans/v0.7.0-batch1.md` (Codex plan-review APPROVE, decisions D1–D10).
+no Tailwind, no adopted stylesheets). Plan: plan v0.7.0-batch1.md (đã xoá; xem git history) (Codex plan-review APPROVE, decisions D1–D10).
 
 ### Breaking (internal DOM / classes)
 
@@ -3768,7 +3768,7 @@ no Tailwind, no adopted stylesheets). Plan: `docs/internal/plans/v0.7.0-batch1.m
 
 ## 0.6.0
 
-First **token-native** component and the shared icon registry. Plan: `docs/internal/plans/v0.6.0-lightbox.md`
+First **token-native** component and the shared icon registry. Plan: plan v0.6.0-lightbox.md (đã xoá; xem git history)
 (Codex plan-review APPROVE). No change to existing components.
 
 ### Security
@@ -3806,7 +3806,7 @@ First **token-native** component and the shared icon registry. Plan: `docs/inter
 ## 0.5.0
 
 Foundation for the token-driven kit ([ADR 0008](docs/internal/decisions/0008-drop-tailwind-token-css.md),
-plan: `docs/internal/plans/v0.5.0-foundation.md`). **No existing component changes appearance**: the legacy
+plan: plan v0.5.0-foundation.md (đã xoá; xem git history)). **No existing component changes appearance**: the legacy
 Tailwind components are untouched and the new stylesheet is reset-free (proven by a combined parity run).
 
 ### Added

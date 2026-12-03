@@ -1,4 +1,4 @@
-// v0.30.0 (CHANGELOG v0.30.0 M4) — OrderedCollectionModel: an ordered list of opaque
+// v0.30.0 — OrderedCollectionModel: an ordered list of opaque
 // keys + count limits. No DOM, no events. Used by <td-repeater> (and v0.31 td-sortable: move / keys).
 import { describe, it } from 'node:test';
 import assert from 'node:assert/strict';

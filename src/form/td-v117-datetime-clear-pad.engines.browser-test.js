@@ -1,7 +1,7 @@
 import { expect } from '@esm-bundle/chai';
 import { TdDatetimePicker } from './td-datetime-picker.js';
 
-// v0.117.0 (plan v0.117.0-dcms2-create-row-minsize QĐ2) — a clearable, non-editable picker gives the reserved
+// v0.117.0 — a clearable, non-editable picker gives the reserved
 // clear-button width back (14px inline-end) while the button is hidden. Chromium, Firefox AND WebKit.
 const link = document.createElement('link');
 link.rel = 'stylesheet';

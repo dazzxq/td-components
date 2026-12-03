@@ -382,7 +382,7 @@ describe('single (multiple: false)', () => {
     assert.ok(!hooks.calls.find((c) => c.rec.name === 'old0.png').c.signal.aborted);
     store.detach(v);
   });
-  it(`at the ${UPLOAD_LIMIT}-file cap: ${UPLOAD_LIMIT} background files → 'count'; ${UPLOAD_LIMIT - 1} background + 1 of this session → that one is replaced, total stays ${UPLOAD_LIMIT} (Codex plan r2 #8)`, () => {
+  it(`at the ${UPLOAD_LIMIT}-file cap: ${UPLOAD_LIMIT} background files → 'count'; ${UPLOAD_LIMIT - 1} background + 1 of this session → that one is replaced, total stays ${UPLOAD_LIMIT}`, () => {
     const store = getUploadStore({});
     const hooks = manualHooks();
     const { v: bg } = makeView();

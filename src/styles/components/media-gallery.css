@@ -1,5 +1,5 @@
 /*
- * td-media-gallery (src/form/td-media-gallery.js) — v0.43.0, plan v0.43.0-media-gallery decisions 3, 10-13, 21-23
+ * td-media-gallery (src/form/td-media-gallery.js) — v0.43.0
  * (ADR 0021). Content layer: solid surfaces, never glass (minimal surfaces). Colours: semantic tokens only (badges = the tooltip chip tokens; the theme
  * contract — generated palettes stay readable); no new colour token.
  * List: a fixed grid `repeat(auto-fill, minmax(--td-media-gallery-tile-min, 1fr))` — never justified (a row height that
@@ -381,7 +381,7 @@
 		min-inline-size: 0;
 	}
 
-	/* v0.51.0 (plan v0.51.0-gallery-caption QĐ 20): the caption = the alt's twin (same small field control, full tile
+	/* v0.51.0: the caption = the alt's twin (same small field control, full tile
 	   width); multiline = a 2-row textarea the user may grow (block axis only) */
 	.td-media-gallery__caption-field {
 		--_td-field-h: var(--td-field-h-sm);

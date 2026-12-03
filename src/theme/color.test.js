@@ -1,4 +1,4 @@
-/* v0.42.0 R2-2 (plan N1): src/theme/color.js — strict parsing, OKLab / OKLCH round trips, gamut mapping keeps L + hue,
+/* v0.42.0 R2-2: src/theme/color.js — strict parsing, OKLab / OKLCH round trips, gamut mapping keeps L + hue,
  * deterministic hex rounding, WCAG 2.x + APCA reference vectors. */
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
@@ -110,7 +110,7 @@ test('APCA Lc reference values (0.0.98G-4g)', () => {
   assert.equal(apcaLc('#777777', '#777777'), 0);
 });
 
-// v0.48.0 (plan v0.48.0-color-picker QĐ 7, M0): HSV for the colour picker's 2-D area — pure, channels 0..1, h in degrees.
+// v0.48.0: HSV for the colour picker's 2-D area — pure, channels 0..1, h in degrees.
 test('v0.48.0 srgbToHsv / hsvToSrgb: reference vectors and edges', async () => {
   const { srgbToHsv, hsvToSrgb } = await import('./color.js');
   assert.deepEqual(srgbToHsv({ r: 1, g: 0, b: 0 }), { h: 0, s: 1, v: 1 });

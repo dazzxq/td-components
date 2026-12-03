@@ -1,7 +1,7 @@
 import { expect } from '@esm-bundle/chai';
 import { sendKeys } from '@web/test-runner-commands';
 
-// v0.129.0 (CHANGELOG v0.129.0, aetv-garagesale + owner) — the crop step is
+// v0.129.0 (aetv-garagesale + owner) — the crop step is
 // skipped when the asset already has the locked ratio (± 1 px, known width / height): the whole image is used. Opt-out
 // crop.skipWhenMatching: false / field crop-always; a free ratio, the focal tool, a stored crop or unknown size still open it.
 // Chromium, Firefox AND WebKit. DOM nodes are compared as booleans (chai serialising DOM nodes hangs the runner).

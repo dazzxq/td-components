@@ -1,5 +1,5 @@
 /**
- * trackFormDirty() — the REAL beforeunload prompt in Chromium, Firefox and WebKit (v0.44.0, plan v0.44.0-confirm-dirty
+ * trackFormDirty() — the REAL beforeunload prompt in Chromium, Firefox and WebKit (v0.44.0
  * M4). The WTR engines test covers the semantics with synthetic `beforeunload` events; this spec checks that a browser
  * actually shows its leave-page dialog (Playwright `dialog` of type `beforeunload`):
  *
@@ -15,7 +15,7 @@
  *   v059       v0.59.0: `signed` / `clearable` / `allow-open-end` / `hide-single-page` switched from code after a click → not
  *              dirty; the clear button of td-datetime-picker → dirty (dialog); typing in a `signed` number then deleting back
  *              → clean; "Không hạn" + "Chọn" in td-datetime-range → dirty.
- *   repeater   v0.56.0 (plan v0.56.0-repeater-icons-date R5): td-repeater `value =` / `readonly` / `disabled` from code
+ *   repeater   v0.56.0 (CHANGELOG v0.56.0 R5): td-repeater `value =` / `readonly` / `disabled` from code
  *              after a click → no dialog; the user typed, then `disabled` from code took the fields out → dialog.
  *
  * WebKit: best-effort — when Playwright's WebKit does not raise the dialog for a dirty page, it is noted, not failed.

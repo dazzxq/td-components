@@ -1,11 +1,11 @@
 import { expect } from '@esm-bundle/chai';
 import { sendKeys, setViewport, emulateMedia } from '@web/test-runner-commands';
 
-// v0.32.0 (CHANGELOG v0.32.0, Test section) — <td-media-picker> / TdMediaPicker.open in
+// v0.32.0 (Test section) — <td-media-picker> / TdMediaPicker.open in
 // Chromium, Firefox AND WebKit (group `engines`). A controllable mock adapter (test/fixtures/media-adapter.js: deferred
 // calls, call log, recorded signals) — no network. DOM nodes are compared as booleans (chai + DOM nodes hangs).
-// v0.33.0 (plan v0.33.0-media-picker-dcms-parity, "Test > Engines"): every v0.32 test kept; only the selectors / labels
-// the plan changed are updated (full viewport shell, td-input-field search, td-button actions, "Chèn" / "Đóng", footer
+// v0.33.0 ("Test > Engines"): every v0.32 test kept; only the selectors / labels
+// the design changed are updated (full viewport shell, td-input-field search, td-button actions, "Chèn" / "Đóng", footer
 // count instead of the thumb tray, inline always-open detail form whose Save needs a dirty form, tick-mode multiple
 // selection where a click only views, the nested upload dialog, cursor pages instead of "Tải thêm"). New v0.33 cases
 // live in td-v033-media-picker-*.engines.browser-test.js.
@@ -1367,7 +1367,7 @@ describe('td-media-picker — XSS / safety', () => {
       const src = img.getAttribute('src') || '';
       expect(/^(javascript|data|file):/i.test(src), src).to.equal(false);
     }
-    // v0.33 (plan decision 37): td-media-grid owns the tile sizing through CSSOM (not blocked by CSP style-src-attr) —
+    // v0.33: td-media-grid owns the tile sizing through CSSOM (not blocked by CSP style-src-attr) —
     // the ONLY inline styles allowed are those kit-owned sizing properties on a grid item / opener / its first media;
     // nothing from the adapter can ever reach a style.
     const GRID_OWNED = new Set(['width', 'height', 'max-width', 'object-fit', 'aspect-ratio']);

@@ -1,4 +1,4 @@
-// v0.62.0 polish batch (CHANGELOG v0.62.0 M1) — browser half. Written tests-first; run with the
+// v0.62.0 polish batch (CHANGELOG v0.62.0) — browser half. Written tests-first; run with the
 // other browser suites (3 engines). DOM nodes are compared as booleans (a failing chai assertion carrying DOM nodes hangs the runner).
 import { expect } from '@esm-bundle/chai';
 import { sendKeys, setViewport, emulateMedia } from '@web/test-runner-commands';
@@ -29,7 +29,7 @@ afterEach(async () => {
 });
 
 // ---- B: drawer unsaved guard uses the kit's confirm -------------------------------------------------------------------
-describe('drawer + trackFormDirty: the guard is the kit TdModal.confirm, never window.confirm (plan B)', () => {
+describe('drawer + trackFormDirty: the guard is the kit TdModal.confirm, never window.confirm (CHANGELOG v0.62.0)', () => {
   function mount() {
     const wrap = document.createElement('div');
     wrap.innerHTML = '<td-drawer title="Hồ sơ"><form id="f62" novalidate><input name="name" value="An"></form></td-drawer>';
@@ -111,7 +111,7 @@ describe('drawer + trackFormDirty: the guard is the kit TdModal.confirm, never w
 });
 
 // ---- A: alert shape --------------------------------------------------------------------------------------------------
-describe('td-alert: no side stripe, an icon tile (plan A)', () => {
+describe('td-alert: no side stripe, an icon tile (CHANGELOG v0.62.0)', () => {
   const VARIANTS = ['info', 'success', 'warning', 'danger'];
   function host(v, extra = '') {
     const el = document.createElement('td-alert');
@@ -161,7 +161,7 @@ describe('td-alert: no side stripe, an icon tile (plan A)', () => {
 });
 
 // ---- D: media-picker open motion -------------------------------------------------------------------------------------
-describe('media-picker dialog motion = modal motion (plan D)', () => {
+describe('media-picker dialog motion = modal motion (CHANGELOG v0.62.0)', () => {
   function shell() {
     const root = document.createElement('div');
     root.className = 'td-modal td-modal--viewport td-media-picker';
@@ -220,7 +220,7 @@ describe('media-picker dialog motion = modal motion (plan D)', () => {
 });
 
 // ---- E: scroll-top colours -------------------------------------------------------------------------------------------
-describe('td-scroll-top color / text-color (plan E)', () => {
+describe('td-scroll-top color / text-color (CHANGELOG v0.32.0)', () => {
   function mount(attrs) {
     const el = document.createElement('td-scroll-top');
     for (const [k, v] of Object.entries(attrs)) el.setAttribute(k, v);

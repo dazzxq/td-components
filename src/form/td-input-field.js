@@ -71,19 +71,19 @@ const SSR_ONLY = ['name', 'autofocus'];
  *
  * - `controlId` = `field-id` (verbatim) or `{host-id}-control`; the internal label always targets it.
  * - Accessible name: internal `label` → host `aria-label` → external `<label for="host-id">` (aria-labelledby).
- * - v0.54.0 (plan v0.54.0-hint QĐ 3): while an error shows the helper note is hidden and leaves the description (D17
+ * - v0.54.0: while an error shows the helper note is hidden and leaves the description (D17
  *   dropped); `aria-describedby` = consumer ids + [unit (v0.55.0)] + note + counter + error (D3).
- * - v0.55.0 (plan v0.55.0-affix-number, ADR 0028): `prefix` / `suffix` (text), `prefix-icon` / `suffix-icon` (registry
+ * - v0.55.0 (ADR 0028): `prefix` / `suffix` (text), `prefix-icon` / `suffix-icon` (registry
  *   name), direct `[slot="prefix"|"suffix"]` children (page Elements, moved — read on the first render only) are
  *   decorative / page-owned; the unit is a DESCRIPTION (`unit-label` → `suffix` → `prefix`), never part of the name or the
  *   value. A press on the box / an affix focuses the control (not on interactive slot content). Other types: ignored + one
  *   warning. The helper contract (helper-text,
  *   setHelper, a rich <td-hint> child in the footer) lives in TdFormElement.
- * - v0.58.0 (plan v0.58.0-floating-label, ADR 0031): `label-mode="floating"` (with a `label`; not contenteditable — one
+ * - v0.58.0 (ADR 0031): `label-mode="floating"` (with a `label`; not contenteditable — one
  *   warning) → the control (or the affix box) comes BEFORE the label (`td-field--floating`); the raised / resting state is
  *   pure CSS (td.css). Always raised for date / month / datetime-local / time and with an affix (`td-field--always-float`).
  *   No real placeholder → the control's placeholder is the label text, never shown (`td-field--ph-label`; it equals the
- *   accessible name — plan M0 F1). The label stays the real `<label for>`; the name / description do not change.
+ *   accessible name — CHANGELOG v0.58.0 F1). The label stays the real `<label for>`; the name / description do not change.
  * - value/placeholder/helper/error/disabled/readonly/required update IN PLACE (focus + caret kept).
  * - Exactly one `input` and one `change` per user action (native ones stopped at the host); `change` only when
  *   the value changed since focus (D8).
@@ -94,7 +94,7 @@ const SSR_ONLY = ['name', 'autofocus'];
  *   text + inputmode on the same node; external `<label for="{field-id}">` move to the host; reset → the native
  *   default. Any mismatch → safe render AT ONCE + restore (value, selection, and the focus when the control had it) —
  *   no deferral (ADR 0012 §5). `contenteditable` has no SSR contract (always rendered).
- * - v0.115.0 (plan v0.115.0-password-reveal): `type="password" revealable` → an eye button at the end of the box (the
+ * - v0.115.0: `type="password" revealable` → an eye button at the end of the box (the
  *   box exists even without prefix / suffix) switches the control between `type="password"` and `type="text"` IN PLACE
  *   (focus + caret kept; a pointer press never moves the focus; the button is a Tab stop). Session-only state (no
  *   attribute): `revealed`, reveal() / conceal() / toggleReveal(), `td-reveal`. Back to hidden on the form's `submit`
@@ -323,7 +323,7 @@ export class TdInputField extends TdFormElement {
   }
 
   /**
-   * @private v0.58.0 (plan v0.58.0-floating-label QĐ 2): the floating label applies with `label-mode="floating"` AND a label;
+   * @private v0.58.0: the floating label applies with `label-mode="floating"` AND a label;
    * `contenteditable` keeps the top label (one warning).
    * @returns {boolean}
    */
@@ -678,7 +678,7 @@ export class TdInputField extends TdFormElement {
       return;
     }
     if (TdInputField._structural.has(name)) {
-      // v0.55.0 (Codex plan r1 #3): an affix change re-renders the box — a focused control gets the focus, the caret and
+      // v0.55.0: an affix change re-renders the box — a focused control gets the focus, the caret and
       // its focus baseline back (the live value is rendered); the replaced control's blur is not a user blur
       const field = this._getFieldElement();
       const keep = (TdInputField._affixAttrs.includes(name) || name === 'label-mode' || name === 'revealable')
@@ -1141,7 +1141,7 @@ export class TdInputField extends TdFormElement {
     if (kids.length !== 1 || kids[0].nodeType !== 1 || kids[0].localName !== 'div' || !kids[0].classList.contains('td-field')) return false;
     const parts = ssrContentNodes(kids[0]);
     if (parts.some((n) => n.nodeType !== 1)) return false;
-    // v0.58.0 (plan v0.58.0-floating-label QĐ 11): floating → [control | box], label, footer (the label after the control)
+    // v0.58.0: floating → [control | box], label, footer (the label after the control)
     const floating = this._floating();
     const li = floating ? 1 : 0;
     let label = false;

@@ -32,7 +32,7 @@
 		inline-size: 100%;
 		contain-intrinsic-inline-size: var(--td-empty-state-intrinsic-w); /* what a shrink-to-fit parent sees (the 100% cannot resolve there) */
 		min-inline-size: 0; /* shrink in grid / flex tracks (ADR 0014 §5, v0.34.0) */
-		container: td-empty-state / inline-size; /* v0.34.0 (plan QĐ 12): needs its width from the parent */
+		container: td-empty-state / inline-size; /* v0.34.0: needs its width from the parent */
 	}
 
 	.td-empty-state {
@@ -103,7 +103,7 @@
 		display: none;
 	}
 
-	/* v0.34.0 (plan QĐ 12): below 480px of width the actions stack, each full width (JS buttons and server <td-button>) */
+	/* v0.34.0: below 480px of width the actions stack, each full width (JS buttons and server <td-button>) */
 	@container td-empty-state (width < 480px) {
 		.td-empty-state__actions {
 			flex-direction: column;

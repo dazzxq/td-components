@@ -214,7 +214,7 @@ export function renderCarouselFixture() {
   return renderPhp('carousel-fixture.php');
 }
 
-// v0.56.0: td_datetime_picker / td_date (contract datetime-picker@1, plan v0.56.0 D1–D7).
+// v0.56.0: td_datetime_picker / td_date (contract datetime-picker@1, CHANGELOG v0.56.0 D1–D7).
 export const DATETIME_PICKER_FIXTURES = JSON.parse(readFileSync(join(SSR_DIR, 'datetime-picker.fixtures.json'), 'utf8'));
 export const DATETIME_PICKER_FIXTURE_FILE = join(SSR_DIR, 'fixtures', 'datetime-picker.html');
 

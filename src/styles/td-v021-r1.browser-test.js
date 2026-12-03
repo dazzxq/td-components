@@ -6,7 +6,7 @@ import '../form/td-dropdown.js';
 import '../form/td-datetime-picker.js';
 import { tdTooltip } from '../feedback/td-tooltip.js';
 
-// v0.21.0 (plan v0.21.0-pastel-toast-modal, part R1): P1 pastel semantic palette, P2 black primary + tooltip,
+// v0.21.0 (part R1): P1 pastel semantic palette, P2 black primary + tooltip,
 // P3 stronger shadows, P7 tooltip text-align, P8 lighter field focus. td.css only; site overrides are UNLAYERED
 // sheets (adoptedStyleSheets), exactly what a site stylesheet is.
 const link = document.createElement('link');
@@ -72,7 +72,7 @@ const PASTEL = {
   info: ['#dbeafe', '#bfdbfe', '#1e3a8a'],
 };
 
-// v0.36.0 (plan QĐ 18–19): the semantic buttons moved from pastel to SOLID (--td-solid-*); the pastel tokens stay
+// v0.36.0: the semantic buttons moved from pastel to SOLID (-td-solid-*); the pastel tokens stay
 // declared (deprecated) so a site can restore them — checked below.
 const SOLID = {
   success: ['#15803d', '#166534', '#ffffff', '#166534'],

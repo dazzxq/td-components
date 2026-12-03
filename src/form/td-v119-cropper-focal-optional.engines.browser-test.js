@@ -2,7 +2,7 @@ import { expect } from '@esm-bundle/chai';
 import { sendKeys } from '@web/test-runner-commands';
 import './td-cropper.js';
 
-// v0.119.0 (CHANGELOG v0.119.0 QĐ2) — <td-cropper focal-optional>: a dimmed centre marker
+// v0.119.0 — <td-cropper focal-optional>: a dimmed centre marker
 // while no point is set (focalPoint stays null), keyboard from unset, "Dùng giữa ảnh" clear, reset to the initial value,
 // (focal mode: see the v120 file), and the unchanged toggle without it. Pointer input is synthetic (PointerEvent on the
 // stage), so the file runs in the shared engines group. Every wait is a real signal (image-ready, frames).

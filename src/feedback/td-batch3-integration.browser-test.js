@@ -7,7 +7,7 @@ import { TdLightbox } from './td-lightbox.js';
 import { tdTooltip } from './td-tooltip.js';
 import '../form/td-dropdown.js';
 
-// v0.9.0 batch 3 — z-layer integration with the REAL components (plan "Layer ownership" tests). td.css only.
+// v0.9.0 batch 3 — z-layer integration with the REAL components (tests). td.css only.
 const link = document.createElement('link');
 link.rel = 'stylesheet';
 link.href = '/td.css';

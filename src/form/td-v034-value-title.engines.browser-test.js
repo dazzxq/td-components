@@ -1,4 +1,4 @@
-// v0.34.0 (CHANGELOG v0.34.0 QĐ 11) — td-dropdown, td-tree-select, td-datetime-picker in
+// v0.34.0 — td-dropdown, td-tree-select, td-datetime-picker in
 // Chromium, Firefox AND WebKit: when the displayed value is cut (…), the element showing it carries `title` = the full
 // NON-placeholder value; no title when it fits, when the placeholder shows or the value is empty. Re-checked on value
 // change and on resize (ResizeObserver on the value element). Real signals only (own ResizeObserver callback after the

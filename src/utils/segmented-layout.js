@@ -1,5 +1,5 @@
 /**
- * v0.53.1 (CHANGELOG v0.53.1 QĐ 1) — the layout levels of
+ * v0.53.1 — the layout levels of
  * `<td-choice-group variant="segmented">`: ONE decision for the whole rail (never a mix of inline and stacked segments).
  * Pure (no DOM): the component measures, this decides; the browser tests and the responsive gate use the same function.
  *

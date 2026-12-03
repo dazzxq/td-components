@@ -1,4 +1,4 @@
-// v0.116.0 (ADR 0045 QĐ1/QĐ4, plan v0.116.0 "Tests"): the built embed bundle. The global-define gates (1: importing the
+// v0.116.0 (ADR 0045 QĐ1/QĐ4, CHANGELOG v0.116.0 "Tests"): the built embed bundle. The global-define gates (1: importing the
 // bundle defines nothing globally; 3: a light-DOM import still auto-defines; 4: no direct customElements.define in the
 // embed graph — gate 2, a mount defines exactly the three names in the scoped registry only, is a browser case of
 // td-v116-embed.engines.browser-test.js), package isolation, freshness and the size budget.

@@ -1,4 +1,4 @@
-// v0.36.2 (ADR 0019, plan QĐ 11): pure gesture maths shared by sortable / lightbox / press states.
+// v0.36.2 (ADR 0019): pure gesture maths shared by sortable / lightbox / press states.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { DRAG_SLOP, dragSlop, axisLock, releaseVelocity, swipeOutcome, rubberBand, RUBBER_RESISTANCE } from './gesture.js';

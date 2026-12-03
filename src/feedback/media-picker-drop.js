@@ -1,8 +1,8 @@
 /**
- * @internal v0.93.0 — files dropped on an open td-media-picker, uploaded in place in its grid (plan
- * v0.93.0-media-picker-grid-drop, "Thiết kế"). Used only when the site registered no `uploadFields` (with fields the
+ * @internal v0.93.0 — files dropped on an open td-media-picker, uploaded in place in its grid).
+ * Used only when the site registered no `uploadFields` (with fields the
  * picker opens the upload dialog with the files held instead). Not exported from the public entry.
- * v0.95.0 (plan v0.95.0-media-picker-bulk): this module is the VIEW of a background upload store
+ * v0.95.0: this module is the VIEW of a background upload store
  * (media-picker-uploads.js, one per adapter object): the files, their queue and the slot pool live outside the picker
  * session — `destroy()` detaches the view (cards out of the DOM, uploads go on), a later picker with the same adapter
  * and `context` rebuilds the cards on `attach()`. + the failure strip (≥ 2 failed cards: "Thử lại tất cả" / "Gỡ tất cả
@@ -91,14 +91,14 @@ const KIND_ICON = { image: 'image', video: 'video', file: 'file' };
 
 let seq = 0;
 
-/** v0.95.0: the toast of a batch that ended while no picker showed it — the page's theme (no themeRoot), plan D */
+/** v0.95.0: the toast of a batch that ended while no picker showed it — the page's theme (no themeRoot),  */
 function closedToast(type, text) {
   if (!text) return;
   try { (type === 'warning' ? TdToast.warning : TdToast.success).call(TdToast, text, { duration: 4000 }); } catch { /* ignore */ }
 }
 
 /**
- * v0.95.0: the adapter call of ONE dropped file, its context captured at drop time (plan A). Built outside
+ * v0.95.0: the adapter call of ONE dropped file, its context captured at drop time . Built outside
  * createGridDrop so the hook (kept by the store while the file uploads in the background) never holds the picker
  * session through a shared closure scope.
  */
@@ -116,7 +116,7 @@ function recordHook({ adapter, context, coll, metaKeys, t }, { onError, isClosed
 }
 
 /**
- * Decode `file` for the square preview (plan v0.93.1-preview-cover): the size comes from the file head
+ * Decode `file` for the square preview (CHANGELOG v0.93.1): the size comes from the file head
  * (`readImageSize`, EXIF orientation applied), then ONE decode with one common scale — both resize dimensions ≤
  * PREVIEW_SIZE (Codex security v0.93.0 SEC-04: no probe, no full-size fallback), aspect kept. Unknown size / a PNG or
  * WebP orientation we cannot be sure of → null (the kind icon stays, no decode). An engine without the resize options
@@ -362,7 +362,7 @@ export function createGridDrop(o) {
   }
 
   /**
-   * plan "Thứ tự khi xong": the card is done (data-id = asset) BEFORE the picker's _onUploaded runs. v0.95.0: a file
+   * : the card is done (data-id = asset) BEFORE the picker's _onUploaded runs. v0.95.0: a file
    * dropped in an earlier open finishes quietly (no selection, no asset-change — owner Q12).
    */
   function finishCard(card, asset, dedup) {
@@ -466,7 +466,7 @@ export function createGridDrop(o) {
     return fresh;
   }
 
-  // --- failure strip (plan E) ---
+  // --- failure strip  ---
 
   const failedCards = () => cards.filter((c) => c.state !== 'done' && c.rec && c.rec.item.status === 'error');
 
@@ -626,7 +626,7 @@ export function createGridDrop(o) {
       cfg: {
         accept: up.accept || null,
         maxSize: parseFileSize(up.maxSize),
-        // plan: like the dialog's dropzone — `multiple: false` keeps one file of this open; a new drop replaces the
+        // v0.93.0: like the dialog's dropzone — `multiple: false` keeps one file of this open; a new drop replaces the
         // earlier (running / failed) one, the extra files of a drop are rejected ('count')
         single: up.multiple === false,
         policy: up.imageResize || null,
@@ -656,7 +656,7 @@ export function createGridDrop(o) {
       }
       if (onPage.has(card.assetId)) dropCard(card, { sync: false });
       else if (card.reused) {
-        // plan F: a reused asset not on this page stays pinned through upload / opening reloads; a user navigation
+        // : a reused asset not on this page stays pinned through upload / opening reloads; a user navigation
         // (query, filter, album, page) removes it silently (the asset stays selected)
         if (!keepPinned) dropCard(card, { sync: false });
       } else if (renderSeq > card.doneSeq) {

@@ -10,7 +10,7 @@
  * --_td-check-size on the mark (e.g. the media grid tick size token).
  * Mixed (indeterminate) = a bar drawn by ::after (no extra node; CSP-safe).
  * v0.47.0 (ADR 0017 amendment): `.td-check--drawn` = the same mark with the ✓ drawn by ::before (a rotated L of the
- * Lucide check geometry) instead of an SVG — td-check-matrix prints up to 10 000 marks (plan QĐ 19, M0).
+ * Lucide check geometry) instead of an SVG — td-check-matrix prints up to 10 000 marks (CHANGELOG v0.47.0).
  */
 @layer td.component {
 	.td-check {

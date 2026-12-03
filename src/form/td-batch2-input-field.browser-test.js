@@ -16,7 +16,7 @@ function tokenColor(name) {
   return c;
 }
 
-// v0.8.0 batch 2 — td-input-field token-native (CHANGELOG v0.8.0 step 2). td.css only.
+// v0.8.0 batch 2 — td-input-field token-native (CHANGELOG v0.8.0). td.css only.
 const link = document.createElement('link');
 link.rel = 'stylesheet';
 link.href = '/td.css';
@@ -140,7 +140,7 @@ describe('batch 2 — td-input-field required + describedby', () => {
     expect(ids(input, 'aria-describedby')).to.deep.equal(['d1-note', 'd1-counter']);
     input.setAttribute('aria-describedby', `extra-hint ${input.getAttribute('aria-describedby')}`);
     el.setError('Sai');
-    // v0.54.0 (plan v0.54.0-hint QĐ 3): the note leaves the description while the error shows
+    // v0.54.0: the note leaves the description while the error shows
     expect(ids(input, 'aria-describedby')).to.have.members(['extra-hint', 'd1-counter', 'd1-error']);
     expect(input.getAttribute('aria-errormessage')).to.equal('d1-error');
     el.setHelper('');

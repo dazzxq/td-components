@@ -46,7 +46,7 @@ const INERT_CHILD = 'template, script, [hidden], .td-sr-only';
  * context menu there). Keyboard on the opener only: Space flips (Shift+Space = range), Enter = `activate` (always, the
  * selection is not changed). Escape clears unless an overlay layer is open (layers.js) or an IME is composing.
  *
- * v0.95.0 selection group (plan v0.95.0-selection-bar §4, src/utils/media-selection-group.js): grids with the same
+ * v0.95.0 selection group (CHANGELOG v0.95.0, src/utils/media-selection-group.js): grids with the same
  * `selection-group` (same root node) — or listed in a `<td-selection-bar for="a b">` — share ONE Shift anchor (a range
  * crosses grids in DOM order, each grid stops at its own `max`), "selecting" = the group total > 0 (a plain opener
  * click in a grid without a selection flips while another member selects; `[data-selecting]` on every member), one
@@ -533,7 +533,7 @@ export class TdMediaGrid extends TdBaseElement {
   }
 
   /**
-   * v0.95.0 (plan §6): `item-remove` for the valid items of the last sync that are no longer inside the grid. Ids are the
+   * v0.95.0: `item-remove` for the valid items of the last sync that are no longer inside the grid. Ids are the
    * ids they had then; containers = targets (still in the grid) of the first record that removed each item (the item
    * itself or an ancestor of it), deduplicated, DOM order. An item moved inside the grid in the same task is still
    * contained → no event.
@@ -668,7 +668,7 @@ export class TdMediaGrid extends TdBaseElement {
     // change the selection from the opener. Default mode: selecting (or Shift) → the opener flips.
     const flip = this._tickMode()
       ? (e.shiftKey || e.ctrlKey || e.metaKey)
-      // v0.36.0 (plan QĐ 7b): Ctrl/Cmd+click on a <button> opener starts / extends the selection; on an <a href>
+      // v0.36.0: Ctrl/Cmd+click on a <button> opener starts / extends the selection; on an <a href>
       // opener it stays the browser's "open in a new tab"
       : (this._isSelecting() || e.shiftKey || ((e.ctrlKey || e.metaKey) && !open.matches('a[href]')));
     if (!disabled && flip) {

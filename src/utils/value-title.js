@@ -1,5 +1,5 @@
 /**
- * Clipped-value title (v0.34.0, plan QĐ 11) — INTERNAL helper shared by td-dropdown, td-tree-select and
+ * Clipped-value title (v0.34.0) — INTERNAL helper shared by td-dropdown, td-tree-select and
  * td-datetime-picker (not a package export). The element that shows the selected value gets `title` = the full value
  * while its text is cut (…); the title is removed when the text fits, the placeholder is shown or the value is empty.
  *

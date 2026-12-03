@@ -4,7 +4,7 @@ import { TdModal } from './td-modal.js';
 import { LAYERS } from '../utils/layers.js';
 import { isScrollLocked } from '../utils/scroll-lock.js';
 
-// v0.27.0 (plan v0.27.0-dsuite-p0a §A) — the dialog-layer controller extracted from TdModal. Two explicit close phases:
+// v0.27.0 (CHANGELOG v0.27.0 §A) — the dialog-layer controller extracted from TdModal. Two explicit close phases:
 // `onClosing(reason)` runs BEFORE the exit transition (TdModal's onClose timing, unchanged); the Promise returned by
 // `close()` resolves AFTER the transition, once the root is removed (td-drawer gives its nodes back + emits `close` then).
 const link = document.createElement('link');

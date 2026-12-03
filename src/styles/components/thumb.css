@@ -1,12 +1,12 @@
 /*
  * Thumbnail loader cells (src/utils/thumb-loader.js) — shared by td-media-picker (v0.111.0), td-media-field and
- * td-media-gallery (v0.112.0, plan v0.112.0-media-field-gallery-thumb-loader QĐ6). Moved out of media-picker.css so a
+ * td-media-gallery (v0.112.0). Moved out of media-picker.css so a
  * page with only a field / gallery gets the same waiting shimmer + failed frame. The cell must be positioned
  * (`position: relative`) by its component.
  */
 @layer td.component {
 	/*
-	 * v0.111.0 (plan v0.111.0-media-picker-thumb-loader, QĐ3): thumbnails through the loader (src/utils/thumb-loader.js).
+	 * v0.111.0: thumbnails through the loader (src/utils/thumb-loader.js).
 	 * Only under the loader's root class + a marked cell, so `thumbLoader: false` keeps the pre-0.111 look. The image stays
 	 * in the layout (opacity, never display:none: the browser still decodes it) and fades in once loaded; until then the
 	 * cell shimmers (the kit skeleton's band); a failed cell shows a faint picture frame, never a broken-image icon.

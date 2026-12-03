@@ -2,7 +2,7 @@ import { expect } from '@esm-bundle/chai';
 import { TdHint } from './td-hint.js';
 import './td-input-field.js';
 
-// v0.54.0 (CHANGELOG v0.54.0 QĐ 5–7, Codex plan-review r1 #2 / #6, r2 #10) — standalone
+// v0.54.0 (CHANGELOG v0.54.0 / #6, r2 #10) — standalone
 // <td-hint for="id"> in Chromium, Firefox AND WebKit: links itself into the target's aria-describedby (native control →
 // the attribute; kit control → the host contract), follows the target (appears later, renamed, removed, replaced) and its
 // own id / for, one MutationObserver per root alive while any connected <td-hint for> is there, `hidden` of the site

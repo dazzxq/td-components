@@ -2,7 +2,7 @@ import { expect } from '@esm-bundle/chai';
 import { sendKeys } from '@web/test-runner-commands';
 import './td-media-grid.js';
 
-// v0.33.0 — td-media-grid select-mode="tick" + --td-media-grid-tick-inline (plan v0.33.0 decisions 15 / 39).
+// v0.33.0 — td-media-grid select-mode="tick" + --td-media-grid-tick-inline (CHANGELOG v0.33.0).
 // Chromium + Firefox + WebKit. Waits on real signals (rAF-polled conditions), never fixed sleeps.
 const link = document.createElement('link');
 link.rel = 'stylesheet';

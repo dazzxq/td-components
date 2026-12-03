@@ -3,7 +3,7 @@ import { sendKeys } from '@web/test-runner-commands';
 import { TdTable } from './td-table.js';
 import { TdButton } from '../form/td-button.js';
 
-// v0.34.0 (CHANGELOG v0.34.0 M3, decisions 14–20) — td-table card mode + layout fixes.
+// v0.34.0 — td-table card mode + layout fixes.
 // Card mode is pure CSS on the same DOM, driven by a container query on the host (`container: td-table`), so every
 // check sizes a WRAPPER and waits for real signals (rAF / ResizeObserver / events), never fixed sleeps.
 // Chromium, Firefox AND WebKit. DOM nodes are compared as booleans (`a === b`).

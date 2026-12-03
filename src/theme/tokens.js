@@ -1,5 +1,5 @@
 /**
- * The theme contract (v0.41.0, plan QĐ17) — the SEMANTIC colour / elevation tokens a theme sets (kit light, kit dark,
+ * The theme contract (v0.41.0) — the SEMANTIC colour / elevation tokens a theme sets (kit light, kit dark,
  * a palette fixture, R2: a generated file). Component tokens only read these (or other component tokens), never a
  * literal that assumes a white page, so a site that sets this set gets the whole kit.
  *

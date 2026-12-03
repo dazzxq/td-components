@@ -1,4 +1,4 @@
-// v0.26.0 part 2 (ADR 0012, plan v0.26.0-ssr-dropdown-empty) — PHP side of the SSR contracts `dropdown@1` and
+// v0.26.0 part 2 (ADR 0012, CHANGELOG v0.26.0) — PHP side of the SSR contracts `dropdown@1` and
 // `empty-state@1`:
 //   - td_dropdown ELEMENT mode (opt-in per call `element` + global Td::configure(..., ['ssr_elements' => true])) = the
 //     native markup + the marker on the host + `td-dropdown__native` on the <select>; owned names reserved in `attrs`;

@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * v0.88.0 (plan v0.88.0-rich-text, lane A): bundle the pinned ProseMirror packages (+ their transitive deps) into ONE
+ * v0.88.0 (lane A): bundle the pinned ProseMirror packages (+ their transitive deps) into ONE
  * ESM file the kit ships as source: src/vendor/td-rich-text-engine.js. td-rich-text imports it by relative path, so Vite
  * and the PHP import map need no extra entry. Not minified (readable diffs; dist/ minifies it like every module).
  *   node scripts/build-rich-text-engine.mjs          → write

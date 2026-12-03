@@ -111,7 +111,7 @@
 	}
 }
 
-/* v0.54.0 (CHANGELOG v0.54.0 QĐ 8, Codex r2 #11–12) — APPEND-ONLY block (v0.53.2 owns the host /
+/* v0.54.0 (Codex r2 #11–12) — APPEND-ONLY block (v0.53.2 owns the host /
    .td-checkbox rules above; a checkbox without a hint / error is unchanged). */
 @layer td.component {
 	td-checkbox:has(> :is(.td-field__note:not([hidden]), td-hint:not([hidden]):not([data-td-suppressed]), .td-field-error)) {
@@ -133,7 +133,7 @@
 	}
 }
 
-/* v0.59.1 (CHANGELOG v0.59.1) — APPEND-ONLY block: `label-position="start"` puts the
+/* v0.59.1 — APPEND-ONLY block: `label-position="start"` puts the
    label before the box. CSS only (`order` on the label span: same DOM, name, focus order, SSR skeleton; follows the
    writing direction). Element mode = the host attribute (printed by php td_checkbox → applies before the upgrade);
    native mode = the modifier class `.td-checkbox--label-start`. A checkbox without it matches nothing here. */

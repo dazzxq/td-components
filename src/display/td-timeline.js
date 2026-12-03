@@ -61,7 +61,7 @@ function spinner() {
 }
 
 /**
- * Event timeline — v0.45.0 (plan v0.45.0-steps-timeline QĐ G1–G4, T1–T11, C1–C3). Token-native: td.css
+ * Event timeline — v0.45.0. Token-native: td.css
  * (`components/timeline.css`). Light DOM, built with DOM APIs (every field is TEXT; rich details only as a Node from
  * the `renderDetails` hook). Times must be INSTANTS (Date, epoch, ISO with Z / offset); zone-less strings go to the last
  * group "Không rõ thời gian" (+ one warning) — never guessed. Days are computed in `time-zone` (IANA).
@@ -762,7 +762,7 @@ export class TdTimeline extends TdBaseElement {
     }
   }
 
-  // --- SSR (ADR 0012, contract timeline@1, plan QĐ G3 / T4 / T9) ---
+  // --- SSR (ADR 0012, contract timeline@1) ---
 
   /**
    * Marker `timeline@1` + the markup EXACTLY as `td_timeline()` prints it → adopted in place (day labels recomputed).

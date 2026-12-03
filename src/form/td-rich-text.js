@@ -18,7 +18,7 @@ const TOOLS = {
 const LABEL_KEY = { bold: 'bold', italic: 'italic', underline: 'underline', strike: 'strike', link: 'link' };
 
 /**
- * `<td-rich-text>` — v0.88.0 (CHANGELOG v0.88.0, lane C). A small rich text field (preset
+ * `<td-rich-text>` — v0.88.0 (lane C). A small rich text field (preset
  * `comment`: bold, italic, underline, strike, link) on a vendored ProseMirror engine. Form-associated: submits ONE
  * canonical HTML string (`<p>`, `<br>` and the enabled marks only; links keep a safe `href` and get a forced `rel` /
  * `target`). The server must sanitize again (php/td-rich-text-policy.php) — the client is never trusted.
@@ -33,11 +33,11 @@ const LABEL_KEY = { bold: 'bold', italic: 'italic', underline: 'underline', stri
  *     [helper note] [error note]
  *   </div>
  *
- * Link dialog (v0.91.0, plan v0.91.0-link-modal-gutter § C): a `TdModal` (imported on first use, so the `/rich-text` subpath
+ * Link dialog (v0.91.0 § C): a `TdModal` (imported on first use, so the `/rich-text` subpath
  * stays light) holding `div.td-rich-text-link` = URL + display text fields and two native `.td-checkbox` ticks (new tab,
  * noreferrer); actions Gỡ liên kết (editing only) / Huỷ / Áp dụng. Moving focus into it is not a blur of the field.
  *
- * Lifecycle (plan "Vòng đời"): the shell and the editor node are built ONCE; every later render only syncs in place
+ * Lifecycle: the shell and the editor node are built ONCE; every later render only syncs in place
  * (label, aria, editable, toolbar). A change of preset / features / allow-http rebuilds the schema and the
  * state from the current HTML (history cleared, toolbar rebuilt). Disconnect destroys the view and keeps the state;
  * reconnect mounts a new view on the same node.
@@ -808,7 +808,7 @@ export class TdRichText extends TdFormElement {
   }
 
   /**
-   * @private Áp dụng (plan C 15), ONE transaction. Text unchanged → only the new link mark on the range; text changed or
+   * @private Áp dụng (15), ONE transaction. Text unchanged → only the new link mark on the range; text changed or
    * an insertion → the range replaced by the text (the non-link marks at its start + the link), caret after it; empty
    * text → the URL. @returns {boolean} false = invalid URL, the dialog stays open
    */

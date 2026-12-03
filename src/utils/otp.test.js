@@ -1,4 +1,4 @@
-// v0.36.0 (plan v0.36.0-polish QĐ 42–47) — OTP rules (pure). The same tables run against php/td.php in
+// v0.36.0 — OTP rules (pure). The same tables run against php/td.php in
 // test/php/td-ssr-otp.test.js (parity).
 import { test } from 'node:test';
 import assert from 'node:assert/strict';

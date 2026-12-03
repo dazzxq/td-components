@@ -1,5 +1,5 @@
 /**
- * Pure model of `<td-carousel>` — v0.50.0 (plan v0.50.0-rating-carousel C5 / C21). Internal module (no package subpath).
+ * Pure model of `<td-carousel>` — v0.50.0 (CHANGELOG v0.50.0 C5 / C21). Internal module (no package subpath).
  * Every number is in LOGICAL scroll coordinates (`pos`, C5a — src/utils/carousel-scroll.js converts): the distance from
  * the inline-start edge of the content to the inline-start edge of the viewport, 0 … maxPos. A slide is `{ start, end }`
  * in the same coordinates (its inline-start / inline-end edge measured from the content start).

@@ -3,7 +3,7 @@ import { sendKeys } from '@web/test-runner-commands';
 // NO static import of the component: <td-chip-input> is defined LATE (dynamic import below), after the no-JS checks,
 // the focused-select scenario and the pre-define property assignment.
 
-// v0.28.0 (CHANGELOG v0.28.0) — <td-chip-input> multi-select: selection-only (M1),
+// v0.28.0 — <td-chip-input> multi-select: selection-only (M1),
 // select-all-shown (M2), <select multiple> adoption + groups (M3), form submission (M4), PHP td_multiselect element mode
 // (M5, contract chip-input@1). Runs in Chromium, Firefox AND WebKit (web-test-runner group `engines`). The PHP markup is
 // EXACTLY what php/td.php prints for test/ssr/multiselect.fixtures.json: test/ssr/fixtures/multiselect.html, generated

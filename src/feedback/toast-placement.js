@@ -1,5 +1,5 @@
 /**
- * Pure helpers of TdToast placement (v0.36.0, plan v0.36.0-polish QĐ 28–37, ADR 0016). No DOM: td-toast.js reads the
+ * Pure helpers of TdToast placement (v0.36.0, ADR 0016). No DOM: td-toast.js reads the
  * computed legacy anchor tokens and the active toasts, these functions only decide.
  */
 

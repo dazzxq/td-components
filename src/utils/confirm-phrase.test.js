@@ -2,7 +2,7 @@ import { describe, it } from 'node:test';
 import assert from 'node:assert/strict';
 import { normalizePhrase, phraseMatches, preparePhrase, PHRASE_MAX } from './confirm-phrase.js';
 
-// v0.44.0 (plan v0.44.0-confirm-dirty QĐ 1 / 4): the type-to-confirm phrase rules — pure, node-tested.
+// v0.44.0: the type-to-confirm phrase rules — pure, node-tested.
 describe('confirm-phrase (v0.44.0 QĐ 4)', () => {
   it('NFD and NFC spellings of the same word match', () => {
     const nfd = 'XÓA'; // O + combining acute (macOS / some IMEs)

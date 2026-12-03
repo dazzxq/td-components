@@ -1,5 +1,5 @@
 /*
- * td-rich-text (src/form/td-rich-text.js) — v0.88.0, plan v0.88.0-rich-text lane C. Minimal surfaces (ADR 0011): the
+ * td-rich-text (src/form/td-rich-text.js) — v0.88.0 lane C. Minimal surfaces (ADR 0011): the
  * editor is a field (same fill, border, radius, focus ring as td-input-field); the toolbar above it is a row of ghost
  * action buttons (no surface of its own). The link dialog (v0.91.0) is a td-modal whose body is `.td-rich-text-link`:
  * kit field markup (.td-field, .td-field__control — touch font size from field.css) and native .td-checkbox ticks.

@@ -1,4 +1,4 @@
-/* v0.42.0 R2-1 (plan N1): characterization of the four legacy black/white pickers BEFORE they are folded into
+/* v0.42.0 R2-1: characterization of the four legacy black/white pickers BEFORE they are folded into
  * src/theme/color.js. Expected values were recorded from the v0.41.0 implementations (this file is committed before the
  * refactor); the refactor must not change a single result — tie directions included (tooltip → white, pagination →
  * black, button → black, dom-utils → white). */

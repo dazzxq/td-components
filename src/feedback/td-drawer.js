@@ -1,6 +1,6 @@
 /**
- * <td-drawer> + TdDrawer.open() — a panel sliding in from the inline start / end edge (v0.27.0, plan
- * v0.27.0-dsuite-p0a §C). Token-native: needs td.css (src/styles/components/drawer.css); light DOM, CSP-strict (CSSOM
+ * <td-drawer> + TdDrawer.open() — a panel sliding in from the inline start / end edge (v0.27.0).
+ * Token-native: needs td.css (src/styles/components/drawer.css); light DOM, CSP-strict (CSSOM
  * only), no dependency.
  *
  * Mounting: while open, the drawer has ONE overlay root that is a direct child of <body> (like TdModal / TdLightbox), so
@@ -34,7 +34,7 @@
  * - `open` (event) fires once the entrance transition is over (the open state and the initial focus — first field of
  *   the body → first other focusable → the × → the panel — are set when it starts); a close before that → no `open`.
  * - `dismissible` (default true): Escape and a backdrop click close; `dismissible="false"` → only the × / close().
- * - v0.44.0 `beforeClose` property (async guard, plan v0.44.0-confirm-dirty QĐ 16): the USER paths (Escape, backdrop,
+ * - v0.44.0 `beforeClose` property (async guard, CHANGELOG v0.44.0): the USER paths (Escape, backdrop,
  *   ×) and `requestClose()` run it BEFORE `before-close`; `false` (sync / resolved), a throw or a rejection keep the
  *   drawer open; while pending, further attempts share its Promise. `close()` / `open = false` / removing `open` skip
  *   it (the event still fires).

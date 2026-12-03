@@ -1,4 +1,4 @@
-// v0.57.0 (CHANGELOG v0.57.0 QĐ 2–4, 9–11, 13, 17–18) — the pure tree model behind
+// v0.57.0 — the pure tree model behind
 // `td-table tree`: nested (`children`) and flat (`parent-key`) data, keys, duplicates, depth, visible list + ARIA
 // numbers, sibling sort (the shared `compareRows`), lazy children (latest-request-wins), `move` (moveRow), getTree,
 // and the app's data is never written.

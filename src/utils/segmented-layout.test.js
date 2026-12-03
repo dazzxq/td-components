@@ -1,4 +1,4 @@
-// v0.53.1 (CHANGELOG v0.53.1 QĐ 1) — the ONE formula of the segmented layout levels,
+// v0.53.1 — the ONE formula of the segmented layout levels,
 // shared by <td-choice-group variant="segmented">, its browser tests and the responsive gate.
 import { describe, it } from 'node:test';
 import assert from 'node:assert/strict';

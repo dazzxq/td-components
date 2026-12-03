@@ -1,4 +1,4 @@
-// v0.92.0 (plan v0.92.0-tabs-fit-layout, phần 2) — the host <td-*> prints `name` too, not only the native control inside,
+// v0.92.0 (phần 2) — the host <td-*> prints `name` too, not only the native control inside,
 // so a detached / cloned form (template content before a modal attaches) finds `td-dropdown[name="x"]` before upgrade.
 // The JS copies the same value onto the host at upgrade (nothing changes after it); attrs can neither override nor duplicate it.
 import { test, describe } from 'node:test';

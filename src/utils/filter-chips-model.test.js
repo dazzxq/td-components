@@ -1,4 +1,4 @@
-// v0.39.0 (plan v0.39.0-filters-range QĐ 11–16) — pure model of <td-filter-chips>: normalisation + the chip link policy.
+// v0.39.0 — pure model of <td-filter-chips>: normalisation + the chip link policy.
 import { test, describe } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';

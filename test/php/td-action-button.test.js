@@ -1,4 +1,4 @@
-// v0.36.0 (plan QĐ 11 + 14) — td_action_button() ↔ <td-action-button>: one preset inventory (the 23 dcms2 keys) in JS
+// v0.36.0  — td_action_button() ↔ <td-action-button>: one preset inventory (the 23 dcms2 keys) in JS
 // (TdActionButton.presets) and PHP (Td::ACTION_PRESETS); element-mode markup == render() of the JS component for every
 // preset × 3 tones × 3 sizes × button / link / disabled (structure: the state attributes are compared with what
 // TdButton._syncState() sets); XSS of the label; unknown action → '' + one E_USER_WARNING; the generated SSR fixture
@@ -81,7 +81,7 @@ describe('td-action-button presets (QĐ 11) — one inventory', () => {
     const names = Object.keys(TdActionButton.presets);
     assert.equal(names.length, 26);
     assert.deepEqual(names, [...ACTION_BUTTON_FIXTURES.dcmsKeys.map(canonAction), ...ACTION_BUTTON_FIXTURES.kitKeys]);
-    // v0.56.0 (plan A2): archive / restore / discontinue — reversible status changes, never `danger`
+    // v0.56.0: archive / restore / discontinue — reversible status changes, never `danger`
     assert.deepEqual(TdActionButton.presets.archive, { icon: 'archive', label: 'Lưu trữ', tone: 'warning' });
     assert.deepEqual(TdActionButton.presets.restore, { icon: 'restore', label: 'Khôi phục', tone: 'standard' });
     assert.deepEqual(TdActionButton.presets.discontinue, { icon: 'ban', label: 'Ngừng kinh doanh', tone: 'warning' });

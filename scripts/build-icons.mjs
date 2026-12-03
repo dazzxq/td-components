@@ -64,7 +64,7 @@ export function buildIconOutputs(json, search) {
     + `/** Alternative name → core icon name (icons.json "aliases"). */\n`
     + `export const aliases = ${JSON.stringify(aliases, null, 2)};\n`;
 
-  // v0.94.0 (plan §5.2–5.3): search metadata — keys == the icon names, each entry through the shared validator.
+  // v0.94.0: search metadata — keys == the icon names, each entry through the shared validator.
   if (!search || typeof search !== 'object' || search.$schema !== SEARCH_SCHEMA) {
     throw new Error(`icons-search.json: "$schema" must be "${SEARCH_SCHEMA}"`);
   }

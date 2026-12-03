@@ -4,7 +4,7 @@ import { TdDatetimePicker } from './td-datetime-picker.js';
 import { TdModal } from '../feedback/td-modal.js';
 
 // Batch 4 — td-datetime-picker token-native (CHANGELOG v0.10.0 item 1: D1–D10). td.css only.
-// v0.60.0 (plan v0.60.0-calendar-picker M1b classification): the model / form / validity / lifecycle cases are KEPT; the
+// v0.60.0 (CHANGELOG v0.60.0 classification): the model / form / validity / lifecycle cases are KEPT; the
 // dialog is the calendar now, so the cases that drove the three typed number fields were removed — each is covered by
 //   typed day / month / year fields, clamp on change, per-field errors  →  td-v060-calendar (bounds D6, keyboard D3, the
 //   D2 transition table) + td-v060-bounds (the year domain 1–9999);

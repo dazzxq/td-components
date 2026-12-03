@@ -1,4 +1,4 @@
-// v0.41.0 (plan M0): the shared colour parser of the token / contrast / page gates.
+// v0.41.0: the shared colour parser of the token / contrast / page gates.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { parseColor, rgbaArray, over, contrast, normalizeColor, normalizeColorsIn } from './color-parse.js';

@@ -1,6 +1,6 @@
 /*
  * td-toast (src/feedback/td-toast.js). v0.21.0 dcms style: a compact pill (12px radius, 12×16 padding, 14px text) + a
- * `-border` hairline + one soft shadow (--td-glass-shadow). v0.36.0 (plan QĐ 20): SOLID fill per type — the shared
+ * `-border` hairline + one soft shadow (-td-glass-shadow). v0.36.0: SOLID fill per type — the shared
  * --td-solid-{success,danger,warning,info}-{bg,fg,border} tokens (white ink; warning dark ink), literal fallbacks;
  * the border is the darker `hover` shade. No visible icon and no visible close button: the type is announced through a
  * screen-reader-only prefix (.td-toast__type.td-sr-only, TdToast.labels.types) and the close button stays in the DOM,
@@ -234,7 +234,7 @@
 		box-shadow: var(--td-focus-ring);
 	}
 
-	/* v0.34.0 (ADR 0014 §5, plan QĐ 13): notch / home indicator / landscape side insets, at EVERY width.
+	/* v0.34.0 (ADR 0014 §5): notch / home indicator / landscape side insets, at EVERY width.
 	   - top / bottom: the token, never closer than inset + 8px to the edge. A site `auto` makes max(auto, …) invalid at
 	     computed-value time → the property falls back to its initial value `auto` (the side stays unanchored).
 	   - inline: the anchored side adds its inset (a site `auto` → calc(auto + …) invalid → auto, same mechanism). A

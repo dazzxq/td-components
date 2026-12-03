@@ -1,5 +1,5 @@
 /**
- * v0.111.0 (plan v0.111.0-media-picker-thumb-loader, C1/C5/C6/C10–C13) — the per-surface thumbnail loader. Ported
+ * v0.111.0 (C1/C5/C6/C10–C13) — the per-surface thumbnail loader. Ported
  * from the dwp photos loader (tokens, `finish` as the only slot release, cell states, visibility / bfcache handling),
  * paced by the page-wide broker of `thumb-budget.js` (one per `budgetKey`, shared by every loader of the page).
  *

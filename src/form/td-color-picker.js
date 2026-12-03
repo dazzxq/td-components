@@ -45,7 +45,7 @@ function setVar(el, name, value) {
 let panelSeq = 0;
 
 /**
- * <td-color-picker> — a form-associated colour field (v0.48.0, plan v0.48.0-color-picker). Token-native: needs td.css
+ * <td-color-picker> — a form-associated colour field (v0.48.0). Token-native: needs td.css
  * (src/styles/components/color-picker.css). The value is ONE shape: `#rrggbb` lowercase, or `''`.
  *
  * - Three ways in, each enough on its own: the text input (always visible: type / paste `#ABC`, `1d4ed8`, `rgb()`,

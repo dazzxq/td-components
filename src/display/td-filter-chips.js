@@ -46,7 +46,7 @@ function leafText(n) {
 }
 
 /**
- * Active filter chips — v0.39.0 (plan v0.39.0-filters-range QĐ 11–16). Token-native: td.css
+ * Active filter chips — v0.39.0. Token-native: td.css
  * (`components/filter-chips.css`). Light DOM, built with DOM APIs (every chip string is TEXT — no innerHTML).
  *
  * Markup (= PHP `td_filter_chips()`, SSR contract `filter-chips@1`, hydrated IN PLACE):
@@ -354,7 +354,7 @@ export class TdFilterChips extends TdBaseElement {
     queueMicrotask(() => { s.textContent = text; });
   }
 
-  // --- SSR (ADR 0012, contract filter-chips@1, plan QĐ 16) ---
+  // --- SSR (ADR 0012, contract filter-chips@1) ---
 
   /**
    * Marker `filter-chips@1` + the markup EXACTLY as `td_filter_chips()` prints it → adopt in place (items read back

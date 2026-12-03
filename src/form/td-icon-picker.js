@@ -1,5 +1,5 @@
 /**
- * <td-icon-picker> (v0.94.0, CHANGELOG v0.94.0 §8) — pick ONE registered icon (core or
+ * <td-icon-picker> (v0.94.0) — pick ONE registered icon (core or
  * site) for a form field. Trigger = a field-like button (icon + canonical name); popup = a body-portaled small dialog:
  * search box, "Gợi ý" grid (optional), the A–Z grid of every icon (or the `icons` set), caption + status footer.
  *

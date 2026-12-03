@@ -1,4 +1,4 @@
-// v0.114.0 (CHANGELOG v0.114.0 QĐ1 / QĐ4 / QĐ5): option + item normalizers.
+// v0.114.0 (CHANGELOG v0.114.0 / QĐ4 / QĐ5): option + item normalizers.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { normalizeFit, normalizeSheet, normalizeItem } from './td-lightbox.js';

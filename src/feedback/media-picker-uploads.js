@@ -1,5 +1,5 @@
 /**
- * @internal v0.95.0 — the background upload store of td-media-picker's grid drop (plan v0.95.0-media-picker-bulk, A–H).
+ * @internal v0.95.0 — the background upload store of td-media-picker's grid drop (CHANGELOG v0.95.0, A–H).
  * DOM-free (node-testable); not exported from the public entry.
  *
  * Files dropped into an open picker's grid live HERE, not in the picker session: closing the picker (×, Đóng, Esc,
@@ -59,7 +59,7 @@ const kindOf = (f) => {
   return 'file';
 };
 
-/** the estimated bytes a policy file holds before its optimisation (> 0 for any non-empty file, Codex plan r1 #2) */
+/** the estimated bytes a policy file holds before its optimisation (> 0 for any non-empty file) */
 function estimate(file, policy, maxSize) {
   const size = Number(file && file.size) || 0;
   const caps = [policy && policy.maxBytes, maxSize].filter((v) => typeof v === 'number' && v > 0);
@@ -154,7 +154,7 @@ function createStore(adapter) {
     get policy() { return cfg.policy; },
     get labels() { return cfg.labels || {}; },
     get optimize() { return env.optimize || undefined; },
-    single: false, // never on the shared queue (Codex plan r1 #1): single mode is done here, per session
+    single: false, // never on the shared queue: single mode is done here, per session
     upload: (file, c) => {
       // the item whose upload try owns this signal (unique per try)
       const item = queue.items.find((i) => i.controller && i.controller.signal === c.signal);
@@ -192,7 +192,7 @@ function createStore(adapter) {
     rec.assetId = asset ? asset.id : null;
     tally.set(rec.item, rec.name, asset, dedup);
     unlink(rec);
-    queue.release(rec.item); // its bytes go now (plan G); the batch still counts it
+    queue.release(rec.item); // its bytes go now; the batch still counts it
     if (shows(rec)) call(view.onDone, rec, asset, dedup);
     else if (rec.reused && asset) markReused(asset, rec.context);
     prune();
@@ -307,7 +307,7 @@ function createStore(adapter) {
       const single = !!cfg.single;
       const policy = cfg.policy || null;
       const maxSize = typeof cfg.maxSize === 'number' && cfg.maxSize > 0 ? cfg.maxSize : null;
-      // single (`multiple: false`): the unfinished files of THIS session are replaced, nobody else's (Codex plan r1 #1)
+      // single (`multiple: false`): the unfinished files of THIS session are replaced, nobody else's
       const mine = single ? records.filter((r) => r.session === v.session) : [];
       const mineCost = mine.reduce((n, r) => n + costOf(r.item), 0);
       const others = queue.items.length - mine.length;

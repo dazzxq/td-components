@@ -1,4 +1,4 @@
-// v0.30.0 (ADR 0012, plan v0.30.0-number-repeater M3) — PHP side of the SSR contract `number-input@1`:
+// v0.30.0 (ADR 0012) — PHP side of the SSR contract `number-input@1`:
 //   - td_number_input(): NATIVE by default (type=number: min implicit 0, step = 10^-decimals, the canonical value —
 //     works and submits clean numbers without JS), ELEMENT mode opt-in per call `element` + Td::configure ssr_elements;
 //   - td__number_canonical(): the same gate as the component (canonical, ≤ 30 digits, no extra decimals — never rounded);

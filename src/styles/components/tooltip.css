@@ -1,5 +1,5 @@
 /*
- * td-tooltip (src/feedback/td-tooltip.js). v0.14.0 (plan G8) dwp tooltip look; v0.20.0 minimal surfaces: a small
+ * td-tooltip (src/feedback/td-tooltip.js). v0.14.0  dwp tooltip look; v0.20.0 minimal surfaces: a small
  * text chip on an OPAQUE surface (thin border, soft shadow, no blur) with an arrow. v0.21.0: the chip is BLACK by
  * default in both themes (--td-tooltip-bg / -fg / -border) and wrapped text is centred (--td-tooltip-text-align;
  * per tooltip: data-tooltip-align="start|center|end" on the trigger → [data-align] on the chip). Custom colour chips

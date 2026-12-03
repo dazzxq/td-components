@@ -4,7 +4,7 @@ import { TdMediaField } from './td-media-field.js';
 import { TdMediaPicker } from '../feedback/td-media-picker.js';
 import { createMockAdapter } from '../../test/fixtures/media-adapter.js';
 
-// v0.32.0 (plan v0.32.0-media-picker decisions 23-28, M4, Test section) — <td-media-field> behaviour in Chromium,
+// v0.32.0 (Test section) — <td-media-field> behaviour in Chromium,
 // Firefox and WebKit (web-test-runner group `engines`). The picker is STUBBED (TdMediaPicker.open replaced by a
 // controllable deferred): the field's contract with it is the options it passes + the outcome it applies.
 const link = document.createElement('link');

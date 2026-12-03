@@ -2,7 +2,7 @@ import { expect } from '@esm-bundle/chai';
 import { sendKeys } from '@web/test-runner-commands';
 import './td-number-input.js';
 
-// v0.59.0 (plan v0.59.0-dsuite-small §C, QĐ C1–C4) — <td-number-input signed>: "+300.000" / "-300.000" / "0" on screen,
+// v0.59.0 (CHANGELOG v0.59.0 §C, QĐ C1–C4) — <td-number-input signed>: "+300.000" / "-300.000" / "0" on screen,
 // the canonical number everywhere else (value, FormData, events). Real key presses (sendKeys) in Chromium, Firefox AND
 // WebKit: typing from empty, sign replacement at / over the leading sign, Backspace / Delete next to the `+`, paste, ↑ / ↓
 // across zero, stepper, clamp message, runtime toggle. SSR adoption: case `n-signed` of test/ssr/number.fixtures.json. DOM nodes compared as booleans.

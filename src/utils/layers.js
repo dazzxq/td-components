@@ -1,5 +1,5 @@
 /**
- * Overlay layer registry + keyboard arbitration (plan v0.9.0 "Layer ownership").
+ * Overlay layer registry + keyboard arbitration (CHANGELOG v0.9.0 "Layer ownership").
  *
  * - LAYERS mirrors the z-index tokens in tokens.css (keep both in sync).
  * - register() records an active overlay for its lifetime (open → close). Blocking registrations (modal, lightbox,
@@ -356,7 +356,7 @@ export function focusablesIn(root) {
 }
 
 /**
- * v0.53.0 (plan v0.53.0-menu-custom-item QĐ 3): the focused element, looking through open shadow roots.
+ * v0.53.0: the focused element, looking through open shadow roots.
  * @param {Document} [doc]
  * @returns {Element|null}
  */
@@ -438,7 +438,7 @@ function radioGroupsOf(scope, index) {
 }
 
 /**
- * v0.53.0 (plan v0.53.0-menu-custom-item QĐ 3, Codex plan-review r1 #2): the sequential focus stops of `root` in
+ * v0.53.0: the sequential focus stops of `root` in
  * FLAT-TREE order, the way native Tab visits them — open shadow roots are entered (slotted light children at their
  * slot, unassigned ones skipped), a `delegatesFocus` host is not a stop of its own (its inner focusables are), a host
  * whose shadow root is closed is one stop when it is itself focusable (tabIndex ≥ 0). A named radio group spans its
@@ -621,7 +621,7 @@ export function swallowPointerPress(pointerId) {
 }
 
 
-// ---- v0.42.0 theme bridge (plan N6 / QĐ16, ADR 0020) ---------------------------------------------------------------
+// ---- v0.42.0 theme bridge (/ QĐ16, ADR 0020) ---------------------------------------------------------------
 
 /** The bridged custom properties: the theme contract (versioned with THEME_TOKENS_VERSION). */
 export const BRIDGE_TOKENS = THEME_TOKENS;

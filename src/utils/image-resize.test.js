@@ -1,4 +1,4 @@
-// v0.90.0 (CHANGELOG v0.90.0 § 2-4, step 2) — resize engine with a FAKE engine (no
+// v0.90.0 — resize engine with a FAKE engine (no
 // canvas): policy normalisation, target size, every decision branch, quality / size search, processor contract,
 // module-global FIFO queue, abort after every await.
 import { describe, it, beforeEach, afterEach } from 'node:test';

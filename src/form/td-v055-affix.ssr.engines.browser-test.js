@@ -2,7 +2,7 @@ import { expect } from '@esm-bundle/chai';
 // DOM nodes are compared as booleans (`a === b`): a failing chai assertion carrying DOM nodes hangs the runner.
 // NO static import of the components: they are defined LATE (dynamic imports below), after the pre-upgrade checks.
 
-// v0.55.0 (CHANGELOG v0.55.0 QĐ 7, 8, 11, 13, M1 / M4) — td_field with prefix / suffix /
+// v0.55.0 — td_field with prefix / suffix /
 // icons / unit_label and td_number_input with icons / locale are adopted IN PLACE (same control node, `_hydrated`) in
 // Chromium, Firefox AND WebKit: the box does not move on upgrade (≤ 1 px), the icon slots are re-drawn with the same box,
 // the description keeps the unit first, numbers are shown with the separators PHP resolved from `locale`. The markup is

@@ -1,6 +1,6 @@
 import { expect } from '@esm-bundle/chai';
 
-// v0.33.0 (plan v0.33.0-media-picker-dcms-parity, decisions 13-14; "Test > Engines > Phân trang") — cursor pages
+// v0.33.0 (CHANGELOG v0.33.0; "Test > Engines > Phân trang") — cursor pages
 // (stored cursor stack, single-flight, error keeps the page), pages mode (td-pagination synced through its attribute,
 // latest-wins), reset on a query change, focus + announcement, hidden on one page, the pages → cursor fallback.
 const link = document.createElement('link');

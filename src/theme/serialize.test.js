@@ -1,4 +1,4 @@
-/* v0.42.0 R2-4 (plan N2): serialize.js — slot selectors from the selector table, THEME_TOKENS order, @layer td.tokens,
+/* v0.42.0 R2-4: serialize.js — slot selectors from the selector table, THEME_TOKENS order, @layer td.tokens,
  * aliases left to the kit, the AA warning line, and no raw input anywhere in the output. */
 import { test } from 'node:test';
 import assert from 'node:assert/strict';

@@ -5,7 +5,7 @@ import { pickPole } from '../theme/color.js';
 
 /**
  * TdTooltip — global tooltip singleton with auto-init. Token-native (needs td.css; styles:
- * src/styles/components/tooltip.css). Any element with `data-tooltip="text"` gets a tooltip. v0.14.0 (plan G8):
+ * src/styles/components/tooltip.css). Any element with `data-tooltip="text"` gets a tooltip. v0.14.0:
  * dwp look + behaviour in glass, td a11y kept.
  *
  * Declarative API: `data-tooltip`, `data-tooltip-position="top|bottom|left|right"` (default top; flips to the

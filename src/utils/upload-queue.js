@@ -1,5 +1,5 @@
 /**
- * @internal v0.93.0 — DOM-free upload state machine (plan v0.93.0-media-picker-grid-drop, "Seam").
+ * @internal v0.93.0 — DOM-free upload state machine (CHANGELOG v0.93.0, "Seam").
  *
  * The admission / optimisation / upload logic that lived in `td-dropzone` (v0.18 – v0.92), moved verbatim so the
  * picker's grid drop can reuse it: `td-dropzone` keeps its DOM, form value, announcements and events and delegates the
@@ -90,7 +90,7 @@ export function acceptsFile(file, accept) {
 }
 
 /**
- * @internal A FIFO pool of `n` upload slots (plan "Giới hạn 3 song song"). `acquire(signal, start)`: a free slot →
+ * @internal A FIFO pool of `n` upload slots . `acquire(signal, start)`: a free slot →
  * `start(release)` runs synchronously; else the request waits in call order. `release()` is idempotent. An abort of
  * `signal` while waiting withdraws the request (`start` never runs). `close()`: every waiting request is withdrawn,
  * later releases only free the slot (nobody starts) and later acquisitions never run.
@@ -254,7 +254,7 @@ export class UploadQueue {
   }
 
   /**
-   * v0.95.0 (plan v0.95.0-media-picker-bulk G): let a `done` item go — out of `items` (no longer counted by `limit`),
+   * v0.95.0 (CHANGELOG v0.95.0 G): let a `done` item go — out of `items` (no longer counted by `limit`),
    * its outcome KEPT in the open batch (no `onRemoved`, no batch change), `file` / `original` set to null so the bytes
    * can be freed; `result` stays. Anything but a done item of this queue → false, nothing changes. `td-dropzone` never
    * calls it. @returns {boolean} released
@@ -280,7 +280,7 @@ export class UploadQueue {
   }
 
   /**
-   * Remove every item, two phases (plan r2 #6): (1) items waiting for a slot are withdrawn from the pool, (2) running
+   * Remove every item, two phases: (1) items waiting for a slot are withdrawn from the pool, (2) running
    * optimisations / uploads are aborted and their slots freed — a freed slot can never start one of this queue's items.
    * The open batch is dropped (no `onBatchEnd`).
    */

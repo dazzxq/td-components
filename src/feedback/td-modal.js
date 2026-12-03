@@ -20,7 +20,7 @@
  *     </div>
  *   </div>
  *
- * Behaviour (plan v0.9.0 item 1):
+ * Behaviour (CHANGELOG v0.9.0 item 1):
  * - Each open dialog registers with the layer registry (utils/layers.js) at LAYERS.modal as a BLOCKING boundary:
  *   everything below it (page, lower modals, a lightbox) is `inert`; Tab is trapped (focus is pulled back from
  *   anywhere); Escape is consumed and does nothing (ADR 0006 — it never closes, and it never reaches a layer
@@ -623,7 +623,7 @@ export class TdModal {
 
   /**
    * Promise-dialog message block (role=alertdialog + aria-describedby → the text).
-   * v0.59.0 (plan v0.59.0-dsuite-small QĐ B1): `message` = a string (unchanged: `<p>` + textContent), a Node (Element /
+   * v0.59.0: `message` = a string (unchanged: `<p>` + textContent), a Node (Element /
    * DocumentFragment: moved in as is) or an array (string / number → one `<p>` each as TEXT, Node → as is, null /
    * undefined → skipped, anything else → `<p>` String(x)) — both in `div.td-modal__text.td-modal__text--blocks`.
    * @private
@@ -809,7 +809,7 @@ export class TdModal {
   }
 
   /**
-   * @private v0.98.0 (plan v0.98.0-confirm-initial-focus): with the first focus on the confirm button, the key that opened
+   * @private v0.98.0: with the first focus on the confirm button, the key that opened
    * the dialog must not activate it. Enter / Space pressed down BEFORE the dialog opened (so its keydown is not seen
    * here) cannot: its auto-repeat keydown on the button is cancelled, and its keyup on the button is cancelled together
    * with the click it may produce. Mouse, touch, assistive-tech clicks and fresh key presses pass.
@@ -853,7 +853,7 @@ export class TdModal {
   }
 
   /**
-   * @private v0.44.0 (plan v0.44.0-confirm-dirty QĐ 1-11): the type-to-confirm field of `confirm()` and its gate on the
+   * @private v0.44.0: the type-to-confirm field of `confirm()` and its gate on the
    * confirm button. Every text (label template, phrase, messages) goes in as TEXT nodes — never innerHTML.
    * @param {string} phrase the normalised, validated phrase (confirm() reads and checks the option once)
    * @param {HTMLButtonElement} confirmButton

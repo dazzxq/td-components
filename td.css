@@ -245,7 +245,7 @@
 		--td-pastel-info-border: #bfdbfe;
 		--td-pastel-info-fg: #1e3a8a;
 
-		/* ===== Solid semantic palette (v0.36.0, plan QĐ 18) — "normal" status colours like dcms2: fill -bg, label -fg
+		/* ===== Solid semantic palette (v0.36.0) — "normal" status colours like dcms2: fill -bg, label -fg
 		   (≥ 4.7:1 on -bg AND on -hover — contrast gate), -hover one step darker, -border = the hover step. Warning carries
 		   DARK text (no amber that still reads as yellow reaches 4.5:1 with white). Read by the semantic buttons and the
 		   badges (toasts: their own tokens). Same values in theme-dark.css (white on 600/700 reads on a dark page too). */
@@ -328,7 +328,7 @@
 		--td-switch-off: var(--td-color-fill);
 		--td-switch-edge: var(--td-control-border-soft);
 		--td-switch-thumb: #fff;
-		/* v0.52.0 (plan v0.52.0-toggle-tone-segmented QĐ 2): the knob while ON (= the knob; a tone sets it) and the tone
+		/* v0.52.0: the knob while ON (= the knob; a tone sets it) and the tone
 		   tracks — theme-contract only: the palette solver keeps every status colour ≥ 4.7 on every surface and
 		   --td-color-on-status ≥ 4.7 on every status colour, so track / page and knob / track stay ≥ 3:1 in light, dark,
 		   theme scopes and generated palettes (no scheme token: in dark the toned knob is the dark on-status ink) */
@@ -808,11 +808,11 @@
  * Content layer: solid fill, never glass. State: :focus / :focus-visible / :disabled / [readonly] /
  * [aria-readonly] / [aria-disabled] / [aria-invalid="true"] / :empty (editable placeholder) on the control,
  * [data-state="limit"] on the counter (colour only — D9), [hidden] on the footer/note.
- * v0.55.0 (plan v0.55.0-affix-number QĐ 6, ADR 0028): ONE "box looks like the control" rule for td-input-field with an
+ * v0.55.0 (ADR 0028): ONE "box looks like the control" rule for td-input-field with an
  * affix (`.td-field--affix` > `.td-field__box`, the control inside transparent / borderless) and td-number-input
  * (`.td-number__box`, moved here from number-input.css with the same computed values); affix parts
  * `.td-field__affix(--prefix|--suffix|--slot)` / `.td-number__affix…` + icon slots.
- * v0.58.0 (plan v0.58.0-floating-label, ADR 0031): `label-mode="floating"` — `.td-field--floating` (control or box BEFORE the
+ * v0.58.0 (ADR 0031): `label-mode="floating"` — `.td-field--floating` (control or box BEFORE the
  * label), `.td-field--always-float`, `.td-field--ph-label`; the raised / resting state is pure CSS (`:placeholder-shown`,
  * `:focus`, `:autofill`), identical before and after the upgrade.
  */
@@ -1115,7 +1115,7 @@
 		color: var(--td-field-note);
 	}
 
-	/* v0.54.0 (plan v0.54.0-hint QĐ 2): the helper note of EVERY form control — outside the input-field footer it is a block
+	/* v0.54.0: the helper note of EVERY form control — outside the input-field footer it is a block
 	   line under the control (same token, size and rhythm as the footer note / the error note) */
 	:not(.td-field__footer) > .td-field__note:not([hidden]) {
 		display: block;
@@ -1144,7 +1144,7 @@
 			font-size: max(1rem, 1em); /* ≥ 16px: iOS does not zoom on focus */
 		}
 
-		/* v0.36.0 (plan QĐ 67): the note / counter / error under a field ≥ 14px on touch screens — v0.57.1: the error
+		/* v0.36.0: the note / counter / error under a field ≥ 14px on touch screens — v0.57.1: the error
 		   through --td-field-error-size → --td-field-note-size (sm on touch screens, set on :root above) */
 		.td-field__footer {
 			font-size: var(--td-text-sm);
@@ -1329,7 +1329,7 @@
 	}
 
 	/*
-	 * v0.115.0 (plan v0.115.0-password-reveal QĐ 7) — the show / hide password button (`revealable`): a borderless,
+	 * v0.115.0 — the show / hide password button (`revealable`): a borderless,
 	 * transparent square at the end of the box, the affix colour, the box height; a Tab stop with the kit focus ring.
 	 */
 	.td-field__reveal {
@@ -1473,7 +1473,7 @@
 	}
 
 	/*
-	 * v0.58.0 — floating label (plan v0.58.0-floating-label QĐ 3–12 + M0 F1, ADR 0031; source: dwp label_mode=floating).
+	 * v0.58.0 — floating label (CHANGELOG v0.58.0 + M0 F1, ADR 0031; source: dwp label_mode=floating).
 	 * The control (or the affix box) comes BEFORE the real <label for>; the label is ONE line (QĐ 6c: its box — the hit box
 	 * once transformed — never reaches the value line), centred at rest by position, raised by transform only (functional
 	 * transform — minimal surfaces rule 4 exception). It keeps its pointer events: a press on it is the native label
@@ -1807,9 +1807,9 @@
 
 /* ---- src/styles/components/hint.css ---- */
 /*
- * td-hint (src/form/td-hint.js, v0.54.0 — CHANGELOG v0.54.0 QĐ 2, 5, 6). A helper line with rich
+ * td-hint (src/form/td-hint.js, v0.54.0 — CHANGELOG v0.54.0). A helper line with rich
  * content (the page's own <a> / <code> nodes). Styled by TAG: the same box before the module loads, without JS, and after
- * (no flash). `hidden` (the page's) always wins the block display (Codex plan-review r1 #6); `data-td-suppressed` is the
+ * (no flash). `hidden` (the page's) always wins the block display; `data-td-suppressed` is the
  * kit's own flag (the described control shows an error). Not interactive itself: a link inside is the page's.
  */
 @layer td.component {
@@ -2404,7 +2404,7 @@
 
 	@media (pointer: coarse) {
 		.td-btn { min-height: var(--td-touch-min); border-radius: var(--td-radius-full); }
-		/* v0.36.0 (plan QĐ 67): interactive labels ≥ 14px on touch screens */
+		/* v0.36.0: interactive labels ≥ 14px on touch screens */
 		.td-btn--sm { font-size: var(--td-text-sm); }
 	}
 
@@ -2425,7 +2425,7 @@
 
 /* ---- src/styles/components/action-button.css ---- */
 /*
- * td-action-button (src/form/td-action-button.js, v0.36.0 plan QĐ 8–15) — an icon-only SQUARE button on top of the
+ * td-action-button (src/form/td-action-button.js, v0.36.0) — an icon-only SQUARE button on top of the
  * `.td-btn` control (button.css): transparent fill, no shadow, icon in the tone colour, a soft hover fill, the kit
  * focus ring. Sizes 32 / 36 / 40 px (sm / md / lg; NOT td-button's 32 / 40 / 48), icon 16 / 18 / 20 px.
  * Touch (pointer: coarse): every size is a REAL 44 × 44 box (no ::before hit-area extension — side-by-side action
@@ -2586,7 +2586,7 @@
  * --_td-check-size on the mark (e.g. the media grid tick size token).
  * Mixed (indeterminate) = a bar drawn by ::after (no extra node; CSP-safe).
  * v0.47.0 (ADR 0017 amendment): `.td-check--drawn` = the same mark with the ✓ drawn by ::before (a rotated L of the
- * Lucide check geometry) instead of an SVG — td-check-matrix prints up to 10 000 marks (plan QĐ 19, M0).
+ * Lucide check geometry) instead of an SVG — td-check-matrix prints up to 10 000 marks (CHANGELOG v0.47.0).
  */
 @layer td.component {
 	.td-check {
@@ -2883,7 +2883,7 @@
 	}
 }
 
-/* v0.54.0 (CHANGELOG v0.54.0 QĐ 8, Codex r2 #11–12) — APPEND-ONLY block (v0.53.2 owns the host /
+/* v0.54.0 (Codex r2 #11–12) — APPEND-ONLY block (v0.53.2 owns the host /
    .td-checkbox rules above; a checkbox without a hint / error is unchanged). */
 @layer td.component {
 	td-checkbox:has(> :is(.td-field__note:not([hidden]), td-hint:not([hidden]):not([data-td-suppressed]), .td-field-error)) {
@@ -2905,7 +2905,7 @@
 	}
 }
 
-/* v0.59.1 (CHANGELOG v0.59.1) — APPEND-ONLY block: `label-position="start"` puts the
+/* v0.59.1 — APPEND-ONLY block: `label-position="start"` puts the
    label before the box. CSS only (`order` on the label span: same DOM, name, focus order, SSR skeleton; follows the
    writing direction). Element mode = the host attribute (printed by php td_checkbox → applies before the upgrade);
    native mode = the modifier class `.td-checkbox--label-start`. A checkbox without it matches nothing here. */
@@ -3157,7 +3157,7 @@
 		}
 	}
 
-	/* v0.52.0 tone (plan v0.52.0-toggle-tone-segmented QĐ 1–3): the ON colour from the theme contract — status colour
+	/* v0.52.0 tone (CHANGELOG v0.52.0): the ON colour from the theme contract — status colour
 	   track, on-status knob (both ≥ 4.7 by the palette solver), the ✓ / clock icon in the status colour on the knob.
 	   Host attribute selectors: the server prints `tone` on the host, so the colour is right before the upgrade too.
 	   `color` (an inline CSSOM custom property) wins the track; `:not([color])` keeps the default knob with it. */
@@ -3210,7 +3210,7 @@
 	}
 }
 
-/* v0.54.0 (CHANGELOG v0.54.0 QĐ 8–10) — APPEND-ONLY block (v0.53.2 owns the host / .td-switch rules
+/* v0.54.0 — APPEND-ONLY block (v0.53.2 owns the host / .td-switch rules
    above; nothing here changes a toggle without a hint, an error or on/off text). */
 @layer td.tokens {
 	:root, [data-td-theme] {
@@ -3271,7 +3271,7 @@
 	}
 }
 
-/* v0.54.0 (dsuite, plan "Lệch" #12): a toggle WITH on-text / off-text shares the baseline of the surrounding text — the
+/* v0.54.0 (dsuite): a toggle WITH on-text / off-text shares the baseline of the surrounding text — the
    host's baseline is the state text's. A flex container's baseline comes from its baseline-aligned items, so the label
    and the state text are `align-self: baseline` (the track stays centred); their common line is pushed down by half the
    free row height (row = max(min-height, track); text line = 1.4em, the switch's line-height) so text and track keep the
@@ -3295,7 +3295,7 @@
 	}
 }
 
-/* v0.59.1 (CHANGELOG v0.59.1) — APPEND-ONLY block: `label-position="start"` puts the
+/* v0.59.1 — APPEND-ONLY block: `label-position="start"` puts the
    label before the switch. CSS only: `order` on the label span (DOM order, name, focus order and the SSR skeleton are the
    same), so it follows the writing direction (RTL: label on the right). Element mode = the host attribute (printed by
    php td_toggle → applies before the upgrade, ADR 0025; a runtime change runs no JS); native mode = the modifier class
@@ -3386,7 +3386,7 @@
 
 /* ---- src/styles/components/slider.css ---- */
 /*
- * td-slider (src/form/td-slider.js) — plan v0.8.0-batch2 D11/D12/D14. Content-layer control: the track is a fill,
+ * td-slider (src/form/td-slider.js) — CHANGELOG v0.8.0 D11/D12/D14. Content-layer control: the track is a fill,
  * the thumb is SOLID with one soft shadow — also while dragged ([data-dragging]): v0.20.0 minimal surfaces, no lens,
  * no blur, no glow, no lift scale. Only its position moves.
  * Geometry: the native range (opacity 0) covers the whole .td-slider__control (≥ 24 px, 44 px on touch) and its
@@ -3644,7 +3644,7 @@
 	}
 
 	/*
-	 * v0.137.0 range mode (plan v0.137.0-slider-range): two native ranges stacked over the control. Only their native
+	 * v0.137.0 range mode (CHANGELOG v0.137.0): two native ranges stacked over the control. Only their native
 	 * thumbs take the pointer (a thumb drag stays native); the track is the component's own pointer target (nearest
 	 * thumb jumps + follows) → touch-action none on the control, like the single range input.
 	 * Host custom properties: --td-slider-pct-start / --td-slider-pct-end (0…1, CSSOM).
@@ -3767,7 +3767,7 @@
  * · :hover · :focus-visible.
  * Per-instance colours: host custom properties --td-pagination-active / --td-pagination-active-fg (from `active-color`;
  * the fg is chosen by WCAG contrast in JS).
- * v0.34.0 (plan QĐ 8, ADR 0014): the host is the size container `td-pagination` (needs its width from the parent).
+ * v0.34.0 (ADR 0014): the host is the size container `td-pagination` (needs its width from the parent).
  * Nothing can stick out on the left any more: every flex level may wrap as a last resort and shrink to 0
  * (justify-content: flex-end only pushes LEFT when an item is wider than its line — now impossible above ~50px).
  * Compact form below 480px of container width: info on its own row, pages reduced to first / current / last (JS marks
@@ -3884,7 +3884,7 @@
 		border-color: var(--td-control-border);
 	}
 
-	/* v0.36.0 (plan QĐ 17, measured: the semibold current page was up to 2.3 px wider): the same reservation as
+	/* v0.36.0 (measured: the semibold current page was up to 2.3 px wider): the same reservation as
 	   .td-tabs__label — a 0 px tall, hidden semibold copy of the number (data-page) sets the column width, so the page
 	   buttons keep their widths when the current page changes. */
 	.td-pagination__page {
@@ -4082,13 +4082,13 @@
  * .td-tabs), never by inline style markup.
  * AA: inactive text gray-600 on the trough ≥ 4.5:1 (light + dark); selected = text colour + weight + pill;
  * forced colours: selected tab gets a 2px Highlight border (the pill disappears).
- * v0.34.0 (plan QĐ 9): labels NEVER truncate. Equal-width segments while the widest tab fits the slot; otherwise JS
+ * v0.34.0: labels NEVER truncate. Equal-width segments while the widest tab fits the slot; otherwise JS
  * sets [data-overflow] on .td-tabs → natural-width tabs in a horizontally scrolling trough (snap, hidden scrollbar,
  * edge fade by mask-image from [data-scroll-start] / [data-scroll-end]). [data-measuring] exists only inside one
  * synchronous JS pass (never painted): every tab at its natural width in the active (semibold) style.
- * v0.83.0 (plan v0.83.0-tabs-links): link mode = <nav class="td-tabs"> of <a class="td-tabs__tab">; the current page
+ * v0.83.0: link mode = <nav class="td-tabs"> of <a class="td-tabs__tab">; the current page
  * [aria-current="page"] looks exactly like [aria-selected="true"]; no current page → no data-state → no pill.
- * v0.92.0 (plan v0.92.0-tabs-fit-layout): .td-tabs--fit (host layout="fit") = natural-width tabs in a fit-content trough
+ * v0.92.0: .td-tabs--fit (host layout="fit") = natural-width tabs in a fit-content trough
  * (start of the row, clamped to the host; JS decides [data-overflow] from the HOST width). --td-tabs-tab-px = the tab's
  * inline padding in both layouts (default 12px = the previous md / sm value).
  */
@@ -4233,7 +4233,7 @@
 		}
 	}
 
-	/* v0.99.0 (plan v0.99.0-tabs-disabled): a locked tab stays visible and focusable (aria-disabled, never native
+	/* v0.99.0: a locked tab stays visible and focusable (aria-disabled, never native
 	   [disabled]); muted with --td-tabs-fg-disabled, no hover / pressed look. The icon inherits the colour. */
 	.td-tabs__tab[aria-disabled="true"] {
 		color: var(--td-tabs-fg-disabled);
@@ -4266,7 +4266,7 @@
 		white-space: nowrap;
 	}
 
-	/* v0.36.0 (plan QĐ 16): reserve the width of the SEMIBOLD label in every state — the label box = max(regular, bold),
+	/* v0.36.0: reserve the width of the SEMIBOLD label in every state — the label box = max(regular, bold),
 	   so the active tab turning bold never moves its text or its neighbours (equal-slot and overflow modes). 0 px tall +
 	   visibility: hidden keeps it out of layout height and of the accessibility tree; `/ ""` (empty alt text) is a second
 	   layer where supported (older engines drop that declaration and keep the first). Not text: find-in-page / copy
@@ -4282,7 +4282,7 @@
 		pointer-events: none;
 	}
 
-	/* v0.70.0 (K9, plan v0.70.0-tabs-counts): a count pill after the label. Its colours are the td-badge tinted pairs (v0.76.0; solid before) of its tone,
+	/* v0.70.0 (K9): a count pill after the label. Its colours are the td-badge tinted pairs (v0.76.0; solid before) of its tone,
 	   read through PRIVATE custom properties (no new public token: a site recolours it with --td-badge-{tone}-bg / -fg / -border,
 	   which already re-resolve per theme scope and whose contrast the gates measure). A pill carries its own fill, so it does not
 	   follow the tab's selected / hover colour. It never wraps or shrinks (a wide count widens the tab and may switch the row to the
@@ -4391,7 +4391,7 @@
 	}
 
 	@media (pointer: coarse) {
-		/* v0.36.0 (plan QĐ 67): tab labels ≥ 14px on touch screens (the overflow measurement follows the computed size) */
+		/* v0.36.0: tab labels ≥ 14px on touch screens (the overflow measurement follows the computed size) */
 		.td-tabs {
 			font-size: var(--td-text-sm);
 		}
@@ -4494,7 +4494,7 @@
 		inline-size: 100%;
 		contain-intrinsic-inline-size: var(--td-empty-state-intrinsic-w); /* what a shrink-to-fit parent sees (the 100% cannot resolve there) */
 		min-inline-size: 0; /* shrink in grid / flex tracks (ADR 0014 §5, v0.34.0) */
-		container: td-empty-state / inline-size; /* v0.34.0 (plan QĐ 12): needs its width from the parent */
+		container: td-empty-state / inline-size; /* v0.34.0: needs its width from the parent */
 	}
 
 	.td-empty-state {
@@ -4565,7 +4565,7 @@
 		display: none;
 	}
 
-	/* v0.34.0 (plan QĐ 12): below 480px of width the actions stack, each full width (JS buttons and server <td-button>) */
+	/* v0.34.0: below 480px of width the actions stack, each full width (JS buttons and server <td-button>) */
 	@container td-empty-state (width < 480px) {
 		.td-empty-state__actions {
 			flex-direction: column;
@@ -4608,7 +4608,7 @@
  *   thumb [aria-current="true"] · [hidden] for binary visibility.
  *   v0.114.0: overlay [data-fit="fill"] (session intent) + [data-fit-active] (an image slide shows → fill layout),
  *   img --td-lb-fit-w / --td-lb-fit-h (CSSOM, whole px), overlay [data-sheet-mode="stack"] (with [data-panel]).
- * v0.24.0 (CHANGELOG v0.24.0): side strips (.td-lightbox__nav — the SAME prev / next buttons
+ * v0.24.0: side strips (.td-lightbox__nav — the SAME prev / next buttons
  * moved out of the toolbar on a fine pointer), error block, optional filmstrip (second row of the column), slide.
  */
 /* v0.16.0: the viewer tokens live on :root (were on .td-lightbox) so an unlayered site `:root { --td-lb-… }` reaches
@@ -5191,7 +5191,7 @@
 		font-weight: var(--td-fw-semibold);
 	}
 
-	/* v0.36.0 (plan QĐ 59, revised 2026-10-05) "Thêm" overflow: off by default; below 480 px the toolbar drops every
+	/* v0.36.0 (revised 2026-10-05) "Thêm" overflow: off by default; below 480 px the toolbar drops every
 	   [data-overflow] control (fullscreen, unpinned extras — marked by JS) into "Thêm" (JS hides it when nothing
 	   overflows). Navigation is NEVER in "Thêm": below 480 ‹ › + the counter live in the bottom rail (data-nav="rail"). */
 	.td-lightbox__more {
@@ -5890,7 +5890,7 @@
 /* ---- src/styles/components/toast.css ---- */
 /*
  * td-toast (src/feedback/td-toast.js). v0.21.0 dcms style: a compact pill (12px radius, 12×16 padding, 14px text) + a
- * `-border` hairline + one soft shadow (--td-glass-shadow). v0.36.0 (plan QĐ 20): SOLID fill per type — the shared
+ * `-border` hairline + one soft shadow (-td-glass-shadow). v0.36.0: SOLID fill per type — the shared
  * --td-solid-{success,danger,warning,info}-{bg,fg,border} tokens (white ink; warning dark ink), literal fallbacks;
  * the border is the darker `hover` shade. No visible icon and no visible close button: the type is announced through a
  * screen-reader-only prefix (.td-toast__type.td-sr-only, TdToast.labels.types) and the close button stays in the DOM,
@@ -6124,7 +6124,7 @@
 		box-shadow: var(--td-focus-ring);
 	}
 
-	/* v0.34.0 (ADR 0014 §5, plan QĐ 13): notch / home indicator / landscape side insets, at EVERY width.
+	/* v0.34.0 (ADR 0014 §5): notch / home indicator / landscape side insets, at EVERY width.
 	   - top / bottom: the token, never closer than inset + 8px to the edge. A site `auto` makes max(auto, …) invalid at
 	     computed-value time → the property falls back to its initial value `auto` (the side stays unanchored).
 	   - inline: the anchored side adds its inset (a site `auto` → calc(auto + …) invalid → auto, same mechanism). A
@@ -6353,7 +6353,7 @@
 
 /* ---- src/styles/components/tooltip.css ---- */
 /*
- * td-tooltip (src/feedback/td-tooltip.js). v0.14.0 (plan G8) dwp tooltip look; v0.20.0 minimal surfaces: a small
+ * td-tooltip (src/feedback/td-tooltip.js). v0.14.0  dwp tooltip look; v0.20.0 minimal surfaces: a small
  * text chip on an OPAQUE surface (thin border, soft shadow, no blur) with an arrow. v0.21.0: the chip is BLACK by
  * default in both themes (--td-tooltip-bg / -fg / -border) and wrapped text is centred (--td-tooltip-text-align;
  * per tooltip: data-tooltip-align="start|center|end" on the trigger → [data-align] on the chip). Custom colour chips
@@ -6815,7 +6815,7 @@
 	}
 
 	/*
-	 * v0.59.0 message as an array / a Node (plan v0.59.0-dsuite-small QĐ B2): one block per item, no UA margins, a small
+	 * v0.59.0 message as an array / a Node (CHANGELOG v0.59.0): one block per item, no UA margins, a small
 	 * gap between blocks. Only this modifier — a `messageHtml` container (no modifier) keeps its look.
 	 */
 	.td-modal__text--blocks > * {
@@ -6938,7 +6938,7 @@
 		--td-modal-enter-from: none;
 	}
 
-	/* v0.36.0 (plan QĐ 60, mobile UX audit): < 720 the chrome is compact — header ≤ 56 (no hairline), footer ≤ 64; an
+	/* v0.36.0 (mobile UX audit): < 720 the chrome is compact — header ≤ 56 (no hairline), footer ≤ 64; an
 	   ordinary modal's footer buttons share the row (full width, side by side) */
 	@media (max-width: 719.98px) {
 		.td-modal__header {
@@ -7040,7 +7040,7 @@
 
 /* ---- src/styles/components/dropdown.css ---- */
 /*
- * td-dropdown (src/form/td-dropdown.js) — plan v0.9.0-batch3 step 4 (D17–D19), inventory §7.4, 135 kit §10.5.
+ * td-dropdown (src/form/td-dropdown.js) — CHANGELOG v0.9.0 (D17–D19), inventory §7.4, 135 kit §10.5.
  * Trigger = field look (content layer, solid): reuses the --td-field-* tokens from field.css.
  * Menu = body-portaled small popup (v0.20.0 minimal surfaces: .td-glass-surface--strong = 94 % + blur(12px) + thin
  * border + soft shadow), pad --td-glass-pad, radius --td-glass-radius, options concentric (--td-glass-radius-inner)
@@ -7458,7 +7458,7 @@
 	}
 
 	/*
-	 * v0.84.0 rich rows (plan v0.84.0-dropdown-rich): [icon tile] [label / description · status] [meta] [✓]. Only rows with
+	 * v0.84.0 rich rows (CHANGELOG v0.84.0): [icon tile] [label / description · status] [meta] [✓]. Only rows with
 	 * an icon / description / status / meta carry --rich and these parts — a plain row is the 0.83.0 row, untouched. Tile
 	 * and dot colours are the td-badge tinted pairs of the tone, read through PRIVATE props (the tabs.css count pattern:
 	 * no new colour token, a site recolours with --td-badge-{tone}-bg / -fg / -border, already contrast-gated); the
@@ -7810,7 +7810,7 @@
  * (max-height → CSSOM --td-table-max-h). Cell padding: .td-table__cell--px-{0..6} (cellPaddingClass whitelist).
  * State: [data-state="ready|loading|empty"] · table[aria-busy] · th[aria-sort] · wrappers [hidden] ·
  * .td-table__scroll[tabindex] (only while overflowing) · :hover / :focus-within rows.
- * v0.34.0 (ADR 0014, plan v0.34.0 QĐ 14–20):
+ * v0.34.0 (ADR 0014):
  * - Layout fixes: --fixed only when every column is fixed (JS); ellipsis truncates the CONTENT at
  *   --td-table-ellipsis-max (or the column maxWidth, CSSOM); .td-table__cell--nowrap; CSS-only horizontal scroll edge
  *   shadows on .td-table__scroll (background-attachment: local covers over scroll shadows — no JS, no inline style).
@@ -7825,16 +7825,16 @@
  *   line, bold) · secondary ("label: value", 2 per line when 2 × --td-table-card-pair-min fit) · meta (muted line,
  *   " · ") · actions (end of the meta line, icon-only buttons) · false (hidden on the card). `order: 0` =
  *   .td-table__card-select (row selection cell, v0.37.0).
- * v0.36.1 (plan v0.36.1-table-card-density QĐ 3–9): denser cards — lead role, intrinsic pairs (no container query),
+ * v0.36.1: denser cards — lead role, intrinsic pairs (no container query),
  * meta + actions on one footer line, icon-only actions, one-row scrolling sort bar, 2px cell padding.
- * v0.37.0 (plan v0.37.0-table-row-selection QĐ 23–25, ADR 0018): row selection — a narrow first column
+ * v0.37.0 (ADR 0018): row selection — a narrow first column
  * (.td-table__th--select / .td-table__cell--select, outside `columns`) with button[role=checkbox] controls holding the
  * shared .td-check mark (its states come from check.css via aria-checked / :disabled); selected rows
  * [data-selected] tinted (--td-table-row-selected), selected cards get an accent border; in card mode the control
  * shares the primary line and "select all on this page" is the FIRST chip of the sort bar (label visible).
- * v0.39.0 (plan v0.39.0-filters-range QĐ 8–10): hidden columns ([hidden] on th / td, both modes) + the column-menu
+ * v0.39.0: hidden columns ([hidden] on th / td, both modes) + the column-menu
  * button .td-table__columns in the header.
- * v0.57.0 (plan v0.57.0-tree-table QĐ 8, 13–15): tree table (.td-table--tree, table[role=treegrid]). Indent = CSSOM
+ * v0.57.0: tree table (.td-table--tree, table[role=treegrid]). Indent = CSSOM
  * --td-table-tree-level on each tr (0 for roots) × --td-table-tree-indent on the tree cell (.td-table__cell--tree);
  * button.td-table__tree-toggle (icon `next`, turned 90° on tr[aria-expanded="true"], mirrored in RTL) or a same-width
  * span.td-table__tree-spacer; the focused row (roving tabindex) gets an inset outline; status rows of a lazy branch
@@ -8000,7 +8000,7 @@
 		display: none;
 	}
 
-	/* v0.39.0 (plan v0.39.0-filters-range QĐ 10): the "Cột" column-menu button (a ghost td-btn: its hover / pressed
+	/* v0.39.0: the "Cột" column-menu button (a ghost td-btn: its hover / pressed
 	   looks are button.css's) sits between the title and the top pagination */
 	.td-table__columns {
 		flex: none;
@@ -8120,7 +8120,7 @@
 	}
 
 	/*
-	 * v0.123.0 (plan v0.123.0-table-sticky-column): pinned LAST column (column option `sticky: 'end'`). th / td / skeleton
+	 * v0.123.0: pinned LAST column (column option `sticky: 'end'`). th / td / skeleton
 	 * cell of that column carry .td-table__sticky-end, the root .td-table--sticky-end. The body cell paints, bottom to top:
 	 * --td-table-sticky-col-bg, the row's tint (zebra / hover / selected, --_td-table-tint set on the tr by the row rules
 	 * below) and the second tint (hover over selected, --_td-table-tint-2) — the same colour as a normal cell of that row.
@@ -8364,7 +8364,7 @@
 		transition-duration: 0s;
 	}
 
-	/* ---- v0.57.0 tree table (self-contained block; plan v0.57.0-tree-table QĐ 8, 13, 14) ---- */
+	/* ---- v0.57.0 tree table (self-contained block; CHANGELOG v0.57.0) ---- */
 	.td-table--tree .td-table__cell--tree,
 	.td-table--tree .td-table__tree-status {
 		padding-inline-start: calc(var(--td-table-cell-px) + var(--td-table-tree-level, 0) * var(--td-table-tree-indent));
@@ -8857,7 +8857,7 @@
 	}
 
 	/*
-	 * v0.71.0 (K11 of dsuite, plan v0.71.0-field-frame-table-empty): a table that scrolls sideways (layout="table" on a phone)
+	 * v0.71.0 (K11 of dsuite): a table that scrolls sideways (layout="table" on a phone)
 	 * has an empty cell as wide as the SCROLL width, so the centred message sat where nobody looks. The message is capped at what
 	 * is visible — 100cqi is the width of the td-table host (the only container up the chain), minus the cell padding on both
 	 * sides — and sticks to the start edge while the table scrolls. The inset equals the cell padding, so at scroll 0 the box does
@@ -9030,7 +9030,7 @@
 
 /* ---- src/styles/components/datetime-picker.css ---- */
 /*
- * td-datetime-picker (src/form/td-datetime-picker.js) — plan v0.10.0-batch4 item 1 (D1–D10), inventory §7.1.
+ * td-datetime-picker (src/form/td-datetime-picker.js) — CHANGELOG v0.10.0 item 1 (D1–D10), inventory §7.1.
  * Blocks: .td-dtp (host: field-look trigger, content layer, never glass — reuses the --td-field-* tokens like the
  * dropdown trigger), .td-dtp-wheel (hour/minute listbox wheels shared with the calendar dialogs, CSS scroll-snap; the fade is a
  * mask so it works on any backdrop and in dark; the selected row is a solid band + weight/size, never scale()).
@@ -9065,7 +9065,7 @@
 		}
 	}
 
-	/* v0.36.0 (plan QĐ 61) sheet (< 720): 3 visible wheel rows — the sheet stays ≤ 70 % of a phone's height */
+	/* v0.36.0  sheet (< 720): 3 visible wheel rows — the sheet stays ≤ 70 % of a phone's height */
 	@media (max-width: 719.98px) {
 		:root {
 			--td-dtp-visible: 3;
@@ -9081,7 +9081,7 @@
 	}
 
 	/*
-	 * v0.56.0 pre-upgrade parity (ADR 0025 kind (a), plan v0.56.0-repeater-icons-date D7): php td_datetime_picker() /
+	 * v0.56.0 pre-upgrade parity (ADR 0025 kind (a), CHANGELOG v0.56.0 D7): php td_datetime_picker() /
 	 * td_date() print a native date / datetime-local input (the no-JS field) next to the trigger. Until the element is
 	 * defined (and forever without JS) the native input IS the field — the same box as the closed trigger (height,
 	 * border, radius, padding, font), the browser's own date text and calendar icon inside (accepted, like the range) —
@@ -9222,7 +9222,7 @@
 	}
 
 	/*
-	 * v0.59.0 `clearable` (plan v0.59.0-dsuite-small QĐ E1): the clear button is a SIBLING of the trigger (no button in a
+	 * v0.59.0 `clearable` (CHANGELOG v0.59.0): the clear button is a SIBLING of the trigger (no button in a
 	 * button). One grid cell holds the trigger (or the pre-upgrade native input) and the button on top of its inline end;
 	 * the field always reserves the button's width (the value never jumps when it shows / hides). Before the upgrade the
 	 * button keeps its place but is invisible (no dead control without JS — like the number stepper).
@@ -9308,7 +9308,7 @@
 	}
 
 	/*
-	 * v0.63.0 `editable` (plan v0.63.0-typed-dates B): [label] / [input | calendar button | clear button] on one grid. The FIELD
+	 * v0.63.0 `editable` (CHANGELOG v0.63.0 B): [label] / [input | calendar button | clear button] on one grid. The FIELD
 	 * look of the 0.62 trigger (fill, border, radius, height) is drawn by the box's ::before across the control row, with its
 	 * states read from the parts: :focus-within (ring — no ring of the input's own), open, error, disabled. The input and the
 	 * buttons are transparent on top of it. Tokens only (no new ones).
@@ -9683,7 +9683,7 @@
 /* ---- src/styles/components/calendar.css ---- */
 /*
  * The calendar dialog of td-datetime-picker (src/form/td-datetime-picker.js, src/form/calendar-grid.js, src/form/time-wheels.js)
- * — plan v0.60.0-calendar-picker (C2, C6, C7), ADR 0032. Blocks: .td-dtp-pop (the popover on <body> ≥ 720 px; `--sheet` =
+ * — CHANGELOG v0.60.0 (C2, C6, C7), ADR 0032. Blocks: .td-dtp-pop (the popover on <body> ≥ 720 px; `--sheet` =
  * the same tree inside the TdModal bottom sheet), .td-cal (the month / year / day grids). The hour / minute wheels reuse
  * `.td-dtp-wheel*` of datetime-picker.css.
  * Minimal surfaces (ADR 0011): the popover is a small popup → `td-glass-surface td-glass-surface--strong` (set by the
@@ -10394,7 +10394,7 @@
 
 /* ---- src/styles/components/menu.css ---- */
 /*
- * TdMenu (src/feedback/td-menu.js) — plan v0.12.0 step 2 (D1–D7), inventory §1 + §7.1, 135 kit td-ui.css:88-236,
+ * TdMenu (src/feedback/td-menu.js) — CHANGELOG v0.12.0 (D1–D7), inventory §1 + §7.1, 135 kit td-ui.css:88-236,
  * :859-888 (§10) translated to td tokens.
  * Menu = body-portaled small popup (v0.20.0 minimal surfaces: .td-glass-surface--strong recipe = 94 % + blur(12px) +
  * thin border + soft shadow; fallbacks come from the recipe), pad --td-glass-pad, radius --td-glass-radius, items
@@ -10608,7 +10608,7 @@
 		color: var(--td-menu-hint-fg);
 	}
 
-	/* v0.36.0 (plan QĐ 65): a keyboard-shortcut hint (1–3 characters, e.g. "E") means nothing on a touch screen */
+	/* v0.36.0: a keyboard-shortcut hint (1–3 characters, e.g. "E") means nothing on a touch screen */
 	@media (hover: none) {
 		.td-menu__hint--kbd {
 			display: none;
@@ -10622,7 +10622,7 @@
 		background: var(--td-menu-separator);
 	}
 
-	/* ---- v0.118.0 submenu (plan v0.118.0-menu-submenu QĐ 9, ADR 0046): parent row chevron, expanded parent (state:
+	/* ---- v0.118.0 submenu (CHANGELOG v0.118.0, ADR 0046): parent row chevron, expanded parent (state:
 	   outside the hover gate), the child panel (same .td-menu recipe, fade only), drill-down. No new token. ---- */
 	.td-menu__chevron {
 		display: inline-flex;
@@ -10672,7 +10672,7 @@
 		visibility: hidden;
 	}
 
-	/* ---- v0.53.0 menu panel (plan v0.53.0-menu-custom-item QĐ 1 / QĐ 11, ADR 0026): role="dialog" hosting role="menu"
+	/* ---- v0.53.0 menu panel (CHANGELOG v0.53.0 / QĐ 11, ADR 0026): role="dialog" hosting role="menu"
 	   sections + custom rows. The row inherits the surface; the caller's content brings its own controls (no hover, no
 	   pressed fill, no min-height on the row). No new token. ---- */
 	.td-menu--panel:focus {
@@ -10850,7 +10850,7 @@
 
 /* ---- src/styles/components/chip-input.css ---- */
 /*
- * td-chip-input (src/form/td-chip-input.js) — plan v0.12.0 step 3 (D8–D14), inventory §2 + §7.2.
+ * td-chip-input (src/form/td-chip-input.js) — CHANGELOG v0.12.0 (D8–D14), inventory §2 + §7.2.
  * Field box = content layer (solid): reuses the --td-field-* tokens from field.css; chips are plain fills
  * (capsules). Suggestions = body-portaled small popup (v0.20.0 minimal surfaces: .td-glass-surface--strong = 94 % +
  * blur(12px) + thin border + soft shadow), pad --td-glass-pad, radius --td-glass-radius, options concentric
@@ -11269,7 +11269,7 @@
 
 	/*
 	 * v0.51.1 pre-upgrade parity (ADR 0025): JS expected → the element-mode list is ONE chip box high (scrollable, still
-	 * usable), so the upgrade moves nothing while the chips fit one line. Accepted exception (plan v0.51.1, release lead):
+	 * usable), so the upgrade moves nothing while the chips fit one line. Accepted exception (CHANGELOG v0.51.1, release lead):
 	 * when the upgraded chips wrap, the shift is exactly the extra chip rows — CSS cannot know the row count without
 	 * printing the chips (a chip-input@1 contract change). No JS (scripting: none): the list keeps its rows.
 	 */
@@ -11483,7 +11483,7 @@
 
 /* ---- src/styles/components/hovercard.css ---- */
 /*
- * TdHovercard (src/feedback/td-hovercard.js) — plan v0.14.0 G10; 135 kit td-ui.css `.td-hovercard` translated to td
+ * TdHovercard (src/feedback/td-hovercard.js) — CHANGELOG v0.14.0 G10; 135 kit td-ui.css `.td-hovercard` translated to td
  * tokens. Body-portaled non-modal small popup (v0.20.0 minimal surfaces: .td-glass-surface--strong = 94 % +
  * blur(12px) + thin border + soft shadow — fallbacks come from the recipe), radius --td-glass-radius. Fades in.
  * v0.62.0: the loading state is a skeleton (avatar + title + 2 lines) with a fixed size budget; no spinner.
@@ -11850,7 +11850,7 @@
 		--td-scroll-top-progress-width: 3px;   /* v0.97.0 ring stroke */
 	}
 
-	/* v0.62.0 colours (plan E). Defaults = the surface recipe, so the resting look is unchanged. A site sets them on :root /
+	/* v0.62.0 colours . Defaults = the surface recipe, so the resting look is unchanged. A site sets them on :root /
 	   a wrapper; `<td-scroll-top color="…" text-color="…">` sets bg / fg / bg-hover / pressed on the host through CSSOM.
 	   `--td-scroll-top-bg-hover` is deliberately NOT declared: unset, the hover fill is computed at the button (8 % toward
 	   the icon colour), so it follows a --td-scroll-top-bg set on any ancestor. Increased contrast / forced colours /
@@ -12212,7 +12212,7 @@
 		display: block;
 		min-inline-size: 0; /* shrink in grid / flex tracks (ADR 0014 §5, v0.34.0) */
 		font-family: var(--td-font-sans); /* the error-contract note sits inside .td-dropzone, but be explicit */
-		container: td-dropzone / inline-size; /* v0.34.0 (plan QĐ 12): needs its width from the parent */
+		container: td-dropzone / inline-size; /* v0.34.0: needs its width from the parent */
 	}
 
 	.td-dropzone {
@@ -12398,7 +12398,7 @@
 	}
 
 	/*
-	 * v0.34.0 (plan QĐ 12): below 360px of width the instruction shortens to the button — "Kéo thả file vào đây hoặc" is
+	 * v0.34.0: below 360px of width the instruction shortens to the button — "Kéo thả file vào đây hoặc" is
 	 * visually hidden (kept in the DOM / reading order), the browse button is full width. The hint (formats / size /
 	 * count) stays. Stacked zone: title / sub-line stay, the button is full width.
 	 */
@@ -12640,7 +12640,7 @@
  * Modifiers: --outline (transparent, currentColor border) · --stamp (uppercase, double border, slight tilt like the
  * 135 `td-stamp`; tilt token `--td-badge-stamp-rotate: 0deg` turns it off, colours follow the variant tokens) ·
  * --glass (v0.76.0, OPT-IN: translucent tint + backdrop blur, for badges on a photo / coloured surface).
- * v0.76.0 (plan v0.76.0-badge-tinted-glass): the default is TINTED — a ~200 pastel fill, ~800 label, NO visible edge
+ * v0.76.0: the default is TINTED — a ~200 pastel fill, ~800 label, NO visible edge
  * (--td-badge-{v}-border = transparent: the 1px edge still takes its space, so the badge keeps its size) and a soft
  * two-layer shadow (--td-badge-shadow). Dark theme: ~900 fill, ~200 label. v0.36.0–v0.75 was SOLID (--td-solid-*); a site
  * that wants that back sets --td-badge-{v}-bg / -fg / -border (docs/components/badge.md, CHANGELOG 0.76.0).
@@ -12671,7 +12671,7 @@
 
 	/* v0.42.0 (QĐ15, ADR 0020): colour / shadow tokens re-resolve in every theme scope */
 	:root, [data-td-theme] {
-		/* v0.76.0: tinted — ~200 fill, ~800 label (ratios: plan v0.76.0-badge-tinted-glass) */
+		/* v0.76.0: tinted — ~200 fill, ~800 label (ratios: CHANGELOG v0.76.0) */
 		--td-badge-neutral-bg: #e4e4e7;
 		--td-badge-neutral-fg: #3f3f46;
 		/* accent: static fallback without color-mix(); @supports below follows the site accent */
@@ -12939,7 +12939,7 @@
 
 /* ---- src/styles/components/avatar.css ---- */
 /*
- * .td-avatar — CSS-only round avatar (v0.105.0, plan v0.105.0-avatar; PHP td_avatar(), JS tdAvatar()). No JS element.
+ * .td-avatar — CSS-only round avatar (v0.105.0; PHP td_avatar(), JS tdAvatar()). No JS element.
  *   <img class="td-avatar td-avatar--sm" src="…" alt="" width="32" height="32">
  *   <span class="td-avatar td-avatar--empty" aria-hidden="true">A</span>   (initial, or a .td-icon)
  * Default look = the 135 site's own .td-avatar: 40 px circle, cover-cropped, double box-shadow ring (a gap in the
@@ -13025,7 +13025,7 @@
 
 /* ---- src/styles/components/card.css ---- */
 /*
- * .td-card — CSS-only card with a cover image; the whole card is ONE link (plan v0.95.0-card; PHP td_card()).
+ * .td-card — CSS-only card with a cover image; the whole card is ONE link (CHANGELOG v0.95.0; PHP td_card()).
  * No JS, no custom element, no upgrade: HTML by hand, PHP and the site's JS print the same tree.
  *   <a class="td-card" href="/album/tet-2026">
  *     <span class="td-card__media"><img src="…" alt="" loading="lazy" decoding="async" width="640" height="480"></span>
@@ -13161,7 +13161,7 @@
 	.td-card__meta {
 		display: block;
 		/* one ellipsised line: its text width must not size the card (an unbroken string would push the card out of
-		   any 1fr / auto grid cell — plan §11.4); the block still stretches to the card */
+		   any 1fr / auto grid cell); the block still stretches to the card */
 		contain: inline-size;
 		overflow: hidden;
 		font-size: var(--td-card-meta-size);
@@ -13336,7 +13336,7 @@
  *   </td-alert>
  * Variants: .td-alert--info (default) | --success | --warning | --danger. The registry status icon keeps colour from
  * being the only cue. Text ≥ 4.7:1 and icon / close ≥ 3.2:1 on the fill, light + dark (test/tokens/contrast.spec.mjs).
- * v0.36.0 (plan QĐ 26): the body keeps its light fill (paragraphs, links, action buttons stay readable). v0.62.0 (plan A,
+ * v0.36.0: the body keeps its light fill (paragraphs, links, action buttons stay readable). v0.62.0 (
  * ADR 0033): NO side stripe — the identity is the status icon in a rounded-square TILE (--td-alert-{v}-tile = the icon colour
  * mixed 8 % into the fill, derived from the theme-contract tokens -icon / -bg, so a generated palette carries it), a
  * 1px hairline on all four sides (--td-alert-{v}-border) and the heading colour. Markup unchanged. The v0.36.0 stripe tokens
@@ -13430,7 +13430,7 @@
 	td-alert {
 		display: block;
 		min-inline-size: 0; /* shrink in grid / flex tracks (ADR 0014 §5, v0.34.0) */
-		container: td-alert / inline-size; /* v0.34.0 (plan QĐ 12): needs its width from the parent */
+		container: td-alert / inline-size; /* v0.34.0: needs its width from the parent */
 	}
 
 	.td-alert {
@@ -13490,7 +13490,7 @@
 	.td-alert__message > :last-child { margin-bottom: 0; }
 
 	/*
-	 * v0.34.0 (plan QĐ 12): optional action row the site writes as the last child of the message (or of the body):
+	 * v0.34.0: optional action row the site writes as the last child of the message (or of the body):
 	 * <div class="td-alert__actions"><button class="td-btn td-btn--sm …">…</button>…</div>. Side by side; below 480px of
 	 * alert width stacked, each full width.
 	 */
@@ -13651,7 +13651,7 @@
  */
 @layer td.tokens {
 	:root {
-		/* v0.36.0 (plan QĐ 64): never one column on a phone — a column is at most half the grid wide (minus the gap), so a
+		/* v0.36.0: never one column on a phone — a column is at most half the grid wide (minus the gap), so a
 		   294–324px grid shows 2 tiles a row; wider grids keep the 160px minimum */
 		--td-media-grid-col-min: 160px;
 		--td-media-grid-cols: repeat(auto-fill, minmax(min(var(--td-media-grid-col-min), calc(50% - var(--td-media-grid-gap) / 2)), 1fr));
@@ -14033,7 +14033,7 @@
 
 /* ---- src/styles/components/selection-bar.css ---- */
 /*
- * td-selection-bar (src/display/td-selection-bar.js) — v0.95.0, CHANGELOG v0.95.0 §5 / §8.
+ * td-selection-bar (src/display/td-selection-bar.js) — v0.95.0 / §8.
  * A full-width strip stuck to the bottom of its containing block while something is selected in its group of
  * td-media-grid. Minimal surfaces: SOLID surface (--td-glass-solid), one border + one shadow, no blur. Buttons are the
  * kit's ghost buttons (hover / pressed / focus / disabled from button.css); the danger variant has its own colour rules.
@@ -14319,7 +14319,7 @@
  * Content layer: solid cells, never glass. ONE native input; once the element is defined it lies transparently over
  * N (1–10, `.td-otp[data-length]`, default 6) decorative cells (`aria-hidden`) — before that (SSR element mode while
  * the module loads) the input itself is the visible field over the hidden cells, in the SAME box (no layout shift).
- * v0.36.0 (plan QĐ 41): the cells are always in flow (grid of N equal tracks) and each keeps its SHAPE with
+ * v0.36.0: the cells are always in flow (grid of N equal tracks) and each keeps its SHAPE with
  * `aspect-ratio: var(--td-otp-cell-aspect)` → the box is as tall as a cell at any width (no more tall pills when the box
  * shrinks). The native PHP field (no host element, never upgraded) keeps a fixed height (`--td-otp-cell-h`).
  * State (set by JS / native, never visual classes): cell [data-state="empty|filled"] [data-active] (caret / selection
@@ -14800,7 +14800,7 @@
 		}
 	}
 
-	/* v0.36.0 (plan QĐ 66, mobile UX audit): no full screen below 480 any more — the < 720 strip of page (3rem) stays
+	/* v0.36.0 (mobile UX audit): no full screen below 480 any more — the < 720 strip of page (3rem) stays
 	   visible on phones too, so the drawer reads as a drawer and the backdrop edge is reachable. */
 
 	@media (pointer: coarse) {
@@ -14931,7 +14931,7 @@
 	}
 
 	/*
-	 * v0.51.1 (ADR 0025, plan Q3): JS expected → the undefined host already has the button's HEIGHT (no vertical jump when
+	 * v0.51.1 (ADR 0025): JS expected → the undefined host already has the button's HEIGHT (no vertical jump when
 	 * the source text becomes the icon button). The width changes by design: the value must stay visible until (and
 	 * unless) the button exists. No JS: the plain source text.
 	 */
@@ -15099,7 +15099,7 @@
 
 /* ---- src/styles/components/tree.css ---- */
 /*
- * td-tree (src/form/td-tree.js) — v0.29.0, plan v0.29.0-tree M9. Content-layer control: solid, never glass.
+ * td-tree (src/form/td-tree.js) — v0.29.0 Content-layer control: solid, never glass.
  * Indent = nested `ul[role=group]` (padding-inline-start: --td-tree-indent; never style=""); rows --td-tree-row-h.
  * State: [aria-expanded] (arrow turned 90° — a FUNCTIONAL transform, minimal-surfaces rule 4), [aria-busy] (the arrow
  * spins; reduced motion → static), [data-load="error"], [aria-selected] (single), [aria-checked="true|false|mixed"]
@@ -15385,7 +15385,7 @@
 
 /* ---- src/styles/components/tree-select.css ---- */
 /*
- * td-tree-select (src/form/td-tree-select.js) — v0.29.0, plan v0.29.0-tree M9.
+ * td-tree-select (src/form/td-tree-select.js) — v0.29.0
  * Control box = the field look (solid, --td-field-* tokens like td-dropdown): input / trigger + clear button + arrow.
  * Popup = body-portaled small popup (minimal surfaces: .td-glass-surface--strong = 94 % + blur(12px) + thin border +
  * soft shadow), fade only; the tree inside is a <td-tree> (components/tree.css), its scroller capped by JS (CSSOM).
@@ -16010,7 +16010,7 @@
 	}
 
 	/*
-	 * v0.49.0 stepper (`<td-number-input stepper>`, plan v0.49.0-choice-stepper QĐ 14–21): − / + real buttons at both
+	 * v0.49.0 stepper (`<td-number-input stepper>`, CHANGELOG v0.49.0): − / + real buttons at both
 	 * ends of the box, out of the Tab order, centred digits. Pressed = colour only (ADR 0019); touch action
 	 * "manipulation" (fast repeated taps never double-tap zoom on iOS — design/touch.md table). Before define (SSR) the
 	 * buttons keep their place but are hidden: no layout shift, no dead control.
@@ -16148,7 +16148,7 @@
 	td-repeater {
 		display: block;
 		min-inline-size: 0; /* shrink in grid / flex tracks (ADR 0014 §5, v0.34.0) */
-		container: td-repeater / inline-size; /* v0.34.0 (plan QĐ 12): needs its width from the parent */
+		container: td-repeater / inline-size; /* v0.34.0: needs its width from the parent */
 	}
 
 	/* same look as a field label (.td-field__label); explicit metrics: a host reset never changes them */
@@ -16274,12 +16274,12 @@
 	}
 
 	/*
-	 * v0.34.0 (plan QĐ 12): below 480px of repeater width the tool cluster (drag / ↑ / ↓ / ×) is its own row, aligned to
+	 * v0.34.0: below 480px of repeater width the tool cluster (drag / ↑ / ↓ / ×) is its own row, aligned to
 	 * the end, under the fields — in the default flex row (full-width flex item) and in an app grid row (spans every
 	 * track → auto-placed on a new grid row). An app rule placing the cluster explicitly (unlayered) still wins.
 	 */
 	@container td-repeater (width < 480px) {
-		/* v0.36.0 (plan QĐ 63, mobile UX audit: 180 px per row at 360): in a flex row the cluster SHARES the last line
+		/* v0.36.0 (mobile UX audit: 180 px per row at 360): in a flex row the cluster SHARES the last line
 		   with the short field before it (e.g. quantity) when it fits, aligned to the end — a line of its own only when
 		   it does not; in an app grid row it still spans every track */
 		.td-repeater__actions {
@@ -16747,13 +16747,13 @@
 /* ---- src/styles/components/thumb.css ---- */
 /*
  * Thumbnail loader cells (src/utils/thumb-loader.js) — shared by td-media-picker (v0.111.0), td-media-field and
- * td-media-gallery (v0.112.0, plan v0.112.0-media-field-gallery-thumb-loader QĐ6). Moved out of media-picker.css so a
+ * td-media-gallery (v0.112.0). Moved out of media-picker.css so a
  * page with only a field / gallery gets the same waiting shimmer + failed frame. The cell must be positioned
  * (`position: relative`) by its component.
  */
 @layer td.component {
 	/*
-	 * v0.111.0 (plan v0.111.0-media-picker-thumb-loader, QĐ3): thumbnails through the loader (src/utils/thumb-loader.js).
+	 * v0.111.0: thumbnails through the loader (src/utils/thumb-loader.js).
 	 * Only under the loader's root class + a marked cell, so `thumbLoader: false` keeps the pre-0.111 look. The image stays
 	 * in the layout (opacity, never display:none: the browser still decodes it) and fades in once loaded; until then the
 	 * cell shimmers (the kit skeleton's band); a failed cell shows a faint picture frame, never a broken-image icon.
@@ -16807,7 +16807,7 @@
 
 /* ---- src/styles/components/media-picker.css ---- */
 /*
- * td-media-picker (src/feedback/td-media-picker.js) — v0.33.0 dcms2 parity (plan v0.33.0-media-picker-dcms-parity,
+ * td-media-picker (src/feedback/td-media-picker.js) — v0.33.0 dcms2 parity (CHANGELOG v0.33.0,
  * decisions 4-19). The shell IS the td-modal DOM + modal.css (`.td-modal--viewport`: full viewport at every size, fade
  * only, safe-area); this file lays out the content. Content layer: solid surfaces, no glass. State only through
  * attributes set by JS:
@@ -17052,7 +17052,7 @@
 		container-type: normal;
 	}
 
-	/* --- v0.36.0 (plan QĐ 49): < 1024 the facets leave the toolbar for ONE "Bộ lọc" button (+ committed-count badge)
+	/* --- v0.36.0: < 1024 the facets leave the toolbar for ONE "Bộ lọc" button (+ committed-count badge)
 	   opening the filter sheet (media-picker-filters.js); ≥ 1024 the dcms2 one-row toolbar is unchanged --- */
 	.td-media-picker__filter {
 		position: relative;
@@ -17109,7 +17109,7 @@
 		}
 	}
 
-	/* review ISSUE-4 (plan QĐ 57): 720–1023 the detail column collapses while nothing is viewed (empty state) — the grid
+	/* review ISSUE-4: 720–1023 the detail column collapses while nothing is viewed (empty state) — the grid
 	   takes the full width; it comes back as soon as a manual / auto preview sets an asset */
 	@media (min-width: 720px) and (max-width: 1023.98px) {
 		.td-media-picker[data-detail-empty] .td-media-picker__detail {
@@ -17391,7 +17391,7 @@
 	}
 
 	/*
-	 * v0.93.0 (plan v0.93.0-media-picker-grid-drop): files dropped on the picker. The results pane shows the drag state
+	 * v0.93.0: files dropped on the picker. The results pane shows the drag state
 	 * ([data-drop="over"], the dropzone's active tokens; information, never hover-dependent) + the lazily created hint;
 	 * a dropped file is a placeholder card first in the grid (.td-media-picker__card--upload [data-upload]) — greyed
 	 * canvas preview under a veil, progress bar, Thử lại / × — then a regular card once [data-upload="done"].
@@ -17489,7 +17489,7 @@
 		padding-inline: 0.5rem;
 	}
 
-	/* v0.95.0 (plan E): ≥ 2 failed dropped files → one strip right before the grid (td-alert--danger look) */
+	/* v0.95.0: ≥ 2 failed dropped files → one strip right before the grid (td-alert--danger look) */
 	.td-media-picker__upload-failed {
 		flex: none;
 		flex-wrap: wrap;
@@ -17515,7 +17515,7 @@
 		display: none;
 	}
 
-	/* v0.95.0 (plan F): "Đã có trong thư viện" — an exact-reused drop resolved to this asset */
+	/* v0.95.0: "Đã có trong thư viện" — an exact-reused drop resolved to this asset */
 	.td-media-picker__reused {
 		align-self: flex-start;
 	}
@@ -17602,7 +17602,7 @@
 		padding-inline-end: 1rem; /* v0.89.0: symmetric while empty, so the empty state sits on the pane's centre line */
 	}
 
-	/* v0.89.0 (plan v0.89.0-media-picker-empty): both panes' empty states — centred in what is left of the pane (flex 1
+	/* v0.89.0: both panes' empty states — centred in what is left of the pane (flex 1
 	   + a floor so a short pane scrolls instead of squashing it), no card (no dashed border, no fill), a 40px icon in a
 	   soft round tile, then title, one hint line, optional action. Scoped here: td-empty-state itself is unchanged. */
 	.td-media-picker__empty:not([hidden]),
@@ -17637,7 +17637,7 @@
 		overflow-wrap: anywhere;
 	}
 
-	/* review ISSUE-3 (plan QĐ 56): the "Quay lại" arrow lives in the dialog header — only < 720 while the pane is open */
+	/* review ISSUE-3 (CHANGELOG v0.89.0): the "Quay lại" arrow lives in the dialog header — only < 720 while the pane is open */
 	.td-media-picker__back {
 		display: none;
 		flex: none;
@@ -18131,7 +18131,7 @@
 	}
 
 	/*
-	 * v0.66.0 (K8, plan v0.66.0-media-collections): collections. Breadcrumb `.td-media-picker__crumbs` (inside a collection)
+	 * v0.66.0 (K8): collections. Breadcrumb `.td-media-picker__crumbs` (inside a collection)
 	 * and the collection strip `.td-media-picker__colls` (top level), both before the grid in the results scroller; built
 	 * only in collection-enabled sessions. The strip is ONE row of 120–160px cards that scrolls inline when it overflows
 	 * (native scroll, no touch-action — like td-carousel); cover 4:3, one-line name, muted count.
@@ -18533,7 +18533,7 @@
 		padding-inline: 0.5rem;
 	}
 
-	/* v0.36.0 (plan QĐ 58, mobile UX audit — replaces v0.33 decision 20's full viewport): < 720 the upload dialog is the
+	/* v0.36.0 (mobile UX audit — replaces v0.33 decision 20's full viewport): < 720 the upload dialog is the
 	   kit's ordinary bottom sheet, as tall as its content (≤ 90dvh, safe-area from modal.css); the footer held only
 	   "Đóng" — the header × does that, so the footer is dropped. */
 	@media (max-width: 719.98px) {
@@ -18551,7 +18551,7 @@
 
 /* ---- src/styles/components/media-field.css ---- */
 /*
- * td-media-field (src/form/td-media-field.js) — v0.32.0, plan v0.32.0-media-picker M6 (field). Content layer: solid
+ * td-media-field (src/form/td-media-field.js) — v0.32.0 (field). Content layer: solid
  * surfaces, never glass (minimal surfaces).
  * Frame: `display: grid`, the SVG sizer (viewBox = the aspect ratio, same markup in PHP and JS — no CSSOM) and the open
  * button share one cell, so the box keeps its ratio before AND after the upgrade. No sizer (no / invalid
@@ -18562,21 +18562,21 @@
  * Before define (php/td.php td_media_field): the open button and the tool buttons are `visibility: hidden` (no dead control;
  * the box, sizer and preview stay → no layout shift).
  * Tokens: --td-media-field-w (host inline size), --td-media-field-empty-h, --td-media-field-max-h.
- * v0.71.0 (plan v0.71.0-field-frame-table-empty, K10): --td-media-field-frame-w = the inline size of the image FRAME alone (a length or
+ * v0.71.0 (K10): --td-media-field-frame-w = the inline size of the image FRAME alone (a length or
  * a % of the host, default 100%, capped at the host). The label, the alt field, the helper text and the error
  * keep the width of the HOST — a small square logo field no longer squeezes them into its own width.
- * v0.35 (plan v0.35.0-cropper decisions 28, 30): the crop button (.td-media-field__crop-btn, since v0.79.0 an icon tool next
+ * v0.35 (CHANGELOG v0.35.0): the crop button (.td-media-field__crop-btn, since v0.79.0 an icon tool next
  * to the X), the crop source error (.td-media-field__status, role="status", text only) and the crop preview of
  * `td-media-field[croppable]` with a ratio: the `<img>` is sized / offset so the frame shows exactly the cropped area
  * from the private unitless CSSOM properties --_td-mf-crop-x / -y / -w / -h (set by JS only when the crop's pixel ratio
  * is within 2 % of the frame's; absent → 0 / 0 / 1 / 1 = the plain cover box). Physical left / top: the crop is in
  * image coordinates (RTL too).
- * v0.77.0 (plan v0.77.0-media-field-square): the preview is a 1:1 SQUARE by default (any `aspect-ratio`, any image), the image
+ * v0.77.0: the preview is a 1:1 SQUARE by default (any `aspect-ratio`, any image), the image
  * `object-fit: contain`; side = min(--td-media-field-frame-w, 100% of the host, --td-media-field-max-h) (min() inside
  * inline-size, no max-*). The sizer is hidden; `aspect-ratio` still drives the crop ratio and the empty-state label.
  * `td-media-field[preview-shape="ratio" i]` keeps every rule above (the pre-0.77 frame). A croppable field with a crop shows
  * the cropped area contained in the square: `span.td-media-field__view` (--_td-mf-view-w / -h, unitless, set by JS).
- * v0.79.0 (plan v0.79.0-media-field-placeholder, the dcms2 placeholder): no Đổi ảnh / Gỡ text buttons — the whole frame
+ * v0.79.0 (the dcms2 placeholder): no Đổi ảnh / Gỡ text buttons — the whole frame
  * (.td-media-field__open) chooses / changes the asset; .td-media-field__tools (absolute, top-end corner of the frame, over the
  * image) holds the round tool buttons: the red X (remove) and, when croppable, the crop icon. Fine pointers: shown on frame
  * :hover / :focus-within; coarse / no-hover: always shown (touch standard, ADR 0019). The ratio text sits below the frame;
@@ -18602,7 +18602,7 @@
 		inline-size: var(--td-media-field-w, 100%);
 		min-inline-size: 0; /* shrink in grid / flex tracks (ADR 0014 §5, v0.34.0) */
 		max-inline-size: 100%;
-		/* v0.34.0 (plan QĐ 12): needs a width from the parent — --td-media-field-w a length / %, never fit-content */
+		/* v0.34.0: needs a width from the parent — --td-media-field-w a length / %, never fit-content */
 		container: td-media-field / inline-size;
 		font-family: var(--td-font-sans);
 		font-size: var(--td-text-sm);
@@ -19094,7 +19094,7 @@
 
 /* ---- src/styles/components/media-gallery.css ---- */
 /*
- * td-media-gallery (src/form/td-media-gallery.js) — v0.43.0, plan v0.43.0-media-gallery decisions 3, 10-13, 21-23
+ * td-media-gallery (src/form/td-media-gallery.js) — v0.43.0
  * (ADR 0021). Content layer: solid surfaces, never glass (minimal surfaces). Colours: semantic tokens only (badges = the tooltip chip tokens; the theme
  * contract — generated palettes stay readable); no new colour token.
  * List: a fixed grid `repeat(auto-fill, minmax(--td-media-gallery-tile-min, 1fr))` — never justified (a row height that
@@ -19476,7 +19476,7 @@
 		min-inline-size: 0;
 	}
 
-	/* v0.51.0 (plan v0.51.0-gallery-caption QĐ 20): the caption = the alt's twin (same small field control, full tile
+	/* v0.51.0: the caption = the alt's twin (same small field control, full tile
 	   width); multiline = a 2-row textarea the user may grow (block axis only) */
 	.td-media-gallery__caption-field {
 		--_td-field-h: var(--td-field-h-sm);
@@ -19858,8 +19858,8 @@
 
 /* ---- src/styles/components/cropper.css ---- */
 /*
- * td-cropper (src/form/td-cropper.js) + the shared crop dialog (src/feedback/crop-dialog.js) — v0.35.0, plan
- * v0.35.0-cropper decisions 19-22 (ADR 0014 responsive, ADR 0011 minimal surfaces).
+ * td-cropper (src/form/td-cropper.js) + the shared crop dialog (src/feedback/crop-dialog.js) — v0.35.0:
+ * (ADR 0014 responsive, ADR 0011 minimal surfaces).
  * Content layer → solid toolbar controls; the box = a 1 px light line + a 1 px dark outer line (visible on any image),
  * the outside dimmed by the box's own spread shadow inside the overflow-hidden stage; no blur, no decorative shadow.
  * State (JS, never visual classes): host [data-state="loading|ready|error"] [data-error] [data-locked] (4 corners only)
@@ -19868,7 +19868,7 @@
  * CSSOM (JS, on the host, display px): --_tdc-img-x/y/w/h (image rect in the stage padding box), --_tdc-box-x/y/w/h
  * (relative to the image), --_tdc-focal-x/y (relative to the image). Physical coordinates (left / top) also under RTL.
  * Dialog: root .td-modal.td-modal--lg.td-crop-dialog — lg box from 720 px; full viewport below 720 px and when short.
- * v0.73.0 pan mode (plan cropper-pan-mode M1): host [data-mode="pan"] (the frame stands still, the image moves under it)
+ * v0.73.0 pan mode: host [data-mode="pan"] (the frame stands still, the image moves under it)
  * and [data-shape="circle"] — constants set by JS, absent in box mode, so every rule of them is at the end of this file
  * and no older rule changes. Same CSSOM properties: the image rect is larger than the stage, the box sits inside it.
  * v0.113.0 focal mode: host [data-mode="focal"] (JS constant) — the box, ratios, zoom and focal toggle are hidden; rules
@@ -20443,7 +20443,7 @@
 	}
 }
 
-/* ===== v0.73.0 pan mode: a fixed frame, the image is dragged / zoomed under it (plan cropper-pan-mode M1) ===== */
+/* ===== v0.73.0 pan mode: a fixed frame, the image is dragged / zoomed under it  ===== */
 @layer td.component {
 	/* the frame = the content box of the stage; (0,2,1) also beats the coarse-pointer padding above */
 	td-cropper[data-mode="pan"] .td-cropper__stage {
@@ -20488,7 +20488,7 @@
 	}
 }
 
-/* ===== v0.113.0 focal mode: a focal point only, no crop (plan v0.113.0-focal-only-mode QĐ1) ===== */
+/* ===== v0.113.0 focal mode: a focal point only, no crop (CHANGELOG v0.113.0) ===== */
 @layer td.component {
 	/* no box: its line, dim, grid and handles go with it (the whole image stays undimmed); no ratios, no zoom, and the
 	   focal tool is always on (no toggle) — "Đặt lại" is the only tool left */
@@ -20867,7 +20867,7 @@
 
 /* ---- src/styles/components/filter-chips.css ---- */
 /*
- * td-filter-chips (src/display/td-filter-chips.js) — v0.39.0, plan v0.39.0-filters-range QĐ 11–16.
+ * td-filter-chips (src/display/td-filter-chips.js) — v0.39.0.
  * Content layer (minimal surfaces, ADR 0011): solid capsules (fill + one hairline), no shadow, no blur.
  * State: [hidden] on the host (no items) · [data-removable] on a chip · [data-scroll-start] / [data-scroll-end] on the
  * list (edge fade while one scrolling row clips, set by JS on scroll / resize) · :focus-visible.
@@ -21131,7 +21131,7 @@
 
 /* ---- src/styles/components/datetime-range.css ---- */
 /*
- * td-datetime-range (src/form/td-datetime-range.js) — v0.40.0, plan v0.39.0-filters-range QĐ 17–26.
+ * td-datetime-range (src/form/td-datetime-range.js) — v0.40.0, CHANGELOG v0.39.0.
  * Blocks: .td-dtr (host: label + field-look trigger, like .td-dtp), .td-dtr__natives (the no-JS block of php
  * td_datetime_range: two native date / datetime-local inputs, shown only while the element is not defined),
  * .td-dtr-panel (dialog body since v0.61.0: preset chips, the "Từ | Đến" switch, ONE calendar (.td-cal of calendar.css, painted
@@ -21280,7 +21280,7 @@
 	}
 
 	/*
-	 * v0.63.0 `editable` (plan v0.63.0-typed-dates B): [label] / [start input | "–" | end input | calendar button] on one grid;
+	 * v0.63.0 `editable` (CHANGELOG v0.63.0 B): [label] / [start input | "–" | end input | calendar button] on one grid;
 	 * the box's ::before draws the 0.62 trigger's field look across the control row (like .td-dtp--editable), its states read
 	 * from the parts: :focus-within (ring), open, an error on either input, disabled. Inputs and button are transparent on top.
 	 */
@@ -21491,7 +21491,7 @@
 	}
 
 	/*
-	 * v0.51.1 pre-upgrade parity (ADR 0025, plan v0.51.1 D4): JS expected → the two native inputs sit in ONE field box
+	 * v0.51.1 pre-upgrade parity (ADR 0025, CHANGELOG v0.51.1 D4): JS expected → the two native inputs sit in ONE field box
 	 * styled like the closed trigger (border, radius, height, padding, focus ring), "Từ" a name for assistive tech only,
 	 * "Đến" shown as a "–" separator (generated, empty alt text) — the box matches the upgraded trigger's box. Accepted
 	 * difference: the date text inside is the browser's own format (and its calendar icon). No JS (scripting: none): the
@@ -22081,7 +22081,7 @@
 
 /* ---- src/styles/components/steps.css ---- */
 /*
- * td-steps (src/display/td-steps.js) — v0.45.0, plan v0.45.0-steps-timeline QĐ S3, S6, C1–C3.
+ * td-steps (src/display/td-steps.js) — v0.45.0.
  * Content layer (minimal surfaces, ADR 0011): solid discs + one hairline, no shadow, no blur, no scale — a step change
  * only changes colours (≤ --td-dur-fast; reduced motion → none).
  * State: [data-state="done|current|error|upcoming"] and [data-disabled] on the li · aria-current="step" on the anchor
@@ -22447,7 +22447,7 @@
 
 /* ---- src/styles/components/timeline.css ---- */
 /*
- * td-timeline (src/display/td-timeline.js) — v0.45.0, plan v0.45.0-steps-timeline QĐ T5, T8, T9, T11, C1–C3.
+ * td-timeline (src/display/td-timeline.js) — v0.45.0.
  * Content layer (minimal surfaces, ADR 0011): solid marker discs + one hairline, a plain connector line, no shadow,
  * no blur. Tone / icon are DECORATION (the marker is aria-hidden): the information is in the title.
  * State: [data-tone="neutral|success|warning|danger|info"] on the li · details[open] · host [aria-busy] · an empty
@@ -22821,7 +22821,7 @@
 
 /* ---- src/styles/components/diff.css ---- */
 /*
- * td-diff (src/display/td-diff.js) — v0.46.0, CHANGELOG v0.46.0 QĐ 11–18.
+ * td-diff (src/display/td-diff.js) — v0.46.0.
  * Content layer (minimal surfaces, ADR 0011): solid content on the page — hairlines, a muted head, tinted cells; no
  * shadow, no blur, no hover on rows (nothing is interactive but the native <summary> controls).
  * One DOM, two layouts (CSS only, ADR 0014): the host is `container: td-diff / inline-size`; `view="auto"` (default)
@@ -23207,7 +23207,7 @@
 
 /* ---- src/styles/components/check-matrix.css ---- */
 /*
- * td-check-matrix (src/form/td-check-matrix.js) — v0.47.0, plan v0.47.0-check-matrix QĐ 15–26, 31–32. Content-layer
+ * td-check-matrix (src/form/td-check-matrix.js) — v0.47.0. Content-layer
  * control: solid, never glass (minimal surfaces). `<table role="grid">` inside one scroll box (both axes, max-height
  * token, QĐ 20): sticky header rows + sticky bulk / label columns on OPAQUE fills, hairline at the sticky edges.
  * Each cell = a native checkbox covering the cell (opacity 0 → the touch target is the whole cell) + the shared tick
@@ -25262,7 +25262,7 @@
 
 /* ---- src/styles/components/choice-group.css ---- */
 /*
- * td-choice-group (src/form/td-choice-group.js, v0.49.0 — plan v0.49.0-choice-stepper) — one of N as buttons or swatches.
+ * td-choice-group (src/form/td-choice-group.js, v0.49.0 — CHANGELOG v0.49.0) — one of N as buttons or swatches.
  * Minimal surfaces (ADR 0011): solid control fill, one thin border, no shadow; selected = a 2px INK ring (shape, not only
  * colour — WCAG 1.4.1) drawn without layout shift; focus = the kit focus colour as an outline outside the face.
  * State (never visual classes): the native radio's :checked / :disabled / :focus-visible, read on its sibling face
@@ -25280,14 +25280,14 @@
 		/* v0.80.0 corner tick of the selected option: size, and `display` value (`none` turns it off) */
 		--td-choice-mark-size: 18px;
 		--td-choice-mark: block;
-		/* v0.52.0 segmented (plan v0.52.0 QĐ 15): trough padding, pill radius, segment height (md; sm / lg on the variant) */
+		/* v0.52.0 segmented (CHANGELOG v0.52.0): trough padding, pill radius, segment height (md; sm / lg on the variant) */
 		/* v0.87.0 tiles: the narrowest tile (the grid fills the row with equal square tiles) + the icon size */
 		--td-choice-tile-min: 5.5rem;
 		--td-choice-tile-icon: 1.75rem;
 		--td-choice-seg-pad: 3px;
 		--td-choice-seg-radius: var(--td-radius-full);
 		--td-choice-seg-h: 2.5rem;
-		/* v0.53.1 (plan v0.53.1-segmented-layout QĐ 4): segment geometry — md values = v0.52; sm / lg set again on the
+		/* v0.53.1: segment geometry — md values = v0.52; sm / lg set again on the
 		   variant (.td-choice--sm / --lg) */
 		--td-choice-seg-gap: 2px;
 		--td-choice-seg-px: 0.875rem;
@@ -25301,7 +25301,7 @@
 		--td-choice-bg: var(--td-control-bg);
 		--td-choice-border: var(--td-control-border-soft);
 		--td-choice-border-hover: var(--td-control-border-hover);
-		/* v0.80.0: the selected option follows the site accent — tint + 2px ring + a corner tick (plan v0.80.0). Keep the old
+		/* v0.80.0: the selected option follows the site accent — tint + 2px ring + a corner tick (CHANGELOG v0.80.0). Keep the old
 		   ink look: --td-choice-selected: var(--td-color-text); --td-choice-selected-bg: var(--td-choice-bg); --td-choice-mark: none */
 		--td-choice-selected: var(--td-accent);
 		--td-choice-selected-bg: color-mix(in srgb, var(--td-accent) 10%, var(--td-choice-bg));
@@ -25717,11 +25717,11 @@
 		}
 	}
 
-	/* --- segmented (v0.52.0, plan v0.52.0-toggle-tone-segmented QĐ 12–15) — a compact pill bar for ONE value (theme
+	/* --- segmented (v0.52.0) — a compact pill bar for ONE value (theme
 	   switcher: Tự động / Sáng / Tối). Radio-group semantics (ADR 0023), NOT a tablist. Equal-width segments (= the
 	   widest), a STATIC pill per selected segment (no sliding indicator): control surface + a 1px ring ≥ 3:1 against the
 	   trough AND the pill + semibold text (shape + weight, not only colour — WCAG 1.4.1 / 1.4.11). --- */
-	/* v0.53.1 (plan v0.53.1-segmented-layout): sm is tighter (px 0.375rem, icon 1rem, icon gap 0.25rem — RL5) */
+	/* v0.53.1: sm is tighter (px 0.375rem, icon 1rem, icon gap 0.25rem — RL5) */
 	.td-choice--sm {
 		--td-choice-seg-h: 2rem;
 		--td-choice-seg-px: 0.375rem;
@@ -25967,7 +25967,7 @@
 
 /* ---- src/styles/components/rating.css ---- */
 /*
- * td-rating (src/display/td-rating.js) — v0.50.0, plan v0.50.0-rating-carousel R1–R13. Read-only stars, content layer
+ * td-rating (src/display/td-rating.js) — v0.50.0 R1–R13. Read-only stars, content layer
  * (minimal surfaces, ADR 0011): no surface, no shadow. Works without JS (PHP td_rating prints the full tree).
  * Each star = two registry `star` icons stacked: `.td-rating__off` (decorative light fill — the value is always given as
  * text) + `.td-rating__on` clipped to `--_td-rating-fill` from the inline-start edge. The fill comes from `data-fill`
@@ -26114,7 +26114,7 @@
 
 /* ---- src/styles/components/carousel.css ---- */
 /*
- * td-carousel (src/display/td-carousel.js) — v0.50.0, plan v0.50.0-rating-carousel C1–C21, ADR 0024.
+ * td-carousel (src/display/td-carousel.js) — v0.50.0 C1–C21, ADR 0024.
  * A native horizontal scroller with CSS scroll-snap; no autoplay, no loop, no drag, no custom gesture. The strip has no
  * surface of its own (minimal surfaces, ADR 0011): the slides are the site's cards. Buttons = solid secondary discs
  * (one lift shadow); page dots = buttons (current one = a longer pill, not only a colour).
@@ -26518,7 +26518,7 @@
 
 /* ---- src/styles/components/rich-text.css ---- */
 /*
- * td-rich-text (src/form/td-rich-text.js) — v0.88.0, plan v0.88.0-rich-text lane C. Minimal surfaces (ADR 0011): the
+ * td-rich-text (src/form/td-rich-text.js) — v0.88.0 lane C. Minimal surfaces (ADR 0011): the
  * editor is a field (same fill, border, radius, focus ring as td-input-field); the toolbar above it is a row of ghost
  * action buttons (no surface of its own). The link dialog (v0.91.0) is a td-modal whose body is `.td-rich-text-link`:
  * kit field markup (.td-field, .td-field__control — touch font size from field.css) and native .td-checkbox ticks.
@@ -26731,7 +26731,7 @@
 
 /* ---- src/styles/components/page-actions.css ---- */
 /*
- * td-page-actions (src/display/td-page-actions.js) — v0.96.0, CHANGELOG v0.96.0 §6.
+ * td-page-actions (src/display/td-page-actions.js) — v0.96.0
  * The page's action buttons next to its title (h1), folded by the shared policy (src/utils/action-fold.js): the first 2
  * secondaries + the primary last; the rest in a "…" menu; a narrow title row (< 480px) → primary + "…".
  * No JS (`:not(:defined)`): every button shows and the row wraps — nothing is lost. With JS: one line, the host takes the
@@ -26805,7 +26805,7 @@
 
 /* ---- src/styles/components/toolbar.css ---- */
 /*
- * td-toolbar (src/display/td-toolbar.js) — v0.133.0, CHANGELOG v0.133.0. A toolbar around the
+ * td-toolbar (src/display/td-toolbar.js) — v0.133.0. A toolbar around the
  * site's own buttons: one row that WRAPS onto more lines when narrow (no overflow menu in this version). The rules are on
  * the tag, so server markup / a not-yet-defined host already wraps. No surface of its own (minimal surfaces, ADR 0011):
  * the buttons are the kit's .td-btn--action (hover gate, pressed state, coarse 44 × 44 live in action-button.css).

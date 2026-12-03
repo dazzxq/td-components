@@ -1,6 +1,6 @@
 {
   "$schema": "td-icons-search/1",
-  "$comment": "AUTHORED SOURCE of the icon search metadata (v0.94.0, plan v0.94.0-icons-picker §5.2): one entry per icon of icons.json (same names; no alias, no Font Awesome name) — label = Vietnamese name shown by td-icon-picker; keywords.en / keywords.vi = search words (searched without diacritics). Rules: src/icons/icon-search-schema.js. Edit here, then `npm run build:icons` (generates src/icons/icons-search.js). VI wording partly from dsuite resources/icons (owner-written); EN written for td (Lucide tags, ISC, as reference).",
+  "$comment": "AUTHORED SOURCE of the icon search metadata (v0.94.0): one entry per icon of icons.json (same names; no alias, no Font Awesome name) — label = Vietnamese name shown by td-icon-picker; keywords.en / keywords.vi = search words (searched without diacritics). Rules: src/icons/icon-search-schema.js. Edit here, then `npm run build:icons` (generates src/icons/icons-search.js). VI wording partly from dsuite resources/icons (owner-written); EN written for td (Lucide tags, ISC, as reference).",
   "icons": {
     "close": {
       "label": "Đóng",

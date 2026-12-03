@@ -1,12 +1,12 @@
 /**
- * v0.35.0 (plan v0.35.0-cropper M1, decisions 4-13; ADR 0015) — pure crop geometry of `<td-cropper>`.
+ * v0.35.0 (CHANGELOG v0.35.0; ADR 0015) — pure crop geometry of `<td-cropper>`.
  *
  * Model space = pixels of the ORIGINAL image in display orientation (`W × H`). A crop rect is `{ x, y, w, h }` (floats).
  * Everything here is pure (no DOM): the element turns pointer / key / wheel input into calls of these functions and
  * renders the result with CSSOM. Output is numbers only — this module (like the element and the dialog) never creates
  * pixels (no canvas, no blob, no network; guard test in crop-geometry.test.js).
  *
- * v0.73.0 (plan cropper-pan-mode M1): `mode="pan"` keeps the SAME model rect — the frame stands still on screen and the
+ * v0.73.0: `mode="pan"` keeps the SAME model rect — the frame stands still on screen and the
  * image is laid out under it (`panFrame` / `panFit`); input maps through `panBy` / `panZoom` / `panPinch` / `panRatio`,
  * the zoom slider through `panZoomToT` / `panTToWidth`.
  *
@@ -344,7 +344,7 @@ export function wheelFactor(deltaY, deltaMode = 0) {
 }
 
 /**
- * v0.36.0 (plan QĐ 70): is this wheel event a TRACKPAD scroll (small pixel deltas, many per frame) rather than a mouse
+ * v0.36.0: is this wheel event a TRACKPAD scroll (small pixel deltas, many per frame) rather than a mouse
  * wheel notch? Notches (`deltaMode` line / page, or ≥ 50px) keep the per-event step of wheelFactor().
  * @param {number} deltaY @param {number} [deltaMode]
  * @returns {boolean}
@@ -357,7 +357,7 @@ export function isTrackpadDelta(deltaY, deltaMode = 0) {
 export const WHEEL_FRAME_CAP = 1.1;
 
 /**
- * v0.36.0 (plan QĐ 70): the zoom factor of ONE frame of accumulated trackpad pixels — same curve as wheelFactor(),
+ * v0.36.0: the zoom factor of ONE frame of accumulated trackpad pixels — same curve as wheelFactor(),
  * capped at ±WHEEL_FRAME_CAP per frame so a burst of small deltas zooms smoothly instead of jumping.
  * @param {number} accPx summed deltaY of the frame (pixels)
  * @returns {number} factor (1 = no change)
@@ -367,7 +367,7 @@ export function dampedWheelFactor(accPx) {
   return clamp(Math.exp(accPx * 0.002), 1 / WHEEL_FRAME_CAP, WHEEL_FRAME_CAP);
 }
 
-// --- v0.73.0 pan mode (plan cropper-pan-mode M1): a fixed frame on screen, the image moves / zooms under it ---
+// --- v0.73.0 pan mode: a fixed frame on screen, the image moves / zooms under it ---
 
 /**
  * The frame of pan mode: the largest rect of `ratio` centred in the `bw × bh` content box of the stage (display px).

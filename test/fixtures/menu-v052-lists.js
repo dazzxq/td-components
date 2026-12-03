@@ -1,5 +1,5 @@
 /**
- * v0.53.0 M2 regression fixture (plan v0.53.0-menu-custom-item QĐ 1): menus WITHOUT a custom item must render
+ * v0.53.0 M2 regression fixture (CHANGELOG v0.53.0): menus WITHOUT a custom item must render
  * byte-identical to v0.52.0. These lists were rendered by the v0.52.0 TdMenu (main 566b310) into
  * menu-v052-dom.json; td-v053-menu-custom.browser-test.js renders them again and compares.
  */

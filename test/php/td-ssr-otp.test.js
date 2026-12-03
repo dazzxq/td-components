@@ -1,4 +1,4 @@
-// v0.36.0 (plan v0.36.0-polish QĐ 42–48) — PHP side of the additive otp-input@1 options length / charset / case:
+// v0.36.0 — PHP side of the additive otp-input@1 options length / charset / case:
 //   - td__otp_value() == src/utils/otp.js otpNormalize() on OTP_CASES (parity), length parsing == OTP_LENGTH_CASES;
 //   - invalid length / charset / case → the default + ONE E_USER_WARNING each;
 //   - the 6-digit numeric markup is byte-identical to v0.35 (golden), 8 digits / 5 alphanumerics carry data-length,

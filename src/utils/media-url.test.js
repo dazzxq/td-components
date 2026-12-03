@@ -1,4 +1,4 @@
-// v0.32.0 (CHANGELOG v0.32.0, decision 30) — safeMediaUrl: the ONE gate for every `src`
+// v0.32.0 — safeMediaUrl: the ONE gate for every `src`
 // the media picker / media field set. Resolved against a fake base (no DOM in Node).
 import { describe, it } from 'node:test';
 import assert from 'node:assert/strict';
@@ -61,7 +61,7 @@ describe('safeMediaUrl — schemes', () => {
   });
 });
 
-// v0.33.0 (plan v0.33.0-media-picker-dcms-parity, decision 24 / invariant 31b) — safeLinkUrl: the gate for usage links
+// v0.33.0 (CHANGELOG v0.33.0 / invariant 31b) — safeLinkUrl: the gate for usage links
 // of a blocked delete (`<a href target="_blank">`). Same allowlist as safeMediaUrl, and NEVER blob:.
 describe('safeLinkUrl — usage links', () => {
   it('https / relative / root-relative → normalised href', () => {

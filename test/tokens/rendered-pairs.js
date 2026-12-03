@@ -1,6 +1,6 @@
 /* v0.42.0 impl review round 2 (ISSUE-3…6 + systematic pass): every RENDERED (foreground, background) pair of the
  * scheme-dependent component tokens, read from the component CSS (not from the generator's constraint list) —
- * shared by the node fuzz (palette.test.js) and documented in the plan's implementation notes. Translucent layers are
+ * shared by the node fuzz (palette.test.js) and documented in the design's implementation notes. Translucent layers are
  * composited right to left (`[top, …, base]`). Test-only (test/ is not shipped); the page gate imports it in the browser. */
 
 const BASES = ['--td-color-bg', '--td-color-surface', '--td-color-surface-raised'];
@@ -85,7 +85,7 @@ export function renderedPairs() {
   add('gallery tile button pressed', '--td-color-text', ['--td-color-pressed', '--td-color-surface']);
   add('gallery badge', '--td-tooltip-fg', ['--td-tooltip-bg']); // cover / video badge = the tooltip chip
   add('gallery file name', '--td-color-text', ['--td-color-surface-muted']);
-  // v0.51.0 (plan v0.51.0-gallery-caption QĐ 10, M6): the counter (note / limit / over) + the inline error sit on the tile
+  // v0.51.0: the counter (note / limit / over) + the inline error sit on the tile
   // surface; the caption placeholder on the field control (field.css: --td-field-note / --td-field-placeholder =
   // --td-color-text-muted, --td-field-error = --td-color-error, --td-field-bg = --td-control-bg — the theme tokens)
   add('gallery counter', '--td-color-text-muted', ['--td-color-surface']);

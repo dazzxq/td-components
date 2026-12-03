@@ -6,7 +6,7 @@ import '../form/td-number-input.js';
 import { TdModal } from '../feedback/td-modal.js';
 
 /**
- * v0.59.0 (plan v0.59.0-dsuite-small, acceptance 1): the DOM of every component the release touches, WITHOUT the new
+ * v0.59.0: the DOM of every component the release touches, WITHOUT the new
  * options, must stay character-identical to v0.58.0. `CAPTURES` builds each case; td-v059-baseline.engines.browser-test.js
  * compares the result with `BASELINE` (captured from v0.58.0 `27ddc34` before any v0.59.0 change). Generated ids (modal /
  * picker sequence numbers) are normalised.

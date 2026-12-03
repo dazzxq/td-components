@@ -1,4 +1,4 @@
-// v0.44.0 (plan v0.44.0-confirm-dirty §C, QĐ 18-24, M4) — trackFormDirty() in Chromium, Firefox AND WebKit: snapshot
+// v0.44.0 (CHANGELOG v0.44.0 §C, QĐ 18-24, M4) — trackFormDirty() in Chromium, Firefox AND WebKit: snapshot
 // semantics, td controls, td-table (select-change only), repeater, File identity, synchronous beforeunload arming, no
 // fake dirty on hydrate / code assignments, reset, submit, confirmDiscard + modal / drawer guards.
 // Waits are signals (events / state), never fixed sleeps. DOM nodes compared as booleans.
@@ -235,7 +235,7 @@ describe('trackFormDirty — td controls', () => {
     await until(() => !t.isDirty());
   });
 
-  // v0.56.0 (plan v0.56.0-repeater-icons-date R5): value / disabled / readonly from code are not user changes
+  // v0.56.0 (CHANGELOG v0.56.0 R5): value / disabled / readonly from code are not user changes
   const repForm = () => mount(`<form id="f"><td-repeater label="Dòng"><template><div data-td-row><input data-td-field="a" name="items[]"></div></template>
       <div data-td-row><input data-td-field="a" name="items[]" value="a"></div></td-repeater><input name="other" value="o"></form>`);
 
@@ -298,7 +298,7 @@ describe('trackFormDirty — td controls', () => {
   });
 });
 
-describe('trackFormDirty — td-media-gallery (v0.43, plan M4 step 0)', () => {
+describe('trackFormDirty — td-media-gallery (v0.43)', () => {
   const ITEMS = JSON.stringify([{ id: 'm1', src: '/test/fixtures/1.svg', name: 'Ảnh 1' }, { id: 'm2', src: '/test/fixtures/2.svg', name: 'Ảnh 2' },
     { id: 'm3', src: '/test/fixtures/3.svg', name: 'Ảnh 3' }]);
   const galleryForm = () => mount(`<form id="f"><td-media-gallery name="g" label="Ảnh" usage items='${ITEMS}'></td-media-gallery></form>`);
@@ -356,7 +356,7 @@ describe('trackFormDirty — files (QĐ 19, identity)', () => {
     const a = new File(['aaaa'], 'a.png', { type: 'image/png', lastModified: 1000 });
     const b = new File(['bbbb'], 'a.png', { type: 'image/png', lastModified: 1000 });
     pick(a);
-    expect(new FormData(form).get('img') === input.files[0]).to.equal(true); // the probe (plan M4)
+    expect(new FormData(form).get('img') === input.files[0]).to.equal(true); // the probe (CHANGELOG v0.44.0)
     expect(t.isDirty()).to.equal(true);
     t.markClean();
     expect(t.isDirty()).to.equal(false);

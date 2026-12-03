@@ -1,4 +1,4 @@
-// v0.105.0 (plan v0.105.0-avatar §QĐ5): PHP td_avatar() + Td::avatarInitial() (shared cases with JS avatarInitial()).
+// v0.105.0 (CHANGELOG v0.105.0 §QĐ5): PHP td_avatar() + Td::avatarInitial() (shared cases with JS avatarInitial()).
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';

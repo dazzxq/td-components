@@ -1,4 +1,4 @@
-// v0.120.0 (CHANGELOG v0.120.0 QĐ7a) — focal-mode resolution keeps
+// v0.120.0 — focal-mode resolution keeps
 // `focalPointOptional`. No DOM.
 import { describe, it } from 'node:test';
 import assert from 'node:assert/strict';

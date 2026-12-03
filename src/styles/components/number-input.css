@@ -82,7 +82,7 @@
 	}
 
 	/*
-	 * v0.49.0 stepper (`<td-number-input stepper>`, plan v0.49.0-choice-stepper QĐ 14–21): − / + real buttons at both
+	 * v0.49.0 stepper (`<td-number-input stepper>`, CHANGELOG v0.49.0): − / + real buttons at both
 	 * ends of the box, out of the Tab order, centred digits. Pressed = colour only (ADR 0019); touch action
 	 * "manipulation" (fast repeated taps never double-tap zoom on iOS — design/touch.md table). Before define (SSR) the
 	 * buttons keep their place but are hidden: no layout shift, no dead control.

@@ -1,5 +1,5 @@
 /**
- * Type-ahead helpers shared by td-dropdown, TdMenu and td-chip-input (plan v0.12.0 step 0, D3). Pure functions.
+ * Type-ahead helpers shared by td-dropdown, TdMenu and td-chip-input (CHANGELOG v0.12.0). Pure functions.
  */
 
 /**

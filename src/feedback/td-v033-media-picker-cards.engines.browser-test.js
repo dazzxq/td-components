@@ -1,7 +1,7 @@
 import { expect } from '@esm-bundle/chai';
 import { sendKeys, sendMouse, resetMouse, setViewport } from '@web/test-runner-commands';
 
-// v0.33.0 (plan v0.33.0-media-picker-dcms-parity, decisions 11-12, 15-17; "Test > Engines > Card / Chọn nhiều / Chọn
+// v0.33.0 (CHANGELOG v0.33.0; "Test > Engines > Card / Chọn nhiều / Chọn
 // đơn") — card geometry, state borders (= the tokens), checked-thumb fade, tick-mode multiple selection, the
 // decision-16 single-mode Space order (incl. the declined consent: revision unchanged, no selection-change), footer.
 const link = document.createElement('link');

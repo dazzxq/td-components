@@ -5,8 +5,8 @@ import {
 } from '../utils/calendar-model.js';
 
 /**
- * INTERNAL (not exported from the package): the month / year / day-grid calendar of <td-datetime-picker> (plan
- * v0.60.0-calendar-picker A1–A3, C2, D2–D6). v0.61.0 puts range selection on the same grid; for that the selection is
+ * INTERNAL (not exported from the package): the month / year / day-grid calendar of <td-datetime-picker> (CHANGELOG
+ * v0.60.0). v0.61.0 puts range selection on the same grid; for that the selection is
  * the only thing the cells read from outside (`selected`), and the view logic knows nothing about what a pick means —
  * a pick at the ROOT view of the mode is reported through `onCommit`, every other pick only changes the view.
  *
@@ -23,7 +23,7 @@ import {
  *   The hidden views keep their nodes (`hidden`). The cell that is the focus has tabindex 0, every other one -1 (one tab stop).
  *
  * State: `focus` (the date the keyboard is on, always inside the bounds), `selected` (the committed / draft date or null),
- * `view`, `returnTo` (where the year grid goes back to). Transitions (plan D2): the month / year header buttons toggle their
+ * `view`, `returnTo` (where the year grid goes back to). Transitions (CHANGELOG v0.60.0): the month / year header buttons toggle their
  * grid; choosing a month in the months grid → days; choosing a year in the years grid → `returnTo`; the pick at the root view
  * of the mode (day in date / datetime, month in month, year in year) → `onCommit`. Keys (APG date picker dialog) in the days
  * view, ±1 / ±3 / ±12 / ±120 in the month / year grids; Esc is NOT handled here (the layer above closes the dialog).

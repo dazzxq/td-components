@@ -1,5 +1,5 @@
 /**
- * v0.53.0 test fixture (plan v0.53.0-menu-custom-item M1, Codex plan-review r1 #2): tiny SITE-style custom elements
+ * v0.53.0 test fixture (CHANGELOG v0.53.0): tiny SITE-style custom elements
  * with shadow roots, to prove `tabSequence()` (src/utils/layers.js) walks the composed / flat tree like native Tab.
  * Test-only (never shipped, no styles: nothing here needs any). Every control carries `data-k` (its name in asserts).
  *

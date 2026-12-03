@@ -17,7 +17,7 @@ import {
   compareModeParts, MODE_PARTS, toNativeValue, fromNativeValue, parseTypedValue,
 } from '../utils/datetime.js';
 
-// v0.60.0 (plan v0.60.0-calendar-picker B1 / B6): the implicit 2000–2099 year window is GONE from validation — without
+// v0.60.0 (CHANGELOG v0.60.0 B1 / B6): the implicit 2000–2099 year window is GONE from validation — without
 // `min` / `max` every representable date (years 1–9999) is valid. These two numbers only survive as the implicit native
 // min / max php/td.php v0.56–v0.59 printed (SSR contract `datetime-picker@1`): the hydration gate must still recognise that
 // markup during a rolling upgrade. Remove them together with the @1 branch of _nativeTemplate().
@@ -29,14 +29,14 @@ const MODE_SUFFIX = { datetime: '', date: 'Date', month: 'Month', year: 'Year' }
 /** Every form-associated element (v0.56.0 SSR gate: exactly the native input + the trigger). */
 const FORM_ASSOCIATED = 'input, textarea, select, button, fieldset, output, object';
 
-/** popover geometry (plan v0.60.0 A5): the margin to the viewport, and the scroll-region height under which the popover clamps instead */
+/** popover geometry (CHANGELOG v0.60.0 A5): the margin to the viewport, and the scroll-region height under which the popover clamps instead */
 const POP_MARGIN = 8;
 const POP_MIN_SCROLL = 220;
 const fill = (template, vars) => String(template).replace(/\{(\w+)\}/g, (_, k) => (k in vars ? String(vars[k]) : ''));
 const clamp = (n, lo, hi) => Math.min(hi, Math.max(lo, n));
 
 /**
- * Date-time picker: a field-look trigger that opens a calendar. Token-native since 0.10.0 (plan v0.10.0-batch4 item 1):
+ * Date-time picker: a field-look trigger that opens a calendar. Token-native since 0.10.0 (CHANGELOG v0.10.0 item 1):
  * styles come from td.css (`components/datetime-picker.css`: `.td-dtp` + `.td-dtp-wheel`; `components/calendar.css`:
  * `.td-dtp-pop`, `.td-cal`); state lives in `aria-*`, `[hidden]`, `data-state`, `data-placeholder` — no Tailwind, no adopted
  * stylesheet, no inline style markup.
@@ -55,7 +55,7 @@ const clamp = (n, lo, hi) => Math.min(hi, Math.max(lo, n));
  *     [<span class="td-field-error" id="{host}-error" data-for="{host}">…</span>]
  *   </td-datetime-picker>
  *
- * **Calendar (v0.60.0, plan v0.60.0-calendar-picker, ADR 0032):** one Monday-first month grid (src/form/calendar-grid.js)
+ * **Calendar (v0.60.0, ADR 0032):** one Monday-first month grid (src/form/calendar-grid.js)
  * with ‹ › (±1 month) and separate month / year header buttons that open a 12-month grid and a paged 12-year grid.
  * ≥ 720 px an anchored popover (`div.td-dtp-pop[role=dialog]` on <body>, the kit's floating layer — not inert, outside
  * pointer closes it); below 720 px the bottom sheet (TdModal, the backdrop never closes it). Same tree in both.
@@ -70,7 +70,7 @@ const clamp = (n, lo, hi) => Math.min(hi, Math.max(lo, n));
  * through a polite live region. The clear button (`clearable`) stays usable while the popover is open: it drops the draft,
  * clears the value (one `change`) and closes. No presets. Typing: only with `editable` (below).
  *
- * **Typed dates — `editable` (v0.63.0, plan v0.63.0-typed-dates):** opt-in; without the attribute nothing above changes. The
+ * **Typed dates — `editable` (v0.63.0):** opt-in; without the attribute nothing above changes. The
  * field becomes a text input (APG "date picker combobox") + an icon button that opens the same calendar:
  *   <div class="td-dtp td-dtp--editable" data-state>
  *     [<label class="td-field__label" id="{host}-label" for="{host}-input">…</label>]
@@ -84,7 +84,7 @@ const clamp = (n, lo, hi) => Math.min(hi, Math.max(lo, n));
  * the only public `change` is the element's, with `detail`). Typed text is read leniently (parseTypedValue: `15031994`,
  * `15/3/1994`, ISO… — never a 2-digit year) when it is COMMITTED: Enter (no preventDefault — an implicit submit sees the new
  * value), blur, before the calendar opens; unchanged text commits nothing. Every write (typed, calendar, clear button) goes
- * through `_write()`. Commit table (plan D): empty → cleared (one `change` when there was a value; `required` → the
+ * through `_write()`. Commit table (CHANGELOG v0.63.0): empty → cleared (one `change` when there was a value; `required` → the
  * "Vui lòng chọn…" typed error, no `change`); valid inside min–max → the display format + ONE `change` when the value differs;
  * outside min–max → written, range error, no `change` (never clamped); unreadable / impossible → the raw text (badInput), the
  * error, no `change`. The typed error (`_typedError`) shows through the error contract — a site error (`error-text` /
@@ -108,8 +108,8 @@ const clamp = (n, lo, hi) => Math.min(hi, Math.max(lo, n));
  * date is valid: years 1–9999 (v0.60.0 — the implicit 2000–2099 window of v0.10–v0.59 is gone).
  * Error contract: `error-text`, `setError()`, `clearError()`.
  *
- * **SSR (v0.56.0, plan v0.56.0-repeater-icons-date D4–D7; contracts `datetime-picker@1` AND `datetime-picker@2`, v0.60.0
- * plan v0.60.0-calendar-picker B6):** php td_datetime_picker() / td_date() print the host + `div.td-dtp` > [label
+ * **SSR (v0.56.0 D4–D7; contracts `datetime-picker@1` AND `datetime-picker@2`, v0.60.0
+ * CHANGELOG v0.60.0 B6):** php td_datetime_picker() / td_date() print the host + `div.td-dtp` > [label
  * for={id}-native] + `input.td-dtp__native` (type date | datetime-local: the no-JS field, styled like the trigger before
  * define) + the trigger. The two contracts differ ONLY in the native input's implicit domain when the site sets no bound:
  * @1 (php ≤ 0.59) `min` 2000-01-01 + `max` 2099-12-31; @2 (php ≥ 0.60) no implicit `min`, `max` 9999-12-31 unless the site
@@ -167,7 +167,7 @@ export class TdDatetimePicker extends TdFormElement {
     clear: 'Xoá ngày', clearDate: 'Xoá ngày', clearMonth: 'Xoá tháng', clearYear: 'Xoá năm',
     // v0.63.0 `editable`: the name of the icon button that opens the calendar (per mode)
     openCalendar: 'Mở lịch', openCalendarDate: 'Chọn ngày', openCalendarMonth: 'Chọn tháng', openCalendarYear: 'Chọn năm',
-    // v0.60.0 calendar (plan v0.60.0-calendar-picker E1): the calendar keys come from src/form/calendar-labels.js (fresh weekday arrays)
+    // v0.60.0 calendar (CHANGELOG v0.60.0 E1): the calendar keys come from src/form/calendar-labels.js (fresh weekday arrays)
     ...freshCalendarLabels(),
   };
 
@@ -352,7 +352,7 @@ export class TdDatetimePicker extends TdFormElement {
   }
 
   /**
-   * @private v0.63.0 `editable` (plan B): the text input (the combobox) + the icon button that opens the calendar + the clear
+   * @private v0.63.0 `editable`: the text input (the combobox) + the icon button that opens the calendar + the clear
    * button (as 0.62). The input's text = the committed value (the raw string when unusable), '' when empty (placeholder).
    */
   _renderEditable() {
@@ -389,7 +389,7 @@ export class TdDatetimePicker extends TdFormElement {
   /** @private v0.63.0: what the popover anchors to — the whole box when editable (input + button), else the trigger */
   _anchor() { return this._input() ? this.querySelector('.td-dtp') : this._trigger(); }
 
-  /** @private v0.63.0 plan E: a touch-first device (hover: none + pointer: coarse) — the input is read-only there */
+  /** @private v0.63.0 : a touch-first device (hover: none + pointer: coarse) — the input is read-only there */
   _coarse() { return matches(MQ_COARSE); }
 
   /** @private the placeholder text (attribute, else the mode's pattern) */
@@ -405,7 +405,7 @@ export class TdDatetimePicker extends TdFormElement {
   }
 
   /**
-   * @private v0.63.0: the input in place — text (the program wins, also while focused: plan D), placeholder, touch mode.
+   * @private v0.63.0: the input in place — text (the program wins, also while focused:), placeholder, touch mode.
    */
   _syncInput() {
     const input = this._input();
@@ -418,7 +418,7 @@ export class TdDatetimePicker extends TdFormElement {
   }
 
   /**
-   * @private v0.63.0 plan E: follow `(hover: none) and (pointer: coarse)` live (a hybrid device). Touch → `readonly` +
+   * @private v0.63.0 : follow `(hover: none) and (pointer: coarse)` live (a hybrid device). Touch → `readonly` +
    * `inputmode="none"` (a tap opens the calendar, no on-screen keyboard); a pointer → typing. Pending text is committed first.
    */
   _applyTouchMode() {
@@ -453,7 +453,7 @@ export class TdDatetimePicker extends TdFormElement {
   }
 
   /**
-   * @private v0.63.0 plan B / D2 / E / F: the input's listeners. Its native `input` / `change` are stopped AT the input (they
+   * @private v0.63.0  / E / F: the input's listeners. Its native `input` / `change` are stopped AT the input (they
    * would bubble through the host as detail-less events); Enter / blur commit; Escape puts the committed text back;
    * ArrowDown / Alt+ArrowDown open the calendar; a click opens it on touch, and closes an open popover otherwise.
    */
@@ -495,7 +495,7 @@ export class TdDatetimePicker extends TdFormElement {
   }
 
   /**
-   * @private v0.63.0 plan D: commit the input's text (Enter / blur / before the calendar opens). Unchanged text → nothing.
+   * @private v0.63.0 : commit the input's text (Enter / blur / before the calendar opens). Unchanged text → nothing.
    * The table: empty → cleared (`change` when there was a value; `required` → the required typed error, no `change`);
    * valid inside min–max → the display format, ONE `change` when it differs; outside min–max → written, range error, no
    * `change`; unreadable / impossible → the raw text (badInput), the error, no `change`. Everything goes through `_write()`.
@@ -558,7 +558,7 @@ export class TdDatetimePicker extends TdFormElement {
   }
 
   /**
-   * @private v0.63.0 (plan Rủi ro): the ONE write of a user value — a calendar pick / "Chọn" (`_commit`), the typed text
+   * @private v0.63.0: the ONE write of a user value — a calendar pick / "Chọn" (`_commit`), the typed text
    * (`_commitTyped`), the clear button (`_clearByUser`): the attribute, the field text, the form value + validity, the typed
    * error, then at most ONE `change` (callers move the focus after it).
    * @param {string|null} value the new `value` attribute (null removes it)
@@ -602,7 +602,7 @@ export class TdDatetimePicker extends TdFormElement {
   }
 
   /**
-   * @private v0.59.0 (plan v0.59.0-dsuite-small QĐ E1b): the clear button shows while there is a value (a malformed one
+   * @private v0.59.0: the clear button shows while there is a value (a malformed one
    * too — clearing it is the fix) and the field is neither required nor disabled (`<fieldset disabled>` included).
    */
   _clearHidden() {
@@ -625,7 +625,7 @@ export class TdDatetimePicker extends TdFormElement {
       return;
     }
     this._clearing = true; // the focus moves AFTER the change event (below)
-    // v0.60.0 (plan C4): the button stays clickable while the popover is open — the draft is dropped and the dialog closes
+    // v0.60.0: the button stays clickable while the popover is open — the draft is dropped and the dialog closes
     // WITHOUT a focus move (same end state as clearing while closed: one change, then the focus on the trigger)
     if (this._isOpen) this._closeDialog({ focus: false });
     try {
@@ -673,7 +673,7 @@ export class TdDatetimePicker extends TdFormElement {
   }
 
   /**
-   * @private v0.34.0 (plan QĐ 11): the value span gets `title` = the full formatted value while its text is cut (…).
+   * @private v0.34.0: the value span gets `title` = the full formatted value while its text is cut (…).
    * One ResizeObserver on the span (re-checks on resize, no polling), released on disconnect by the cleanups.
    */
   _watchValueTitle() {
@@ -1118,7 +1118,7 @@ export class TdDatetimePicker extends TdFormElement {
     super.disconnectedCallback();
   }
 
-  // --- Dialog (v0.60.0: the calendar; plan v0.60.0-calendar-picker A5, C2–C4, D) ---
+  // --- Dialog (v0.60.0: the calendar; CHANGELOG v0.60.0 A5, C2–C4, D) ---
 
   /**
    * Open the calendar dialog (no-op when disabled or detached); a second call while it is open closes it (the trigger toggles:
@@ -1133,7 +1133,7 @@ export class TdDatetimePicker extends TdFormElement {
     const trigger = this._trigger();
     if (!trigger) return;
     const input = this._input();
-    if (input) { // v0.63.0 plan F: typed text is committed BEFORE the calendar opens (it opens at that value)
+    if (input) { // v0.63.0 : typed text is committed BEFORE the calendar opens (it opens at that value)
       this._commitTyped();
       if (this._effectiveDisabled || !this.isConnected || this._trigger() !== trigger) return; // a `change` listener changed it
     }
@@ -1221,7 +1221,7 @@ export class TdDatetimePicker extends TdFormElement {
     } else {
       this._onDialogClosed(pop);
     }
-    const home = this._home(); // v0.63.0 `editable`: back to the input (plan F)
+    const home = this._home(); // v0.63.0 `editable`: back to the input
     if (focus && home && !home.disabled && this.isConnected) home.focus({ preventScroll: true });
   }
 
@@ -1598,7 +1598,7 @@ export class TdDatetimePicker extends TdFormElement {
     if (!this._sheet) this._placePop();
   }
 
-  // --- popover geometry (plan A5: scroll region + pinned actions, flip, clamp) ---
+  // --- popover geometry (CHANGELOG v0.63.0: scroll region + pinned actions, flip, clamp) ---
 
   /**
    * @private the safe-area insets (a notch / home bar in landscape) as numbers: a zero-size hidden probe in the popover whose

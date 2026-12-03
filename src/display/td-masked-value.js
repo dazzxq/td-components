@@ -14,7 +14,7 @@ const SPINNER = '<svg class="td-spinner__svg" viewBox="0 0 50 50" aria-hidden="t
 /**
  * <td-masked-value> — shows a value MASKED by the server (`09xx xxx 123`) + a toggle; the app's async `reveal()` hook
  * (permissions, 2FA, purpose code, audit — all app side) returns the real value, shown until the toggle is pressed
- * again or `duration` seconds pass (v0.31.0, CHANGELOG v0.31.0 M5). Styles:
+ * again or `duration` seconds pass (v0.31.0). Styles:
  * src/styles/components/masked-value.css. PHP: `td_masked_value()` prints the masked string only (contract
  * `masked-value@1`, hydrated in place).
  *

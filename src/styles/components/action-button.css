@@ -1,5 +1,5 @@
 /*
- * td-action-button (src/form/td-action-button.js, v0.36.0 plan QĐ 8–15) — an icon-only SQUARE button on top of the
+ * td-action-button (src/form/td-action-button.js, v0.36.0) — an icon-only SQUARE button on top of the
  * `.td-btn` control (button.css): transparent fill, no shadow, icon in the tone colour, a soft hover fill, the kit
  * focus ring. Sizes 32 / 36 / 40 px (sm / md / lg; NOT td-button's 32 / 40 / 48), icon 16 / 18 / 20 px.
  * Touch (pointer: coarse): every size is a REAL 44 × 44 box (no ::before hit-area extension — side-by-side action

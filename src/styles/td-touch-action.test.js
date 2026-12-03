@@ -1,4 +1,4 @@
-// v0.36.2 (ADR 0019, plan QĐ 13–14): the kit's touch-action table. Every touch-action declaration in the CSS sources
+// v0.36.2 (ADR 0019): the kit's touch-action table. Every touch-action declaration in the CSS sources
 // must be in this table with the same value — a new one (above all a new `none`, which blocks scrolling / zooming
 // from that element) is a reviewed change to this list and to docs/internal/design/touch.md.
 import { test } from 'node:test';

@@ -1,7 +1,7 @@
 import { expect } from '@esm-bundle/chai';
 import * as KIT from '../../index.js';
 
-// v0.54.1 (CHANGELOG v0.54.1) — a property assigned while the element is NOT yet
+// v0.54.1 — a property assigned while the element is NOT yet
 // upgraded (clone of <template> content, createElement before define, a DOMParser document) is an own data property
 // that shadows the class accessor. It must reach the setter when the element upgrades + connects — for EVERY public
 // setter of EVERY kit element, in Chromium, Firefox and WebKit. DOM nodes are compared as booleans (a failing chai
@@ -56,7 +56,7 @@ const CASES = [
     props: () => ({ formatInfo: () => 'Trang có 23 mục' }),
     check(el) { expect(el.querySelector('.td-pagination__info').textContent).to.equal('Trang có 23 mục'); },
   },
-  // v0.59.0 (plan v0.59.0-dsuite-small §F): the new attribute-backed setters, assigned before the upgrade
+  // v0.59.0 (CHANGELOG v0.59.0 §F): the new attribute-backed setters, assigned before the upgrade
   {
     tag: 'td-pagination', attrs: { 'total-items': '4' }, props: () => ({ hideSinglePage: true }),
     check(el) { expect(el.querySelector('.td-pagination__controls').hidden).to.equal(true); },
@@ -148,7 +148,7 @@ const CASES = [
     check(el) { expect(el.textContent.includes('Sự kiện A')).to.equal(true); },
   },
   { tag: 'td-checkbox', attrs: { label: 'Ô' }, props: () => ({ indeterminate: true }) },
-  // v0.59.1 (plan v0.59.1-label-position): labelPosition is a class accessor of the shared checkable base (the attribute
+  // v0.59.1: labelPosition is a class accessor of the shared checkable base (the attribute
   // is a CSS hook only, not observed) — assigned before the upgrade it must still reach the host attribute
   {
     tag: 'td-toggle', attrs: { label: 'Hiển thị' }, props: () => ({ labelPosition: 'start' }),

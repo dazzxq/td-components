@@ -33,7 +33,7 @@ function elementKids(n) {
 }
 
 /**
- * Multi-step progress — v0.45.0 (plan v0.45.0-steps-timeline QĐ G1–G4, S1–S7, C1–C3). Token-native: td.css
+ * Multi-step progress — v0.45.0. Token-native: td.css
  * (`components/steps.css`). Light DOM, built with DOM APIs (every step string is TEXT — no innerHTML). Display only:
  * no panels, no validation, never changes the step by itself (ADR 0004 — the app decides).
  *
@@ -269,7 +269,7 @@ export class TdSteps extends TdBaseElement {
     this.emit('step-select', { key: step.key, index, step: { ...step } });
   }
 
-  // --- SSR (ADR 0012, contract steps@1, plan QĐ G3) ---
+  // --- SSR (ADR 0012, contract steps@1) ---
 
   /**
    * Marker `steps@1` + the markup EXACTLY as `td_steps()` prints it (for the host attributes it carries) → adopted in

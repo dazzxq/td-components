@@ -1,4 +1,4 @@
-// v0.29.0 (plan v0.29.0-tree M8) — PHP side of td_tree_select():
+// v0.29.0 — PHP side of td_tree_select():
 //   - a native <select> that works without JS: options in PREORDER, indent = NBSP at the start of the text (2 per level,
 //     never "—" in the label) + data-level + data-label (clean label) + data-description;
 //   - locks: every locked option carries data-locked; single with a locked selection = that option selected AND enabled,

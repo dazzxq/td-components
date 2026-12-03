@@ -1,5 +1,5 @@
 /**
- * v0.94.0 (plan v0.94.0-icons-picker §5.2–5.3): the ONE validator of icon search metadata — used by
+ * v0.94.0 (CHANGELOG v0.94.0.3): the ONE validator of icon search metadata — used by
  * scripts/build-icons.mjs (src/icons/icons-search.json → icons-search.js) and at runtime by registerIconSearchData() /
  * the td-icon-picker `loadSearchData` hook. Pure, no imports (the build script and the browser load the same file).
  *

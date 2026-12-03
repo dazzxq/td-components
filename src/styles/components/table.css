@@ -5,7 +5,7 @@
  * (max-height → CSSOM --td-table-max-h). Cell padding: .td-table__cell--px-{0..6} (cellPaddingClass whitelist).
  * State: [data-state="ready|loading|empty"] · table[aria-busy] · th[aria-sort] · wrappers [hidden] ·
  * .td-table__scroll[tabindex] (only while overflowing) · :hover / :focus-within rows.
- * v0.34.0 (ADR 0014, plan v0.34.0 QĐ 14–20):
+ * v0.34.0 (ADR 0014):
  * - Layout fixes: --fixed only when every column is fixed (JS); ellipsis truncates the CONTENT at
  *   --td-table-ellipsis-max (or the column maxWidth, CSSOM); .td-table__cell--nowrap; CSS-only horizontal scroll edge
  *   shadows on .td-table__scroll (background-attachment: local covers over scroll shadows — no JS, no inline style).
@@ -20,16 +20,16 @@
  *   line, bold) · secondary ("label: value", 2 per line when 2 × --td-table-card-pair-min fit) · meta (muted line,
  *   " · ") · actions (end of the meta line, icon-only buttons) · false (hidden on the card). `order: 0` =
  *   .td-table__card-select (row selection cell, v0.37.0).
- * v0.36.1 (plan v0.36.1-table-card-density QĐ 3–9): denser cards — lead role, intrinsic pairs (no container query),
+ * v0.36.1: denser cards — lead role, intrinsic pairs (no container query),
  * meta + actions on one footer line, icon-only actions, one-row scrolling sort bar, 2px cell padding.
- * v0.37.0 (plan v0.37.0-table-row-selection QĐ 23–25, ADR 0018): row selection — a narrow first column
+ * v0.37.0 (ADR 0018): row selection — a narrow first column
  * (.td-table__th--select / .td-table__cell--select, outside `columns`) with button[role=checkbox] controls holding the
  * shared .td-check mark (its states come from check.css via aria-checked / :disabled); selected rows
  * [data-selected] tinted (--td-table-row-selected), selected cards get an accent border; in card mode the control
  * shares the primary line and "select all on this page" is the FIRST chip of the sort bar (label visible).
- * v0.39.0 (plan v0.39.0-filters-range QĐ 8–10): hidden columns ([hidden] on th / td, both modes) + the column-menu
+ * v0.39.0: hidden columns ([hidden] on th / td, both modes) + the column-menu
  * button .td-table__columns in the header.
- * v0.57.0 (plan v0.57.0-tree-table QĐ 8, 13–15): tree table (.td-table--tree, table[role=treegrid]). Indent = CSSOM
+ * v0.57.0: tree table (.td-table--tree, table[role=treegrid]). Indent = CSSOM
  * --td-table-tree-level on each tr (0 for roots) × --td-table-tree-indent on the tree cell (.td-table__cell--tree);
  * button.td-table__tree-toggle (icon `next`, turned 90° on tr[aria-expanded="true"], mirrored in RTL) or a same-width
  * span.td-table__tree-spacer; the focused row (roving tabindex) gets an inset outline; status rows of a lazy branch
@@ -188,7 +188,7 @@
 		display: none;
 	}
 
-	/* v0.39.0 (plan v0.39.0-filters-range QĐ 10): the "Cột" column-menu button (a ghost td-btn: its hover / pressed
+	/* v0.39.0: the "Cột" column-menu button (a ghost td-btn: its hover / pressed
 	   looks are button.css's) sits between the title and the top pagination */
 	.td-table__columns {
 		flex: none;
@@ -308,7 +308,7 @@
 	}
 
 	/*
-	 * v0.123.0 (plan v0.123.0-table-sticky-column): pinned LAST column (column option `sticky: 'end'`). th / td / skeleton
+	 * v0.123.0: pinned LAST column (column option `sticky: 'end'`). th / td / skeleton
 	 * cell of that column carry .td-table__sticky-end, the root .td-table--sticky-end. The body cell paints, bottom to top:
 	 * --td-table-sticky-col-bg, the row's tint (zebra / hover / selected, --_td-table-tint set on the tr by the row rules
 	 * below) and the second tint (hover over selected, --_td-table-tint-2) — the same colour as a normal cell of that row.
@@ -552,7 +552,7 @@
 		transition-duration: 0s;
 	}
 
-	/* ---- v0.57.0 tree table (self-contained block; plan v0.57.0-tree-table QĐ 8, 13, 14) ---- */
+	/* ---- v0.57.0 tree table (self-contained block; CHANGELOG v0.57.0) ---- */
 	.td-table--tree .td-table__cell--tree,
 	.td-table--tree .td-table__tree-status {
 		padding-inline-start: calc(var(--td-table-cell-px) + var(--td-table-tree-level, 0) * var(--td-table-tree-indent));
@@ -1029,7 +1029,7 @@
 	}
 
 	/*
-	 * v0.71.0 (K11 of dsuite, plan v0.71.0-field-frame-table-empty): a table that scrolls sideways (layout="table" on a phone)
+	 * v0.71.0 (K11 of dsuite): a table that scrolls sideways (layout="table" on a phone)
 	 * has an empty cell as wide as the SCROLL width, so the centred message sat where nobody looks. The message is capped at what
 	 * is visible — 100cqi is the width of the td-table host (the only container up the chain), minus the cell padding on both
 	 * sides — and sticks to the start edge while the table scrolls. The inset equals the cell padding, so at scroll 0 the box does

@@ -13,7 +13,7 @@ const REF_ATTRS = ['for', 'aria-labelledby', 'aria-describedby', 'aria-controls'
 const FOCUSABLE = 'input:not([type="hidden"]):not([disabled]), select:not([disabled]), textarea:not([disabled]), '
   + 'button:not([disabled]), a[href], [tabindex]:not([tabindex="-1"]), [contenteditable="true"]';
 
-/** v0.56.0 (plan v0.56.0-repeater-icons-date R1): the field key of a row (never derived from `name`). */
+/** v0.56.0 (CHANGELOG v0.56.0 R1): the field key of a row (never derived from `name`). */
 const FIELD = 'data-td-field';
 // Codex security r1 (CWE-117): site/API-supplied text in a console warning — src/utils/log-safe.js (v0.59.0: shared with
 // td-action-button; also escapes `\` / `"`).
@@ -163,8 +163,8 @@ function writeField({ kind, els }, present, v) {
 }
 
 /**
- * <td-repeater> — dynamic list of rows (add / remove / reorder) built from the app's own markup (v0.30.0, plan
- * CHANGELOG v0.30.0 M5). Styles: src/styles/components/repeater.css. NOT form-associated:
+ * <td-repeater> — dynamic list of rows (add / remove / reorder) built from the app's own markup (v0.30.0).
+ * Styles: src/styles/components/repeater.css. NOT form-associated:
  * the fields inside the rows submit themselves. Upgrades the app markup IN PLACE (like td-media-grid — `_doRender()`
  * override, never `innerHTML`, never re-parents a row on upgrade).
  *
@@ -192,13 +192,13 @@ function writeField({ kind, els }, present, v) {
  * - Outside changes (the app inserts / removes / reorders `[data-td-row]` children): a MutationObserver (childList, no
  *   subtree) rebuilds the order from the DOM (the source of truth), upgrades new rows, keeps rows above `max-rows`
  *   (one warning), appends template rows below `min-rows`, then ONE `rows-change` `reason: 'sync'`.
- * - v0.31.0 `sortable` (opt-in, plan v0.31.0-sortable-masked M4): drag / keyboard lift through the shared
+ * - v0.31.0 `sortable` (opt-in, CHANGELOG v0.31.0): drag / keyboard lift through the shared
  *   SortableController (src/utils/sortable-controller.js) — a handle `button.td-repeater__btn.td-sortable__handle` opens
  *   each action group (an app `button[data-td-sort-handle]` in the row is upgraded instead); every keyboard step, drop
  *   and Escape goes through `_move()` → one `rows-change` `reason: 'move'` `source: 'user'` each (no `order-change`).
  *   Without `sortable` nothing of it exists (an app handle button gets `hidden`).
  *
- * - v0.56.0 data (plan v0.56.0-repeater-icons-date R1–R4, ADR 0029): fields marked `data-td-field="key"` are read / written
+ * - v0.56.0 data (CHANGELOG v0.56.0 R1–R4, ADR 0029): fields marked `data-td-field="key"` are read / written
  *   by `value` (an array of row objects, one per row, DOM order) — by element kind (text / select / multiple / one
  *   checkbox → boolean / checkbox group → values / radio group → value | null / td-* `checked` → boolean / other td-*
  *   `value`, a nested td-repeater its own array); `input[type=file]` is skipped. Still NEVER `name` / `form`: the app's
@@ -446,7 +446,7 @@ export class TdRepeater extends TdBaseElement {
     this._paint();
     this.listen(this, 'click', (e) => this._onClick(e));
     if (typeof MutationObserver === 'function') {
-      // records holding only the controller's own nodes (the drag placeholder) change nothing (plan v0.31 M2)
+      // records holding only the controller's own nodes (the drag placeholder) change nothing (CHANGELOG v0.31.0)
       this._mo = new MutationObserver((records) => {
         const own = (n) => !!this._ctl && this._ctl.isOwnNode(n);
         if (records.every((r) => [...r.addedNodes, ...r.removedNodes].every(own))) return;

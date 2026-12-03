@@ -1,4 +1,4 @@
-// v0.59.0 (CHANGELOG v0.59.0 QĐ C1, D2, D3, E1, E2, F) — PHP side:
+// v0.59.0 (F) — PHP side:
 //   - every new option is ADDITIVE: absent / false → the v0.58.0 bytes (test/php/snapshots.json covers the old calls);
 //   - td_number_input `signed`: element mode → host `signed`; native mode ignores it (type=number cannot show a `+`);
 //   - td_action_button: an unknown `icon` → one E_USER_WARNING naming the cause (sanitised like the action warning —

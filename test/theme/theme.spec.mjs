@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * v0.42.0 theme gate (plan N4 acceptance, R2-6 differential, R2-8 first paint) — `npm run test:theme`.
+ * v0.42.0 theme gate (acceptance, R2-6 differential, R2-8 first paint) — `npm run test:theme`.
  *
  * (A) BUILDER FROM THE PACKED PACKAGE: `npm pack` → extracted to a temp folder → served by a plain node:http handler
  *     (files only: no Vite, no transform; CSP `default-src 'self'; style-src 'self'; script-src 'self';

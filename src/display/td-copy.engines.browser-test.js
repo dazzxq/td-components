@@ -1,6 +1,6 @@
 import { expect } from '@esm-bundle/chai';
 
-// v0.27.0 (plan v0.27.0-dsuite-p0a §D) — <td-copy> in Chromium, Firefox AND WebKit (group `engines`).
+// v0.27.0 (CHANGELOG v0.27.0 §D) — <td-copy> in Chromium, Firefox AND WebKit (group `engines`).
 // DOM nodes are compared as booleans (`a === b`): a failing chai assertion carrying DOM nodes hangs the runner.
 const link = document.createElement('link');
 link.rel = 'stylesheet';

@@ -1,4 +1,4 @@
-// v0.59.1 (CHANGELOG v0.59.1) — PHP side of `label-position`:
+// v0.59.1 — PHP side of `label-position`:
 //   - WITHOUT label_position, with 'end' and with an invalid value the markup of td_toggle / td_checkbox is byte-identical
 //     to v0.59.0 (test/ssr/label-position.baseline.json, printed by the v0.59.0 php/td.php for the same calls);
 //   - label_position => 'start': element mode puts `label-position="start"` on the host (the CSS hook that applies before

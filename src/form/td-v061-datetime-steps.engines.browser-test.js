@@ -4,7 +4,7 @@ import { TdModal } from '../feedback/td-modal.js';
 import { TdDatetimeRange } from './td-datetime-range.js';
 import { TdDatetimePicker } from './td-datetime-picker.js';
 
-// v0.61.0 (CHANGELOG v0.61.0, "Bổ sung owner 2026-10-09: datetime 2 màn", M1b) — the datetime
+// v0.61.0 ("Bổ sung owner 2026-10-09: datetime 2 màn", M1b) — the datetime
 // dialogs are TWO screens (date → time) in Chromium, Firefox AND WebKit: <td-datetime-picker mode="datetime"> (popover ≥ 720,
 // sheet < 720) and <td-datetime-range mode="datetime">. The transition tables, the confirmation rule ("Chọn" only on the time
 // screen; the one exception: a completely empty range draft), TimeStep.show() (every route centres both wheels, focus policy),
@@ -31,7 +31,7 @@ const livePop = () => [...document.querySelectorAll('.td-dtp-pop')].find((p) => 
 const openModal = () => [...document.querySelectorAll('.td-modal')].find((m) => m.getAttribute('data-state') !== 'closing') || null;
 const root = () => livePop() || openModal();
 const $ = (sel) => root().querySelector(sel);
-/** an action button: the popover row OR the sheet / dialog footer (same `data-action`, plan "Tích hợp chân TdModal") */
+/** an action button: the popover row OR the sheet / dialog footer (same `data-action`) */
 const act = (name) => {
   const m = openModal();
   return (livePop() && livePop().querySelector(`[data-action="${name}"]`)) || (m && m.querySelector(`[data-action="${name}"]`)) || null;

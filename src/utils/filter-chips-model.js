@@ -1,5 +1,5 @@
 /**
- * v0.39.0 (plan v0.39.0-filters-range QĐ 11–16) — pure model of `<td-filter-chips>`: item normalisation and the chip
+ * v0.39.0 — pure model of `<td-filter-chips>`: item normalisation and the chip
  * link policy, shared by the component, its SSR gate and the node / PHP parity tests. Internal module (no package
  * subpath). php/td.php `td__filter_items()` / `td__media_url()` implement the same rules.
  *

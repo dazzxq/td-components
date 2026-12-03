@@ -3,7 +3,7 @@ import { sendKeys, sendMouse, resetMouse } from '@web/test-runner-commands';
 import './td-table.js';
 import { TdMenu } from '../feedback/td-menu.js';
 
-// v0.39.0 (CHANGELOG v0.39.0 QĐ 6–10, M2) — td-table column show / hide: `hideable` /
+// v0.39.0 — td-table column show / hide: `hideable` /
 // `hidden` per column, `hiddenColumns` (silent), `columns-change` { hidden, reason } on user changes only, hiding is the
 // `hidden` attribute on th / td / skeleton cells (no re-render: focus + v0.37 selection kept), `min-visible`, and the
 // `column-menu` button (TdMenu checkbox items + "Khôi phục mặc định"). Real keys (sendKeys) in Chromium, Firefox, WebKit.

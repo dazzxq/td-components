@@ -1,4 +1,4 @@
-// v0.46.0 (CHANGELOG v0.46.0 M1) — pure model of <td-diff>: kinds, typed paths, key order,
+// v0.46.0 — pure model of <td-diff>: kinds, typed paths, key order,
 // numbers, formatting, strings, masking, budgets. The PHP side (Td::diffModel) is held to the same model by
 // test/php/td-ssr-diff.test.js through test/ssr/diff.fixtures.json.
 import { test, describe } from 'node:test';

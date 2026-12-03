@@ -1,5 +1,5 @@
 /**
- * v0.73.0 (CHANGELOG v0.73.0, section "a11y"): the accessibility TREE of
+ * v0.73.0 (section "a11y"): the accessibility TREE of
  * `<td-cropper mode="pan">` (the frame stays, the image moves under it) in Chromium, Firefox and WebKit. The unit /
  * browser tests only read DOM attributes and `display`; this gate checks what assistive technology is actually given.
  * Playwright has no accessibility-snapshot API of its own, so per engine (same approach as the other *-a11y specs):

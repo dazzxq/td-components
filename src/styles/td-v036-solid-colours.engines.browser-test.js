@@ -3,7 +3,7 @@ import { sendMouse, resetMouse } from '@web/test-runner-commands';
 import '../form/td-button.js';
 import '../feedback/td-alert.js';
 
-// v0.36.0 (plan QĐ 18–26, M5) — rendered solid semantic colours in Chromium, Firefox AND WebKit: semantic buttons (rest +
+// v0.36.0  — rendered solid semantic colours in Chromium, Firefox AND WebKit: semantic buttons (rest +
 // real hover), badges (solid fill + 1px edge + soft shadow; outline / stamp = page ink, no shadow), alerts (light body, solid
 // icon; v0.62.0 supersedes the 4px inline-start bar of QĐ 26 with a 1px hairline on four sides + an icon tile, ADR 0033). Real signals only (rAF; transitions off through reduced motion).
 const link = document.createElement('link');

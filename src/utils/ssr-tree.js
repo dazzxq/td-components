@@ -1,5 +1,5 @@
 /**
- * v0.45.0 (plan v0.45.0-steps-timeline QĐ G3) — strict SSR gate helper: is the server markup EXACTLY the tree the
+ * v0.45.0 — strict SSR gate helper: is the server markup EXACTLY the tree the
  * component would build? Element by element: same local name + namespace, the same attribute names with the same
  * values (nothing more), the same children. Whitespace-only text between elements is tolerated where the expected node
  * has element children only; comments, extra nodes, handlers, `style` — any difference → false.

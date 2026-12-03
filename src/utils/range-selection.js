@@ -1,8 +1,8 @@
 import { toDayNumber, compareDates, isDateOutOfRange } from './calendar-model.js';
 
 /**
- * INTERNAL (not exported from the package): the pure range-selection state machine of `<td-datetime-range>` (plan
- * v0.61.0 A1). No DOM, no `Date` (the calendar arithmetic of calendar-model.js). Dates are `{ year, month, day }`.
+ * INTERNAL (not exported from the package): the pure range-selection state machine of `<td-datetime-range>` (CHANGELOG
+ * v0.61.0). No DOM, no `Date` (the calendar arithmetic of calendar-model.js). Dates are `{ year, month, day }`.
  *
  * State: `{ start: Date|null, end: Date|null, side: 'start'|'end' }` (`side` = the endpoint the next pick edits).
  *

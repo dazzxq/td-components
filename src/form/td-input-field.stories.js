@@ -270,7 +270,7 @@ export const AffixSlot = {
 };
 
 /**
- * v0.58.0 `label-mode="floating"` (plan v0.58.0-floating-label, ADR 0031; design from dwp): the label sits inside the field
+ * v0.58.0 `label-mode="floating"` (CHANGELOG v0.58.0, ADR 0031; design from dwp): the label sits inside the field
  * and rises (12 px) on focus / value — pure CSS, identical before and after the upgrade. Every state side by side, light +
  * dark (`data-td-theme="dark"` scope) + RTL, for the release screenshot.
  */

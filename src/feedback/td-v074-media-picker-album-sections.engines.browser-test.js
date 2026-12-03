@@ -1,7 +1,7 @@
 import { expect } from '@esm-bundle/chai';
 import { sendKeys, setViewport, emulateMedia } from '@web/test-runner-commands';
 
-// v0.74.0 (CHANGELOG v0.74.0) — the two sections "Album" / "Ảnh" of the
+// v0.74.0 — the two sections "Album" / "Ảnh" of the
 // picker's outer level (headings + counts, contain covers, the stacked-photos card), in Chromium, Firefox AND WebKit
 // (group `engines`). Mock adapter: test/fixtures/media-adapter.js with `collections`. Helpers copied from the v0.66.0
 // suite. DOM nodes are compared as booleans (a failing chai assertion carrying DOM nodes hangs the runner).

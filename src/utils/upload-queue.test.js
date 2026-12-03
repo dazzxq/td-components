@@ -551,7 +551,7 @@ describe('UploadQueue — two-phase cancel', () => {
   });
 });
 
-describe('release (v0.95.0 plan G)', () => {
+describe('release (v0.95.0)', () => {
   it('50 done items released + 1 pending → items.length 1, bytes dropped, the batch counts every outcome', async () => {
     const h = manualHook();
     const released = [];

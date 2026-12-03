@@ -32,9 +32,9 @@ const clamp = (n, lo, hi) => Math.min(hi, Math.max(lo, n));
 export { toNativeValue, fromNativeValue };
 
 /**
- * `<td-datetime-range>` — a date (or date-time) RANGE "from – to" with quick presets (v0.40.0, plan v0.39.0-filters-range QĐ 17–26). A
+ * `<td-datetime-range>` — a date (or date-time) RANGE "from – to" with quick presets (v0.40.0, CHANGELOG v0.39.0). A
  * separate element, not a `range` flag on `<td-datetime-picker>`: the value is a pair (`getValue()` → `{ start, end }`), the form gets
- * TWO entries, and the single picker stays untouched. Since v0.61.0 (plan v0.61.0-range-calendar) the dialog is the calendar of
+ * TWO entries, and the single picker stays untouched. Since v0.61.0 the dialog is the calendar of
  * v0.60.0: ONE grid (src/form/calendar-grid.js, painted through its `cellState` hook) for both endpoints, the "Từ | Đến" switch, and
  * (datetime) one hour / minute wheel pair (src/form/time-wheels.js) that follows the endpoint being edited.
  *
@@ -75,7 +75,7 @@ export { toNativeValue, fromNativeValue };
  * SSR (`datetime-range@1`, php td_datetime_range): two native inputs + the trigger; adopted through the component's
  * OWN gate (the shared TdFormElement gate allows exactly one control and stays unchanged) — see `canHydrate()`.
  *
- * **Typed dates — `editable` (v0.63.0, plan v0.63.0-typed-dates B / D):** opt-in; without it nothing above changes. The field
+ * **Typed dates — `editable` (v0.63.0 B / D):** opt-in; without it nothing above changes. The field
  * becomes two text inputs + the icon button that opens the same dialog:
  *   <div class="td-dtr td-dtr--editable" data-state>
  *     [span.td-field__label.td-dtr__label#{id}-label]
@@ -230,7 +230,7 @@ export class TdDatetimeRange extends TdFormElement {
     const r = requiredParts(this.getAttribute('required'));
     if (r.unknown) this._warnOnce('required', `td-datetime-range: required="${this.getAttribute('required')}" is unknown — both sides are required.`);
     if (!this.hasAttribute('allow-open-end')) return r.parts;
-    // v0.59.0 (plan QĐ E2): an open end is never required; required="end" contradicts it (one warning)
+    // v0.59.0: an open end is never required; required="end" contradicts it (one warning)
     if (r.parts.length === 1 && r.parts[0] === 'end') {
       this._warnOnce('open-end', 'td-datetime-range: required="end" conflicts with allow-open-end — the end stays optional.');
     }
@@ -243,8 +243,8 @@ export class TdDatetimeRange extends TdFormElement {
   }
 
   /**
-   * @private year range of the year fields + `messages.year`: the bound's year, else 1 / 9999 (v0.60.0, plan
-   * v0.60.0-calendar-picker B4: like td-datetime-picker, no implicit 2000–2099 window any more)
+   * @private year range of the year fields + `messages.year`: the bound's year, else 1 / 9999 (v0.60.0:
+   * like td-datetime-picker, no implicit 2000–2099 window any more)
    */
   _yearRange() {
     const { min, max } = this._bounds();
@@ -367,7 +367,7 @@ export class TdDatetimeRange extends TdFormElement {
       + '</button></div>';
   }
 
-  /** @private v0.63.0 `editable` (plan B): label + two text inputs (hidden side names) + the separator + the icon button */
+  /** @private v0.63.0 `editable`: label + two text inputs (hidden side names) + the separator + the icon button */
   _renderEditable() {
     const esc = (s) => this.escapeHtml(String(s));
     const id = esc(this.id);
@@ -404,7 +404,7 @@ export class TdDatetimeRange extends TdFormElement {
   /** @private v0.63.0: both inputs (none without `editable`) */
   _inputs() { return [...this.querySelectorAll('.td-dtr__input')]; }
 
-  /** @private v0.63.0 plan E: a touch-first device — the inputs are read-only there */
+  /** @private v0.63.0 : a touch-first device — the inputs are read-only there */
   _coarse() { return matches(MQ_COARSE); }
 
   /** @private v0.63.0: the placeholder of one input (`allow-open-end`: the end reads "Không hạn") */
@@ -438,7 +438,7 @@ export class TdDatetimeRange extends TdFormElement {
     }
   }
 
-  /** @private v0.63.0 plan E: follow MQ_COARSE live — touch → readonly + inputmode=none (pending text committed first) */
+  /** @private v0.63.0 : follow MQ_COARSE live — touch → readonly + inputmode=none (pending text committed first) */
   _applyTouchMode() {
     const touch = this._coarse();
     for (const input of this._inputs()) {
@@ -471,7 +471,7 @@ export class TdDatetimeRange extends TdFormElement {
   }
 
   /**
-   * @private v0.63.0 plan B / D2 / E: the listeners of one input. Its native `input` / `change` stop AT the input; Enter / blur
+   * @private v0.63.0  / E: the listeners of one input. Its native `input` / `change` stop AT the input; Enter / blur
    * commit its side; Escape puts the committed text back; ArrowDown / Alt+ArrowDown open the dialog; a tap opens it on touch.
    */
   _bindInput(input) {
@@ -509,7 +509,7 @@ export class TdDatetimeRange extends TdFormElement {
   }
 
   /**
-   * @private v0.63.0 plan D (range): commit ONE side's typed text (Enter / blur / before the dialog opens). Unchanged text →
+   * @private v0.63.0  (range): commit ONE side's typed text (Enter / blur / before the dialog opens). Unchanged text →
    * nothing. The side is written like the picker's table (empty → cleared; valid → the display format; outside min–max →
    * written, never clamped; unreadable / impossible → the raw text); then ONE `change` when the whole range is valid and
    * differs from the range before. Everything goes through `_write()`.
@@ -593,7 +593,7 @@ export class TdDatetimeRange extends TdFormElement {
   }
 
   /**
-   * @private v0.63.0 (plan Rủi ro): the ONE write of a user value — "Chọn" (`_confirm`) and a typed side (`_commitSide`): the
+   * @private v0.63.0: the ONE write of a user value — "Chọn" (`_confirm`) and a typed side (`_commitSide`): the
    * attributes, the field text, the form value + validity, the typed error, then at most ONE `change`. `typed` / `change` may be
    * functions, read AFTER the attributes are written (the validity of the new range decides).
    * @param {{ start?: string|null, end?: string|null }} next the sides to write (null removes the attribute)
@@ -774,7 +774,7 @@ export class TdDatetimeRange extends TdFormElement {
         this._applyRequired();
         this._syncForm();
         return;
-      case 'allow-open-end': // v0.59.0 (plan QĐ E2b): in place — required / validity / trigger, the open dialog's button
+      case 'allow-open-end': // v0.59.0: in place — required / validity / trigger, the open dialog's button
         this._applyRequired();
         this._updateValueText();
         this._syncForm();
@@ -995,7 +995,7 @@ export class TdDatetimeRange extends TdFormElement {
       for (const k of SIDES) this._commitSide(k);
       if (this._isOpen || this._effectiveDisabled || !this.isConnected || this._trigger() !== trigger) return; // a `change` listener changed it
     }
-    // the dialog gives the focus back to its opener: the trigger; v0.63.0 `editable` (plan F, Codex impl r1 #3): an INPUT —
+    // the dialog gives the focus back to its opener: the trigger; v0.63.0 `editable` (Codex impl r1 #3): an INPUT —
     // the one it was opened from (ArrowDown), else the last side input that had the focus, else the start input
     const active = /** @type {any} */ (document.activeElement);
     const opener = !inputs.length ? trigger
@@ -1452,7 +1452,7 @@ export class TdDatetimeRange extends TdFormElement {
   }
 
   /**
-   * @private v0.59.0 (plan QĐ E2 / E2b): the "Không hạn" toggle — created next to the "Từ | Đến" switch when `allow-open-end` is
+   * @private v0.59.0: the "Không hạn" toggle — created next to the "Từ | Đến" switch when `allow-open-end` is
    * set, removed otherwise (a focused button hands the focus to the calendar first). Its `aria-pressed` is DERIVED from the
    * pending end (empty = pressed) in _syncUi(). `root` = the panel or its `.td-dtr-panel__main`.
    */
@@ -1703,7 +1703,7 @@ export class TdDatetimeRange extends TdFormElement {
     this.setValue(next);
   }
 
-  // --- SSR (contract datetime-range@1, plan QĐ 26) ---
+  // --- SSR (contract datetime-range@1, CHANGELOG v0.63.0) ---
 
   /**
    * Marker `datetime-range@1` + EXACTLY the skeleton php td_datetime_range() prints (the div, the label, the two native

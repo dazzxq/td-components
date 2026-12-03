@@ -1,5 +1,5 @@
 /**
- * v0.94.0 (plan v0.94.0-icons-picker §8.4): pure search model of td-icon-picker — an index over icon names, aliases and
+ * v0.94.0: pure search model of td-icon-picker — an index over icon names, aliases and
  * the optional search metadata (VI label + EN / VI keywords), and a ranked search. No DOM.
  *
  *   const index = buildIconIndex({ names: listIcons(), aliases, data });   // data may be null (not loaded yet)

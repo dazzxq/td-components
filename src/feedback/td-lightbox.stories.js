@@ -68,7 +68,7 @@ export const Hooks = {
 };
 
 /**
- * v0.36.0 (plan QĐ 59) — narrow screen (< 480 px, e.g. the mobile viewport): ‹ › leave the toolbar (swipe / arrow keys),
+ * v0.36.0  — narrow screen (< 480 px, e.g. the mobile viewport): ‹ › leave the toolbar (swipe / arrow keys),
  * fullscreen + unpinned extras move into "Thêm"; the `pinned: true` panel toggle, download and close stay.
  */
 export const NarrowOverflow = {

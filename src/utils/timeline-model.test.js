@@ -1,4 +1,4 @@
-// v0.45.0 (plan v0.45.0-steps-timeline QĐ T1–T5, T10, M1) — pure model of <td-timeline>. Deterministic: every case names
+// v0.45.0 — pure model of <td-timeline>. Deterministic: every case names
 // its zone and its "now" (CI runs in UTC, dev machines in Asia/Ho_Chi_Minh). INSTANT_CASES / DAY_CASES are the parity
 // tables PHP td_timeline is tested against (test/php/td-ssr-steps-timeline.test.js).
 import { test, describe } from 'node:test';

@@ -3,7 +3,7 @@
  * Content layer: solid cells, never glass. ONE native input; once the element is defined it lies transparently over
  * N (1–10, `.td-otp[data-length]`, default 6) decorative cells (`aria-hidden`) — before that (SSR element mode while
  * the module loads) the input itself is the visible field over the hidden cells, in the SAME box (no layout shift).
- * v0.36.0 (plan QĐ 41): the cells are always in flow (grid of N equal tracks) and each keeps its SHAPE with
+ * v0.36.0: the cells are always in flow (grid of N equal tracks) and each keeps its SHAPE with
  * `aspect-ratio: var(--td-otp-cell-aspect)` → the box is as tall as a cell at any width (no more tall pills when the box
  * shrinks). The native PHP field (no host element, never upgraded) keeps a fixed height (`--td-otp-cell-h`).
  * State (set by JS / native, never visual classes): cell [data-state="empty|filled"] [data-active] (caret / selection

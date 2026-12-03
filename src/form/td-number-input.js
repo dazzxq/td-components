@@ -20,7 +20,7 @@ const INPUT_MODES = ['none', 'text', 'decimal', 'numeric', 'tel', 'search', 'ema
 const ENTER_KEY_HINTS = ['enter', 'done', 'go', 'next', 'previous', 'search', 'send'];
 
 /**
- * <td-number-input> — a formatted number / money field (v0.30.0, CHANGELOG v0.30.0
+ * <td-number-input> — a formatted number / money field (v0.30.0
  * M2). Token-native: needs td.css (src/styles/components/number-input.css + the field classes). Form-associated.
  *
  * - Shows grouped digits (`12.990.000`), submits the CANONICAL value (`12990000`: `-?(0|[1-9]\d*)(\.\d+)?`, at most
@@ -135,7 +135,7 @@ export class TdNumberInput extends TdFormElement {
 
   connectedCallback() {
     if (!this._initialized && !this._valueSet) this._value = this._canonAttr('value') ?? '';
-    // v0.55.0 (plan v0.55.0-affix-number QĐ 3): the page's [slot] children leave the host before the first render / hydrate
+    // v0.55.0: the page's [slot] children leave the host before the first render / hydrate
     if (!this._initialized) this._affixSlots = takeAffixSlots(this);
     super.connectedCallback();
   }

@@ -1,4 +1,4 @@
-// v0.90.0 (CHANGELOG v0.90.0 § 5, step 1) — metadata: EXIF patch, GPS zero, XMP
+// v0.90.0 — metadata: EXIF patch, GPS zero, XMP
 // eligibility, IPTC rebuild, JPEG / PNG assembly, lossless rewrite, summary, fuzz.
 import { describe, it } from 'node:test';
 import assert from 'node:assert/strict';

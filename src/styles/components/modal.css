@@ -287,7 +287,7 @@
 	}
 
 	/*
-	 * v0.59.0 message as an array / a Node (plan v0.59.0-dsuite-small QĐ B2): one block per item, no UA margins, a small
+	 * v0.59.0 message as an array / a Node (CHANGELOG v0.59.0): one block per item, no UA margins, a small
 	 * gap between blocks. Only this modifier — a `messageHtml` container (no modifier) keeps its look.
 	 */
 	.td-modal__text--blocks > * {
@@ -410,7 +410,7 @@
 		--td-modal-enter-from: none;
 	}
 
-	/* v0.36.0 (plan QĐ 60, mobile UX audit): < 720 the chrome is compact — header ≤ 56 (no hairline), footer ≤ 64; an
+	/* v0.36.0 (mobile UX audit): < 720 the chrome is compact — header ≤ 56 (no hairline), footer ≤ 64; an
 	   ordinary modal's footer buttons share the row (full width, side by side) */
 	@media (max-width: 719.98px) {
 		.td-modal__header {

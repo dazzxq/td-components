@@ -30,7 +30,7 @@
  *   list background, `.td-media-picker__label` + card texts + page info / td-pagination "Hiển thị…" + upload dropzone texts and
  *   badges ≥ 4.7 (pairs, page only).
  * v0.41.0: the page-only screenshot cases (ghost buttons, alerts, badges) also over the theme's real --td-color-bg and
- *   --td-color-surface (theming plan M5; thresholds unchanged).
+ *   --td-color-surface (theming CHANGELOG v0.41.0; thresholds unchanged).
  * v0.53.0: a real TdMenu panel (translucent glass) over every backdrop — the custom row caption ≥ 4.7 and a td-choice-group
  *   segmented inside it (idle / selected label ≥ 4.7, icons ≥ 3.2, disabled ≥ 2.2, selected ring ≥ 3 vs trough + pill).
  * v0.36.2: pressed states (ADR 0019) — td-button variants + ghost, td-action-button tones, a popup option row carrying
@@ -104,7 +104,7 @@ async function launchOptions(name, launcher) {
 
 const failures = [];
 /**
- * v0.53.0 (release lead, plan v0.53.0-menu-custom-item R2 = option b): a DISABLED segment of a td-choice-group inside a
+ * v0.53.0 (release lead, CHANGELOG v0.53.0 R2 = option b): a DISABLED segment of a td-choice-group inside a
  * TdMenu panel, light theme, over a DARK backdrop (black / checker / photo) measures ~2.0–2.15:1 — the 94 % light glass
  * lets the dark page through under the hover trough. WCAG 1.4.3 / 1.4.11 exempt inactive controls and 2.2 is a kit-internal
  * floor, so this pair is RECORDED (reported), not asserted; over white it stays asserted, and every other v053 pair

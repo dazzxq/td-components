@@ -7,7 +7,7 @@ import '../form/td-dropzone.js';
 import '../form/td-media-field.js';
 import './td-pagination.js';
 
-// v0.34.0 (CHANGELOG v0.34.0 QĐ 12, ADR 0014) — narrow-container layouts in Chromium,
+// v0.34.0 (ADR 0014) — narrow-container layouts in Chromium,
 // Firefox AND WebKit. Every rule is a container query on the component host (+ the build-generated viewport fallback):
 //   td-repeater  < 480: the per-row tool cluster (drag / ↑ / ↓ / ×) is its own row, aligned to the end, under the fields
 //   td-empty-state / td-alert < 480: action buttons stacked, each full width
@@ -122,7 +122,7 @@ describe('v0.34.0 narrow containers (QĐ 12): td-repeater', () => {
         if (grid) {
           expect(rect(tools).top, `${kind}: tools below the fields`).to.be.at.least(fieldsBottom - 0.5);
         } else {
-          // v0.36.0 (plan QĐ 63): in a flex row the cluster joins the last line when the fields' flex-basis leaves room
+          // v0.36.0: in a flex row the cluster joins the last line when the fields' flex-basis leaves room
           // (here 2 × 3rem) — the fields never go below their basis
           for (const f of row.querySelectorAll('.t-f')) expect(rect(f).width, `${kind}: field ≥ its basis`).to.be.at.least(47.5);
         }

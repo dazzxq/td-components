@@ -1,5 +1,5 @@
 /**
- * Chromium CDP touch input for the touch lane (v0.36.2, ADR 0019, plan M7). `Input.dispatchTouchEvent` produces REAL
+ * Chromium CDP touch input for the touch lane (v0.36.2, ADR 0019). `Input.dispatchTouchEvent` produces REAL
  * touch input (pointer events, implicit capture, touch-action, scrolling, :active) with explicit timestamps, so a
  * gesture's speed is deterministic without sleeping: `event.timeStamp` follows the `timestamp` we send.
  */

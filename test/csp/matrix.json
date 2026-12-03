@@ -435,7 +435,7 @@
         "grid-template-columns",
         "line-height"
       ],
-      "selectorNote": "v0.59.1 (plan v0.59.1-label-position): text-bearing boxes follow the platform font metrics — width / height / margin-left / grid-template-columns / line-height excluded up front (Linux CI lesson daf820c); the label-before-control geometry and the note edge are gated by the engines test, test:responsive and ssr-fouc."
+      "selectorNote": "v0.59.1: text-bearing boxes follow the platform font metrics — width / height / margin-left / grid-template-columns / line-height excluded up front (Linux CI lesson daf820c); the label-before-control geometry and the note edge are gated by the engines test, test:responsive and ssr-fouc."
     },
     {
       "state": "label-start-state-note",
@@ -456,7 +456,7 @@
         "grid-template-columns",
         "line-height"
       ],
-      "selectorNote": "v0.59.1 (plan v0.59.1-label-position): text-bearing boxes follow the platform font metrics — width / height / margin-left / grid-template-columns / line-height excluded up front (Linux CI lesson daf820c); the label-before-control geometry and the note edge are gated by the engines test, test:responsive and ssr-fouc."
+      "selectorNote": "v0.59.1: text-bearing boxes follow the platform font metrics — width / height / margin-left / grid-template-columns / line-height excluded up front (Linux CI lesson daf820c); the label-before-control geometry and the note edge are gated by the engines test, test:responsive and ssr-fouc."
     },
     {
       "state": "label-start-error",
@@ -474,7 +474,7 @@
         "grid-template-columns",
         "line-height"
       ],
-      "selectorNote": "v0.59.1 (plan v0.59.1-label-position): text-bearing boxes follow the platform font metrics — width / height / margin-left / grid-template-columns / line-height excluded up front (Linux CI lesson daf820c); the label-before-control geometry and the note edge are gated by the engines test, test:responsive and ssr-fouc."
+      "selectorNote": "v0.59.1: text-bearing boxes follow the platform font metrics — width / height / margin-left / grid-template-columns / line-height excluded up front (Linux CI lesson daf820c); the label-before-control geometry and the note edge are gated by the engines test, test:responsive and ssr-fouc."
     },
     {
       "state": "label-start-native",
@@ -492,7 +492,7 @@
         "grid-template-columns",
         "line-height"
       ],
-      "selectorNote": "v0.59.1 (plan v0.59.1-label-position): text-bearing boxes follow the platform font metrics — width / height / margin-left / grid-template-columns / line-height excluded up front (Linux CI lesson daf820c); the label-before-control geometry and the note edge are gated by the engines test, test:responsive and ssr-fouc."
+      "selectorNote": "v0.59.1: text-bearing boxes follow the platform font metrics — width / height / margin-left / grid-template-columns / line-height excluded up front (Linux CI lesson daf820c); the label-before-control geometry and the note edge are gated by the engines test, test:responsive and ssr-fouc."
     }
   ],
   "td-checkbox": [
@@ -612,7 +612,7 @@
         "grid-template-columns",
         "line-height"
       ],
-      "selectorNote": "v0.59.1 (plan v0.59.1-label-position): text-bearing boxes follow the platform font metrics — width / height / margin-left / grid-template-columns / line-height excluded up front (Linux CI lesson daf820c); the label-before-control geometry and the note edge are gated by the engines test, test:responsive and ssr-fouc."
+      "selectorNote": "v0.59.1: text-bearing boxes follow the platform font metrics — width / height / margin-left / grid-template-columns / line-height excluded up front (Linux CI lesson daf820c); the label-before-control geometry and the note edge are gated by the engines test, test:responsive and ssr-fouc."
     },
     {
       "state": "label-start-note",
@@ -632,7 +632,7 @@
         "grid-template-columns",
         "line-height"
       ],
-      "selectorNote": "v0.59.1 (plan v0.59.1-label-position): text-bearing boxes follow the platform font metrics — width / height / margin-left / grid-template-columns / line-height excluded up front (Linux CI lesson daf820c); the label-before-control geometry and the note edge are gated by the engines test, test:responsive and ssr-fouc."
+      "selectorNote": "v0.59.1: text-bearing boxes follow the platform font metrics — width / height / margin-left / grid-template-columns / line-height excluded up front (Linux CI lesson daf820c); the label-before-control geometry and the note edge are gated by the engines test, test:responsive and ssr-fouc."
     },
     {
       "state": "label-start-native",
@@ -650,7 +650,7 @@
         "grid-template-columns",
         "line-height"
       ],
-      "selectorNote": "v0.59.1 (plan v0.59.1-label-position): text-bearing boxes follow the platform font metrics — width / height / margin-left / grid-template-columns / line-height excluded up front (Linux CI lesson daf820c); the label-before-control geometry and the note edge are gated by the engines test, test:responsive and ssr-fouc."
+      "selectorNote": "v0.59.1: text-bearing boxes follow the platform font metrics — width / height / margin-left / grid-template-columns / line-height excluded up front (Linux CI lesson daf820c); the label-before-control geometry and the note edge are gated by the engines test, test:responsive and ssr-fouc."
     }
   ],
   "td-slider": [
@@ -968,7 +968,7 @@
         "width",
         "margin-left"
       ],
-      "selectorNote": "v0.55.0 (plan v0.55.0-affix-number Gate): text-sized affix / box tracks follow the platform font metrics — grid-template-columns / height / width / margin-left excluded up front (Linux CI lesson daf820c); layout budgets are gated by test:responsive and the engines tests."
+      "selectorNote": "v0.55.0 (CHANGELOG v0.55.0 Gate): text-sized affix / box tracks follow the platform font metrics — grid-template-columns / height / width / margin-left excluded up front (Linux CI lesson daf820c); layout budgets are gated by test:responsive and the engines tests."
     },
     {
       "state": "affix-icon",
@@ -986,7 +986,7 @@
         "width",
         "margin-left"
       ],
-      "selectorNote": "v0.55.0 (plan v0.55.0-affix-number Gate): text-sized affix / box tracks follow the platform font metrics — grid-template-columns / height / width / margin-left excluded up front (Linux CI lesson daf820c); layout budgets are gated by test:responsive and the engines tests."
+      "selectorNote": "v0.55.0 (CHANGELOG v0.55.0 Gate): text-sized affix / box tracks follow the platform font metrics — grid-template-columns / height / width / margin-left excluded up front (Linux CI lesson daf820c); layout budgets are gated by test:responsive and the engines tests."
     },
     {
       "state": "affix-slot",
@@ -1003,7 +1003,7 @@
         "width",
         "margin-left"
       ],
-      "selectorNote": "v0.55.0 (plan v0.55.0-affix-number Gate): text-sized affix / box tracks follow the platform font metrics — grid-template-columns / height / width / margin-left excluded up front (Linux CI lesson daf820c); layout budgets are gated by test:responsive and the engines tests."
+      "selectorNote": "v0.55.0 (CHANGELOG v0.55.0 Gate): text-sized affix / box tracks follow the platform font metrics — grid-template-columns / height / width / margin-left excluded up front (Linux CI lesson daf820c); layout budgets are gated by test:responsive and the engines tests."
     },
     {
       "state": "revealable",
@@ -1021,7 +1021,7 @@
         "width",
         "margin-left"
       ],
-      "selectorNote": "v0.115.0 (plan v0.115.0-password-reveal Gates): the eye button sits in the affix box — the same font-metric tracks as affix-slot (grid-template-columns / height / width / margin-left excluded up front, Linux CI lesson daf820c); its 44 px hit area on touch is gated by test:touch, the behaviour by the engines test."
+      "selectorNote": "v0.115.0 (CHANGELOG v0.115.0 Gates): the eye button sits in the affix box — the same font-metric tracks as affix-slot (grid-template-columns / height / width / margin-left excluded up front, Linux CI lesson daf820c); its 44 px hit area on touch is gated by test:touch, the behaviour by the engines test."
     },
     {
       "state": "revealable-shown",
@@ -1039,7 +1039,7 @@
         "width",
         "margin-left"
       ],
-      "selectorNote": "v0.115.0 (plan v0.115.0-password-reveal Gates): the eye button sits in the affix box — the same font-metric tracks as affix-slot (grid-template-columns / height / width / margin-left excluded up front, Linux CI lesson daf820c); its 44 px hit area on touch is gated by test:touch, the behaviour by the engines test."
+      "selectorNote": "v0.115.0 (CHANGELOG v0.115.0 Gates): the eye button sits in the affix box — the same font-metric tracks as affix-slot (grid-template-columns / height / width / margin-left excluded up front, Linux CI lesson daf820c); its 44 px hit area on touch is gated by test:touch, the behaviour by the engines test."
     },
     {
       "state": "revealable-disabled",
@@ -1057,7 +1057,7 @@
         "width",
         "margin-left"
       ],
-      "selectorNote": "v0.115.0 (plan v0.115.0-password-reveal Gates): the eye button sits in the affix box — the same font-metric tracks as affix-slot (grid-template-columns / height / width / margin-left excluded up front, Linux CI lesson daf820c); its 44 px hit area on touch is gated by test:touch, the behaviour by the engines test."
+      "selectorNote": "v0.115.0 (CHANGELOG v0.115.0 Gates): the eye button sits in the affix box — the same font-metric tracks as affix-slot (grid-template-columns / height / width / margin-left excluded up front, Linux CI lesson daf820c); its 44 px hit area on touch is gated by test:touch, the behaviour by the engines test."
     },
     {
       "state": "affix-focus",
@@ -1076,7 +1076,7 @@
         "width",
         "margin-left"
       ],
-      "selectorNote": "v0.55.0 (plan v0.55.0-affix-number Gate): text-sized affix / box tracks follow the platform font metrics — grid-template-columns / height / width / margin-left excluded up front (Linux CI lesson daf820c); layout budgets are gated by test:responsive and the engines tests."
+      "selectorNote": "v0.55.0 (CHANGELOG v0.55.0 Gate): text-sized affix / box tracks follow the platform font metrics — grid-template-columns / height / width / margin-left excluded up front (Linux CI lesson daf820c); layout budgets are gated by test:responsive and the engines tests."
     },
     {
       "state": "affix-error",
@@ -1094,7 +1094,7 @@
         "width",
         "margin-left"
       ],
-      "selectorNote": "v0.55.0 (plan v0.55.0-affix-number Gate): text-sized affix / box tracks follow the platform font metrics — grid-template-columns / height / width / margin-left excluded up front (Linux CI lesson daf820c); layout budgets are gated by test:responsive and the engines tests."
+      "selectorNote": "v0.55.0 (CHANGELOG v0.55.0 Gate): text-sized affix / box tracks follow the platform font metrics — grid-template-columns / height / width / margin-left excluded up front (Linux CI lesson daf820c); layout budgets are gated by test:responsive and the engines tests."
     },
     {
       "state": "affix-disabled",
@@ -1111,7 +1111,7 @@
         "width",
         "margin-left"
       ],
-      "selectorNote": "v0.55.0 (plan v0.55.0-affix-number Gate): text-sized affix / box tracks follow the platform font metrics — grid-template-columns / height / width / margin-left excluded up front (Linux CI lesson daf820c); layout budgets are gated by test:responsive and the engines tests."
+      "selectorNote": "v0.55.0 (CHANGELOG v0.55.0 Gate): text-sized affix / box tracks follow the platform font metrics — grid-template-columns / height / width / margin-left excluded up front (Linux CI lesson daf820c); layout budgets are gated by test:responsive and the engines tests."
     },
     {
       "state": "affix-rtl",
@@ -1128,7 +1128,7 @@
         "width",
         "margin-left"
       ],
-      "selectorNote": "v0.55.0 (plan v0.55.0-affix-number Gate): text-sized affix / box tracks follow the platform font metrics — grid-template-columns / height / width / margin-left excluded up front (Linux CI lesson daf820c); layout budgets are gated by test:responsive and the engines tests."
+      "selectorNote": "v0.55.0 (CHANGELOG v0.55.0 Gate): text-sized affix / box tracks follow the platform font metrics — grid-template-columns / height / width / margin-left excluded up front (Linux CI lesson daf820c); layout budgets are gated by test:responsive and the engines tests."
     },
     {
       "state": "floating-empty",
@@ -1149,7 +1149,7 @@
         "left",
         "right"
       ],
-      "selectorNote": "v0.58.0 (plan v0.58.0-floating-label Gate): the label / field boxes follow the platform font metrics — grid-template-columns / height / width / margin-left / line-height / max-width excluded up front, + left / right (the absolutely positioned label: the side opposite its inset = container − inset − its text width) (Linux CI lesson daf820c); the label geometry (hit box above the value line) is gated by the engines tests and test:responsive. transform is kept (fixed px matrix — M0.4)."
+      "selectorNote": "v0.58.0 (CHANGELOG v0.58.0 Gate): the label / field boxes follow the platform font metrics — grid-template-columns / height / width / margin-left / line-height / max-width excluded up front, + left / right (the absolutely positioned label: the side opposite its inset = container − inset − its text width) (Linux CI lesson daf820c); the label geometry (hit box above the value line) is gated by the engines tests and test:responsive. transform is kept (fixed px matrix — M0.4)."
     },
     {
       "state": "floating-focus",
@@ -1172,7 +1172,7 @@
         "left",
         "right"
       ],
-      "selectorNote": "v0.58.0 (plan v0.58.0-floating-label Gate): the label / field boxes follow the platform font metrics — grid-template-columns / height / width / margin-left / line-height / max-width excluded up front, + left / right (the absolutely positioned label: the side opposite its inset = container − inset − its text width) (Linux CI lesson daf820c); the label geometry (hit box above the value line) is gated by the engines tests and test:responsive. transform is kept (fixed px matrix — M0.4)."
+      "selectorNote": "v0.58.0 (CHANGELOG v0.58.0 Gate): the label / field boxes follow the platform font metrics — grid-template-columns / height / width / margin-left / line-height / max-width excluded up front, + left / right (the absolutely positioned label: the side opposite its inset = container − inset − its text width) (Linux CI lesson daf820c); the label geometry (hit box above the value line) is gated by the engines tests and test:responsive. transform is kept (fixed px matrix — M0.4)."
     },
     {
       "state": "floating-filled",
@@ -1193,7 +1193,7 @@
         "left",
         "right"
       ],
-      "selectorNote": "v0.58.0 (plan v0.58.0-floating-label Gate): the label / field boxes follow the platform font metrics — grid-template-columns / height / width / margin-left / line-height / max-width excluded up front, + left / right (the absolutely positioned label: the side opposite its inset = container − inset − its text width) (Linux CI lesson daf820c); the label geometry (hit box above the value line) is gated by the engines tests and test:responsive. transform is kept (fixed px matrix — M0.4)."
+      "selectorNote": "v0.58.0 (CHANGELOG v0.58.0 Gate): the label / field boxes follow the platform font metrics — grid-template-columns / height / width / margin-left / line-height / max-width excluded up front, + left / right (the absolutely positioned label: the side opposite its inset = container − inset − its text width) (Linux CI lesson daf820c); the label geometry (hit box above the value line) is gated by the engines tests and test:responsive. transform is kept (fixed px matrix — M0.4)."
     },
     {
       "state": "floating-placeholder-focus",
@@ -1216,7 +1216,7 @@
         "left",
         "right"
       ],
-      "selectorNote": "v0.58.0 (plan v0.58.0-floating-label Gate): the label / field boxes follow the platform font metrics — grid-template-columns / height / width / margin-left / line-height / max-width excluded up front, + left / right (the absolutely positioned label: the side opposite its inset = container − inset − its text width) (Linux CI lesson daf820c); the label geometry (hit box above the value line) is gated by the engines tests and test:responsive. transform is kept (fixed px matrix — M0.4)."
+      "selectorNote": "v0.58.0 (CHANGELOG v0.58.0 Gate): the label / field boxes follow the platform font metrics — grid-template-columns / height / width / margin-left / line-height / max-width excluded up front, + left / right (the absolutely positioned label: the side opposite its inset = container − inset − its text width) (Linux CI lesson daf820c); the label geometry (hit box above the value line) is gated by the engines tests and test:responsive. transform is kept (fixed px matrix — M0.4)."
     },
     {
       "state": "floating-error",
@@ -1237,7 +1237,7 @@
         "left",
         "right"
       ],
-      "selectorNote": "v0.58.0 (plan v0.58.0-floating-label Gate): the label / field boxes follow the platform font metrics — grid-template-columns / height / width / margin-left / line-height / max-width excluded up front, + left / right (the absolutely positioned label: the side opposite its inset = container − inset − its text width) (Linux CI lesson daf820c); the label geometry (hit box above the value line) is gated by the engines tests and test:responsive. transform is kept (fixed px matrix — M0.4)."
+      "selectorNote": "v0.58.0 (CHANGELOG v0.58.0 Gate): the label / field boxes follow the platform font metrics — grid-template-columns / height / width / margin-left / line-height / max-width excluded up front, + left / right (the absolutely positioned label: the side opposite its inset = container − inset − its text width) (Linux CI lesson daf820c); the label geometry (hit box above the value line) is gated by the engines tests and test:responsive. transform is kept (fixed px matrix — M0.4)."
     },
     {
       "state": "floating-disabled",
@@ -1258,7 +1258,7 @@
         "left",
         "right"
       ],
-      "selectorNote": "v0.58.0 (plan v0.58.0-floating-label Gate): the label / field boxes follow the platform font metrics — grid-template-columns / height / width / margin-left / line-height / max-width excluded up front, + left / right (the absolutely positioned label: the side opposite its inset = container − inset − its text width) (Linux CI lesson daf820c); the label geometry (hit box above the value line) is gated by the engines tests and test:responsive. transform is kept (fixed px matrix — M0.4)."
+      "selectorNote": "v0.58.0 (CHANGELOG v0.58.0 Gate): the label / field boxes follow the platform font metrics — grid-template-columns / height / width / margin-left / line-height / max-width excluded up front, + left / right (the absolutely positioned label: the side opposite its inset = container − inset − its text width) (Linux CI lesson daf820c); the label geometry (hit box above the value line) is gated by the engines tests and test:responsive. transform is kept (fixed px matrix — M0.4)."
     },
     {
       "state": "floating-readonly",
@@ -1279,7 +1279,7 @@
         "left",
         "right"
       ],
-      "selectorNote": "v0.58.0 (plan v0.58.0-floating-label Gate): the label / field boxes follow the platform font metrics — grid-template-columns / height / width / margin-left / line-height / max-width excluded up front, + left / right (the absolutely positioned label: the side opposite its inset = container − inset − its text width) (Linux CI lesson daf820c); the label geometry (hit box above the value line) is gated by the engines tests and test:responsive. transform is kept (fixed px matrix — M0.4)."
+      "selectorNote": "v0.58.0 (CHANGELOG v0.58.0 Gate): the label / field boxes follow the platform font metrics — grid-template-columns / height / width / margin-left / line-height / max-width excluded up front, + left / right (the absolutely positioned label: the side opposite its inset = container − inset − its text width) (Linux CI lesson daf820c); the label geometry (hit box above the value line) is gated by the engines tests and test:responsive. transform is kept (fixed px matrix — M0.4)."
     },
     {
       "state": "floating-prefix",
@@ -1300,7 +1300,7 @@
         "left",
         "right"
       ],
-      "selectorNote": "v0.58.0 (plan v0.58.0-floating-label Gate): the label / field boxes follow the platform font metrics — grid-template-columns / height / width / margin-left / line-height / max-width excluded up front, + left / right (the absolutely positioned label: the side opposite its inset = container − inset − its text width) (Linux CI lesson daf820c); the label geometry (hit box above the value line) is gated by the engines tests and test:responsive. transform is kept (fixed px matrix — M0.4)."
+      "selectorNote": "v0.58.0 (CHANGELOG v0.58.0 Gate): the label / field boxes follow the platform font metrics — grid-template-columns / height / width / margin-left / line-height / max-width excluded up front, + left / right (the absolutely positioned label: the side opposite its inset = container − inset − its text width) (Linux CI lesson daf820c); the label geometry (hit box above the value line) is gated by the engines tests and test:responsive. transform is kept (fixed px matrix — M0.4)."
     },
     {
       "state": "floating-date",
@@ -1321,7 +1321,7 @@
         "left",
         "right"
       ],
-      "selectorNote": "v0.58.0 (plan v0.58.0-floating-label Gate): the label / field boxes follow the platform font metrics — grid-template-columns / height / width / margin-left / line-height / max-width excluded up front, + left / right (the absolutely positioned label: the side opposite its inset = container − inset − its text width) (Linux CI lesson daf820c); the label geometry (hit box above the value line) is gated by the engines tests and test:responsive. transform is kept (fixed px matrix — M0.4)."
+      "selectorNote": "v0.58.0 (CHANGELOG v0.58.0 Gate): the label / field boxes follow the platform font metrics — grid-template-columns / height / width / margin-left / line-height / max-width excluded up front, + left / right (the absolutely positioned label: the side opposite its inset = container − inset − its text width) (Linux CI lesson daf820c); the label geometry (hit box above the value line) is gated by the engines tests and test:responsive. transform is kept (fixed px matrix — M0.4)."
     },
     {
       "state": "floating-textarea",
@@ -1342,7 +1342,7 @@
         "left",
         "right"
       ],
-      "selectorNote": "v0.58.0 (plan v0.58.0-floating-label Gate): the label / field boxes follow the platform font metrics — grid-template-columns / height / width / margin-left / line-height / max-width excluded up front, + left / right (the absolutely positioned label: the side opposite its inset = container − inset − its text width) (Linux CI lesson daf820c); the label geometry (hit box above the value line) is gated by the engines tests and test:responsive. transform is kept (fixed px matrix — M0.4)."
+      "selectorNote": "v0.58.0 (CHANGELOG v0.58.0 Gate): the label / field boxes follow the platform font metrics — grid-template-columns / height / width / margin-left / line-height / max-width excluded up front, + left / right (the absolutely positioned label: the side opposite its inset = container − inset − its text width) (Linux CI lesson daf820c); the label geometry (hit box above the value line) is gated by the engines tests and test:responsive. transform is kept (fixed px matrix — M0.4)."
     },
     {
       "state": "floating-sm",
@@ -1363,7 +1363,7 @@
         "left",
         "right"
       ],
-      "selectorNote": "v0.58.0 (plan v0.58.0-floating-label Gate): the label / field boxes follow the platform font metrics — grid-template-columns / height / width / margin-left / line-height / max-width excluded up front, + left / right (the absolutely positioned label: the side opposite its inset = container − inset − its text width) (Linux CI lesson daf820c); the label geometry (hit box above the value line) is gated by the engines tests and test:responsive. transform is kept (fixed px matrix — M0.4)."
+      "selectorNote": "v0.58.0 (CHANGELOG v0.58.0 Gate): the label / field boxes follow the platform font metrics — grid-template-columns / height / width / margin-left / line-height / max-width excluded up front, + left / right (the absolutely positioned label: the side opposite its inset = container − inset − its text width) (Linux CI lesson daf820c); the label geometry (hit box above the value line) is gated by the engines tests and test:responsive. transform is kept (fixed px matrix — M0.4)."
     },
     {
       "state": "floating-lg",
@@ -1384,7 +1384,7 @@
         "left",
         "right"
       ],
-      "selectorNote": "v0.58.0 (plan v0.58.0-floating-label Gate): the label / field boxes follow the platform font metrics — grid-template-columns / height / width / margin-left / line-height / max-width excluded up front, + left / right (the absolutely positioned label: the side opposite its inset = container − inset − its text width) (Linux CI lesson daf820c); the label geometry (hit box above the value line) is gated by the engines tests and test:responsive. transform is kept (fixed px matrix — M0.4)."
+      "selectorNote": "v0.58.0 (CHANGELOG v0.58.0 Gate): the label / field boxes follow the platform font metrics — grid-template-columns / height / width / margin-left / line-height / max-width excluded up front, + left / right (the absolutely positioned label: the side opposite its inset = container − inset − its text width) (Linux CI lesson daf820c); the label geometry (hit box above the value line) is gated by the engines tests and test:responsive. transform is kept (fixed px matrix — M0.4)."
     },
     {
       "state": "floating-rtl",
@@ -1405,7 +1405,7 @@
         "left",
         "right"
       ],
-      "selectorNote": "v0.58.0 (plan v0.58.0-floating-label Gate): the label / field boxes follow the platform font metrics — grid-template-columns / height / width / margin-left / line-height / max-width excluded up front, + left / right (the absolutely positioned label: the side opposite its inset = container − inset − its text width) (Linux CI lesson daf820c); the label geometry (hit box above the value line) is gated by the engines tests and test:responsive. transform is kept (fixed px matrix — M0.4)."
+      "selectorNote": "v0.58.0 (CHANGELOG v0.58.0 Gate): the label / field boxes follow the platform font metrics — grid-template-columns / height / width / margin-left / line-height / max-width excluded up front, + left / right (the absolutely positioned label: the side opposite its inset = container − inset − its text width) (Linux CI lesson daf820c); the label geometry (hit box above the value line) is gated by the engines tests and test:responsive. transform is kept (fixed px matrix — M0.4)."
     }
   ],
   "td-dropdown": [
@@ -2073,7 +2073,7 @@
         "grid-template-columns",
         "line-height"
       ],
-      "selectorNote": "v0.59.0 (plan v0.59.0-dsuite-small Gate): text-bearing boxes follow the platform font metrics — width / height / margin-left / grid-template-columns / line-height excluded up front (Linux CI lesson daf820c); layout budgets are gated by test:responsive and the engines tests."
+      "selectorNote": "v0.59.0 (CHANGELOG v0.59.0 Gate): text-bearing boxes follow the platform font metrics — width / height / margin-left / grid-template-columns / line-height excluded up front (Linux CI lesson daf820c); layout budgets are gated by test:responsive and the engines tests."
     },
     {
       "state": "single-page-narrow",
@@ -2090,7 +2090,7 @@
         "grid-template-columns",
         "line-height"
       ],
-      "selectorNote": "v0.59.0 (plan v0.59.0-dsuite-small Gate): text-bearing boxes follow the platform font metrics — width / height / margin-left / grid-template-columns / line-height excluded up front (Linux CI lesson daf820c); layout budgets are gated by test:responsive and the engines tests."
+      "selectorNote": "v0.59.0 (CHANGELOG v0.59.0 Gate): text-bearing boxes follow the platform font metrics — width / height / margin-left / grid-template-columns / line-height excluded up front (Linux CI lesson daf820c); layout budgets are gated by test:responsive and the engines tests."
     }
   ],
   "td-empty-state": [
@@ -2481,7 +2481,7 @@
         "grid-template-columns",
         "line-height"
       ],
-      "selectorNote": "v0.59.0 (plan v0.59.0-dsuite-small Gate): text-bearing boxes follow the platform font metrics — width / height / margin-left / grid-template-columns / line-height excluded up front (Linux CI lesson daf820c); layout budgets are gated by test:responsive and the engines tests."
+      "selectorNote": "v0.59.0 (CHANGELOG v0.59.0 Gate): text-bearing boxes follow the platform font metrics — width / height / margin-left / grid-template-columns / line-height excluded up front (Linux CI lesson daf820c); layout budgets are gated by test:responsive and the engines tests."
     },
     {
       "state": "cards-single-page",
@@ -2678,7 +2678,7 @@
         "grid-template-columns",
         "line-height"
       ],
-      "selectorNote": "v0.59.0 (plan v0.59.0-dsuite-small Gate): text-bearing boxes follow the platform font metrics — width / height / margin-left / grid-template-columns / line-height excluded up front (Linux CI lesson daf820c); layout budgets are gated by test:responsive and the engines tests."
+      "selectorNote": "v0.59.0 (CHANGELOG v0.59.0 Gate): text-bearing boxes follow the platform font metrics — width / height / margin-left / grid-template-columns / line-height excluded up front (Linux CI lesson daf820c); layout budgets are gated by test:responsive and the engines tests."
     },
     {
       "state": "confirm-node",
@@ -2699,7 +2699,7 @@
         "grid-template-columns",
         "line-height"
       ],
-      "selectorNote": "v0.59.0 (plan v0.59.0-dsuite-small Gate): text-bearing boxes follow the platform font metrics — width / height / margin-left / grid-template-columns / line-height excluded up front (Linux CI lesson daf820c); layout budgets are gated by test:responsive and the engines tests."
+      "selectorNote": "v0.59.0 (CHANGELOG v0.59.0 Gate): text-bearing boxes follow the platform font metrics — width / height / margin-left / grid-template-columns / line-height excluded up front (Linux CI lesson daf820c); layout budgets are gated by test:responsive and the engines tests."
     }
   ],
   "td-toast": [
@@ -2937,7 +2937,7 @@
         "left",
         "max-height"
       ],
-      "selectorNote": "v0.60.0 calendar dialog. v0.60.0 (plan v0.60.0-calendar-picker G1): the calendar popover on <body>; line-height / margin-left / width / height / grid-template-columns are excluded up front (sub-pixel table and grid sizing differ by engine / run), top / left / max-height too (geometry written through CSSOM by placeFloating)."
+      "selectorNote": "v0.60.0 calendar dialog. v0.60.0 (CHANGELOG v0.60.0 G1): the calendar popover on <body>; line-height / margin-left / width / height / grid-template-columns are excluded up front (sub-pixel table and grid sizing differ by engine / run), top / left / max-height too (geometry written through CSSOM by placeFloating)."
     },
     {
       "state": "open-time",
@@ -2995,7 +2995,7 @@
         "left",
         "max-height"
       ],
-      "selectorNote": "v0.60.0 calendar dialog. v0.60.0 (plan v0.60.0-calendar-picker G1): the calendar popover on <body>; line-height / margin-left / width / height / grid-template-columns are excluded up front (sub-pixel table and grid sizing differ by engine / run), top / left / max-height too (geometry written through CSSOM by placeFloating)."
+      "selectorNote": "v0.60.0 calendar dialog. v0.60.0 (CHANGELOG v0.60.0 G1): the calendar popover on <body>; line-height / margin-left / width / height / grid-template-columns are excluded up front (sub-pixel table and grid sizing differ by engine / run), top / left / max-height too (geometry written through CSSOM by placeFloating)."
     },
     {
       "state": "open-date",
@@ -3021,7 +3021,7 @@
         "left",
         "max-height"
       ],
-      "selectorNote": "v0.60.0 calendar dialog. v0.60.0 (plan v0.60.0-calendar-picker G1): the calendar popover on <body>; line-height / margin-left / width / height / grid-template-columns are excluded up front (sub-pixel table and grid sizing differ by engine / run), top / left / max-height too (geometry written through CSSOM by placeFloating)."
+      "selectorNote": "v0.60.0 calendar dialog. v0.60.0 (CHANGELOG v0.60.0 G1): the calendar popover on <body>; line-height / margin-left / width / height / grid-template-columns are excluded up front (sub-pixel table and grid sizing differ by engine / run), top / left / max-height too (geometry written through CSSOM by placeFloating)."
     },
     {
       "state": "open-month",
@@ -3049,7 +3049,7 @@
         "left",
         "max-height"
       ],
-      "selectorNote": "v0.60.0 calendar dialog. v0.60.0 (plan v0.60.0-calendar-picker G1): the calendar popover on <body>; line-height / margin-left / width / height / grid-template-columns are excluded up front (sub-pixel table and grid sizing differ by engine / run), top / left / max-height too (geometry written through CSSOM by placeFloating)."
+      "selectorNote": "v0.60.0 calendar dialog. v0.60.0 (CHANGELOG v0.60.0 G1): the calendar popover on <body>; line-height / margin-left / width / height / grid-template-columns are excluded up front (sub-pixel table and grid sizing differ by engine / run), top / left / max-height too (geometry written through CSSOM by placeFloating)."
     },
     {
       "state": "open-year",
@@ -3077,7 +3077,7 @@
         "left",
         "max-height"
       ],
-      "selectorNote": "v0.60.0 calendar dialog. v0.60.0 (plan v0.60.0-calendar-picker G1): the calendar popover on <body>; line-height / margin-left / width / height / grid-template-columns are excluded up front (sub-pixel table and grid sizing differ by engine / run), top / left / max-height too (geometry written through CSSOM by placeFloating)."
+      "selectorNote": "v0.60.0 calendar dialog. v0.60.0 (CHANGELOG v0.60.0 G1): the calendar popover on <body>; line-height / margin-left / width / height / grid-template-columns are excluded up front (sub-pixel table and grid sizing differ by engine / run), top / left / max-height too (geometry written through CSSOM by placeFloating)."
     },
     {
       "state": "wheel-active",
@@ -3118,7 +3118,7 @@
         "left",
         "max-height"
       ],
-      "selectorNote": "v0.60.0 calendar dialog. v0.60.0 (plan v0.60.0-calendar-picker G1): the calendar popover on <body>; line-height / margin-left / width / height / grid-template-columns are excluded up front (sub-pixel table and grid sizing differ by engine / run), top / left / max-height too (geometry written through CSSOM by placeFloating)."
+      "selectorNote": "v0.60.0 calendar dialog. v0.60.0 (CHANGELOG v0.60.0 G1): the calendar popover on <body>; line-height / margin-left / width / height / grid-template-columns are excluded up front (sub-pixel table and grid sizing differ by engine / run), top / left / max-height too (geometry written through CSSOM by placeFloating)."
     },
     {
       "state": "open-bounds",
@@ -3144,7 +3144,7 @@
         "left",
         "max-height"
       ],
-      "selectorNote": "v0.60.0 calendar dialog. v0.60.0 (plan v0.60.0-calendar-picker G1): the calendar popover on <body>; line-height / margin-left / width / height / grid-template-columns are excluded up front (sub-pixel table and grid sizing differ by engine / run), top / left / max-height too (geometry written through CSSOM by placeFloating)."
+      "selectorNote": "v0.60.0 calendar dialog. v0.60.0 (CHANGELOG v0.60.0 G1): the calendar popover on <body>; line-height / margin-left / width / height / grid-template-columns are excluded up front (sub-pixel table and grid sizing differ by engine / run), top / left / max-height too (geometry written through CSSOM by placeFloating)."
     },
     {
       "state": "open-day-focus",
@@ -3166,7 +3166,7 @@
         "left",
         "max-height"
       ],
-      "selectorNote": "v0.60.0 calendar dialog. v0.60.0 (plan v0.60.0-calendar-picker G1): the calendar popover on <body>; line-height / margin-left / width / height / grid-template-columns are excluded up front (sub-pixel table and grid sizing differ by engine / run), top / left / max-height too (geometry written through CSSOM by placeFloating).",
+      "selectorNote": "v0.60.0 calendar dialog. v0.60.0 (CHANGELOG v0.60.0 G1): the calendar popover on <body>; line-height / margin-left / width / height / grid-template-columns are excluded up front (sub-pixel table and grid sizing differ by engine / run), top / left / max-height too (geometry written through CSSOM by placeFloating).",
       "pseudo": "focus",
       "focusSelector": ".td-cal__day[tabindex=\"0\"]"
     },
@@ -3187,7 +3187,7 @@
         "height",
         "grid-template-columns"
       ],
-      "selectorNote": "v0.56.0 (plan D7, ADR 0025 kind (a)): php td_date() BEFORE the element is defined (only the icon module): the native date input carries the closed trigger's box, the trigger is display none; text-sized boxes (label, the browser's date text inside the native input) follow the platform font metrics (Linux CI ≠ macOS): width / height / margin-left / grid-template-columns / line-height excluded up front"
+      "selectorNote": "v0.56.0 (ADR 0025 kind (a)): php td_date() BEFORE the element is defined (only the icon module): the native date input carries the closed trigger's box, the trigger is display none; text-sized boxes (label, the browser's date text inside the native input) follow the platform font metrics (Linux CI ≠ macOS): width / height / margin-left / grid-template-columns / line-height excluded up front"
     },
     {
       "state": "ssr-pre-date-v2",
@@ -3206,7 +3206,7 @@
         "height",
         "grid-template-columns"
       ],
-      "selectorNote": "v0.60.0 (plan v0.60.0-calendar-picker B3 / B6): the same case as ssr-pre-date printed by php >= 0.60 (contract datetime-picker@2: no implicit native min, max 9999-12-31). The baseline file is a COPY of td-datetime-picker.ssr-pre-date.json: the pre-upgrade look of @2 must equal @1. v0.56.0 (plan D7, ADR 0025 kind (a)): php td_date() BEFORE the element is defined (only the icon module): the native date input carries the closed trigger's box, the trigger is display none; text-sized boxes (label, the browser's date text inside the native input) follow the platform font metrics (Linux CI ≠ macOS): width / height / margin-left / grid-template-columns / line-height excluded up front"
+      "selectorNote": "v0.60.0 (CHANGELOG v0.60.0 B3 / B6): the same case as ssr-pre-date printed by php >= 0.60 (contract datetime-picker@2: no implicit native min, max 9999-12-31). The baseline file is a COPY of td-datetime-picker.ssr-pre-date.json: the pre-upgrade look of @2 must equal @1. v0.56.0 (ADR 0025 kind (a)): php td_date() BEFORE the element is defined (only the icon module): the native date input carries the closed trigger's box, the trigger is display none; text-sized boxes (label, the browser's date text inside the native input) follow the platform font metrics (Linux CI ≠ macOS): width / height / margin-left / grid-template-columns / line-height excluded up front"
     },
     {
       "state": "ssr-pre-datetime-disabled",
@@ -3278,7 +3278,7 @@
         "grid-template-columns",
         "line-height"
       ],
-      "selectorNote": "v0.59.0 (plan v0.59.0-dsuite-small Gate): text-bearing boxes follow the platform font metrics — width / height / margin-left / grid-template-columns / line-height excluded up front (Linux CI lesson daf820c); layout budgets are gated by test:responsive and the engines tests."
+      "selectorNote": "v0.59.0 (CHANGELOG v0.59.0 Gate): text-bearing boxes follow the platform font metrics — width / height / margin-left / grid-template-columns / line-height excluded up front (Linux CI lesson daf820c); layout budgets are gated by test:responsive and the engines tests."
     },
     {
       "state": "clearable-empty",
@@ -3295,7 +3295,7 @@
         "grid-template-columns",
         "line-height"
       ],
-      "selectorNote": "v0.59.0 (plan v0.59.0-dsuite-small Gate): text-bearing boxes follow the platform font metrics — width / height / margin-left / grid-template-columns / line-height excluded up front (Linux CI lesson daf820c); layout budgets are gated by test:responsive and the engines tests."
+      "selectorNote": "v0.59.0 (CHANGELOG v0.59.0 Gate): text-bearing boxes follow the platform font metrics — width / height / margin-left / grid-template-columns / line-height excluded up front (Linux CI lesson daf820c); layout budgets are gated by test:responsive and the engines tests."
     },
     {
       "state": "clearable-focus",
@@ -3313,7 +3313,7 @@
         "grid-template-columns",
         "line-height"
       ],
-      "selectorNote": "v0.59.0 (plan v0.59.0-dsuite-small Gate): text-bearing boxes follow the platform font metrics — width / height / margin-left / grid-template-columns / line-height excluded up front (Linux CI lesson daf820c); layout budgets are gated by test:responsive and the engines tests."
+      "selectorNote": "v0.59.0 (CHANGELOG v0.59.0 Gate): text-bearing boxes follow the platform font metrics — width / height / margin-left / grid-template-columns / line-height excluded up front (Linux CI lesson daf820c); layout budgets are gated by test:responsive and the engines tests."
     },
     {
       "state": "clearable-required",
@@ -3330,7 +3330,7 @@
         "grid-template-columns",
         "line-height"
       ],
-      "selectorNote": "v0.59.0 (plan v0.59.0-dsuite-small Gate): text-bearing boxes follow the platform font metrics — width / height / margin-left / grid-template-columns / line-height excluded up front (Linux CI lesson daf820c); layout budgets are gated by test:responsive and the engines tests."
+      "selectorNote": "v0.59.0 (CHANGELOG v0.59.0 Gate): text-bearing boxes follow the platform font metrics — width / height / margin-left / grid-template-columns / line-height excluded up front (Linux CI lesson daf820c); layout budgets are gated by test:responsive and the engines tests."
     },
     {
       "state": "clearable-disabled",
@@ -3347,7 +3347,7 @@
         "grid-template-columns",
         "line-height"
       ],
-      "selectorNote": "v0.59.0 (plan v0.59.0-dsuite-small Gate): text-bearing boxes follow the platform font metrics — width / height / margin-left / grid-template-columns / line-height excluded up front (Linux CI lesson daf820c); layout budgets are gated by test:responsive and the engines tests."
+      "selectorNote": "v0.59.0 (CHANGELOG v0.59.0 Gate): text-bearing boxes follow the platform font metrics — width / height / margin-left / grid-template-columns / line-height excluded up front (Linux CI lesson daf820c); layout budgets are gated by test:responsive and the engines tests."
     },
     {
       "state": "editable-filled",
@@ -3365,7 +3365,7 @@
         "grid-template-columns",
         "line-height"
       ],
-      "selectorNote": "v0.63.0 (plan v0.63.0-typed-dates M3): `editable` — the text input + icon button on the box grid (the field look is the box's ::before, not read here); text-bearing boxes follow the platform font metrics — width / height / margin-left / grid-template-columns / line-height excluded up front (Linux CI lesson daf820c)."
+      "selectorNote": "v0.63.0: `editable` — the text input + icon button on the box grid (the field look is the box's ::before, not read here); text-bearing boxes follow the platform font metrics — width / height / margin-left / grid-template-columns / line-height excluded up front (Linux CI lesson daf820c)."
     },
     {
       "state": "editable-empty-clearable",
@@ -3383,7 +3383,7 @@
         "grid-template-columns",
         "line-height"
       ],
-      "selectorNote": "v0.63.0 (plan v0.63.0-typed-dates M3): `editable` — the text input + icon button on the box grid (the field look is the box's ::before, not read here); text-bearing boxes follow the platform font metrics — width / height / margin-left / grid-template-columns / line-height excluded up front (Linux CI lesson daf820c)."
+      "selectorNote": "v0.63.0: `editable` — the text input + icon button on the box grid (the field look is the box's ::before, not read here); text-bearing boxes follow the platform font metrics — width / height / margin-left / grid-template-columns / line-height excluded up front (Linux CI lesson daf820c)."
     },
     {
       "state": "editable-focus",
@@ -3402,7 +3402,7 @@
         "grid-template-columns",
         "line-height"
       ],
-      "selectorNote": "v0.63.0 (plan v0.63.0-typed-dates M3): `editable` — the text input + icon button on the box grid (the field look is the box's ::before, not read here); text-bearing boxes follow the platform font metrics — width / height / margin-left / grid-template-columns / line-height excluded up front (Linux CI lesson daf820c)."
+      "selectorNote": "v0.63.0: `editable` — the text input + icon button on the box grid (the field look is the box's ::before, not read here); text-bearing boxes follow the platform font metrics — width / height / margin-left / grid-template-columns / line-height excluded up front (Linux CI lesson daf820c)."
     },
     {
       "state": "editable-error",
@@ -3419,7 +3419,7 @@
         "grid-template-columns",
         "line-height"
       ],
-      "selectorNote": "v0.63.0 (plan v0.63.0-typed-dates M3): `editable` — the text input + icon button on the box grid (the field look is the box's ::before, not read here); text-bearing boxes follow the platform font metrics — width / height / margin-left / grid-template-columns / line-height excluded up front (Linux CI lesson daf820c)."
+      "selectorNote": "v0.63.0: `editable` — the text input + icon button on the box grid (the field look is the box's ::before, not read here); text-bearing boxes follow the platform font metrics — width / height / margin-left / grid-template-columns / line-height excluded up front (Linux CI lesson daf820c)."
     },
     {
       "state": "editable-disabled",
@@ -3436,7 +3436,7 @@
         "grid-template-columns",
         "line-height"
       ],
-      "selectorNote": "v0.63.0 (plan v0.63.0-typed-dates M3): `editable` — the text input + icon button on the box grid (the field look is the box's ::before, not read here); text-bearing boxes follow the platform font metrics — width / height / margin-left / grid-template-columns / line-height excluded up front (Linux CI lesson daf820c)."
+      "selectorNote": "v0.63.0: `editable` — the text input + icon button on the box grid (the field look is the box's ::before, not read here); text-bearing boxes follow the platform font metrics — width / height / margin-left / grid-template-columns / line-height excluded up front (Linux CI lesson daf820c)."
     }
   ],
   "td-tooltip": [
@@ -3636,7 +3636,7 @@
         "margin-left",
         "grid-template-columns"
       ],
-      "selectorNote": "v0.53.0 (plan v0.53.0-menu-custom-item QĐ 1 / QĐ 11): the menu panel — role=dialog + role=menu sections + custom rows (a td-choice-group segmented, a static row). Text-bearing boxes size with the platform font metrics (height / width / margin-left excluded, as the v0.52 segmented state); position props excluded as the open menu."
+      "selectorNote": "v0.53.0 (CHANGELOG v0.53.0 / QĐ 11): the menu panel — role=dialog + role=menu sections + custom rows (a td-choice-group segmented, a static row). Text-bearing boxes size with the platform font metrics (height / width / margin-left excluded, as the v0.52 segmented state); position props excluded as the open menu."
     },
     {
       "state": "panel-static",
@@ -3657,7 +3657,7 @@
         "width",
         "margin-left"
       ],
-      "selectorNote": "v0.53.0 (plan v0.53.0-menu-custom-item QĐ 1 / QĐ 11): the menu panel — role=dialog + role=menu sections + custom rows (a td-choice-group segmented, a static row). Text-bearing boxes size with the platform font metrics (height / width / margin-left excluded, as the v0.52 segmented state); position props excluded as the open menu."
+      "selectorNote": "v0.53.0 (CHANGELOG v0.53.0 / QĐ 11): the menu panel — role=dialog + role=menu sections + custom rows (a td-choice-group segmented, a static row). Text-bearing boxes size with the platform font metrics (height / width / margin-left excluded, as the v0.52 segmented state); position props excluded as the open menu."
     },
     {
       "state": "panel-dark",
@@ -3689,7 +3689,7 @@
         "margin-left",
         "grid-template-columns"
       ],
-      "selectorNote": "v0.53.0 (plan v0.53.0-menu-custom-item QĐ 1 / QĐ 11): the menu panel — role=dialog + role=menu sections + custom rows (a td-choice-group segmented, a static row). Text-bearing boxes size with the platform font metrics (height / width / margin-left excluded, as the v0.52 segmented state); position props excluded as the open menu."
+      "selectorNote": "v0.53.0 (CHANGELOG v0.53.0 / QĐ 11): the menu panel — role=dialog + role=menu sections + custom rows (a td-choice-group segmented, a static row). Text-bearing boxes size with the platform font metrics (height / width / margin-left excluded, as the v0.52 segmented state); position props excluded as the open menu."
     },
     {
       "state": "submenu-open",
@@ -3721,7 +3721,7 @@
         "right",
         "bottom"
       ],
-      "selectorNote": "v0.118.0 (plan v0.118.0-menu-submenu, ADR 0046): one-level submenu. The child is a second <body> child (.td-menu--sub). Position props excluded as the open menu; the drill child copies the root width / height cap through CSSOM, so its size props are font-metric dependent and excluded."
+      "selectorNote": "v0.118.0 (ADR 0046): one-level submenu. The child is a second <body> child (.td-menu--sub). Position props excluded as the open menu; the drill child copies the root width / height cap through CSSOM, so its size props are font-metric dependent and excluded."
     },
     {
       "state": "submenu-drill",
@@ -3755,7 +3755,7 @@
         "max-height",
         "height"
       ],
-      "selectorNote": "v0.118.0 (plan v0.118.0-menu-submenu, ADR 0046): one-level submenu. The child is a second <body> child (.td-menu--sub). Position props excluded as the open menu; the drill child copies the root width / height cap through CSSOM, so its size props are font-metric dependent and excluded."
+      "selectorNote": "v0.118.0 (ADR 0046): one-level submenu. The child is a second <body> child (.td-menu--sub). Position props excluded as the open menu; the drill child copies the root width / height cap through CSSOM, so its size props are font-metric dependent and excluded."
     }
   ],
   "td-chip-input": [
@@ -4940,7 +4940,7 @@
         "width",
         "margin-left"
       ],
-      "selectorNote": "v0.55.0 (plan v0.55.0-affix-number Gate): text-sized affix / box tracks follow the platform font metrics — grid-template-columns / height / width / margin-left excluded up front (Linux CI lesson daf820c); layout budgets are gated by test:responsive and the engines tests."
+      "selectorNote": "v0.55.0 (CHANGELOG v0.55.0 Gate): text-sized affix / box tracks follow the platform font metrics — grid-template-columns / height / width / margin-left excluded up front (Linux CI lesson daf820c); layout budgets are gated by test:responsive and the engines tests."
     },
     {
       "state": "locale-en",
@@ -4957,7 +4957,7 @@
         "width",
         "margin-left"
       ],
-      "selectorNote": "v0.55.0 (plan v0.55.0-affix-number Gate): text-sized affix / box tracks follow the platform font metrics — grid-template-columns / height / width / margin-left excluded up front (Linux CI lesson daf820c); layout budgets are gated by test:responsive and the engines tests."
+      "selectorNote": "v0.55.0 (CHANGELOG v0.55.0 Gate): text-sized affix / box tracks follow the platform font metrics — grid-template-columns / height / width / margin-left excluded up front (Linux CI lesson daf820c); layout budgets are gated by test:responsive and the engines tests."
     },
     {
       "state": "signed",
@@ -4975,7 +4975,7 @@
         "grid-template-columns",
         "line-height"
       ],
-      "selectorNote": "v0.59.0 (plan v0.59.0-dsuite-small Gate): text-bearing boxes follow the platform font metrics — width / height / margin-left / grid-template-columns / line-height excluded up front (Linux CI lesson daf820c); layout budgets are gated by test:responsive and the engines tests."
+      "selectorNote": "v0.59.0 (CHANGELOG v0.59.0 Gate): text-bearing boxes follow the platform font metrics — width / height / margin-left / grid-template-columns / line-height excluded up front (Linux CI lesson daf820c); layout budgets are gated by test:responsive and the engines tests."
     }
   ],
   "td-repeater": [
@@ -5040,7 +5040,7 @@
         "height",
         "grid-template-columns"
       ],
-      "selectorNote": "v0.56.0 (plan R7 / R8 / R6) — text-sized boxes (the add button's label, the row input's intrinsic width, the auto margin of the actions) follow the platform font metrics (Linux CI ≠ macOS): width / height / margin-left / grid-template-columns / line-height excluded up front; disabled = like <fieldset disabled>: kit buttons + row inputs disabled natively, host aria-disabled; the app's own row inputs are not snapshotted (unstyled by the kit: the host page / Tailwind preflight styles them)"
+      "selectorNote": "v0.56.0  — text-sized boxes (the add button's label, the row input's intrinsic width, the auto margin of the actions) follow the platform font metrics (Linux CI ≠ macOS): width / height / margin-left / grid-template-columns / line-height excluded up front; disabled = like <fieldset disabled>: kit buttons + row inputs disabled natively, host aria-disabled; the app's own row inputs are not snapshotted (unstyled by the kit: the host page / Tailwind preflight styles them)"
     },
     {
       "state": "readonly",
@@ -5058,7 +5058,7 @@
         "height",
         "grid-template-columns"
       ],
-      "selectorNote": "v0.56.0 (plan R7 / R8 / R6) — text-sized boxes (the add button's label, the row input's intrinsic width, the auto margin of the actions) follow the platform font metrics (Linux CI ≠ macOS): width / height / margin-left / grid-template-columns / line-height excluded up front; readonly: every kit button hidden → the empty action cluster is display none, the footer drops its padding; the app's own row inputs are not snapshotted (unstyled by the kit: the host page / Tailwind preflight styles them)"
+      "selectorNote": "v0.56.0  — text-sized boxes (the add button's label, the row input's intrinsic width, the auto margin of the actions) follow the platform font metrics (Linux CI ≠ macOS): width / height / margin-left / grid-template-columns / line-height excluded up front; readonly: every kit button hidden → the empty action cluster is display none, the footer drops its padding; the app's own row inputs are not snapshotted (unstyled by the kit: the host page / Tailwind preflight styles them)"
     },
     {
       "state": "fieldset-disabled",
@@ -5076,7 +5076,7 @@
         "height",
         "grid-template-columns"
       ],
-      "selectorNote": "v0.56.0 (plan R7 / R8 / R6) — text-sized boxes (the add button's label, the row input's intrinsic width, the auto margin of the actions) follow the platform font metrics (Linux CI ≠ macOS): width / height / margin-left / grid-template-columns / line-height excluded up front; an ancestor fieldset[disabled]: the browser disables the buttons natively, the repeater writes nothing"
+      "selectorNote": "v0.56.0  — text-sized boxes (the add button's label, the row input's intrinsic width, the auto margin of the actions) follow the platform font metrics (Linux CI ≠ macOS): width / height / margin-left / grid-template-columns / line-height excluded up front; an ancestor fieldset[disabled]: the browser disables the buttons natively, the repeater writes nothing"
     }
   ],
   "td-sortable": [
@@ -6670,7 +6670,7 @@
         ".td-btn--action-standard",
         ".td-btn__icon svg"
       ],
-      "selectorNote": "v0.56.0 (plan A2): the kit presets archive / discontinue (warning) + restore (standard) — existing tone tokens, new icons"
+      "selectorNote": "v0.56.0: the kit presets archive / discontinue (warning) + restore (standard) — existing tone tokens, new icons"
     },
     {
       "state": "icon-price",
@@ -6688,7 +6688,7 @@
         "grid-template-columns",
         "line-height"
       ],
-      "selectorNote": "v0.59.0 (plan v0.59.0-dsuite-small Gate): text-bearing boxes follow the platform font metrics — width / height / margin-left / grid-template-columns / line-height excluded up front (Linux CI lesson daf820c); layout budgets are gated by test:responsive and the engines tests."
+      "selectorNote": "v0.59.0 (CHANGELOG v0.59.0 Gate): text-bearing boxes follow the platform font metrics — width / height / margin-left / grid-template-columns / line-height excluded up front (Linux CI lesson daf820c); layout budgets are gated by test:responsive and the engines tests."
     }
   ],
   "td-scan-input": [
@@ -6854,7 +6854,7 @@
         "grid-template-columns",
         "line-height"
       ],
-      "selectorNote": "v0.59.0 (plan v0.59.0-dsuite-small Gate): text-bearing boxes follow the platform font metrics — width / height / margin-left / grid-template-columns / line-height excluded up front (Linux CI lesson daf820c); layout budgets are gated by test:responsive and the engines tests."
+      "selectorNote": "v0.59.0 (CHANGELOG v0.59.0 Gate): text-bearing boxes follow the platform font metrics — width / height / margin-left / grid-template-columns / line-height excluded up front (Linux CI lesson daf820c); layout budgets are gated by test:responsive and the engines tests."
     },
     {
       "state": "open-desktop",
@@ -6891,7 +6891,7 @@
         "grid-template-columns",
         "line-height"
       ],
-      "selectorNote": "v0.61.0 (plan v0.61.0-range-calendar Gate): text-bearing boxes follow the platform font metrics — width / height / margin-left / grid-template-columns / line-height excluded up front (Linux CI lesson daf820c); layout budgets are gated by test:responsive and the engines tests. ≥ 720 (this harness is 1280×720): one calendar + the Từ | Đến switch + the wheels beside the grid; '7 ngày qua' pressed; the band cells."
+      "selectorNote": "v0.61.0 (CHANGELOG v0.61.0 Gate): text-bearing boxes follow the platform font metrics — width / height / margin-left / grid-template-columns / line-height excluded up front (Linux CI lesson daf820c); layout budgets are gated by test:responsive and the engines tests. ≥ 720 (this harness is 1280×720): one calendar + the Từ | Đến switch + the wheels beside the grid; '7 ngày qua' pressed; the band cells."
     },
     {
       "state": "open-range-time",
@@ -6926,7 +6926,7 @@
         "grid-template-columns",
         "line-height"
       ],
-      "selectorNote": "v0.61.0 (two screens): the TIME screen of a datetime range endpoint — back, heading, wheels, \"Tiếp: Đến\", the confirm action. v0.61.0 (plan v0.61.0-range-calendar Gate): text-bearing boxes follow the platform font metrics — width / height / margin-left / grid-template-columns / line-height excluded up front (Linux CI lesson daf820c); layout budgets are gated by test:responsive and the engines tests. ≥ 720 (this harness is 1280×720): one calendar + the Từ | Đến switch + the wheels beside the grid; '7 ngày qua' pressed; the band cells."
+      "selectorNote": "v0.61.0 (two screens): the TIME screen of a datetime range endpoint — back, heading, wheels, \"Tiếp: Đến\", the confirm action. v0.61.0 (CHANGELOG v0.61.0 Gate): text-bearing boxes follow the platform font metrics — width / height / margin-left / grid-template-columns / line-height excluded up front (Linux CI lesson daf820c); layout budgets are gated by test:responsive and the engines tests. ≥ 720 (this harness is 1280×720): one calendar + the Từ | Đến switch + the wheels beside the grid; '7 ngày qua' pressed; the band cells."
     },
     {
       "state": "open-order",
@@ -6947,7 +6947,7 @@
         "grid-template-columns",
         "line-height"
       ],
-      "selectorNote": "v0.61.0 (plan v0.61.0-range-calendar Gate): text-bearing boxes follow the platform font metrics — width / height / margin-left / grid-template-columns / line-height excluded up front (Linux CI lesson daf820c); layout budgets are gated by test:responsive and the engines tests. Order error (start > end) on the pair line + the 'Đến' tab it describes."
+      "selectorNote": "v0.61.0 (CHANGELOG v0.61.0 Gate): text-bearing boxes follow the platform font metrics — width / height / margin-left / grid-template-columns / line-height excluded up front (Linux CI lesson daf820c); layout budgets are gated by test:responsive and the engines tests. Order error (start > end) on the pair line + the 'Đến' tab it describes."
     },
     {
       "state": "presets-wrap",
@@ -6970,7 +6970,7 @@
         "grid-template-columns",
         "line-height"
       ],
-      "selectorNote": "v0.61.0 (plan v0.61.0-range-calendar Gate): text-bearing boxes follow the platform font metrics — width / height / margin-left / grid-template-columns / line-height excluded up front (Linux CI lesson daf820c); layout budgets are gated by test:responsive and the engines tests. Many presets: a column ≥ 720 (the < 480 one-row scroller: engines + responsive gates)."
+      "selectorNote": "v0.61.0 (CHANGELOG v0.61.0 Gate): text-bearing boxes follow the platform font metrics — width / height / margin-left / grid-template-columns / line-height excluded up front (Linux CI lesson daf820c); layout budgets are gated by test:responsive and the engines tests. Many presets: a column ≥ 720 (the < 480 one-row scroller: engines + responsive gates)."
     },
     {
       "state": "open-end-panel",
@@ -6989,7 +6989,7 @@
         "grid-template-columns",
         "line-height"
       ],
-      "selectorNote": "v0.61.0 (plan v0.61.0-range-calendar Gate): text-bearing boxes follow the platform font metrics — width / height / margin-left / grid-template-columns / line-height excluded up front (Linux CI lesson daf820c); layout budgets are gated by test:responsive and the engines tests. "
+      "selectorNote": "v0.61.0 (CHANGELOG v0.61.0 Gate): text-bearing boxes follow the platform font metrics — width / height / margin-left / grid-template-columns / line-height excluded up front (Linux CI lesson daf820c); layout budgets are gated by test:responsive and the engines tests. "
     },
     {
       "state": "open-dimmed",
@@ -7012,7 +7012,7 @@
         "grid-template-columns",
         "line-height"
       ],
-      "selectorNote": "v0.61.0 (plan v0.61.0-range-calendar Gate): text-bearing boxes follow the platform font metrics — width / height / margin-left / grid-template-columns / line-height excluded up front (Linux CI lesson daf820c); layout budgets are gated by test:responsive and the engines tests. Choosing the end with max-days: the days past the limit are muted (data-dimmed) but enabled; the 'Tối đa N ngày' hint."
+      "selectorNote": "v0.61.0 (CHANGELOG v0.61.0 Gate): text-bearing boxes follow the platform font metrics — width / height / margin-left / grid-template-columns / line-height excluded up front (Linux CI lesson daf820c); layout budgets are gated by test:responsive and the engines tests. Choosing the end with max-days: the days past the limit are muted (data-dimmed) but enabled; the 'Tối đa N ngày' hint."
     },
     {
       "state": "open-preview",
@@ -7033,7 +7033,7 @@
         "grid-template-columns",
         "line-height"
       ],
-      "selectorNote": "v0.61.0 (plan v0.61.0-range-calendar Gate): text-bearing boxes follow the platform font metrics — width / height / margin-left / grid-template-columns / line-height excluded up front (Linux CI lesson daf820c); layout budgets are gated by test:responsive and the engines tests. The pointer preview of start..hovered day (data-preview in / end)."
+      "selectorNote": "v0.61.0 (CHANGELOG v0.61.0 Gate): text-bearing boxes follow the platform font metrics — width / height / margin-left / grid-template-columns / line-height excluded up front (Linux CI lesson daf820c); layout budgets are gated by test:responsive and the engines tests. The pointer preview of start..hovered day (data-preview in / end)."
     },
     {
       "state": "editable-filled",
@@ -7053,7 +7053,7 @@
         "grid-template-columns",
         "line-height"
       ],
-      "selectorNote": "v0.63.0 (plan v0.63.0-typed-dates M3): `editable` range — two text inputs, the separator and the icon button on the box grid (the field look is the box's ::before); text-bearing boxes follow the platform font metrics — width / height / margin-left / grid-template-columns / line-height excluded up front."
+      "selectorNote": "v0.63.0: `editable` range — two text inputs, the separator and the icon button on the box grid (the field look is the box's ::before); text-bearing boxes follow the platform font metrics — width / height / margin-left / grid-template-columns / line-height excluded up front."
     },
     {
       "state": "editable-focus",
@@ -7072,7 +7072,7 @@
         "grid-template-columns",
         "line-height"
       ],
-      "selectorNote": "v0.63.0 (plan v0.63.0-typed-dates M3): `editable` range — two text inputs, the separator and the icon button on the box grid (the field look is the box's ::before); text-bearing boxes follow the platform font metrics — width / height / margin-left / grid-template-columns / line-height excluded up front."
+      "selectorNote": "v0.63.0: `editable` range — two text inputs, the separator and the icon button on the box grid (the field look is the box's ::before); text-bearing boxes follow the platform font metrics — width / height / margin-left / grid-template-columns / line-height excluded up front."
     }
   ],
   "td-theme-scope": [
@@ -8161,7 +8161,7 @@
         "margin-left",
         "grid-template-columns"
       ],
-      "selectorNote": "v0.53.1 (plan v0.53.1-segmented-layout): a fixed-width container (CSSOM) — the layout level (data-layout) is decided after the upgrade; text-bearing boxes / track sizes follow the platform font metrics (height / width / margin-left / grid-template-columns excluded)."
+      "selectorNote": "v0.53.1: a fixed-width container (CSSOM) — the layout level (data-layout) is decided after the upgrade; text-bearing boxes / track sizes follow the platform font metrics (height / width / margin-left / grid-template-columns excluded)."
     },
     {
       "state": "segmented-fit-216",
@@ -8182,7 +8182,7 @@
         "margin-left",
         "grid-template-columns"
       ],
-      "selectorNote": "v0.53.1 (plan v0.53.1-segmented-layout): a fixed-width container (CSSOM) — the layout level (data-layout) is decided after the upgrade; text-bearing boxes / track sizes follow the platform font metrics (height / width / margin-left / grid-template-columns excluded)."
+      "selectorNote": "v0.53.1: a fixed-width container (CSSOM) — the layout level (data-layout) is decided after the upgrade; text-bearing boxes / track sizes follow the platform font metrics (height / width / margin-left / grid-template-columns excluded)."
     },
     {
       "state": "segmented-stacked-140",
@@ -8203,7 +8203,7 @@
         "margin-left",
         "grid-template-columns"
       ],
-      "selectorNote": "v0.53.1 (plan v0.53.1-segmented-layout): a fixed-width container (CSSOM) — the layout level (data-layout) is decided after the upgrade; text-bearing boxes / track sizes follow the platform font metrics (height / width / margin-left / grid-template-columns excluded)."
+      "selectorNote": "v0.53.1: a fixed-width container (CSSOM) — the layout level (data-layout) is decided after the upgrade; text-bearing boxes / track sizes follow the platform font metrics (height / width / margin-left / grid-template-columns excluded)."
     },
     {
       "state": "tiles",

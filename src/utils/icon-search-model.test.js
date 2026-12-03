@@ -1,4 +1,4 @@
-// v0.94.0 (plan v0.94.0-icons-picker §8.4, §9.1): the pure search model of td-icon-picker.
+// v0.94.0: the pure search model of td-icon-picker.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { buildIconIndex, searchIcons, isIconIndexCurrent, normalizeIconQuery, compareIconNames } from './icon-search-model.js';

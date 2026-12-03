@@ -1,4 +1,4 @@
-// v0.36.0 (plan QĐ 59 revised 2026-10-05, owner + Codex think-about) — td-lightbox phone rail + gesture fixes in
+// v0.36.0 (revised 2026-10-05, owner + Codex think-about) — td-lightbox phone rail + gesture fixes in
 // Chromium, Firefox AND WebKit. Below 480 px the SAME prev / next buttons and the SAME counter (one polite live region)
 // are moved into a persistent bottom rail "‹ 3 / 12 ›" (≥ 44 px, inside the viewport, above the filmstrip and the closed
 // sheet's grabber); taps navigate; one item → no rail. RTL swipe direction, edge-start swipes ignored, the sheet moves

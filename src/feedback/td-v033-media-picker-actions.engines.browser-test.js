@@ -1,6 +1,6 @@
 import { expect } from '@esm-bundle/chai';
 
-// v0.33.0 (plan v0.33.0-media-picker-dcms-parity, decisions 24-28, 31; "Test > Engines > Xoá / Tải về / Copy") — the
+// v0.33.0 (CHANGELOG v0.33.0; "Test > Engines > Xoá / Tải về / Copy") — the
 // detail actions and their security tests: confirm message as TEXT, server-decided `blocked` with usage links through
 // safeLinkUrl, errors as curated toasts, abort on close; downloads through a temporary <a download> (never this page,
 // never a blob in a tab), revoke; copy link only when allowed and safe.

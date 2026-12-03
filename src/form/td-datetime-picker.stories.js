@@ -105,7 +105,7 @@ export const Clearable = {
 };
 
 /**
- * v0.63.0 `editable` (plan v0.63.0-typed-dates): type the date on desktop — `15031994`, `15/3/1994`, `1994-03-15` all read as
+ * v0.63.0 `editable` (CHANGELOG v0.63.0): type the date on desktop — `15031994`, `15/3/1994`, `1994-03-15` all read as
  * 15/03/1994 on Enter / leaving the field; the calendar button still opens the calendar. Touch devices keep tap-to-open.
  */
 export const Editable = {
@@ -120,7 +120,7 @@ export const Editable = {
 };
 
 /**
- * v0.60.0 the calendar (plan v0.60.0-calendar-picker, ADR 0032). Each story opens its picker on load (≥ 720 px a popover next to the
+ * v0.60.0 the calendar (CHANGELOG v0.60.0, ADR 0032). Each story opens its picker on load (≥ 720 px a popover next to the
  * field, < 720 px the bottom sheet): date commits on a day, datetime on "Chọn", month / year open on their grid.
  */
 export const CalendarDate = {

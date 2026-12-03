@@ -1,5 +1,5 @@
 /**
- * v0.111.0 (plan v0.111.0-media-picker-thumb-loader, C1/C3/C11–C14) — the page-wide thumbnail request broker.
+ * v0.111.0 (C1/C3/C11–C14) — the page-wide thumbnail request broker.
  *
  * Why: a CDN WAF rule (e.g. 750 requests / 10 s per IP + colo, block 10 s, cache HITs counted) is shared by every
  * surface of the page, every tab of the origin and the next page in the same tab. One broker per `budgetKey` (default:

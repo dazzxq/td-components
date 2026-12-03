@@ -19,7 +19,7 @@
 		--td-scroll-top-progress-width: 3px;   /* v0.97.0 ring stroke */
 	}
 
-	/* v0.62.0 colours (plan E). Defaults = the surface recipe, so the resting look is unchanged. A site sets them on :root /
+	/* v0.62.0 colours . Defaults = the surface recipe, so the resting look is unchanged. A site sets them on :root /
 	   a wrapper; `<td-scroll-top color="…" text-color="…">` sets bg / fg / bg-hover / pressed on the host through CSSOM.
 	   `--td-scroll-top-bg-hover` is deliberately NOT declared: unset, the hover fill is computed at the button (8 % toward
 	   the icon colour), so it follows a --td-scroll-top-bg set on any ancestor. Increased contrast / forced colours /

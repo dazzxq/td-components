@@ -1,4 +1,4 @@
-// v0.30.0 (CHANGELOG v0.30.0 M1) — every number rule of <td-number-input> (the
+// v0.30.0 — every number rule of <td-number-input> (the
 // component is only a DOM layer): canonical gate, format, edit (caret map), paste / autofill parsing, BigInt arithmetic.
 import { describe, it } from 'node:test';
 import assert from 'node:assert/strict';
@@ -366,7 +366,7 @@ describe('number-format — v0.55.0 QĐ 9: `decimals` is a MAXIMUM — never pad
   });
 });
 
-// v0.59.0 (plan v0.59.0-dsuite-small QĐ C2 / C3, Codex plan r1 #1) — `signed`: a positive non-zero value is SHOWN with a
+// v0.59.0 — `signed`: a positive non-zero value is SHOWN with a
 // leading `+`; canonical values never carry it. ONE leading `+` is an editing-only sign token; every other `+` is dropped
 // before the caret is mapped; a zero value drops the `+`.
 describe('number-format — signed (v0.59.0)', () => {

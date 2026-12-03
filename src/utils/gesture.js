@@ -1,5 +1,5 @@
 /**
- * Pure gesture maths (v0.36.2, ADR 0019, plan QĐ 11). Internal module (no package subpath), covered by
+ * Pure gesture maths (v0.36.2, ADR 0019). Internal module (no package subpath), covered by
  * gesture.test.js. Read the pointer type from the EVENT, never from a media query (hybrid laptops have both).
  */
 

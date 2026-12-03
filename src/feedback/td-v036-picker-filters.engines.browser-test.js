@@ -1,7 +1,7 @@
 import { expect } from '@esm-bundle/chai';
 import { sendKeys, setViewport } from '@web/test-runner-commands';
 
-// v0.36.0 (plan QĐ 49–52, 55, 69) — media picker below 1024: one-row toolbar + filter sheet (sheet-session model),
+// v0.36.0  — media picker below 1024: one-row toolbar + filter sheet (sheet-session model),
 // pager under the grid below 720, one-row footer, auto preview ≥ 720 (never auto-select).
 // Chromium + Firefox + WebKit; waits on real signals (rAF-polled state, adapter call counts), never fixed sleeps.
 const link = document.createElement('link');

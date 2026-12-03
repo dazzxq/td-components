@@ -1,5 +1,5 @@
 /**
- * Scan beeps with Web Audio (v0.38.0, plan v0.38.0-scan-input QĐ 15). Internal module (no package subpath).
+ * Scan beeps with Web Audio (v0.38.0). Internal module (no package subpath).
  * No audio file (no `media-src`, no asset, CSP clean): an OscillatorNode through a GainNode with a 5 ms envelope (no
  * click). The AudioContext is created LAZILY at the first beep (a scanner keystroke is a valid user activation) and
  * resumed every time; no Web Audio / blocked / throwing → silent, never an error.

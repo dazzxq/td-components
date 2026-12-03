@@ -1,7 +1,7 @@
 import { expect } from '@esm-bundle/chai';
 import { CAPTURES, BASELINE } from './td-v060-baseline.fixture.js';
 
-// v0.60.0 (plan v0.60.0-calendar-picker C1, acceptance 8) + v0.61.0 (plan v0.61.0-range-calendar, acceptance 10) — Chromium,
+// v0.60.0 (CHANGELOG v0.60.0 C1, acceptance 8) + v0.61.0 — Chromium,
 // Firefox AND WebKit: the closed box of <td-datetime-picker> and of <td-datetime-range> is character-identical to the version
 // before the calendar dialogs. (The range DIALOG was compared verbatim in v0.60.0; v0.61.0 redesigned it on purpose — its
 // contract is the a11y spec + the selector contract of docs/components/datetime-range.md.)

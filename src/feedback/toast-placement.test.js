@@ -1,4 +1,4 @@
-// v0.36.0 (plan v0.36.0-polish QĐ 28–37, ADR 0016) — pure placement helpers of TdToast.
+// v0.36.0 (ADR 0016) — pure placement helpers of TdToast.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import {

@@ -1,4 +1,4 @@
-// v0.40.0 (plan v0.39.0-filters-range QĐ 19 / 26, M3) — PHP side of the SSR contract `datetime-range@1`:
+// v0.40.0 (CHANGELOG v0.39.0) — PHP side of the SSR contract `datetime-range@1`:
 //   - td__dtr_required() == src/utils/date-presets.js requiredParts() (the R2-5 table, parity);
 //   - td__dtr_parts() == parseBound() + toNativeValue() of the element (formats, calendar checks, date-only bounds);
 //   - td_datetime_range(): always the element, natives (names / min / max / per-side required / disabled) + the trigger

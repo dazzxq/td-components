@@ -3,7 +3,7 @@ import { sendKeys, sendMouse, resetMouse } from '@web/test-runner-commands';
 import { TdRepeater } from './td-repeater.js';
 import { hasActiveAbove } from '../utils/layers.js';
 
-// v0.31.0 (CHANGELOG v0.31.0 M4) — <td-repeater sortable>: the shared SortableController
+// v0.31.0 — <td-repeater sortable>: the shared SortableController
 // on the repeater's own model, opt-in. Without `sortable` the v0.30 behaviour is unchanged (its engines test runs as is).
 // Chromium, Firefox AND WebKit. DOM nodes are compared as booleans (`a === b`).
 const link = document.createElement('link');

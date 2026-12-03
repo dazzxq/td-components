@@ -1,4 +1,4 @@
-// v0.46.0 (plan v0.46.0-diff QĐ 10, 21) — generated limit cases of the td-diff parity test (too big for the hand-written
+// v0.46.0 — generated limit cases of the td-diff parity test (too big for the hand-written
 // test/ssr/diff.fixtures.json): every budget at its boundary ± 1. Same case shape as the fixtures; no raw number
 // literals (they travel through JSON.stringify to PHP). Not part of the browser fixture (node parity only).
 const obj = (n, f = (i) => i) => Object.fromEntries(Array.from({ length: n }, (_, i) => [`k${i}`, f(i)]));

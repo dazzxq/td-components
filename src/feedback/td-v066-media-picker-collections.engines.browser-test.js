@@ -1,7 +1,7 @@
 import { expect } from '@esm-bundle/chai';
 import { sendKeys, setViewport, emulateMedia } from '@web/test-runner-commands';
 
-// v0.66.0 (CHANGELOG v0.66.0, M3) — collections (albums) in <td-media-picker>, in
+// v0.66.0 — collections (albums) in <td-media-picker>, in
 // Chromium, Firefox AND WebKit (group `engines`). Mock adapter: test/fixtures/media-adapter.js with `collections`
 // (asset m{i} belongs to c{((i - 1) % n) + 1}). Helpers copied from td-media-picker.engines.browser-test.js. DOM nodes
 // are compared as booleans (a failing chai assertion carrying DOM nodes hangs the runner).

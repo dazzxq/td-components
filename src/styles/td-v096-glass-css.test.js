@@ -1,4 +1,4 @@
-// v0.96.0 (plan v0.96.0-modal-wp §5.4): static checks of the opt-in frosted surface of td-modal / td-drawer — tokens
+// v0.96.0: static checks of the opt-in frosted surface of td-modal / td-drawer — tokens
 // only, specificity 0,3,0 over glass.css's opaque group, every fallback still routed through the private
 // --_td-glass-* tokens (no accessibility block rewritten), no !important. Rendering: src/feedback/
 // td-v096-modal-glass.engines.browser-test.js.

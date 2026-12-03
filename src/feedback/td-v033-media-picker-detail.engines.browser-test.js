@@ -1,7 +1,7 @@
 import { expect } from '@esm-bundle/chai';
 import { sendKeys, setViewport, emulateMedia } from '@web/test-runner-commands';
 
-// v0.33.0 (plan v0.33.0-media-picker-dcms-parity, decisions 18-19, 20, 28-29; "Test > Engines > Chi tiết") — the
+// v0.33.0 (CHANGELOG v0.33.0; "Test > Engines > Chi tiết") — the
 // inline detail panel (always-open form, Save only when dirty, Enter / Ctrl+Enter, no global Enter = insert), the
 // mobile pane (slide in, "Quay lại", footer visible), the upload dialog opened from the toolbar.
 const link = document.createElement('link');

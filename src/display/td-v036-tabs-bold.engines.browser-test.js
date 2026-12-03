@@ -2,7 +2,7 @@ import { expect } from '@esm-bundle/chai';
 import { sendMouse, resetMouse, emulateMedia } from '@web/test-runner-commands';
 import './td-tabs.js';
 
-// v0.36.0 (plan QĐ 16–17, M4) — the bold active label never shifts text: every label reserves the width of its
+// v0.36.0  — the bold active label never shifts text: every label reserves the width of its
 // semibold rendering (`::after { content: attr(data-label) }`, 0 px tall, hidden), so switching the active tab changes
 // neither the label box nor the neighbours — equal-slot mode and overflow mode (8 long tabs), Chromium / Firefox / WebKit.
 // Real signals only (document.fonts.ready, rAF); a real mouse click for one switch.

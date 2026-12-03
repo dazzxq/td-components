@@ -10,7 +10,7 @@
  *   (A) zero CSP violations;
  *   (B) surface recipes resolve from public tokens; a SUBTREE override of --td-glass-bg reaches the
  *       surface (private aliases are never declared on :root);
- *   (B2) v0.20.0 minimal surfaces, per selector of the plan's mapping table: opaque group (modal dialog, loading
+ *   (B2) v0.20.0 minimal surfaces, per selector of the design's mapping table: opaque group (modal dialog, loading
  *       card, scroll-top; v0.21.0 tooltip = opaque BLACK chip) and every button (incl. --custom) have no backdrop-filter and a solid fill; the
  *       small popups (menu, dropdown, chip-input suggestions, hovercard) blur(12px) on 94 %; v0.21.0 the toast is a
  *       SOLID pastel pill (no backdrop-filter, no icon); the modal dialog's motion tokens (v0.22.1: 200 ms fade + 300 ms
@@ -253,7 +253,7 @@ function materialChecks(tag, s) {
   }
   for (const id of TOASTS) {
     check(`${tag} ${id} no backdrop-filter (v0.21.0)`, noFilter(s[id].bf), s[id].bf);
-    // v0.36.0 (plan QĐ 18 / 20): solid semantic colours — green-700 fill, white ink, green-800 border
+    // v0.36.0: solid semantic colours — green-700 fill, white ink, green-800 border
     check(`${tag} ${id} solid success fill`, sameColor(s[id].bg, [21, 128, 61, 1]), s[id].bg);
     check(`${tag} ${id} solid success ink`, sameColor(s[id].color, [255, 255, 255, 1]), s[id].color);
     check(`${tag} ${id} solid success border`, sameColor(s[id].border, [22, 101, 52, 1]), s[id].border);
@@ -289,7 +289,7 @@ function materialChecks(tag, s) {
     check(`${tag} ${id} no backdrop-filter`, noFilter(s[id].bf), s[id].bf);
     check(`${tag} ${id} --td-btn-lift shadow`, (s[id].shadow.match(COLOR_FN) || []).length === 2, s[id].shadow);
   }
-  // v0.21.0: primary black + white label. v0.36.0 (plan QĐ 18–19): semantic variants SOLID (--td-solid-*: fill + white /
+  // v0.21.0: primary black + white label. v0.36.0: semantic variants SOLID (-td-solid-*: fill + white /
   // dark label + -border = the hover step)
   check(`${tag} primary button = black`, sameColor(s['b-primary'].bg, [24, 24, 27, 1]) && sameColor(s['b-primary'].color, [255, 255, 255, 1]), JSON.stringify(s['b-primary']));
   for (const [id, bg, border, fg] of [
@@ -543,7 +543,7 @@ async function runEngine(name, launcher) {
         await context.close();
       }
 
-      // Token-native components under emulated media (plan v0.8.0 review ISSUE-9)
+      // Token-native components under emulated media (CHANGELOG v0.8.0 review ISSUE-9)
       {
         const { page, context } = await freshPage(browser, profile, { reducedMotion: 'reduce' }, 'components');
         const r = await page.evaluate(() => window.__componentsRun);

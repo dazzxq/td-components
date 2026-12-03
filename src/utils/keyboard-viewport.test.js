@@ -1,4 +1,4 @@
-// v0.36.2 (ADR 0019, plan QĐ 15): the on-screen keyboard box (visualViewport) and the reveal maths for dialogs.
+// v0.36.2 (ADR 0019): the on-screen keyboard box (visualViewport) and the reveal maths for dialogs.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { keyboardBox, revealDelta } from './keyboard-viewport.js';

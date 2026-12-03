@@ -1,4 +1,4 @@
-// v0.41.0 (plan M1, QĐ17): the theme contract is complete and consistent with the CSS sources.
+// v0.41.0: the theme contract is complete and consistent with the CSS sources.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';

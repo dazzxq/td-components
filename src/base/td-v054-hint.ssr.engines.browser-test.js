@@ -2,7 +2,7 @@ import { expect } from '@esm-bundle/chai';
 // DOM nodes are compared as booleans (`a === b`): a failing chai assertion carrying DOM nodes hangs the runner.
 // NO static import of the components: they are defined LATE (dynamic imports below), after the pre-upgrade checks.
 
-// v0.54.0 (CHANGELOG v0.54.0 QĐ 3, 10–12, Codex plan-review r2 #13) — helper_text printed by every
+// v0.54.0 — helper_text printed by every
 // td_* form helper is adopted IN PLACE (the server note node is kept) in Chromium, Firefox AND WebKit; the description
 // follows the component's rules after the upgrade (note in / out with the error, the toggle's current state text);
 // td_hint links itself to the site's control without duplicating the id the site printed. The markup is EXACTLY what

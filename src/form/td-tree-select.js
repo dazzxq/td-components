@@ -36,8 +36,8 @@ function editDelta(before, after) {
 const format = (tpl, vars = {}) => String(tpl ?? '').replace(/\{(\w+)\}/g, (m, k) => (k in vars ? String(vars[k]) : m));
 
 /**
- * Tree select — a form control picking one / several nodes of a tree in a popup (v0.29.0, plan
- * CHANGELOG v0.29.0 M7). Form-associated, light DOM, token-native (`components/tree-select.css`).
+ * Tree select — a form control picking one / several nodes of a tree in a popup (v0.29.0).
+ * Form-associated, light DOM, token-native (`components/tree-select.css`).
  *
  * ONE model (src/utils/tree-model.js) lives on the host: value, lazy state, locks. The popup holds a `<td-tree>` created
  * on every connect (same portal lifetime), WITHOUT a name, rendering the host model through an internal hook — no copy,
@@ -511,7 +511,7 @@ export class TdTreeSelect extends TdFormElement {
   }
 
   /**
-   * @private v0.34.0 (plan QĐ 11): the element showing the value — the trigger's span, or the closed combobox <input>
+   * @private v0.34.0: the element showing the value — the trigger's span, or the closed combobox <input>
    * (searchable single) — gets `title` = the full displayed value (multiple: the comma list) while it is cut (…). One
    * ResizeObserver on it (re-checks on resize, no polling), released on disconnect by the cleanups.
    */

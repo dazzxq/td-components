@@ -1,6 +1,6 @@
 /**
  * INTERNAL (not exported from the package): the calendar label keys shared by `<td-datetime-picker>` and
- * `<td-datetime-range>` (plan v0.61.0 F6). Every call returns FRESH weekday arrays — a site that mutates one component's
+ * `<td-datetime-range>` (CHANGELOG v0.61.0 F6). Every call returns FRESH weekday arrays — a site that mutates one component's
  * `labels.weekdaysShort` must never change the other's (nor the defaults); `normalizeCalendarLabels()` copies the arrays too.
  */
 

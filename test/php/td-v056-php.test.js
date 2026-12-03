@@ -2,7 +2,7 @@
 // `datetime-picker@1` (v0.56–v0.59; `@2` since v0.60.0): td_datetime_picker() / td_date() always print the element <td-datetime-picker
 // data-td-ssr="datetime-picker@2"> + a native <input type="date|datetime-local"> (the no-JS fallback) + the trigger as its
 // sibling; values / bounds parsed like td_datetime_range (td__dtr_parts), helper_text (ADR 0027), escaping, owned names
-// reserved. v0.60.0 (plan v0.60.0-calendar-picker B3 / B5): the contract is `datetime-picker@2` — the 2000–2099 year window
+// reserved. v0.60.0 (CHANGELOG v0.60.0 B3 / B5): the contract is `datetime-picker@2` — the 2000–2099 year window
 // is gone (no value dropped, no implicit native min; the native max is 9999-12-31 unless the site sets one). The @2-only
 // cases live in td-v060-php.test.js.
 // Shared fixtures: test/ssr/datetime-picker.fixtures.json (SSR browser test via test/ssr/fixtures/datetime-picker.html —

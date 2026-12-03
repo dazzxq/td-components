@@ -1,5 +1,5 @@
 /**
- * v0.60.0 (CHANGELOG v0.60.0 — Gate "A11y (mô hình ARIA)" + "Hiệu năng", Codex plan r1 #5) —
+ * v0.60.0 (CHANGELOG v0.60.0 — Gate "A11y (mô hình ARIA)" + "Hiệu năng") —
  * the calendar dialog of <td-datetime-picker> in Chromium, Firefox AND WebKit. Playwright-core 1.60 has no
  * `page.accessibility.snapshot()`, so four layers:
  *   1. locator.ariaSnapshot() of the dialog: dialog → grid → rowgroup → row → columnheader / gridcell, the names (dialog,
@@ -9,10 +9,10 @@
  *      one aria-selected="true", one aria-current="date", aria-disabled only on the out-of-range cells, aria-pressed of the
  *      header buttons per view, one tabindex="0" in the grid, the live region;
  *   4. focus: document.activeElement after keys / view changes / close.
- * Performance (plan G4, deterministic): the date popover holds ≤ 150 nodes, changing the month creates 0 nodes in the grid
+ * Performance (CHANGELOG v0.60.0, deterministic): the date popover holds ≤ 150 nodes, changing the month creates 0 nodes in the grid
  * (cells are updated in place), opening costs less than a wide ceiling (median of 5, Chromium only — a ceiling, not a target).
  * What Playwright cannot show (reading order, the live announcement, NVDA browse mode, the VoiceOver rotor) stays a manual
- * script for the owner (plan M0 item 10).
+ * script for the owner (CHANGELOG v0.60.0 item 10).
  *
  * Run: node test/engines/calendar-a11y.spec.mjs  (also part of npm run test:engines)
  */
@@ -148,7 +148,7 @@ async function dayGrid(engine, browser) {
   check(E('live region is polite and reads the month'), st.live === 'polite' && st.liveText === 'Tháng 6 năm 2026', JSON.stringify([st.live, st.liveText]));
   check(E('header buttons are not pressed in the days view'), st.pressed.every((p) => !p.endsWith('=true')), JSON.stringify(st.pressed));
   check(E('the grid is a real table role=grid'), st.gridRole === 'grid');
-  check(E('the popover does not claim aria-modal (the page is not inert — plan Q4)'), st.modal === null);
+  check(E('the popover does not claim aria-modal (the page is not inert)'), st.modal === null);
   check(E('focus starts on the active day'), st.focus === '2026-06-15', String(st.focus));
 
   // 4. focus + keys
@@ -245,7 +245,7 @@ async function perf(engine, browser) {
 }
 
 /**
- * Popover geometry (plan A5, Codex plan r1 #3): date and datetime popovers at widths ≥ 720 and short viewport heights, the
+ * Popover geometry: date and datetime popovers at widths ≥ 720 and short viewport heights, the
  * trigger near the top / centre / bottom, fine and coarse (44 px cells) — the popover is whole inside the viewport, its action
  * row is in view, the scroll region reaches the last week and the wheels; also over a TdModal (135's case).
  */
@@ -413,7 +413,7 @@ async function sheet(engine, browser) {
 }
 
 /**
- * v0.61.0 (plan v0.61.0-range-calendar, Gate "A11y" + "Hiệu năng"): the calendar dialog of <td-datetime-range> — ariaSnapshot of the
+ * v0.61.0 (Gate "A11y" + "Hiệu năng"): the calendar dialog of <td-datetime-range> — ariaSnapshot of the
  * dialog (presets group, the "Từ | Đến" switch, the grid, endpoint / in-range cell names, [selected] on the endpoints only), the
  * direct state (aria-multiselectable = the M0.4 outcome: PRESENT; one tab stop; dimmed ≠ disabled; roles / aria-pressed /
  * describedby / role=status), roles by name, and the deterministic perf numbers (0 new ELEMENTS on hover / month change, node ceiling).

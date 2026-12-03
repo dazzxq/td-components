@@ -1,4 +1,4 @@
-// v0.62.0 (plan E): per-instance colours of <td-scroll-top> — pure resolution of the `color` / `text-color` attributes.
+// v0.62.0: per-instance colours of <td-scroll-top> — pure resolution of the `color` / `text-color` attributes.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { resolveScrollTopColors, syncScrollTopVars, SCROLL_TOP_COLOR_VARS } from './scroll-top-colors.js';

@@ -2,7 +2,7 @@ import { expect } from '@esm-bundle/chai';
 import { sendKeys } from '@web/test-runner-commands';
 import './td-check-matrix.js';
 
-// v0.47.0 (CHANGELOG v0.47.0 M4) — keyboard (APG grid, QĐ 18) + a11y tree (QĐ 15–17) of
+// v0.47.0 — keyboard (APG grid, QĐ 18) + a11y tree (QĐ 15–17) of
 // <td-check-matrix> in Chromium, Firefox AND WebKit: ONE tab stop even with group buttons, arrows / Home / End /
 // Ctrl+Home / Ctrl+End / PageUp / PageDown (collapsed rows + hidden columns skipped), RTL, the group button as a roving
 // destination, focus on locked / n/a cells, the grid's name (four cases), unique aria-controls, scroll reveal under the

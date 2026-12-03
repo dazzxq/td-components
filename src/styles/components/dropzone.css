@@ -51,7 +51,7 @@
 		display: block;
 		min-inline-size: 0; /* shrink in grid / flex tracks (ADR 0014 §5, v0.34.0) */
 		font-family: var(--td-font-sans); /* the error-contract note sits inside .td-dropzone, but be explicit */
-		container: td-dropzone / inline-size; /* v0.34.0 (plan QĐ 12): needs its width from the parent */
+		container: td-dropzone / inline-size; /* v0.34.0: needs its width from the parent */
 	}
 
 	.td-dropzone {
@@ -237,7 +237,7 @@
 	}
 
 	/*
-	 * v0.34.0 (plan QĐ 12): below 360px of width the instruction shortens to the button — "Kéo thả file vào đây hoặc" is
+	 * v0.34.0: below 360px of width the instruction shortens to the button — "Kéo thả file vào đây hoặc" is
 	 * visually hidden (kept in the DOM / reading order), the browse button is full width. The hint (formats / size /
 	 * count) stays. Stacked zone: title / sub-line stay, the button is full width.
 	 */

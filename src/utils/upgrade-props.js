@@ -1,5 +1,5 @@
 /**
- * v0.54.1 (plan v0.54.1-preupgrade-props): properties assigned while an element is NOT yet upgraded — a clone of
+ * v0.54.1: properties assigned while an element is NOT yet upgraded — a clone of
  * `<template>` content (inert document), `document.createElement` before `customElements.define`, a node of a DOMParser
  * document — are own data properties of a plain HTMLElement. After the upgrade they SHADOW the class accessors, so the
  * setter never runs. These helpers find them automatically (no per-component list to drift) and hand them back.

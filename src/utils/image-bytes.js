@@ -1,5 +1,5 @@
 /**
- * v0.90.0 (CHANGELOG v0.90.0 § 3, § 5, step 1) — byte layer of the client image resize:
+ * v0.90.0 — byte layer of the client image resize:
  * magic-byte sniffing, bounded header inspection (JPEG markers through the entropy data to the primary EOI, PNG chunks,
  * GIF / WebP dimensions) and the EXIF (TIFF) reader the metadata module patches with.
  *

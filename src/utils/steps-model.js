@@ -1,5 +1,5 @@
 /**
- * v0.45.0 (plan v0.45.0-steps-timeline QĐ S1–S5) — pure model of `<td-steps>`: step normalisation, the ONE state
+ * v0.45.0 — pure model of `<td-steps>`: step normalisation, the ONE state
  * derivation rule (QĐ S2), clickability (QĐ S4) and the compact summary text (QĐ S3). Shared by the component, its SSR
  * gate and the node / PHP parity tests (STATE_CASES, SUMMARY_CASES). Internal module (no package subpath).
  * php/td.php `td__steps_items()` / `td__steps_states()` implement the same rules.

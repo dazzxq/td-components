@@ -2,7 +2,7 @@ import { expect } from '@esm-bundle/chai';
 import { setViewport, sendMouse, sendKeys, resetMouse } from '@web/test-runner-commands';
 import './td-table.js';
 
-// v0.123.0 (CHANGELOG v0.123.0) — td-table column `sticky: 'end'`: the LAST column is
+// v0.123.0 — td-table column `sticky: 'end'`: the LAST column is
 // pinned to the inline-end edge of the horizontal scroll frame (th + body cells), solid fill that matches a normal cell of the
 // same row (plain / zebra / hover / selected / selected + hover), divider + shadow only while content hides behind it
 // (root [data-sticky-covered]), z-order with the sticky header, focus kept clear of the column, hidden column → nothing
@@ -334,7 +334,7 @@ describe('td-table sticky end — card mode', () => {
   });
 });
 
-// v0.124.0 (plan v0.124.0-empty-width-sticky-narrow QĐ2): a pinned column wider than half the scroll frame is unpinned (root
+// v0.124.0: a pinned column wider than half the scroll frame is unpinned (root
 // modifier dropped), and pinned again once it fits; the column is equally wide in both states (no flip-flop).
 describe('td-table sticky end — unpinned when wider than half the frame (v0.124.0)', () => {
   const WIDE = () => COLS('end', { minWidth: '260px' });
@@ -380,7 +380,7 @@ describe('td-table sticky end — unpinned when wider than half the frame (v0.12
   });
 });
 
-// v0.125.0 (plan v0.125.0-sticky-max-share): column stickyMax moves the unpin threshold
+// v0.125.0: column stickyMax moves the unpin threshold
 describe('td-table sticky end — stickyMax (v0.125.0)', () => {
   const isPinned = (el) => rootOf(el).classList.contains('td-table--sticky-end');
   it('a 120px column in a ~360px frame (~33%): pinned by default, unpinned with stickyMax 0.3', async () => {

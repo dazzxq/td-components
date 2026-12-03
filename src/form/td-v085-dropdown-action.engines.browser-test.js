@@ -2,7 +2,7 @@ import { expect } from '@esm-bundle/chai';
 import { sendKeys } from '@web/test-runner-commands';
 import { TdDropdown } from './td-dropdown.js';
 
-// v0.85.0 (CHANGELOG v0.85.0, Step 3) — td-dropdown `mode="action"` ("chọn để thêm"):
+// v0.85.0 (Step 3) — td-dropdown `mode="action"` ("chọn để thêm"):
 // `pick` { value, item } + onPick, never a selection / `change` / form value, `keep-open`, `trigger-icon` in action
 // mode, `trigger-meta` (both modes), the polite "Đã chọn {label}" announcement, the open-menu options refresh (action
 // mode only) — in Chromium, Firefox AND WebKit. Select mode stays the 0.84.0 contract. DOM nodes are compared as

@@ -3,7 +3,7 @@ import { sendKeys } from '@web/test-runner-commands';
 import { tabSequence, deepActiveElement, composedContains, composedClosest } from './layers.js';
 import '../../test/fixtures/shadow-controls.js';
 
-// v0.53.0 M1 (CHANGELOG v0.53.0 QĐ 3, Codex plan-review r1 #2): the focus stops of a
+// v0.53.0 M1 (CHANGELOG v0.53.0): the focus stops of a
 // TdMenu custom row — radio groups collapsed, open shadow roots / slots / delegatesFocus walked, closed roots = the
 // host — checked against NATIVE Tab in Chromium, Firefox and WebKit.
 

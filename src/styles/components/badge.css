@@ -5,7 +5,7 @@
  * Modifiers: --outline (transparent, currentColor border) · --stamp (uppercase, double border, slight tilt like the
  * 135 `td-stamp`; tilt token `--td-badge-stamp-rotate: 0deg` turns it off, colours follow the variant tokens) ·
  * --glass (v0.76.0, OPT-IN: translucent tint + backdrop blur, for badges on a photo / coloured surface).
- * v0.76.0 (plan v0.76.0-badge-tinted-glass): the default is TINTED — a ~200 pastel fill, ~800 label, NO visible edge
+ * v0.76.0: the default is TINTED — a ~200 pastel fill, ~800 label, NO visible edge
  * (--td-badge-{v}-border = transparent: the 1px edge still takes its space, so the badge keeps its size) and a soft
  * two-layer shadow (--td-badge-shadow). Dark theme: ~900 fill, ~200 label. v0.36.0–v0.75 was SOLID (--td-solid-*); a site
  * that wants that back sets --td-badge-{v}-bg / -fg / -border (docs/components/badge.md, CHANGELOG 0.76.0).
@@ -36,7 +36,7 @@
 
 	/* v0.42.0 (QĐ15, ADR 0020): colour / shadow tokens re-resolve in every theme scope */
 	:root, [data-td-theme] {
-		/* v0.76.0: tinted — ~200 fill, ~800 label (ratios: plan v0.76.0-badge-tinted-glass) */
+		/* v0.76.0: tinted — ~200 fill, ~800 label (ratios: CHANGELOG v0.76.0) */
 		--td-badge-neutral-bg: #e4e4e7;
 		--td-badge-neutral-fg: #3f3f46;
 		/* accent: static fallback without color-mix(); @supports below follows the site accent */

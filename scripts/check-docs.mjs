@@ -1,4 +1,4 @@
-// Docs gate (plan docs-reorg, Bước 5). Node built-ins only. Run: npm run check:docs
+// Docs gate (ADR 0050). Node built-ins only. Run: npm run check:docs
 //   node scripts/check-docs.mjs                     check everything
 //   node scripts/check-docs.mjs --snapshot-anchors  rewrite scripts/docs-anchors.json from the CURRENT pages
 //   node scripts/check-docs.mjs --list-tags         print the tags defined in src/ (to extend docs-map.json)

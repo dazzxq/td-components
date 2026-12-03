@@ -1,10 +1,10 @@
 /**
- * v0.32.0 (plan v0.32.0-media-picker M1, decisions 24-25) — pure model of `<td-media-field>`: aspect ratio, crop
+ * v0.32.0 — pure model of `<td-media-field>`: aspect ratio, crop
  * (JSON v1, kept byte-identical), submitted FormData entries, restore state, accepted kinds. php/td.php
  * `td_media_field()` implements the same rules (parity table: ASPECT_CASES / CROP_CASES, run by
  * test/php/td-ssr-media-field.test.js).
  *
- * v0.43.0 (plan v0.43.0-media-gallery M1, decisions 14-17): the gallery helpers `galleryEntries`, `validateItems`,
+ * v0.43.0: the gallery helpers `galleryEntries`, `validateItems`,
  * `parseItems`, `encodeGalleryState` / `decodeGalleryState` + the parity table GALLERY_CASES (php/td.php
  * td__media_gallery_items(), run by test/php/td-ssr-media-gallery.test.js).
  *
@@ -337,7 +337,7 @@ export const CROP_SHAPE_CASES = Object.freeze([
   ['rect', 'rect'], ['', 'rect'], ['   ', 'rect'], ['round', 'rect'], ['circles', 'rect'], ['cir cle', 'rect'],
 ]);
 
-// --- v0.43.0 <td-media-gallery> (plan v0.43.0-media-gallery decisions 14-17, ADR 0021) ---
+// --- v0.43.0 <td-media-gallery> (CHANGELOG v0.43.0, ADR 0021) ---
 
 /** Hard ceiling of a gallery (decision 6, owner O2): also the default `max`. 100 × 4 entries ≤ PHP max_input_vars 1000. */
 export const GALLERY_MAX_ITEMS = 100;
@@ -348,7 +348,7 @@ const capAlt = (s) => [...s].slice(0, ALT_MAX).join('');
 /** v0.51.0: the alt hard ceiling (code points), = the `maxlength` of the alt input and the top of `alt-maxlength`. */
 export const GALLERY_ALT_MAX = ALT_MAX;
 
-// --- v0.51.0 caption + length limits (plan v0.51.0-gallery-caption QĐ 3 / 7–10; PHP td__media_caption & co.) ---
+// --- v0.51.0 caption + length limits (CHANGELOG v0.51.0; PHP td__media_caption & co.) ---
 
 /** QĐ 7: the caption hard ceiling (code points; cut, never refused) = the `maxlength` of the caption control. */
 export const GALLERY_CAPTION_MAX = 1000;
@@ -420,7 +420,7 @@ export function limitState(count, max) {
 }
 
 /**
- * QĐ 8 (Codex plan-review r1 #4): `alt-maxlength` / `caption-maxlength` = PHP td__media_limit_opt() for strings:
+ * QĐ 8: `alt-maxlength` / `caption-maxlength` = PHP td__media_limit_opt() for strings:
  * exactly `^[1-9][0-9]{0,6}$` (no sign, space, leading zero, dot, exponent, hex) and 1…ceiling; else null (off). Not a
  * string (an absent attribute) → null — the caller warns only when the attribute is present.
  * @param {unknown} v
@@ -532,7 +532,7 @@ export function parseItems(str, o = {}) {
 /**
  * Restore state of a gallery (decision 16, review SEC-1 of the field): `{"v":1,"items":[{"id","alt","crop","focal"}]}`
  * — never a preview URL, a display name or an asset (the browser may persist it; previews come back through
- * `adapter.get`). v0.51.0 (plan QĐ 15, Codex plan-review r1 #3 / r2): `opts.caption` true → EVERY item also gets
+ * `adapter.get`). v0.51.0 (/ r2): `opts.caption` true → EVERY item also gets
  * `"caption"` = the raw normalised caption (not the line projection; `""` too — a cleared caption must not come back);
  * false (default) → no caption key at all: the v0.50 bytes.
  * @param {Array<{ id: string, alt?: string, cropRaw?: string|null, focalRaw?: string|null, caption?: string }>} items
@@ -613,7 +613,7 @@ export const GALLERY_CASES = Object.freeze([
     expect: { reason: null, ids: ['m1', 'm2'],
       items: [{ alt: 'é'.repeat(500), cropRaw: null, focalRaw: null, src: '', kind: 'image', previewAlt: '' },
         { alt: '', cropRaw: null, focalRaw: null, src: '', kind: 'image', previewAlt: '' }] } },
-  // v0.51.0 (plan QĐ 3): the caption is normalised on every item, never refused
+  // v0.51.0: the caption is normalised on every item, never refused
   { id: 'caption-crlf', items: [{ id: 'm1', caption: 'a\r\nb\rc' }], expect: { reason: null, ids: ['m1'], items: [{ caption: 'a\nb\nc' }] } },
   { id: 'caption-controls', items: [{ id: 'm1', caption: '\u0000a\u0007\tb\u0085' }], expect: { reason: null, ids: ['m1'], items: [{ caption: 'a\tb' }] } },
   { id: 'caption-cap', items: [{ id: 'm1', caption: 'ả'.repeat(1100) }], expect: { reason: null, ids: ['m1'], items: [{ caption: 'ả'.repeat(1000) }] } },

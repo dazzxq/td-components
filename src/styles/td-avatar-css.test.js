@@ -1,4 +1,4 @@
-// v0.105.0 (plan v0.105.0-avatar): static checks of components/avatar.css + its wiring (manifest, export, barrel).
+// v0.105.0: static checks of components/avatar.css + its wiring (manifest, export, barrel).
 // The rendered geometry is measured by src/display/td-v105-avatar.engines.browser-test.js.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';

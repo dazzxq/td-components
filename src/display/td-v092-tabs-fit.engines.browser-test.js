@@ -2,10 +2,10 @@ import { expect } from '@esm-bundle/chai';
 import { emulateMedia } from '@web/test-runner-commands';
 import './td-tabs.js';
 
-// v0.92.0 (CHANGELOG v0.92.0) — td-tabs `layout="fit"` in Chromium, Firefox AND WebKit:
+// v0.92.0 — td-tabs `layout="fit"` in Chromium, Firefox AND WebKit:
 // natural-width tabs in a fit-content trough at the start of the row; `equal` (default / unknown value) unchanged; overflow
 // decided from the HOST width (need = Σ natural widths + gaps, enter > avail + 1, leave ≤ avail − 4) — including the exit
-// once the trough has shrunk to fit-content (Codex plan r1 #1); runtime equal ↔ fit in place (same nodes, focus kept);
+// once the trough has shrunk to fit-content; runtime equal ↔ fit in place (same nodes, focus kept);
 // link mode; the --td-tabs-tab-px token. Only real signals (ResizeObserver → rAF). DOM nodes are compared as booleans (a
 // failing chai assertion carrying DOM nodes hangs the runner).
 const link = document.createElement('link');

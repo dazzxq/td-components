@@ -1,4 +1,4 @@
-// v0.51.1 (plan v0.51.1-ssr-fouc, ADR 0025): the browser fixture of test/engines/ssr-fouc.spec.mjs
+// v0.51.1 (ADR 0025): the browser fixture of test/engines/ssr-fouc.spec.mjs
 // (test/ssr/fixtures/fouc.html, rendered from test/ssr/fouc.fixtures.json by test/ssr/fouc-fixture.php) must be up to
 // date, and every case must render the host its module upgrades (one section per case, the expected tag).
 import { test, describe } from 'node:test';

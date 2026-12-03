@@ -222,7 +222,7 @@ export class TdSlider extends TdFormElement {
     const top = this._getLabelPosition() === 'top';
 
     if (range) {
-      // v0.137.0: two native ranges over the same control (start / end), names + thumbs per end (plan v0.137.0)
+      // v0.137.0: two native ranges over the same control (start / end), names + thumbs per end (CHANGELOG v0.137.0)
       const dis = this._effectiveDisabled ? ' disabled' : '';
       const L = this.constructor.labels;
       const input = (end, v) => `<input type="range" class="td-slider__input td-slider__input--${end ? 'end' : 'start'}" id="${e(id)}-control${end ? '-end' : ''}" min="${min}" max="${max}" step="${step}" value="${v}"${dis}>`;

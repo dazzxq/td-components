@@ -1,6 +1,6 @@
 /**
- * Preview images of td-media-field / td-media-gallery through the thumbnail loader (v0.112.0, plan
- * v0.112.0-media-field-gallery-thumb-loader). The markup stays render()'s / PHP's (`src` + `loading="lazy"`): the images
+ * Preview images of td-media-field / td-media-gallery through the thumbnail loader (v0.112.0).
+ * The markup stays render()'s / PHP's (`src` + `loading="lazy"`): the images
  * are ADOPTED (`data-td-managed-img` + a `data-td-thumb-cell` cell, set by JS after the SSR gate), so the loader paces
  * them with the page-wide broker of their host, retries a failure and never leaves a broken-image icon.
  *

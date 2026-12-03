@@ -1,4 +1,4 @@
-// v0.36.0 (plan QĐ 18–27, M5) — solid semantic colours: token declarations (pure text checks of the shipped CSS).
+// v0.36.0  — solid semantic colours: token declarations (pure text checks of the shipped CSS).
 // Rendered colours / geometry: src/styles/td-v036-solid-colours.engines.browser-test.js; contrast: test/tokens/contrast.spec.mjs.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
@@ -114,6 +114,6 @@ test('QĐ 26 (stripe superseded in 0.62.0): alert accent tokens stay declared bu
   for (const [v, hex] of Object.entries({ info: '#93c5fd', success: '#86efac', warning: '#fcd34d', danger: '#fca5a5' })) {
     assert.equal(t[`--td-alert-${v}-border`], hex, `${v}-border`);
   }
-  // v0.62.0 (plan A, ADR 0033): the 4px bar is gone — the tokens above are kept for golden / sites, nothing paints them
+  // v0.62.0 (ADR 0033): the 4px bar is gone — the tokens above are kept for golden / sites, nothing paints them
   assert.doesNotMatch(css.replace(/\/\*[\s\S]*?\*\//g, ''), /border-inline-start/);
 });

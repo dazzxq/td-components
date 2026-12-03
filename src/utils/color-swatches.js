@@ -1,5 +1,5 @@
 /**
- * The colour swatch grid shared by td-color-picker's popup and td-color-panel (v0.136.0, plan v0.136.0-color-panel).
+ * The colour swatch grid shared by td-color-picker's popup and td-color-panel (v0.136.0).
  * Internal module (no package subpath). DOM API only: labels through setAttribute / `title`, colours through CSSOM
  * custom properties (a validated `#rrggbb` only — src/utils/color-picker-model.js HEX_RE). CSS: color-picker.css
  * (`.td-color-panel__presets` / `.td-color-panel__preset`) + check.css (the tick).

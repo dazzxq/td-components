@@ -5,7 +5,7 @@ import { fillIconSlots } from '../icons/td-icon.js';
 const DEFAULT_DURATION = 2000;
 
 /**
- * <td-copy> — ONE icon button that copies a value (v0.27.0, plan v0.27.0-dsuite-p0a §D; the dcms2 action-button
+ * <td-copy> — ONE icon button that copies a value (v0.27.0 §D; the dcms2 action-button
  * style). Token-native: needs td.css (src/styles/components/copy.css). Not form-associated.
  *
  * - The button shows ONE registry icon at a time: `copy`, then `check` + the success tone for `duration` ms after a
@@ -155,7 +155,7 @@ export class TdCopy extends TdBaseElement {
     const target = this._target();
     if (target) {
       if (TdCopy._isField(target)) return target.value;
-      // v0.36.0 (plan QĐ 53): a kit form host (td-input-field, td-number-input, …) — its string `value`
+      // v0.36.0: a kit form host (td-input-field, td-number-input, …) — its string `value`
       if (TdCopy._isKitField(target)) return String(/** @type {any} */ (target).value);
       return target.textContent;
     }

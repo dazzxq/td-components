@@ -1,5 +1,5 @@
 /**
- * tdAvatar(src, name, size) — the JS twin of PHP td_avatar() (v0.105.0, plan v0.105.0-avatar). Returns a DOM element,
+ * tdAvatar(src, name, size) — the JS twin of PHP td_avatar() (v0.105.0). Returns a DOM element,
  * styled by td.css `.td-avatar` (src/styles/components/avatar.css); no custom element, no innerHTML.
  *   - src through safeMediaUrl (https; http only on an http page) → <img class="td-avatar…" alt="" width height
  *     loading="lazy" decoding="async">

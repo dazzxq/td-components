@@ -1,5 +1,5 @@
 /**
- * td embed entry (ADR 0045, plan v0.116.0). Bundled into dist/embed/td-embed.js by scripts/build-embed.mjs and shipped
+ * td embed entry (ADR 0045, CHANGELOG v0.116.0). Bundled into dist/embed/td-embed.js by scripts/build-embed.mjs and shipped
  * as `@dazzxq/td-components/embed` — never import this source file in an app: it must not share module instances
  * with the light-DOM entries.
  *

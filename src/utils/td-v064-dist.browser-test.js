@@ -3,7 +3,7 @@ import * as kit from '../../index.js';
 import { trackFormDirty } from './form-dirty.js';
 import '../form/td-scan-input.js';
 
-// v0.64.0 (ADR 0034, plan v0.64.0-dist M3) — runs on the source (npm run test:browser) AND on the committed minified
+// v0.64.0 (ADR 0034) — runs on the source (npm run test:browser) AND on the committed minified
 // dist/ bytes (npm run test:browser:dist, TD_DIST=1): the barrel's export table (keepNames: every class / function keeps
 // its export name), the two lazy import() of td-modal.js still load and open a dialog, each element defined once.
 /** The barrel exports, captured from the source at 0.64.0 (Codex impl r1 #2) — dist must export exactly these.

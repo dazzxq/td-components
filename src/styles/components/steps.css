@@ -1,5 +1,5 @@
 /*
- * td-steps (src/display/td-steps.js) — v0.45.0, plan v0.45.0-steps-timeline QĐ S3, S6, C1–C3.
+ * td-steps (src/display/td-steps.js) — v0.45.0.
  * Content layer (minimal surfaces, ADR 0011): solid discs + one hairline, no shadow, no blur, no scale — a step change
  * only changes colours (≤ --td-dur-fast; reduced motion → none).
  * State: [data-state="done|current|error|upcoming"] and [data-disabled] on the li · aria-current="step" on the anchor

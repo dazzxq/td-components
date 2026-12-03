@@ -1,5 +1,5 @@
 /**
- * @internal v0.93.1 — read an image's display size from the first bytes of the file (plan v0.93.1-preview-cover).
+ * @internal v0.93.1 — read an image's display size from the first bytes of the file (CHANGELOG v0.93.1).
  *
  * The grid-drop preview decodes once with both resize dimensions bounded (Codex security v0.93.0 SEC-04); to keep the
  * aspect ratio it needs the size first, without a probe decode. Header formats only:

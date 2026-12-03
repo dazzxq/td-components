@@ -1,5 +1,5 @@
 /**
- * `mountTdEmbed(host, opts?)` (ADR 0045 Q2, plan v0.116.0 QĐ5): an open shadow root on `host` with the embed's scoped
+ * `mountTdEmbed(host, opts?)` (ADR 0045 Q2, CHANGELOG v0.116.0): an open shadow root on `host` with the embed's scoped
  * custom element registry, the embed CSS adopted as a constructed sheet (no `<style>`, CSP-strict), and inside it
  * `<div class="td-embed-root" data-td-theme="auto">` where the kit elements live.
  *

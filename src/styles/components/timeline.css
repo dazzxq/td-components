@@ -1,5 +1,5 @@
 /*
- * td-timeline (src/display/td-timeline.js) — v0.45.0, plan v0.45.0-steps-timeline QĐ T5, T8, T9, T11, C1–C3.
+ * td-timeline (src/display/td-timeline.js) — v0.45.0.
  * Content layer (minimal surfaces, ADR 0011): solid marker discs + one hairline, a plain connector line, no shadow,
  * no blur. Tone / icon are DECORATION (the marker is aria-hidden): the information is in the title.
  * State: [data-tone="neutral|success|warning|danger|info"] on the li · details[open] · host [aria-busy] · an empty

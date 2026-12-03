@@ -1,5 +1,5 @@
 /*
- * .td-card — CSS-only card with a cover image; the whole card is ONE link (plan v0.95.0-card; PHP td_card()).
+ * .td-card — CSS-only card with a cover image; the whole card is ONE link (CHANGELOG v0.95.0; PHP td_card()).
  * No JS, no custom element, no upgrade: HTML by hand, PHP and the site's JS print the same tree.
  *   <a class="td-card" href="/album/tet-2026">
  *     <span class="td-card__media"><img src="…" alt="" loading="lazy" decoding="async" width="640" height="480"></span>
@@ -135,7 +135,7 @@
 	.td-card__meta {
 		display: block;
 		/* one ellipsised line: its text width must not size the card (an unbroken string would push the card out of
-		   any 1fr / auto grid cell — plan §11.4); the block still stretches to the card */
+		   any 1fr / auto grid cell); the block still stretches to the card */
 		contain: inline-size;
 		overflow: hidden;
 		font-size: var(--td-card-meta-size);

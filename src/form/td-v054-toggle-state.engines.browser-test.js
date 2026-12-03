@@ -3,7 +3,7 @@ import { TdToggle } from './td-toggle.js';
 import './td-checkbox.js';
 import './td-hint.js';
 
-// v0.54.0 (CHANGELOG v0.54.0 QĐ 8, 10, Codex plan-review r2 #11–13) — td-toggle `on-text` /
+// v0.54.0 — td-toggle `on-text` /
 // `off-text` (visible state text switched by CSS from :checked, the current one in the description, never the name) and
 // the checkable layout (hint + error under the label, baseline kept) in Chromium, Firefox AND WebKit.
 const link = document.createElement('link');
@@ -199,7 +199,7 @@ describe('v0.54.0 checkable layout: hint / error under the label, baseline kept 
     // after v0.53.2 (toggle host inline-flex + vertical-align: middle): with a hint / error the CONTROL ROW keeps the
     // position it has without one: level with a twin without a hint (< 1 px) and, like v0.53.2's inline-line case, within
     // 2.5 px of the text span centre (`middle` = baseline + ½ex, not the span box centre), every size, label or not, hint
-    // or error (plan "Lệch" #11)
+    // or error
     for (const size of ['sm', 'md', 'lg']) {
       for (const extra of ['helper-text="Gợi ý dưới nhãn"', 'error-text="Lỗi"', 'helper-text="Gợi ý" label="Nhãn"']) {
         it(`${k.tag} ${size} ${extra}: inline in text, the control row stays level with the text (and with a twin without a hint)`, async () => {

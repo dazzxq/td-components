@@ -1,11 +1,11 @@
-// v0.58.0 (CHANGELOG v0.58.0 QĐ 2–5, 13 + M0 F1, M1 / M3) — PHP side of
+// v0.58.0 (CHANGELOG v0.58.0 + M0 F1, M1 / M3) — PHP side of
 // `label_mode => 'floating'` on td_field (native + element):
 //   - WITHOUT label_mode (and with `top` / an unknown value / no label) every call is byte-identical to v0.57.1
 //     (test/ssr/floating.baseline.json, printed by the v0.57.1 php/td.php for the same calls with label_mode removed);
 //   - floating: root classes `td-field--floating` [+ `td-field--always-float` (date family / affix)] [+ `td-field--ph-label`
 //     (no real placeholder — M0 F1)], the control (or the affix box) BEFORE the real <label for>, the control placeholder =
 //     the real one, else the label text; element mode: host `label-mode="floating"`;
-//   - the same affix matrix as JS (Codex plan r1 #2): the 7 affix types take a box; date family / textarea keep the v0.55
+//   - the same affix matrix as JS: the 7 affix types take a box; date family / textarea keep the v0.55
 //     "dropped + one warning" behaviour;
 //   - text is escaped (label, placeholder);
 //   - test/ssr/fixtures/floating.html is fresh.
@@ -103,7 +103,7 @@ describe('php/td.php — v0.58.0 label_mode floating', opts, () => {
     });
   });
 
-  test('affix matrix (Codex plan r1 #2): the 7 affix types take the box + always-float; date family / textarea keep the v0.55 warning', () => {
+  test('affix matrix: the 7 affix types take the box + always-float; date family / textarea keep the v0.55 warning', () => {
     const types = ['text', 'search', 'email', 'url', 'tel', 'password', 'number'];
     for (const element of [false, true]) {
       const out = run(types.map((type) => ['td_field', ['x', '', { element, id: `a-${type}`, type, label: 'L', label_mode: 'floating', suffix: 'đ' }]]));

@@ -8,7 +8,7 @@ import { TdModal } from '../feedback/td-modal.js';
 import { TdButton } from '../form/td-button.js';
 import { TdFormValidation } from './form-validation.js';
 
-// v0.12.0 item 1 — TdFormValidation (plan D15–D20, D22; inventory §3, §7.3, §8.3). td.css only.
+// v0.12.0 item 1 — TdFormValidation (CHANGELOG v0.12.0). td.css only.
 const link = document.createElement('link');
 link.rel = 'stylesheet';
 link.href = '/td.css';

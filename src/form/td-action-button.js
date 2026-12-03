@@ -41,7 +41,7 @@ const shownName = (name) => `"${logSafe(name)}" (${logLength(name)} UTF-16 units
 
 /**
  * The 23 dcms2 `ActionButtonConfigs` presets (resources/js/components/dcms-action-buttons.js) — the ONE inventory of
- * plan v0.36.0 QĐ 11, mirrored by Td::ACTION_PRESETS in php/td.php (parity: test/php/td-action-button.test.js).
+ * CHANGELOG v0.36.0, mirrored by Td::ACTION_PRESETS in php/td.php (parity: test/php/td-action-button.test.js).
  * Name = dcms2 key camelCase → kebab; label = dcms2 `title`; tone = dcms2 `type`. Per-preset colours of dcms2 are dropped
  * (three tones, minimal surfaces).
  */
@@ -72,7 +72,7 @@ const DCMS_PRESETS = [
 ];
 
 /**
- * v0.56.0 (plan v0.56.0-repeater-icons-date A2): presets of the KIT, after the dcms2 table (same shape, same PHP mirror
+ * v0.56.0 (CHANGELOG v0.56.0 A2): presets of the KIT, after the dcms2 table (same shape, same PHP mirror
  * Td::ACTION_PRESETS). Reversible status changes are `warning` (`danger` stays for data loss — `delete`); `restore` (out
  * of the archive) is not `return` (`undo-2`, "Trả lại" — the review flow).
  */
@@ -96,7 +96,7 @@ export function canonAction(action) {
 
 /**
  * Action button — an icon-only square button with a preset (icon + Vietnamese label + tone), like dcms2
- * `ActionButtons.generate()`. A thin subclass of TdButton (v0.36.0, plan QĐ 8–15): `<button>` / link (`href`),
+ * `ActionButtons.generate()`. A thin subclass of TdButton (v0.36.0): `<button>` / link (`href`),
  * `disabled`, `loading`, `type`, forwarded `aria-pressed|expanded|controls|haspopup`, SSR hydrate are inherited.
  * Styles: src/styles/components/action-button.css.
  *
@@ -167,7 +167,7 @@ export class TdActionButton extends TdButton {
     const presetIcon = preset?.icon && hasIcon(preset.icon) ? preset.icon : '';
     const icon = ownIcon && hasIcon(ownIcon) ? ownIcon : presetIcon;
     const label = (this.getAttribute('label') || '').trim() || (typeof preset?.label === 'string' ? preset.label.trim() : '');
-    // v0.59.0 (plan v0.59.0-dsuite-small QĐ D1): the real cause of a missing icon, once per message
+    // v0.59.0: the real cause of a missing icon, once per message
     if (ownIcon && !hasIcon(ownIcon)) {
       warnIcon(() => (presetIcon
         ? `td-action-button: unknown icon ${shownName(ownIcon)} — using the preset icon "${presetIcon}"`

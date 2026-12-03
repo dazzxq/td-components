@@ -1,4 +1,4 @@
-// v0.48.0 (plan v0.48.0-color-picker M0): the pure model of <td-color-picker> — input parsing (one value shape
+// v0.48.0: the pure model of <td-color-picker> — input parsing (one value shape
 // `#rrggbb`), presets, HSV state that keeps the hue across greys / black, the area keyboard reducer, pointer mapping,
 // the approximate Vietnamese colour names and the area value text.
 import { test } from 'node:test';
@@ -240,7 +240,7 @@ test('review r2 #2: utf8Over agrees with TextEncoder on paired and unpaired surr
   }
 });
 
-// v0.136.0 (plan v0.136.0-color-panel): an object preset's own string `id` (site token id) is kept as given
+// v0.136.0: an object preset's own string `id` (site token id) is kept as given
 test('v0.136.0 parsePresets: id kept as given, non-string / inherited / string entries → null, dedupe keeps the first id', () => {
   const r = parsePresets([
     { value: '#f00', label: 'Đỏ', id: '  brand.red ' }, { value: '#0f0', id: 7 }, '#00f', { value: '#ff0000', id: 'dup' },

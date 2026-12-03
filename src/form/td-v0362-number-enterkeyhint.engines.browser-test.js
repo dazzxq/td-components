@@ -1,4 +1,4 @@
-// v0.36.2 (plan QĐ 18): td-number-input forwards `enterkeyhint` (enter|done|go|next|previous|search|send) to its
+// v0.36.2: td-number-input forwards `enterkeyhint` (enter|done|go|next|previous|search|send) to its
 // control in place — unknown values are dropped, a change keeps the focus and the control node; an SSR control is
 // adopted first and the hint applied after (it is a keyboard hint, not state, so it never blocks the adoption).
 import { expect } from '@esm-bundle/chai';

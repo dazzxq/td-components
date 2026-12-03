@@ -1,4 +1,4 @@
-// v0.36.2 (ADR 0019, plan QĐ 7): ensurePressStates() — one passive listener set per document, data-td-pressed for
+// v0.36.2 (ADR 0019): ensurePressStates() — one passive listener set per document, data-td-pressed for
 // touch / pen only, cleared on release / cancel / moving past the slop / blur / visibilitychange.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';

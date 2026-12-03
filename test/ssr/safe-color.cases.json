@@ -1,5 +1,5 @@
 {
- "//": "v0.49.0 (plan v0.49.0-choice-stepper QD 8): shared safeColor cases — src/utils/css-safe.js safeColor() and php Td::safeColor() must agree (out = the accepted colour, \"\" = refused). Run by src/utils/choice-options.test.js and test/php/td-safe-color.test.js.",
+ "//": "v0.49.0 (CHANGELOG v0.49.0 QD 8): shared safeColor cases — src/utils/css-safe.js safeColor() and php Td::safeColor() must agree (out = the accepted colour, \"\" = refused). Run by src/utils/choice-options.test.js and test/php/td-safe-color.test.js.",
  "cases": [
   {
    "in": "#fff",

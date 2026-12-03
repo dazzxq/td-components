@@ -1,13 +1,13 @@
 /**
- * <td-media-picker> + TdMediaPicker.open() — v0.32.0 (plan v0.32.0-media-picker, ADR 0013) reworked in v0.33.0 for dcms2
- * parity (plan v0.33.0-media-picker-dcms-parity, decisions 4-19, 24-31). The reusable media-library interaction shell:
+ * <td-media-picker> + TdMediaPicker.open() — v0.32.0 (ADR 0013) reworked in v0.33.0 for dcms2
+ * parity (CHANGELOG v0.33.0). The reusable media-library interaction shell:
  * full-viewport dialog, toolbar of kit components (upload · search · compact facets · pagination), card grid,
  * loading / empty / error / retry, single / multiple selection (+ maxItems, kept across pages and queries), inline
  * detail panel (always-open metadata form, download, copy link, delete with server-side usage blocking), a nested
  * upload dialog (file + URL, media-picker-upload.js), keyboard / focus / responsive / i18n, text-only rendering. The
  * APP owns the adapter (endpoints, envelopes, auth, permissions, DTO mapping, upload / delete / download security,
  * storage); the picker NEVER mutates host content and never creates usages — it only resolves `SelectedMedia[]`.
- * v0.35.0 (plan v0.35.0-cropper, decisions 23-26): with `crop.enabled` (single mode) "Chèn" on an image opens the crop
+ * v0.35.0: with `crop.enabled` (single mode) "Chèn" on an image opens the crop
  * step (crop-dialog.js, nested) before finishing; its coordinates fill `usage.crop` / `usage.focalPoint`.
  *
  * Token-native: needs td.css (modal.css shell + components/media-picker.css). Light DOM, CSP-strict (no style
@@ -47,7 +47,7 @@
  * `operation-error { operation: 'list'|'facets'|'get'|'upload'|'upload-url'|'update'|'delete'|'download'|'collections', code,
  * retryable }`, v0.66.0 (K8) `collection-change { collection: { id, label } | null, reason: 'enter'|'initial'|'back' }`.
  *
- * v0.66.0 (K8, plan v0.66.0-media-collections): a collection-enabled session (`adapter.collections`, or
+ * v0.66.0 (K8): a collection-enabled session (`adapter.collections`, or
  * `initialCollection`) also builds, inside the results section before the grid, a breadcrumb
  * `<nav class="td-media-picker__crumbs">` and the collection strip `.td-media-picker__colls` (heading, `role=list` of
  * `button.td-media-picker__coll`, the truncated hint). Other sessions keep the v0.65 DOM and requests exactly.
@@ -55,14 +55,14 @@
  * — "Album n" (`.td-media-picker__colls-heading`) and, right before the grid, "Ảnh n" (`h4.td-media-picker__items-heading`,
  * shown ONLY while the strip is shown). Each card's cover (`.td-media-picker__coll-cover`) carries the stacked-photos layer.
  *
- * v0.93.0 (plan v0.93.0-media-picker-grid-drop): OS files dropped on the open picker (always on when the adapter has
+ * v0.93.0: OS files dropped on the open picker (always on when the adapter has
  * `upload`; no opt-out). Dragging files over it sets `data-drop="over"` on the results section and shows the lazily built
  * `div.td-media-picker__drop-hint[aria-hidden]`. No `uploadFields` → placeholder cards (media-picker-drop.js:
  * `[data-td-media-item].td-media-picker__card--upload[data-id="td-up-{token}-N"][data-upload][data-waiting][aria-busy]`, canvas
  * preview, td-progress, × / Thử lại / Gỡ) first in the grid, uploaded in place, never selectable until done, then a regular
  * selected card (data-id = asset id) replaced by the page-1 reload. Any `uploadFields` → the upload dialog with the files
  * HELD until its "Tải lên {n} tệp" button. At most 3 `adapter.upload` at once picker-wide (grid + dialog share the slots).
- * v0.95.0 (plan v0.95.0-media-picker-bulk): grid-dropped files upload in the BACKGROUND (media-picker-uploads.js, one
+ * v0.95.0: grid-dropped files upload in the BACKGROUND (media-picker-uploads.js, one
  * store per adapter object, at most 3 `adapter.upload` page-wide): closing / removing the picker no longer asks or
  * aborts; a later open with the same adapter + `context` shows their cards again (a file of an earlier open finishes
  * quietly: no selection, no asset-change). ≥ 2 failed cards → `div.td-media-picker__upload-failed.td-alert--danger`
@@ -70,7 +70,7 @@
  * `span.td-badge.td-media-picker__reused` "Đã có trong thư viện" for this open (pinned at the start of the grid until
  * a user navigation when it is not on the page). Caps 100 files / 256 MiB per adapter. `TdMediaPicker.uploads` /
  * `TdMediaPicker.cancelUploads()`.
- * v0.110.0 (plan v0.110.0-media-picker-load-more): `loadMore` (opt-in) APPENDS the next page instead of replacing the
+ * v0.110.0: `loadMore` (opt-in) APPENDS the next page instead of replacing the
  * grid — root `[data-load-more="auto|button"]`, after the grid `div.td-media-picker__more[hidden]` >
  * `div.td-media-picker__sentinel[aria-hidden]` + `p.td-media-picker__more-error[hidden]` + `td-button.td-media-picker__more-btn`
  * ("Tải thêm" / "Thử lại"); the pager slot holds `p.td-media-picker__count` ("n/total" aria-hidden + a td-sr-only
@@ -284,14 +284,14 @@ export class TdMediaPicker extends HTMLElement {
     prevPage: 'Trang trước',
     nextPage: 'Trang sau',
     resultsCount: '{n} kết quả',
-    /** v0.110.0 (plan v0.110.0-media-picker-load-more): `loadMore` — the button, the append error, the live note, the count */
+    /** v0.110.0: `loadMore` — the button, the append error, the live note, the count */
     loadMore: 'Tải thêm',
     loadMoreError: 'Không tải được',
     loadedMore: 'Đã tải thêm {n}',
     loadedOf: '{n}/{total}',
     loadedOfLabel: 'Đã tải {n} trên {total} media',
     loaded: '{n} media',
-    /** v0.111.0 (plan v0.111.0-media-picker-thumb-loader, QĐ4): the toast while the image CDN asks us to slow down */
+    /** v0.111.0: the toast while the image CDN asks us to slow down */
     thumbGate: 'Bạn thao tác quá nhanh, chờ một chút nhé',
     ...EMPTY_LABELS,
     retry: 'Thử lại',
@@ -312,7 +312,7 @@ export class TdMediaPicker extends HTMLElement {
     selectedMax: 'Đã chọn {n}/{max}',
     clearSelection: 'Bỏ chọn tất cả',
     detailMore: 'Thêm',
-    /** v0.36.0 (review ISSUE-5, plan QĐ 55): the footer selection chip — visible label + accessible name */
+    /** v0.36.0 (review ISSUE-5): the footer selection chip — visible label + accessible name */
     selectedChip: '{n} đã chọn',
     selectedChipMax: '{n}/{max} đã chọn',
     clearSelectionChip: 'Bỏ chọn tất cả ({label})',
@@ -552,7 +552,7 @@ export class TdMediaPicker extends HTMLElement {
   }
 
   /**
-   * @private v0.111.0 (plan v0.111.0-media-picker-thumb-loader, QĐ2 + C12): one thumbnail loader per open over the
+   * @private v0.111.0 (CHANGELOG v0.111.0 + C12): one thumbnail loader per open over the
    * results scroller (cards + collection covers), one over the viewport for the detail preview (it sits outside the
    * results scroller); both are paced by the page-wide broker of the image host (thumb-budget.js). `thumbLoader: false`
    * → none (the pre-0.111 markup: `src` + `loading=lazy`); an object → the broker config (`configureThumbBudget`).
@@ -884,7 +884,7 @@ export class TdMediaPicker extends HTMLElement {
     const x = q('.td-modal__close');
     x.setAttribute('aria-label', t('close'));
     x.addEventListener('click', () => this._requestFinish('cancel', 'close'));
-    // review ISSUE-3 (plan QĐ 56): < 720 the detail pane's "Quay lại" is a 44 px arrow in the dialog header (CSS shows it
+    // review ISSUE-3 (CHANGELOG v0.118.0): < 720 the detail pane's "Quay lại" is a 44 px arrow in the dialog header (CSS shows it
     // only while the pane is open); the pane has no back row of its own any more
     const back = /** @type {HTMLButtonElement} */ (root.querySelector('.td-media-picker__back'));
     back.setAttribute('aria-label', t('back'));
@@ -929,7 +929,7 @@ export class TdMediaPicker extends HTMLElement {
     e.retry = retry;
     if (s.lm) this._buildLoadMore();
     // footer (decision 17)
-    // v0.36.0 (review ISSUE-5, plan QĐ 55): ONE chip "n đã chọn ×" = the count AND "Bỏ chọn tất cả" (label + name follow
+    // v0.36.0 (review ISSUE-5): ONE chip "n đã chọn ×" = the count AND "Bỏ chọn tất cả" (label + name follow
     // every selection change in _renderSelection)
     const clear = makeButton(t('selectedChip', { n: 0 }), { variant: 'ghost', size: 'sm', icon: 'close', cls: 'td-media-picker__clear' });
     clear.setAttribute('icon-position', 'right');
@@ -1546,7 +1546,7 @@ export class TdMediaPicker extends HTMLElement {
   }
 
   /**
-   * @private v0.95.0 (plan C, owner Q12): a file dropped in an EARLIER open finished while this one shows it — cached,
+   * @private v0.95.0 (owner Q12): a file dropped in an EARLIER open finished while this one shows it — cached,
    * announced, page 1 reloaded; never selected, no `asset-change`, no detail (the file was not dropped in this open).
    */
   _onUploadedQuiet(asset, dedup) {
@@ -1950,7 +1950,7 @@ export class TdMediaPicker extends HTMLElement {
   }
 
   /**
-   * @private v0.36.0 (plan QĐ 69, ADR 0013 note; review ISSUE-2): ≥ 720 the detail panel always PREVIEWS something after
+   * @private v0.36.0 (ADR 0013 note; review ISSUE-2): ≥ 720 the detail panel always PREVIEWS something after
    * every list load — the asset already viewed when it is still in the results, else the first SELECTED asset that is in
    * the results, else the first result; an empty result clears the panel (empty state). The selection is never touched
    * ("Chèn" stays disabled until the user selects) — except `autoSelectFirst` (v0.67.0; on by default for a single picker only,
@@ -2014,7 +2014,7 @@ export class TdMediaPicker extends HTMLElement {
       : this._t('page', { n: ps.page });
   }
 
-  // --- v0.110.0 load more (plan v0.110.0-media-picker-load-more QĐ1-5) ---
+  // --- v0.110.0 load more (CHANGELOG v0.110.0) ---
 
   /**
    * @private the end of the grid: an `aria-hidden` sentinel (IntersectionObserver target), the short append error and ONE
@@ -2095,7 +2095,7 @@ export class TdMediaPicker extends HTMLElement {
   }
 
   /**
-   * @private Codex plan r1 #1: the observer only fires on a CHANGE — after each page lands, when there is more and the
+   * @private: the observer only fires on a CHANGE — after each page lands, when there is more and the
    * sentinel is still in the zone (a tall screen, a page of duplicates), ONE `next` is booked for the next frame.
    */
   _lmRecheck() {
@@ -2461,7 +2461,7 @@ export class TdMediaPicker extends HTMLElement {
     // v0.95.0: an asset an exact-reused drop of this open resolved to — "Đã có trong thư viện" (label + chip)
     const reused = !!s.reusedIds && s.reusedIds.has(asset.id);
     item.toggleAttribute('data-reused', reused);
-    // plan §F: the open button's name gains ", đã có trong thư viện" (the chip text, first letter lower-cased)
+    // CHANGELOG v0.95.0: the open button's name gains ", đã có trong thư viện" (the chip text, first letter lower-cased)
     const badge = reused ? String(this._t('reusedBadge') || '') : '';
     const suffix = badge ? `, ${badge.charAt(0).toLocaleLowerCase()}${badge.slice(1)}` : '';
     open.setAttribute('aria-label', [name, meta, statusText].filter(Boolean).join(' — ') + suffix);
@@ -2660,7 +2660,7 @@ export class TdMediaPicker extends HTMLElement {
   }
 
   /**
-   * @private v0.93.0 (plan v0.93.0-media-picker-grid-drop): OS files dropped anywhere on the dialog. Only drags that
+   * @private v0.93.0: OS files dropped anywhere on the dialog. Only drags that
    * carry 'Files' (text / link drags keep their default); a drag started inside the picker (a card thumbnail) is
    * ignored. Enter / leave are counted by depth (Safari's null relatedTarget); reset on drop, dragend and window blur.
    * The results pane shows `data-drop="over"` + the lazily created `.td-media-picker__drop-hint`. Disabled (no file
@@ -3071,7 +3071,7 @@ export class TdMediaPicker extends HTMLElement {
     if (prevImg && !keepImg) pl.release(prevImg);
     box.replaceChildren();
     box.toggleAttribute('data-loading', !!loading && !!asset);
-    // review ISSUE-4 (plan QĐ 57): 720–1023 the detail column collapses while nothing is viewed (root flag; no :has())
+    // review ISSUE-4 (CHANGELOG v0.111.0): 720–1023 the detail column collapses while nothing is viewed (root flag; no :has())
     s.root?.toggleAttribute('data-detail-empty', !asset && !(s.detailId && loading));
     if (!asset) {
       if (s.detailId && loading) {
@@ -3687,7 +3687,7 @@ export class TdMediaPicker extends HTMLElement {
     const s = this._s;
     let uploading = false;
     try { uploading = !!s.upload && s.upload.busy(); } catch { uploading = false; }
-    // v0.95.0: files dropped into the grid upload in the background — closing never asks for them (plan B)
+    // v0.95.0: files dropped into the grid upload in the background — closing never asks for them
     return this._editBusy() || uploading;
   }
 
@@ -4054,7 +4054,7 @@ export class TdMediaPicker extends HTMLElement {
       // v0.95.0: the slot pool is page-wide (never closed). The dialog's queue cancels in two phases (its waiters first,
       // then its running uploads): a freed slot can only start a background (grid) upload, never a dialog file.
       if (s.upload) { try { s.upload.destroy(); } catch { /* ignore */ } s.upload = null; }
-      // v0.95.0 (plan B): the grid drop only DETACHES — its files go on uploading in the background store
+      // v0.95.0: the grid drop only DETACHES — its files go on uploading in the background store
       if (s.drop) { try { s.drop.destroy(); } catch { /* ignore */ } s.drop = null; }
       s.uploadSlots = null;
       if (s.filterSheet) { try { s.filterSheet.destroy(); } catch { /* ignore */ } s.filterSheet = null; }

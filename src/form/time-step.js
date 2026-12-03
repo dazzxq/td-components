@@ -4,7 +4,7 @@ import { TimeWheels } from './time-wheels.js';
 
 /**
  * INTERNAL (not exported from the package): the TIME screen of the datetime dialogs — shared by <td-datetime-picker
- * mode="datetime"> and <td-datetime-range mode="datetime"> (plan v0.61.0 "Bổ sung owner 2026-10-09: datetime 2 màn").
+ * mode="datetime"> and <td-datetime-range mode="datetime"> (CHANGELOG v0.61.0 "Bổ sung owner 2026-10-09: datetime 2 màn").
  *
  *   div.td-time-step[hidden]
  *     div.td-time-step__head > button.td-time-step__back[data-action=back][aria-label="Chọn lại ngày"] + p.td-time-step__heading

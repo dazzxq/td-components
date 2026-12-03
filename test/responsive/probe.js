@@ -1,7 +1,7 @@
 /**
  * In-page measurement functions for the responsive gate (test/responsive/responsive.spec.mjs). Each export is passed
  * to `page.evaluate`, so it must be self-contained (no closure over module scope). Derived from the v0.34.0 audit
- * scripts (plan v0.34.0, "Kết quả audit").
+ * scripts (CHANGELOG v0.34.0, "Kết quả audit").
  */
 
 /** Resolve once the page is quiet: fonts loaded, no running finite animation, no DOM mutation for 3 frames. */

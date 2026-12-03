@@ -1,5 +1,5 @@
 /**
- * INTERNAL pure helpers of `<td-datetime-range>` (v0.40.0, plan v0.39.0-filters-range QĐ 18–23): range modes, the
+ * INTERNAL pure helpers of `<td-datetime-range>` (v0.40.0, CHANGELOG v0.39.0): range modes, the
  * `required` table, empty sides, preset resolution (local wall clock — never `toISOString()`, the dcms2 time-zone bug),
  * clamping into min / max, matching and the span in days. No DOM; node-tested (date-presets.test.js).
  */
@@ -11,7 +11,7 @@ import {
 /** @typedef {'date'|'datetime'} RangeMode */
 /** @typedef {'start'|'end'} RangeSide */
 
-/** Modes of the range (month / year ranges are out of scope — plan QĐ 18). */
+/** Modes of the range (month / year ranges are out of scope — CHANGELOG v0.40.0). */
 export const RANGE_MODES = ['date', 'datetime'];
 
 /**
@@ -41,7 +41,7 @@ export function requiredParts(attr) {
   return { parts: ['start', 'end'], unknown: !known };
 }
 
-/** Last minute slot of a day for a minute step: step 1 → 59, step 15 → 45 (plan QĐ 22). @param {unknown} step */
+/** Last minute slot of a day for a minute step: step 1 → 59, step 15 → 45 (CHANGELOG v0.40.0). @param {unknown} step */
 export function lastMinute(step) {
   const s = normalizeMinuteStep(step);
   return 60 - s;
@@ -91,7 +91,7 @@ const DAY = (now, offset) => new Date(now.getFullYear(), now.getMonth(), now.get
 const END = (now) => new Date(now.getFullYear(), now.getMonth(), now.getDate(), 23, 59, 0, 0);
 
 /**
- * The default presets (plan QĐ 22, "có tính hôm nay" like dcms2): Hôm nay · 7 ngày qua (today − 6 … today) · 30 ngày
+ * The default presets ("có tính hôm nay" like dcms2): Hôm nay · 7 ngày qua (today − 6 … today) · 30 ngày
  * qua (− 29 … today) · Tháng này (day 1 … today). Start 00:00, end 23:59 (snapped to the minute step by
  * toRangeParts → 23:45 for step 15). A fresh array each call (sites copy / extend it).
  * @returns {Array<{ id: string, label: string, resolve: (now: Date) => { start: Date, end: Date } }>}

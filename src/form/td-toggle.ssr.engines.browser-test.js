@@ -2,7 +2,7 @@ import { expect } from '@esm-bundle/chai';
 // DOM nodes are compared as booleans (`a === b`): a failing chai assertion carrying DOM nodes hangs the runner.
 // NO static import of the component: <td-toggle> is defined LATE (dynamic import below), after the pre-upgrade checks.
 
-// v0.52.0 (CHANGELOG v0.52.0 M5, QĐ 10, Codex plan-review r1 #2) — td_toggle()
+// v0.52.0 — td_toggle()
 // with tone / status_text / locked / locked_reason (contract toggle@1, additive parts) hydrated in place in Chromium,
 // Firefox AND WebKit. The markup is EXACTLY what php/td.php prints for test/ssr/toggle.fixtures.json:
 // test/ssr/fixtures/toggle.html (`node test/ssr/build-toggle-fixture.mjs`, kept fresh by test/php/td-v052-php.test.js).

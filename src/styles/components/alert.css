@@ -11,7 +11,7 @@
  *   </td-alert>
  * Variants: .td-alert--info (default) | --success | --warning | --danger. The registry status icon keeps colour from
  * being the only cue. Text ≥ 4.7:1 and icon / close ≥ 3.2:1 on the fill, light + dark (test/tokens/contrast.spec.mjs).
- * v0.36.0 (plan QĐ 26): the body keeps its light fill (paragraphs, links, action buttons stay readable). v0.62.0 (plan A,
+ * v0.36.0: the body keeps its light fill (paragraphs, links, action buttons stay readable). v0.62.0 (
  * ADR 0033): NO side stripe — the identity is the status icon in a rounded-square TILE (--td-alert-{v}-tile = the icon colour
  * mixed 8 % into the fill, derived from the theme-contract tokens -icon / -bg, so a generated palette carries it), a
  * 1px hairline on all four sides (--td-alert-{v}-border) and the heading colour. Markup unchanged. The v0.36.0 stripe tokens
@@ -88,7 +88,7 @@
 	td-alert {
 		display: block;
 		min-inline-size: 0; /* shrink in grid / flex tracks (ADR 0014 §5, v0.34.0) */
-		container: td-alert / inline-size; /* v0.34.0 (plan QĐ 12): needs its width from the parent */
+		container: td-alert / inline-size; /* v0.34.0: needs its width from the parent */
 	}
 
 	.td-alert {
@@ -148,7 +148,7 @@
 	.td-alert__message > :last-child { margin-bottom: 0; }
 
 	/*
-	 * v0.34.0 (plan QĐ 12): optional action row the site writes as the last child of the message (or of the body):
+	 * v0.34.0: optional action row the site writes as the last child of the message (or of the body):
 	 * <div class="td-alert__actions"><button class="td-btn td-btn--sm …">…</button>…</div>. Side by side; below 480px of
 	 * alert width stacked, each full width.
 	 */

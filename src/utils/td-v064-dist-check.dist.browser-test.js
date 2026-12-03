@@ -1,6 +1,6 @@
 import { expect } from '@esm-bundle/chai';
 
-// v0.64.0 (plan v0.64.0-dist M3, Codex plan r1 #3): only run with TD_DIST=1 (web-test-runner.config.js). The rewrite is
+// v0.64.0: only run with TD_DIST=1 (web-test-runner.config.js). The rewrite is
 // server-side, so the browser cannot see it through import.meta.url — this proves the committed dist/ bytes are what the
 // suite actually ran on (a broken hook fails here instead of passing on the source).
 describe('v0.64.0 TD_DIST=1 serves dist/', () => {

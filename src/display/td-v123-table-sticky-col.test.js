@@ -1,7 +1,7 @@
 import { describe, it, beforeEach, afterEach } from 'node:test';
 import assert from 'node:assert/strict';
 
-// v0.123.0 (CHANGELOG v0.123.0 QĐ 1–2): td-table column `sticky: 'end'` — the
+// v0.123.0: td-table column `sticky: 'end'` — the
 // markup only (class names, root modifier). Layout / colours / scroll behaviour: td-v123-table-sticky-col.engines.browser-test.js.
 class MockHTMLElement {
   constructor() { this._a = new Map(); }

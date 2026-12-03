@@ -1,4 +1,4 @@
-// v0.62.0 (plan B): the kit never demonstrates the browser's own dialogs. Stories, demo.html and the code fences of the
+// v0.62.0: the kit never demonstrates the browser's own dialogs. Stories, demo.html and the code fences of the
 // user docs use TdModal.confirm / trackFormDirty().confirmDiscard() — a native confirm() is not themeable, blocks the
 // page, sits outside the drawer / modal stack and loses the focus return. `beforeunload` is the one native prompt the
 // browser forces (docs/components/form-validation.md § Rời trang); it is not a call, so it is not matched here.

@@ -2,7 +2,7 @@ import { expect } from '@esm-bundle/chai';
 import { sendKeys } from '@web/test-runner-commands';
 import { TdScanInput } from './td-scan-input.js';
 
-// v0.38.0 (plan v0.38.0-scan-input M2, QĐ 3–18) — <td-scan-input> in Chromium, Firefox AND WebKit (group `engines`).
+// v0.38.0 — <td-scan-input> in Chromium, Firefox AND WebKit (group `engines`).
 // Real signals: `sendKeys` drives Playwright's keyboard (keydown / beforeinput / input / keyup per character). A scan
 // is `type` in ONE command (machine rhythm, no delay); manual typing waits 500 ms between characters (tests run with
 // key-interval 100, see scanEl). DOM nodes are compared as booleans (a failing chai assertion carrying nodes hangs the runner).

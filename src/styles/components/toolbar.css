@@ -1,5 +1,5 @@
 /*
- * td-toolbar (src/display/td-toolbar.js) — v0.133.0, CHANGELOG v0.133.0. A toolbar around the
+ * td-toolbar (src/display/td-toolbar.js) — v0.133.0. A toolbar around the
  * site's own buttons: one row that WRAPS onto more lines when narrow (no overflow menu in this version). The rules are on
  * the tag, so server markup / a not-yet-defined host already wraps. No surface of its own (minimal surfaces, ADR 0011):
  * the buttons are the kit's .td-btn--action (hover gate, pressed state, coarse 44 × 44 live in action-button.css).

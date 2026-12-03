@@ -1,7 +1,7 @@
 import { expect } from '@esm-bundle/chai';
 import { emulateMedia } from '@web/test-runner-commands';
 
-// v0.116.0 (ADR 0045, plan v0.116.0-td-embed "Tests", cases 1–15): the BUILT bundle dist/embed/td-embed.js on a hostile
+// v0.116.0 (ADR 0045, CHANGELOG v0.116.0 "Tests", cases 1–15): the BUILT bundle dist/embed/td-embed.js on a hostile
 // page, in Chromium, Firefox and WebKit. An engine without scoped custom element registries (embed floor: Chrome/Edge
 // 146, Safari 26.4, Firefox 159) must make mount throw TdEmbedError('unsupported') with the host untouched — asserted,
 // never skipped. Which engines support it is asserted from the user agent, so a supported engine can never pass as

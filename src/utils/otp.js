@@ -1,6 +1,6 @@
 /**
  * One-time-code rules shared by <td-otp-input> (src/form/td-otp-input.js) and php/td.php `td_otp_input()` /
- * `td__otp_value()` (v0.36.0, plan v0.36.0-polish QĐ 42–47). Pure — node-tested (src/utils/otp.test.js) and checked for
+ * `td__otp_value()` (v0.36.0). Pure — node-tested (src/utils/otp.test.js) and checked for
  * PHP parity through OTP_CASES (test/php/td-ssr-otp.test.js).
  *
  * - length: integer 1…10, default 6. Anything else → 6 (never clamped: clamping 12 → 10 would make a wrong code

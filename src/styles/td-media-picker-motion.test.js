@@ -1,4 +1,4 @@
-// v0.62.0 (plan D, ADR 0033): the media picker opens / closes with the SAME motion as td-modal — it already shares the
+// v0.62.0 (ADR 0033): the media picker opens / closes with the SAME motion as td-modal — it already shares the
 // modal's DOM, fade, scrim and reduced-motion block; the only difference was `--td-modal-enter-from: none` for full-viewport
 // dialogs (modal.css). This file pins the CSS-only fix: the picker only sets the enter-from custom property (and, on phones,
 // the sheet curve) — no keyframes, no transition of its own — so every duration / curve / reduced-motion rule stays modal's.

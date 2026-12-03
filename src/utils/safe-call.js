@@ -1,5 +1,5 @@
 /**
- * v0.122.0: site callbacks that run BEFORE the component dispatches its CustomEvent (plan v0.122.0-callback-props).
+ * v0.122.0: site callbacks that run BEFORE the component dispatches its CustomEvent (CHANGELOG v0.122.0).
  * Kit events bubble + are composed, so a capture listener on `document` sees them before a listener on the host and can
  * stop them; a callback property is called directly and cannot be stopped that way.
  */

@@ -3,7 +3,7 @@ import { sendKeys } from '@web/test-runner-commands';
 // DOM nodes are compared as booleans (`a === b`): a failing chai assertion carrying DOM nodes hangs the runner.
 // NO static import of the component: <td-choice-group> is defined LATE (dynamic import below), after the no-JS checks.
 
-// v0.49.0 (ADR 0012 + 0022, CHANGELOG v0.49.0 M4) — td_choice_group() / <td-choice-group>
+// v0.49.0 (ADR 0012 + 0022) — td_choice_group() / <td-choice-group>
 // hydrate in place, contract `choice-group@1`, in Chromium, Firefox AND WebKit. The markup is EXACTLY what php/td.php prints
 // for every case of test/ssr/choice.fixtures.json: test/ssr/fixtures/choice.html (`node test/ssr/build-choice-fixture.mjs`,
 // kept fresh by test/php/td-ssr-choice.test.js). The test server is http: → the `{ page http, allowHttpLinks, img http: }`

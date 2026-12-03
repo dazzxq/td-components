@@ -316,7 +316,7 @@ export const CompactCards = {
   },
 };
 
-// --- v0.37.0 row selection (selectable + rowKey; plan v0.37.0-table-row-selection, ADR 0018) ---
+// --- v0.37.0 row selection (selectable + rowKey; CHANGELOG v0.37.0, ADR 0018) ---
 
 const fillPosts = (canvasElement, mode, width) => {
   const el = canvasElement.querySelector('td-table');
@@ -361,7 +361,7 @@ export const SelectionCards = {
   play: async ({ canvasElement }) => fillPosts(canvasElement, 'multiple', '360px'),
 };
 
-// --- v0.57.0 tree table (plan v0.57.0-tree-table) ---
+// --- v0.57.0 tree table (CHANGELOG v0.57.0) ---
 
 const CATEGORIES = () => [
   { id: 1, name: 'Thời trang', slug: 'thoi-trang', products: 128, active: true, children: [

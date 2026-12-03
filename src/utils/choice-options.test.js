@@ -1,4 +1,4 @@
-// v0.49.0 (CHANGELOG v0.49.0 M1) — normalizeOptions(): the one gate for the options of
+// v0.49.0 — normalizeOptions(): the one gate for the options of
 // <td-choice-group>, used for the `options` property AND for data read back from server markup on hydrate. Plus the
 // shared safeColor / swatch image URL case tables (the PHP side runs the same files).
 import { describe, it } from 'node:test';

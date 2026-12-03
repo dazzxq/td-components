@@ -14,7 +14,7 @@
  * result, promise, resolve, reject, settled }`. `ad.ignoreSignal = true` → aborts are ignored (an adapter that does not
  * honour the signal).
  *
- * v0.33.0 additions (plan v0.33.0-media-picker-dcms-parity M1) — all on by default, each can be turned off:
+ * v0.33.0 additions (CHANGELOG v0.33.0) — all on by default, each can be turned off:
  * - `uploadFromUrl(url, o)`: fake progress like upload (auto mode); a URL containing `?fail=` → rejects with a
  *   `validation` error (`userMessage` + `fieldErrors.url`); a URL already imported (or the seeded
  *   `https://example.com/anh-1.jpg` → m1) → `exact-reused` with that asset's id; else a new image asset (`created`).

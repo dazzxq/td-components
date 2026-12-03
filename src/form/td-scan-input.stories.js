@@ -17,7 +17,7 @@ export default {
 const esc = (v) => escapeHtml(String(v ?? ''));
 
 /**
- * Luhn check of a 15-digit IMEI — an APP example (the kit knows nothing about IMEI; plan v0.38.0 QĐ 9).
+ * Luhn check of a 15-digit IMEI — an APP example (the kit knows nothing about IMEI; CHANGELOG v0.38.0).
  * @param {string} v
  */
 function luhnImei(v) {

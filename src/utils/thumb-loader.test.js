@@ -1,4 +1,4 @@
-// v0.111.0 (plan v0.111.0-media-picker-thumb-loader, C5/C6/C10–C13) — the per-surface thumbnail loader on top of the
+// v0.111.0 (C5/C6/C10–C13) — the per-surface thumbnail loader on top of the
 // page-wide broker: kept dwp invariants (tokens, finish, ledger, release, detached cells, no IO, visibility, bfcache,
 // success rule, src removal), the C11 rewrite (no dwell unless scrolling fast, direction, reserved slots, stricter gate,
 // canary), a broker shared by two loaders, Save-Data, IO rebuild on resize, srcset rules, SSR adoption, swap, observe

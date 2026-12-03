@@ -1,5 +1,5 @@
 /**
- * Per-instance colours of `<td-scroll-top>` (v0.62.0, plan E) — pure, no DOM. The `color` attribute is the button fill, the
+ * Per-instance colours of `<td-scroll-top>` (v0.62.0) — pure, no DOM. The `color` attribute is the button fill, the
  * optional `text-color` its icon. Same trust path as the other colour attributes: `safeColor()` (whitelist: hex, a name,
  * `rgb()`/`rgba()`/`hsl()`/`hsla()`) → `parseColor()` (hex, the 16 basic names, `rgb()`; `hsl()` and other names pass the
  * whitelist but are not readable here → ignored) → OPAQUE only (a floating button over arbitrary content has no defined contrast with a translucent fill).

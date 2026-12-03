@@ -1,6 +1,6 @@
-// v0.84.0 (plan v0.84.0-dropdown-rich, Decisions 11) — PHP side: td_dropdown prints <optgroup> and the rich
+// v0.84.0 (Decisions 11) — PHP side: td_dropdown prints <optgroup> and the rich
 // per-option data-* (icon, icon-tone, description, status, status-tone, meta, keywords), each only when valid, escaped.
-// v0.95.0 (plan v0.95.0-small-kit §4.2, K6): `image` → `data-image` through td__media_url (td_choice_group parity).
+// v0.95.0: `image` → `data-image` through td__media_url (td_choice_group parity).
 import { test, describe } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';

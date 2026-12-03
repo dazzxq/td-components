@@ -1,5 +1,5 @@
 /**
- * Shared page-action fold policy (CHANGELOG v0.96.0 §4) — used by `td-selection-bar`
+ * Shared page-action fold policy (CHANGELOG v0.96.0) — used by `td-selection-bar`
  * (`fold="count"`) and `<td-page-actions>`. Pure: no DOM, no console, no imports (node-tested directly). Internal like
  * `fitActions` (not exported from index.js).
  *

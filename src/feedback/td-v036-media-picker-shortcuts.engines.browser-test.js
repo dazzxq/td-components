@@ -1,7 +1,7 @@
 import { expect } from '@esm-bundle/chai';
 import { sendKeys, sendMouse, resetMouse, setViewport } from '@web/test-runner-commands';
 
-// v0.36.0 M2 (plan QĐ 6) — media picker selection shortcuts with REAL input (Meta on macOS, Control elsewhere),
+// v0.36.0 M2  — media picker selection shortcuts with REAL input (Meta on macOS, Control elsewhere),
 // through the picker's model (max, not-ready veto). Chromium + Firefox + WebKit; waits on real signals.
 const link = document.createElement('link');
 link.rel = 'stylesheet';

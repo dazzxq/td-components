@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Deterministic simulation harness for the thumbnail loader (plan v0.111.0, C9).
+// Deterministic simulation harness for the thumbnail loader (CHANGELOG v0.111.0, C9).
 //
 //   node test/perf/thumb-loader-sim.mjs            markdown table on stdout
 //   node test/perf/thumb-loader-sim.mjs --json     JSON instead
@@ -19,9 +19,9 @@
 //     1.5 s, 3 attempts, no shared window, no canary, no backoff, no rate factor. The kit core was NOT used to emulate
 //     it because the core cannot switch off the canary, backoff, rate factor, look-ahead sub-cap and adaptive margin.
 //   B "kit": the real src/utils/thumb-loader.js + thumb-budget.js with wafBudget {limit, windowSeconds: 10}.
-//   C "kit, sharedWindow off": as B with `sharedWindow: false` (plan C11: does the shared ledger earn its keep?).
+//   C "kit, sharedWindow off": as B with `sharedWindow: false` (CHANGELOG v0.111.0: does the shared ledger earn its keep?).
 //
-// Honest limits of the model: every image costs the same; the WAF is the literal rule from the plan (a blocked
+// Honest limits of the model: every image costs the same; the WAF is the literal rule from the design (a blocked
 // request still counts, so an unbroken hammer re-blocks the moment a block ends); the cache is binary (scenario 5);
 // only the foreground behaviour of each tab is simulated (no hidden-tab pause); IO callbacks are delivered once per
 // frame (16 ms while scrolling).

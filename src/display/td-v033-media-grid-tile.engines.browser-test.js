@@ -2,7 +2,7 @@ import { expect } from '@esm-bundle/chai';
 import { sendKeys } from '@web/test-runner-commands';
 import './td-media-grid.js';
 
-// v0.33.0 — td-media-grid tile fix (plan v0.33.0 decision 37): the kit owns the opener + image size by CSSOM inline
+// v0.33.0 — td-media-grid tile fix (CHANGELOG v0.33.0): the kit owns the opener + image size by CSSOM inline
 // !important (with a snapshot of the site's inline values, restored only when the item leaves the grid / the grid
 // disconnects); selected = 3px inset ring on the opener (no scale, no fill). Chromium + Firefox + WebKit.
 // Waits on real signals (rAF-polled conditions), never fixed sleeps before geometry.

@@ -235,7 +235,7 @@
 		--td-pastel-info-border: #bfdbfe;
 		--td-pastel-info-fg: #1e3a8a;
 
-		/* ===== Solid semantic palette (v0.36.0, plan QĐ 18) — "normal" status colours like dcms2: fill -bg, label -fg
+		/* ===== Solid semantic palette (v0.36.0) — "normal" status colours like dcms2: fill -bg, label -fg
 		   (≥ 4.7:1 on -bg AND on -hover — contrast gate), -hover one step darker, -border = the hover step. Warning carries
 		   DARK text (no amber that still reads as yellow reaches 4.5:1 with white). Read by the semantic buttons and the
 		   badges (toasts: their own tokens). Same values in theme-dark.css (white on 600/700 reads on a dark page too). */
@@ -318,7 +318,7 @@
 		--td-switch-off: var(--td-color-fill);
 		--td-switch-edge: var(--td-control-border-soft);
 		--td-switch-thumb: #fff;
-		/* v0.52.0 (plan v0.52.0-toggle-tone-segmented QĐ 2): the knob while ON (= the knob; a tone sets it) and the tone
+		/* v0.52.0: the knob while ON (= the knob; a tone sets it) and the tone
 		   tracks — theme-contract only: the palette solver keeps every status colour ≥ 4.7 on every surface and
 		   --td-color-on-status ≥ 4.7 on every status colour, so track / page and knob / track stay ≥ 3:1 in light, dark,
 		   theme scopes and generated palettes (no scheme token: in dark the toned knob is the dark on-status ink) */

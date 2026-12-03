@@ -3,7 +3,7 @@ import { sendKeys } from '@web/test-runner-commands';
 import { TdCropper } from './td-cropper.js';
 import { openCropDialog } from '../feedback/crop-dialog.js';
 
-// v0.113.0 (CHANGELOG v0.113.0 QĐ1 + QĐ2 + QĐ2a) — <td-cropper mode="focal">: a focal
+// v0.113.0 (CHANGELOG v0.113.0 + QĐ2 + QĐ2a) — <td-cropper mode="focal">: a focal
 // point only, no crop box. Hidden box / ratios / zoom / toggle, centre by default (no event), a press anywhere places
 // the point and drags it on, arrows on the marker, "Đặt lại" to the starting value, `crop` ignored, getResult; then
 // openCropDialog({ mode: 'focal' }). Pointer input is synthetic (PointerEvent on the stage — capture throws and is caught),

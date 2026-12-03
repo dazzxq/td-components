@@ -3,7 +3,7 @@ import { sendKeys, sendMouse, resetMouse } from '@web/test-runner-commands';
 import { TdInputField } from './td-input-field.js';
 import { trackFormDirty } from '../utils/form-dirty.js';
 
-// v0.115.0 (CHANGELOG v0.115.0, Tests "Browser, engines" 1–9) — <td-input-field
+// v0.115.0 (Tests "Browser, engines" 1–9) — <td-input-field
 // type="password" revealable> in Chromium / Firefox / WebKit. DOM nodes are compared as booleans (`a === b`): a failing
 // chai assertion carrying DOM nodes hangs the runner.
 const link = document.createElement('link');

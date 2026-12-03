@@ -34,7 +34,7 @@ export function parseChipItems(str) {
 
 /**
  * Chip input — editable combobox (APG "Combobox", list autocomplete) that collects several items as removable chips.
- * New in 0.12.0 (plan v0.12.0 step 3, D8–D14; inventory §2 + §7.2), token-native: styles come from td.css
+ * New in 0.12.0 (CHANGELOG v0.12.0; inventory §2 + §7.2), token-native: styles come from td.css
  * (`components/chip-input.css`, block `.td-chip-input`); state lives in `aria-*`, `[hidden]`, `data-state`,
  * `data-full`, `data-empty`, `data-kind`, `data-placement` — only popup geometry is written through CSSOM.
  *
@@ -85,7 +85,7 @@ export function parseChipItems(str) {
  * Form (D8): one FormData entry per item under the host `name` (use `name="tags[]"` for PHP arrays); state = JSON
  * `[{value,label}]` for restore; `required` → `valueMissing`; reset restores the `value` attribute items.
  *
- * Multi-select (v0.28.0, plan v0.28.0-multiselect): `selection-only` → items come ONLY from `options` / `search()`
+ * Multi-select (v0.28.0): `selection-only` → items come ONLY from `options` / `search()`
  * (typed text filters, never becomes a chip; `allow-create` is ignored with one warning). The listbox is
  * `aria-multiselectable="true"`; selected rows stay listed with a ticked box (v0.36.0: the shared `.td-check` mark, `span.td-chip-input__check`): `aria-selected` =
  * membership (true|false on every row), the keyboard highlight = `data-active` + `aria-activedescendant`. Enter / click
@@ -335,7 +335,7 @@ export class TdChipInput extends TdFormElement {
       }
     }
     // EVERY selected option is kept, locked ones too (disabled itself or in a disabled optgroup): it stays selected with
-    // its disabled metadata — locked for adding, deselectable like any selected locked row (plan M3)
+    // its disabled metadata — locked for adding, deselectable like any selected locked row (CHANGELOG v0.82.0)
     const pick = (list) => list.map((o) => byOpt.get(o)).filter(Boolean);
     const live = pick([...(select.selectedOptions || [])]);
     this._selectDefaults = pick([...select.options].filter((o) => o.defaultSelected));

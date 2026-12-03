@@ -2,7 +2,7 @@ import { describe, it } from 'node:test';
 import assert from 'node:assert/strict';
 import { freshCalendarLabels, freshWeekdays, normalizeCalendarLabels } from './calendar-labels.js';
 
-// v0.61.0 (plan F6 / Codex r1 #6): shared defaults hand out FRESH weekday arrays; merges copy them.
+// v0.61.0 (/ Codex r1 #6): shared defaults hand out FRESH weekday arrays; merges copy them.
 describe('calendar-labels', () => {
   it('every call returns new weekday arrays (mutating one never reaches another or the defaults)', () => {
     const a = freshCalendarLabels();

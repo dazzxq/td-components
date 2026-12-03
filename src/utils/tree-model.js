@@ -1,5 +1,5 @@
 /**
- * Pure tree model shared by <td-tree> and <td-tree-select> (v0.29.0, CHANGELOG v0.29.0 M1, M3–M6).
+ * Pure tree model shared by <td-tree> and <td-tree-select> (v0.29.0).
  * No DOM: normalize, visible list + navigation + type-ahead, filtering, selection (single / multiple independent /
  * multiple cascade), lazy children (latest-request-wins per node), value reconciliation. The components are only a
  * render + event layer on top of it (and `node --test` covers every rule here).

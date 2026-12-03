@@ -4,7 +4,7 @@ import { TdModal } from '../feedback/td-modal.js';
 import { TdDatetimeRange } from './td-datetime-range.js';
 import { TdDatetimePicker } from './td-datetime-picker.js';
 
-// v0.61.0 (CHANGELOG v0.61.0, M1) — the calendar dialog of <td-datetime-range> in Chromium,
+// v0.61.0 — the calendar dialog of <td-datetime-range> in Chromium,
 // Firefox AND WebKit: the Từ / Đến selection on one grid (cell roles, aria, preview, max-days dimming), the one dialog draft
 // (B8: every transition), the endpoint switch (B9), out-of-bounds opening (B2), bounds changes while open (B7), destroy,
 // label isolation (F6). Booleans in assertions (DOM nodes in a failing chai assertion hang the runner).
@@ -245,7 +245,7 @@ describe('v0.61.0 range calendar — date mode selection', () => {
   });
 });
 
-describe('v0.61.0 range calendar — the grid selection follows the active endpoint (Codex plan r3 #12)', () => {
+describe('v0.61.0 range calendar — the grid selection follows the active endpoint', () => {
   const selectedMonths = () => $$('.td-cal__cell[data-month][aria-selected="true"]').map((c) => c.getAttribute('data-month'));
   const selectedYears = () => $$('.td-cal__cell[data-year][aria-selected="true"]').map((c) => c.getAttribute('data-year'));
   const gridSelected = (el) => (el._grid.selected ? `${el._grid.selected.year}-${el._grid.selected.month}-${el._grid.selected.day}` : null);

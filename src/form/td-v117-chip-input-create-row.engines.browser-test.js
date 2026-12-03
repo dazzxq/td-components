@@ -1,6 +1,6 @@
 import { expect } from '@esm-bundle/chai';
 
-// v0.117.0 (plan v0.117.0-dcms2-create-row-minsize QĐ1) — td-chip-input allow-create + create-label: free typing still
+// v0.117.0 — td-chip-input allow-create + create-label: free typing still
 // makes a chip, and a pinned external row emits `create` only. Chromium, Firefox AND WebKit.
 const link = document.createElement('link');
 link.rel = 'stylesheet';

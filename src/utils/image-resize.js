@@ -1,5 +1,5 @@
 /**
- * v0.90.0 (CHANGELOG v0.90.0 § 2-4, step 2) — client image resize engine: policy
+ * v0.90.0 — client image resize engine: policy
  * normalisation, the per-file decision flow, target size, the JPEG quality / PNG size search, the canvas engine (with
  * cached orientation probes), the site `processor` hook contract and the module-global FIFO queue (one job at a time).
  *
@@ -11,7 +11,7 @@
  * - `{ kind: 'rewritten' | 'resized' | 'processed', file, optimization }` — a new File (original name, canonical MIME of
  *   the same format, original `lastModified`).
  * Failures reject with `ImageResizeError { code }` (`aborted` on cancel); an invalid policy throws `TypeError`
- * synchronously. `optimization` follows plan § 6: `{ changed, reasons, original: { name, type, size, width, height },
+ * synchronously. `optimization` follows CHANGELOG v0.90.0: `{ changed, reasons, original: { name, type, size, width, height },
  * output: { type, size, width, height }, metadata: { mode, exif, xmp, iptc, gpsPresent, contentCredentials } }`
  * (width / height = display orientation, null when the format's size is not read).
  *
@@ -31,7 +31,7 @@ export { ImageResizeError };
 /** Bytes read to sniff the format: every binary magic fits in 64, an SVG behind a long prolog needs up to 4 KiB. */
 export const SNIFF_BYTES = 4096;
 
-/** Policy defaults (plan § 2). Output caps are off (`null`) — the kit sets no site ceiling. */
+/** Policy defaults (CHANGELOG v0.90.0). Output caps are off (`null`) — the kit sets no site ceiling. */
 export const IMAGE_RESIZE_DEFAULTS = Object.freeze({
   maxBytes: null,
   maxPixels: null,
@@ -70,7 +70,7 @@ const own = (o, k) => Object.prototype.hasOwnProperty.call(o, k);
 const isPosInt = (v) => typeof v === 'number' && Number.isInteger(v) && v > 0;
 
 /**
- * Normalise an `imageResize` policy (plan § 2): copy own known keys over the defaults, validate, freeze. `null` /
+ * Normalise an `imageResize` policy (CHANGELOG v0.65.0): copy own known keys over the defaults, validate, freeze. `null` /
  * `undefined` → `null` (feature off). Unknown own keys are ignored with one `console.warn` per key name. Any invalid
  * value of a known key → `TypeError` (thrown synchronously, so the caller keeps its previous policy). An already
  * normalised policy is returned as is.
@@ -123,7 +123,7 @@ export function normalizeImageResizePolicy(input) {
 // Size math
 
 /**
- * Output size for a display-oriented `width × height` (plan § 4): `s = min(1, maxWidth/w, maxHeight/h,
+ * Output size for a display-oriented `width × height`: `s = min(1, maxWidth/w, maxHeight/h,
  * sqrt(maxPixels/(w·h)))` (unset caps omitted), each side rounded down and ≥ 1. A 1-pixel clamp on a very thin image
  * cannot push the area over `maxPixels`: the long side is reduced until it fits.
  * @param {number} width
@@ -236,7 +236,7 @@ export function optimizeImage(file, policy, { signal = null, onStart = null, eng
 }
 
 // ---------------------------------------------------------------------------------------------------------------------
-// Decision flow (plan § 3)
+// Decision flow
 
 const readBytes = async (blob) => new Uint8Array(await blob.arrayBuffer());
 const sameBytes = (a, b) => {
@@ -363,12 +363,12 @@ function rewrite(ctx) {
 }
 
 // ---------------------------------------------------------------------------------------------------------------------
-// Transform (decode + resize + encode, plan § 4)
+// Transform (decode + resize + encode)
 
 const ENCODER_APP = new Set(['jfif', 'jfxx', 'icc', 'adobe']);
 
 /**
- * Encoder output minus the encoder's own metadata, so only the policy's metadata ships (plan § 5: keep the JFIF / ICC
+ * Encoder output minus the encoder's own metadata, so only the policy's metadata ships (: keep the JFIF / ICC
  * / APP14 the encoder wrote). WebKit's JPEG encoder writes an APP1 Exif + APP13 Photoshop, its PNG encoder an `eXIf`;
  * Firefox's PNG encoder a private `deBG` chunk. JPEG: header segments other than tables / SOF / DRI and APP0
  * JFIF/JFXX, APP2 ICC, APP14 Adobe are dropped, bytes from SOS kept. PNG: only the rendering / structure chunks every
@@ -502,7 +502,7 @@ async function transform(ctx, type) {
 }
 
 // ---------------------------------------------------------------------------------------------------------------------
-// Site processor (plan § 3, r1 #4)
+// Site processor (CHANGELOG v0.95.0 #4)
 
 const ALLOWED_TAGS = { copyright: new Set([0x0112, 0x013b, 0x8298]), none: new Set([0x0112]) };
 const IPTC_LOCATION = new Set(['2:26', '2:27', '2:90', '2:92', '2:95', '2:100', '2:101']);

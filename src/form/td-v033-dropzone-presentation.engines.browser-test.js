@@ -2,7 +2,7 @@ import { expect } from '@esm-bundle/chai';
 import { sendKeys } from '@web/test-runner-commands';
 import { TdDropzone } from './td-dropzone.js';
 
-// v0.33.0 — td-dropzone presentation API (CHANGELOG v0.33.0, decision 21):
+// v0.33.0 — td-dropzone presentation API (CHANGELOG v0.33.0):
 // prompt-title / prompt-text (stacked zone) + hint-style="badges". Additive: without them the markup is v0.32's.
 const link = document.createElement('link');
 link.rel = 'stylesheet';

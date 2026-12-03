@@ -2,7 +2,7 @@ import { expect } from '@esm-bundle/chai';
 import { sendKeys, sendMouse, resetMouse } from '@web/test-runner-commands';
 import { TdSlider } from './td-slider.js';
 
-// v0.137.0 (CHANGELOG v0.137.0) — <td-slider range>: two thumbs (start / end), no
+// v0.137.0 — <td-slider range>: two thumbs (start / end), no
 // crossing (stop), two form entries, reset / restore, names "Từ" / "Đến", aria-valuemin / -max following the other
 // thumb, the format hook, real mouse drags on the native thumbs and on the track (POINTER_FILES group).
 // DOM nodes are compared as booleans: a failing chai assertion carrying DOM nodes hangs the runner.

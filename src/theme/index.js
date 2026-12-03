@@ -1,5 +1,5 @@
 /**
- * `@dazzxq/td-components/theme` (v0.42.0, plan N2) — the palette generator + serializer, pure (no DOM, no custom
+ * `@dazzxq/td-components/theme` (v0.42.0) — the palette generator + serializer, pure (no DOM, no custom
  * element, no side effect): usable in Node (the `td-theme` CLI), the builder page and a site's own build.
  *
  *   import { generatePalette, toCss } from '@dazzxq/td-components/theme';

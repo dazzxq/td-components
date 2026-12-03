@@ -42,7 +42,7 @@ const safeSrc = (u) => (typeof u === 'string' && u && safeMediaUrl(u) ? u : '');
 const fill = (t, params) => String(t ?? '').replace(/\{(\w+)\}/g, (m, k) => (k in params ? String(params[k]) : m));
 
 /**
- * <td-media-field> — ONE media asset as a form value (v0.32.0, plan v0.32.0-media-picker decisions 23-31, M4).
+ * <td-media-field> — ONE media asset as a form value (v0.32.0).
  * Token-native: needs td.css (src/styles/components/media-field.css). Form-associated (TdFormElement).
  *
  * - The value is the opaque `assetId` (`''` = empty); `preview-src` / `preview-alt` / `kind` only DISPLAY the asset
@@ -61,12 +61,12 @@ const fill = (t, params) => String(t ?? '').replace(/\{(\w+)\}/g, (m, k) => (k i
  * - SSR (ADR 0012, contract `media-field@2`): php/td.php td_media_field() prints exactly render()'s tree + the no-JS
  *   hidden inputs / alt `name` — adopted IN PLACE (internals first, then the no-JS parts removed); anything else →
  *   safe render keeping the alt being typed + the focus. Re-connect re-binds in place while the markup still matches.
- * - v0.35 (plan v0.35.0-cropper decisions 27-31, `usage` mode only — else one warning, ignored): `croppable` adds the
+ * - v0.35 (CHANGELOG v0.35.0, `usage` mode only — else one warning, ignored): `croppable` adds the
  *   crop icon button ("Cắt ảnh") (an un-cropped source: `adapter.get(value)` → `urls.preview` + `width/height` when an adapter
  *   resolves, else `preview-src`, no pixels) and makes the picker run its crop step (`crop` is ALWAYS passed to
  *   `open()`: `{ enabled: false }` when not croppable); `crop-ratio` (`W/H` | `W:H` | number | `free`; absent → the
  *   `aspect-ratio`, then free); `focal-point` submits a fourth entry `name[focal]` (JSON v1 `{"v":1,"x","y"}` or `null`)
- *   + edits it in the crop dialog; `focal` = its default. State machine: plan table 28b (state first, then events).
+ *   + edits it in the crop dialog; `focal` = its default. State machine: design table 28b (state first, then events).
  *   Croppable + a frame ratio: the `<img>` shows the cropped area (CSSOM `--_td-mf-crop-x/y/w/h`, unitless) when the
  *   crop's pixel ratio is within 2 % of the frame's; else `object-fit: cover`.
  *

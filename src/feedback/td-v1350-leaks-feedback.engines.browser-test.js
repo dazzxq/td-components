@@ -1,6 +1,6 @@
 import { expect } from '@esm-bundle/chai';
 
-// v0.135.0 (CHANGELOG v0.135.0) — memory-leak gate for src/feedback + src/display.
+// v0.135.0 — memory-leak gate for src/feedback + src/display.
 // Every listener on window / document / <body> / document.fonts / visualViewport is counted (net, by target + type;
 // {signal} aborts and {once} honoured), every Resize / Mutation / IntersectionObserver that observes and was not
 // disconnected is counted, live setInterval handles are counted, and the body's children are snapshotted. Each case:

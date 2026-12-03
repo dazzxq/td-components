@@ -1,4 +1,4 @@
-// v0.52.0 (CHANGELOG v0.52.0 M5) — PHP side:
+// v0.52.0 — PHP side:
 //   - td_toggle tone / status_text / locked / locked_reason: FORCE element mode, the exact parts <td-toggle> renders
 //     (clock / lock icon slots, description spans OUTSIDE the label, aria-readonly + aria-describedby on the input),
 //     escaping, 200-code-point cut, unknown tone → ignored + a fixed warning, host attribute reservation;

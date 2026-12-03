@@ -11,7 +11,7 @@
  *   thumb [aria-current="true"] · [hidden] for binary visibility.
  *   v0.114.0: overlay [data-fit="fill"] (session intent) + [data-fit-active] (an image slide shows → fill layout),
  *   img --td-lb-fit-w / --td-lb-fit-h (CSSOM, whole px), overlay [data-sheet-mode="stack"] (with [data-panel]).
- * v0.24.0 (CHANGELOG v0.24.0): side strips (.td-lightbox__nav — the SAME prev / next buttons
+ * v0.24.0: side strips (.td-lightbox__nav — the SAME prev / next buttons
  * moved out of the toolbar on a fine pointer), error block, optional filmstrip (second row of the column), slide.
  */
 /* v0.16.0: the viewer tokens live on :root (were on .td-lightbox) so an unlayered site `:root { --td-lb-… }` reaches
@@ -594,7 +594,7 @@
 		font-weight: var(--td-fw-semibold);
 	}
 
-	/* v0.36.0 (plan QĐ 59, revised 2026-10-05) "Thêm" overflow: off by default; below 480 px the toolbar drops every
+	/* v0.36.0 (revised 2026-10-05) "Thêm" overflow: off by default; below 480 px the toolbar drops every
 	   [data-overflow] control (fullscreen, unpinned extras — marked by JS) into "Thêm" (JS hides it when nothing
 	   overflows). Navigation is NEVER in "Thêm": below 480 ‹ › + the counter live in the bottom rail (data-nav="rail"). */
 	.td-lightbox__more {

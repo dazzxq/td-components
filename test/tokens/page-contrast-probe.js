@@ -1,4 +1,4 @@
-// In-page probe of the full-page theme gate (test/tokens/page-contrast.spec.mjs, v0.41.0 plan M5). Imported by the
+// In-page probe of the full-page theme gate (test/tokens/page-contrast.spec.mjs, v0.41.0). Imported by the
 // spec with a dynamic import() inside page.evaluate. Reads computed colours only (no screenshots): every text, every
 // control boundary, every opaque neutral fill, inside `roots`.
 import { parseColor, composite, contrast, luminance, over } from '/test/tokens/color-parse.js';

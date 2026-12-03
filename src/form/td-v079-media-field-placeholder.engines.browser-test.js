@@ -1,4 +1,4 @@
-// v0.79.0 (CHANGELOG v0.79.0) — <td-media-field> as the dcms2 placeholder: no "Đổi ảnh" /
+// v0.79.0 — <td-media-field> as the dcms2 placeholder: no "Đổi ảnh" /
 // "Gỡ" buttons, the whole frame chooses / changes the asset, a round red X (and a crop icon when croppable) in the top-end corner of
 // the frame (fine pointer: shown on frame hover / focus-within), the ratio text below the frame, `hide-label` / `hide-hints`, and
 // --td-media-field-frame-radius. Chromium + Firefox + WebKit, REAL mouse (sendMouse: real :hover, real hit testing); the picker is

@@ -1,4 +1,4 @@
-// v0.88.0 (plan v0.88.0-rich-text, lane B) — the server side of <td-rich-text>:
+// v0.88.0 (lane B) — the server side of <td-rich-text>:
 //   (a) PHP 8.0-safe part (no Symfony needed): RichTextPolicy::load() validation, symfonyConfig() argument checks, the
 //       LogicException when symfony/html-sanitizer is absent. CI job `php80` runs it on PHP 8.0.
 //   (b) Symfony fixture suite: test/fixtures/rich-text/{malicious,canonical}.json through RichTextPolicy::sanitize()

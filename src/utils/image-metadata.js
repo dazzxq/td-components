@@ -1,5 +1,5 @@
 /**
- * v0.90.0 (CHANGELOG v0.90.0 § 5, step 1; research image-resize-metadata-codex-r1/r2) —
+ * v0.90.0 (CHANGELOG v0.90.0; research image-resize-metadata-codex-r1/r2) —
  * byte-level metadata of the client image resize: patch EXIF in place, zero GPS, write a minimal EXIF, rebuild APP13
  * IPTC, check Standard XMP eligibility, assemble a re-encoded JPEG / PNG and rewrite an already-compliant JPEG / PNG
  * without touching its pixels.
@@ -193,7 +193,7 @@ function exifFamily(tiff, count, { mode, reencode, width, height }) {
 // ---------------------------------------------------------------------------------------------------------------------
 // XMP eligibility (keep only)
 
-/** Local names / markers whose presence makes a verbatim XMP copy stale or ambiguous (plan § 5, research r2). */
+/** Local names / markers whose presence makes a verbatim XMP copy stale or ambiguous (r2). */
 export const XMP_DENYLIST = Object.freeze([
   'Orientation', 'PixelXDimension', 'PixelYDimension', 'ImageWidth', 'ImageLength', 'XResolution', 'YResolution',
   'ResolutionUnit', 'ColorSpace', 'ICCProfile', 'PhotometricInterpretation', 'BitsPerSample', 'SamplesPerPixel',
@@ -362,7 +362,7 @@ function gpsPresentOf(mode, exif, xmpGps) {
 }
 
 /**
- * Metadata segments for a RE-ENCODED JPEG (plan § 5): `[APP1 EXIF patched, APP1 XMP verbatim, APP13 rebuilt]` (each
+ * Metadata segments for a RE-ENCODED JPEG: `[APP1 EXIF patched, APP1 XMP verbatim, APP13 rebuilt]` (each
  * optional), in that order, to go right after SOI via `assembleJpeg`. `width`/`height` = output size (display
  * orientation; the encoder output is already upright, so Orientation becomes 1).
  *
@@ -580,7 +580,7 @@ function pngPlan(b, inspection, { mode, reencode, width, height }) {
     const c = exifChunks[0];
     const prefix = hasAscii(b, c.dataStart, EXIF_SIG) ? 6 : 0; // tolerated on input, never written (PNG 1.5 eXIf)
     const tiff = b.slice(c.dataStart + prefix, c.dataStart + c.length);
-    // PNG copyright mode drops eXIf (plan § 5 PNG) like `none`; a lossless rewrite still keeps Orientation ≠ 1.
+    // PNG copyright mode drops eXIf (PNG) like `none`; a lossless rewrite still keeps Orientation ≠ 1.
     exif = exifFamily(tiff, exifChunks.length, { mode: mode === 'copyright' ? 'none' : mode, reencode, width, height });
   }
   const xmpChunks = chunks.filter((c) => c.type === 'iTXt' && textKeyword(b, c) === XMP_KEYWORD);
@@ -617,7 +617,7 @@ function pngPlan(b, inspection, { mode, reencode, width, height }) {
 }
 
 /**
- * Metadata chunks for a RE-ENCODED PNG (plan § 5 PNG): eXIf patched (keep / keep-no-gps), XMP `iTXt` (keep, eligible),
+ * Metadata chunks for a RE-ENCODED PNG (PNG): eXIf patched (keep / keep-no-gps), XMP `iTXt` (keep, eligible),
  * text chunks per mode, tIME (keep / keep-no-gps); unknown ancillary chunks are dropped. Original order kept.
  * @returns {{ chunks: Array<{ type: string, data: Uint8Array }>, metadata: MetadataOutcome }}
  */

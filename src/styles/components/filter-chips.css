@@ -1,5 +1,5 @@
 /*
- * td-filter-chips (src/display/td-filter-chips.js) — v0.39.0, plan v0.39.0-filters-range QĐ 11–16.
+ * td-filter-chips (src/display/td-filter-chips.js) — v0.39.0.
  * Content layer (minimal surfaces, ADR 0011): solid capsules (fill + one hairline), no shadow, no blur.
  * State: [hidden] on the host (no items) · [data-removable] on a chip · [data-scroll-start] / [data-scroll-end] on the
  * list (edge fade while one scrolling row clips, set by JS on scroll / resize) · :focus-visible.

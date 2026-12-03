@@ -1,5 +1,5 @@
 /**
- * v0.121.0 (plan v0.121.0-portal-root QĐ1): where a body-portalling popup puts its floating root.
+ * v0.121.0: where a body-portalling popup puts its floating root.
  *
  * `resolvePortalRoot(host)`, in order:
  * 1. `host.portalRoot` when it is a CONNECTED Element or ShadowRoot (the property wins). Any other non-null value

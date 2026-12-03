@@ -3,7 +3,7 @@ import { sendKeys, sendMouse, resetMouse } from '@web/test-runner-commands';
 import './td-input-field.js';
 import { trackFormDirty } from '../utils/form-dirty.js';
 
-// v0.58.0 (CHANGELOG v0.58.0 QĐ 2–12 + M0 F1, M1) — `label-mode="floating"` on
+// v0.58.0 (CHANGELOG v0.58.0 + M0 F1, M1) — `label-mode="floating"` on
 // <td-input-field>, Chromium / Firefox / WebKit. The floated / resting state is pure CSS (`:placeholder-shown`, `:focus`,
 // `:autofill`, `.td-field--always-float`): the tests read the label's computed transform with the transition switched off
 // (`--td-dur-fast: 0s` on the mount). DOM nodes are compared as booleans (`a === b`): a failing chai assertion carrying
@@ -84,7 +84,7 @@ describe('v0.58.0 floating — top mode unchanged (byte-identical render())', ()
   });
 });
 
-describe('v0.58.0 floating — DOM matrix (Codex plan r1 #2)', () => {
+describe('v0.58.0 floating — DOM matrix', () => {
   for (const type of ALL_TYPES) {
     for (const size of SIZES) {
       it(`(a) ${type} / ${size} without affix: control (or box) BEFORE the real <label for>, root classes`, () => {
@@ -307,7 +307,7 @@ describe('v0.58.0 floating — runtime switch, property, a11y wiring', () => {
   });
 });
 
-describe('v0.58.0 floating — geometry + hit box (QĐ 6, 6b, 6c — Codex plan r1 #3, r2 #5)', () => {
+describe('v0.58.0 floating — geometry + hit box', () => {
   const rect = (n) => n.getBoundingClientRect();
   /** top of the value line: control (or box) top + border-top + padding-top */
   function valueLine(el) {
@@ -448,7 +448,7 @@ describe('v0.58.0 floating — geometry + hit box (QĐ 6, 6b, 6c — Codex plan 
   });
 });
 
-describe('v0.58.0 floating — colours (QĐ 9)', () => {
+describe('v0.58.0 floating — colours', () => {
   it('resting / raised: --td-field-float-label; focused: --td-field-float-label-focus (accent); disabled: fg-disabled', () => {
     const el = one();
     const probe = document.createElement('span');

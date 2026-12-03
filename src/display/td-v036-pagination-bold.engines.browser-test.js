@@ -1,7 +1,7 @@
 import { expect } from '@esm-bundle/chai';
 import './td-pagination.js';
 
-// v0.36.0 (plan QĐ 17, M4) — measured before the fix: the semibold current page widened its button by up to 2.3 px
+// v0.36.0  — measured before the fix: the semibold current page widened its button by up to 2.3 px
 // (2+ digit numbers outgrow the min-width) in Chromium / Firefox / WebKit, so the same mechanism as td-tabs applies:
 // `.td-pagination__page::after { content: attr(data-page) }` (0 px tall, hidden, semibold) — CSS only, the button already
 // carries data-page. Every page button is as wide whether current or not. Real signals only (fonts.ready, rAF).

@@ -1,5 +1,5 @@
 /**
- * td-color-picker pure model (v0.48.0, plan v0.48.0-color-picker QĐ 1–7, 12–14). No DOM — node tests.
+ * td-color-picker pure model (v0.48.0). No DOM — node tests.
  * Internal module (no package subpath): the element (src/form/td-color-picker.js) is the public API.
  *
  * - `parseColorInput(raw)`: what the user typed / pasted / a preset / the EyeDropper returned → `#rrggbb` (lowercase,

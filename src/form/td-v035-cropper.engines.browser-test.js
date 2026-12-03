@@ -2,7 +2,7 @@ import { expect } from '@esm-bundle/chai';
 import { sendMouse, resetMouse, sendKeys } from '@web/test-runner-commands';
 import { TdCropper } from './td-cropper.js';
 
-// v0.35.0 (CHANGELOG v0.35.0 M2, decisions 13-14, 17-18) — <td-cropper> POINTER input in
+// v0.35.0 — <td-cropper> POINTER input in
 // Chromium, Firefox AND WebKit: real mouse drags (sendMouse + pointer capture), synthetic touch pinch, wheel. Runs in
 // its own browser instances (POINTER_FILES of web-test-runner.config.js). Every wait is on a real signal: image-ready,
 // the events, animation frames — never a fixed sleep. DOM nodes are compared as booleans (chai hangs on DOM diffs).

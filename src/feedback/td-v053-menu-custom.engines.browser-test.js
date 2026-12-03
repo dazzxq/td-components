@@ -8,7 +8,7 @@ import '../form/td-dropdown.js';
 import '../display/td-tabs.js';
 import '../../test/fixtures/shadow-controls.js';
 
-// v0.53.0 M3 (CHANGELOG v0.53.0 QĐ 3, 4, 5, 5b, 9, 11; Codex plan-review r1 #1, #2):
+// v0.53.0 M3 (CHANGELOG v0.53.0, #2):
 // keyboard, focus and pointer behaviour of a TdMenu panel hosting custom rows — Chromium, Firefox, WebKit, real keys and
 // a real mouse.
 
@@ -69,7 +69,7 @@ const radio = (v) => panel().querySelector(`.td-choice__input[value="${v}"]`);
 const option = (v) => panel().querySelector(`.td-choice__option[data-td-value="${v}"]`);
 const checkedValue = () => panel().querySelector('.td-choice__input:checked')?.value;
 
-/** The account panel of the plan: [Hồ sơ, Cài đặt] · segmented "Giao diện" · static header · [Đăng xuất]. */
+/** The account panel of the design: [Hồ sơ, Cài đặt] · segmented "Giao diện" · static header · [Đăng xuất]. */
 function openAccount(opts = {}, log = [], extra = {}) {
   const t = mountTrigger();
   t.focus();

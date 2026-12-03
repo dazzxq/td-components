@@ -1,5 +1,5 @@
 /*
- * td-media-field (src/form/td-media-field.js) — v0.32.0, plan v0.32.0-media-picker M6 (field). Content layer: solid
+ * td-media-field (src/form/td-media-field.js) — v0.32.0 (field). Content layer: solid
  * surfaces, never glass (minimal surfaces).
  * Frame: `display: grid`, the SVG sizer (viewBox = the aspect ratio, same markup in PHP and JS — no CSSOM) and the open
  * button share one cell, so the box keeps its ratio before AND after the upgrade. No sizer (no / invalid
@@ -10,21 +10,21 @@
  * Before define (php/td.php td_media_field): the open button and the tool buttons are `visibility: hidden` (no dead control;
  * the box, sizer and preview stay → no layout shift).
  * Tokens: --td-media-field-w (host inline size), --td-media-field-empty-h, --td-media-field-max-h.
- * v0.71.0 (plan v0.71.0-field-frame-table-empty, K10): --td-media-field-frame-w = the inline size of the image FRAME alone (a length or
+ * v0.71.0 (K10): --td-media-field-frame-w = the inline size of the image FRAME alone (a length or
  * a % of the host, default 100%, capped at the host). The label, the alt field, the helper text and the error
  * keep the width of the HOST — a small square logo field no longer squeezes them into its own width.
- * v0.35 (plan v0.35.0-cropper decisions 28, 30): the crop button (.td-media-field__crop-btn, since v0.79.0 an icon tool next
+ * v0.35 (CHANGELOG v0.35.0): the crop button (.td-media-field__crop-btn, since v0.79.0 an icon tool next
  * to the X), the crop source error (.td-media-field__status, role="status", text only) and the crop preview of
  * `td-media-field[croppable]` with a ratio: the `<img>` is sized / offset so the frame shows exactly the cropped area
  * from the private unitless CSSOM properties --_td-mf-crop-x / -y / -w / -h (set by JS only when the crop's pixel ratio
  * is within 2 % of the frame's; absent → 0 / 0 / 1 / 1 = the plain cover box). Physical left / top: the crop is in
  * image coordinates (RTL too).
- * v0.77.0 (plan v0.77.0-media-field-square): the preview is a 1:1 SQUARE by default (any `aspect-ratio`, any image), the image
+ * v0.77.0: the preview is a 1:1 SQUARE by default (any `aspect-ratio`, any image), the image
  * `object-fit: contain`; side = min(--td-media-field-frame-w, 100% of the host, --td-media-field-max-h) (min() inside
  * inline-size, no max-*). The sizer is hidden; `aspect-ratio` still drives the crop ratio and the empty-state label.
  * `td-media-field[preview-shape="ratio" i]` keeps every rule above (the pre-0.77 frame). A croppable field with a crop shows
  * the cropped area contained in the square: `span.td-media-field__view` (--_td-mf-view-w / -h, unitless, set by JS).
- * v0.79.0 (plan v0.79.0-media-field-placeholder, the dcms2 placeholder): no Đổi ảnh / Gỡ text buttons — the whole frame
+ * v0.79.0 (the dcms2 placeholder): no Đổi ảnh / Gỡ text buttons — the whole frame
  * (.td-media-field__open) chooses / changes the asset; .td-media-field__tools (absolute, top-end corner of the frame, over the
  * image) holds the round tool buttons: the red X (remove) and, when croppable, the crop icon. Fine pointers: shown on frame
  * :hover / :focus-within; coarse / no-hover: always shown (touch standard, ADR 0019). The ratio text sits below the frame;
@@ -50,7 +50,7 @@
 		inline-size: var(--td-media-field-w, 100%);
 		min-inline-size: 0; /* shrink in grid / flex tracks (ADR 0014 §5, v0.34.0) */
 		max-inline-size: 100%;
-		/* v0.34.0 (plan QĐ 12): needs a width from the parent — --td-media-field-w a length / %, never fit-content */
+		/* v0.34.0: needs a width from the parent — --td-media-field-w a length / %, never fit-content */
 		container: td-media-field / inline-size;
 		font-family: var(--td-font-sans);
 		font-size: var(--td-text-sm);

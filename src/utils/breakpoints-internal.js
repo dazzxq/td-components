@@ -1,6 +1,6 @@
 /**
  * INTERNAL breakpoint helpers (not a package export) — ADR 0014 (v0.34.0). The public surface is
- * `src/utils/breakpoints.js` (`./breakpoints`), which re-exports exactly the plan's names; kit code may import the extra
+ * `src/utils/breakpoints.js` (`./breakpoints`), which re-exports exactly the design's names; kit code may import the extra
  * helpers (MQ_COARSE, MQ_SHORT, mqAtLeast, matches) from here.
  *
  * Kit breakpoints — ONE set of numbers for viewport `@media` and component `@container` queries.

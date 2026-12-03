@@ -1,5 +1,5 @@
 /*
- * td-datetime-picker (src/form/td-datetime-picker.js) — plan v0.10.0-batch4 item 1 (D1–D10), inventory §7.1.
+ * td-datetime-picker (src/form/td-datetime-picker.js) — CHANGELOG v0.10.0 item 1 (D1–D10), inventory §7.1.
  * Blocks: .td-dtp (host: field-look trigger, content layer, never glass — reuses the --td-field-* tokens like the
  * dropdown trigger), .td-dtp-wheel (hour/minute listbox wheels shared with the calendar dialogs, CSS scroll-snap; the fade is a
  * mask so it works on any backdrop and in dark; the selected row is a solid band + weight/size, never scale()).
@@ -34,7 +34,7 @@
 		}
 	}
 
-	/* v0.36.0 (plan QĐ 61) sheet (< 720): 3 visible wheel rows — the sheet stays ≤ 70 % of a phone's height */
+	/* v0.36.0  sheet (< 720): 3 visible wheel rows — the sheet stays ≤ 70 % of a phone's height */
 	@media (max-width: 719.98px) {
 		:root {
 			--td-dtp-visible: 3;
@@ -50,7 +50,7 @@
 	}
 
 	/*
-	 * v0.56.0 pre-upgrade parity (ADR 0025 kind (a), plan v0.56.0-repeater-icons-date D7): php td_datetime_picker() /
+	 * v0.56.0 pre-upgrade parity (ADR 0025 kind (a), CHANGELOG v0.56.0 D7): php td_datetime_picker() /
 	 * td_date() print a native date / datetime-local input (the no-JS field) next to the trigger. Until the element is
 	 * defined (and forever without JS) the native input IS the field — the same box as the closed trigger (height,
 	 * border, radius, padding, font), the browser's own date text and calendar icon inside (accepted, like the range) —
@@ -191,7 +191,7 @@
 	}
 
 	/*
-	 * v0.59.0 `clearable` (plan v0.59.0-dsuite-small QĐ E1): the clear button is a SIBLING of the trigger (no button in a
+	 * v0.59.0 `clearable` (CHANGELOG v0.59.0): the clear button is a SIBLING of the trigger (no button in a
 	 * button). One grid cell holds the trigger (or the pre-upgrade native input) and the button on top of its inline end;
 	 * the field always reserves the button's width (the value never jumps when it shows / hides). Before the upgrade the
 	 * button keeps its place but is invisible (no dead control without JS — like the number stepper).
@@ -277,7 +277,7 @@
 	}
 
 	/*
-	 * v0.63.0 `editable` (plan v0.63.0-typed-dates B): [label] / [input | calendar button | clear button] on one grid. The FIELD
+	 * v0.63.0 `editable` (CHANGELOG v0.63.0 B): [label] / [input | calendar button | clear button] on one grid. The FIELD
 	 * look of the 0.62 trigger (fill, border, radius, height) is drawn by the box's ::before across the control row, with its
 	 * states read from the parts: :focus-within (ring — no ring of the input's own), open, error, disabled. The input and the
 	 * buttons are transparent on top of it. Tokens only (no new ones).

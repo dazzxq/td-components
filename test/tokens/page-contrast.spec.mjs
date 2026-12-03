@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Full-page theme gate (v0.41.0, plan M5). demo.html (served through page.route, no Vite) with each palette —
+ * Full-page theme gate (v0.41.0). demo.html (served through page.route, no Vite) with each palette —
  * light (kit default), dark (data-td-theme="dark"), beige (test/tokens/palettes/beige.css: 135 recipe, white surfaces),
  * navy (navy.css: v0.42.0 the GENERATOR's file for bg #16233a + accent #3b82f6 — R1 had it by hand), beige-gen (generator,
  * 135 seeds + white surfaces) — at 1280 and 390, in Chromium / Firefox / WebKit,

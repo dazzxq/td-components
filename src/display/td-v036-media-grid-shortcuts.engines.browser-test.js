@@ -2,7 +2,7 @@ import { expect } from '@esm-bundle/chai';
 import { sendKeys, sendMouse, resetMouse } from '@web/test-runner-commands';
 import './td-media-grid.js';
 
-// v0.36.0 M2 (plan QĐ 6–7) — selection shortcuts (QĐ 7a: no text selection on Shift+click — measured: no engine
+// v0.36.0 M2  — selection shortcuts (QĐ 7a: no text selection on Shift+click — measured: no engine
 // selects text with button / link openers, so no guard code was added; these tests keep it that way) with REAL input (sendKeys down/up + sendMouse), Chromium + Firefox +
 // WebKit. Platform modifier: Meta on macOS (Ctrl+click is the context menu there), Control elsewhere.
 const link = document.createElement('link');
