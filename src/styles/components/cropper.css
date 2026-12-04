@@ -89,6 +89,27 @@
 		margin-inline-start: auto;
 	}
 
+	/* v0.138.0: the focal tool while ON (aria-pressed="true") wears the info variant (same tokens as .td-btn--info), so the
+	   mode reads at a glance even when the point itself is hard to spot on the image */
+	.td-btn.td-cropper__focal-toggle[aria-pressed="true"] {
+		--_td-btn-tint: var(--td-btn-info-tint);
+		--td-btn-bg-v: var(--td-btn-info-tint, var(--td-btn-info-bg));
+		--td-btn-fg-v: var(--td-btn-info-fg);
+		--td-btn-border-v: var(--_td-btn-tint, var(--td-btn-info-border));
+		--_td-btn-variant-hover: var(--td-btn-info-hover);
+		--_td-btn-variant-pressed: var(--td-btn-info-pressed);
+		/* hover / press follow the info variant too (else the secondary -hover / -pressed tokens win) — as button.css */
+		--td-btn-hover-v: var(--_td-btn-tint-hover, var(--_td-btn-variant-hover));
+		--td-btn-pressed-v: var(--_td-btn-tint-pressed, var(--_td-btn-variant-pressed));
+	}
+
+	@supports (color: color-mix(in srgb, red 50%, blue)) {
+		.td-btn.td-cropper__focal-toggle[aria-pressed="true"] {
+			--_td-btn-tint-hover: color-mix(in srgb, var(--_td-btn-tint) 92%, #000); /* invalid when no -tint */
+			--_td-btn-tint-pressed: color-mix(in srgb, var(--_td-btn-tint) 84%, #000);
+		}
+	}
+
 	.td-cropper__ratio {
 		display: inline-flex;
 		flex: 0 0 auto;

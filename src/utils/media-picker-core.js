@@ -1528,6 +1528,19 @@ export class SelectionModel {
   }
 
   /**
+   * v0.138.0: programmatic replace (the picker's provisional `autoSelectFirst` pick after a filter change) — the selection
+   * becomes `assets` (duplicates / empty entries skipped, up to `max`); no revision change. @param {MediaAsset[]} assets
+   */
+  replaceProgrammatic(assets) {
+    this._map.clear();
+    for (const a of assets) {
+      if (!a || this._map.has(a.id)) continue;
+      if (this._map.size >= this.max) break;
+      this._map.set(a.id, a);
+    }
+  }
+
+  /**
    * v0.119.0 (QĐ4): the selected `sourceId` becomes `asset` at the same position (`swapAssets`: a duplicate of
    * `asset.id` is dropped). Programmatic (no revision change). @param {string} sourceId @param {MediaAsset} asset
    */

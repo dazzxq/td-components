@@ -7,6 +7,16 @@ All notable changes to **td-components** are documented here.
 ### Docs
 - Docs: tổ chức lại docs (AGENTS.md, docs-standard.md, lớp QA, roadmap Now/Next/Later, dọn plans).
 
+## 0.138.0
+
+### Fixed
+- `td-media-picker` chọn MỘT ảnh: không còn chèn một ảnh đã bị ẩn khỏi lưới. Trước đây ảnh do `autoSelectFirst` chọn sẵn vẫn là lựa chọn sau khi tìm / lọc đẩy nó ra khỏi kết quả, "Chèn" vẫn bật và trả ảnh người dùng không thấy. (dsuite 04/12)
+
+### Changed
+- Hành vi cho consumer, chỉ picker một ảnh (`multiple` không đổi): lựa chọn do `autoSelectFirst` là **tạm** tới khi người dùng tự đổi lựa chọn. Trong lúc đó mỗi lần đổi bộ lọc (tìm, facet, sheet "Bộ lọc", "Xoá bộ lọc", vào / ra album, kể cả "Thử lại" sau lượt lỗi của chúng) picker chọn lại asset chọn được đầu tiên của kết quả mới; không có thì bỏ chọn ("Chèn" tắt). Lập trình: không `selection-change`; live region đọc "{n} kết quả. Đã chọn sẵn: {tên}". Sang trang / tải thêm / nạp lại sau tải lên hoặc xoá: không đổi.
+- Chế độ một ảnh: khi asset đang chọn không có thẻ trong lưới đang hiện (người dùng tự chọn rồi tìm / sang trang, hoặc `initialIds` không nằm trong kết quả), footer hiện chip "Đang chọn: {tên} ×" (`labels.selectedSingle`, `labels.clearSelectedSingle`; tên cắt 40 ký tự). Bấm = bỏ chọn (có `selection-change`), "Chèn" tắt, focus về ô tìm. Site đã đè `TdMediaPicker.labels` có thể dịch / đổi hai nhãn mới.
+- `td-cropper`: nút "Điểm trọng tâm" đang bật (`aria-pressed="true"`) mang màu variant info (token `--td-btn-info-*`). Chỉ CSS, không đổi API.
+
 ## 0.137.2
 
 ### Fixed

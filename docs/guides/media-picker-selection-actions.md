@@ -52,13 +52,23 @@ về mặc định theo chế độ; một lớp dưới đã `false` thì `null
 
 | Quy tắc | Chi tiết |
 |---|---|
-| Khi nào | Chỉ **lần tải danh sách đầu tiên** của phiên ("khi mở"). Lần đầu bị lỗi thì "Thử lại" vẫn là lần mở đó (thử lại thành công thì chọn sẵn). Không áp dụng cho tìm kiếm, đổi bộ lọc, phân trang, vào / ra bộ sưu tập, "Thử lại" của một lần tải **khác** lần đầu, hay tải lại sau khi upload |
+| Khi nào | Chỉ **lần tải danh sách đầu tiên** của phiên ("khi mở"). Lần đầu bị lỗi thì "Thử lại" vẫn là lần mở đó (thử lại thành công thì chọn sẵn). Không chọn sẵn lại ở phân trang / tải thêm, "Thử lại" của một lần tải **khác** lần đầu, hay tải lại sau khi upload. Tìm kiếm, đổi bộ lọc và vào / ra bộ sưu tập chỉ **chọn lại** khi lựa chọn còn "tạm" (dòng dưới, chỉ chế độ một ảnh) |
+| Tạm (0.138.0, chỉ chế độ một ảnh) | Lựa chọn do `autoSelectFirst` là **tạm** cho tới khi người dùng tự đổi lựa chọn (chọn, bỏ chọn, bấm chip). Trong lúc còn tạm, mỗi lần đổi **bộ lọc** — tìm, facet, sheet "Bộ lọc", "Xoá bộ lọc", vào / ra album, cả "Thử lại" sau một lượt lỗi của chúng — picker chọn lại asset chọn được đầu tiên của kết quả mới; không có asset nào chọn được thì bỏ chọn ("Chèn" tắt) và lượt lọc sau vẫn chọn lại được. Lập trình, như lần chọn đầu: không `selection-change`, live region đọc "{n} kết quả. Đã chọn sẵn: {tên}". Sang trang, tải thêm, nạp lại sau tải lên / xoá: không đổi. Picker `multiple`: không đổi (lựa chọn giữ qua mọi lượt tìm) |
 | Gõ tìm sớm | Gõ tìm trước khi trang đầu về → danh sách đầu bị thay thế, không tự chọn gì |
 | Chọn gì | Asset **đầu tiên chọn được** (`status: 'ready'`, đúng `selection.kinds`): ảnh đang xử lý hoặc lỗi bị bỏ qua, lấy ảnh kế tiếp; không có ảnh nào chọn được thì không chọn gì. Cả chế độ đơn lẫn nhiều đều chỉ chọn **một** asset |
 | Bỏ qua khi | `selection.initialIds` có phần tử, kể cả khi tải ảnh đó thất bại. Ô [`td-media-field`](../components/media-field.md) đã có ảnh truyền sẵn id của nó, nên chỉ ô còn trống được tự chọn |
 | Sự kiện | **Không** phát `selection-change` (sự kiện đó chỉ cho thay đổi của người dùng, như khi áp `initialIds`). Kết quả `confirm` mang selection như thường; đóng picker vẫn trả `selection: []` |
 | Trợ năng | Không chuyển focus. Live region đọc **một** thông báo: "{n} kết quả. Đã chọn sẵn: {tên}" (`labels.autoSelected`, tên = `asset.name` hoặc id) |
 | Kết hợp | Mở bằng [`initialCollection`](media-picker-collections.md#bộ-sưu-tập-0660) thì "danh sách đầu" là của bộ sưu tập đó |
+
+<a id="media-picker-single-chip"></a>
+### Chip "Đang chọn" ở chế độ một ảnh (0.138.0)
+
+Trước 0.138.0, chọn một ảnh rồi tìm / sang trang làm ảnh đó rời lưới nhưng "Chèn" vẫn bật và chèn đúng ảnh không còn thấy (lỗi dsuite 04/12).
+Giờ khi asset đang chọn **không có thẻ trong lưới đang hiện** (kể cả `initialIds` không có trong kết quả), footer hiện chip
+**"Đang chọn: {tên} ×"** (`labels.selectedSingle`, tên truy cập "Bỏ chọn {tên}" = `labels.clearSelectedSingle`; tên = `asset.name` hoặc id, cắt 40 ký tự + "…").
+Bấm chip = người dùng bỏ chọn (có `selection-change`), "Chèn" tắt, focus về ô tìm. Lựa chọn nằm trong lưới thì chip ẩn (khung xanh lá đã đủ).
+Dùng lại class `.td-media-picker__clear` của chip chế độ nhiều ([Footer](../concepts/media-picker-layout.md#media-picker-footer)).
 
 <a id="media-picker-delete"></a>
 ## Xoá

@@ -180,7 +180,7 @@ const outcome = await TdMediaPicker.open({
 - **Một picker một lúc**: gọi `open()` khi đã có picker mở → resolve ngay `{ status: 'cancelled', reason:
   'programmatic' }` + cảnh báo một lần (không chồng picker).
 - `TdMediaPicker.open()` tạo host tạm trên `<body>` và gỡ sau khi đóng.
-- **Chọn sẵn asset đầu**: picker chọn một ảnh mặc định chọn sẵn asset đầu tiên chọn được của lần tải đầu, picker `multiple` thì không; điều kiện và ngoại lệ đầy đủ ở [`autoSelectFirst`](../guides/media-picker-selection-actions.md#tự-chọn-ảnh-đầu-khi-mở--autoselectfirst-0670).
+- **Chọn sẵn asset đầu**: picker chọn một ảnh mặc định chọn sẵn asset đầu tiên chọn được của lần tải đầu, picker `multiple` thì không; điều kiện và ngoại lệ đầy đủ ở [`autoSelectFirst`](../guides/media-picker-selection-actions.md#tự-chọn-ảnh-đầu-khi-mở--autoselectfirst-0670). Từ 0.138.0, ở chế độ một ảnh lựa chọn tự chọn là tạm (đổi bộ lọc thì chọn lại), và asset đang chọn không có trong lưới hiện thành chip "Đang chọn: {tên} ×" ở footer — [chi tiết](../guides/media-picker-selection-actions.md#media-picker-single-chip).
 
 ### Kết quả — `PickerOutcome`
 

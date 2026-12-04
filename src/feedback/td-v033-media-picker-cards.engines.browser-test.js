@@ -263,7 +263,8 @@ describe('v0.33 td-media-picker — multiple selection (decision 15)', () => {
     expect(q('.td-media-picker__tray-list') === null && q('.td-media-picker__tray-item') === null, 'no 40px tray').to.equal(true);
     await closeAll();
     await openReady();
-    expect(q('.td-media-picker__clear') === null, 'single: no chip').to.equal(true);
+    // v0.138.0: the single footer owns the chip too ("Đang chọn: {tên} ×"), but it stays hidden while the selection is in the grid / empty
+    expect(q('.td-media-picker__clear') === null || q('.td-media-picker__clear').hidden, 'single: no visible chip').to.equal(true);
   });
 });
 

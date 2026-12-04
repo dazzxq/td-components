@@ -6,7 +6,7 @@ Việc đã xong không ghi lại ở roadmap; tra bằng `git log` hoặc CHANG
 
 ## Now
 
-- Hàng đợi yêu cầu consumer: trống (v0.137.2 phát hành 02/12; chờ yêu cầu mới từ dsuite / 135 / dcms2 / dwp / aetv-garagesale)
+- Hàng đợi yêu cầu consumer: trống (v0.138.0 phát hành 04/12; chờ yêu cầu mới từ dsuite / 135 / dcms2 / dwp / aetv-garagesale)
 
 ## Next
 

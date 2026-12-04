@@ -316,6 +316,9 @@ export class TdMediaPicker extends HTMLElement {
     selectedChip: '{n} đã chọn',
     selectedChipMax: '{n}/{max} đã chọn',
     clearSelectionChip: 'Bỏ chọn tất cả ({label})',
+    /** v0.138.0: single mode — the selected asset is not in the grid shown (a search / filter / page left it out) */
+    selectedSingle: 'Đang chọn: {name}',
+    clearSelectedSingle: 'Bỏ chọn {name}',
     selectFirst: 'Hãy chọn ít nhất một mục.',
     notReady: 'Mục này chưa sẵn sàng để chọn.',
     /** v0.117.0 (QĐ3): `selection.minSize` — the card's reason (both axes / one axis) and an image without its size */
@@ -738,6 +741,11 @@ export class TdMediaPicker extends HTMLElement {
       announceQueued: false,
       /** v0.67.0: the FAILED first load carried `autoSelectFirst` → its "Thử lại" is still the opening load (see `_loadPage`) */
       autoRetry: false,
+      /** v0.138.0: the failed load was a filter change (`reAuto`) → its "Thử lại" re-picks the provisional auto-selection too */
+      reAutoRetry: false,
+      /** @type {number|null} v0.138.0: the model revision right after `autoSelectFirst` selected (single mode: the pick stays
+       *  provisional — re-picked on every filter change — while the revision has not moved, see `_autoLive`) */
+      autoRev: null,
       pendingAnnounce: '',
       // v0.66.0 (K8): a collection-enabled session (adapter.collections, or initialCollection) — the only kind that sends
       // `collectionId` and builds the strip / breadcrumb; `collection` = the one we are in; `collCards` = the strip shown
@@ -923,7 +931,7 @@ export class TdMediaPicker extends HTMLElement {
     retry.addEventListener('click', () => {
       if (!usable(retry)) return;
       s.thumbUser = true; // v0.111.0 (QĐ3): the next page render retries the failed thumbnails
-      this._loadPage(s.lastHow, { autoFirst: s.autoRetry === true, ...(s.opening ? { source: 'open' } : {}) });
+      this._loadPage(s.lastHow, { autoFirst: s.autoRetry === true, reAuto: s.reAutoRetry === true, ...(s.opening ? { source: 'open' } : {}) });
     });
     e.error.appendChild(retry);
     e.retry = retry;
@@ -942,7 +950,9 @@ export class TdMediaPicker extends HTMLElement {
     loadingNote.className = 'td-media-picker__initial-loading';
     loadingNote.textContent = t('loadingInitial');
     loadingNote.hidden = true;
-    if (s.mode === 'multiple') e.selbar.append(clear);
+    // v0.138.0: single mode too — "Đang chọn: {tên} ×", shown only while the selected asset is not in the grid (_renderSelection)
+    clear.hidden = true;
+    e.selbar.append(clear);
     e.selbar.appendChild(loadingNote);
     Object.assign(e, { clear, loadingNote });
     const cancel = makeButton(t('cancel'), { cls: 'td-media-picker__cancel' });
@@ -1216,7 +1226,7 @@ export class TdMediaPicker extends HTMLElement {
     this._hideCollections();
     this._renderCrumbs();
     this._loadFacets();
-    this._loadPage('reload', { reset: true, announce: (n) => this._t('collectionEntered', { label: card.label, n }) });
+    this._loadPage('reload', { reset: true, reAuto: true, announce: (n) => this._t('collectionEntered', { label: card.label, n }) });
     this._focus(s.els.heading);
     this._emit('collection-change', { collection: { ...s.collection }, reason: 'enter' });
   }
@@ -1238,7 +1248,7 @@ export class TdMediaPicker extends HTMLElement {
     s.collection = null;
     this._renderCrumbs();
     this._loadFacets();
-    this._loadPage('reload', { reset: true, announce: (n) => this._t('collectionLeft', { n }) });
+    this._loadPage('reload', { reset: true, reAuto: true, announce: (n) => this._t('collectionLeft', { n }) });
     if (snap.cards && snap.cards.key === this._collKey() && this._collEligible()) {
       s.req.collections.abort();
       this._renderCollections(snap.cards);
@@ -1455,7 +1465,7 @@ export class TdMediaPicker extends HTMLElement {
     if (s.els.search) s.query = String(s.els.search.getValue?.() ?? '').trim();
     if (reconciled) s.cache.invalidateLists();
     this._loadFacets({ fresh: reconciled });
-    this._loadPage('reload', { reset: true });
+    this._loadPage('reload', { reset: true, reAuto: true });
     if (s.collEnabled) this._loadCollections(); // v0.66.0 (K8, decision 7): the strip follows the filters
   }
 
@@ -1580,7 +1590,7 @@ export class TdMediaPicker extends HTMLElement {
     if (q === s.query) return;
     s.query = q;
     this._loadFacets();
-    this._loadPage('reload', { reset: true });
+    this._loadPage('reload', { reset: true, reAuto: true });
     if (s.collEnabled) this._loadCollections(); // v0.66.0 (K8, decision 4)
   }
 
@@ -1597,6 +1607,7 @@ export class TdMediaPicker extends HTMLElement {
     const s = this._s;
     if (!this._live(s)) return;
     s.autoRetry = false; // v0.67.0: any other load ends the "retry of the opening load" window (Retry passes `autoFirst` itself)
+    s.reAutoRetry = false; // v0.138.0: same for the filter change (Retry passes `reAuto` itself)
     if (s.lm) {
       // v0.110.0 `loadMore`: every list load here is page 1 (appends go through _loadMore); one after appends is a reset.
       // A reset always wins: it supersedes the append in flight (same list slot + PageState token), clears the append state.
@@ -1640,6 +1651,7 @@ export class TdMediaPicker extends HTMLElement {
         s.pages.rollback(r.token);
         this._renderPager();
         s.autoRetry = o.autoFirst === true; // v0.67.0: the opening load failed → "Thử lại" is still the opening load
+        s.reAutoRetry = o.reAuto === true; // v0.138.0
         this._listError(res.error);
         return;
       }
@@ -1651,6 +1663,7 @@ export class TdMediaPicker extends HTMLElement {
         s.pages.rollback(r.token);
         this._renderPager();
         s.autoRetry = o.autoFirst === true;
+        s.reAutoRetry = o.reAuto === true;
         this._listError(err);
         return;
       }
@@ -1664,7 +1677,7 @@ export class TdMediaPicker extends HTMLElement {
           return;
         }
       }
-      this._renderPage(page, !o.nav && !o.keepGrid, o.announce, o.autoFirst === true, seq, o.source);
+      this._renderPage(page, !o.nav && !o.keepGrid, o.announce, o.autoFirst === true, seq, o.source, o.reAuto === true);
       s.opening = false;
       if (s.openNote) this._announce(s.openNote); // a first render without its own announcement
       s.openNote = null;
@@ -1806,8 +1819,9 @@ export class TdMediaPicker extends HTMLElement {
    * @param {object} page @param {boolean} announce
    * @param {(n: number) => string} [announceText] v0.66.0 (K8): the results count merged into one message
    * @param {boolean} [autoFirst] v0.67.0: select the first selectable asset first (`autoSelectFirst`, first load only)
+   * @param {boolean} [reAuto] v0.138.0: a filter change — re-pick a still-provisional auto-selection (`_autoSelectFirst`)
    */
-  _renderPage(page, announce, announceText, autoFirst = false, seq = this._s.listSeq, source = undefined) {
+  _renderPage(page, announce, announceText, autoFirst = false, seq = this._s.listSeq, source = undefined, reAuto = false) {
     const s = this._s;
     const grid = s.els.grid;
     if (typeof grid.clear === 'function') grid.clear();
@@ -1833,7 +1847,8 @@ export class TdMediaPicker extends HTMLElement {
     } else {
       this._showResults();
     }
-    const auto = autoFirst ? this._autoSelectFirst(page) : null; // before _syncGrid (drawn selected) and _autoPreview
+    // before _syncGrid (drawn selected) and _autoPreview; v0.138.0: a filter change re-picks a provisional auto-selection
+    const auto = autoFirst ? this._autoSelectFirst(page) : reAuto ? this._autoSelectFirst(page, true) : null;
     this._syncGrid();
     if (announce) {
       const n = page.total ?? page.items.length;
@@ -1926,7 +1941,7 @@ export class TdMediaPicker extends HTMLElement {
     s.filters = {};
     this._syncFilterCount();
     this._loadFacets();
-    this._loadPage('reload', { reset: true });
+    this._loadPage('reload', { reset: true, reAuto: true });
     if (s.collEnabled) this._loadCollections();
     this._focus(this._searchInput() || s.els.heading);
   }
@@ -1939,14 +1954,34 @@ export class TdMediaPicker extends HTMLElement {
    * ("Chèn", the multiple chip) is re-rendered HERE because `_syncGrid` does not. Not when something is already selected.
    * @returns {object|null} the selected asset
    */
-  _autoSelectFirst(page) {
+  _autoSelectFirst(page, again = false) {
     const s = this._s;
-    if (s.model.size) return null;
+    if (again ? !this._autoLive() : s.model.size) return null;
     const asset = page.items.find((a) => this._selectable(a));
+    if (again) {
+      // v0.138.0 (dsuite 04/12): single mode, a filter change while the pick is still provisional — the selection follows the
+      // new results (their first selectable asset, else nothing: "Chèn" off) so it never survives out of sight. Programmatic.
+      s.model.replaceProgrammatic(asset ? [asset] : []);
+      this._renderSelection();
+      return asset || null;
+    }
     if (!asset) return null;
     s.model.applyInitial([asset], s.model.revision);
+    if (s.model.has(asset.id)) s.autoRev = s.model.revision;
     this._renderSelection();
     return s.model.has(asset.id) ? asset : null;
+  }
+
+  /** @private v0.138.0: single mode and the `autoSelectFirst` pick still provisional (no selection change since it) */
+  _autoLive() {
+    const s = this._s;
+    return s.mode === 'single' && s.autoRev !== null && s.model.revision === s.autoRev;
+  }
+
+  /** @private v0.138.0: the asset has a card in the grid shown (a page card, or a done dropped card) */
+  _inGrid(id) {
+    const s = this._s;
+    return s.items.has(id) || (!!s.drop && s.drop.doneIds().includes(id));
   }
 
   /**
@@ -2316,7 +2351,7 @@ export class TdMediaPicker extends HTMLElement {
       // impl review ISSUE-9: reconciliation changed the filters → facets (counts) AND list follow the filters now in force
       s.cache.invalidateLists(); // older descriptor sets (and pages) cached for these filters are now stale
       this._loadFacets({ fresh: true });
-      this._loadPage('reload', { reset: true });
+      this._loadPage('reload', { reset: true, reAuto: true });
       if (s.collEnabled) this._loadCollections(); // v0.66.0 (K8): the filters in force changed
     }
     return filtersChanged;
@@ -2334,7 +2369,7 @@ export class TdMediaPicker extends HTMLElement {
     s.debounce.cancel();
     if (s.els.search) s.query = String(s.els.search.getValue?.() ?? '').trim();
     this._loadFacets();
-    this._loadPage('reload', { reset: true });
+    this._loadPage('reload', { reset: true, reAuto: true });
     if (s.collEnabled) this._loadCollections(); // v0.66.0 (K8, decision 7)
   }
 
@@ -2928,6 +2963,7 @@ export class TdMediaPicker extends HTMLElement {
   _syncGrid(force = false) {
     const s = this._s;
     const grid = s.els.grid;
+    if (s.mode === 'single') this._renderSelection(); // v0.138.0: the "Đang chọn" chip follows the grid shown (s.items)
     if (typeof grid.select !== 'function') return;
     const view = s.drop ? [...s.items.keys(), ...s.drop.doneIds()] : [...s.items.keys()]; // v0.93.0: done dropped cards
     const { gridMax } = s.model.capacity(view);
@@ -2956,6 +2992,18 @@ export class TdMediaPicker extends HTMLElement {
       e.clear.setAttribute('aria-label', this._t('clearSelectionChip', { label: chip }));
       e.clear.setAttribute('data-count', String(n));
       e.clear.hidden = n === 0;
+    } else {
+      // v0.138.0: single mode names the selection only when the grid does not show it (a search / filter / page left it out)
+      const a = n === 1 ? s.model.assets[0] : null;
+      const off = !!a && !this._inGrid(a.id);
+      if (off) {
+        const chars = Array.from(String(a.name || a.id));
+        const name = chars.length > EMPTY_KEYWORD_MAX ? `${chars.slice(0, EMPTY_KEYWORD_MAX).join('')}…` : chars.join('');
+        const text = this._t('selectedSingle', { name });
+        if (e.clear.getAttribute('label') !== text) e.clear.setAttribute('label', text);
+        e.clear.setAttribute('aria-label', this._t('clearSelectedSingle', { name }));
+      }
+      e.clear.hidden = !off;
     }
     e.loadingNote.hidden = !(s.initial && s.initial.pending);
   }

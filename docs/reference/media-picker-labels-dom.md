@@ -42,6 +42,7 @@ hàm `(params) => string`; hàm ném lỗi / trả không phải chuỗi → dù
 | `limit` · `loadingInitial` | "Tối đa {max} mục" · "Đang tải lựa chọn…" |
 | `selected` · `selectedMax` · `clearSelection` | "Đã chọn {n}" · "Đã chọn {n}/{max}" · "Bỏ chọn tất cả" (nhãn cũ, footer không dùng từ 0.36.0) |
 | `selectedChip` · `selectedChipMax` · `clearSelectionChip` (0.36) | "{n} đã chọn" · "{n}/{max} đã chọn" · "Bỏ chọn tất cả ({label})" (chip footer chế độ nhiều: nhãn hiển thị + tên truy cập) |
+| `selectedSingle` · `clearSelectedSingle` (0.138) | "Đang chọn: {name}" · "Bỏ chọn {name}" (chip footer chế độ một ảnh, chỉ khi asset đang chọn không có trong lưới; nhãn hiển thị + tên truy cập; tên cắt 40 ký tự + "…") |
 | `selectFirst` · `notReady` | "Hãy chọn ít nhất một mục." · "Mục này chưa sẵn sàng để chọn." |
 | `sizeTooSmall` · `sizeTooSmallWidth` · `sizeTooSmallHeight` · `sizeUnknown` | 0.117.0 ([`selection.minSize`](../guides/media-picker-crop-and-gates.md#kích-thước-tối-thiểu--selectionminsize-01170)): "Ảnh phải có kích thước tối thiểu {w} × {h} px" · "Ảnh phải có chiều rộng tối thiểu {w} px" · "Ảnh phải có chiều cao tối thiểu {h} px" · "Không xác định được kích thước ảnh để kiểm tra kích thước tối thiểu" |
 | `applyRejected` · `applyFailed` | 0.117.0 ([`beforeApply`](../guides/media-picker-crop-and-gates.md#cổng-trước-khi-chèn--beforeapply-01170)): "Không thể chèn mục đã chọn" · "Không kiểm tra được, thử lại sau" |

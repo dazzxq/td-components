@@ -238,7 +238,7 @@ Vì sao: mọi thao tác đều đổi kết quả (không có trạng thái ẩ
 Thuộc tính `focal-point` bật nút "Điểm trọng tâm" (`aria-pressed`). **Tắt trong `mode="pan"`** (nút và điểm ẩn, giá trị
 `focal` có sẵn vẫn được giữ và trả ra). Bật → điểm đặt ở tâm khung, phát `focal-change`;
 tắt → `focalPoint = null`. Khi bật: chạm / bấm lên ảnh (di chuyển ≤ 4 px) = đặt điểm; kéo điểm = di chuyển; kéo khung
-vẫn di chuyển khung.
+vẫn di chuyển khung. Từ 0.138.0, khi nút đang bật (`aria-pressed="true"`) nó mang màu variant info (token `--td-btn-info-*`, như `.td-btn--info`) để thấy chế độ đang bật dù điểm khó nhận ra trên ảnh; không đổi API.
 
 Toạ độ chuẩn hoá theo **toàn ảnh gốc**, độc lập với crop, **được phép nằm ngoài khung**: server dùng nó khi tự cắt một tỉ
 lệ khác (ảnh vuông cho thẻ, ảnh dọc cho mobile) mà vẫn giữ chủ thể.

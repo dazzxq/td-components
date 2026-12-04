@@ -705,6 +705,48 @@ describe('SelectionModel (decision 13)', () => {
   });
 });
 
+describe('SelectionModel.replaceProgrammatic (v0.138.0)', () => {
+  const A = { id: 'a' }; const B = { id: 'b' }; const C = { id: 'c' };
+
+  it('replaces the whole selection, in the given order, without a revision change', () => {
+    const m = new SelectionModel({ mode: 'multiple' });
+    m.add(A);
+    const rev = m.revision;
+    m.replaceProgrammatic([C, B]);
+    assert.deepEqual(m.ids, ['c', 'b']);
+    assert.equal(m.revision, rev);
+    assert.equal(m.has('a'), false);
+  });
+
+  it('single: replaces the one asset; an empty list clears it (still no revision change)', () => {
+    const m = new SelectionModel({ mode: 'single' });
+    m.applyInitial([A], m.revision);
+    const rev = m.revision;
+    m.replaceProgrammatic([B]);
+    assert.deepEqual(m.ids, ['b']);
+    m.replaceProgrammatic([]);
+    assert.deepEqual(m.ids, []);
+    assert.equal(m.size, 0);
+    assert.equal(m.revision, rev);
+  });
+
+  it('skips duplicates and null / undefined entries', () => {
+    const m = new SelectionModel({ mode: 'multiple' });
+    m.replaceProgrammatic([A, null, A, undefined, B, { id: 'a', name: 'dup' }]);
+    assert.deepEqual(m.ids, ['a', 'b']);
+    assert.equal(m.get('a').name, undefined);
+  });
+
+  it('respects max (extra assets dropped, order kept) — single holds at most one', () => {
+    const m = new SelectionModel({ mode: 'multiple', max: 2 });
+    m.replaceProgrammatic([C, B, A]);
+    assert.deepEqual(m.ids, ['c', 'b']);
+    const s = new SelectionModel({ mode: 'single' });
+    s.replaceProgrammatic([A, B]);
+    assert.deepEqual(s.ids, ['a']);
+  });
+});
+
 describe('InitialLoad (decision 15)', () => {
   const mk = (ids, model, impl) => {
     const calls = [];

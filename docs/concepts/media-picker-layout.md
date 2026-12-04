@@ -124,8 +124,8 @@ Từ trên xuống: **xem trước vuông 1:1** (`contain`; video = poster, khô
 Căn phải: "Đóng" (secondary) và "Chèn" / "Chèn ({n})" (primary, disabled khi chưa chọn gì). Bên trái, **chỉ ở chế độ
 nhiều**, một **chip "{n} đã chọn ×"** (0.36.0; "{n}/{max} đã chọn" khi có `maxItems`): vừa là số đếm (cho thấy lựa chọn trải
 qua nhiều trang — dcms2 không có), vừa là nút "Bỏ chọn tất cả" (tên đọc "Bỏ chọn tất cả ({n} đã chọn)", cập nhật mỗi lần
-chọn / bỏ). Không chọn gì → không có chip. Footer luôn **một hàng**. Nhãn: `selectedChip`, `selectedChipMax`,
-`clearSelectionChip` (`selected` / `selectedMax` là nhãn cũ trước 0.36.0, footer không dùng nữa).
+chọn / bỏ). Không chọn gì → không có chip. Chế độ **một ảnh** (0.138.0): chip "Đang chọn: {tên} ×" chỉ hiện khi asset đang chọn không có thẻ trong lưới đang hiện (tìm / lọc / sang trang đã đẩy nó ra, hoặc `initialIds` không nằm trong kết quả); bấm = bỏ chọn, "Chèn" tắt, focus về ô tìm ([chi tiết](../guides/media-picker-selection-actions.md#media-picker-single-chip)). Footer luôn **một hàng**. Nhãn: `selectedChip`, `selectedChipMax`,
+`clearSelectionChip`, và `selectedSingle` / `clearSelectedSingle` cho chip một ảnh (`selected` / `selectedMax` là nhãn cũ trước 0.36.0, footer không dùng nữa).
 
 <a id="media-picker-chuyen-dong-mo-dong"></a>
 ### Chuyển động mở / đóng (0.62.0)
