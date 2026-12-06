@@ -777,6 +777,8 @@ export class TdMediaPicker extends HTMLElement {
       viewport: { root, scroller: nearestScroller(root) }, // v0.36.2: above the keyboard
       layer: LAYERS.modal,
       scrollLock: true,
+      // v0.138.1: gutter colour lease = the full-viewport surface itself (none before: the strip showed the page canvas)
+      scrim: dialog,
       backdrop: root.querySelector('.td-modal__backdrop'),
       onEscape: () => { this._onEscape(); return true; },
       onOpened: () => {

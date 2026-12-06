@@ -7,6 +7,11 @@ All notable changes to **td-components** are documented here.
 ### Docs
 - Docs: tổ chức lại docs (AGENTS.md, docs-standard.md, lớp QA, roadmap Now/Next/Later, dọn plans).
 
+## 0.138.1
+
+### Fixed
+- Modal `fullViewport` (`TdModal.show({ fullViewport: true })`) và `td-media-picker` trên máy có thanh cuộn cổ điển (Windows, macOS "luôn hiện thanh cuộn"): dải ~15px bên phải không còn mang màu scrim (xám cạnh panel trắng, gần đen cạnh panel tối) hay màu nền trang (picker). Dải giữ chỗ thanh cuộn giờ lấy màu bề mặt của dialog; modal căn giữa mở chồng lên vẫn tô màu scrim của nó, đóng thì trở lại màu bề mặt. Không đổi API. Site đã vá phía host (tô nền `<html>` khi có `.td-modal--viewport`) có thể bỏ bản vá. (aetv-garagesale 06/12)
+
 ## 0.138.0
 
 ### Fixed

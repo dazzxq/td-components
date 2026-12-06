@@ -6853,7 +6853,8 @@
 
 	/* Full viewport. */
 	.td-modal--viewport {
-		/* the surface IS the viewport: the scroll-lock gap shift (centred dialogs only) must not leave a strip */
+		/* the surface IS the viewport: the scroll-lock gap shift (centred dialogs only) must not leave a strip. The
+		   scrollbar-gutter path still leaves the root's gutter: td-modal.js paints it in this surface's colour (v0.138.1) */
 		inset-inline-end: 0;
 		padding: 0;
 	}

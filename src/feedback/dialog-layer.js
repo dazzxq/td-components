@@ -54,7 +54,7 @@ const FALLBACK_EXIT_MS = 240;
  * @param {(e: KeyboardEvent) => (boolean|void)} [o.onEscape] Escape on the top layer; anything but `false` consumes it
  * @param {() => (number|null)} [o.baseZ]
  * @param {Element|null} [o.scrim] v0.91.0: the scrim element — one gutter-colour lease (scroll-lock.js) for the lifetime
- *   of the layer, taken after the theme bridge + the scroll lease (TdModal: its stack's), released with the scroll lease
+ *   of the layer (v0.138.1: a full-viewport layer passes its opaque surface: that is what sits beside the strip), taken after the theme bridge + the scroll lease (TdModal: its stack's), released with the scroll lease
  * @param {boolean} [o.scrollLock=false] take a page scroll lease for the lifetime of the layer
  * @param {() => void} [o.onOpened] second animation frame after open, only while still open
  * @param {() => boolean} [o.wasTop] close-time "was on top" (default: the layer registration's isTop())

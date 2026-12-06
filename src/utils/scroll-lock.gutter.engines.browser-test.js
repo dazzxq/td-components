@@ -4,6 +4,8 @@ import { TdModal } from '../feedback/td-modal.js';
 import { TdDrawer } from '../feedback/td-drawer.js';
 import { TdLoading } from '../feedback/td-loading.js';
 import { TdLightbox } from '../feedback/td-lightbox.js';
+import { TdMediaPicker } from '../feedback/td-media-picker.js';
+import { createMockAdapter } from '../../test/fixtures/media-adapter.js';
 
 // v0.91.0 — the reserved scrollbar strip is painted with the topmost overlay scrim composited over the canvas colour
 // (utils/scroll-lock.js holdGutterColor). Chromium, Firefox AND WebKit. NO `::-webkit-scrollbar` here (that forces the
@@ -89,6 +91,7 @@ describe('scroll lock paints the reserved gutter strip (v0.91.0)', () => {
     TdLightbox.close();
     TdLoading.hide();
     TdModal.closeAll();
+    document.querySelectorAll('td-media-picker').forEach((p) => { p.close?.(); p.remove(); });
     document.querySelectorAll('td-drawer').forEach((d) => d.remove());
     document.querySelectorAll('.td-drawer-root').forEach((d) => d.remove());
     styleEls.splice(0).forEach((s) => s.remove());
@@ -261,6 +264,55 @@ describe('scroll lock paints the reserved gutter strip (v0.91.0)', () => {
     id = TdModal.show({ title: 'b', body: '<p>b</p>' });
     near(bg(), [0, 0, 0], 'opaque black scrim');
     TdModal.closeById(id);
+  });
+
+  // v0.138.1 (aetv-garagesale): a full-viewport surface sits right beside the strip -> the strip takes the SURFACE colour
+  // (over the canvas), not the scrim; a centred overlay opened above takes it back to its scrim (LIFO leases).
+  const surfaceOf = (id) => document.getElementById(id).querySelector('.td-modal__dialog');
+  colour('fullViewport modal paints the surface colour, not the scrim (light + dark scope)', async () => {
+    addStyle('html{background-color:rgb(250,250,250)}');
+    const id = TdModal.show({ title: 'v', body: '<p>v</p>', fullViewport: true });
+    const want = expected(surfaceOf(id), 'rgb(250,250,250)');
+    near(bg(), want, 'viewport light');
+    expect(want, 'surface != scrim').to.not.deep.equal(expected(scrimOf(id), 'rgb(250,250,250)'));
+    TdModal.closeAll();
+    await wait(30);
+    expect(bg()).to.equal('');
+    const dark = document.createElement('div');
+    dark.className = 'sg-scope';
+    dark.setAttribute('data-td-theme', 'dark');
+    document.body.appendChild(dark);
+    const id2 = TdModal.show({ title: 'd', body: '<p>d</p>', fullViewport: true, themeRoot: dark });
+    const wantDark = expected(surfaceOf(id2), 'rgb(250,250,250)');
+    near(bg(), wantDark, 'viewport dark');
+    expect(wantDark, 'dark surface differs from light').to.not.deep.equal(want);
+  });
+
+  colour('centred modal above a fullViewport one: its scrim, then the surface again, then restored', async () => {
+    addStyle('html{background-color:rgb(250,250,250)}');
+    const idV = TdModal.show({ title: 'v', body: '<p>v</p>', fullViewport: true });
+    const cV = expected(surfaceOf(idV), 'rgb(250,250,250)');
+    near(bg(), cV, 'viewport');
+    const idC = TdModal.show({ title: 'c', body: '<p>c</p>' });
+    near(bg(), expected(scrimOf(idC), 'rgb(250,250,250)'), 'centred on top');
+    TdModal.closeById(idC);
+    await wait(30);
+    near(bg(), cV, 'viewport again');
+    TdModal.closeAll();
+    await wait(30);
+    expect(bg()).to.equal('');
+  });
+
+  colour('media picker paints its surface colour and restores', async () => {
+    addStyle('html{background-color:rgb(250,250,250)}');
+    const p = TdMediaPicker.open({ adapter: createMockAdapter(), autoSelectFirst: false });
+    const dlg = document.querySelector('.td-media-picker .td-media-picker__dialog');
+    expect(dlg, 'picker dialog').to.not.equal(null);
+    near(bg(), expected(dlg, 'rgb(250,250,250)'), 'picker');
+    document.querySelector('td-media-picker').close();
+    await p;
+    await wait(30);
+    expect(bg()).to.equal('');
   });
 
   colour('drawer paints and restores', async () => {

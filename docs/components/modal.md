@@ -383,6 +383,9 @@ Tương phản cao → nền `--td-color-surface`, viền rõ, không bóng.
   không có thì `<body>`, không có nữa thì trắng): không cần cấu hình, đổi tức thì (không fade), chỉ khi thực sự có dải
   giữ chỗ (thanh cuộn overlay kiểu macOS mặc định không có dải thì kit không đụng nền). Nền inline cũ (kể cả
   `!important`) được trả lại khi overlay cuối đóng.
+- **Modal `fullViewport` và media picker: dải mang màu bề mặt (0.138.1):** bề mặt tràn màn hình nằm sát dải, nên dải
+  lấy màu nền của chính dialog (hoà lên màu nền trang) thay vì màu scrim: không còn vệt xám cạnh panel trắng (hay vệt
+  gần đen cạnh panel tối). Modal căn giữa mở chồng lên thì dải về màu scrim của nó, đóng lại thì về màu bề mặt.
 - **Site tự đặt `html { scrollbar-gutter: stable }` (0.99.0):** dải giữ chỗ của site cũng được tô, kể cả khi trang
   ngắn không cuộn (dải trống, trước đây kit đo ra 0 nên để lại vệt sáng). Trang dài thì kit không cộng thêm padding,
   nên không còn hai dải chồng nhau. Kit đo dải bằng một phần tử `position: fixed` tạm thời (chỉ ghi qua CSSOM), không
