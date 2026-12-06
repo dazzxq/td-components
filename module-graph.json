@@ -250,6 +250,7 @@
       "src/form/button-busy.js",
       "src/form/td-cropper.js",
       "src/icons/td-icon.js",
+      "src/utils/breakpoints-internal.js",
       "src/utils/crop-geometry.js",
       "src/utils/layers.js",
       "src/utils/media-field-model.js"

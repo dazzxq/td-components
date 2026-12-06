@@ -379,13 +379,16 @@ Tương phản cao → nền `--td-color-surface`, viền rõ, không bóng.
   Giá trị inline cũ của site trên `<html>` được trả lại y nguyên khi đóng modal cuối cùng.
 - **Dải thanh cuộn được tô màu scrim (0.91.0):** dải giữ chỗ ấy chỉ có nền của `<html>` và lớp phủ `position: fixed`
   không che tới, nên trước đây còn một vệt sáng bên phải. Khi có overlay mở (modal, drawer, loading, lightbox), kit tô
-  `background-color` inline của `<html>` bằng màu scrim của overlay trên cùng hoà lên màu nền trang (nền `<html>`,
+  `background-color` inline của `<html>` bằng màu scrim của các overlay đang mở (0.138.2: hoà lần lượt từ dưới lên, trước đó
+  chỉ overlay trên cùng) lên màu nền trang (nền `<html>`,
   không có thì `<body>`, không có nữa thì trắng): không cần cấu hình, đổi tức thì (không fade), chỉ khi thực sự có dải
   giữ chỗ (thanh cuộn overlay kiểu macOS mặc định không có dải thì kit không đụng nền). Nền inline cũ (kể cả
   `!important`) được trả lại khi overlay cuối đóng.
 - **Modal `fullViewport` và media picker: dải mang màu bề mặt (0.138.1):** bề mặt tràn màn hình nằm sát dải, nên dải
   lấy màu nền của chính dialog (hoà lên màu nền trang) thay vì màu scrim: không còn vệt xám cạnh panel trắng (hay vệt
-  gần đen cạnh panel tối). Modal căn giữa mở chồng lên thì dải về màu scrim của nó, đóng lại thì về màu bề mặt.
+  gần đen cạnh panel tối). Modal căn giữa mở chồng lên thì dải thành scrim của nó phủ lên màu bề mặt, đóng lại thì về màu
+  bề mặt. Hộp cắt ảnh (0.138.2) cũng vậy: màu scrim khi nằm giữa, màu bề mặt khi tràn màn hình (< 720px hoặc thấp ≤ 500px,
+  đổi ngay khi xoay / đổi cỡ cửa sổ); mở từ media picker thì scrim của nó phủ lên màu bề mặt picker.
 - **Site tự đặt `html { scrollbar-gutter: stable }` (0.99.0):** dải giữ chỗ của site cũng được tô, kể cả khi trang
   ngắn không cuộn (dải trống, trước đây kit đo ra 0 nên để lại vệt sáng). Trang dài thì kit không cộng thêm padding,
   nên không còn hai dải chồng nhau. Kit đo dải bằng một phần tử `position: fixed` tạm thời (chỉ ghi qua CSSOM), không

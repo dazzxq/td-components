@@ -28,11 +28,15 @@
  */
 import { openDialogLayer } from './dialog-layer.js';
 import { LAYERS } from '../utils/layers.js';
+import { mqBelow, MQ_SHORT, matches } from '../utils/breakpoints-internal.js';
 import { fillIconSlots } from '../icons/td-icon.js';
 import { TdCropper } from '../form/td-cropper.js';
 import { cropChanged, focalChanged, isWholeImage, clampFocal, round4 } from '../utils/crop-geometry.js';
 import { cropRatioInRange, parseCropMode, parseCropShape } from '../utils/media-field-model.js';
 import { setButtonBusy } from '../form/button-busy.js';
+
+/** = cropper.css `@media (max-width: 719.98px), (max-height: 500px)`: the crop dialog is full viewport */
+const CROP_FULL_MQ = `${mqBelow('md')}, ${MQ_SHORT}`;
 
 let warnedRatio = false;
 function warnRatioOnce() {
@@ -377,6 +381,10 @@ export function openCropDialog(opts = /** @type {any} */ ({})) {
     dialog,
     layer: LAYERS.modal,
     scrollLock: !o.nested,
+    // v0.138.2: gutter colour lease (none before: the strip showed the page) — the scrim while centred, the surface while
+    // full viewport (cropper.css: < md or short); nested over the picker it paints only under the picker's scroll lease
+    scrim: () => (matches(CROP_FULL_MQ) ? dialog : root.querySelector('.td-modal__backdrop')),
+    scrimQuery: CROP_FULL_MQ,
     opener: o.opener instanceof HTMLElement ? o.opener : undefined,
     themeFrom: typeof Element !== 'undefined' && o.themeRoot instanceof Element ? o.themeRoot : null,
     backdrop: root.querySelector('.td-modal__backdrop'),

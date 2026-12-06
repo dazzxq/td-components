@@ -54,7 +54,9 @@ const FALLBACK_EXIT_MS = 240;
  * @param {(e: KeyboardEvent) => (boolean|void)} [o.onEscape] Escape on the top layer; anything but `false` consumes it
  * @param {() => (number|null)} [o.baseZ]
  * @param {Element|null} [o.scrim] v0.91.0: the scrim element — one gutter-colour lease (scroll-lock.js) for the lifetime
- *   of the layer (v0.138.1: a full-viewport layer passes its opaque surface: that is what sits beside the strip), taken after the theme bridge + the scroll lease (TdModal: its stack's), released with the scroll lease
+ *   of the layer (v0.138.1: a full-viewport layer passes its opaque surface: that is what sits beside the strip;
+ *   v0.138.2: or `() => Element`, re-read when `o.scrimQuery` starts / stops matching),
+ * @param {string} [o.scrimQuery] v0.138.2: media query that flips which element `o.scrim()` returns taken after the theme bridge + the scroll lease (TdModal: its stack's), released with the scroll lease
  * @param {boolean} [o.scrollLock=false] take a page scroll lease for the lifetime of the layer
  * @param {() => void} [o.onOpened] second animation frame after open, only while still open
  * @param {() => boolean} [o.wasTop] close-time "was on top" (default: the layer registration's isTop())
@@ -82,7 +84,20 @@ export function openDialogLayer(o) {
   const unbridge = o.themeFrom ? bridgeTheme(root, o.themeFrom) : () => {};
   if (!root.isConnected) document.body.appendChild(root);
   const releaseScroll = o.scrollLock ? lockScroll() : null;
-  const releaseColor = o.scrim ? holdGutterColor(o.scrim) : null; // after the bridge + the scroll lease (modal: pushed before)
+  // after the bridge + the scroll lease (modal: pushed before). v0.138.2: `scrim` may be a function re-read whenever
+  // `scrimQuery` flips (the lease keeps its place in the stack); the listener ends with the lease
+  const pickScrim = () => (typeof o.scrim === 'function' ? o.scrim() : o.scrim);
+  const scrim0 = o.scrim ? pickScrim() : null;
+  const releaseColor = scrim0 ? holdGutterColor(scrim0) : null;
+  let stopScrimQuery = null;
+  if (releaseColor && typeof o.scrim === 'function' && typeof o.scrimQuery === 'string' && typeof matchMedia === 'function') {
+    try {
+      const mql = matchMedia(o.scrimQuery);
+      const onChange = () => { const el = pickScrim(); if (el) releaseColor.retarget(el); };
+      mql.addEventListener('change', onChange);
+      stopScrimQuery = () => mql.removeEventListener('change', onChange);
+    } catch { /* no live swap */ }
+  }
   let stopViewport = o.viewport && o.viewport.root ? watchKeyboardViewport(o.viewport) : null;
 
   let closed = false;
@@ -178,6 +193,7 @@ export function openDialogLayer(o) {
       dialog.setAttribute('inert', '');
       if (typeof o.beforeRelease === 'function') o.beforeRelease(ctx);
       layer.release();
+      if (stopScrimQuery) { stopScrimQuery(); stopScrimQuery = null; }
       if (releaseColor) releaseColor();
       if (releaseScroll) releaseScroll();
       if (stopViewport) { stopViewport(); stopViewport = null; }

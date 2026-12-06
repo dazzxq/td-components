@@ -7,6 +7,12 @@ All notable changes to **td-components** are documented here.
 ### Docs
 - Docs: tổ chức lại docs (AGENTS.md, docs-standard.md, lớp QA, roadmap Now/Next/Later, dọn plans).
 
+## 0.138.2
+
+### Fixed
+- Hộp cắt ảnh (`td-cropper` crop dialog, bước cắt của `td-media-picker` / `td-media-field`) trên máy có thanh cuộn cổ điển: dải ~15px bên phải không còn giữ màu nền trang (vệt sáng cạnh lớp mờ). Dải mang màu scrim khi hộp nằm giữa, màu bề mặt khi hộp tràn màn hình (< 720px hoặc cao ≤ 500px), đổi theo khi đổi cỡ cửa sổ.
+- Nhiều overlay chồng nhau: dải giờ hoà màu mọi lớp đang mở từ dưới lên (đúng như trình duyệt vẽ các scrim chồng nhau). Trước đó chỉ lớp trên cùng hoà lên màu nền trang, nên modal căn giữa mở trên một modal `fullViewport` tối (hay hộp cắt mở từ media picker) để lại dải sáng hơn hẳn phần bên cạnh. Một overlay: màu không đổi. Không đổi API.
+
 ## 0.138.1
 
 ### Fixed

@@ -18,7 +18,7 @@
  *   leases are released. Releasing a lease twice is a no-op.
  * - v0.91.0 gutter colour: the reserved strip (gutter / padding area) paints only <html>'s background, and fixed
  *   overlays do not cover it, so a light strip stayed beside a dark scrim. `holdGutterColor(scrimEl)` (one colour
- *   lease per overlay, LIFO) sets an inline `background-color` on <html> = the topmost live scrim composited over
+ *   lease per overlay, LIFO) sets an inline `background-color` on <html> = the live scrims (v0.138.2: all, bottom → top) composited over
  *   the canvas colour (html, else body, else white), both normalised to sRGBA through a 1x1 canvas (oklch(),
  *   color(display-p3 …), alpha all work). Only when the width measured before the lock is > 0; the previous inline
  *   value + priority comes back with the last scroll lease. Instant (no transition), CSSOM only.
@@ -104,22 +104,31 @@ function restoreBg(root) {
   else root.style.removeProperty('background-color');
 }
 
-/** Paint (or unpaint) the strip from the topmost readable colour lease. */
+/**
+ * Paint (or unpaint) the strip. v0.138.2: every readable lease composited bottom → top over the canvas (every open
+ * overlay's scrim / surface really renders: a scrim over a full-viewport surface sits on that surface, not on the page);
+ * ≤ 0.138.1 only the topmost lease over the canvas. One lease = the same colour as before.
+ */
 function repaintGutter() {
   if (typeof document === 'undefined') return;
   const root = document.documentElement;
   if (_count <= 0 || !(_gap > 0) || !_canvas) return;
-  for (let i = _colorLeases.length - 1; i >= 0; i -= 1) {
-    let scrim = null;
-    try { scrim = toRgba(getComputedStyle(_colorLeases[i].el).backgroundColor); } catch { /* next */ }
-    if (!scrim) continue;
-    const a = scrim.a;
-    const mix = (s, c) => Math.round(a * s + (1 - a) * c);
-    _painted = true;
-    root.style.setProperty('background-color', `rgb(${mix(scrim.r, _canvas.r)} ${mix(scrim.g, _canvas.g)} ${mix(scrim.b, _canvas.b)})`);
-    return;
+  let r = _canvas.r;
+  let g = _canvas.g;
+  let b = _canvas.b;
+  let any = false;
+  for (let i = 0; i < _colorLeases.length; i += 1) {
+    let c = null;
+    try { c = toRgba(getComputedStyle(_colorLeases[i].el).backgroundColor); } catch { /* skip */ }
+    if (!c) continue;
+    any = true;
+    r = c.a * c.r + (1 - c.a) * r;
+    g = c.a * c.g + (1 - c.a) * g;
+    b = c.a * c.b + (1 - c.a) * b;
   }
-  restoreBg(root);
+  if (!any) { restoreBg(root); return; }
+  _painted = true;
+  root.style.setProperty('background-color', `rgb(${Math.round(r)} ${Math.round(g)} ${Math.round(b)})`);
 }
 
 /**
@@ -127,21 +136,31 @@ function repaintGutter() {
  * is painted with the topmost live scrim over the canvas colour. Take the SCROLL lease first and call this after the
  * overlay's theme scope is applied (the scrim's computed colour is read then and again on every change).
  * @param {Element} scrimEl the element whose computed `background-color` is the overlay's scrim
- * @returns {() => void} release (idempotent)
+ * @returns {(() => void) & { retarget(el: Element): void }} release (idempotent); v0.138.2 `retarget(el)` reads another
+ *   element for the same lease, keeping its place in the stack (a dialog that is centred or full viewport by media query)
  */
 export function holdGutterColor(scrimEl) {
-  if (typeof document === 'undefined' || !scrimEl) return () => {};
+  const noop = Object.assign(() => {}, { retarget() {} });
+  if (typeof document === 'undefined' || !scrimEl) return noop;
   const lease = { el: scrimEl };
   _colorLeases.push(lease);
   repaintGutter();
   let released = false;
-  return () => {
+  const release = () => {
     if (released) return;
     released = true;
     const i = _colorLeases.indexOf(lease);
     if (i !== -1) _colorLeases.splice(i, 1);
     repaintGutter();
   };
+  return Object.assign(release, {
+    /** @param {Element} el */
+    retarget(el) {
+      if (released || !el || el === lease.el) return;
+      lease.el = el;
+      repaintGutter();
+    },
+  });
 }
 
 /**

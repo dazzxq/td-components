@@ -6,6 +6,8 @@ import { TdLoading } from '../feedback/td-loading.js';
 import { TdLightbox } from '../feedback/td-lightbox.js';
 import { TdMediaPicker } from '../feedback/td-media-picker.js';
 import { createMockAdapter } from '../../test/fixtures/media-adapter.js';
+import { openCropDialog } from '../feedback/crop-dialog.js';
+import { setViewport } from '@web/test-runner-commands';
 
 // v0.91.0 — the reserved scrollbar strip is painted with the topmost overlay scrim composited over the canvas colour
 // (utils/scroll-lock.js holdGutterColor). Chromium, Firefox AND WebKit. NO `::-webkit-scrollbar` here (that forces the
@@ -44,6 +46,16 @@ const rgbOf = (css) => {
   const m = /rgba?\(\s*(\d+)[ ,]+(\d+)[ ,]+(\d+)/.exec(css);
   return m ? [+m[1], +m[2], +m[3]] : null;
 };
+/** v0.138.2: expected strip colour for a STACK of leases (bottom → top) composited over the canvas */
+function stack(els, canvasCss) {
+  const c = norm(canvasCss);
+  let acc = [c.r, c.g, c.b];
+  for (const el of els) {
+    const s = norm(getComputedStyle(el).backgroundColor);
+    acc = [s.r, s.g, s.b].map((x, i) => s.a * x + (1 - s.a) * acc[i]);
+  }
+  return acc.map(Math.round);
+}
 /** expected strip colour: scrim over canvas, both normalised */
 function expected(scrimEl, canvasCss) {
   const s = norm(getComputedStyle(scrimEl).backgroundColor);
@@ -190,18 +202,18 @@ describe('scroll lock paints the reserved gutter strip (v0.91.0)', () => {
     near(bg(), c1, 'modal 1');
     TdLightbox.open([{ src: '/test/fixtures/1.svg' }]);
     const lbScrim = document.querySelector('.td-lightbox__backdrop');
-    const cLb = expected(lbScrim, canvasCss);
+    const cLb = stack([scrimOf(id1), lbScrim], canvasCss); // v0.138.2: composited over modal 1
     near(bg(), cLb, 'lightbox on top');
     expect(Math.abs(cLb[0] - c1[0])).to.be.greaterThan(5); // really different from the modal's
     const id2 = TdModal.show({ title: 'two', body: '<p>2</p>', themeRoot: dark }); // dark scope -> a different scrim
-    const c2 = expected(scrimOf(id2), canvasCss);
+    const c2 = stack([scrimOf(id1), lbScrim, scrimOf(id2)], canvasCss);
     near(bg(), c2, 'modal 2 on top');
     expect(c2).to.not.deep.equal(c1);
     expect(c2).to.not.deep.equal(cLb);
     // close the lightbox (not the topmost): modal 2 still wins
     TdLightbox.close();
     await wait(30);
-    near(bg(), c2, 'modal 2 after the lightbox closed');
+    near(bg(), stack([scrimOf(id1), scrimOf(id2)], canvasCss), 'modal 2 after the lightbox closed');
     // close modal 2 -> modal 1
     TdModal.closeById(id2);
     await wait(30);
@@ -234,7 +246,7 @@ describe('scroll lock paints the reserved gutter strip (v0.91.0)', () => {
     const cLight = expected(scrimOf(idLight), 'rgb(255,255,255)');
     near(bg(), cLight, 'light modal');
     const idDark = TdModal.show({ title: 'd', body: '<p>d</p>', themeRoot: dark });
-    const cDark = expected(scrimOf(idDark), 'rgb(255,255,255)');
+    const cDark = stack([scrimOf(idLight), scrimOf(idDark)], 'rgb(255,255,255)');
     near(bg(), cDark, 'dark modal on top');
     expect(cDark).to.not.deep.equal(cLight);
     TdModal.closeById(idDark);
@@ -294,7 +306,7 @@ describe('scroll lock paints the reserved gutter strip (v0.91.0)', () => {
     const cV = expected(surfaceOf(idV), 'rgb(250,250,250)');
     near(bg(), cV, 'viewport');
     const idC = TdModal.show({ title: 'c', body: '<p>c</p>' });
-    near(bg(), expected(scrimOf(idC), 'rgb(250,250,250)'), 'centred on top');
+    near(bg(), stack([surfaceOf(idV), scrimOf(idC)], 'rgb(250,250,250)'), 'centred on top: its scrim over the surface');
     TdModal.closeById(idC);
     await wait(30);
     near(bg(), cV, 'viewport again');
@@ -313,6 +325,57 @@ describe('scroll lock paints the reserved gutter strip (v0.91.0)', () => {
     await p;
     await wait(30);
     expect(bg()).to.equal('');
+  });
+
+  // v0.138.2: the crop dialog leases its scrim (centred) or its surface (full viewport: < 720 px or <= 500 px high), live
+  const SRC = { src: '/test/fixtures/crop-16x9.svg', naturalWidth: 1600, naturalHeight: 900 };
+  const cropRoot = () => document.querySelector('body > .td-crop-dialog');
+  colour('crop dialog: scrim when centred, surface when short, live swap both ways, nothing after close', async () => {
+    addStyle('html{background-color:rgb(250,250,250)}');
+    await setViewport({ width: 1000, height: 700 });
+    await wait(50);
+    const ac = new AbortController();
+    const p = openCropDialog({ ...SRC, signal: ac.signal });
+    const r = cropRoot();
+    const scrim = r.querySelector('.td-modal__backdrop');
+    const surf = r.querySelector('.td-modal__dialog');
+    near(bg(), expected(scrim, 'rgb(250,250,250)'), 'centred');
+    await setViewport({ width: 1000, height: 450 });
+    await wait(150);
+    near(bg(), expected(surf, 'rgb(250,250,250)'), 'short = full viewport');
+    await setViewport({ width: 1000, height: 700 });
+    await wait(150);
+    near(bg(), expected(scrim, 'rgb(250,250,250)'), 'centred again');
+    ac.abort();
+    await p;
+    await wait(30);
+    expect(bg()).to.equal('');
+    await setViewport({ width: 1000, height: 450 });
+    await wait(150);
+    expect(bg(), 'no repaint after close').to.equal('');
+    await setViewport({ width: 800, height: 600 });
+    await wait(50);
+  });
+
+  colour('crop dialog nested over the media picker: its scrim over the picker surface', async () => {
+    addStyle('html{background-color:rgb(250,250,250)}');
+    await setViewport({ width: 1000, height: 700 });
+    await wait(50);
+    const pp = TdMediaPicker.open({ adapter: createMockAdapter(), autoSelectFirst: false });
+    const pdlg = document.querySelector('.td-media-picker .td-media-picker__dialog');
+    const p = openCropDialog({ ...SRC, nested: true });
+    const r = cropRoot();
+    near(bg(), stack([pdlg, r.querySelector('.td-modal__backdrop')], 'rgb(250,250,250)'), 'nested crop');
+    r.querySelector('.td-crop-dialog__cancel').click();
+    await p;
+    await wait(30);
+    near(bg(), expected(pdlg, 'rgb(250,250,250)'), 'picker again');
+    document.querySelector('td-media-picker').close();
+    await pp;
+    await wait(30);
+    expect(bg()).to.equal('');
+    await setViewport({ width: 800, height: 600 });
+    await wait(50);
   });
 
   colour('drawer paints and restores', async () => {
