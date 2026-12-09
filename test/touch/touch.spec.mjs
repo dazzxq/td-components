@@ -32,6 +32,8 @@
  *   touch-action of the viewport stays auto; WebKit smoke: next / prev by tap.
  * v0.56.0: a disabled td-repeater's buttons show no pressed state (the readonly one has no button at all).
  * v0.88.0: a td-rich-text toolbar button — hover not sticky after a tap, pressed while the finger is down.
+ * v0.141.0: td-chip-input density="compact" (ADR 0051) — default 44px vs compact desktop metrics, remove 24 × 24, a tap
+ *   removes one chip (Chromium and WebKit iPhone).
  * Firefox is not in this lane (no reliable touch emulation). Synthetic pointer events only test state machines.
  *
  *   node test/touch/touch.spec.mjs            (npm run test:touch; TOUCH_ONLY=<case substring> for a subset)
@@ -512,6 +514,7 @@ async function chromiumSemantics(browser) {
   const has = (sel) => page.evaluate((s) => document.querySelector(s).hasAttribute('data-td-pressed'), sel);
   try {
     await controlMatrix(tag, page, cdpInput(page, cdp));
+    await chipDensity(tag, page); // v0.141.0
 
     // v0.79.0: td-media-field corner tools on a real coarse pointer
     const mfTools = async () => {
@@ -1953,6 +1956,73 @@ async function lightboxSuite(browser) {
   }
 }
 
+/* ------------------------------------------------------------------ chip-input density="compact" (v0.141.0, ADR 0051) */
+
+/**
+ * v0.141.0: on a REAL coarse pointer (Chromium hasTouch + isMobile, WebKit iPhone 13) the default td-chip-input keeps the
+ * touch metrics (ADR 0019: box / chip ≥ 44px, remove 44 × 44), `density="compact"` on the HOST keeps the desktop ones
+ * (box = --td-field-h-md, chip / input = --td-chip-h, remove 24 × 24, input text ≥ 16px, options 44px), an ancestor
+ * attribute changes nothing; a tap on the 24px remove button removes that chip once. The 3-engine cascade version:
+ * src/form/td-v1410-chip-input-density.engines.browser-test.js.
+ */
+async function chipDensity(tag, page) {
+  await it(tag, 'chip-input density: default 44px, compact = desktop metrics + remove 24 × 24 + text ≥ 16px + options 44px, ancestor ignored; a tap removes one chip', async () => {
+    await load(page);
+    await page.evaluate(() => {
+      const host = document.getElementById('touch-extra');
+      const mk = (id, attrs) => `<td-chip-input id="${id}" aria-label="Thẻ" min-chars="0" value='["php","js"]' ${attrs}></td-chip-input>`;
+      host.insertAdjacentHTML('beforeend', `<div id="t-ci-wrap">${mk('t-ci-default', '')}${mk('t-ci-compact', 'density="compact"')}`
+        + `<div density="compact">${mk('t-ci-anc', '')}</div></div>`);
+      document.getElementById('t-ci-wrap').style.setProperty('inline-size', '340px');
+      window.__ci = { changes: 0 };
+      for (const el of host.querySelectorAll('td-chip-input')) {
+        el.options = [{ value: 'php', label: 'PHP' }, { value: 'js', label: 'JS' }, { value: 'css', label: 'CSS' }];
+      }
+      document.getElementById('t-ci-compact').addEventListener('change', () => { window.__ci.changes += 1; });
+    });
+    await page.waitForFunction(() => ['t-ci-default', 't-ci-compact', 't-ci-anc'].every((id) => document.querySelectorAll(`#${id} .td-chip-input__chip`).length === 2));
+    await frames(page, 2);
+    const m = await page.evaluate(() => {
+      const probe = (v) => { const p = document.createElement('div'); p.style.setProperty('height', v); document.body.append(p); const x = p.getBoundingClientRect().height; p.remove(); return x; };
+      const one = (id) => {
+        const el = document.getElementById(id);
+        const rm = el.querySelector('.td-chip-input__remove').getBoundingClientRect();
+        const input = el.querySelector('.td-chip-input__input');
+        return {
+          box: el.querySelector('.td-chip-input__box').getBoundingClientRect().height,
+          chip: el.querySelector('.td-chip-input__chip').getBoundingClientRect().height,
+          rw: rm.width, rh: rm.height, input: input.getBoundingClientRect().height, font: parseFloat(getComputedStyle(input).fontSize),
+        };
+      };
+      return { coarse: matchMedia('(pointer: coarse)').matches, fieldH: probe('var(--td-field-h-md)'), chipH: probe('var(--td-chip-h)'),
+        def: one('t-ci-default'), cmp: one('t-ci-compact'), anc: one('t-ci-anc') };
+    });
+    const near = (a, b) => Math.abs(a - b) <= 0.5;
+    const s = JSON.stringify(m);
+    expect(m.coarse, `not a coarse pointer: ${s}`);
+    expect(m.def.box >= 44 && m.def.chip >= 43.5 && near(m.def.rw, 44) && near(m.def.rh, 44) && m.def.font >= 16, `default ${s}`);
+    expect(near(m.cmp.box, m.fieldH) && near(m.cmp.chip, m.chipH) && near(m.cmp.input, m.chipH), `compact box / chip / input ${s}`);
+    expect(near(m.cmp.rw, 24) && near(m.cmp.rh, 24), `compact remove ${s}`);
+    expect(m.cmp.font >= 16, `compact input text ${s}`);
+    expect(m.anc.box >= 44 && near(m.anc.rw, 44), `ancestor attribute turned it on ${s}`);
+    // options keep 44px
+    await page.evaluate(() => document.getElementById('t-ci-compact').open());
+    await page.waitForFunction(() => { const mm = document.getElementById('t-ci-compact')._menuElement; return !!mm && mm.querySelectorAll('.td-chip-input__option').length > 0; });
+    await frames(page, 2);
+    const rows = await page.evaluate(() => [...document.getElementById('t-ci-compact')._menuElement.querySelectorAll('.td-chip-input__option')].map((o) => o.getBoundingClientRect().height));
+    expect(rows.every((x) => x >= 43.5), `option heights ${rows}`);
+    await page.evaluate(() => document.getElementById('t-ci-compact').close());
+    await frames(page, 2);
+    // a real tap on the 24px remove button of the first chip: one chip gone, one change
+    const p = await centre(page, '#t-ci-compact .td-chip-input__remove');
+    await page.touchscreen.tap(p.x, p.y);
+    await page.waitForFunction(() => document.querySelectorAll('#t-ci-compact .td-chip-input__chip').length === 1, null, { timeout: 5000 });
+    await frames(page, 2);
+    const st = await page.evaluate(() => ({ changes: window.__ci.changes, left: document.getElementById('t-ci-compact').getValue().map((x) => x.value) }));
+    expect(st.changes === 1 && st.left.join() === 'js', `tap on remove: ${JSON.stringify(st)}`);
+  });
+}
+
 /* ------------------------------------------------------------------ (c) WebKit iPhone smoke */
 
 async function webkitSmoke(browser) {
@@ -2165,6 +2235,7 @@ async function webkitSmoke(browser) {
       expect(true, '');
     });
 
+    await chipDensity(tag, page); // v0.141.0
     await controlMatrix(tag, page, syntheticInput(page));
     if (errors.length) failures.push(`${tag}: page errors — ${errors.slice(0, 3).join(' | ')}`);
   } finally {

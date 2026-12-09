@@ -349,6 +349,15 @@ const CASES = [
     },
   },
   {
+    // v0.141.0 (ADR 0051): density (mirrors the attribute, CSS only), assigned before the upgrade
+    tag: 'td-chip-input', attrs: { 'aria-label': 'Gọn' },
+    props: () => ({ density: 'compact' }),
+    check(el) {
+      expect(el.getAttribute('density')).to.equal('compact');
+      expect(Object.prototype.hasOwnProperty.call(el, 'density')).to.equal(false);
+    },
+  },
+  {
     tag: 'td-chip-input', attrs: { label: 'Thẻ' },
     props: () => ({ options: [{ value: 'php', label: 'PHP' }], value: [{ value: 'php', label: 'PHP' }], search: fn(), create: fn(),
       renderOption: fn(), renderChip: fn(), messages: { empty: 'Trống' } }),

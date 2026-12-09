@@ -4,6 +4,7 @@ Trạng thái: chấp nhận (2026-10-05). Nguồn: plan v0.36.2-touch (Codex pl
 vòng 3), đồng thuận Claude × Codex `/codex-think-about` (luật 1–15); yêu cầu owner 2026-10-05 ("ngoài responsive chuẩn ra
 thì còn phải hỗ trợ behaviors touch chuẩn nhất có thể cho toàn bộ components"). Số 0018 đã giữ chỗ cho chọn dòng bảng
 (v0.37). Luật chi tiết (kiểm được): [design/touch.md](../design/touch.md).
+Amended by [0051](0051-chip-input-density-compact.md) (`td-chip-input density="compact"`, 2026-12-10).
 
 ## Bối cảnh
 

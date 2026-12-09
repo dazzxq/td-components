@@ -14,6 +14,8 @@
  * v0.139.0 `backspace-arm`: .td-chip-input__chip[data-td-armed] = the last chip armed by a first Backspace — its remove
  * button wears the danger pair (--td-chip-remove-armed-fg / -bg, aliases of the td-action-button danger fg / hover fill);
  * size unchanged (touch too).
+ * v0.141.0 `density="compact"` (ADR 0051): under (pointer: coarse) the host attribute keeps the desktop box / chip / input
+ * row and a 24 × 24 remove button; options stay 44px.
  */
 @layer td.tokens {
 	:root {
@@ -541,11 +543,43 @@
 		td-chip-input:not(:defined) > .td-chip-input__native {
 			font-size: max(1rem, 1em);
 		}
+
+		/*
+		 * v0.141.0 density="compact" (ADR 0051, amends ADR 0019): an explicit per-instance opt-in (the host attribute
+		 * only, never an ancestor) keeps the desktop metrics on a coarse pointer — box = desktop field height, chip /
+		 * input row = --td-chip-h, remove button 24 × 24 (WCAG 2.5.8 AA minimum). The input text stays ≥ 16px (rule
+		 * above, iOS zoom) inside the fixed --td-chip-h row; the portaled options keep 44px.
+		 */
+		td-chip-input[density="compact"] .td-chip-input__box {
+			min-height: var(--td-field-h-md);
+		}
+
+		td-chip-input[density="compact"] .td-chip-input__chip {
+			min-height: var(--td-chip-h);
+		}
+
+		td-chip-input[density="compact"] .td-chip-input__remove {
+			width: 24px;
+			height: 24px;
+		}
+
+		td-chip-input[density="compact"] .td-chip-input__input {
+			min-height: 0;
+		}
+
+		td-chip-input[density="compact"] > .td-chip-input__native {
+			min-height: var(--td-field-h-md);
+		}
 	}
 
 	@media (pointer: coarse) and (scripting: enabled) {
 		td-chip-input[data-td-ssr]:not(:defined) > .td-chip-input__native {
 			height: var(--td-touch-min);
+		}
+
+		/* v0.141.0 density="compact": the SSR shell keeps the desktop box height */
+		td-chip-input[data-td-ssr][density="compact"]:not(:defined) > .td-chip-input__native {
+			height: var(--td-field-h-md);
 		}
 	}
 

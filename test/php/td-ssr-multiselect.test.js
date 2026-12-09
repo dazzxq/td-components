@@ -118,6 +118,31 @@ describe('php/td.php — td_multiselect (v0.28.0)', opts, () => {
     assert.ok(d.includes(`data-description="${esc('"><x>')}"`), d);
   });
 
+  test('v0.141.0 density (ADR 0051): element mode prints density="compact" on the host; other values / native mode ignored; reserved in attrs', () => {
+    const c = MULTISELECT_FIXTURES.cases.find((x) => x.id === 'm-compact');
+    const OTHER = ['comfortable', 'COMPACT', '', true, 1, null];
+    // one php process (explicit ids: nothing depends on the generated-id counter)
+    const calls = [
+      { fn: 'td_multiselect', args: ['k[]', { a: 'A' }, [], { element: true, id: 'k', density: 'compact' }] },
+      ...OTHER.map((density) => ({ fn: 'td_multiselect', args: ['k[]', { a: 'A' }, [], { element: true, id: 'k', density }] })),
+      { fn: 'td_multiselect', args: ['k[]', { a: 'A' }, [], { id: 'k', density: 'compact' }] }, // native mode
+      { fn: 'td_multiselect', args: ['k[]', { a: 'A' }, [], { element: true, id: 'k', attrs: { density: 'compact', DENSITY: 'compact' } }] },
+      { fn: 'td_multiselect', args: [...c.args.slice(0, 3), { ...c.args[3], element: true }] }, // the shared fixture case
+    ];
+    const outs = runPhp(calls, { baseUrl: BASE }).map((r, i) => {
+      assert.equal(r.error, undefined, `call ${i}: ${r.message}`);
+      return r.out;
+    });
+    assert.equal(outs[0], '<td-chip-input data-td-ssr="chip-input@1" id="k" name="k[]" selection-only density="compact">'
+      + '<select class="td-chip-input__native" id="k-select" name="k[]" multiple size="4"><option value="a">A</option></select></td-chip-input>');
+    OTHER.forEach((density, i) => assert.ok(!outs[1 + i].includes('density'), `${JSON.stringify(density)}: ${outs[1 + i]}`));
+    const nat = outs[1 + OTHER.length];
+    assert.ok(nat.startsWith('<div class="td-multiselect" id="k"><select') && !nat.includes('density'), nat);
+    const viaAttrs = outs[2 + OTHER.length]; // attrs cannot set it (owned name, any case)
+    assert.ok(!/density/i.test(viaAttrs), viaAttrs);
+    assert.ok(/^<td-chip-input [^>]*density="compact"/.test(outs[3 + OTHER.length]), outs[3 + OTHER.length]);
+  });
+
   test('test/ssr/fixtures/multiselect.html (browser fixture) is up to date', () => {
     assert.equal(readFileSync(MULTISELECT_FIXTURE_FILE, 'utf8'), renderMultiselectFixture(), 'stale fixture: run `node test/ssr/build-multiselect-fixture.mjs`');
   });

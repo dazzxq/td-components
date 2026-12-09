@@ -231,6 +231,7 @@ import module (ví dụ script không phải module chạy trước). Khi phần
 | `select-all` | boolean | `false` | 0.28.0 (cùng `selection-only`): dòng "Chọn tất cả (N)" đầu danh sách. |
 | `close-on-select` | boolean | `false` | 0.28.0 (cùng `selection-only`): đóng popup (và xoá chữ lọc) sau mỗi lần chọn. |
 | `backspace-arm` | boolean | `false` | **0.139.0** Xoá chip bằng Backspace hai bước: ô rỗng, Backspace lần đầu **đánh dấu** chip cuối (`data-td-armed`, nút xoá đổi màu đỏ, đọc `labels.armed`), lần hai mới xoá (như người dùng bấm nút xoá: có `change`). Focus luôn ở ô nhập. Không đặt → giữ hành vi cũ (Backspace ở đầu ô chuyển focus tới nút xoá, không xoá). Property `backspaceArm`. Xem [Bàn phím](#bàn-phím--trợ-năng). |
+| `density` | `compact` | — | **0.141.0** Trên con trỏ thô (điện thoại, iPad) giữ số đo desktop: khung cao như ô nhập desktop, chip / ô nhập `--td-chip-h`, nút xoá 24 × 24; chữ ô nhập vẫn ≥ 16 px, option gợi ý vẫn 44 px. Chỉ có tác dụng đặt **trên chính phần tử** (không qua phần tử cha); giá trị khác = mặc định 44 px. Chuột / con trỏ mịn: không đổi gì. Property `density`. Xem [Cảm ứng](#cảm-ứng). |
 | `helper-text` | string | — | **0.54.0** Gợi ý dưới control (chữ, 1–2 câu): ẩn và rời khỏi mô tả khi có lỗi. Nội dung giàu (link, `<code>`): `<td-hint>` con — xem [Hint](hint.md). Property `helperText`, `setHelper(msg)`, `helperMessage`. |
 
 Tất cả được cập nhật tại chỗ (giữ focus, giữ chữ đang gõ); riêng `label` render lại cấu trúc nhưng vẫn giữ chữ và vị trí
@@ -247,6 +248,7 @@ focus.
 | `renderOption` | `(item, { query }) => Node \| string` \| `null` | Nội dung một gợi ý. |
 | `renderChip` | `(item) => Node \| string` \| `null` | Nội dung một chip. |
 | `backspaceArm` | `boolean` | 0.139.0: phản chiếu attribute `backspace-arm`. |
+| `density` | `'compact' \| ''` | 0.141.0: phản chiếu attribute `density` (đọc ra `''` khi vắng hoặc giá trị khác `compact`). Gán `null` / `''` → bỏ attribute. Chỉ CSS, đổi tại chỗ. |
 | `messages` | `Object \| null` | Ghi đè `TdChipInput.labels` cho **riêng** phần tử này (xem [Hook](#hook--tuỳ-chọn)). |
 | `lastResults` | `Array` (read-only) | Các mục đã chuẩn hoá của lần tìm gần nhất (bao gồm cả mục đã chọn). |
 | `getValue()` | `() => Object[]` | Bản sao danh sách mục. |
@@ -505,6 +507,16 @@ Xem [Bảo mật](../guides/security.md).
 ## Cảm ứng
 
 - Option gợi ý và nút xoá chip có hình nhấn; hover chỉ trên con trỏ mịn. Hộp nhập không có hình nhấn (focus ring là phản hồi).
+- Mặc định trên con trỏ thô: khung, chip ≥ 44 px, nút xoá 44 × 44, chữ ô nhập ≥ 16 px.
+- **0.141.0 `density="compact"`** ([ADR 0051](../internal/decisions/0051-chip-input-density-compact.md)): instance đó giữ số đo
+  desktop trên con trỏ thô (khung `--td-field-h-md`, chip / ô nhập `--td-chip-h`), nút xoá **24 × 24** (mức tối thiểu WCAG
+  2.5.8), chữ ô nhập vẫn ≥ 16 px, option gợi ý vẫn 44 px. Vỏ SSR (`td_multiselect` `'density' => 'compact'`) cao bằng ô
+  desktop trước khi nâng cấp. Đánh đổi: nút xoá nhỏ khó chạm hơn — chỉ bật cho màn hình soạn thảo dùng như desktop
+  (iPad ngang), không bật cho form người dùng cuối.
+
+  ```html
+  <td-chip-input name="tags[]" label="Thẻ" density="compact"></td-chip-input>
+  ```
 
 Chuẩn chung: [Cảm ứng](../guides/touch.md).
 

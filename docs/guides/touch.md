@@ -41,6 +41,11 @@ Site không phải bật gì: import component như cũ là có. Trang này nói
 **`:active` riêng của site**: luật của kit nằm trong `@layer td.component`; luật không layer của site luôn thắng, không cần
 `!important`.
 
+**Ô chip gọn trên iPad** (0.141.0): `<td-chip-input density="compact">` giữ số đo desktop trên con trỏ thô (nút xoá 24 × 24,
+chữ vẫn ≥ 16 px, option vẫn 44 px) — ngoại lệ opt-in **từng phần tử**, chỉ cho màn hình soạn thảo dùng như desktop
+([ADR 0051](../internal/decisions/0051-chip-input-density-compact.md), [chip input](../components/chip-input.md#cảm-ứng)).
+Không có cách bật cho cả trang.
+
 **Hover trên máy lai** (laptop cảm ứng có chuột, iPad + trackpad): kit chủ đích bỏ hover khi con trỏ chính là cảm ứng. Site
 cần hover ở đó thì tự thêm luật ở layer của site.
 

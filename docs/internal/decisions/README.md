@@ -25,7 +25,7 @@ và cách đổi quyết định: [docs-standard.md](../docs-standard.md#adr).
 | [0016](0016-toast-placement.md) | Toast: 6 vị trí logic, một portal root, giữ token neo cũ như "stack legacy" | Accepted 2026-10-05 |
 | [0017](0017-shared-check-mark.md) | Ô tick chung: một phần hình `.td-check` = hình của `td-checkbox` cho mọi "tick để chọn" | Accepted 2026-10-05 |
 | [0018](0018-table-row-selection.md) | `td-table` chọn dòng: bảng tĩnh + một checkbox mỗi dòng, danh tính theo khoá, form-associated opt-in | Accepted 2026-10-05 |
-| [0019](0019-touch-standard.md) | Chuẩn hành vi cảm ứng toàn kit | Accepted 2026-10-05 |
+| [0019](0019-touch-standard.md) | Chuẩn hành vi cảm ứng toàn kit | Accepted 2026-10-05 (amended by 0051) |
 | [0020](0020-theme-scope-portal.md) | Theme theo vùng + cầu portal | Accepted 2026-10-05 |
 | [0021](0021-media-gallery-form-shape.md) | Gallery ảnh: element riêng, hai dạng FormData, fail closed không bao giờ "xoá hết" | Accepted 2026-10-05 (phụ lục 2026-10-06) |
 | [0022](0022-check-matrix-grid-form-shape.md) | `td-check-matrix`: `role=grid` + checkbox native, FormData đủ tập nhóm theo cột + marker + sentinel `_v` | Accepted 2026-10-06 |
@@ -57,3 +57,4 @@ và cách đổi quyết định: [docs-standard.md](../docs-standard.md#adr).
 | [0048](0048-media-picker-grid-drop-pipeline.md) | td-media-picker thả file vào lưới: dùng lại máy upload của dropzone, xem trước bằng giải mã có resize | Accepted 2026-10-31 |
 | [0049](0049-rich-text-prosemirror-engine.md) | td-rich-text chạy trên ProseMirror trực tiếp, engine vendor opt-in | Accepted 2026-10-30 |
 | [0050](0050-docs-organisation.md) | Tổ chức docs: Diátaxis + ADR + test chạy được + lớp QA gọn | Accepted 2026-12-03 |
+| [0051](0051-chip-input-density-compact.md) | `td-chip-input density="compact"`: số đo desktop trên con trỏ thô, opt-in từng instance (bổ sung ADR 0019) | Accepted 2026-12-10 |

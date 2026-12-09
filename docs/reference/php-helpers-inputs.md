@@ -122,7 +122,8 @@ sau khi nâng cấp = thứ tự **chọn** của người dùng.
 | `select_all` | element: `true` → dòng "Chọn tất cả (N)" |
 | `max_items` | element: số mục tối đa (≥ 1) → `max-items` (chế độ native không giới hạn được — server tự kiểm) |
 | `close_on_select` | element: đóng popup sau mỗi lần chọn |
-| `attrs` | attribute thêm trên **wrapper / host** (allowlist). Element: giữ chỗ (bỏ khỏi `attrs`, không phân biệt hoa thường) `id` `class` `label` `placeholder` `selection-only` `select-all` `max-items` `close-on-select` `name` `value` `required` `disabled` `aria-label` `aria-labelledby` `value-key` `label-key` `min-chars` `search-delay` `allow-create` `show-on-focus` `max-length` `error-text` + mọi `data-td-*` |
+| `density` | 0.141.0, element: `'compact'` → `density="compact"` trên host (số đo desktop trên con trỏ thô, nút xoá 24 × 24, vỏ SSR cao bằng ô desktop — [chip input](../components/chip-input.md#cảm-ứng), [ADR 0051](../internal/decisions/0051-chip-input-density-compact.md)); giá trị khác bị bỏ qua; chế độ native không in |
+| `attrs` | attribute thêm trên **wrapper / host** (allowlist). Element: giữ chỗ (bỏ khỏi `attrs`, không phân biệt hoa thường) `id` `class` `label` `placeholder` `selection-only` `select-all` `max-items` `close-on-select` `name` `value` `required` `disabled` `aria-label` `aria-labelledby` `value-key` `label-key` `min-chars` `search-delay` `allow-create` `show-on-focus` `max-length` `error-text` `helper-text` `density` + mọi `data-td-*` |
 
 Kết quả (element, thực tế in liền một dòng):
 

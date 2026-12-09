@@ -22,7 +22,9 @@
     { "id": "m-xss", "args": ["x\"y[]", [{ "value": "<b>v</b>", "label": "<img src=x onerror=alert(1)>" }, { "label": "<script>g</script>", "options": [{ "value": "q\"", "label": "\"q\"" }] }], ["q\""], { "id": "m-xss", "label": "<i>nhãn</i>" }],
       "expect": { "values": ["q\""], "leaves": 2, "groups": ["<script>g</script>"], "name": "x\"y[]", "label": "<i>nhãn</i>" } },
     { "id": "m-focus", "browser": "focus", "args": ["focus[]", { "a": "A", "b": "B", "c": "C" }, ["a"], { "id": "m-focus", "label": "Đang chọn" }],
-      "expect": { "values": ["a"], "leaves": 3, "name": "focus[]" } }
+      "expect": { "values": ["a"], "leaves": 3, "name": "focus[]" } },
+    { "id": "m-compact", "args": ["k[]", { "a": "A", "b": "B" }, ["a"], { "id": "m-compact", "label": "Gọn", "density": "compact", "size": 2 }],
+      "expect": { "values": ["a"], "leaves": 2, "name": "k[]", "label": "Gọn" } }
   ],
   "nativeCases": [
     { "id": "n-basic", "args": ["roles[]", { "admin": "Quản trị", "editor": "Biên tập", "viewer": "Xem" }, ["admin", "viewer"], { "label": "Vai trò", "id": "n-basic" }], "submit": [["roles[]", "admin"], ["roles[]", "viewer"]] },

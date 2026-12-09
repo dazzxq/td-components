@@ -2311,7 +2311,8 @@ namespace {
      * a group is ['label' => …, 'disabled' => bool, 'options' => [same leaf shapes]] → `<optgroup>` (one level).
      * $selected: the selected values (compared as strings). Options: label, id (host / wrapper; select = {id}-select),
      * class, required, disabled, aria_label (names the select), size (rows of the native list, default 4); element mode
-     * only: placeholder, select_all (bool), max_items (int), close_on_select (bool). attrs → the host / wrapper
+     * only: placeholder, select_all (bool), max_items (int), close_on_select (bool), density ('compact' → host
+     * `density="compact"`: desktop metrics on a coarse pointer, v0.141.0 ADR 0051; any other value ignored). attrs → the host / wrapper
      * (allowlisted; element mode: names the component reads and data-td-* are reserved).
      */
     function td_multiselect(string $name, array $options, array $selected = [], array $o = []): string
@@ -2342,11 +2343,13 @@ namespace {
                 'select-all' => !empty($o['select_all']),
                 'max-items' => Td::intOpt($o['max_items'] ?? null, 1),
                 'close-on-select' => !empty($o['close_on_select']),
+                'density' => ($o['density'] ?? null) === 'compact' ? 'compact' : null, // v0.141.0 (ADR 0051)
                 'helper-text' => $help,
             ], $taken);
             $taken = td__reserve(['id', 'class', 'label', 'placeholder', 'selection-only', 'select-all', 'max-items',
                 'close-on-select', 'name', 'value', 'required', 'disabled', 'aria-label', 'aria-labelledby', 'value-key',
-                'label-key', 'min-chars', 'search-delay', 'allow-create', 'show-on-focus', 'max-length', 'error-text', 'helper-text'],
+                'label-key', 'min-chars', 'search-delay', 'allow-create', 'show-on-focus', 'max-length', 'error-text', 'helper-text',
+                'density'],
                 $extra, $taken);
         } else {
             $html = '<div' . Td::ownAttrs(['class' => 'td-multiselect' . Td::classTokens($o['class'] ?? null), 'id' => $id], $taken);

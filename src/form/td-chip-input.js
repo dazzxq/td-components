@@ -133,6 +133,8 @@ export function parseChipItems(str) {
  * @attr {boolean} selection-only - v0.28.0: pick only from options / results (multi-select, rows toggle, ✓ shown)
  * @attr {boolean} select-all - v0.28.0 (with selection-only): "select all shown" first row
  * @attr {boolean} backspace-arm - v0.139.0: two-step Backspace delete from an empty box (arm the last chip, then remove)
+ * @attr {string} density - v0.141.0: `compact` keeps the desktop box / chip / input metrics on a coarse pointer (remove
+ *   button 24 × 24; options keep 44px). CSS only (ADR 0051); any other value = the default touch metrics (ADR 0019)
  * @attr {boolean} close-on-select - v0.28.0 (with selection-only): close the popup after each toggle
  * @attr {string} create-label - v0.87.0 (with selection-only): a pinned "add new" action row at the bottom of the list
  *   (`create` event `{ query }`; empty = off). v0.117.0: also with `allow-create` (normal mode): an action row after the
@@ -148,6 +150,7 @@ export function parseChipItems(str) {
  * @property {(text: string) => (Object|null|Promise<Object|null>)} create - Build an item from typed text (null = none)
  * @property {(item: Object, ctx: { query: string }) => Node|string} renderOption - Option content (Node or text)
  * @property {(item: Object) => Node|string} renderChip - Chip content (Node or text)
+ * @property {string} density - v0.141.0: mirrors the `density` attribute ('compact' | '')
  * @property {Object} messages - Per-instance overrides of `TdChipInput.labels` (`labels` is the native form-control
  *   property: the associated `<label>` elements)
  * @property {Array} lastResults - Normalised items of the last completed search (read-only)
@@ -406,6 +409,16 @@ export class TdChipInput extends TdFormElement {
   set createLabel(v) {
     if (v == null || v === false || String(v) === '') this.removeAttribute('create-label');
     else this.setAttribute('create-label', String(v));
+  }
+
+  /**
+   * v0.141.0 (ADR 0051): mirrors `density` — `'compact'` or `''` (absent / any other value = the default touch
+   * metrics). CSS only: no re-render, not observed.
+   */
+  get density() { return this.getAttribute('density') === 'compact' ? 'compact' : ''; }
+  set density(v) {
+    if (v == null || v === false || String(v) === '') this.removeAttribute('density');
+    else this.setAttribute('density', String(v));
   }
 
   get renderOption() { return this._renderOption; }
