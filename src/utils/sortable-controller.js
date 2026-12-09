@@ -394,6 +394,8 @@ export class SortableController {
     const g = this._g;
     if (g && g.mode === 'lifted') {
       if (!this._reconciled(g)) return;
+      // v0.141.0 (impl review ISSUE-1): enabled() is re-read before any lifted move / drop — off → cancel (lift rolled back)
+      if (!this._enabled()) { this.cancel('disabled'); return; }
       if (hit.item === g.item) {
         this._drop(g.source);
         return;
@@ -426,6 +428,7 @@ export class SortableController {
   _drop(source) {
     const g = this._g;
     if (!g || !this._reconciled(g)) return;
+    if (!this._enabled()) { this.cancel('disabled'); return; } // turned off while lifted: rolled back, no commit
     const item = g.item;
     const from = g.origin;
     this._end();
@@ -448,6 +451,7 @@ export class SortableController {
     if (!g || g.mode !== 'lifted' || e.target !== g.handle) return;
     if (!NAV_KEYS.has(e.key) || e.altKey || e.ctrlKey || e.metaKey) return;
     e.preventDefault();
+    if (!this._enabled()) { this.cancel('disabled'); return; } // turned off while lifted: rolled back, nothing moves
     const items = this._items();
     const cur = items.indexOf(g.item);
     if (cur < 0) return;

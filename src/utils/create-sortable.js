@@ -119,8 +119,12 @@ export function createSortable(container, opts) {
   const hadHost = container.hasAttribute(HOST);
   if (!hadHost) container.setAttribute(HOST, table ? 'table' : '');
 
-  /** handles the facade changed: class / type / aria-label it added, describedby token it appended */
-  const owned = { cls: new Set(), type: new Set(), name: new Set(), desc: new Set() };
+  /**
+   * handles the facade changed: class / type it added, describedby token it appended; `name`: handle → the aria-label
+   * the facade last wrote (impl review ISSUE-2: an app label set later — a different value or aria-labelledby — wins
+   * and is never overwritten or removed)
+   */
+  const owned = { cls: new Set(), type: new Set(), name: new Map(), desc: new Set() };
   let destroyed = false;
   /** @type {SortableController|null} */
   let ctl = null;
@@ -149,7 +153,7 @@ export function createSortable(container, opts) {
   /** @private upgrade every current handle (idempotent: writes only what differs) */
   const sync = () => {
     if (destroyed) return;
-    for (const set of Object.values(owned)) for (const el of set) if (!container.contains(el)) set.delete(el);
+    for (const set of Object.values(owned)) for (const el of [...set.keys()]) if (!container.contains(el)) set.delete(el);
     items().forEach((item, i) => {
       const h = handleOf(item);
       if (!h) return;
@@ -157,10 +161,14 @@ export function createSortable(container, opts) {
       if (h.localName === 'button' && !h.hasAttribute('type')) { h.setAttribute('type', 'button'); owned.type.add(h); }
       const desc = (h.getAttribute('aria-describedby') || '').split(/\s+/).filter(Boolean);
       if (!desc.includes(help.id)) { h.setAttribute('aria-describedby', [...desc, help.id].join(' ')); owned.desc.add(h); }
-      if (owned.name.has(h) || (!h.hasAttribute('aria-label') && !h.hasAttribute('aria-labelledby'))) {
+      const mine = owned.name.get(h);
+      const appNamed = h.hasAttribute('aria-labelledby')
+        || (h.hasAttribute('aria-label') && (mine === undefined || h.getAttribute('aria-label') !== mine));
+      if (appNamed) owned.name.delete(h);
+      else {
         const name = formatLabel(labels.handle, { name: nameOf(item, i) });
         if (h.getAttribute('aria-label') !== name) h.setAttribute('aria-label', name);
-        owned.name.add(h);
+        owned.name.set(h, name);
       }
     });
   };
@@ -248,7 +256,7 @@ export function createSortable(container, opts) {
       container.removeEventListener('keydown', onKeyCapture, true);
       for (const h of owned.cls) h.classList.remove(HANDLE);
       for (const h of owned.type) h.removeAttribute('type');
-      for (const h of owned.name) h.removeAttribute('aria-label');
+      for (const [h, name] of owned.name) if (h.getAttribute('aria-label') === name) h.removeAttribute('aria-label');
       for (const h of owned.desc) {
         const rest = (h.getAttribute('aria-describedby') || '').split(/\s+/).filter((t) => t && t !== help.id);
         if (rest.length) h.setAttribute('aria-describedby', rest.join(' '));

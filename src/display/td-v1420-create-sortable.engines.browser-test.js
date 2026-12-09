@@ -211,6 +211,63 @@ describe('createSortable (v0.141.0): table rows with attached error rows', funct
     await sendKeys({ press: 'Escape' });
   });
 
+  it('enabled() turning false while lifted: arrow, tap-to-move, Space and focus-out cancel (rolled back, no callback)', async () => {
+    let on = true;
+    const { tbody, rec, wrap } = setup({ enabled: () => on });
+    const h = handle(tbody, 'a');
+    // arrow after disable
+    h.focus();
+    await sendKeys({ press: 'Space' });
+    await sendKeys({ press: 'ArrowDown' });
+    expect(seq(tbody)).to.equal('b a !a c !c d');
+    on = false;
+    await sendKeys({ press: 'ArrowDown' });
+    expect(seq(tbody)).to.equal('a !a b c !c d', 'rolled back, not moved');
+    expect(!!tbody.querySelector('[data-td-sort-state]')).to.equal(false);
+    // Space drop after disable
+    on = true;
+    h.focus();
+    await sendKeys({ press: 'Space' });
+    await sendKeys({ press: 'ArrowDown' });
+    on = false;
+    await sendKeys({ press: 'Space' });
+    expect(seq(tbody)).to.equal('a !a b c !c d');
+    // tap-to-move after disable
+    on = true;
+    h.click();
+    on = false;
+    handle(tbody, 'd').click();
+    expect(seq(tbody)).to.equal('a !a b c !c d');
+    // focus-out after disable
+    on = true;
+    h.focus();
+    await sendKeys({ press: 'Space' });
+    await sendKeys({ press: 'ArrowDown' });
+    on = false;
+    wrap.querySelector('#outside').focus();
+    await wait();
+    expect(seq(tbody)).to.equal('a !a b c !c d');
+    expect(rec).to.deep.equal([], 'no callback in any case');
+    noTraces(tbody);
+  });
+
+  it('an app aria-label / aria-labelledby set after creation wins: sync never overwrites it, destroy never removes it', async () => {
+    const { tbody, s } = setup();
+    const a = handle(tbody, 'a');
+    const b = handle(tbody, 'b');
+    expect(a.getAttribute('aria-label')).to.equal('Sắp xếp Dòng a');
+    a.setAttribute('aria-label', 'Kéo A');
+    b.setAttribute('aria-labelledby', 'hint-b');
+    s.refresh();
+    tbody.append(tbody.querySelector('tr[data-id="d"]')); // a childList change → sync
+    await wait();
+    s.refresh();
+    expect(a.getAttribute('aria-label')).to.equal('Kéo A');
+    s.destroy();
+    expect(a.getAttribute('aria-label')).to.equal('Kéo A', 'destroy keeps the app label');
+    expect(b.getAttribute('aria-labelledby')).to.equal('hint-b');
+  });
+
   it('a press on an input / td-dropdown in a row never drags', async () => {
     const { tbody, rec } = setup();
     for (const el of [tbody.querySelector('tr[data-id="a"] input'), tbody.querySelector('tr[data-id="a"] td-dropdown')]) {
