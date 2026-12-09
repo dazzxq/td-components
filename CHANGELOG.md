@@ -7,6 +7,14 @@ All notable changes to **td-components** are documented here.
 ### Docs
 - Docs: tổ chức lại docs (AGENTS.md, docs-standard.md, lớp QA, roadmap Now/Next/Later, dọn plans).
 
+## 0.140.0
+
+### Fixed
+- `td-dropdown` trên iOS / iPadOS Safari: danh sách có nhóm, dòng giàu thông tin, phông xem trước hoặc `renderOption` vuốt cuộn được trở lại. Trình nghe `scroll` (capture trên `window` / ShadowRoot) bắt cả cuộn của chính danh sách, rồi đặt lại vị trí menu mỗi khung hình: gỡ / ghi lại `max-height` của vùng cuộn và gán lại `scrollTop`, chính lần gán đó lại sinh `scroll` → vòng lặp ~60 lần/giây, cắt ngang cú vuốt và quán tính. Giờ cuộn bên trong menu không đặt lại vị trí (không làm trigger di chuyển); cuộn trang vẫn đặt lại như cũ; `scrollTop` chỉ được gán khi khác. Vuốt không chọn option, chạm mới chọn (không đổi). Chưa kiểm trên iPhone thật trong kit (Playwright không vuốt được WebKit): dcms2 kiểm trên máy sau khi nâng. (dcms2 09/12)
+
+### Changed
+- Tiêu đề nhóm của `td-dropdown` không còn lẫn với option: chữ in hoa, giãn chữ 0.06em, đệm trên 10px, đường kẻ mảnh `--td-color-border` phía trên mọi nhóm không đứng đầu danh sách. Vẫn cỡ `--td-text-xs` đậm vừa, màu `--td-color-text-muted` (`--td-color-text-subtle` dưới 4.5:1 cho chữ nên không dùng). Không chọn được, phím điều hướng bỏ qua như trước. `td-chip-input` không đổi. (dcms2 09/12)
+
 ## 0.139.0
 
 ### Added

@@ -701,6 +701,51 @@ async function chromiumSemantics(browser) {
       expect(await page.evaluate(() => window.__cp.change) === 0, 'a swipe picked a preset');
     });
 
+    await it(tag, 'dropdown (v0.140.0): a vertical swipe on a grouped list scrolls it, picks nothing, never re-places the menu, page still', async () => {
+      await load(page);
+      await page.evaluate(() => {
+        const d = document.createElement('td-dropdown');
+        d.id = 't-dd-groups';
+        d.setAttribute('aria-label', 'Font');
+        d.setAttribute('search', '');
+        d.groups = [{ key: 'page', label: '' }, { key: 'serif', label: 'Serif' }, { key: 'sans', label: 'Sans serif' }];
+        const opts = [{ value: '_page', label: 'Mặc định trang', group: 'page' }];
+        for (const g of ['serif', 'sans']) for (let i = 0; i < 10; i++) opts.push({ value: g + i, label: g + ' ' + i, group: g });
+        d.options = opts;
+        d.value = '_page';
+        window.__ddChange = 0;
+        d.addEventListener('change', () => { window.__ddChange++; });
+        document.body.prepend(d);
+        window.scrollTo(0, 0);
+      });
+      await page.tap('#t-dd-groups .td-dropdown__trigger');
+      const sc = '.td-dropdown__menu[data-state="open"] .td-dropdown__scroller';
+      await page.locator(sc).waitFor();
+      await settle(page, '.td-dropdown__menu[data-state="open"]');
+      const s0 = await page.evaluate((s) => {
+        const d = document.getElementById('t-dd-groups');
+        window.__ddPlace = 0;
+        const orig = d._placeMenu;
+        d._placeMenu = function (...a) { window.__ddPlace++; return orig.apply(this, a); };
+        const el = document.querySelector(s);
+        return { top: el.scrollTop, room: el.scrollHeight - el.clientHeight, y: window.scrollY, measured: d._measured };
+      }, sc);
+      expect(s0.measured && s0.room > 40, `not a measured scrolling list (${JSON.stringify(s0)})`);
+      const b = await page.locator(sc).boundingBox();
+      const x = b.x + b.width / 2;
+      await touchDrag(cdp, [{ x, y: b.y + b.height - 12 }, { x, y: b.y + 12 }], { durationMs: 240 });
+      await frames(page, 4);
+      const s1 = await page.evaluate((s) => ({ top: document.querySelector(s)?.scrollTop ?? -1, y: window.scrollY,
+        v: document.getElementById('t-dd-groups').value, c: window.__ddChange, place: window.__ddPlace,
+        open: !!document.querySelector('.td-dropdown__menu[data-state="open"]') }), sc);
+      await page.evaluate(() => document.getElementById('t-dd-groups')?.remove());
+      expect(s1.open, 'the swipe closed the menu');
+      expect(s1.top > s0.top, `the list did not scroll (${s0.top} → ${s1.top})`);
+      expect(s1.y === s0.y, `page scrolled ${s0.y} → ${s1.y}`);
+      expect(s1.v === '_page' && s1.c === 0, `a swipe picked ${s1.v} (${s1.c} change events)`);
+      expect(s1.place === 0, `the in-menu scroll re-placed the menu ${s1.place}×`);
+    });
+
     // A6: sortable slop
     const list = 'td-sortable[label="Thứ tự section"]';
     const handle = `${list} [data-td-sort-item] .td-sortable__handle`;

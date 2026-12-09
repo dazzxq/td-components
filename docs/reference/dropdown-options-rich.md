@@ -41,6 +41,8 @@ dd.options = [
   - Option có `group` lạ hoặc không có `group` → xếp cuối, không tiêu đề.
   - Khi chưa có `groups`, `group` bị bỏ qua (danh sách phẳng như cũ).
   - Nhóm không còn option nào (vd sau khi lọc) thì ẩn cả tiêu đề.
+  - Tiêu đề trông khác option (0.140.0): chữ nhỏ in hoa, giãn chữ, màu `--td-color-text-muted`, đường kẻ mảnh
+    `--td-color-border` phía trên mọi nhóm không đứng đầu danh sách.
   - Tiêu đề không chọn được, và ↑↓ / Home / End / PageUp / PageDown / type-ahead bỏ qua nó.
   - `getSelectedItem()` và `options` vẫn là mảng gốc của bạn.
 - **Tìm kiếm:** mặc định tìm trên `label`, `description` và `keywords` (không dấu, không phân biệt hoa thường).

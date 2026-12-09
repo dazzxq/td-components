@@ -7562,13 +7562,22 @@
 		flex-direction: column;
 	}
 
+	/* v0.140.0 (dcms2): a header must not read as an option — a hairline above every group that does not open the list,
+	   uppercase + tracking, more room above. Colour stays text-muted (text-subtle is under 4.5:1 for text). */
+	.td-dropdown__group:not(:first-child) {
+		margin-block-start: var(--td-space-2xs);
+		border-block-start: 1px solid var(--td-color-border);
+	}
+
 	.td-dropdown__group-label {
-		padding: 8px var(--td-option-pad-x) 2px;
+		padding: 10px var(--td-option-pad-x) 4px;
 		overflow: hidden;
 		font-size: var(--td-text-xs);
 		font-weight: var(--td-fw-semibold);
 		color: var(--td-color-text-muted);
 		text-overflow: ellipsis;
+		text-transform: uppercase;
+		letter-spacing: 0.06em;
 		white-space: nowrap;
 		user-select: none;
 	}

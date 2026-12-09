@@ -405,7 +405,13 @@ export class TdDropdown extends TdFormElement {
       const t = e.target;
       if (trigger && t instanceof Node && t !== trigger && composedContains(t, trigger)) this._updatePosition();
     };
-    this._boundOnScroll = () => {
+    this._boundOnScroll = (e) => {
+      // v0.140.0: a capture listener also sees the menu's OWN scroller. Scrolling inside the menu cannot move the
+      // trigger, and re-placing on it (measured mode drops + re-writes the scroller max-height and scrollTop each frame)
+      // cut a finger pan / momentum in iOS WebKit → ignore scrolls whose target is the menu or inside it.
+      const t = e && e.target;
+      const menu = this._menuElement;
+      if (menu && t instanceof Node && menu.contains(t)) return;
       if (this._scrollRafId) return;
       this._scrollRafId = requestAnimationFrame(() => {
         this._scrollRafId = null;
@@ -2632,7 +2638,7 @@ export class TdDropdown extends TdFormElement {
     const side = cb
       ? this._placeInBlock(rect, menu, scroller, listMax, cb)
       : placeFloating(rect, menu, { width: 'match', list: scroller, listMax }).side;
-    if (scrollTop != null) scroller.scrollTop = scrollTop;
+    if (scrollTop != null && scroller.scrollTop !== scrollTop) scroller.scrollTop = scrollTop; // v0.140.0: no needless write (each write fires scroll)
     menu.setAttribute('data-placement', side);
   }
 

@@ -478,6 +478,8 @@ Xem [Bảo mật](../guides/security.md).
 ## Cảm ứng
 
 - Trigger và hàng option có hình nhấn (`--td-option-pressed-bg`); hover chỉ trên con trỏ mịn — không còn hàng "dính" màu sau khi chạm. `<select>` native (chế độ nâng cấp) do trình duyệt vẽ.
+- Vuốt danh sách thì danh sách cuộn, không chọn option; chạm (không di ngón) mới chọn. Từ 0.140.0, cuộn bên trong menu
+  không đặt lại vị trí menu (trước đó danh sách có nhóm / dòng giàu thông tin / `renderOption` không vuốt được trên iOS).
 
 Chuẩn chung: [Cảm ứng](../guides/touch.md).
 
