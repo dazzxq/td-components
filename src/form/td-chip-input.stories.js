@@ -69,6 +69,7 @@ export default {
     required: { control: 'boolean' },
     disabled: { control: 'boolean' },
     'error-text': { control: 'text' },
+    'backspace-arm': { control: 'boolean' },
   },
 };
 
@@ -80,13 +81,15 @@ export const Tags = {
       + `${attr('placeholder', args.placeholder)}${flag('allow-create', args['allow-create'])}`
       + `${flag('show-on-focus', args['show-on-focus'])}${attr('max-items', args['max-items'])}${attr('min-chars', args['min-chars'])}`
       + `${flag('required', args.required)}${flag('disabled', args.disabled)}${attr('error-text', args['error-text'])}`
+      + `${flag('backspace-arm', args['backspace-arm'])}`
       + ' value=\'["php","laravel"]\'></td-chip-input>'
       + '<p class="sb-note">Gõ để lọc (không dấu cũng được), ↓/↑ chọn, Enter thêm, Esc đóng / xoá chữ. '
-      + 'Backspace hoặc ← ở đầu ô → vào các thẻ; ←/→/Home/End di chuyển, Delete xoá.</p></div>';
+      + 'Backspace hoặc ← ở đầu ô → vào các thẻ; ←/→/Home/End di chuyển, Delete xoá. '
+      + 'Bật backspace-arm: ô rỗng, Backspace lần đầu đánh dấu thẻ cuối (nút x đỏ), lần hai mới xoá.</p></div>';
   },
   args: {
     label: 'Từ khóa', placeholder: 'Nhập từ khóa…', 'allow-create': true, 'show-on-focus': false, 'max-items': '',
-    'min-chars': 1, required: false, disabled: false, 'error-text': '',
+    'min-chars': 1, required: false, disabled: false, 'error-text': '', 'backspace-arm': false,
   },
 };
 

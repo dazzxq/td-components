@@ -230,6 +230,7 @@ import module (ví dụ script không phải module chạy trước). Khi phần
 | `selection-only` | boolean | `false` | 0.28.0: chỉ chọn từ `options` / `search()`, mục lật chọn, ô tick trên mỗi mục (0.36.0: ô tick chung) (mục 11). Tự bật khi nâng cấp `<select multiple>`. |
 | `select-all` | boolean | `false` | 0.28.0 (cùng `selection-only`): dòng "Chọn tất cả (N)" đầu danh sách. |
 | `close-on-select` | boolean | `false` | 0.28.0 (cùng `selection-only`): đóng popup (và xoá chữ lọc) sau mỗi lần chọn. |
+| `backspace-arm` | boolean | `false` | **0.139.0** Xoá chip bằng Backspace hai bước: ô rỗng, Backspace lần đầu **đánh dấu** chip cuối (`data-td-armed`, nút xoá đổi màu đỏ, đọc `labels.armed`), lần hai mới xoá (như người dùng bấm nút xoá: có `change`). Focus luôn ở ô nhập. Không đặt → giữ hành vi cũ (Backspace ở đầu ô chuyển focus tới nút xoá, không xoá). Property `backspaceArm`. Xem [Bàn phím](#bàn-phím--trợ-năng). |
 | `helper-text` | string | — | **0.54.0** Gợi ý dưới control (chữ, 1–2 câu): ẩn và rời khỏi mô tả khi có lỗi. Nội dung giàu (link, `<code>`): `<td-hint>` con — xem [Hint](hint.md). Property `helperText`, `setHelper(msg)`, `helperMessage`. |
 
 Tất cả được cập nhật tại chỗ (giữ focus, giữ chữ đang gõ); riêng `label` render lại cấu trúc nhưng vẫn giữ chữ và vị trí
@@ -245,6 +246,7 @@ focus.
 | `create` | `(text: string) => Object \| null \| Promise<Object \| null>` \| `null` | Dựng mục từ chữ gõ. |
 | `renderOption` | `(item, { query }) => Node \| string` \| `null` | Nội dung một gợi ý. |
 | `renderChip` | `(item) => Node \| string` \| `null` | Nội dung một chip. |
+| `backspaceArm` | `boolean` | 0.139.0: phản chiếu attribute `backspace-arm`. |
 | `messages` | `Object \| null` | Ghi đè `TdChipInput.labels` cho **riêng** phần tử này (xem [Hook](#hook--tuỳ-chọn)). |
 | `lastResults` | `Array` (read-only) | Các mục đã chuẩn hoá của lần tìm gần nhất (bao gồm cả mục đã chọn). |
 | `getValue()` | `() => Object[]` | Bản sao danh sách mục. |
@@ -294,6 +296,7 @@ Tóm tắt các hook đã mô tả ở trên: `search`, `create`, `renderOption`
 | `deselectAll` | `Bỏ chọn tất cả ({n})` | 0.28.0: dòng đó khi không còn gì để thêm |
 | `addedMany` | `Đã thêm {n} mục` | 0.28.0: thông báo sau chọn tất cả |
 | `removedMany` | `Đã bỏ chọn {n} mục` | 0.28.0: thông báo sau bỏ chọn tất cả |
+| `armed` | `Nhấn Backspace lần nữa để xóa {label}` | 0.139.0 `backspace-arm`: thông báo khi chip cuối được đánh dấu (xoá xong đọc `removed`) |
 
 ```js
 import { TdChipInput } from '@dazzxq/td-components/chip-input';
@@ -334,6 +337,8 @@ Tất cả chữ là **văn bản thuần**.
 | `--td-chip-remove-size` | `22px` | Kích thước nút xoá |
 | `--td-chip-remove-hover` | `var(--td-color-hover-strong)` (dark: `rgb(255 255 255 / 13%)`, trước 0.42.1: 16 %) | Nền nút xoá khi hover; nhấn = lớp này hai lần (dark: chữ 4.88:1) |
 | `--td-chip-input-min-w` | `8rem` | Độ rộng tối thiểu ô nhập trước khi xuống dòng |
+| `--td-chip-remove-armed-fg` | `var(--td-action-btn-danger-fg)` (`#b91c1c`, dark `#fca5a5`) | 0.139.0: icon nút xoá của chip đang đánh dấu (`backspace-arm`) |
+| `--td-chip-remove-armed-bg` | `var(--td-action-btn-danger-hover-bg)` (`#fee2e2`, dark `rgb(220 38 38 / 18%)`) | 0.139.0: nền nút xoá đó |
 | `--td-dropdown-create-fg` | (token dropdown) | 0.87.0: màu chữ dòng `create-label` (dùng chung với dòng "Thêm mới" của dropdown) |
 | `--td-chip-swatch-size` | `0.75rem` | Cỡ chấm màu `swatch` của option / chip (0.82.0) |
 | `--td-chip-swatch-edge` | `var(--td-color-border-strong)` | Viền 1px quanh chấm (forced-colors: `CanvasText`) |
@@ -401,6 +406,7 @@ Popup nằm ở `<body>`: nhắm riêng bằng id `#{host}-menu`.
 | `.td-chip-input` | `data-state`, `data-full` (đủ `max-items`), `data-empty` (chưa có mục) |
 | `.td-chip-input__box` | style qua `:has(.td-chip-input__input:focus-visible / :disabled / [aria-invalid="true"])` |
 | `.td-chip-input__chips` | `[hidden]` khi rỗng |
+| `.td-chip-input__chip` | 0.139.0 `data-td-armed`: chip cuối đang được đánh dấu bởi `backspace-arm` (Backspace kế tiếp xoá nó); nút xoá mang `--td-chip-remove-armed-fg` / `-bg` (forced colors: `Highlight` / `HighlightText`) |
 | `.td-chip-input__menu` | `[hidden]`, `data-state`, `data-placement` |
 | `.td-chip-input__option` | `aria-selected="true"` = option **đang active** (không phải "đã chọn" — mục đã chọn không hiện trong gợi ý) |
 | `.td-chip-input__empty` | `data-kind="none|loading|error"` |
@@ -459,6 +465,7 @@ Mẫu APG **editable combobox** (list autocomplete). Toàn bộ component là **
 | `Escape` | Popup mở: đóng (giữ chữ). Popup đóng: xoá chữ. |
 | `Tab` | Đóng popup và đi tiếp (không chọn). |
 | `Backspace` / `ArrowLeft` ở đầu ô (con trỏ vị trí 0) | Chuyển focus tới nút xoá của chip cuối (không xoá). |
+| `Backspace` khi có `backspace-arm` (0.139.0) | Ô **rỗng**: lần đầu đánh dấu chip cuối (`data-td-armed`, đọc `labels.armed`), lần hai xoá chip đó (`change`, đọc `labels.removed`); focus ở lại ô nhập. Ô còn chữ (con trỏ ở 0): không làm gì. Phím khác (kể cả `ArrowLeft`, vẫn vào các chip như trên), gõ chữ / IME, bấm chuột trong component, focus rời ô, chip vẽ lại (`setValue`, `addItem`, `removeItem`, …), thêm / xoá mục, `disabled` hay bỏ attribute → bỏ đánh dấu. Có Shift / Alt / Ctrl / Meta: không đánh dấu. |
 
 **0.28.0 — `selection-only`**: `ArrowDown` / `ArrowUp` chỉ dời `data-active` (+ `aria-activedescendant`), **bỏ qua mục
 bị khoá**, không đổi lựa chọn; `Enter` lật chọn mục đang trỏ (không có → không làm gì, không submit form), popup giữ mở; `Space` gõ dấu

@@ -71,6 +71,11 @@ export function parseChipItems(str) {
  * and moves (wraps), Alt+ArrowDown opens without moving, ArrowUp moves, Enter picks the active option — else picks an
  * exact match, else creates (`allow-create`); Escape (layer) closes the popup, Escape with the popup closed clears the
  * text; Tab closes and moves on; Backspace/ArrowLeft at caret 0 → the last chip's remove button (never deletes).
+ * v0.139.0 `backspace-arm` (opt-in): plain Backspace in an EMPTY box arms the last chip instead (`data-td-armed` on its
+ * `li`, remove button in the danger colours, `labels.armed` announced; focus stays in the input); a second plain
+ * Backspace removes it (the user-removal path: `change` + `labels.removed`). Any other key (ArrowLeft keeps D11),
+ * IME, typing, a press inside the host, focus leaving the host, a chip re-render, any add/remove, `disabled` or
+ * dropping the attribute disarms. Backspace at caret 0 of a non-empty box does nothing (native).
  * On a remove button: ArrowLeft/ArrowRight/Home/End move, Delete/Backspace/Enter/Space remove and focus the next chip
  * (else the previous, else the input), ArrowRight past the last / Escape → the input. The active option is
  * `aria-selected="true"` + `aria-activedescendant` on the input; DOM focus never leaves the input while picking.
@@ -127,6 +132,7 @@ export function parseChipItems(str) {
  * @attr {number} max-length - Max typed/created text length (default 200)
  * @attr {boolean} selection-only - v0.28.0: pick only from options / results (multi-select, rows toggle, ✓ shown)
  * @attr {boolean} select-all - v0.28.0 (with selection-only): "select all shown" first row
+ * @attr {boolean} backspace-arm - v0.139.0: two-step Backspace delete from an empty box (arm the last chip, then remove)
  * @attr {boolean} close-on-select - v0.28.0 (with selection-only): close the popup after each toggle
  * @attr {string} create-label - v0.87.0 (with selection-only): a pinned "add new" action row at the bottom of the list
  *   (`create` event `{ query }`; empty = off). v0.117.0: also with `allow-create` (normal mode): an action row after the
@@ -150,11 +156,11 @@ export class TdChipInput extends TdFormElement {
   static get observedAttributes() {
     return [...super.observedAttributes, 'label', 'placeholder', 'value', 'max-items', 'min-chars', 'search-delay',
       'allow-create', 'show-on-focus', 'value-key', 'label-key', 'max-length', 'error-text', 'aria-label',
-      'selection-only', 'select-all', 'close-on-select', 'create-label', 'create-empty-label'];
+      'selection-only', 'select-all', 'close-on-select', 'create-label', 'create-empty-label', 'backspace-arm'];
   }
 
   static get booleanAttributes() {
-    return [...super.booleanAttributes, 'allow-create', 'show-on-focus', 'selection-only', 'select-all', 'close-on-select'];
+    return [...super.booleanAttributes, 'allow-create', 'show-on-focus', 'selection-only', 'select-all', 'close-on-select', 'backspace-arm'];
   }
 
   /**
@@ -173,6 +179,8 @@ export class TdChipInput extends TdFormElement {
     chips: 'Đã chọn',
     added: 'Đã thêm {label}',
     removed: 'Đã xóa {label}',
+    /** v0.139.0 `backspace-arm`: the last chip is armed (the next Backspace removes it) */
+    armed: 'Nhấn Backspace lần nữa để xóa {label}',
     duplicate: 'Đã có {label}',
     results: '{n} gợi ý',
     noResults: 'Không có gợi ý',
@@ -690,6 +698,9 @@ export class TdChipInput extends TdFormElement {
       case 'max-length':
         if (input) input.maxLength = this._maxLength();
         return;
+      case 'backspace-arm':
+        if (newVal === null) this._disarm(); // v0.139.0
+        return;
       case 'value-key':
       case 'label-key':
         this._items = this._normList(this._items);
@@ -730,7 +741,10 @@ export class TdChipInput extends TdFormElement {
     const input = this._input();
     if (input) input.disabled = dis;
     this.querySelectorAll('.td-chip-input__remove').forEach((b) => { b.disabled = dis; });
-    if (dis) this.close();
+    if (dis) {
+      this._disarm();
+      this.close();
+    }
   }
 
   /** @private `aria-required` on the combobox + decorative asterisk in the label. */
@@ -998,10 +1012,12 @@ export class TdChipInput extends TdFormElement {
       this._hostBound = true;
       this._cleanups.push(() => { this._hostBound = false; });
       this.listen(this, 'focusout', (e) => {
+        this._disarm(); // v0.139.0: any focus move (also inside the host) ends an armed Backspace
         const to = e.relatedTarget;
         if (to instanceof Node && (this.contains(to) || (this._menuElement && this._menuElement.contains(to)))) return;
         this.close(); // also drops a pending/in-flight search (no late reopen after blur)
       });
+      this.listen(this, 'pointerdown', () => this._disarm(), { capture: true }); // v0.139.0
     }
     this.listen(ul, 'click', (e) => {
       const btn = e.target instanceof Element ? e.target.closest('.td-chip-input__remove') : null;
@@ -1051,6 +1067,7 @@ export class TdChipInput extends TdFormElement {
 
   /** @private typing → debounce + search (D9) */
   _onInput() {
+    this._disarm(); // v0.139.0
     if (this._isDisabled()) return;
     this._activeIndex = -1;
     this._syncActive(false);
@@ -1085,7 +1102,10 @@ export class TdChipInput extends TdFormElement {
    */
   _onInputKeydown(e) {
     if (this._isDisabled() || e.defaultPrevented) return;
-    if (e.isComposing || e.keyCode === 229) return; // IME: Enter commits the composition, not an option
+    const composing = e.isComposing || e.keyCode === 229;
+    const mods = e.shiftKey || e.altKey || e.ctrlKey || e.metaKey;
+    if (e.key !== 'Backspace' || mods || composing) this._disarm(); // v0.139.0: only a plain Backspace keeps it armed
+    if (composing) return; // IME: Enter commits the composition, not an option
     const input = /** @type {HTMLInputElement} */ (e.currentTarget);
     const { key } = e;
     switch (key) {
@@ -1111,6 +1131,11 @@ export class TdChipInput extends TdFormElement {
         }
         return;
       case 'Backspace':
+        if (this.hasAttribute('backspace-arm')) {
+          this._onArmBackspace(e, input);
+          return;
+        }
+      // falls through (D11)
       case 'ArrowLeft':
         if (e.shiftKey || e.altKey || e.ctrlKey || e.metaKey) return;
         if (input.selectionStart === 0 && input.selectionEnd === 0 && this._items.length) {
@@ -1121,6 +1146,38 @@ export class TdChipInput extends TdFormElement {
         return;
       default:
     }
+  }
+
+  /**
+   * @private v0.139.0 `backspace-arm`: plain Backspace at caret 0 of an EMPTY box arms the last chip; the next one
+   * (that chip still armed) removes it. Focus never leaves the input.
+   * @param {KeyboardEvent} e
+   * @param {HTMLInputElement} input
+   */
+  _onArmBackspace(e, input) {
+    if (e.shiftKey || e.altKey || e.ctrlKey || e.metaKey) return;
+    if (input.value !== '' || input.selectionStart !== 0 || input.selectionEnd !== 0 || !this._items.length) {
+      this._disarm();
+      return; // text in the box: the native Backspace (a no-op at caret 0)
+    }
+    e.preventDefault();
+    this.close();
+    const last = this._items.length - 1;
+    const li = this._chipsEl()?.children[last];
+    if (li && li.hasAttribute('data-td-armed')) {
+      this._removeUser(last); // disarms; focus stays in the input (it is not in the li)
+      return;
+    }
+    this._disarm();
+    if (!li) return;
+    li.setAttribute('data-td-armed', '');
+    this._announce(this._t('armed', { label: this._lab(this._items[last]) }));
+  }
+
+  /** @private v0.139.0: drop the `backspace-arm` armed state (DOM attribute = the only state) */
+  _disarm() {
+    const ul = this._chipsEl();
+    if (ul) ul.querySelectorAll('.td-chip-input__chip[data-td-armed]').forEach((li) => li.removeAttribute('data-td-armed'));
   }
 
   /** @private Enter: active option → pick; else exact match → pick; else create (allow-create). */
@@ -1758,6 +1815,7 @@ export class TdChipInput extends TdFormElement {
    */
   _addUser(raw, opts) {
     if (this._isDisabled()) return false;
+    this._disarm(); // v0.139.0
     const item = this._norm(raw);
     if (!item) return false;
     if (this._has(this._val(item))) {
@@ -1790,6 +1848,7 @@ export class TdChipInput extends TdFormElement {
    */
   _toggle(entry) {
     if (this._isDisabled()) return;
+    this._disarm(); // v0.139.0: a user add / remove from the list
     const v = this._val(entry.item);
     const index = this._items.findIndex((i) => this._val(i) === v);
     if (index >= 0) {
@@ -1820,6 +1879,7 @@ export class TdChipInput extends TdFormElement {
    */
   _toggleAll() {
     if (this._isDisabled()) return;
+    this._disarm(); // v0.139.0
     const st = this._allState();
     if (st.mode === 'add') {
       const added = [];
@@ -1921,6 +1981,7 @@ export class TdChipInput extends TdFormElement {
    */
   _removeUser(index, moveFocus = true) {
     if (this._isDisabled()) return;
+    this._disarm(); // v0.139.0
     const item = this._items[index];
     if (!item) return;
     const ul = this._chipsEl();

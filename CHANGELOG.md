@@ -7,6 +7,11 @@ All notable changes to **td-components** are documented here.
 ### Docs
 - Docs: tổ chức lại docs (AGENTS.md, docs-standard.md, lớp QA, roadmap Now/Next/Later, dọn plans).
 
+## 0.139.0
+
+### Added
+- `td-chip-input` attribute `backspace-arm` (opt-in, property `backspaceArm`): xoá chip bằng Backspace hai bước. Ô rỗng, Backspace lần đầu đánh dấu chip cuối (`data-td-armed` trên `li.td-chip-input__chip`, nút xoá màu đỏ, vùng thông báo đọc `labels.armed` mới: "Nhấn Backspace lần nữa để xóa {label}"); lần hai xoá chip đó qua đường xoá của người dùng (một `change` với `removed`, đọc `labels.removed`). Focus luôn ở ô nhập. Phím khác (kể cả `ArrowLeft`, vẫn vào các chip như D11), IME, gõ chữ, bấm chuột trong component, focus rời ô, chip vẽ lại, thêm / xoá mục, `disabled` hay bỏ attribute → bỏ đánh dấu. Ô còn chữ: Backspace ở đầu ô không làm gì. Không đặt attribute: hành vi cũ không đổi (Backspace / ← ở đầu ô chuyển focus tới nút xoá, không xoá). Token mới `--td-chip-remove-armed-fg` / `--td-chip-remove-armed-bg` (alias của cặp danger `--td-action-btn-danger-fg` / `--td-action-btn-danger-hover-bg`; forced colors: `Highlight` / `HighlightText`). (dcms2 09/12: mọi ô chip trong editor; thay bản vá capture-listener phía dcms2)
+
 ## 0.138.2
 
 ### Fixed

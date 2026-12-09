@@ -10863,6 +10863,9 @@
  * MEMBERSHIP (✓ shown), [data-active] the keyboard highlight, [aria-disabled="true"] a locked row; groups
  * (.td-chip-input__group + .td-chip-input__group-label); select-all row .td-chip-input__option--all. PHP td_multiselect:
  * select.td-multiselect__native (native mode) / select.td-chip-input__native (element mode shell, chip-input@1).
+ * v0.139.0 `backspace-arm`: .td-chip-input__chip[data-td-armed] = the last chip armed by a first Backspace — its remove
+ * button wears the danger pair (--td-chip-remove-armed-fg / -bg, aliases of the td-action-button danger fg / hover fill);
+ * size unchanged (touch too).
  */
 @layer td.tokens {
 	:root {
@@ -10880,16 +10883,18 @@
 		--td-chip-fg: var(--td-color-text);
 		--td-chip-remove-hover: var(--td-color-hover-strong);
 		--td-chip-swatch-edge: var(--td-color-border-strong); /* v0.82.0: ring so a white / black dot shows on any surface */
+		/* v0.139.0 backspace-arm: armed remove button = the td-action-button danger pair (its dark rule + generated
+		   palettes cover the scheme, so no dark literal here); fallbacks for a CSS subset without action-button.css */
+		--td-chip-remove-armed-fg: var(--td-action-btn-danger-fg, var(--td-color-error));
+		--td-chip-remove-armed-bg: var(--td-action-btn-danger-hover-bg, var(--td-pastel-danger-bg));
 	}
 
 	:root[data-td-theme="dark"], [data-td-theme][data-td-theme="dark"] {
-		--td-chip-remove-hover: rgb(255 255 255 / 13%); /* v0.42.1 (was 16 %): pressed = the wash twice, chip text 4.88:1 (was 4.22) */
-	}
+		--td-chip-remove-hover: rgb(255 255 255 / 13%); /* v0.42.1 (was 16 %): pressed = the wash twice, chip text 4.88:1 (was 4.22) */	}
 	/* td: generated auto theme (QĐ4) */
 	@media (prefers-color-scheme: dark) {
 		:root[data-td-theme="auto"], [data-td-theme][data-td-theme="auto"] {
-			--td-chip-remove-hover: rgb(255 255 255 / 13%); /* v0.42.1 (was 16 %): pressed = the wash twice, chip text 4.88:1 (was 4.22) */
-		}
+			--td-chip-remove-hover: rgb(255 255 255 / 13%); /* v0.42.1 (was 16 %): pressed = the wash twice, chip text 4.88:1 (was 4.22) */	}
 	}
 }
 
@@ -11048,6 +11053,12 @@
 
 	.td-chip-input__remove:disabled {
 		cursor: not-allowed;
+	}
+
+	/* v0.139.0 backspace-arm: the next Backspace removes this chip */
+	.td-chip-input__chip[data-td-armed] .td-chip-input__remove {
+		color: var(--td-chip-remove-armed-fg);
+		background: var(--td-chip-remove-armed-bg);
 	}
 
 	.td-chip-input__box:has(.td-chip-input__input:disabled) .td-chip-input__chip {
@@ -11426,6 +11437,12 @@
 
 		.td-chip-input__swatch {
 			box-shadow: 0 0 0 1px CanvasText;
+		}
+
+		.td-chip-input__chip[data-td-armed] .td-chip-input__remove {
+			forced-color-adjust: none;
+			color: HighlightText;
+			background: Highlight;
 		}
 
 		.td-chip-input__remove:focus-visible {

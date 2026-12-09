@@ -1510,6 +1510,8 @@
     "@color-scheme": "dark"
   },
   "added": {
+    "--td-chip-remove-armed-fg": { "light": "rgb(185, 28, 28)", "dark": "rgb(252, 165, 165)", "why": "v0.139.0 td-chip-input backspace-arm: icon of the armed chip's remove button (alias of --td-action-btn-danger-fg; CHANGELOG v0.139.0)" },
+    "--td-chip-remove-armed-bg": { "light": "rgb(254, 226, 226)", "dark": "rgba(220, 38, 38, 0.18)", "why": "v0.139.0 td-chip-input backspace-arm: fill of the armed chip's remove button (alias of --td-action-btn-danger-hover-bg)" },
     "--td-toolbar-gap": { "light": "4px", "dark": "4px", "why": "v0.133.0 td-toolbar: gap between items / groups (= .td-action-group; CHANGELOG v0.133.0)" },
     "--td-toolbar-gap-coarse": { "light": "8px", "dark": "8px", "why": "v0.133.0 td-toolbar: gap under (pointer: coarse) — 44px targets never touch" },
     "--td-toolbar-sep-color": { "light": "rgb(228, 228, 231)", "dark": "rgb(51, 51, 56)", "why": "v0.133.0 td-toolbar: separator rule (= --td-color-border)" },
