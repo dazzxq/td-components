@@ -13,7 +13,7 @@ nâng cấp tại chỗ (thêm tay nắm, ARIA, xử lý kéo / phím). Danh sá
 
 | | |
 |---|---|
-| Import | `import '@dazzxq/td-components/sortable'` (class: `import { TdSortable } from '@dazzxq/td-components'`) |
+| Import | `import '@dazzxq/td-components/sortable'` (class: `import { TdSortable } from '@dazzxq/td-components'`; markup app tự giữ, vd. dòng bảng: [`createSortable`](#create-sortable)) |
 | Loại | Custom element (nâng cấp markup có sẵn) |
 | Form-associated | không |
 | Từ phiên bản | 0.31.0 (cần `td.css`) |
@@ -158,6 +158,78 @@ Cần **ô form** (gửi thứ tự + alt / crop theo ảnh, thêm / gỡ qua pi
 Danh sách tĩnh theo thứ tự server in. Tay nắm của kit chỉ có khi JS chạy; tay nắm app in sẵn bị ẩn (mục 2). App cần sắp
 xếp không JS thì tự in ô số thứ tự (ngoài kit).
 
+
+<a id="create-sortable"></a>
+## createSortable (0.142.0)
+
+Cùng hành vi kéo / bàn phím / chạm-để-chuyển / thông báo như element, nhưng cho **markup app tự render và tự giữ** mà
+`<td-sortable>` không bọc được — điển hình: các dòng của một `<table>` riêng, xen giữa là dòng báo lỗi. Kit **không chèn
+control nào**: app in nút tay nắm, kit chỉ nâng cấp nó. Bộ điều khiển bên trong vẫn là nội bộ; đây là API ổn định
+([ADR 0052](../internal/decisions/0052-create-sortable-facade.md)).
+
+```js
+import { createSortable } from '@dazzxq/td-components/sortable';
+
+const sorter = createSortable(table.tBodies[0], {
+  item: 'tr.ds-offer__row',              // mục: con trực tiếp của container
+  attached: 'tr.ds-offer__row-error',    // 0..n dòng liền SAU mục, đi cùng mục, không được đếm
+  handle: 'button.ds-offer__drag',       // nút app in trong mục
+  enabled: () => editable && rows.length >= 2,
+  onOrderChange: ({ item, from, to, items }) => {
+    update(moveRow(rows, from, to));     // app render lại tbody được (sau lần thả)
+    tbodyHandleOf(item.dataset.id)?.focus();
+  },
+});
+// tháo: sorter.destroy()
+```
+
+Công thức bảng (markup app, kit không thêm CSS nào cần viết):
+
+```html
+<table>
+  <thead><tr><th>#</th><th>Bộ nhớ</th><th>Giá</th></tr></thead>
+  <tbody>
+    <tr class="ds-offer__row" data-id="v1" data-td-sort-label="128 GB">
+      <td><button type="button" class="ds-offer__drag" aria-label="Kéo 128 GB">…</button></td>
+      <td><td-dropdown …></td-dropdown></td><td><input …></td>
+    </tr>
+    <tr class="ds-offer__row-error"><td colspan="3">Giá phải lớn hơn 0</td></tr>   ← chỉ có khi dòng trên lỗi
+    <tr class="ds-offer__row" data-id="v2" data-td-sort-label="256 GB">…</tr>
+  </tbody>
+</table>
+```
+
+| Option | Kiểu | Mô tả |
+|---|---|---|
+| `item` | selector (bắt buộc) | Mục = **con trực tiếp** của container khớp selector, đọc lại mỗi lần (không cache). |
+| `handle` | selector (bắt buộc) | Tay nắm trong mục (nên là `<button>`); chỉ kéo / nhấc được từ đây. |
+| `attached` | selector | Các phần tử **liền sau** một mục khớp selector này đi cùng mục (dòng lỗi). Không tính vào chỉ số, tên, tổng. |
+| `onOrderChange` | `({ item, from, to, source, items }) => void` | **Một lần khi thả** và thứ tự đổi (không mỗi bước phím, không khi huỷ). `from` / `to`: chỉ số mục; `items`: mọi mục theo thứ tự mới. |
+| `enabled` | `() => boolean` | Đọc lại ở mỗi lần nhấc / kéo / thả; `false` → tay nắm không làm gì. Mặc định luôn bật. |
+| `nameOf` | `(item, index) => string` | Tên đọc của mục. Mặc định như element: `data-td-sort-label` > `aria-label` > chữ của `aria-labelledby` > "Mục {n}". |
+| `labels` | object | Ghi đè một phần [`TdSortable.labels`](#property--method) cho riêng instance này. |
+| `live` | element | Live region có sẵn; không truyền → kit tạo `span.td-sr-only[role=status]` **sau** `<table>` (danh sách: sau container). |
+
+Trả về `{ destroy(), cancel(), refresh() }`: `destroy()` huỷ thao tác đang chạy, gỡ mọi listener và **đúng những gì kit đã
+thêm** (class, `type`, `aria-label` tự sinh, id hướng dẫn trong `aria-describedby`, đoạn hướng dẫn + live region tự tạo,
+`data-td-sortable` trên container); `cancel()` huỷ (nhấc → về chỗ cũ, không callback); `refresh()` áp ngay thay đổi DOM
+vừa làm (không bắt buộc — một MutationObserver tự làm).
+
+- **Bàn phím, chuột, cảm ứng, chạm-để-chuyển**: như [mục 3–5](#3-bàn-phím). Nhấn lên input / dropdown / nút khác trong
+  dòng không bao giờ kéo; chỉ tay nắm có `touch-action: none` (vuốt trên thân dòng vẫn cuộn trang).
+- **Tay nắm**: kit thêm class `td-sortable__handle` (hộp 32 / 44 px của kit, CSS không layer của app vẫn thắng), `type="button"`
+  nếu thiếu, nối id đoạn hướng dẫn vào `aria-describedby` (giữ id của app), và chỉ đặt `aria-label` "Sắp xếp {tên}" khi
+  app không có `aria-label` / `aria-labelledby`. Không tự đặt `aria-disabled`: tắt hẳn thì đừng render tay nắm.
+- **DOM**: trong lúc nhấc (bàn phím) kit di chuyển cả cụm (mục + dòng đi kèm) bằng cách dời các cụm khác quanh nó — mục
+  không rời DOM nên focus ở lại tay nắm. Kéo chuột / ngón tay: DOM không đổi tới lúc thả. Sau `onOrderChange` app render
+  lại tbody tuỳ ý; dòng mới được nâng cấp tự động, **không** cần tạo lại. Thay **chính container** → `destroy()` rồi tạo lại.
+- **Thay đổi từ bên ngoài** giữa thao tác (thêm / xoá dòng, dòng lỗi xuất hiện / biến mất) → huỷ, **không callback, không
+  trả lại** thứ tự cũ.
+- **Bảng** (container `tbody` / `thead` / `tfoot`): khung đích là `tr > td[colspan = số cột]` hợp lệ (số cột = tổng
+  `colSpan` lớn nhất trên mọi dòng của bảng), `aria-hidden`, chỉ có trong lúc kéo; chỉ sắp theo chiều dọc. Cách vẽ bản xem
+  trước (dòng dịch chỗ, bóng) **không** phải hợp đồng.
+- Không có id bắt buộc, không kiểm khoá như element: thứ tự lưu thế nào là việc của app (`item.dataset` trong callback).
+
 ## Attribute
 
 | Attribute | Kiểu | Mặc định | Mô tả |
@@ -254,7 +326,7 @@ Chuẩn chung: [Cảm ứng](../guides/touch.md).
 - **Tay nắm mờ, không nhấc được** → có mục thiếu / trùng `data-id` (xem console) hoặc `disabled`.
 - **Mục không xếp thành lưới trong media grid** → sortable phải là **con trực tiếp** của `td-media-grid`.
 - **Kéo cả mục** (không tay nắm), kéo giữa hai danh sách, lồng sortable trong sortable, mục ghim, chọn nhiều rồi kéo, sắp
-  dòng `td-table`, undo, cây: chưa hỗ trợ (non-goal v0.31).
+  dòng `td-table`, undo, cây: chưa hỗ trợ (non-goal v0.31). Dòng bảng **của app**: [`createSortable`](#create-sortable).
 - Không có helper PHP: nội dung mục là markup của app.
 
 ## Xem thêm

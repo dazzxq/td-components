@@ -34,6 +34,8 @@
  * v0.88.0: a td-rich-text toolbar button — hover not sticky after a tap, pressed while the finger is down.
  * v0.141.0: td-chip-input density="compact" (ADR 0051) — default 44px vs compact desktop metrics, remove 24 × 24, a tap
  *   removes one chip (Chromium and WebKit iPhone).
+ * v0.142.0: createSortable on an app table — a touch drag on the row's app button moves the row + its error row (one
+ *   onOrderChange), a vertical swipe on the row body scrolls the page.
  * Firefox is not in this lane (no reliable touch emulation). Synthetic pointer events only test state machines.
  *
  *   node test/touch/touch.spec.mjs            (npm run test:touch; TOUCH_ONLY=<case substring> for a subset)
@@ -802,6 +804,60 @@ async function chromiumSemantics(browser) {
       const s = await sortState();
       expect(y1 < y0 - 50, `page did not scroll (${y0} → ${y1})`);
       expect(!s.includes('dragging') && !s.includes('lifted'), `item state ${s}`);
+    });
+
+    // v0.142.0: createSortable on an app table (dsuite): a touch drag on the row's app button reorders the unit (item +
+    // attached error row), ONE onOrderChange; a vertical swipe on the row body scrolls the page (touch-action only on
+    // the handle)
+    const mountFacade = () => page.evaluate(async () => {
+      const { createSortable } = await import('/src/display/td-sortable.js');
+      document.getElementById('t-facade')?.remove();
+      const wrap = document.createElement('div');
+      wrap.id = 't-facade';
+      wrap.style.setProperty('padding-bottom', '1200px'); // room to centre the table (the page ends here)
+      const row = (id, err) => `<tr class="ds-offer__row" data-id="${id}"><td><button class="ds-drag" aria-label="Kéo ${id}">≡</button></td><td>Dòng ${id} — nội dung</td></tr>`
+        + (err ? `<tr class="ds-offer__row-error"><td colspan="2">Lỗi ${id}</td></tr>` : '');
+      wrap.innerHTML = `<table><tbody>${row('a', true)}${row('b')}${row('c')}</tbody></table>`;
+      document.body.appendChild(wrap);
+      window.__facade = [];
+      window.__facadeInst = createSortable(wrap.querySelector('tbody'), {
+        item: 'tr.ds-offer__row', attached: 'tr.ds-offer__row-error', handle: 'button.ds-drag',
+        onOrderChange: (c) => window.__facade.push(`${c.item.dataset.id}:${c.from}>${c.to}:${c.source}`),
+      });
+    });
+    const facadeSeq = () => page.evaluate(() => [...document.querySelectorAll('#t-facade tbody > tr')]
+      .map((r) => (r.classList.contains('ds-offer__row-error') ? '!' : r.dataset.id)).join(''));
+    await it(tag, 'createSortable sortable (v0.142.0): a touch drag on a table row handle moves the row + its error row, ONE onOrderChange', async () => {
+      await load(page);
+      await mountFacade();
+      const from = await centre(page, '#t-facade tr[data-id="a"] .ds-drag');
+      const to = await centre(page, '#t-facade tr[data-id="c"] td:nth-child(2)');
+      await touchDrag(cdp, [from, { x: from.x, y: from.y + 14 }, { x: from.x, y: to.y }], { durationMs: 400 });
+      await frames(page, 4);
+      const seq = await facadeSeq();
+      const rec = await page.evaluate(() => window.__facade);
+      await page.evaluate(() => { window.__facadeInst.destroy(); document.getElementById('t-facade').remove(); });
+      expect(seq === 'bca!', `order after the drag: ${seq}`);
+      expect(JSON.stringify(rec) === '["a:0>2:pointer"]', `callbacks: ${JSON.stringify(rec)}`);
+    });
+    await it(tag, 'createSortable sortable (v0.142.0): a vertical swipe on the row body scrolls the page, never drags', async () => {
+      await load(page);
+      await mountFacade();
+      const body = '#t-facade tr[data-id="b"] td:nth-child(2)';
+      await page.evaluate((s) => document.querySelector(s).scrollIntoView({ block: 'start' }), body);
+      await frames(page, 2);
+      const b = await page.locator(body).boundingBox();
+      const y0 = await page.evaluate(() => window.scrollY);
+      const pt = { x: Math.round(b.x + b.width * 0.75), y: Math.round(b.y + b.height / 2) };
+      await touchDrag(cdp, [pt, { x: pt.x, y: Math.min(pt.y + 260, 830) }], { durationMs: 300 });
+      await page.waitForFunction((y) => window.scrollY < y - 50, y0, { timeout: 3000 }).catch(() => {});
+      const y1 = await page.evaluate(() => window.scrollY);
+      const st = await page.evaluate(() => ({ drag: !!document.querySelector('#t-facade [data-td-dragging], #t-facade [data-td-sort-state]'), rec: window.__facade.length }));
+      const seq = await facadeSeq();
+      await page.evaluate(() => { window.__facadeInst.destroy(); document.getElementById('t-facade').remove(); });
+      expect(y0 > 100, `the page was not scrolled down first (${y0})`);
+      expect(y1 < y0 - 50, `page did not scroll (${y0} → ${y1})`);
+      expect(!st.drag && st.rec === 0 && seq === 'a!bc', `a swipe dragged (${JSON.stringify(st)} ${seq})`);
     });
 
     // v0.43.0: td-media-gallery — a touch drag on the handle reorders (one change), tap-to-move, and a

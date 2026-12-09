@@ -57,7 +57,9 @@ const POINTER_FILES = ['src/display/td-v031-sortable.engines.browser-test.js', '
   // v0.118.0: TdMenu submenu — real mouse hover intent + safe triangle (Firefox: hover only on the focused page)
   'src/feedback/td-v118-menu-submenu.engines.browser-test.js',
   // v0.123.0: td-table pinned column — real :hover rows (plain / hover / selected + hover paint the same colour)
-  'src/display/td-v123-table-sticky-col.engines.browser-test.js'];
+  'src/display/td-v123-table-sticky-col.engines.browser-test.js',
+  // v0.142.0: createSortable on a table — real mouse drags (sendMouse + pointer capture)
+  'src/display/td-v1420-create-sortable.engines.browser-test.js'];
 
 /** All src stories (for src/stories-dom.browser-test.js). */
 function storyFiles(dir = 'src', out = []) {

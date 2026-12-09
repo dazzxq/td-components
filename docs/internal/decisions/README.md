@@ -58,3 +58,4 @@ và cách đổi quyết định: [docs-standard.md](../docs-standard.md#adr).
 | [0049](0049-rich-text-prosemirror-engine.md) | td-rich-text chạy trên ProseMirror trực tiếp, engine vendor opt-in | Accepted 2026-10-30 |
 | [0050](0050-docs-organisation.md) | Tổ chức docs: Diátaxis + ADR + test chạy được + lớp QA gọn | Accepted 2026-12-03 |
 | [0051](0051-chip-input-density-compact.md) | `td-chip-input density="compact"`: số đo desktop trên con trỏ thô, opt-in từng instance (bổ sung ADR 0019) | Accepted 2026-12-10 |
+| [0052](0052-create-sortable-facade.md) | `createSortable`: facade công khai trên SortableController nội bộ (dòng bảng của app, dòng đi kèm) | Accepted 2026-12-10 |
