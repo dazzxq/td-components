@@ -263,9 +263,11 @@ describe('createSortable (v0.141.0): table rows with attached error rows', funct
     await wait();
     s.refresh();
     expect(a.getAttribute('aria-label')).to.equal('Kéo A');
+    expect(b.hasAttribute('aria-label')).to.equal(false, 'a late aria-labelledby drops the generated label');
     s.destroy();
     expect(a.getAttribute('aria-label')).to.equal('Kéo A', 'destroy keeps the app label');
     expect(b.getAttribute('aria-labelledby')).to.equal('hint-b');
+    expect(b.hasAttribute('aria-label')).to.equal(false);
   });
 
   it('a press on an input / td-dropdown in a row never drags', async () => {

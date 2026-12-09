@@ -164,8 +164,11 @@ export function createSortable(container, opts) {
       const mine = owned.name.get(h);
       const appNamed = h.hasAttribute('aria-labelledby')
         || (h.hasAttribute('aria-label') && (mine === undefined || h.getAttribute('aria-label') !== mine));
-      if (appNamed) owned.name.delete(h);
-      else {
+      if (appNamed) {
+        // the app took over: a facade label still in place (late aria-labelledby) goes, so nothing of ours is left behind
+        if (mine !== undefined && h.getAttribute('aria-label') === mine) h.removeAttribute('aria-label');
+        owned.name.delete(h);
+      } else {
         const name = formatLabel(labels.handle, { name: nameOf(item, i) });
         if (h.getAttribute('aria-label') !== name) h.setAttribute('aria-label', name);
         owned.name.set(h, name);
