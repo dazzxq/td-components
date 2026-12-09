@@ -4,7 +4,7 @@ import { createSortable, TdSortable } from './td-sortable.js';
 import '../form/td-dropdown.js';
 import { hasActiveAbove } from '../utils/layers.js';
 
-// v0.142.0 (ADR 0052) — createSortable: the public facade over the SortableController for app-owned markup, here the
+// v0.141.0 (ADR 0052) — createSortable: the public facade over the SortableController for app-owned markup, here the
 // dsuite case: an own <table> whose item rows (tr.ds-offer__row) are followed by 0..1 attached error rows
 // (tr.ds-offer__row-error, one cell, colspan = table), cells with inputs / td-dropdown, an app <button> handle in the
 // first cell. Chromium, Firefox AND WebKit: real keyboard (sendKeys) + real mouse drags (sendMouse).
@@ -85,7 +85,7 @@ function noTraces(tb) {
   expect(hasActiveAbove(-1), 'no layer registration left').to.equal(false);
 }
 
-describe('createSortable (v0.142.0): table rows with attached error rows', function () {
+describe('createSortable (v0.141.0): table rows with attached error rows', function () {
   this.timeout(20000); // real mouse drags on three engines at once (WebKit is slow under load)
   it('is exported from the ./sortable module next to TdSortable; bad arguments throw a TypeError', () => {
     expect(typeof createSortable).to.equal('function');

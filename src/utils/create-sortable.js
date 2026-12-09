@@ -1,5 +1,5 @@
 /**
- * createSortable — public facade over the internal SortableController (v0.142.0, ADR 0052). Drag (from a handle),
+ * createSortable — public facade over the internal SortableController (v0.141.0, ADR 0052). Drag (from a handle),
  * keyboard (Space / Enter lift + drop, arrows / Home / End move, Escape cancels), tap-to-move and live announcements
  * for markup the app renders and owns — e.g. the rows of its own `<table>` with error rows in between. Exported from
  * the `./sortable` subpath next to TdSortable; the controller itself stays internal (its adapter contract may change).

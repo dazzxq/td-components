@@ -6,7 +6,7 @@ Việc đã xong không ghi lại ở roadmap; tra bằng `git log` hoặc CHANG
 
 ## Now
 
-- Hàng đợi yêu cầu consumer: dcms2 09/12 xin bỏ cỡ chạm 44px của `td-chip-input` trên con trỏ thô (chip như desktop) — chờ chủ dự án quyết (đụng chuẩn cảm ứng ADR 0019).
+- Hàng đợi yêu cầu consumer: trống (chờ yêu cầu mới từ dsuite / 135 / dcms2 / dwp / aetv-garagesale).
 
 ## Next
 

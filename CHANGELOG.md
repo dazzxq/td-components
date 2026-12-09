@@ -7,6 +7,17 @@ All notable changes to **td-components** are documented here.
 ### Docs
 - Docs: tổ chức lại docs (AGENTS.md, docs-standard.md, lớp QA, roadmap Now/Next/Later, dọn plans).
 
+## 0.141.0
+
+### Added
+- `td-chip-input` attribute `density="compact"` (property `density`): opt-in per instance. On a touch screen (`pointer: coarse`), it keeps the desktop sizes: the field-height box, 28px chips and input, and a 24 × 24 remove button. Text in the input stays ≥ 16px (no iOS zoom). Suggestions keep 44px. The SSR shell keeps the desktop height before upgrade. Only the attribute on the host itself turns it on, never an ancestor. Without it, the 44px touch standard is unchanged. PHP: `td_multiselect(..., ['element' => true, 'density' => 'compact'])`. ADR 0051 (narrow amendment of ADR 0019). (dcms2 09/12)
+- `createSortable(container, opts)` from `@dazzxq/td-components/sortable`: drag-reorder for any container, tables included, with the same mouse / touch / keyboard / tap-to-move behaviour as `td-repeater sortable`. The options are `item`, `handle` (a button rendered by the site), `attached`, `onOrderChange`, `enabled`, `nameOf`, `labels` and `live`, and the facade returns `{ destroy, cancel, refresh }`.
+  - `attached` names the rows that follow an item, such as an error row; they move with it and are not counted in positions.
+  - `onOrderChange` fires once on drop.
+  - Table placeholder: a valid `tr > td[colspan]`.
+  - An outside change to the list during a drag cancels it with no callback.
+  - `SortableController` stays internal. ADR 0052. (dsuite 09/12)
+
 ## 0.140.0
 
 ### Fixed

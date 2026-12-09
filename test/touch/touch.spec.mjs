@@ -34,7 +34,7 @@
  * v0.88.0: a td-rich-text toolbar button — hover not sticky after a tap, pressed while the finger is down.
  * v0.141.0: td-chip-input density="compact" (ADR 0051) — default 44px vs compact desktop metrics, remove 24 × 24, a tap
  *   removes one chip (Chromium and WebKit iPhone).
- * v0.142.0: createSortable on an app table — a touch drag on the row's app button moves the row + its error row (one
+ * v0.141.0: createSortable on an app table — a touch drag on the row's app button moves the row + its error row (one
  *   onOrderChange), a vertical swipe on the row body scrolls the page.
  * Firefox is not in this lane (no reliable touch emulation). Synthetic pointer events only test state machines.
  *
@@ -806,7 +806,7 @@ async function chromiumSemantics(browser) {
       expect(!s.includes('dragging') && !s.includes('lifted'), `item state ${s}`);
     });
 
-    // v0.142.0: createSortable on an app table (dsuite): a touch drag on the row's app button reorders the unit (item +
+    // v0.141.0: createSortable on an app table (dsuite): a touch drag on the row's app button reorders the unit (item +
     // attached error row), ONE onOrderChange; a vertical swipe on the row body scrolls the page (touch-action only on
     // the handle)
     const mountFacade = () => page.evaluate(async () => {
@@ -827,7 +827,7 @@ async function chromiumSemantics(browser) {
     });
     const facadeSeq = () => page.evaluate(() => [...document.querySelectorAll('#t-facade tbody > tr')]
       .map((r) => (r.classList.contains('ds-offer__row-error') ? '!' : r.dataset.id)).join(''));
-    await it(tag, 'createSortable sortable (v0.142.0): a touch drag on a table row handle moves the row + its error row, ONE onOrderChange', async () => {
+    await it(tag, 'createSortable sortable (v0.141.0): a touch drag on a table row handle moves the row + its error row, ONE onOrderChange', async () => {
       await load(page);
       await mountFacade();
       const from = await centre(page, '#t-facade tr[data-id="a"] .ds-drag');
@@ -840,7 +840,7 @@ async function chromiumSemantics(browser) {
       expect(seq === 'bca!', `order after the drag: ${seq}`);
       expect(JSON.stringify(rec) === '["a:0>2:pointer"]', `callbacks: ${JSON.stringify(rec)}`);
     });
-    await it(tag, 'createSortable sortable (v0.142.0): a vertical swipe on the row body scrolls the page, never drags', async () => {
+    await it(tag, 'createSortable sortable (v0.141.0): a vertical swipe on the row body scrolls the page, never drags', async () => {
       await load(page);
       await mountFacade();
       const body = '#t-facade tr[data-id="b"] td:nth-child(2)';

@@ -10875,6 +10875,8 @@
  * v0.139.0 `backspace-arm`: .td-chip-input__chip[data-td-armed] = the last chip armed by a first Backspace — its remove
  * button wears the danger pair (--td-chip-remove-armed-fg / -bg, aliases of the td-action-button danger fg / hover fill);
  * size unchanged (touch too).
+ * v0.141.0 `density="compact"` (ADR 0051): under (pointer: coarse) the host attribute keeps the desktop box / chip / input
+ * row and a 24 × 24 remove button; options stay 44px.
  */
 @layer td.tokens {
 	:root {
@@ -11407,11 +11409,43 @@
 		td-chip-input:not(:defined) > .td-chip-input__native {
 			font-size: max(1rem, 1em);
 		}
+
+		/*
+		 * v0.141.0 density="compact" (ADR 0051, amends ADR 0019): an explicit per-instance opt-in (the host attribute
+		 * only, never an ancestor) keeps the desktop metrics on a coarse pointer — box = desktop field height, chip /
+		 * input row = --td-chip-h, remove button 24 × 24 (WCAG 2.5.8 AA minimum). The input text stays ≥ 16px (rule
+		 * above, iOS zoom) inside the fixed --td-chip-h row; the portaled options keep 44px.
+		 */
+		td-chip-input[density="compact"] .td-chip-input__box {
+			min-height: var(--td-field-h-md);
+		}
+
+		td-chip-input[density="compact"] .td-chip-input__chip {
+			min-height: var(--td-chip-h);
+		}
+
+		td-chip-input[density="compact"] .td-chip-input__remove {
+			width: 24px;
+			height: 24px;
+		}
+
+		td-chip-input[density="compact"] .td-chip-input__input {
+			min-height: 0;
+		}
+
+		td-chip-input[density="compact"] > .td-chip-input__native {
+			min-height: var(--td-field-h-md);
+		}
 	}
 
 	@media (pointer: coarse) and (scripting: enabled) {
 		td-chip-input[data-td-ssr]:not(:defined) > .td-chip-input__native {
 			height: var(--td-touch-min);
+		}
+
+		/* v0.141.0 density="compact": the SSR shell keeps the desktop box height */
+		td-chip-input[data-td-ssr][density="compact"]:not(:defined) > .td-chip-input__native {
+			height: var(--td-field-h-md);
 		}
 	}
 
@@ -16431,6 +16465,34 @@
 		transition: none;
 	}
 
+	/* v0.141.0 createSortable (ADR 0052): app-owned markup, e.g. table rows. The container carries [data-td-sortable]
+	   (facade-owned); every member of a unit (item + attached rows) gets the controller's offsets and state. Positioned
+	   only while a drag runs (the placeholder's containing block), so the app's layout is untouched otherwise. */
+	[data-td-sortable][data-td-dragging] {
+		position: relative;
+		cursor: grabbing;
+		user-select: none;
+		-webkit-user-select: none;
+	}
+
+	[data-td-sortable][data-td-dragging] > :not(.td-sortable__placeholder) {
+		transform: translate(var(--_td-sort-x, 0px), var(--_td-sort-y, 0px));
+	}
+
+	@media (prefers-reduced-motion: no-preference) {
+		[data-td-sortable][data-td-dragging] > :not(.td-sortable__placeholder) {
+			transition: transform 150ms var(--td-ease);
+		}
+	}
+
+	[data-td-sortable][data-td-dragging] > [data-td-sort-state="dragging"] {
+		position: relative;
+		z-index: 1;
+		background-color: var(--td-color-surface);
+		box-shadow: var(--td-glass-shadow);
+		transition: none;
+	}
+
 	[data-td-sort-state="lifted"] {
 		outline: 2px solid var(--td-accent);
 		outline-offset: 2px;
@@ -16442,6 +16504,12 @@
 		pointer-events: none;
 		border: 1px dashed var(--td-control-border-strong);
 		border-radius: var(--td-radius-md);
+	}
+
+	/* table placeholder (createSortable): a tr > td[colspan] kept valid in the DOM, drawn by the row box alone */
+	tr.td-sortable__placeholder > td {
+		padding: 0;
+		border: 0;
 	}
 
 	/* an app-printed `button[data-td-sort-handle]` gets the same box BEFORE the element is defined (no layout shift) */

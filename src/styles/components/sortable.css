@@ -59,7 +59,7 @@
 		transition: none;
 	}
 
-	/* v0.142.0 createSortable (ADR 0052): app-owned markup, e.g. table rows. The container carries [data-td-sortable]
+	/* v0.141.0 createSortable (ADR 0052): app-owned markup, e.g. table rows. The container carries [data-td-sortable]
 	   (facade-owned); every member of a unit (item + attached rows) gets the controller's offsets and state. Positioned
 	   only while a drag runs (the placeholder's containing block), so the app's layout is untouched otherwise. */
 	[data-td-sortable][data-td-dragging] {

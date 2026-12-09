@@ -179,6 +179,7 @@
     "src/display/td-sortable.js": [
       "src/base/td-base-element.js",
       "src/icons/td-icon.js",
+      "src/utils/create-sortable.js",
       "src/utils/ordered-collection.js",
       "src/utils/sortable-controller.js"
     ],
@@ -740,6 +741,9 @@
       "src/utils/color-picker-model.js"
     ],
     "src/utils/confirm-phrase.js": [],
+    "src/utils/create-sortable.js": [
+      "src/utils/sortable-controller.js"
+    ],
     "src/utils/crop-geometry.js": [],
     "src/utils/css-safe.js": [],
     "src/utils/date-presets.js": [

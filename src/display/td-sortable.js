@@ -3,7 +3,7 @@ import { tdIcon } from '../icons/td-icon.js';
 import { OrderedCollectionModel } from '../utils/ordered-collection.js';
 import { SortableController, SORTABLE_LABELS, defaultItemName, formatLabel } from '../utils/sortable-controller.js';
 
-/* v0.142.0 (ADR 0052): the public facade for app-owned markup (e.g. table rows), same subpath as the element */
+/* v0.141.0 (ADR 0052): the public facade for app-owned markup (e.g. table rows), same subpath as the element */
 export { createSortable } from '../utils/create-sortable.js';
 
 const ITEM = 'data-td-sort-item';

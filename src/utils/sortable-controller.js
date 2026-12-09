@@ -129,12 +129,12 @@ export class SortableController {
    *   `surfaceOf` (v0.81.0): a press of a `surfacePointers` pointer (default mouse only) on that part of an item — not
    *   on a control inside it — drags like its handle. Click, lift, tap-to-move and the keyboard stay on the handle; the
    *   click that ends a surface drag never reaches the consumer.
-   *   `unitOf` (v0.142.0, createSortable): the elements that move WITH an item (the item first, then e.g. its attached
+   *   `unitOf` (v0.141.0, createSortable): the elements that move WITH an item (the item first, then e.g. its attached
    *   error rows). Snapshot rects are the union of the unit, transforms / state / cleanup cover every member; indexes
    *   stay item indexes. Default: the item alone (td-sortable / td-repeater / td-media-gallery unchanged).
-   *   `makePlaceholder` (v0.142.0): builds the placeholder element (e.g. a `tr > td[colspan]` in a table); the
+   *   `makePlaceholder` (v0.141.0): builds the placeholder element (e.g. a `tr > td[colspan]` in a table); the
    *   controller adds its class + `aria-hidden` and positions it. Default: a `div`.
-   *   `measurePlaceholder` (v0.142.0): the host may not be the placeholder's containing block (WebKit: a positioned
+   *   `measurePlaceholder` (v0.141.0): the host may not be the placeholder's containing block (WebKit: a positioned
    *   `tbody` is not one) — every placement measures the placeholder at 0 / 0 and corrects. Default off (host = block).
    */
   constructor(host, opts) {
@@ -216,7 +216,7 @@ export class SortableController {
   /** @private */
   _indexOf(item) { return this._items().indexOf(item); }
 
-  /** @private v0.142.0: the item + the elements moving with it (`unitOf`), the item alone by default */
+  /** @private v0.141.0: the item + the elements moving with it (`unitOf`), the item alone by default */
   _unit(item) {
     if (!this.o.unitOf) return [item];
     let u = null;

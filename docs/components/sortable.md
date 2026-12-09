@@ -160,7 +160,7 @@ xếp không JS thì tự in ô số thứ tự (ngoài kit).
 
 
 <a id="create-sortable"></a>
-## createSortable (0.142.0)
+## createSortable (0.141.0)
 
 Cùng hành vi kéo / bàn phím / chạm-để-chuyển / thông báo như element, nhưng cho **markup app tự render và tự giữ** mà
 `<td-sortable>` không bọc được — điển hình: các dòng của một `<table>` riêng, xen giữa là dòng báo lỗi. Kit **không chèn
