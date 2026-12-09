@@ -120,12 +120,22 @@ export class SortableController {
    *   reconcile?: () => void,
    *   surfaceOf?: (item: HTMLElement) => HTMLElement|null,
    *   surfacePointers?: string[],
+   *   unitOf?: (item: HTMLElement) => HTMLElement[],
+   *   makePlaceholder?: (doc: Document) => HTMLElement,
+   *   measurePlaceholder?: boolean,
    * }} opts
    *   `reconcile` (review round 1 IMPL-1): drain the consumer's pending MutationObserver records synchronously and apply
    *   them (an outside change cancels the gesture as 'external'); called right before every drop.
    *   `surfaceOf` (v0.81.0): a press of a `surfacePointers` pointer (default mouse only) on that part of an item — not
    *   on a control inside it — drags like its handle. Click, lift, tap-to-move and the keyboard stay on the handle; the
    *   click that ends a surface drag never reaches the consumer.
+   *   `unitOf` (v0.142.0, createSortable): the elements that move WITH an item (the item first, then e.g. its attached
+   *   error rows). Snapshot rects are the union of the unit, transforms / state / cleanup cover every member; indexes
+   *   stay item indexes. Default: the item alone (td-sortable / td-repeater / td-media-gallery unchanged).
+   *   `makePlaceholder` (v0.142.0): builds the placeholder element (e.g. a `tr > td[colspan]` in a table); the
+   *   controller adds its class + `aria-hidden` and positions it. Default: a `div`.
+   *   `measurePlaceholder` (v0.142.0): the host may not be the placeholder's containing block (WebKit: a positioned
+   *   `tbody` is not one) — every placement measures the placeholder at 0 / 0 and corrects. Default off (host = block).
    */
   constructor(host, opts) {
     this.host = host;
@@ -205,6 +215,14 @@ export class SortableController {
 
   /** @private */
   _indexOf(item) { return this._items().indexOf(item); }
+
+  /** @private v0.142.0: the item + the elements moving with it (`unitOf`), the item alone by default */
+  _unit(item) {
+    if (!this.o.unitOf) return [item];
+    let u = null;
+    try { u = this.o.unitOf(item); } catch (err) { console.error(err); }
+    return Array.isArray(u) && u.length && u[0] === item ? u : [item];
+  }
 
   /** @private the item whose handle is (or contains) `target` — only this host's own items (not a nested sortable) */
   _itemOfHandle(target) {
@@ -338,8 +356,10 @@ export class SortableController {
       try { (g.capture || g.handle).releasePointerCapture(g.pointerId); } catch { /* already released */ }
     }
     for (const el of g.touched || []) clearPos(el);
-    clearPos(g.item);
-    g.item.removeAttribute('data-td-sort-state');
+    for (const el of g.unit || [g.item]) {
+      clearPos(el);
+      el.removeAttribute('data-td-sort-state');
+    }
     this.host.removeAttribute('data-td-dragging');
     if (this._placeholder) {
       this._placeholder.remove();
@@ -396,8 +416,9 @@ export class SortableController {
   _lift(item, handle) {
     const origin = this._indexOf(item);
     if (origin < 0) return;
-    this._begin('lifted', item, handle, origin);
-    item.setAttribute('data-td-sort-state', 'lifted');
+    const g = this._begin('lifted', item, handle, origin);
+    g.unit = this._unit(item);
+    for (const el of g.unit) el.setAttribute('data-td-sort-state', 'lifted');
     this._announce('lifted', item, origin);
   }
 
@@ -521,21 +542,29 @@ export class SortableController {
     } catch { g.captured = false; }
     if (g.captured) this._on(g.capture, 'lostpointercapture', () => { if (this._g === g) this.cancel('capture'); });
     g.items = items;
-    g.rects = this._snapshot(items);
+    g.units = items.map((it) => this._unit(it));
+    g.unit = g.units[g.origin];
+    g.rects = this._snapshot(items, g.units);
     const p = this._toHost(g.sx, g.sy);
     g.px0 = p.x;
     g.py0 = p.y;
     g.to = g.origin;
     g.scroller = scrollParent(this.host);
-    g.item.setAttribute('data-td-sort-state', 'dragging');
+    for (const el of g.unit) el.setAttribute('data-td-sort-state', 'dragging');
     this.host.setAttribute('data-td-dragging', '');
-    const ph = this.host.ownerDocument.createElement('div');
-    ph.className = 'td-sortable__placeholder';
+    const doc = this.host.ownerDocument;
+    let ph = null;
+    if (this.o.makePlaceholder) {
+      try { ph = this.o.makePlaceholder(doc); } catch (err) { console.error(err); }
+    }
+    if (!(ph instanceof Element)) ph = doc.createElement('div');
+    ph.classList.add('td-sortable__placeholder');
     ph.setAttribute('aria-hidden', 'true');
     this._placeholder = ph;
     this._placePh(g.rects, g.origin, g.origin);
     if (this.o.placePlaceholder) this.o.placePlaceholder(ph);
     else this.host.appendChild(ph);
+    if (this.o.measurePlaceholder) this._placePh(g.rects, g.origin, g.origin); // now in the DOM: measured
   }
 
   /** @private client → host content coordinates */
@@ -545,15 +574,32 @@ export class SortableController {
     return { x: cx - r.left - h.clientLeft + h.scrollLeft, y: cy - r.top - h.clientTop + h.scrollTop };
   }
 
-  /** @private rects of the items in host content coordinates (transforms of a running drag are not cleared here) */
-  _snapshot(items) {
+  /**
+   * @private rects of the items in host content coordinates (transforms of a running drag are not cleared here); with
+   * `unitOf` the union of each unit (empty boxes of hidden members skipped)
+   */
+  _snapshot(items, units) {
     const h = this.host;
     const r = h.getBoundingClientRect();
     const ox = r.left + h.clientLeft - h.scrollLeft;
     const oy = r.top + h.clientTop - h.scrollTop;
-    return items.map((it) => {
+    return items.map((it, i) => {
       const b = it.getBoundingClientRect();
-      return { x: b.left - ox, y: b.top - oy, w: b.width, h: b.height };
+      const unit = units ? units[i] : this.o.unitOf ? this._unit(it) : null;
+      if (!unit || unit.length < 2) return { x: b.left - ox, y: b.top - oy, w: b.width, h: b.height };
+      let l = b.left;
+      let t = b.top;
+      let rt = b.right;
+      let bt = b.bottom;
+      for (let k = 1; k < unit.length; k += 1) {
+        const m = unit[k].getBoundingClientRect();
+        if (!m.width && !m.height) continue;
+        l = Math.min(l, m.left);
+        t = Math.min(t, m.top);
+        rt = Math.max(rt, m.right);
+        bt = Math.max(bt, m.bottom);
+      }
+      return { x: l - ox, y: t - oy, w: rt - l, h: bt - t };
     });
   }
 
@@ -562,8 +608,18 @@ export class SortableController {
     const ph = this._placeholder;
     const r = slotRect(rects, from, to);
     if (!ph || !r) return;
-    ph.style.setProperty('left', `${r.x}px`);
-    ph.style.setProperty('top', `${r.y}px`);
+    let { x, y } = r;
+    if (this.o.measurePlaceholder && ph.isConnected) {
+      ph.style.setProperty('left', '0px');
+      ph.style.setProperty('top', '0px');
+      const b = ph.getBoundingClientRect();
+      const h = this.host;
+      const hr = h.getBoundingClientRect();
+      x += hr.left + h.clientLeft - h.scrollLeft - b.left;
+      y += hr.top + h.clientTop - h.scrollTop - b.top;
+    }
+    ph.style.setProperty('left', `${x}px`);
+    ph.style.setProperty('top', `${y}px`);
     ph.style.setProperty('width', `${r.w}px`);
     ph.style.setProperty('height', `${r.h}px`);
   }
@@ -571,22 +627,26 @@ export class SortableController {
   /** @private hit-test + preview at the current pointer position */
   _update(g) {
     const p = this._toHost(g.cx, g.cy);
-    g.item.style.setProperty(X, `${p.x - g.px0}px`);
-    g.item.style.setProperty(Y, `${p.y - g.py0}px`);
+    for (const el of g.unit) {
+      el.style.setProperty(X, `${p.x - g.px0}px`);
+      el.style.setProperty(Y, `${p.y - g.py0}px`);
+    }
     const to = hitSlot(g.rects, p.x, p.y);
     if (to < 0) return;
     if (to !== g.to) {
       g.to = to;
       const d = shiftDeltas(g.rects, g.origin, to);
-      g.items.forEach((it, k) => {
+      g.units.forEach((unit, k) => {
         if (k === g.origin) return;
-        if (d[k].dx || d[k].dy) {
-          it.style.setProperty(X, `${d[k].dx}px`);
-          it.style.setProperty(Y, `${d[k].dy}px`);
-          g.touched.add(it);
-        } else if (g.touched.has(it)) {
-          clearPos(it);
-          g.touched.delete(it);
+        for (const it of unit) {
+          if (d[k].dx || d[k].dy) {
+            it.style.setProperty(X, `${d[k].dx}px`);
+            it.style.setProperty(Y, `${d[k].dy}px`);
+            g.touched.add(it);
+          } else if (g.touched.has(it)) {
+            clearPos(it);
+            g.touched.delete(it);
+          }
         }
       });
       this._placePh(g.rects, g.origin, to);

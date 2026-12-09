@@ -57,3 +57,4 @@ và cách đổi quyết định: [docs-standard.md](../docs-standard.md#adr).
 | [0048](0048-media-picker-grid-drop-pipeline.md) | td-media-picker thả file vào lưới: dùng lại máy upload của dropzone, xem trước bằng giải mã có resize | Accepted 2026-10-31 |
 | [0049](0049-rich-text-prosemirror-engine.md) | td-rich-text chạy trên ProseMirror trực tiếp, engine vendor opt-in | Accepted 2026-10-30 |
 | [0050](0050-docs-organisation.md) | Tổ chức docs: Diátaxis + ADR + test chạy được + lớp QA gọn | Accepted 2026-12-03 |
+| [0052](0052-create-sortable-facade.md) | `createSortable`: facade công khai trên SortableController nội bộ (dòng bảng của app, dòng đi kèm) | Accepted 2026-12-10 |
