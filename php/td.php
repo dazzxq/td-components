@@ -1998,6 +1998,9 @@ namespace {
      * size sm|md|lg, placeholder, hint (helper text), error, required, disabled, readonly, max_length, minlength,
      * pattern, min, max, step, rows, autocomplete, inputmode, enterkeyhint, autocapitalize, spellcheck, autofocus,
      * id (wrapper id; control = {id}-control), class (wrapper), attrs (control).
+     * v0.145.0: wrap_attrs (array, dcms2 K6) → the WRAPPER (native: `div.td-field`; element mode: the `<td-input-field>` host): the same
+     * positive name allowlist + escaping as `attrs`; `id` / `class` (use the options), `data-td-*` and — element mode — every name
+     * the component reads from the host are dropped. Without it the markup is byte-identical.
      * v0.55.0: prefix, suffix (text), prefix_icon, suffix_icon (registry icon name), unit_label (the unit as read aloud;
      * default suffix, else prefix) for types text|search|email|url|tel|password|number — the control goes in
      * `div.td-field__box` with decorative `span.td-field__affix--{prefix|suffix}` (aria-hidden) + a hidden
@@ -2085,8 +2088,10 @@ namespace {
         }
         // The note is always present (hidden when empty) — same footer tree as <td-input-field>.
         $footer .= '<div class="td-field__note" id="' . Td::e($id) . '-note"' . ($hint === '' || $error !== '' ? ' hidden' : '') . '>' . Td::e($hint) . '</div>';
+        $wrapTaken = [];
+        $wrap = td__part_attrs($o['wrap_attrs'] ?? null, ['id', 'class'], $wrapTaken); // v0.145.0 (K6)
         return '<div class="td-field td-field--' . $size . ($type === 'textarea' ? ' td-field--textarea' : '') . ($aff !== null ? ' td-field--affix' : '')
-            . ($float['class'] ?? '') . Td::e(Td::classTokens($o['class'] ?? null)) . '" id="' . Td::e($id) . '">'
+            . ($float['class'] ?? '') . Td::e(Td::classTokens($o['class'] ?? null)) . '" id="' . Td::e($id) . '"' . $wrap . '>'
             . ($float !== null ? $control . $label : $label . $control) // v0.58.0: floating → the control (box) before the label
             . '<div class="td-field__footer"' . ($hint === '' && $error === '' ? ' hidden' : '') . '>' . $footer . '</div></div>';
     }
@@ -2108,6 +2113,12 @@ namespace {
      * (absent / null = auto when > 8 options; false, 0 and the strings 'false' / '0' / 'off' / 'no' / '' — trimmed,
      * any case — turn it off; anything else keeps PHP truthiness: true, 1, '1', 'true', 'yes', 'on'… → on), required, disabled, aria_label, id (host; select = {id}-select), class,
      * create_label (v0.22.0 → `create-label`: the "add new" action row, only with JS), attrs (host).
+     * v0.145.0 (dcms2 K9): `error` (non-empty scalar text) → host `error-text`; the `<select>` gets `aria-invalid="true"` +
+     * `aria-errormessage="{id}-error"` and `aria-describedby` = the site's tokens + the helper note id (only without an error) + the error id;
+     * after the select: the helper note (`hidden` while an error shows) then `span.td-field-error#{id}-error[data-for={id}]` (the
+     * same tree the component renders). `select_attrs` (array) → the native `<select>`: positive name allowlist + escaping as `attrs`;
+     * `class id name required disabled size multiple aria-label aria-labelledby aria-invalid aria-errormessage` and `data-td-*` dropped
+     * (`aria-label` stays the `aria_label` option); its own `aria-describedby` tokens are kept first. No option → byte-identical.
      * v0.26.0 `element` (bool, default Td::configure ssr_elements = false): the same markup + `data-td-ssr="dropdown@1"`
      * on the host + `class="td-dropdown__native"` on the select — td.css styles the select to the exact trigger box (native
      * arrow kept), so the upgrade to the trigger moves nothing (no layout shift); a select focused when the module loads
@@ -2144,6 +2155,7 @@ namespace {
         $label = isset($o['label']) && (string) $o['label'] !== '' ? (string) $o['label'] : null;
         $required = !empty($o['required']);
         $help = td__helper_opt($o); // v0.54.0: the helper note after the select (the component mounts its own after upgrade)
+        $error = td__str($o['error'] ?? null); // v0.145.0 (K9): non-empty scalar text only
         $host = [
             'id' => $id,
             'class' => ltrim(Td::classTokens($o['class'] ?? null)) ?: null,
@@ -2157,6 +2169,7 @@ namespace {
             'create-label' => isset($o['create_label']) && is_scalar($o['create_label']) && (string) $o['create_label'] !== ''
                 ? (string) $o['create_label'] : null,
             'helper-text' => $help,
+            'error-text' => $error, // v0.145.0 (K9): like helper-text, the component renders its own error on upgrade
         ];
         $extra = is_array($o['attrs'] ?? null) ? $o['attrs'] : [];
         $aria = isset($o['aria_label']) && (string) $o['aria_label'] !== '' ? (string) $o['aria_label'] : null;
@@ -2185,6 +2198,10 @@ namespace {
             $html .= '<label class="td-field__label" for="' . Td::e($id) . '-select">' . Td::e($label)
                 . ($required ? '<span class="td-field__required" aria-hidden="true"> *</span>' : '') . '</label>';
         }
+        // v0.145.0 (K9): `select_attrs` → the native select; its own aria-describedby tokens come first, then the helper note
+        // (only while there is no error) and the error id.
+        $selExtra = is_array($o['select_attrs'] ?? null) ? $o['select_attrs'] : [];
+        $selTaken = [];
         $html .= '<select' . Td::ownAttrs([
             'class' => $element ? 'td-dropdown__native' : null,
             'id' => "$id-select",
@@ -2192,8 +2209,13 @@ namespace {
             'required' => $required,
             'disabled' => !empty($o['disabled']),
             'aria-label' => $aria,
-            'aria-describedby' => $help !== null ? "$id-note" : null,
-        ]) . '>';
+            'aria-describedby' => td__desc_ids(['attrs' => $selExtra], trim(($help !== null && $error === null ? "$id-note " : '')
+                . ($error !== null ? "$id-error" : '')), true),
+            'aria-invalid' => $error !== null ? 'true' : null,
+            'aria-errormessage' => $error !== null ? "$id-error" : null,
+        ], $selTaken)
+            . td__part_attrs($selExtra, ['class', 'id', 'name', 'required', 'disabled', 'size', 'multiple', 'aria-label', 'aria-labelledby',
+                'aria-describedby', 'aria-invalid', 'aria-errormessage'], $selTaken) . '>';
         $current = $value === null ? '' : (string) $value;
         if ($placeholder !== null) {
             $html .= '<option value="">' . Td::e($placeholder) . '</option>';
@@ -2209,7 +2231,9 @@ namespace {
                 $html .= td__dd_option($ent, $current);
             }
         }
-        return $html . '</select>' . td__helper_note($help, $id, false) . '</td-dropdown>';
+        return $html . '</select>' . td__helper_note($help, $id, $error !== null) . ($error !== null
+            ? '<span class="td-field-error" id="' . Td::e("$id-error") . '" data-for="' . Td::e($id) . '">' . Td::e($error) . '</span>'
+            : '') . '</td-dropdown>';
     }
 
     /**
@@ -6098,6 +6122,23 @@ namespace {
     }
 
     /**
+     * @internal v0.145.0 (dcms2 K6 / K9): caller attributes for a helper part that has no `attrs` of its own (td_field
+     * `wrap_attrs` → the wrapper, td_dropdown `select_attrs` → the native select). Non-array → ''. Same positive name
+     * allowlist + value escaping as `attrs` (Td::attrs); `$owned` (lower-case) and every `data-td-*` are reserved, and
+     * `$taken` (the part's own printed names) is respected and extended.
+     * @param array<int,string> $owned
+     * @param array<string,bool> $taken
+     */
+    function td__part_attrs(mixed $extra, array $owned, array &$taken): string
+    {
+        if (!is_array($extra) || !$extra) {
+            return '';
+        }
+        $taken = td__reserve($owned, $extra, $taken);
+        return Td::attrs($extra, $taken);
+    }
+
+    /**
      * @internal Element mode: mark the names a component owns (any case) + the kit's `data-td-*` namespace as taken, so
      * a caller `attrs` entry can never print them (review v0.25 IMPL-1 / round 2 / round 3 rules).
      * @param array<int,string> $owned lower-case names
@@ -6256,7 +6297,14 @@ namespace {
             'field-id' => $callerId,
         ] + ($aff['attrs'] ?? []) + $hints + ['aria-label' => $ariaLabel];
         $hostTaken = [];
-        return '<td-input-field' . Td::ownAttrs($host, $hostTaken) . '>' . $inner . '</td-input-field>';
+        $hostHtml = Td::ownAttrs($host, $hostTaken);
+        // v0.145.0 (K6): `wrap_attrs` → the host; every name the component reads from it (and data-td-*) is reserved
+        $hostHtml .= td__part_attrs($o['wrap_attrs'] ?? null, ['id', 'class', 'type', 'size', 'value', 'name', 'placeholder', 'required',
+            'disabled', 'readonly', 'max-length', 'limit-type', 'min', 'max', 'step', 'label', 'error-text', 'helper-text', 'field-id',
+            'rows', 'validate-on', 'aria-label', 'aria-labelledby', 'autoresize', 'minlength', 'pattern', 'label-mode', 'revealable',
+            'prefix', 'suffix', 'prefix-icon', 'suffix-icon', 'unit-label', 'autocomplete', 'inputmode', 'enterkeyhint',
+            'autocapitalize', 'spellcheck', 'autofocus'], $hostTaken);
+        return '<td-input-field' . $hostHtml . '>' . $inner . '</td-input-field>';
     }
 
     /**

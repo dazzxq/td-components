@@ -183,6 +183,7 @@ xem [Hợp đồng SSR `button@1`](../components/button.md#hợp-đồng-ssr-but
 | `id` | id của wrapper; control = `{id}-control`, nhãn `{id}-label`, ghi chú `{id}-note`, lỗi `{id}-error` |
 | `class` | class thêm trên wrapper `.td-field` |
 | `attrs` | attribute thêm trên **control** |
+| `wrap_attrs` | 0.145.0: mảng attribute thêm trên **wrapper** (native: `div.td-field`; element mode: host `<td-input-field>`) để site móc hook (`data-*`, `aria-*`) mà không cần thêm một `div`. Cùng danh sách tên cho phép và cách escape như `attrs` (không `on*`, `style`, tên URL); `id` / `class` (dùng option), `data-td-*` và — element mode — mọi tên component đọc từ host (`type`, `value`, `label`, `error-text`, `field-id`, `aria-label`…) bị bỏ. Không phải mảng → bỏ qua. Không dùng → markup giống từng byte |
 | `prefix`, `suffix` | 0.55.0: chữ trang trí trước / sau giá trị (`https://`, `mAh`, `đ`) — escape. Control vào `div.td-field__box`, wrapper thêm `td-field--affix`, mỗi bên một `span.td-field__affix--{prefix\|suffix}[aria-hidden]` |
 | `prefix_icon`, `suffix_icon` | 0.55.0: tên icon registry (`Td::icon`; tên lạ → ô rỗng), ở mép ngoài của bên đó, SVG inline sẵn |
 | `unit_label` | 0.55.0: chữ đơn vị đọc to (mặc định `suffix`, rồi `prefix`), in `span#{id}-unit[hidden]` và đứng **đầu** `aria-describedby` |
@@ -330,6 +331,8 @@ Khi JS nạp, component vẽ ảnh 32px đầu mỗi dòng menu và trên trigge
 | `id` | id host; select = `{id}-select` |
 | `create_label` | (0.22.0) chuỗi → attribute `create-label` trên host (escape như mọi attribute): dòng "Thêm mới" cố định ở đáy menu, phát event `create` với `{ query }`. Chỉ có khi JS đã nạp. Rỗng / không truyền / không phải chuỗi-số → không in. Không đặt được qua `attrs` (không nằm trong allowlist) |
 | `class`, `attrs` | trên host `<td-dropdown>` |
+| `error` | 0.145.0: lỗi từ server (chuỗi không rỗng, escape): host `error-text`; `<select>` thêm `aria-invalid="true"` + `aria-errormessage="{id}-error"`; `aria-describedby` = token của site + id ghi chú (chỉ khi không có lỗi) + `{id}-error`. Sau select: ghi chú `helper_text` (`hidden` khi có lỗi) rồi `span.td-field-error#{id}-error[data-for="{id}"]` — đúng cây component tự vẽ. Không phải chuỗi (mảng, `true`, rỗng) → bỏ qua |
+| `select_attrs` | 0.145.0: mảng attribute thêm trên **`<select>` native** (`attrs` vẫn lên host). Cùng danh sách tên cho phép và cách escape như `attrs`; `class` `id` `name` `required` `disabled` `size` `multiple` `aria-label` `aria-labelledby` `aria-invalid` `aria-errormessage` và `data-td-*` bị bỏ (tên cho select: option `aria_label`). `aria-describedby` của site được giữ và đứng **trước** id của kit. Component gỡ select khi nâng cấp nên attribute này chỉ có tác dụng trước upgrade / không JS |
 
 Markup:
 
