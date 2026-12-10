@@ -19,10 +19,12 @@ nhãn inline, không tạo hàng full-width, không có gợi ý, không xử l�
 3. **Tự nhận loại control bằng `:has(> …)`** trên danh sách selector control hẹp (con trực tiếp của `__control` hoặc của fieldset khoá). Không
    có `:has()` → xếp chồng (an toàn). Modifier `--stack` / `--inline` cho host ép tay khi danh sách không đủ.
 4. **Dòng con**: `data-td-depends="<id>"` + binder `bindSettingRows(root)` / `syncSettingRows(root)` ở subpath `./setting-row`
-   (mẫu `TdMenu.bindAll`: idempotent theo root, trả hàm huỷ). Cha tắt → `aria-disabled="true"` trên hàng + `disabled` trên control; chỉ mở lại
-   phần tử mình đã khoá (`data-td-row-lock`); cascade qua hàng của cha, chống vòng; tìm cha trong chính root.
-5. **No-JS**: `td_setting_row` với `depends_on => false` in `aria-disabled` + bọc control trong `<fieldset disabled data-td-row-lock>` (khoá mọi control
-   native bên trong mà không cần sửa markup của control); binder xử lý fieldset đó như phần tử của mình.
+   (mẫu `TdMenu.bindAll`: idempotent theo root, trả hàm huỷ). Cha tắt → `aria-disabled="true"` trên hàng + `disabled` trên
+   `<fieldset class="td-setting-row__lock" data-td-row-lock>` bọc nội dung `__control`. Binder chỉ ghi `fieldset.disabled`, không bao giờ đọc / ghi
+   `disabled` của control (không MutationObserver, không sổ sở hữu: các đường fail-open của cách khoá từng control đã bị loại); host tự do `disabled`
+   control, kết hợp với fieldset là tự nhiên. Cascade qua hàng của cha, chống vòng; tìm cha trong chính root.
+5. **Fieldset luôn có / No-JS**: `td_setting_row` có `depends` luôn bọc control trong fieldset khoá (SSR = markup sau bind, không di chuyển node);
+   `depends_on => false` thêm `disabled` + `aria-disabled` (khoá cả khi không JS). Markup tự viết không có fieldset: binder tạo một lần và chuyển các con của `__control` vào.
 6. **Mờ bằng màu, không opacity của phần tử** (nhãn / gợi ý đổi sang `--td-setting-row-fg-disabled`; control tự có kiểu disabled), theo quy ước của kit:
    disabled = màu đặc rõ ràng (xem `button.css`).
 7. `$control` của helper PHP là markup tin cậy (`Td::html(...)`), chuỗi thường bị escape (như `td_hint`).

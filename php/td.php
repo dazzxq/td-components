@@ -2759,7 +2759,8 @@ namespace {
      * dependent row), layout ('stack' | 'inline': force the narrow-screen placement; anything else = auto by control type),
      * depends (id of the parent toggle → `data-td-depends`; the JS binder `bindSettingRows` keeps the row in sync),
      * depends_on (bool, default true = the parent is ON; false → the row prints locked WITHOUT JS: `aria-disabled="true"`
-     * + the control wrapped in `<fieldset disabled data-td-row-lock>`; the binder unlocks it when the parent turns on).
+     * + the fieldset disabled). With a valid `depends` the control is ALWAYS wrapped in `<fieldset class="td-setting-row__lock"
+     * data-td-row-lock>` (what the binder toggles; SSR markup = markup after bind); `disabled` only when depends_on is false.
      * `depends_on` has no effect without a valid `depends`.
      */
     function td_setting_row(string $label, string|TdComponents\TdTrustedHtml $control, array $o = []): string
@@ -2788,8 +2789,8 @@ namespace {
         }
 
         $body = $control instanceof TdComponents\TdTrustedHtml ? $control->html() : Td::e($control);
-        if ($locked) {
-            $body = '<fieldset disabled data-td-row-lock>' . $body . '</fieldset>';
+        if ($depends !== null) {
+            $body = '<fieldset class="td-setting-row__lock" data-td-row-lock' . ($locked ? ' disabled' : '') . '>' . $body . '</fieldset>';
         }
 
         $taken = [];

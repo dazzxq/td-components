@@ -1,6 +1,6 @@
 // v0.145.0 (ADR 0053) — PHP td_setting_row(): the CSS-only `.td-setting-row` tree.
 // Escaping (label / hint / control string = TEXT; markup only through Td::html), id-like options (whitespace → ignored),
-// reserved attrs, layout / child classes, depends + depends_on (aria-disabled + <fieldset disabled data-td-row-lock>).
+// reserved attrs, layout / child classes, depends + depends_on (always the lock fieldset; disabled + aria-disabled when off).
 import { test, describe } from 'node:test';
 import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
@@ -45,8 +45,8 @@ describe('php/td.php — td_setting_row (v0.145.0)', opts, () => {
       '<div class="td-setting-row td-setting-row--child td-setting-row--inline a b" id="r1" data-td-depends="feat">'
       + '<div class="td-setting-row__text"><label class="td-setting-row__label" for="lim">Giới hạn</label>'
       + '<span class="td-setting-row__hint" id="r1-hint">Tối đa 100</span></div>'
-      + '<div class="td-setting-row__control"><input id="lim" type="number"></div></div>');
-    assert.doesNotMatch(h, /aria-disabled|fieldset/);
+      + '<div class="td-setting-row__control"><fieldset class="td-setting-row__lock" data-td-row-lock><input id="lim" type="number"></fieldset></div></div>');
+    assert.doesNotMatch(h, /aria-disabled|disabled/);
   });
 
   test('escaping: label / hint text / control string are TEXT; Td::html markup verbatim', () => {
@@ -76,11 +76,16 @@ describe('php/td.php — td_setting_row (v0.145.0)', opts, () => {
     assert.match(row('L', 'x', { child: 0 }), /^<div class="td-setting-row">/);
   });
 
-  test('depends_on:false → aria-disabled + fieldset[disabled][data-td-row-lock]; true / default / no depends → none', () => {
+  test('depends → ALWAYS the lock fieldset; depends_on:false adds aria-disabled + fieldset[disabled]; no valid depends → no fieldset', () => {
     const locked = row('L', '<i>c</i>', { depends: 'p', depends_on: false }, { control: true });
     assert.match(locked, /^<div class="td-setting-row" data-td-depends="p" aria-disabled="true">/);
-    assert.match(locked, /<div class="td-setting-row__control"><fieldset disabled data-td-row-lock><i>c<\/i><\/fieldset><\/div>/);
-    for (const o of [{ depends: 'p', depends_on: true }, { depends: 'p' }, { depends_on: false }, { depends: 'p x', depends_on: false }]) {
+    assert.match(locked, /<div class="td-setting-row__control"><fieldset class="td-setting-row__lock" data-td-row-lock disabled><i>c<\/i><\/fieldset><\/div>/);
+    for (const o of [{ depends: 'p', depends_on: true }, { depends: 'p' }]) {
+      const h = row('L', 'x', o);
+      assert.match(h, /<fieldset class="td-setting-row__lock" data-td-row-lock>x<\/fieldset>/, JSON.stringify(o));
+      assert.doesNotMatch(h, /aria-disabled|disabled/, JSON.stringify(o));
+    }
+    for (const o of [{ depends_on: false }, { depends: 'p x', depends_on: false }]) {
       assert.doesNotMatch(row('L', 'x', o), /aria-disabled|fieldset/, JSON.stringify(o));
     }
   });

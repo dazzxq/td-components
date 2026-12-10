@@ -78,9 +78,9 @@ syncSettingRows(form);                  // đồng bộ tay (đổi `checked` b�
 ```
 
 - Cha **tắt**: hàng có `aria-disabled="true"` (nhãn / gợi ý đổi sang `--td-setting-row-fg-disabled`, **bằng màu**, không opacity) và mọi control trong
-  `__control` bị `disabled` (element `td-*`: attribute trên host; control native: property). Hàng **vẫn hiện**. Cha **bật**: mở lại.
-- **Chỉ mở cái binder đã khoá** (đánh `data-td-row-lock`): control vốn đã `disabled` không bao giờ bị mở. Control mà host tự `disabled` **trong lúc đang khoá**
-  (quyền, loading…) được trả cho host: binder bỏ dấu khoá nên cha bật vẫn giữ `disabled` (binder theo dõi bằng `MutationObserver` trên vùng chứa, huỷ cùng hàm huỷ). Xét **trạng thái cuối**: host **bỏ** `disabled` trong lúc hàng còn khoá (cha tắt) thì binder đặt lại `disabled` và giữ dấu khoá (fail-closed, không bao giờ có control sống trong hàng khoá); chỉ cha bật mới mở. Ghi của binder không bị coi là ghi của host, kể cả khi nhiều vùng chứa lồng nhau cùng bind.
+  `<fieldset class="td-setting-row__lock" data-td-row-lock>` bọc nội dung `__control` bị `disabled` (fieldset disabled khoá mọi control bên trong: native, và `td-*` qua `formDisabledCallback` / input bên trong). Hàng **vẫn hiện**. Cha **bật**: mở lại.
+- **Binder chỉ ghi `fieldset.disabled`**, không bao giờ đọc / ghi `disabled` của control. Host tự do `disabled` control; kết hợp tự nhiên với fieldset (control bị khoá nếu fieldset **hoặc** chính nó disabled): host đặt `disabled=true` rồi `false` lúc cha tắt vẫn không mở được hàng, và control host đã `disabled` vẫn `disabled` khi cha bật. Không có `MutationObserver`, không sổ sở hữu.
+- **Fieldset**: `td_setting_row` với `depends` luôn in sẵn (SSR = markup sau bind). Markup tự viết không có fieldset: binder tạo **một lần** khi sync và **chuyển** các con của `__control` vào đó (node được chuyển, không clone; in sẵn fieldset để tránh di chuyển).
 - **Cascade**: cha mà hàng của nó đang bị khoá thì con cũng khoá. Vòng phụ thuộc không khoá ai.
 - Tìm cha **trong chính vùng chứa** truyền vào; id không thấy → hàng giữ nguyên. Gọi lại `bindSettingRows` trên cùng vùng chứa trả về hàm huỷ cũ.
   Huỷ binder chỉ gỡ listener, hàng giữ trạng thái hiện tại.
@@ -106,7 +106,7 @@ td_setting_row(string $label, string|TdTrustedHtml $control, array $o = []): str
 | `child` | `true` → `.td-setting-row--child` |
 | `layout` | `'stack'` / `'inline'` → modifier tương ứng; giá trị khác = tự nhận |
 | `depends` | id công tắc cha → `data-td-depends` |
-| `depends_on` | (mặc định `true`) trạng thái ban đầu của cha. `false` → hàng in sẵn `aria-disabled="true"` và control bọc trong `<fieldset disabled data-td-row-lock>`: **khoá được cả khi không có JS**. Binder mở fieldset đó khi cha bật. Cần `depends` hợp lệ |
+| `depends_on` | (mặc định `true`) trạng thái ban đầu của cha. `false` → hàng in sẵn `aria-disabled="true"` và fieldset khoá có `disabled`: **khoá được cả khi không có JS**. Binder mở fieldset đó khi cha bật. Có `depends` hợp lệ thì control **luôn** bọc trong `<fieldset class="td-setting-row__lock" data-td-row-lock>` (disabled chỉ khi `depends_on` false). Cần `depends` hợp lệ |
 
 id-like option (`id`, `for`, `depends`, `hint_id`) có khoảng trắng hoặc rỗng bị bỏ. Control **element mode** (`td_toggle` có `element`) có `id` ở host; control
 native có `id` ở input: `for` chỉ dùng được với control native.
@@ -134,14 +134,14 @@ div.td-setting-row[.td-setting-row--child|--stack|--inline][data-td-depends][ari
 ├─ div.td-setting-row__text
 │  ├─ label|span.td-setting-row__label
 │  └─ span.td-setting-row__hint            (tuỳ chọn)
-└─ div.td-setting-row__control             (control của site; hoặc fieldset[disabled][data-td-row-lock] > control)
+└─ div.td-setting-row__control             (control của site; hàng có depends: fieldset.td-setting-row__lock[data-td-row-lock] > control)
 ```
 
 ## Bàn phím & trợ năng
 
 - Hàng không tương tác riêng (không `:hover`, không `cursor: pointer`, không vòng focus); vùng chạm và focus là của control ([touch.md](../internal/design/touch.md)).
   `<label for>` mở rộng vùng chạm tới cả nhãn.
-- `aria-disabled="true"` trên hàng là dấu hiệu trạng thái; việc khoá thật là `disabled` trên control. Hàng khoá đổi **màu** (không chỉ màu: control
+- `aria-disabled="true"` trên hàng là dấu hiệu trạng thái; việc khoá thật là `disabled` trên fieldset khoá. Hàng khoá đổi **màu** (không chỉ màu: control
   cũng hiện kiểu disabled của chính nó).
 
 ## Lưu ý

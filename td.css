@@ -27134,7 +27134,7 @@
 		min-inline-size: 0;
 	}
 
-	/* PHP no-JS lock (parent toggle off): the helper wraps the control in a fieldset — reset it to a plain box */
+	/* the lock fieldset (td_setting_row with depends, or created by the binder; ADR 0053): reset it to a plain box, invisible to layout */
 	.td-setting-row__control > fieldset {
 		display: flex;
 		align-items: center;

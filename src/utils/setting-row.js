@@ -3,67 +3,31 @@
  *
  * A dependent `.td-setting-row` declares its parent toggle with `data-td-depends="<id>"` (the id of a `<td-toggle>`,
  * `<td-checkbox>` or a native checkbox). While the parent is OFF the row stays visible but locked: `aria-disabled="true"`
- * on the row (CSS dims the label / hint) and `disabled` on every control inside `.td-setting-row__control`.
+ * on the row (CSS dims the label / hint) and `disabled` on the row's lock `<fieldset class="td-setting-row__lock"
+ * data-td-row-lock>`, which wraps the content of `.td-setting-row__control`. A disabled fieldset disables every control inside
+ * it (native controls natively, kit form elements through formDisabledCallback).
  *
  *   const unbind = bindSettingRows(root = document); // syncs NOW, then on every `change` inside root; returns unbind
  *   syncSettingRows(root = document);                // re-sync by hand (a `checked` set from JS emits no `change`)
  *
+ * - The binder writes ONLY `fieldset.disabled`; it never reads or writes the `disabled` of a control. The host stays free to
+ *   set `disabled` on a control: it combines with the fieldset (disabled if the fieldset OR the control is), so a host write
+ *   can never open a locked row, and a host-disabled control stays disabled when the parent turns on.
+ * - The fieldset is reused when the markup already has it (`td_setting_row` with `depends` always prints it). Otherwise the
+ *   binder creates it once, on the first sync of a row with a known parent, and moves the children of `__control` into it
+ *   (so the control nodes are moved ONCE; print the fieldset to avoid that).
  * - The parent is looked up INSIDE `root` (an id elsewhere on the page is ignored). Unknown / missing parent → the row is left alone.
  * - Cascade: a parent whose own row is locked counts as off (cycle-safe: a cycle leaves the rows enabled).
- * - Ownership: only elements THIS binder disabled carry `data-td-row-lock` and are re-enabled; a control that was
- *   `disabled` before is never touched. A control the host disables WHILE locked (a `disabled` write seen by the binder's
- *   MutationObserver, flushed at the start of every sync; the FINAL state counts) is handed over to the host: the lock mark
- *   is dropped, so it stays disabled when the parent turns on. If the host instead REMOVES `disabled` while the row is
- *   still locked, the binder puts it back and keeps the mark (fail-closed, never a live control in a locked row); only the
- *   parent turning on opens it. The binder's own writes are never read as the host's, also across nested bound roots.
- *   (Only for roots passed to bindSettingRows.) The `<fieldset disabled data-td-row-lock>` that
- *   `td_setting_row` prints (parent off, no JS) counts as ours.
- * - Controls: a kit element (`td-*`) gets the `disabled` attribute on the host; a native form control the `disabled`
- *   property. The inside of a kit element is never walked (the host propagates its own state).
  * - bindSettingRows twice on the same root returns the first unbind (idempotent). unbind removes the listener only; the
  *   rows keep their current state (the DOM owns it — call syncSettingRows to change it).
  */
 
 const ROW = '.td-setting-row';
 const LOCK = 'data-td-row-lock';
-/** kit elements that are not controls (never disabled) */
-const NOT_CONTROL = new Set(['td-hint', 'td-icon', 'td-badge', 'td-avatar', 'td-tooltip', 'td-hovercard']);
-const NATIVE = new Set(['input', 'select', 'textarea', 'button', 'fieldset']);
+const LOCK_CLASS = 'td-setting-row__lock';
 
 /** @type {WeakMap<object, () => void>} root → unbind */
 const bound = new WeakMap();
-/** @type {WeakMap<object, MutationObserver>} root → observer of host `disabled` writes on locked controls */
-const observers = new WeakMap();
-/** every live observer (nested bound roots): the binder's own writes must not read as host writes in ANY of them */
-const allObservers = new Set();
-
-/** @param {Element} el @returns {boolean} */
-function isDisabledNow(el) {
-  return el.localName.startsWith('td-') ? el.hasAttribute('disabled') : el.disabled === true;
-}
-
-/** Drop the records the binder's own writes produced, in every bound root (nested roots included). */
-function discardOwn() {
-  for (const o of allObservers) o.takeRecords();
-}
-
-/**
- * Reconcile the pending `disabled` writes on locked controls by their FINAL state (all roots, one pass): still disabled →
- * the host owns it (lock mark dropped); the host REMOVED `disabled` while the row is still locked → the binder puts it back
- * (fail-closed), keeps the mark, and swallows the records of that write.
- * @param {MutationRecord[]} [records] records already taken from the calling observer
- */
-function release(records = []) {
-  const targets = new Set(records.map((r) => r.target));
-  for (const o of allObservers) for (const r of o.takeRecords()) targets.add(r.target);
-  for (const el of targets) {
-    if (!el.hasAttribute?.(LOCK)) continue;
-    if (isDisabledNow(el)) el.removeAttribute(LOCK);
-    else if (el.localName.startsWith('td-')) el.setAttribute('disabled', '');
-    else el.disabled = true;
-  }
-  discardOwn();
-}
 
 /** @param {Element|Document|DocumentFragment} root @param {string} id @returns {Element|null} */
 function findById(root, id) {
@@ -82,39 +46,19 @@ function isOn(el) {
   return inner ? inner.checked : el.hasAttribute('checked');
 }
 
-/** The controls of a row: kit hosts and native form controls (not the inside of a kit host), plus the helper's fieldset. */
-function controlsOf(row) {
-  const out = [];
+/** The row's lock fieldset (printed by td_setting_row, or created here once); null when the row has no control cell. */
+function lockOf(row) {
   const cell = row.querySelector(':scope > .td-setting-row__control');
-  if (!cell) return out;
-  const walk = (node) => {
-    for (const child of node.children) {
-      const tag = child.localName;
-      if (tag.startsWith('td-')) {
-        if (!NOT_CONTROL.has(tag)) out.push(child);
-      } else if (NATIVE.has(tag)) {
-        out.push(child);
-        if (tag === 'fieldset') walk(child);
-      } else walk(child);
-    }
-  };
-  walk(cell);
-  return out;
-}
-
-function setLocked(el, locked) {
-  const native = !el.localName.startsWith('td-');
-  const isDisabled = native ? el.disabled === true : el.hasAttribute('disabled');
-  if (locked) {
-    if (isDisabled) return; // disabled before: not ours
-    if (native) el.disabled = true;
-    else el.setAttribute('disabled', '');
-    el.setAttribute(LOCK, '');
-  } else if (el.hasAttribute(LOCK)) {
-    if (native) el.disabled = false;
-    else el.removeAttribute('disabled');
-    el.removeAttribute(LOCK);
+  if (!cell) return null;
+  let fs = cell.querySelector(`:scope > fieldset[${LOCK}]`);
+  if (!fs) {
+    fs = row.ownerDocument.createElement('fieldset');
+    fs.className = LOCK_CLASS;
+    fs.setAttribute(LOCK, '');
+    fs.append(...cell.childNodes);
+    cell.appendChild(fs);
   }
+  return fs;
 }
 
 /**
@@ -146,16 +90,14 @@ function lockedOf(row, root) {
  * @returns {void}
  */
 export function syncSettingRows(root = document) {
-  const obs = observers.get(root);
-  if (obs) release(); // host writes not delivered yet
   for (const row of root.querySelectorAll(`${ROW}[data-td-depends]`)) {
     const locked = lockedOf(row, root);
     if (locked === null) continue;
     if (locked) row.setAttribute('aria-disabled', 'true');
     else row.removeAttribute('aria-disabled');
-    for (const el of controlsOf(row)) setLocked(el, locked);
+    const fs = lockOf(row);
+    if (fs) fs.disabled = locked;
   }
-  if (obs) discardOwn(); // our own writes (no root may take them for the host's)
 }
 
 /**
@@ -168,16 +110,9 @@ export function bindSettingRows(root = document) {
   if (prev) return prev;
   const onChange = () => syncSettingRows(root);
   root.addEventListener('change', onChange);
-  const obs = new MutationObserver(release);
-  obs.observe(root, { attributes: true, attributeFilter: ['disabled'], subtree: true });
-  observers.set(root, obs);
-  allObservers.add(obs);
   syncSettingRows(root);
   const unbind = () => {
     root.removeEventListener('change', onChange);
-    obs.disconnect();
-    allObservers.delete(obs);
-    observers.delete(root);
     bound.delete(root);
   };
   bound.set(root, unbind);
