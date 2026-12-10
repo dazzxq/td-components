@@ -643,13 +643,40 @@ function releaseSession(s) {
     'onScroll', 'onResize', 'onClose', 'anchor', 'sub', 'hover', 'themeRoot']) s[k] = null;
 }
 
-const listMaxNow = () => Math.max(0, Math.min(window.innerHeight - 16, LIST_MAX));
+function validMaxHeight(v) {
+  if (v == null) return null;
+  if (typeof v === 'number' && Number.isFinite(v) && v > 0) return v;
+  console.warn('TdMenu: maxHeight must be a positive number (px) — ignored');
+  return null;
+}
+const listMaxNow = (cap = LIST_MAX) => Math.max(0, Math.min(window.innerHeight - 16, cap));
 /** v0.118.0: the child's cap follows the visual viewport (pinch zoom / on-screen keyboard), the box placeBeside uses */
-const subListMax = () => { const v = viewportBox(); return Math.max(0, Math.min(v.bottom - v.top - 16, LIST_MAX)); };
+const subListMax = (cap = LIST_MAX) => { const v = viewportBox(); return Math.max(0, Math.min(v.bottom - v.top - 16, cap)); };
+
+/**
+ * v0.142.0: the session's height cap — opts.maxHeight (validated once at open) > --td-menu-max-h read on the ANCHOR
+ * (the menu is portaled into body, so it does not inherit a token scoped to the trigger's ancestors) > 448px.
+ * Literal `none` → Infinity (the viewport alone bounds it); a value the browser rejects, that is not px once
+ * computed (%), or that is 0 → 448.
+ */
+function resolveCap(s) {
+  if (s.maxHeight) return s.maxHeight;
+  const raw = getComputedStyle(s.anchor).getPropertyValue('--td-menu-max-h').trim();
+  if (!raw) return LIST_MAX;
+  if (raw === 'none') return Infinity;
+  const st = s.menu.style;
+  st.removeProperty('max-height');
+  st.setProperty('max-height', raw);
+  if (!st.getPropertyValue('max-height')) return LIST_MAX;
+  const v = getComputedStyle(s.menu).maxHeight;
+  const n = v.endsWith('px') ? parseFloat(v) : NaN;
+  return Number.isFinite(n) && n > 0 ? n : LIST_MAX; // 0 would read as "no cap" in placeFloating → 448
+}
 
 function place(s) {
   const { anchor, menu } = s;
-  const listMax = listMaxNow();
+  s.cap = resolveCap(s);
+  const listMax = listMaxNow(s.cap);
   const { side } = placeFloating(anchor, menu, { width: 'auto', align: s.align, side: s.side, list: menu, listMax });
   menu.setAttribute('data-placement', side);
 }
@@ -690,7 +717,7 @@ function placeSub(s) {
     return;
   }
   const dir = getComputedStyle(s.menu).direction === 'rtl' ? 'rtl' : 'ltr';
-  const { side } = placeBeside(sub.parent.node, sub.menu, { edge: s.menu, list: sub.menu, listMax: subListMax(), dir });
+  const { side } = placeBeside(sub.parent.node, sub.menu, { edge: s.menu, list: sub.menu, listMax: subListMax(s.cap), dir });
   sub.menu.setAttribute('data-placement', side);
 }
 
@@ -711,7 +738,7 @@ function placeDrill(s) {
   st.setProperty('max-width', w);
   st.setProperty('left', `${r.left}px`);
   const capCss = parseFloat(getComputedStyle(root).maxHeight);
-  const cap = Number.isFinite(capCss) ? capCss : listMaxNow();
+  const cap = Number.isFinite(capCss) ? capCss : listMaxNow(s.cap);
   const vh = window.innerHeight;
   const up = root.getAttribute('data-placement') === 'top';
   const room = up ? r.bottom - 8 : vh - 8 - r.top;
@@ -1345,7 +1372,8 @@ export class TdMenu {
    *   a lazy builder (called at open with ctx)
    * @param {{ align?: 'start'|'center'|'end', side?: 'bottom'|'top', label?: string, focus?: 'first'|'last',
    *           onClose?: (reason: string) => void, ctx?: object, isAllowedUrl?: (url: string) => boolean,
-   *           themeRoot?: Element }} [opts]
+   *           themeRoot?: Element, maxHeight?: number }} [opts]
+   *   `maxHeight` (v0.142.0): height cap in px (still bounded by the viewport); beats the --td-menu-max-h token
    *   `ctx`: extra context data (see header); `isAllowedUrl`: replaces the default href filter (E5a); `themeRoot`
    *   (v0.42.0, ADR 0020): follow that element's theme scope instead of the anchor's
    * @returns {{ element: HTMLElement, close(): void, readonly isOpen: boolean }|null}
@@ -1409,6 +1437,8 @@ export class TdMenu {
       ro: null,
       align,
       side: o.side === 'top' ? 'top' : 'bottom',
+      maxHeight: validMaxHeight(o.maxHeight), // v0.142.0: validated once per open (one warn)
+      cap: LIST_MAX,
       onClose: o.onClose,
       ctx,
       closed: false,

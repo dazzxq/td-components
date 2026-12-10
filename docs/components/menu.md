@@ -188,6 +188,7 @@ Named export phụ: `safeMenuHref(href, page = location)` → chuỗi href an to
 | `onClose` | `(reason) => void` | — | Gọi sau khi đóng. `reason`: `'select'`, `'escape'`, `'tab'`, `'outside'`, `'hidden'`, `'api'`, `'covered'` (modal / lightbox mới phủ lên, xem [Lưu ý](#lưu-ý--lỗi-thường-gặp)). Lỗi trong hàm được log, không ném ra |
 | `ctx` | `object` | — | Dữ liệu ngữ cảnh (xem [ctx](../guides/menu-registry-and-context.md#6-ngữ-cảnh-ctx)) |
 | `isAllowedUrl` | `(url) => boolean` | — | Chính sách URL riêng cho `href` của menu này: **thay** bộ lọc mặc định `safeMenuHref` (bạn chịu trách nhiệm). `false` / ném lỗi → mục disabled. `javascript:` luôn bị chặn. Xem [Mục tải xuống](#mục-tải-xuống-download) |
+| `maxHeight` | `number` | — | 0.142.0: chiều cao tối đa của menu (px), thắng token `--td-menu-max-h`. Vẫn luôn ≤ chỗ trống của viewport. Submenu theo cùng mức. Không phải số dương → bỏ qua + `console.warn`. Xem [Tuỳ biến giao diện](#tuỳ-biến-giao-diện) |
 | `themeRoot` | `Element` | — | 0.42.0: hiển thị theo theme của vùng `[data-td-theme]` chứa phần tử này ([theming › Theme theo vùng](../customization/theming.md#popup-mở-từ-trong-vùng), ADR 0020). Không truyền → theme của trang. |
 
 Trigger khai báo qua `bindAll()` luôn mở với tuỳ chọn mặc định (align `end`, không `onClose`); cần tuỳ chọn riêng thì
@@ -261,6 +262,7 @@ Token khai báo trong `@layer td.tokens` trên `:root`:
 | `--td-menu-btn-fg` | `var(--td-color-text-muted)` | Màu nút `.td-menu-btn` |
 | `--td-menu-btn-fg-hover` | `var(--td-color-text)` | Màu nút khi hover / đang mở |
 | `--td-menu-btn-hover` | `var(--td-color-hover)` | Nền nút khi hover / đang mở |
+| `--td-menu-max-h` | (không đặt = `448px`) | 0.142.0: chiều cao tối đa của menu và submenu. Độ dài px / rem / vh / `calc()` của chúng, hoặc `none` = chỉ viewport giới hạn. Đọc trên **trigger**, nên đặt ở `:root` hay ở một khung bao quanh trigger đều được (menu nằm trong `body`). `%`, `0` hoặc giá trị sai → 448px. `em` tính theo cỡ chữ của menu. Option `maxHeight` thắng token |
 | `--td-menu-btn-size` | `32px` | Kích thước tối thiểu của nút (thiết bị cảm ứng: `--td-touch-min`) |
 
 Menu là popup nhỏ (`.td-glass-surface--strong`, 0.20.0): nền 94 % + `blur(12px)` + viền mảnh + một bóng mềm; padding
@@ -276,8 +278,13 @@ phóng to). Bỏ blur toàn site bằng `<html data-td-glass="off">` (xem
 }
 ```
 
-JS chỉ ghi hình học (top/left, max-height) qua CSSOM. Menu cao tối đa `min(chiều cao viewport − 16px, 448px)`, dài hơn
-thì tự cuộn bên trong.
+JS chỉ ghi hình học (top/left, max-height) qua CSSOM. Menu cao tối đa `min(chiều cao viewport − 16px, cap)`, dài hơn
+thì tự cuộn bên trong. `cap` = option `maxHeight` › token `--td-menu-max-h` › 448px (0.142.0):
+
+```css
+/* panel thông báo cao hơn, chỉ trong khung header */
+.site-header { --td-menu-max-h: 70vh; }
+```
 
 ## Cấu trúc DOM & class
 

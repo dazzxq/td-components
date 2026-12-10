@@ -7,6 +7,11 @@ All notable changes to **td-components** are documented here.
 ### Docs
 - Docs: tổ chức lại docs (AGENTS.md, docs-standard.md, lớp QA, roadmap Now/Next/Later, dọn plans).
 
+## 0.142.0
+
+### Added
+- `TdMenu`: the menu height cap can be set by the host (it was a fixed 448px). Option `maxHeight` (px) on `open()` / `bind()` / `button()`, or the token `--td-menu-max-h` (px / rem / vh / `calc()`, or `none` = only the viewport bounds it). The token is read on the trigger, so it works on `:root` or on any wrapper around the trigger, even though the menu sits in `body`. Order: `maxHeight` › token › 448px. The viewport still bounds the menu. Submenus (flyout and drill-down) use the same cap. A `%`, zero or invalid token falls back to 448px. An invalid `maxHeight` is ignored with one `console.warn`. Without either, nothing changes. (dcms2 10/12)
+
 ## 0.141.0
 
 ### Added
