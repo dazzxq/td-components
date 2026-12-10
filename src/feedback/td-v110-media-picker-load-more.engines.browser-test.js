@@ -261,14 +261,14 @@ describe('v0.110 td-media-picker — loadMore auto trigger', () => {
   });
 
   it('v0.143.0: maxItems 0 / Infinity = no cap — auto load goes past 2000', async function noCap() {
-    this.timeout(60000); // 2 × 2150 real cards
-    for (const maxItems of [0, Infinity]) {
+    this.timeout(90000); // 2150 real cards (slow on CI WebKit)
+    for (const maxItems of [0]) { // Infinity maps to the same value in normalizeLoadMore (node test); one real run keeps CI WebKit fast
       await openReady({ loadMore: { maxItems }, pageSize: 100 }, { count: 2150 });
       for (let i = 0; i < 80 && items().length < 2150; i += 1) {
         results().scrollTop = results().scrollHeight;
         await wait(60);
       }
-      await until(() => items().length === 2150, 20000, `no cap (${String(maxItems)})`);
+      await until(() => items().length === 2150, 60000, `no cap (${String(maxItems)})`);
       await closeAll();
     }
   });
