@@ -162,7 +162,7 @@ nav.tabs = [
 
 Ở lần render đầu, nếu `tabs` **chưa từng được gán** (kể cả gán trước khi phần tử được định nghĩa), td-tabs đọc các
 `<a href>` con trực tiếp thành thẻ: `id` = `data-tab-id` (thiếu → thứ tự `"0"`, `"1"`…), `label` = chữ của link,
-`href` = attribute nguyên văn, `data-icon`, `data-count`, `data-tone`; một `<a aria-current="page">` thành `active-tab` ban
+`href` = attribute nguyên văn, `data-icon`, `data-count`, `data-count-label`, `data-tone`; một `<a aria-current="page">` thành `active-tab` ban
 đầu (nếu host chưa có `active-tab`). Rồi render thay thế. Không có JS: các link vẫn bấm được (td.css có một quy tắc nhỏ
 cho `td-tabs:not(:defined) > a`). Gán `tabs` sau đó thì `tabs` thắng.
 
@@ -232,12 +232,12 @@ Click **không** đổi `aria-current` (trang mới / `hashchange` / site làm v
 
 | Thành viên | Kiểu / chữ ký | Mô tả |
 |---|---|---|
-| `tabs` | `Array<{ id, label, href?, icon?, panel?, count?, tone? }>` | Danh sách thẻ. Mục thiếu `id` (hoặc `id` rỗng) bị bỏ qua; `id` được ép sang chuỗi; `label` null → `''`. Gán lại → dựng lại thanh, nếu focus đang trong td-tabs thì focus về thẻ đang chọn. |
+| `tabs` | `Array<{ id, label, href?, icon?, panel?, count?, tone?, countLabel? }>` | Danh sách thẻ. Mục thiếu `id` (hoặc `id` rỗng) bị bỏ qua; `id` được ép sang chuỗi; `label` null → `''`. Gán lại → dựng lại thanh, nếu focus đang trong td-tabs thì focus về thẻ đang chọn. |
 | `onChange` | `(tabId: string) => void` | Callback khi thẻ đổi do người dùng hoặc `setActiveTab`. Không phải function → `null`. |
 | `setActiveTab(tabId)` | `(string \| null) => void` | Chọn thẻ; nếu thật sự đổi thì gọi `onChange` rồi phát `tab-change`. `id` không tồn tại hoặc đang chọn → không làm gì. Chế độ link (0.83.0): thẻ thành thẻ hiện tại **tường minh** (bền qua `popstate` / `hashchange`); `setActiveTab(null)` = `syncFromLocation()`. |
 | `syncFromLocation()` | `() => void` | **0.83.0**, chế độ link: bỏ lựa chọn tường minh và khớp lại thẻ hiện tại từ URL — gọi sau khi SPA tự `pushState`. Im lặng. Chế độ tablist: không làm gì. |
 | `getActiveTab()` | `() => string \| null` | `id` thẻ đang chọn, `null` nếu không có thẻ (chế độ link: `null` khi không thẻ nào là trang hiện tại). |
-| `setTabCount(tabId, count, tone?)` | `(string, number \| string \| null, string?) => boolean` | **0.70.0**: đặt, đổi hoặc xoá viên số đếm của MỘT thẻ **tại chỗ** (không dựng lại thanh) — xem [Số đếm](#số-đếm-count-tone-0700). Trả `false` (không làm gì, không ném lỗi) nếu không có thẻ đó. |
+| `setTabCount(tabId, count, tone?, countLabel?)` | `(string, number \| string \| null, string?, string?) => boolean` | **0.70.0**: đặt, đổi hoặc xoá viên số đếm của MỘT thẻ **tại chỗ** (không dựng lại thanh) — xem [Số đếm](#số-đếm-count-tone-0700). Trả `false` (không làm gì, không ném lỗi) nếu không có thẻ đó. |
 
 Khoá của một mục `tabs`:
 
@@ -320,6 +320,24 @@ tabs.setTabCount('done', null);            // chưa biết: xoá viên thuốc (
 - **Bố cục**: viên thuốc nằm cùng hàng với nhãn, không bao giờ xuống dòng hay co lại, chữ số dùng `tabular-nums`, và **không làm thẻ cao hơn**
   (nếu không dải lọc sẽ giật xuống khi số đếm đến muộn). Số dài làm thẻ rộng ra và có thể chuyển hàng thẻ sang chế độ cuộn ngang, như một nhãn dài
   ([Responsive](#responsive-v0340)); site định dạng ("1.234", "99+") và chịu trách nhiệm độ dài chuỗi.
+- **Chữ cho trình đọc màn hình (`countLabel`, 0.145.0)**: mặc định trình đọc chỉ đọc số trơn ("Cắt ảnh, 2"). Thẻ có `countLabel` (chuỗi, ví dụ `"2 lỗi"`,
+  `"2 thay đổi chưa lưu"`) thì viên thuốc **vẫn chỉ hiển thị số**, còn tên truy cập thành **"Cắt ảnh, 2 lỗi"**. `tone` không đổi.
+
+  ```js
+  tabs.tabs = [{ id: 'crop', label: 'Cắt ảnh', count: 2, tone: 'danger', countLabel: '2 lỗi' }];
+  tabs.setTabCount('crop', 3, 'danger', '3 lỗi');  // đổi cả số và chữ đọc
+  ```
+  ```html
+  <a href="/crop" data-tab-id="crop" data-count="2" data-tone="danger" data-count-label="2 lỗi">Cắt ảnh</a>  <!-- link mode -->
+  ```
+
+  - Cách làm: số được `aria-hidden="true"`, còn `span.td-tabs__count-sr` chứa `countLabel` và ẩn bằng cách cắt (như dấu phẩy, không `display: none`), nên
+    nằm trong tên từ nội dung của nút. Không dùng `aria-describedby` (mô tả bị đọc không đồng nhất giữa VoiceOver / NVDA) hay `aria-label`
+    (thay cả tên, lệch chữ hiển thị). Chuỗi được gán bằng `textContent` / escape, không phải HTML.
+  - `countLabel` rỗng / chỉ khoảng trắng / không phải chuỗi / thẻ không có `count` → không có gì: DOM và cách đọc y như cũ.
+  - `setTabCount`: tham số thứ 4 độc lập với `tone`. Bỏ trống thì **giữ** chữ cũ khi số không đổi và **bỏ** khi số đổi (chữ đọc không bao giờ mô tả
+    một con số cũ); truyền `''` để xoá; xoá `count` thì xoá luôn chữ đọc.
+  - Site chịu trách nhiệm ngôn ngữ / số nhiều của chữ này (td-tabs không ghép chuỗi).
 - Đổi số làm bề rộng thẻ đổi: td-tabs đo lại **một lần** (gộp theo khung hình, kể cả khi nhiều `setTabCount` liên tiếp) để chế độ cuộn và viên chỉ báo
   đúng. Gọi khi phần tử đang bị gỡ khỏi DOM vẫn được: việc đo được bù khi gắn lại.
 - Không có panel: dải lọc kiểu "lọc một bảng tại chỗ" dùng `td-tabs` không `panel` và tự đồng bộ URL / dữ liệu ở `tab-change`.
@@ -428,6 +446,8 @@ cột hẹp của trang desktop cũng đúng như trên điện thoại.
       <span class="td-tabs__label" data-label="Hồ sơ">Hồ sơ</span>
       <!-- 0.70.0, chỉ khi thẻ có count: -->
       <span class="td-tabs__count" data-tone="success"><span class="td-tabs__count-sep">, </span>12</span>
+      <!-- 0.145.0, khi có countLabel: số aria-hidden + chữ đọc bị cắt -->
+      <span class="td-tabs__count" data-tone="success"><span class="td-tabs__count-sep">, </span><span aria-hidden="true">12</span><span class="td-tabs__count-sr">12 mục</span></span>
     </button>
     …
   </div>
