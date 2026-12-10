@@ -260,6 +260,19 @@ describe('v0.110 td-media-picker — loadMore auto trigger', () => {
     await until(() => items().length === 90, 4000, 'button past maxItems');
   });
 
+  it('v0.143.0: maxItems 0 / Infinity = no cap — auto load goes past 2000', async function noCap() {
+    this.timeout(60000); // 2 × 2150 real cards
+    for (const maxItems of [0, Infinity]) {
+      await openReady({ loadMore: { maxItems }, pageSize: 100 }, { count: 2150 });
+      for (let i = 0; i < 80 && items().length < 2150; i += 1) {
+        results().scrollTop = results().scrollHeight;
+        await wait(60);
+      }
+      await until(() => items().length === 2150, 20000, `no cap (${String(maxItems)})`);
+      await closeAll();
+    }
+  });
+
   it('3 appends in a row with no new card → auto loading stops (bad adapter)', async () => {
     const base = createMockAdapter({ count: 8 });
     const page = [...base.db.values()].reverse().slice(0, 4);

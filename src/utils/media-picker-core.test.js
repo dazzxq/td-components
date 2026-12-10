@@ -1582,7 +1582,9 @@ describe('v0.110.0 loadMore / pageSize auto / maxPageSize (CHANGELOG v0.110.0)',
     assert.deepEqual(normalizeLoadMore({ trigger: 'button' }), { trigger: 'button', maxItems: 600 });
     assert.deepEqual(normalizeLoadMore({ trigger: 'auto', maxItems: 60 }), { trigger: 'auto', maxItems: 60 });
     assert.deepEqual(normalizeLoadMore({ maxItems: 2000 }), { trigger: 'auto', maxItems: 2000 });
-    for (const bad of [59, 2001, 120.5, '300', NaN, -1]) {
+    assert.equal(normalizeLoadMore({ maxItems: 0 }).maxItems, Infinity, 'v0.143.0: 0 → no cap');
+    assert.equal(normalizeLoadMore({ maxItems: Infinity }).maxItems, Infinity, 'v0.143.0: Infinity → no cap');
+    for (const bad of [59, 2001, 120.5, '300', NaN, -1, -Infinity, '0']) {
       assert.equal(normalizeLoadMore({ maxItems: bad }).maxItems, 600, `maxItems ${String(bad)} → default`);
     }
   });

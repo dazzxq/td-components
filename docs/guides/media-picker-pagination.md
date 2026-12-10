@@ -64,7 +64,7 @@ TdMediaPicker.open({ loadMore: { trigger: 'button', maxItems: 300 } });
   IntersectionObserver). Hết trang → khối ẩn, không có chữ "đã hết".
 - **`trigger: 'auto'`** (mặc định): sentinel đến gần đáy vùng cuộn (cách nửa chiều cao) → tự tải. Sau mỗi lần nối, kit
   kiểm tra lại: sentinel vẫn trong vùng (trang ngắn hơn khung) → tải tiếp. Tự tải dừng khi đủ `maxItems` thẻ (mặc định
-  600), hoặc 3 lần liền không có thẻ mới (adapter trả trùng); nút "Tải thêm" vẫn tải được. **`'button'`**: chỉ nút.
+  600; số nguyên 60–2000; 0.143.0: `0` hoặc `Infinity` = không trần), hoặc 3 lần liền không có thẻ mới (adapter trả trùng); nút "Tải thêm" vẫn tải được. **`'button'`**: chỉ nút.
 - **Single-flight**: trong lúc nối, nút `loading`, sentinel / bấm thêm bị bỏ qua. **Reset thắng**: đổi query / filter /
   bộ sưu tập (hay "Thử lại" lỗi toàn lưới) abort lần nối đang chạy, kết quả muộn bị bỏ; lưới về trang 1, cuộn về đầu.
 - **Trùng id** giữa các trang (dữ liệu chèn mới giữa hai lần tải) → chỉ thẻ mới được thêm. Live region đọc
@@ -76,6 +76,8 @@ TdMediaPicker.open({ loadMore: { trigger: 'button', maxItems: 300 } });
   sau có thể **bỏ sót một** mục (mục đó hiện lại khi reset) — chấp nhận để không phải tải lại.
 - **Hiệu năng**: ở chế độ này ảnh và phần chữ của thẻ dùng `content-visibility: auto` — trình duyệt bỏ qua vẽ thẻ ngoài
   màn hình. Lưới dài vẫn là DOM thật (không ảo hoá); `maxItems` là cái chặn chính.
+  Bỏ trần (`maxItems: 0` / `Infinity`) thì lưới cứ lớn dần khi người dùng cuộn: vài nghìn thẻ vẫn ổn trên máy tính, điện
+  thoại / máy yếu sẽ chậm và tốn bộ nhớ. Chỉ bỏ trần khi kho thật sự lớn và người dùng hay cuộn tới cuối.
 
 ### `pageSize: 'auto'` + `maxPageSize` (0.110.0)
 

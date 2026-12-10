@@ -7,6 +7,11 @@ All notable changes to **td-components** are documented here.
 ### Docs
 - Docs: tổ chức lại docs (AGENTS.md, docs-standard.md, lớp QA, roadmap Now/Next/Later, dọn plans).
 
+## 0.143.0
+
+### Added
+- `td-media-picker`: `loadMore.maxItems` accepts `0` or `Infinity` = auto load with no cap (it stopped at 60–2000, default 600, and the "Tải thêm" button had to take over). Host opt-in. The default 600, the 60–2000 range and the other stops (error, 3 empty appends in a row, last page) are unchanged. The grid is real DOM (no virtualisation): the pagination guide warns about phones / slow devices. (dcms2 10/12)
+
 ## 0.142.0
 
 ### Added

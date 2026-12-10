@@ -795,7 +795,7 @@ let warnedCropOutput = false;
 /**
  * v0.110.0: the `loadMore` option → `null` (off: each page replaces the grid)
  * or `{ trigger, maxItems }`. `false` / `undefined` / `null` → null; `true` → `{ trigger: 'auto', maxItems: 600 }`; an
- * object → its `trigger` ('auto' default | 'button') + `maxItems` (an integer 60-2000, anything else → 600). Any other
+ * object → its `trigger` ('auto' default | 'button') + `maxItems` (an integer 60-2000; v0.143.0: 0 or Infinity → Infinity = no auto-load cap; anything else → 600). Any other
  * value (a string, a number, an unknown `trigger`) → ONE warning per module + null.
  * @param {unknown} v @param {(...a: unknown[]) => void} [warn]
  * @returns {{ trigger: 'auto'|'button', maxItems: number }|null}
@@ -806,7 +806,9 @@ export function normalizeLoadMore(v, warn = console.warn) {
   if (v === true) return { trigger: 'auto', maxItems: M.default };
   if (isObj(v) && (v.trigger === undefined || LOAD_MORE_TRIGGERS.includes(v.trigger))) {
     const mi = v.maxItems;
-    const maxItems = Number.isInteger(mi) && mi >= M.min && mi <= M.max ? mi : M.default;
+    // v0.143.0 (dcms2): 0 / Infinity = no auto-load cap (host opt-in; the grid is real DOM, no virtualisation)
+    const maxItems = mi === 0 || mi === Infinity ? Infinity
+      : (Number.isInteger(mi) && mi >= M.min && mi <= M.max ? mi : M.default);
     return { trigger: v.trigger === 'button' ? 'button' : 'auto', maxItems };
   }
   if (!warnedLoadMore) {
