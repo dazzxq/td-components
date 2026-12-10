@@ -7,6 +7,24 @@ All notable changes to **td-components** are documented here.
 ### Docs
 - Docs: tổ chức lại docs (AGENTS.md, docs-standard.md, lớp QA, roadmap Now/Next/Later, dọn plans).
 
+## 0.145.0
+
+### Added
+- **Settings row** (`.td-setting-row`, ADR 0053): a full-width row with the label and hint on the left and the control on the right.
+  - Structure: `__text`, `__label`, `__hint`, `__control`, plus modifiers `--child` (indented), `--stack` and `--inline`.
+  - Below 480px of row width (a container query), narrow controls stay on the right: toggle, checkbox, number. Wider controls drop under the label at full width.
+  - The control is detected with `:has()`. A control wrapped in an extra element counts as wide, so use `--inline` for it.
+  - Child rows: `data-td-depends="<id of the parent toggle>"` together with `bindSettingRows(root)` from `@dazzxq/td-components/setting-row`. A row whose parent is off stays visible but is dimmed and its control is disabled. It cascades, and dependency cycles are detected.
+  - PHP: `td_setting_row($label, Td::html($control), [...])`. With `depends_on => false` the control is locked even without JS, through a `<fieldset disabled>`. (dcms2)
+- `td-lightbox`: per-item `srcset` / `sizes`, or `data-td-lightbox-srcset` / `-sizes` on a thumbnail. They apply to the displayed image and to the preload.
+  - Every `srcset` URL goes through the same URL policy as `src` (`isAllowedUrl`, cross-origin gate). If one URL is rejected, the whole `srcset` is dropped and the image opens with `src`.
+  - Without the fields, the DOM is unchanged. (dcms2 K5)
+- `td-tabs`: per-tab `countLabel` (or `data-count-label`, or the 4th argument of `setTabCount`). Screen readers read it in place of the bare number, for example "Cắt ảnh, 2 lỗi"; the visible badge and its tone are unchanged. (dcms2)
+- PHP:
+  - `td_field` takes `wrap_attrs`, attributes for the wrapper or host (dcms2 K6).
+  - `td_dropdown` takes `error` (`error-text`, `aria-invalid`, `aria-errormessage`, error note) and `select_attrs` for the native `<select>` (dcms2 K9).
+  - All three use the existing allowlist and escaping.
+
 ## 0.144.0
 
 ### Added
