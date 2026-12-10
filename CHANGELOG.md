@@ -7,6 +7,19 @@ All notable changes to **td-components** are documented here.
 ### Docs
 - Docs: tổ chức lại docs (AGENTS.md, docs-standard.md, lớp QA, roadmap Now/Next/Later, dọn plans).
 
+## 0.144.0
+
+### Added
+- Crop dialog, focal mode: `openCropDialog({ mode: 'focal', focalPreviews: [{ label, ratio }] })` (0–4 entries) shows a strip of ratio previews UNDER the image. The frames are equal height and wrap when narrow. Each frame shows the image as `object-fit: cover` at the current point; an unset point shows the centre. The frames follow the drag and the arrow keys live, and "Dùng giữa ảnh" goes back to the centre.
+  - Each frame is a `<canvas>` drawn from the cropper's own image, so it makes no extra request.
+  - Accessibility: `role="group"` named "Xem trước theo khung" (`TdCropper.labels.focalPreviews`); each frame is a figure with a visible caption and nothing in the strip takes focus.
+  - Without the option, the DOM is unchanged.
+  - `td-media-field` passes the new attribute `focal-previews` (JSON) through with `crop-mode="focal"`. Invalid JSON warns once. (dcms2 KG-1)
+- `td-cropper` event `focal-input { focalPoint, source }`: fires whenever the displayed focal point changes. That is every frame of a drag, right before each `focal-change`, and `source: 'cancel'` when Escape restores the old point. It never fires on programmatic sets, and `focal-change` is unchanged.
+
+### Changed
+- `td-media-field` with `crop-mode="focal"`: the edit button uses the `crosshair` icon instead of `crop` (JS and the PHP SSR markup). The label and contract are unchanged; the other modes keep `crop`. (dcms2 KG-2)
+
 ## 0.143.0
 
 ### Added
