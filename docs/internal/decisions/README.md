@@ -59,3 +59,4 @@ và cách đổi quyết định: [docs-standard.md](../docs-standard.md#adr).
 | [0050](0050-docs-organisation.md) | Tổ chức docs: Diátaxis + ADR + test chạy được + lớp QA gọn | Accepted 2026-12-03 |
 | [0051](0051-chip-input-density-compact.md) | `td-chip-input density="compact"`: số đo desktop trên con trỏ thô, opt-in từng instance (bổ sung ADR 0019) | Accepted 2026-12-10 |
 | [0052](0052-create-sortable-facade.md) | `createSortable`: facade công khai trên SortableController nội bộ (dòng bảng của app, dòng đi kèm) | Accepted 2026-12-10 |
+| [0053](0053-setting-row.md) | Setting row: primitive bố cục thuần CSS cho trang cài đặt (control hẹp / rộng tự nhận, dòng con khoá theo công tắc cha) | Accepted 2026-12-11 |

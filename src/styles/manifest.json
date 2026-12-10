@@ -74,6 +74,7 @@
     "components/rich-text.css",
     "components/page-actions.css",
     "components/toolbar.css",
+    "components/setting-row.css",
     "utilities.css"
   ]
 }

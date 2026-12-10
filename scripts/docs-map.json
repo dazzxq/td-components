@@ -119,6 +119,7 @@
     "./carousel": "docs/components/carousel.md",
     "./dom-utils": "docs/components/utilities.md",
     "./form-validation": "docs/components/utilities.md",
+    "./setting-row": "docs/components/setting-row.md",
     "./breakpoints": "docs/components/utilities.md",
     "./external-overlay": "docs/components/utilities.md",
     "./thumb-loader": "docs/components/thumb-loader.md",

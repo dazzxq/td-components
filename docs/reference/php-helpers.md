@@ -8,7 +8,7 @@ Tra cứu các hàm `td_*` của adapter PHP chính thức: chữ ký, bảng "i
 Tham số, markup và hợp đồng SSR từng helper nằm ở:
 
 - [Nút, ô nhập, dropdown, switch / checkbox](php-helpers-controls.md): `td_button`, `td_link`, `td_field`, `td_dropdown`, `td_toggle`, `td_checkbox`, `helper_text`, `td_hint`.
-- [Icon, badge, alert, hiển thị](php-helpers-display.md): `td_icon`, `td_card`, `td_badge`, `td_alert`, `td_empty`, `td_copy`, `td_masked_value`, `td_filter_chips`, `td_steps`, `td_timeline`, `td_diff`, `td_rating`, `td_carousel`, `td_page_actions`.
+- [Icon, badge, alert, hiển thị](php-helpers-display.md): `td_icon`, `td_card`, `td_badge`, `td_alert`, `td_empty`, `td_copy`, `td_masked_value`, `td_filter_chips`, `td_steps`, `td_timeline`, `td_diff`, `td_rating`, `td_carousel`, `td_page_actions`, `td_setting_row` ([Setting row](../components/setting-row.md#php)).
 - [Ô nhập chuyên biệt](php-helpers-inputs.md): `td_otp_input`, `td_multiselect`, `td_tree_select`, `td_number_input`, `td_scan_input`, `td_color_picker`, `td_icon_picker`, `td_choice_group`.
 - [Media, ngày giờ, ma trận](php-helpers-media-datetime.md): `td_media_field`, `td_media_gallery`, `td_datetime_range`, `td_datetime_picker` / `td_date`, `td_check_matrix`.
 
@@ -56,6 +56,7 @@ Tham số, markup và hợp đồng SSR từng helper nằm ở:
 | `td_icon` | `svg.td-icon` đủ hình (có `viewBox`) | Không | — |
 | `td_badge` | `span.td-badge…` (thuần CSS) | Không | — |
 | `td_card` (0.95.0) | `a.td-card` (cả card là một link) hoặc `div.td-card` (thuần CSS) | Không | — |
+| `td_setting_row` (0.145.0) | `div.td-setting-row` (thuần CSS; `depends_on => false` bọc control trong `fieldset[disabled]`) | Có (khoá dòng con bằng fieldset) | Tuỳ chọn — `bindSettingRows` ([Setting row](../components/setting-row.md#php)) |
 | `td_alert` | host `<td-alert>` chứa sẵn khối `div.td-alert` đầy đủ | Không (có dáng ngay) | **Có** — nạp module `alert`: nâng cấp tại chỗ + nút đóng |
 
 <a id="php-helpers-bang-ham"></a>
@@ -106,6 +107,7 @@ td_choice_group(string $name, array $options, string|int|null $value = null, arr
 td_rating(int|float|string|null $value, array $o = []): string   // 0.50.0 (luôn element, chỉ đọc)
 td_carousel(array $slides, array $o = []): string   // 0.50.0 (luôn element; slide = Td::html(markup của template) | chuỗi = chữ)
 td_hint(string $for, string|TdTrustedHtml $content, array $o = []): string   // 0.54.0 (gợi ý cho control của site)
+td_setting_row(string $label, string|TdTrustedHtml $control, array $o = []): string   // 0.145.0 (xem docs/components/setting-row.md#php)
 Td::html(string $html): TdTrustedHtml   // 0.50.0: đánh dấu markup TIN CẬY (opt-in hatch của td_carousel) — không bao giờ cho input người dùng
 td_import_map(array $extra = []): array
 td_import_map_tag(array $extra = [], ?string $nonce = null): string

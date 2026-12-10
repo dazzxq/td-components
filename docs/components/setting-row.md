@@ -1,0 +1,148 @@
+[Tài liệu](../README.md) › [Components](README.md) › Setting row
+
+# Hàng cài đặt — `.td-setting-row`
+
+Một hàng của trang cài đặt, full-width: **nhãn + gợi ý bên trái, control bên phải**, căn giữa dọc. Màn hẹp (điện thoại) tự xử lý: control
+**hẹp** (công tắc, ô tick, ô số) vẫn ở bên phải; control **rộng** (select, ô chữ, textarea, chip…) xuống dưới nhãn, full width.
+Dòng **con** phụ thuộc một công tắc cha: cha tắt thì dòng con vẫn hiện nhưng mờ và control bị khoá. **Thuần CSS** cho bố cục
+(không custom element), PHP [`td_setting_row()`](#php) in cùng một cây; chỉ phần khoá theo công tắc cần một binder JS nhỏ.
+
+| | |
+|---|---|
+| Import | bố cục: không có module (chỉ `td.css`); binder: `import { bindSettingRows, syncSettingRows } from '@dazzxq/td-components/setting-row'` |
+| Loại | Khối CSS + binder JS tuỳ chọn |
+| PHP | `td_setting_row()` |
+| Từ phiên bản | 0.145.0 |
+
+## Ví dụ nhanh
+
+```html
+<div class="td-setting-row">
+  <div class="td-setting-row__text">
+    <span class="td-setting-row__label">Lưu nháp tự động</span>
+    <span class="td-setting-row__hint">Mỗi 30 giây khi đang soạn</span>
+  </div>
+  <div class="td-setting-row__control"><td-toggle id="draft" name="draft" aria-label="Lưu nháp tự động"></td-toggle></div>
+</div>
+
+<div class="td-setting-row td-setting-row--child" data-td-depends="draft">
+  <div class="td-setting-row__text"><span class="td-setting-row__label">Số bản nháp giữ lại</span></div>
+  <div class="td-setting-row__control"><td-number-input name="keep" suffix="bản" aria-label="Số bản nháp"></td-number-input></div>
+</div>
+
+<script type="module">
+  import '@dazzxq/td-components/toggle';
+  import '@dazzxq/td-components/number-input';
+  import { bindSettingRows } from '@dazzxq/td-components/setting-row';
+  bindSettingRows(document);   // khoá / mở dòng con theo công tắc cha
+</script>
+```
+
+```php
+<?= td_setting_row('Lưu nháp tự động', Td::html(td_toggle('draft', true, '', ['id' => 'draft', 'aria_label' => 'Lưu nháp tự động'])), [
+  'for' => 'draft', 'hint' => 'Mỗi 30 giây khi đang soạn',
+]) ?>
+<?= td_setting_row('Số bản nháp giữ lại', Td::html(td_number_input('keep', 5, ['aria_label' => 'Số bản nháp', 'suffix' => 'bản'])), [
+  'child' => true, 'depends' => 'draft', 'depends_on' => true,
+]) ?>
+```
+
+Đặt control **không kèm nhãn nhìn thấy** (`label` rỗng + `aria-label`): nhãn của hàng là nhãn nhìn thấy duy nhất.
+
+## Cách dùng
+
+### Bố cục
+
+- Hàng là lưới hai cột (`1fr auto`) và là **container** (`container: td-setting-row / inline-size`): bố cục theo bề rộng của **chính hàng**, nên đặt trong
+  cột hẹp của trang desktop cũng gọn như trên điện thoại (xem [Responsive](../concepts/responsive.md)). Hàng cần bề rộng do cha quyết định:
+  đặt ở luồng block bình thường, đừng trong phần tử co theo nội dung.
+- Bề rộng hàng **≥ 480px**: control ở cột phải. Control rộng có bề rộng `--td-setting-row-control-w` (18rem); control hẹp giữ bề rộng riêng
+  (ô số: `--td-setting-row-narrow-w`, 8rem).
+- Bề rộng hàng **< 480px**: control **hẹp** ở lại cột phải; control khác xuống hàng dưới nhãn, full width.
+- Kit **tự nhận** loại control bằng `:has(> …)`. Control hẹp = con **trực tiếp** của `.td-setting-row__control` (hoặc của `fieldset[data-td-row-lock]`,
+  xem [PHP](#php)) thuộc: `td-toggle`, `td-checkbox`, `td-number-input`, `.td-switch`, `.td-checkbox`, `.td-number` (ô số native của `td_number_input`),
+  `input[type=number]`, `input[type=checkbox]`. Mọi thứ khác = rộng. Bọc control trong thêm một thẻ thì mất nhận diện: dùng modifier bên dưới.
+  Trình duyệt không có `:has()` (Chrome 102–104) luôn xếp chồng ở màn hẹp (mặc định an toàn).
+- Modifier để host ép tay: `.td-setting-row--stack` (control luôn ở hàng riêng, full width), `.td-setting-row--inline` (control luôn cạnh nhãn, tối đa 60% bề rộng).
+  `.td-setting-row--child`: dòng con, thụt vào `--td-setting-row-indent`, không có đường kẻ phía trên.
+- Giữa hai hàng liền nhau có một đường kẻ mảnh (`--td-setting-row-divider`); không nền, không bóng ([Minimal surfaces](../internal/design/liquid-glass.md)).
+
+### Dòng con phụ thuộc công tắc cha
+
+Ghi `data-td-depends="<id>"` lên hàng con (`id` của `<td-toggle>`, `<td-checkbox>` hoặc checkbox native) và gọi binder một lần trên vùng chứa:
+
+```js
+import { bindSettingRows, syncSettingRows } from '@dazzxq/td-components/setting-row';
+const unbind = bindSettingRows(form);   // đồng bộ NGAY, rồi theo mọi sự kiện `change` trong form; trả hàm huỷ
+syncSettingRows(form);                  // đồng bộ tay (đổi `checked` bằng JS không phát `change`)
+```
+
+- Cha **tắt**: hàng có `aria-disabled="true"` (nhãn / gợi ý đổi sang `--td-setting-row-fg-disabled`, **bằng màu**, không opacity) và mọi control trong
+  `__control` bị `disabled` (element `td-*`: attribute trên host; control native: property). Hàng **vẫn hiện**. Cha **bật**: mở lại.
+- **Chỉ mở cái binder đã khoá** (đánh `data-td-row-lock`): control vốn đã `disabled` không bao giờ bị mở.
+- **Cascade**: cha mà hàng của nó đang bị khoá thì con cũng khoá. Vòng phụ thuộc không khoá ai.
+- Tìm cha **trong chính vùng chứa** truyền vào; id không thấy → hàng giữ nguyên. Gọi lại `bindSettingRows` trên cùng vùng chứa trả về hàm huỷ cũ.
+  Huỷ binder chỉ gỡ listener, hàng giữ trạng thái hiện tại.
+- Control bị khoá `disabled` nên **không vào `FormData`** (cùng hành vi control native `disabled`): server không dựa vào giá trị của dòng con khi cha tắt.
+
+<a id="php"></a>
+### PHP — `td_setting_row()`
+
+```php
+td_setting_row(string $label, string|TdTrustedHtml $control, array $o = []): string
+```
+
+`$label` là **text** (escape). `$control` là markup tin cậy qua `Td::html(td_toggle(...))` (chuỗi thường bị escape, như `td_hint`). In cây không cần JS.
+
+| Option | Ý nghĩa |
+|---|---|
+| `hint` | gợi ý: chuỗi = text; `Td::html(...)` = markup (link, `<code>`) |
+| `hint_id` | id của gợi ý (mặc định `{id}-hint` khi hàng có `id`); site tự nối `aria-describedby` vào control |
+| `for` | id của control **native** → nhãn là `<label for>` (chạm nhãn bật / focus control; vùng chạm lớn hơn) |
+| `id`, `class`, `attrs` | id / class thêm / attribute thêm; `class`, `id`, `aria-disabled`, `data-td-*` trong `attrs` bị bỏ |
+| `child` | `true` → `.td-setting-row--child` |
+| `layout` | `'stack'` / `'inline'` → modifier tương ứng; giá trị khác = tự nhận |
+| `depends` | id công tắc cha → `data-td-depends` |
+| `depends_on` | (mặc định `true`) trạng thái ban đầu của cha. `false` → hàng in sẵn `aria-disabled="true"` và control bọc trong `<fieldset disabled data-td-row-lock>`: **khoá được cả khi không có JS**. Binder mở fieldset đó khi cha bật. Cần `depends` hợp lệ |
+
+id-like option (`id`, `for`, `depends`, `hint_id`) có khoảng trắng hoặc rỗng bị bỏ. Control **element mode** (`td_toggle` có `element`) có `id` ở host; control
+native có `id` ở input: `for` chỉ dùng được với control native.
+
+## Token CSS
+
+| Token | Mặc định | Vai trò |
+|---|---|---|
+| `--td-setting-row-pad-y` | `--td-space-sm` | đệm trên / dưới |
+| `--td-setting-row-gap` | `--td-space-md` | khoảng giữa text và control |
+| `--td-setting-row-indent` | `--td-space-lg` | thụt của `--child` |
+| `--td-setting-row-control-w` | `18rem` | bề rộng control rộng cạnh nhãn |
+| `--td-setting-row-narrow-w` | `8rem` | bề rộng ô số cạnh nhãn |
+| `--td-setting-row-label-fg` | `--td-color-text` | màu nhãn |
+| `--td-setting-row-hint-fg` | `--td-field-note` | màu gợi ý |
+| `--td-setting-row-divider` | `--td-color-border` | đường kẻ giữa hàng |
+| `--td-setting-row-fg-disabled` | `--td-color-text-subtle` | nhãn / gợi ý của hàng khoá |
+
+Token màu khai báo ở `:root, [data-td-theme]`: dark theme và `<section data-td-theme="dark">` tự đổi theo token ngữ nghĩa.
+
+## Cấu trúc DOM
+
+```text
+div.td-setting-row[.td-setting-row--child|--stack|--inline][data-td-depends][aria-disabled]
+├─ div.td-setting-row__text
+│  ├─ label|span.td-setting-row__label
+│  └─ span.td-setting-row__hint            (tuỳ chọn)
+└─ div.td-setting-row__control             (control của site; hoặc fieldset[disabled][data-td-row-lock] > control)
+```
+
+## Bàn phím & trợ năng
+
+- Hàng không tương tác riêng (không `:hover`, không `cursor: pointer`, không vòng focus); vùng chạm và focus là của control ([touch.md](../internal/design/touch.md)).
+  `<label for>` mở rộng vùng chạm tới cả nhãn.
+- `aria-disabled="true"` trên hàng là dấu hiệu trạng thái; việc khoá thật là `disabled` trên control. Hàng khoá đổi **màu** (không chỉ màu: control
+  cũng hiện kiểu disabled của chính nó).
+
+## Lưu ý
+
+- Không đổi `td-toggle`: `label-position="start"` không tạo hàng full-width, nên hàng này là primitive riêng.
+- CSS dùng thuộc tính logical (không có luật RTL riêng).
+- Một control hẹp nhưng bọc trong thẻ riêng sẽ bị coi là rộng: dùng `.td-setting-row--inline`.

@@ -27039,6 +27039,167 @@
 	}
 }
 
+/* ---- src/styles/components/setting-row.css ---- */
+/*
+ * .td-setting-row (v0.145.0, ADR 0053) — CSS-only settings row for a settings page: label + hint on the inline-start side, the
+ * control on the inline-end side, centred on the block axis. No custom element, no JS needed for the layout (php: td_setting_row).
+ * Tree: .td-setting-row > .td-setting-row__text (> __label, __hint) + .td-setting-row__control (the site's control).
+ * Modifiers: --child (indented dependent row), --stack (control always on its own full-width row), --inline (control
+ * always beside the label, even narrow). [aria-disabled="true"] = a dependent row whose parent toggle is off (binder:
+ * src/utils/setting-row.js; or printed by td_setting_row): the label / hint dim by COLOUR (never element opacity, as button.css);
+ * the controls carry their own disabled look.
+ * Narrow (row container < 480px, kit breakpoint sm): a NARROW control (toggle, checkbox, number input — direct child of
+ * __control, or of the helper's fieldset[data-td-row-lock]) stays on the inline-end side; every other control drops under
+ * the label, full width. Recognised by :has(> …); a browser without :has() just stacks (safe default).
+ * Not interactive itself: no :hover, no cursor: pointer; the hit target is the control's (touch.md).
+ */
+@layer td.tokens {
+	:root {
+		--td-setting-row-pad-y: var(--td-space-sm);
+		--td-setting-row-gap: var(--td-space-md); /* between the text and the control */
+		--td-setting-row-indent: var(--td-space-lg); /* --child */
+		--td-setting-row-control-w: 18rem; /* a wide control beside the label (desktop) */
+		--td-setting-row-narrow-w: 8rem; /* number input beside the label */
+	}
+
+	/* ADR 0020: colour tokens re-resolve in every theme scope (dark flips the semantic tokens they alias) */
+	:root, [data-td-theme] {
+		--td-setting-row-label-fg: var(--td-color-text);
+		--td-setting-row-hint-fg: var(--td-field-note);
+		--td-setting-row-divider: var(--td-color-border);
+		--td-setting-row-fg-disabled: var(--td-color-text-subtle);
+	}
+}
+
+@layer td.component {
+	.td-setting-row {
+		container: td-setting-row / inline-size; /* ADR 0014: needs its width from the parent (a block in the normal flow) */
+		box-sizing: border-box;
+		display: grid;
+		grid-template-columns: minmax(0, 1fr) auto;
+		align-items: center;
+		column-gap: var(--td-setting-row-gap);
+		row-gap: var(--td-space-xs);
+		inline-size: 100%;
+		padding-block: var(--td-setting-row-pad-y);
+		font-family: var(--td-font-sans);
+		color: var(--td-setting-row-label-fg);
+	}
+
+	.td-setting-row + .td-setting-row:not(.td-setting-row--child) {
+		border-block-start: 1px solid var(--td-setting-row-divider);
+	}
+
+	.td-setting-row--child {
+		padding-inline-start: var(--td-setting-row-indent);
+	}
+
+	.td-setting-row__text {
+		display: grid;
+		gap: var(--td-space-2xs);
+		min-inline-size: 0;
+		overflow-wrap: anywhere;
+	}
+
+	.td-setting-row__label {
+		font-size: var(--td-text-base);
+		font-weight: 500;
+		line-height: var(--td-leading-normal);
+	}
+
+	.td-setting-row__hint {
+		font-size: var(--td-field-note-size);
+		line-height: var(--td-leading-normal);
+		color: var(--td-setting-row-hint-fg);
+	}
+
+	.td-setting-row__hint a {
+		color: inherit;
+		text-decoration: underline;
+		text-underline-offset: 2px;
+	}
+
+	/* the control cell: a WIDE control gets a fixed column beside the label; a narrow one (below) its own width */
+	.td-setting-row__control {
+		display: flex;
+		align-items: center;
+		justify-content: flex-end;
+		min-inline-size: 0;
+		inline-size: var(--td-setting-row-control-w);
+		justify-self: end;
+	}
+
+	.td-setting-row__control > * {
+		flex: 1 1 auto;
+		min-inline-size: 0;
+	}
+
+	/* PHP no-JS lock (parent toggle off): the helper wraps the control in a fieldset — reset it to a plain box */
+	.td-setting-row__control > fieldset {
+		display: flex;
+		align-items: center;
+		justify-content: flex-end;
+		margin: 0;
+		padding: 0;
+		border: 0;
+		min-inline-size: 0;
+	}
+
+	.td-setting-row__control > fieldset > * {
+		flex: 1 1 auto;
+		min-inline-size: 0;
+	}
+
+	/* narrow controls: own width, inline-end side */
+	.td-setting-row__control:has(> :is(td-toggle, td-checkbox, td-number-input, .td-switch, .td-checkbox, .td-number, input[type="number"], input[type="checkbox"]), > fieldset[data-td-row-lock] > :is(td-toggle, td-checkbox, td-number-input, .td-switch, .td-checkbox, .td-number, input[type="number"], input[type="checkbox"])) {
+		inline-size: auto;
+	}
+
+	:is(.td-setting-row__control, .td-setting-row__control > fieldset) > :is(td-number-input, .td-number, input[type="number"]) {
+		box-sizing: border-box;
+		flex: 0 0 var(--td-setting-row-narrow-w);
+		inline-size: var(--td-setting-row-narrow-w);
+	}
+
+	/* disabled dependent row: colour only */
+	.td-setting-row[aria-disabled="true"] {
+		--td-setting-row-label-fg: var(--td-setting-row-fg-disabled);
+		--td-setting-row-hint-fg: var(--td-setting-row-fg-disabled);
+	}
+
+	/* stacked: forced, or narrow and the control is not a narrow one */
+	.td-setting-row--stack > .td-setting-row__control {
+		grid-column: 1 / -1;
+		justify-self: stretch;
+		inline-size: auto;
+	}
+
+	.td-setting-row--stack > .td-setting-row__control > *,
+	.td-setting-row--stack > .td-setting-row__control > fieldset > * {
+		flex: 1 1 auto;
+		inline-size: auto;
+	}
+
+	@container td-setting-row (width < 480px) {
+		.td-setting-row:not(.td-setting-row--inline) > .td-setting-row__control:not(:has(> :is(td-toggle, td-checkbox, td-number-input, .td-switch, .td-checkbox, .td-number, input[type="number"], input[type="checkbox"]), > fieldset[data-td-row-lock] > :is(td-toggle, td-checkbox, td-number-input, .td-switch, .td-checkbox, .td-number, input[type="number"], input[type="checkbox"]))) {
+			grid-column: 1 / -1;
+			justify-self: stretch;
+			inline-size: auto;
+		}
+	}
+
+	/* td: generated container fallback (ADR 0014) */
+	@supports not (container-type: inline-size) {
+		@media (max-width: 479.98px) {.td-setting-row:not(.td-setting-row--inline)>.td-setting-row__control:not(:has(>:is(td-toggle,td-checkbox,td-number-input,.td-switch,.td-checkbox,.td-number,input[type="number"],input[type="checkbox"]),>fieldset[data-td-row-lock]>:is(td-toggle,td-checkbox,td-number-input,.td-switch,.td-checkbox,.td-number,input[type="number"],input[type="checkbox"]))){grid-column:1 / -1;justify-self:stretch;inline-size:auto}}
+	}
+
+	/* --inline: beside the label at every width, own width */
+	.td-setting-row--inline > .td-setting-row__control {
+		inline-size: auto;
+		max-inline-size: 60%;
+	}
+}
+
 /* ---- src/styles/utilities.css ---- */
 /* Utilities — kept minimal: td.css must stay reset-free (legacy Tailwind components share the page). */
 @layer td.utilities {

@@ -66,6 +66,7 @@ export { TdDiff } from './src/display/td-diff.js';
 export { TdRating } from './src/display/td-rating.js';
 export { TdCarousel } from './src/display/td-carousel.js';
 export { TdFormValidation, trackFormDirty } from './src/utils/form-validation.js';
+export { bindSettingRows, syncSettingRows } from './src/utils/setting-row.js';
 export { BREAKPOINTS, SHORT_MAX, mqBelow, matchesBelow, isCoarsePointer, isShort } from './src/utils/breakpoints.js';
 export {
   slugify,
