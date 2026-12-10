@@ -1510,6 +1510,15 @@
     "@color-scheme": "dark"
   },
   "added": {
+    "--td-setting-row-control-w": { "light": "18rem", "dark": "18rem", "why": "v0.145.0 .td-setting-row (ADR 0053): bề rộng control rộng cạnh nhãn" },
+    "--td-setting-row-divider": { "light": "rgb(228, 228, 231)", "dark": "rgb(51, 51, 56)", "why": "v0.145.0 .td-setting-row (ADR 0053): đường kẻ giữa hàng (alias --td-color-border)" },
+    "--td-setting-row-fg-disabled": { "light": "rgb(138, 138, 147)", "dark": "rgb(138, 138, 147)", "why": "v0.145.0 .td-setting-row (ADR 0053): nhãn / gợi ý của hàng khoá (alias --td-color-text-subtle)" },
+    "--td-setting-row-gap": { "light": "1rem", "dark": "1rem", "why": "v0.145.0 .td-setting-row (ADR 0053): khoảng giữa text và control" },
+    "--td-setting-row-hint-fg": { "light": "rgb(107, 107, 115)", "dark": "rgb(172, 172, 180)", "why": "v0.145.0 .td-setting-row (ADR 0053): màu gợi ý (alias --td-field-note)" },
+    "--td-setting-row-indent": { "light": "1.5rem", "dark": "1.5rem", "why": "v0.145.0 .td-setting-row (ADR 0053): thụt của --child" },
+    "--td-setting-row-label-fg": { "light": "rgb(28, 28, 30)", "dark": "rgb(245, 245, 247)", "why": "v0.145.0 .td-setting-row (ADR 0053): màu nhãn (alias --td-color-text)" },
+    "--td-setting-row-narrow-w": { "light": "8rem", "dark": "8rem", "why": "v0.145.0 .td-setting-row (ADR 0053): bề rộng ô số cạnh nhãn" },
+    "--td-setting-row-pad-y": { "light": "0.75rem", "dark": "0.75rem", "why": "v0.145.0 .td-setting-row (ADR 0053): đệm trên / dưới" },
     "--td-chip-remove-armed-fg": { "light": "rgb(185, 28, 28)", "dark": "rgb(252, 165, 165)", "why": "v0.139.0 td-chip-input backspace-arm: icon of the armed chip's remove button (alias of --td-action-btn-danger-fg; CHANGELOG v0.139.0)" },
     "--td-chip-remove-armed-bg": { "light": "rgb(254, 226, 226)", "dark": "rgba(220, 38, 38, 0.18)", "why": "v0.139.0 td-chip-input backspace-arm: fill of the armed chip's remove button (alias of --td-action-btn-danger-hover-bg)" },
     "--td-toolbar-gap": { "light": "4px", "dark": "4px", "why": "v0.133.0 td-toolbar: gap between items / groups (= .td-action-group; CHANGELOG v0.133.0)" },

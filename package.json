@@ -122,6 +122,7 @@
     "./carousel": "./src/display/td-carousel.js",
     "./dom-utils": "./src/utils/dom-utils.js",
     "./form-validation": "./src/utils/form-validation.js",
+    "./setting-row": "./src/utils/setting-row.js",
     "./breakpoints": "./src/utils/breakpoints.js",
     "./external-overlay": "./src/utils/external-overlay.js",
     "./thumb-loader": "./src/utils/thumb-loader.js",

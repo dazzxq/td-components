@@ -70,6 +70,7 @@
       "src/utils/dom-utils.js",
       "src/utils/external-overlay.js",
       "src/utils/form-validation.js",
+      "src/utils/setting-row.js",
       "src/utils/theme-bridge.js",
       "src/utils/thumb-loader.js"
     ],
@@ -836,6 +837,7 @@
       "src/utils/css-safe.js"
     ],
     "src/utils/segmented-layout.js": [],
+    "src/utils/setting-row.js": [],
     "src/utils/sortable-controller.js": [
       "src/utils/gesture.js",
       "src/utils/layers.js",

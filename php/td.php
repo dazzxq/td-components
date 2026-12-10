@@ -2723,6 +2723,65 @@ namespace {
     }
 
     /**
+     * v0.145.0 (ADR 0053): a settings-page row — `div.td-setting-row` (CSS only, no custom element, no JS for the layout):
+     * `div.td-setting-row__text` (`label|span.td-setting-row__label` + optional `span.td-setting-row__hint`) then
+     * `div.td-setting-row__control` holding the control. $label is TEXT (escaped). $control: markup ONLY through the
+     * explicit trusted wrapper `Td::html(td_toggle(...))` (the site's own template, never user input; security-model §2);
+     * a plain string is TEXT (escaped), like td_hint. Print the control WITHOUT its own visible label (empty label /
+     * `aria_label`): the row's label is the visible one.
+     * Options: hint (string TEXT | TdTrustedHtml), hint_id (default `{id}-hint` when the row has an id), for (id of a
+     * NATIVE control → the label is `<label for>`, tapping it focuses / toggles the control), id, class, attrs
+     * (allowlisted; `class` / `id` / `aria-disabled` / data-td-* are reserved and dropped), child (bool: indented
+     * dependent row), layout ('stack' | 'inline': force the narrow-screen placement; anything else = auto by control type),
+     * depends (id of the parent toggle → `data-td-depends`; the JS binder `bindSettingRows` keeps the row in sync),
+     * depends_on (bool, default true = the parent is ON; false → the row prints locked WITHOUT JS: `aria-disabled="true"`
+     * + the control wrapped in `<fieldset disabled data-td-row-lock>`; the binder unlocks it when the parent turns on).
+     * `depends_on` has no effect without a valid `depends`.
+     */
+    function td_setting_row(string $label, string|TdComponents\TdTrustedHtml $control, array $o = []): string
+    {
+        $idOk = static function (mixed $v): ?string {
+            $s = td__str($v);
+            return $s !== null && preg_match('/\s/', $s) !== 1 ? $s : null;
+        };
+        $id = $idOk($o['id'] ?? null);
+        $for = $idOk($o['for'] ?? null);
+        $depends = $idOk($o['depends'] ?? null);
+        $locked = $depends !== null && array_key_exists('depends_on', $o) && !$o['depends_on'];
+        $layout = in_array($o['layout'] ?? null, ['stack', 'inline'], true) ? $o['layout'] : null;
+        $class = 'td-setting-row' . (!empty($o['child']) ? ' td-setting-row--child' : '')
+            . ($layout !== null ? ' td-setting-row--' . $layout : '') . Td::classTokens($o['class'] ?? null);
+
+        $text = $for !== null
+            ? '<label class="td-setting-row__label" for="' . Td::e($for) . '">' . Td::e($label) . '</label>'
+            : '<span class="td-setting-row__label">' . Td::e($label) . '</span>';
+        $hint = $o['hint'] ?? null;
+        $hintHtml = $hint instanceof TdComponents\TdTrustedHtml ? $hint->html() : td__str($hint);
+        if ($hintHtml !== null && $hintHtml !== '') {
+            $hintId = $idOk($o['hint_id'] ?? null) ?? ($id !== null ? $id . '-hint' : null);
+            $text .= '<span class="td-setting-row__hint"' . ($hintId !== null ? ' id="' . Td::e($hintId) . '"' : '') . '>'
+                . ($hint instanceof TdComponents\TdTrustedHtml ? $hintHtml : Td::e($hintHtml)) . '</span>';
+        }
+
+        $body = $control instanceof TdComponents\TdTrustedHtml ? $control->html() : Td::e($control);
+        if ($locked) {
+            $body = '<fieldset disabled data-td-row-lock>' . $body . '</fieldset>';
+        }
+
+        $taken = [];
+        $html = '<div' . Td::ownAttrs([
+            'class' => $class,
+            'id' => $id,
+            'data-td-depends' => $depends,
+            'aria-disabled' => $locked ? 'true' : null,
+        ], $taken);
+        $extra = is_array($o['attrs'] ?? null) ? $o['attrs'] : [];
+        $taken = td__reserve(['class', 'id', 'aria-disabled'], $extra, $taken);
+        return $html . Td::attrs($extra, $taken) . '><div class="td-setting-row__text">' . $text . '</div>'
+            . '<div class="td-setting-row__control">' . $body . '</div></div>';
+    }
+
+    /**
      * @internal td_dropdown `searchable` (v0.18.0 F8). Absent / null → auto (> 8 options). false, 0 and the strings
      * 'false' / '0' / 'off' / 'no' / '' (trimmed, case-insensitive) → off. Anything else keeps PHP truthiness.
      */

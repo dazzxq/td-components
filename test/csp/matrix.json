@@ -65,7 +65,8 @@
       "td-avatar": "/src/display/avatar.js",
       "td-native-select": "/src/icons/td-icon.js",
       "td-toolbar": "/src/display/td-toolbar.js",
-      "td-color-panel": "/src/form/td-color-panel.js"
+      "td-color-panel": "/src/form/td-color-panel.js",
+      "td-setting-row": "/src/icons/td-icon.js"
     },
     "tokenNative": [
       "td-button",
@@ -131,7 +132,8 @@
       "td-avatar",
       "td-native-select",
       "td-toolbar",
-      "td-color-panel"
+      "td-color-panel",
+      "td-setting-row"
     ],
     "tokenNativeNote": "Components migrated to token CSS (ADR 0008). Their baselines are captured with td.css ONLY (no Tailwind). csp.spec: the default run serves td.css only for them; the legacy+td run serves Tailwind + td.css and compares against the SAME baselines (host Tailwind must not alter them).",
     "mixed": [],
@@ -9128,6 +9130,50 @@
         "margin-left"
       ],
       "selectorNote": "v0.136.0: panel-only palette — host column with no surface, the shared swatch grid (8 columns, a 9th swatch wraps), the selected swatch (ring + tick, colour from the CSSOM custom property --_td-cp-color), \"Xoá màu\"; text boxes follow the platform font metrics (width / height / margin-left excluded)"
+    }
+  ],
+  "td-setting-row": [
+    {
+      "state": "inline",
+      "setup": "const w=document.createElement('div'); w.style.setProperty('width','640px'); window.__mount.appendChild(w); w.innerHTML=\"<div class=\\\"td-setting-row\\\"><div class=\\\"td-setting-row__text\\\"><span class=\\\"td-setting-row__label\\\">Giới hạn</span><span class=\\\"td-setting-row__hint\\\">Tối đa 100</span></div><div class=\\\"td-setting-row__control\\\"><select class=\\\"td-native-select\\\" aria-label=\\\"s\\\"><option>A</option></select></div></div><div class=\\\"td-setting-row td-setting-row--child\\\" aria-disabled=\\\"true\\\"><div class=\\\"td-setting-row__text\\\"><span class=\\\"td-setting-row__label\\\">Con</span></div><div class=\\\"td-setting-row__control\\\"><fieldset disabled data-td-row-lock><label class=\\\"td-switch td-switch--md\\\"><input type=\\\"checkbox\\\" role=\\\"switch\\\" class=\\\"td-switch__input\\\" aria-label=\\\"Con\\\"><span class=\\\"td-switch__track\\\" aria-hidden=\\\"true\\\"><span class=\\\"td-switch__thumb\\\"></span></span></label></fieldset></div></div>\";",
+      "selectors": [
+        ".td-setting-row",
+        ".td-setting-row__text",
+        ".td-setting-row__label",
+        ".td-setting-row__hint",
+        ".td-setting-row__control",
+        ".td-setting-row__control > fieldset",
+        ".td-setting-row--child",
+        ".td-setting-row[aria-disabled=\"true\"] .td-setting-row__label"
+      ],
+      "settle": 200,
+      "selectorNote": "v0.145.0 CSS-only (.td-setting-row has no JS); wrapper width via CSSOM; text boxes follow the platform font metrics: width / height excluded up front: container-query layout (wide control beside / under the label) + the locked child row (fieldset, dimmed label)",
+      "excludeProps": [
+        "height",
+        "width",
+        "margin-left"
+      ]
+    },
+    {
+      "state": "stacked",
+      "setup": "const w=document.createElement('div'); w.style.setProperty('width','360px'); window.__mount.appendChild(w); w.innerHTML=\"<div class=\\\"td-setting-row\\\"><div class=\\\"td-setting-row__text\\\"><span class=\\\"td-setting-row__label\\\">Giới hạn</span><span class=\\\"td-setting-row__hint\\\">Tối đa 100</span></div><div class=\\\"td-setting-row__control\\\"><select class=\\\"td-native-select\\\" aria-label=\\\"s\\\"><option>A</option></select></div></div><div class=\\\"td-setting-row td-setting-row--child\\\" aria-disabled=\\\"true\\\"><div class=\\\"td-setting-row__text\\\"><span class=\\\"td-setting-row__label\\\">Con</span></div><div class=\\\"td-setting-row__control\\\"><fieldset disabled data-td-row-lock><label class=\\\"td-switch td-switch--md\\\"><input type=\\\"checkbox\\\" role=\\\"switch\\\" class=\\\"td-switch__input\\\" aria-label=\\\"Con\\\"><span class=\\\"td-switch__track\\\" aria-hidden=\\\"true\\\"><span class=\\\"td-switch__thumb\\\"></span></span></label></fieldset></div></div>\";",
+      "selectors": [
+        ".td-setting-row",
+        ".td-setting-row__text",
+        ".td-setting-row__label",
+        ".td-setting-row__hint",
+        ".td-setting-row__control",
+        ".td-setting-row__control > fieldset",
+        ".td-setting-row--child",
+        ".td-setting-row[aria-disabled=\"true\"] .td-setting-row__label"
+      ],
+      "settle": 200,
+      "selectorNote": "v0.145.0 CSS-only (.td-setting-row has no JS); wrapper width via CSSOM; text boxes follow the platform font metrics: width / height excluded up front: container-query layout (wide control beside / under the label) + the locked child row (fieldset, dimmed label)",
+      "excludeProps": [
+        "height",
+        "width",
+        "margin-left"
+      ]
     }
   ]
 }
