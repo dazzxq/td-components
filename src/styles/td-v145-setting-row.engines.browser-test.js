@@ -206,6 +206,24 @@ describe('v0.145.0 bindSettingRows', () => {
     expect(q(w, '#rs input[type=text]').disabled).to.equal(false);
   });
 
+  it('a control the host disables WHILE locked stays disabled when the parent turns on; an untouched one re-opens', async () => {
+    const w = page(false);
+    await wait(30);
+    cleanup.push(bindSettingRows(w));
+    const lim = q(w, '#r-lim input');
+    const gc = q(w, '#r-gc input');
+    expect(lim.disabled).to.equal(true);
+    lim.disabled = true; // the host (permission, loading…) decides after the lock
+    q(w, '#r-kind td-dropdown').setAttribute('disabled', ''); // kit element: attribute on the host
+    click(q(w, '#feat'));
+    await wait(30);
+    expect(lim.disabled, 'host-disabled native control stays disabled').to.equal(true);
+    expect(lim.hasAttribute('data-td-row-lock')).to.equal(false);
+    expect(q(w, '#r-kind td-dropdown').hasAttribute('disabled'), 'host-disabled kit element stays disabled').to.equal(true);
+    expect(q(w, '#r-sub td-toggle').hasAttribute('disabled'), 'untouched control re-opens').to.equal(false);
+    expect(gc.disabled, 'untouched control re-opens').to.equal(false);
+  });
+
   it('PHP fieldset lock is released by the binder when the parent is on', async () => {
     const w = mount('<input type="checkbox" id="p" aria-label="p">'
       + row('L', '<fieldset disabled data-td-row-lock><input type="text" aria-label="x"></fieldset>', '', 'data-td-depends="p" aria-disabled="true"'));

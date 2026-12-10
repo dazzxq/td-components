@@ -139,10 +139,19 @@
 	}
 
 	@container td-setting-row (width < 480px) {
-		.td-setting-row:not(.td-setting-row--inline) > .td-setting-row__control:not(:has(> :is(td-toggle, td-checkbox, td-number-input, .td-switch, .td-checkbox, .td-number, input[type="number"], input[type="checkbox"]), > fieldset[data-td-row-lock] > :is(td-toggle, td-checkbox, td-number-input, .td-switch, .td-checkbox, .td-number, input[type="number"], input[type="checkbox"]))) {
+		/* no :has() needed: every control stacks … */
+		.td-setting-row:not(.td-setting-row--inline) > .td-setting-row__control {
 			grid-column: 1 / -1;
 			justify-self: stretch;
 			inline-size: auto;
+		}
+
+		/* … except a narrow one (needs :has(); a browser without it keeps the safe stacked default) */
+		@supports selector(:has(*)) {
+			.td-setting-row:not(.td-setting-row--inline) > .td-setting-row__control:has(> :is(td-toggle, td-checkbox, td-number-input, .td-switch, .td-checkbox, .td-number, input[type="number"], input[type="checkbox"]), > fieldset[data-td-row-lock] > :is(td-toggle, td-checkbox, td-number-input, .td-switch, .td-checkbox, .td-number, input[type="number"], input[type="checkbox"])) {
+				grid-column: auto;
+				justify-self: end;
+			}
 		}
 	}
 

@@ -59,7 +59,7 @@ Dòng **con** phụ thuộc một công tắc cha: cha tắt thì dòng con vẫ
 - Bề rộng hàng **≥ 480px**: control ở cột phải. Control rộng có bề rộng `--td-setting-row-control-w` (18rem); control hẹp giữ bề rộng riêng
   (ô số: `--td-setting-row-narrow-w`, 8rem).
 - Bề rộng hàng **< 480px**: control **hẹp** ở lại cột phải; control khác xuống hàng dưới nhãn, full width.
-- Kit **tự nhận** loại control bằng `:has(> …)`. Control hẹp = con **trực tiếp** của `.td-setting-row__control` (hoặc của `fieldset[data-td-row-lock]`,
+- Kit **tự nhận** loại control bằng `:has(> …)` (luật màn hẹp: mọi control xếp chồng, riêng control hẹp ở lại bên phải nhờ `@supports selector(:has(*))`). Control hẹp = con **trực tiếp** của `.td-setting-row__control` (hoặc của `fieldset[data-td-row-lock]`,
   xem [PHP](#php)) thuộc: `td-toggle`, `td-checkbox`, `td-number-input`, `.td-switch`, `.td-checkbox`, `.td-number` (ô số native của `td_number_input`),
   `input[type=number]`, `input[type=checkbox]`. Mọi thứ khác = rộng. Bọc control trong thêm một thẻ thì mất nhận diện: dùng modifier bên dưới.
   Trình duyệt không có `:has()` (Chrome 102–104) luôn xếp chồng ở màn hẹp (mặc định an toàn).
@@ -79,7 +79,8 @@ syncSettingRows(form);                  // đồng bộ tay (đổi `checked` b�
 
 - Cha **tắt**: hàng có `aria-disabled="true"` (nhãn / gợi ý đổi sang `--td-setting-row-fg-disabled`, **bằng màu**, không opacity) và mọi control trong
   `__control` bị `disabled` (element `td-*`: attribute trên host; control native: property). Hàng **vẫn hiện**. Cha **bật**: mở lại.
-- **Chỉ mở cái binder đã khoá** (đánh `data-td-row-lock`): control vốn đã `disabled` không bao giờ bị mở.
+- **Chỉ mở cái binder đã khoá** (đánh `data-td-row-lock`): control vốn đã `disabled` không bao giờ bị mở. Control mà host tự `disabled` **trong lúc đang khoá**
+  (quyền, loading…) được trả cho host: binder bỏ dấu khoá nên cha bật vẫn giữ `disabled` (binder theo dõi bằng `MutationObserver` trên vùng chứa, huỷ cùng hàm huỷ).
 - **Cascade**: cha mà hàng của nó đang bị khoá thì con cũng khoá. Vòng phụ thuộc không khoá ai.
 - Tìm cha **trong chính vùng chứa** truyền vào; id không thấy → hàng giữ nguyên. Gọi lại `bindSettingRows` trên cùng vùng chứa trả về hàm huỷ cũ.
   Huỷ binder chỉ gỡ listener, hàng giữ trạng thái hiện tại.
@@ -93,6 +94,8 @@ td_setting_row(string $label, string|TdTrustedHtml $control, array $o = []): str
 ```
 
 `$label` là **text** (escape). `$control` là markup tin cậy qua `Td::html(td_toggle(...))` (chuỗi thường bị escape, như `td_hint`). In cây không cần JS.
+
+> **Cảnh báo bảo mật:** `$control` và option `hint` dạng `Td::html(...)` được in **nguyên văn** (raw-HTML hatch, xem [security-model](../internal/security-model.md)). Không bao giờ bọc input người dùng cuối bằng `Td::html()`; để chuỗi thường thì được escape.
 
 | Option | Ý nghĩa |
 |---|---|
