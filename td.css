@@ -4335,7 +4335,8 @@
 
 	/* the visually hidden ", " that makes the tab's accessible name read "Label, 12" (name from content: clipped, NOT display:none /
 	   aria-hidden, which would drop it from the name) */
-	.td-tabs__count-sep {
+	.td-tabs__count-sep,
+	.td-tabs__count-sr {
 		position: absolute;
 		inline-size: 1px;
 		block-size: 1px;
