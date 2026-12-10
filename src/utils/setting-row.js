@@ -12,8 +12,11 @@
  * - Cascade: a parent whose own row is locked counts as off (cycle-safe: a cycle leaves the rows enabled).
  * - Ownership: only elements THIS binder disabled carry `data-td-row-lock` and are re-enabled; a control that was
  *   `disabled` before is never touched. A control the host disables WHILE locked (a `disabled` write seen by the binder's
- *   MutationObserver, flushed at the start of every sync) is handed over to the host: the lock mark is dropped, so it stays
- *   disabled when the parent turns on. (Only for roots passed to bindSettingRows.) The `<fieldset disabled data-td-row-lock>` that
+ *   MutationObserver, flushed at the start of every sync; the FINAL state counts) is handed over to the host: the lock mark
+ *   is dropped, so it stays disabled when the parent turns on. If the host instead REMOVES `disabled` while the row is
+ *   still locked, the binder puts it back and keeps the mark (fail-closed, never a live control in a locked row); only the
+ *   parent turning on opens it. The binder's own writes are never read as the host's, also across nested bound roots.
+ *   (Only for roots passed to bindSettingRows.) The `<fieldset disabled data-td-row-lock>` that
  *   `td_setting_row` prints (parent off, no JS) counts as ours.
  * - Controls: a kit element (`td-*`) gets the `disabled` attribute on the host; a native form control the `disabled`
  *   property. The inside of a kit element is never walked (the host propagates its own state).
@@ -31,10 +34,35 @@ const NATIVE = new Set(['input', 'select', 'textarea', 'button', 'fieldset']);
 const bound = new WeakMap();
 /** @type {WeakMap<object, MutationObserver>} root → observer of host `disabled` writes on locked controls */
 const observers = new WeakMap();
+/** every live observer (nested bound roots): the binder's own writes must not read as host writes in ANY of them */
+const allObservers = new Set();
 
-/** A `disabled` write by the host on a locked control: the host owns it from now on. @param {MutationRecord[]} records */
-function release(records) {
-  for (const rec of records) if (rec.target.hasAttribute?.(LOCK)) rec.target.removeAttribute(LOCK);
+/** @param {Element} el @returns {boolean} */
+function isDisabledNow(el) {
+  return el.localName.startsWith('td-') ? el.hasAttribute('disabled') : el.disabled === true;
+}
+
+/** Drop the records the binder's own writes produced, in every bound root (nested roots included). */
+function discardOwn() {
+  for (const o of allObservers) o.takeRecords();
+}
+
+/**
+ * Reconcile the pending `disabled` writes on locked controls by their FINAL state (all roots, one pass): still disabled →
+ * the host owns it (lock mark dropped); the host REMOVED `disabled` while the row is still locked → the binder puts it back
+ * (fail-closed), keeps the mark, and swallows the records of that write.
+ * @param {MutationRecord[]} [records] records already taken from the calling observer
+ */
+function release(records = []) {
+  const targets = new Set(records.map((r) => r.target));
+  for (const o of allObservers) for (const r of o.takeRecords()) targets.add(r.target);
+  for (const el of targets) {
+    if (!el.hasAttribute?.(LOCK)) continue;
+    if (isDisabledNow(el)) el.removeAttribute(LOCK);
+    else if (el.localName.startsWith('td-')) el.setAttribute('disabled', '');
+    else el.disabled = true;
+  }
+  discardOwn();
 }
 
 /** @param {Element|Document|DocumentFragment} root @param {string} id @returns {Element|null} */
@@ -119,7 +147,7 @@ function lockedOf(row, root) {
  */
 export function syncSettingRows(root = document) {
   const obs = observers.get(root);
-  if (obs) release(obs.takeRecords()); // host writes not delivered yet
+  if (obs) release(); // host writes not delivered yet
   for (const row of root.querySelectorAll(`${ROW}[data-td-depends]`)) {
     const locked = lockedOf(row, root);
     if (locked === null) continue;
@@ -127,7 +155,7 @@ export function syncSettingRows(root = document) {
     else row.removeAttribute('aria-disabled');
     for (const el of controlsOf(row)) setLocked(el, locked);
   }
-  if (obs) obs.takeRecords(); // our own writes
+  if (obs) discardOwn(); // our own writes (no root may take them for the host's)
 }
 
 /**
@@ -143,10 +171,12 @@ export function bindSettingRows(root = document) {
   const obs = new MutationObserver(release);
   obs.observe(root, { attributes: true, attributeFilter: ['disabled'], subtree: true });
   observers.set(root, obs);
+  allObservers.add(obs);
   syncSettingRows(root);
   const unbind = () => {
     root.removeEventListener('change', onChange);
     obs.disconnect();
+    allObservers.delete(obs);
     observers.delete(root);
     bound.delete(root);
   };

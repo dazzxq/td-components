@@ -224,6 +224,74 @@ describe('v0.145.0 bindSettingRows', () => {
     expect(gc.disabled, 'untouched control re-opens').to.equal(false);
   });
 
+  it('the host removing disabled while the parent is off is undone (fail-closed); parent on opens it', async () => {
+    const w = mount('<input type="checkbox" id="p" aria-label="p">'
+      + row('L', '<input type="text" id="n" aria-label="x"><td-toggle id="k" aria-label="k"></td-toggle>', '', 'data-td-depends="p"'));
+    await wait(30);
+    cleanup.push(bindSettingRows(w));
+    const n = q(w, '#n');
+    const k = q(w, '#k');
+    const rowEl = q(w, '.td-setting-row');
+    expect(n.disabled).to.equal(true);
+    expect(k.hasAttribute('disabled')).to.equal(true);
+    n.disabled = false;
+    k.removeAttribute('disabled');
+    await wait(30);
+    expect(n.disabled, 'native re-locked').to.equal(true);
+    expect(k.hasAttribute('disabled'), 'kit re-locked').to.equal(true);
+    expect(n.hasAttribute('data-td-row-lock')).to.equal(true);
+    expect(k.hasAttribute('data-td-row-lock')).to.equal(true);
+    expect(rowEl.getAttribute('aria-disabled')).to.equal('true');
+    n.disabled = false; // again: no loop, still locked
+    await wait(30);
+    expect(n.disabled).to.equal(true);
+    q(w, '#p').click();
+    await wait(30);
+    expect(n.disabled, 'parent on opens').to.equal(false);
+    expect(k.hasAttribute('disabled')).to.equal(false);
+    expect(n.hasAttribute('data-td-row-lock')).to.equal(false);
+  });
+
+  it('two nested bound roots: lock/unlock is not mistaken for a host write, host removal stays fail-closed', async () => {
+    const outer = mount('<div id="inner"><input type="checkbox" id="p" aria-label="p">'
+      + row('L', '<input type="text" id="n" aria-label="x"><td-toggle id="k" aria-label="k"></td-toggle>', '', 'data-td-depends="p"') + '</div>');
+    await wait(30);
+    const inner = q(outer, '#inner');
+    // both roots contain the parent, so both lock / unlock the same controls
+    cleanup.push(bindSettingRows(outer));
+    cleanup.push(bindSettingRows(inner));
+    const n = q(outer, '#n');
+    const k = q(outer, '#k');
+    await wait(30);
+    expect(n.disabled).to.equal(true);
+    expect(k.hasAttribute('disabled')).to.equal(true);
+    expect(n.hasAttribute('data-td-row-lock'), 'binder writes keep the mark in both roots').to.equal(true);
+    expect(k.hasAttribute('data-td-row-lock')).to.equal(true);
+    n.disabled = false;
+    k.removeAttribute('disabled');
+    await wait(30);
+    expect(n.disabled, 'no fail-open').to.equal(true);
+    expect(k.hasAttribute('disabled')).to.equal(true);
+    expect(n.hasAttribute('data-td-row-lock')).to.equal(true);
+    q(inner, '#p').click();
+    await wait(30);
+    expect(n.disabled).to.equal(false);
+    expect(k.hasAttribute('disabled')).to.equal(false);
+    q(inner, '#p').click(); // off again: locked again, mark restored
+    await wait(30);
+    expect(n.disabled).to.equal(true);
+    expect(n.hasAttribute('data-td-row-lock')).to.equal(true);
+    n.disabled = true; // the host takes over: stays disabled after the parent turns on
+    n.disabled = false;
+    n.disabled = true;
+    await wait(30);
+    expect(n.hasAttribute('data-td-row-lock'), 'host final state disabled owns it').to.equal(false);
+    q(inner, '#p').click();
+    await wait(30);
+    expect(n.disabled, 'host-owned stays disabled').to.equal(true);
+    expect(k.hasAttribute('disabled')).to.equal(false);
+  });
+
   it('PHP fieldset lock is released by the binder when the parent is on', async () => {
     const w = mount('<input type="checkbox" id="p" aria-label="p">'
       + row('L', '<fieldset disabled data-td-row-lock><input type="text" aria-label="x"></fieldset>', '', 'data-td-depends="p" aria-disabled="true"'));

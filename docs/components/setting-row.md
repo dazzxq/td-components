@@ -80,7 +80,7 @@ syncSettingRows(form);                  // đồng bộ tay (đổi `checked` b�
 - Cha **tắt**: hàng có `aria-disabled="true"` (nhãn / gợi ý đổi sang `--td-setting-row-fg-disabled`, **bằng màu**, không opacity) và mọi control trong
   `__control` bị `disabled` (element `td-*`: attribute trên host; control native: property). Hàng **vẫn hiện**. Cha **bật**: mở lại.
 - **Chỉ mở cái binder đã khoá** (đánh `data-td-row-lock`): control vốn đã `disabled` không bao giờ bị mở. Control mà host tự `disabled` **trong lúc đang khoá**
-  (quyền, loading…) được trả cho host: binder bỏ dấu khoá nên cha bật vẫn giữ `disabled` (binder theo dõi bằng `MutationObserver` trên vùng chứa, huỷ cùng hàm huỷ).
+  (quyền, loading…) được trả cho host: binder bỏ dấu khoá nên cha bật vẫn giữ `disabled` (binder theo dõi bằng `MutationObserver` trên vùng chứa, huỷ cùng hàm huỷ). Xét **trạng thái cuối**: host **bỏ** `disabled` trong lúc hàng còn khoá (cha tắt) thì binder đặt lại `disabled` và giữ dấu khoá (fail-closed, không bao giờ có control sống trong hàng khoá); chỉ cha bật mới mở. Ghi của binder không bị coi là ghi của host, kể cả khi nhiều vùng chứa lồng nhau cùng bind.
 - **Cascade**: cha mà hàng của nó đang bị khoá thì con cũng khoá. Vòng phụ thuộc không khoá ai.
 - Tìm cha **trong chính vùng chứa** truyền vào; id không thấy → hàng giữ nguyên. Gọi lại `bindSettingRows` trên cùng vùng chứa trả về hàm huỷ cũ.
   Huỷ binder chỉ gỡ listener, hàng giữ trạng thái hiện tại.
