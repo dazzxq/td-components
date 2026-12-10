@@ -43,7 +43,9 @@
  *
  * Events (never on programmatic sets): `crop-input { crop, source }` (during a drag / pinch, per frame) ·
  * `crop-change { crop, source }` (end of a gesture that changed something; each key / button / wheel step; preset;
- * reset) · `focal-change { focalPoint, source }` · `image-ready { naturalWidth, naturalHeight, pixelsKnown }` ·
+ * reset) · `focal-input { focalPoint, source }` (v0.144.0: the DISPLAYED point changed — per frame while a focal drag runs, right
+ * before each `focal-change`, and `source: 'cancel'` when Escape puts the old point back; never on programmatic sets) ·
+ * `focal-change { focalPoint, source }` · `image-ready { naturalWidth, naturalHeight, pixelsKnown }` ·
  * `image-error { kind: 'src' | 'load' | 'size' | 'ratio' }`. `source ∈ pointer | pinch | wheel | keyboard | button |
  * preset | reset`.
  *
@@ -182,6 +184,7 @@ export class TdCropper extends TdBaseElement {
     zoomIn: 'Phóng to',
     zoomOut: 'Thu nhỏ',
     focal: 'Điểm trọng tâm',
+    focalPreviews: 'Xem trước theo khung', // v0.144.0: group label of the crop dialog's ratio previews (focalPreviews option)
     focalClear: 'Dùng giữa ảnh', // v0.119.0 focal-optional: clears the point (back to "unset")
     reset: 'Đặt lại',
     box: 'Vùng cắt',
@@ -1168,6 +1171,7 @@ export class TdCropper extends TdBaseElement {
     this._focalAuto = false;
     this._renderVars();
     this._syncFocalUi();
+    this.emit('focal-input', { focalPoint: this.focalPoint, source });
     this.emit('focal-change', { focalPoint: this.focalPoint, source });
     this._queueLive(this._focalSentence());
     return true;
@@ -1233,6 +1237,7 @@ export class TdCropper extends TdBaseElement {
     const boxChanged = !this._focalMode() && (!sameRect(prevRect, this._rect) || prevIdx !== this._presetIdx);
     if (boxChanged) this._changed('reset');
     if (focalChanged(prevFocal, this._focal)) {
+      this.emit('focal-input', { focalPoint: this.focalPoint, source: 'reset' });
       this.emit('focal-change', { focalPoint: this.focalPoint, source: 'reset' });
       // review R1 #7: the focal sentence is announced too (same 400 ms debounce; after the box sentence when both moved)
       this._queueLive(boxChanged ? `${this._cropSentence()}. ${this._focalSentence()}` : this._focalSentence());
@@ -1429,6 +1434,7 @@ export class TdCropper extends TdBaseElement {
       this._focal = place;
       this._renderVars();
       this._syncFocalUi();
+      if (focalChanged(this._g.focal0, place)) this.emit('focal-input', { focalPoint: this.focalPoint, source: 'pointer' });
     }
     try { this._els.stage.setPointerCapture(e.pointerId); } catch { /* synthetic / already gone */ }
     // Escape during a drag: restore, swallow (window capture runs before the layer registry's document listener, so
@@ -1529,8 +1535,10 @@ export class TdCropper extends TdBaseElement {
       else if (g.kind === 'resize') next = resizeFrom(g.handle, g.rect0, { dx, dy }, { ratio: this._ratio(), W, H });
       else if (g.kind === 'focal' && (g.base || g.focal0)) {
         const b = g.base || g.focal0; // focal mode: from the point the press placed
+        const was = this._focal;
         this._focal = clampFocal({ x: b.x + dx / W, y: b.y + dy / H });
         this._renderVars();
+        if (focalChanged(was, this._focal)) this.emit('focal-input', { focalPoint: this.focalPoint, source: g.source });
         return;
       } else return; // a tap that moved: nothing
     }
@@ -1559,10 +1567,12 @@ export class TdCropper extends TdBaseElement {
       try { if (stage && stage.hasPointerCapture(id)) stage.releasePointerCapture(id); } catch { /* ignore */ }
     }
     if (!commit) {
+      const shown = this._focal;
       this._rect = g.origin;
       this._focal = g.focal0;
       this._renderVars();
       this._syncFocalUi();
+      if (focalChanged(shown, this._focal)) this.emit('focal-input', { focalPoint: this.focalPoint, source: 'cancel' });
       return;
     }
     if (g.threshold && !g.moved && this._fit) { // a tap: set the focal point there (normalised to the whole image)
@@ -1574,6 +1584,7 @@ export class TdCropper extends TdBaseElement {
     if (focalChanged(g.focal0, this._focal)) {
       this._focalAuto = false;
       this._syncFocalUi();
+      this.emit('focal-input', { focalPoint: this.focalPoint, source: 'pointer' });
       this.emit('focal-change', { focalPoint: this.focalPoint, source: 'pointer' });
       this._queueLive(this._focalSentence());
     }

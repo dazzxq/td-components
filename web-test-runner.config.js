@@ -30,6 +30,8 @@ function engineLaunchOptions(name) {
 /** v0.35.0: + td-cropper pointer (real mouse drags, synthetic pinch, wheel). */
 const POINTER_FILES = ['src/display/td-v031-sortable.engines.browser-test.js', 'src/form/td-v031-repeater-sortable.engines.browser-test.js',
   'src/form/td-v035-cropper.engines.browser-test.js',
+  // v0.144.0: real mouse drags on the focal dialog's image + the previews strip
+  'src/feedback/td-v1440-focal-previews.engines.browser-test.js',
   // v0.36.0: real modifier + mouse clicks on the media grid
   'src/display/td-v036-media-grid-shortcuts.engines.browser-test.js', 'src/feedback/td-v036-media-picker-shortcuts.engines.browser-test.js',
   'src/feedback/td-v036-lightbox-menu-dismiss.engines.browser-test.js',

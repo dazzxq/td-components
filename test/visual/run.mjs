@@ -6,7 +6,7 @@ import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const HERE = dirname(fileURLToPath(import.meta.url));
-const SCRIPTS = ['media-picker.visual.mjs', 'dropdown.visual.mjs'];
+const SCRIPTS = ['media-picker.visual.mjs', 'dropdown.visual.mjs', 'focal-previews.visual.mjs'];
 let failed = 0;
 for (const s of SCRIPTS) {
   console.log(`\n== ${s} ==`);

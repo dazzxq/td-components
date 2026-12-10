@@ -27,12 +27,14 @@ preset nằm ở `TdCropper.presets` (`label`), không ở đây.
 | `loading` | "Đang tải ảnh…" |
 | `errorSrc` · `errorLoad` · `errorSize` · `errorRatio` | "Địa chỉ ảnh không hợp lệ" · "Không tải được ảnh" · "Không xác định được kích thước ảnh" · "Ảnh xem trước không khớp tỉ lệ ảnh gốc" |
 | `dialogTitle` · `dialogApply` · `dialogCancel` · `dialogClose` | "Cắt ảnh" · "Áp dụng" · "Huỷ" · "Đóng" (hộp thoại; option `title` / `confirmLabel` / `cancelLabel` thắng) |
+| `focalPreviews` | 0.144.0: "Xem trước theo khung" (tên nhóm dải khung xem trước của hộp thoại `mode: 'focal'` + `focalPreviews`) |
 | `focalTitle` | 0.113.0: "Chọn điểm trọng tâm" (tiêu đề hộp thoại `mode: 'focal'`; option `title` thắng) |
 
 ## Tuỳ biến giao diện
 
 | Token | Mặc định | Tác dụng |
 |---|---|---|
+| `--td-crop-preview-h` | `88px` (64px trên điện thoại) | 0.144.0: chiều cao các khung xem trước (`.td-crop-dialog__previews`) của hộp thoại focal |
 | `--td-cropper-h` | `min(60vh, 32rem)` | Chiều cao vùng cắt (inline; trong hộp thoại vùng cắt lấp phần còn lại) |
 | `--td-cropper-bg` | `--td-color-surface-muted` | Nền letterbox quanh ảnh |
 | `--td-cropper-dim` | `rgb(0 0 0 / 55%)` | Vùng mờ ngoài khung |

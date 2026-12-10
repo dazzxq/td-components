@@ -125,10 +125,13 @@ Site tự cắt ảnh ở server theo điểm trọng tâm (render ảnh gốc),
 <td-media-field name="og" usage croppable crop-mode="focal" aspect-ratio="1.91"></td-media-field>
 ```
 
-- Nút icon (cạnh X) đọc **"Điểm trọng tâm"** (nhãn `TdMediaField.labels.focalEdit`) và mở hộp chọn điểm có tiêu đề `focalTitle` "Chọn điểm trọng tâm"
+- Nút icon (cạnh X) dùng icon **crosshair** (0.144.0; các kiểu khác vẫn là `crop`; PHP in cùng icon) và đọc **"Điểm trọng tâm"** (nhãn `TdMediaField.labels.focalEdit`) và mở hộp chọn điểm có tiêu đề `focalTitle` "Chọn điểm trọng tâm"
   ([Cropper › mode focal](../components/cropper.md)): không khung cắt, không tỉ lệ, bắt đầu từ `focal` hiện tại (chưa có → giữa ảnh).
   Bước của picker khi chọn ảnh cũng là bước chọn điểm (`pickerOptions` field tự dựng:
   `crop: { enabled: true, mode: 'focal', allowFocalPoint: true, focalPoint }`, `focalPoint` = giá trị `focal` hiện có).
+- **Khung xem trước (0.144.0)**: `focal-previews='[{"label":"16:9","ratio":1.7778},{"label":"4:5","ratio":0.8}]'` (JSON, tối đa 4 mục;
+  chỉ có tác dụng với `crop-mode="focal"`) thêm một dải khung theo tỉ lệ **dưới ảnh** trong hộp chọn điểm, cập nhật theo điểm đang kéo — xem
+  [Cropper › focalPreviews](../components/cropper.md). JSON hỏng → cảnh báo một lần, không có dải.
 - `focal-point` được **ngầm bật**: luôn gửi `og[focal]` (JSON v1 hoặc `null`), không cần thuộc tính `focal-point`.
 - `og[crop]` **luôn `null`**, `selection[0].usage.crop` luôn `null`, ảnh xem trước không áp CSS cắt. Thuộc tính `crop`
   (hoặc `usage.crop` của `setSelection` / kết quả picker) bị **bỏ qua** cho trạng thái hiệu lực nhưng **không bị xoá**:
