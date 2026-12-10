@@ -27085,6 +27085,7 @@
 		inline-size: 100%;
 		padding-block: var(--td-setting-row-pad-y);
 		font-family: var(--td-font-sans);
+		line-height: var(--td-leading-normal); /* explicit: a legacy page's preflight must not change the rhythm (combined CSP profile) */
 		color: var(--td-setting-row-label-fg);
 	}
 
@@ -27146,6 +27147,7 @@
 
 	/* the kit's empty legend (always the first child, so a caller's own legend is never the exempt one) */
 	.td-setting-row__lock-legend {
+		padding: 0; /* same box in every profile (a UA legend has 2px inline padding, preflight 0) */
 		display: none;
 	}
 

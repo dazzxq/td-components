@@ -19,10 +19,10 @@ const EXPORTS = [
   'TdMediaPicker', 'TdMenu', 'TdModal', 'TdModalStackManager', 'TdNumberInput', 'TdOtpInput', 'TdPageActions', 'TdPagination',
   'TdPasswordMeter', 'TdProgress', 'TdRating', 'TdRepeater', 'TdScanInput', 'TdScrollTop', 'TdSelectionBar', 'TdSlider', 'TdSortable',
   'TdSteps', 'TdTable', 'TdTabs', 'TdTimeline', 'TdToast', 'TdToggle', 'TdToolbar', 'TdTooltip', 'TdTree', 'TdTreeSelect',
-  'bridgeTheme', 'configureThumbBudget', 'contrastRatio', 'createThumbLoader', 'debounce', 'fillIconSlots', 'formatFileSize', 'formatNumber', 'getAccessibleTextColor', 'getThumbBudget', 'hasIcon',
+  'bindSettingRows', 'bridgeTheme', 'configureThumbBudget', 'contrastRatio', 'createThumbLoader', 'debounce', 'fillIconSlots', 'formatFileSize', 'formatNumber', 'getAccessibleTextColor', 'getThumbBudget', 'hasIcon',
   'isCoarsePointer', 'isShort', 'listIcons', 'matchesBelow', 'mqBelow', 'parseColorToRgb', 'registerExternalOverlay', 'registerIconSearchData',
   'registerIcons',
-  'relativeLuminance', 'runWithButton', 'setButtonBusy', 'slugify', 'tdAvatar', 'tdIcon', 'tdTooltip', 'throttle', 'trackFormDirty',
+  'relativeLuminance', 'runWithButton', 'setButtonBusy', 'slugify', 'syncSettingRows', 'tdAvatar', 'tdIcon', 'tdTooltip', 'throttle', 'trackFormDirty',
 ];
 const NOT_FUNCTIONS = { BREAKPOINTS: 'object', SHORT_MAX: 'number', tdTooltip: 'object' };
 
@@ -38,7 +38,7 @@ async function cancelDialog() {
 }
 
 describe('v0.64.0 dist parity — index.js', () => {
-  it('the 92 captured exports (v0.130.0 + bridgeTheme); every function export keeps its name (keepNames); the 3 others keep their type', () => {
+  it('the 94 captured exports (v0.130.0 + bridgeTheme; v0.145.0 + bindSettingRows, syncSettingRows); every function export keeps its name (keepNames); the 3 others keep their type', () => {
     const keys = Object.keys(kit).sort();
     expect(keys).to.deep.equal(EXPORTS);
     for (const k of keys) {
