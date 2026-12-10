@@ -6,9 +6,9 @@ Việc đã xong không ghi lại ở roadmap; tra bằng `git log` hoặc CHANG
 
 ## Now
 
-- Hàng đợi yêu cầu consumer (dcms2, 10/12, không gấp — cần owner chốt UX trước khi lên plan):
-  - Primitive "settings row": nhãn + mô tả bên trái, control bên phải; dòng con thụt vào, disabled theo toggle cha; 390px
-    giữ ô số bên phải, control rộng xuống dòng.
+- Hàng đợi yêu cầu consumer (dcms2 frontsite, 11/12, không gấp): K1 icon theo từng import, K2 CSS theo component, K3 lightbox
+  không kéo theo menu, K4 tách token lõi, K7 danh sách class dạng JSON, K8 guide trang public. K1 / K2 / K4 cần
+  `codex-think-about` + owner chốt trước khi lên plan.
 
 ## Next
 
