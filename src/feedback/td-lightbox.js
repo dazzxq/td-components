@@ -10,7 +10,7 @@
  * (`src/styles/components/lightbox.css`).
  *
  * @typedef {{ type?: 'image'|'video', src: string, poster?: string, thumb?: string, caption?: string, alt?: string,
- *             provider?: string, data?: *, width?: number, height?: number }} TdLightboxItem
+ *             provider?: string, data?: *, width?: number, height?: number, srcset?: string, sizes?: string }} TdLightboxItem
  *
  * v0.24.0: side navigation (the SAME prev / next buttons move between the
  * toolbar and a nav mount in the column — `data-nav="side|side-compact|toolbar"`), adjacent preload, an error state with
@@ -167,7 +167,91 @@ export function normalizeItem(raw, isAllowedUrl) {
   const hh = positiveDim(input.height);
   if (w) item.width = w;
   if (hh) item.height = hh;
+  // K5: responsive sources of an IMAGE item — app-supplied strings, non-strings / blanks dropped; `sizes` only with `srcset`
+  const srcset = type === 'image' ? allowedSrcset(input.srcset, input, isAllowedUrl) : '';
+  if (srcset) {
+    item.srcset = srcset;
+    const sizes = typeof input.sizes === 'string' ? input.sizes.trim() : '';
+    if (sizes) item.sizes = sizes;
+  }
   return item;
+}
+
+/**
+ * K5: parse a srcset string into [{ url, desc }] (HTML "parse a srcset attribute": a URL is a run of non-space chars,
+ * trailing commas end a descriptor-less candidate, descriptors run to the next comma outside parentheses).
+ */
+export function parseSrcset(s) {
+  const out = [];
+  const n = s.length;
+  let i = 0;
+  while (i < n) {
+    while (i < n && /[\s,]/.test(s[i])) i++;
+    if (i >= n) break;
+    let j = i;
+    while (j < n && !/\s/.test(s[j])) j++;
+    let url = s.slice(i, j);
+    i = j;
+    let desc = '';
+    if (url.endsWith(',')) {
+      url = url.replace(/,+$/, '');
+    } else {
+      const from = i;
+      let depth = 0;
+      while (i < n) {
+        const c = s[i];
+        if (c === '(') depth++;
+        else if (c === ')') depth = Math.max(0, depth - 1);
+        else if (c === ',' && !depth) break;
+        i++;
+      }
+      desc = s.slice(from, i).trim();
+    }
+    if (url) out.push({ url, desc });
+  }
+  return out;
+}
+
+/**
+ * K5: the srcset of an image item, every candidate URL put through the SAME policy as `src` (canonicalised once, then
+ * `isAllowedUrl`) and the string rebuilt from the canonical URLs. One rejected candidate → the whole srcset is dropped
+ * (the item keeps its `src`). Not a string / blank / no candidate → ''.
+ */
+function allowedSrcset(raw, item, isAllowedUrl) {
+  if (typeof raw !== 'string' || !raw.trim()) return '';
+  const cands = parseSrcset(raw);
+  if (!cands.length) return '';
+  const parts = [];
+  for (const c of cands) {
+    const url = allowed(c.url, item, isAllowedUrl);
+    if (!url) return '';
+    parts.push(c.desc ? `${url} ${c.desc}` : url);
+  }
+  return parts.join(', ');
+}
+
+/** K5: the preload / in-flight key — the src, plus the responsive sources when the item has them (the browser may pick another file). */
+function loadKey(src, item) {
+  return item && item.type === 'image' && item.srcset ? `${src}\n${item.srcset}\n${item.sizes || ''}` : src;
+}
+
+/** K5: put the item's responsive sources on an &lt;img&gt; / Image (sizes + srcset BEFORE src), or remove them. */
+function applyResponsive(el, item, isElement) {
+  const set = (name, v) => { if (typeof el.setAttribute === 'function') el.setAttribute(name, v); else el[name] = v; };
+  if (item && item.type === 'image' && item.srcset) {
+    if (item.sizes) set('sizes', item.sizes); else if (isElement) el.removeAttribute('sizes');
+    set('srcset', item.srcset);
+  } else if (isElement) {
+    el.removeAttribute('srcset');
+    el.removeAttribute('sizes');
+  }
+}
+
+/** K5: drop the source of an &lt;img&gt; (a leftover srcset would keep it loading). */
+function clearImgSource(img) {
+  img.removeAttribute('src');
+  img.removeAttribute('srcset');
+  img.removeAttribute('sizes');
 }
 
 /** v0.114.0: a positive finite number (numeric strings accepted, e.g. "1200"), else 0. */
@@ -1361,13 +1445,14 @@ function showImage(src, item, token) {
     spinner.hidden = true;
     img.removeAttribute('data-loading');
     if (ok) {
+      applyResponsive(img, item, true);
       img.src = src;
       img.alt = item.alt || '';
       startSlide(token);       // N5: the new image is displayable now
       preloadAdjacent(token);  // N2
       return;
     }
-    img.removeAttribute('src');
+    clearImgSource(img);
     img.hidden = true;
     clearFit();              // v0.114.0: the error block is laid out as with contain
     showError();             // N3 (was: an empty frame)
@@ -1376,17 +1461,17 @@ function showImage(src, item, token) {
   // v0.95.0 (§6.2): a request for this src still in flight (a preload, or the main load of a slide passed by) is taken
   // over — no duplicate request. A speculative one (no Referer) that fails gets ONE retry with a normal main load
   // (an anti-hotlink CDN may refuse a request without Referer); a second failure is the error state.
-  const rec = session.preloads.get(src);
+  const rec = session.preloads.get(loadKey(src, item));
   if (rec && rec.state === 'loading') {
     rec.owner = 'main';
     rec.onSettle = (ok) => {
       if (ok || !rec.speculative) { finish(ok, rec.image); return; }
       if (token !== renderToken) { clearTimeout(spinTimer); return; }
-      loadMain(src, finish);
+      loadMain(src, item, finish);
     };
     return;
   }
-  loadMain(src, finish);
+  loadMain(src, item, finish);
 }
 
 /**
@@ -1397,10 +1482,12 @@ function showImage(src, item, token) {
  * @param {'preload'|'main'} owner
  * @param {boolean} speculative true for a preload (no Referer)
  */
-function track(src, owner, speculative) {
+function track(src, owner, speculative, item) {
+  const key = loadKey(src, item);
   const image = new Image();
   if (speculative) image.referrerPolicy = 'no-referrer';
-  const rec = { src, image, state: 'loading', owner, speculative, onSettle: null };
+  applyResponsive(image, item, false); // K5: before src, so the browser picks the same candidate as the displayed <img>
+  const rec = { src, key, image, state: 'loading', owner, speculative, onSettle: null };
   const settle = (ok) => {
     rec.state = ok ? 'done' : 'error';
     const fn = rec.onSettle;
@@ -1409,13 +1496,13 @@ function track(src, owner, speculative) {
   };
   image.onload = () => settle(true);
   image.onerror = () => settle(false);
-  session.preloads.set(src, rec);
+  session.preloads.set(key, rec);
   return rec;
 }
 
 /** A main load (default Referer, like before v0.95.0): a new Image whose settle runs `onSettle`. */
-function loadMain(src, onSettle) {
-  const rec = track(src, 'main', false);
+function loadMain(src, item, onSettle) {
+  const rec = track(src, 'main', false, item);
   rec.onSettle = (ok) => onSettle(ok, rec.image); // v0.114.0: + the Image itself (its intrinsic size)
   rec.image.src = src;
 }
@@ -1453,14 +1540,20 @@ function retryImage() {
 
 /* ------------------------------------------------------------------ v0.24.0 N2: adjacent preload */
 
+/** K5: cancel an in-flight Image (a leftover srcset would keep it loading). */
+function cancelImage(image) {
+  image.onload = null;
+  image.onerror = null;
+  if (image.srcset) image.srcset = '';
+  image.src = '';
+}
+
 /** Drop every request of the session (close / session replacement): in-flight ones are cancelled. */
 function cancelPreloads() {
   if (!session || !session.preloads) return;
   for (const rec of session.preloads.values()) {
     rec.onSettle = null;
-    rec.image.onload = null;
-    rec.image.onerror = null;
-    rec.image.src = '';
+    cancelImage(rec.image);
   }
   session.preloads.clear();
 }
@@ -1476,26 +1569,32 @@ function saveDataOn() {
  * (a throw → no, never logged: the URL may be signed). It only narrows `'all'`, never widens the display policy.
  */
 function preloadAllowed(it) {
-  if (sameOrigin(it.src)) return true;
+  // K5: every srcset candidate is a speculative request too → the same gate for each URL (canonical already)
+  const urls = [it.src];
+  if (it.srcset) for (const c of parseSrcset(it.srcset)) urls.push(c.url);
   const cross = session.preload && session.preload.cross;
-  if (cross === 'all') return true;
-  if (typeof cross !== 'function') return false;
-  try { return !!cross(it.src, { ...it }); } catch { return false; }
+  return urls.every((url) => {
+    if (sameOrigin(url)) return true;
+    if (cross === 'all') return true;
+    if (typeof cross !== 'function') return false;
+    try { return !!cross(url, { ...it }); } catch { return false; }
+  });
 }
 
-/** The srcs to preload around the current position, nearest first (+1, −1, +2, …), gates applied. */
-function preloadTargets() {
+/** The items to preload around the current position, nearest first (+1, −1, +2, …), gates applied; one per load key. */
+function preloadItems() {
   const cfg = session.preload;
   const n = session.items.length;
   if (!cfg || n < 2 || saveDataOn()) return [];
   const out = [];
   for (const i of preloadWindow(session.index, n, cfg.ahead, cfg.behind)) {
     const it = session.items[i];
-    if (!it || it.type !== 'image' || !it.src || out.includes(it.src)) continue;
-    if (preloadAllowed(it)) out.push(it.src);
+    if (!it || it.type !== 'image' || !it.src || out.some((o) => loadKey(o.src, o) === loadKey(it.src, it))) continue;
+    if (preloadAllowed(it)) out.push(it);
   }
   return out;
 }
+
 
 /**
  * v0.95.0 (§6.2, D7 / D13): on every slide change, cancel the requests still in flight that left the window (the
@@ -1506,20 +1605,18 @@ function preloadTargets() {
 function prunePreloads() {
   if (!session || !session.preloads.size) return;
   const item = session.items[session.index];
-  const keep = new Set(preloadTargets());
+  const keep = new Set(preloadItems().map((it) => loadKey(it.src, it)));
   const cur = item.type === 'video' ? item.poster : item.src;
-  if (cur) keep.add(cur);
-  for (const [src, rec] of session.preloads) {
+  if (cur) keep.add(loadKey(cur, item));
+  for (const [key, rec] of session.preloads) {
     if (rec.state !== 'loading') continue;
-    if (keep.has(src)) {
+    if (keep.has(key)) {
       if (rec.owner === 'main') { rec.owner = 'preload'; rec.onSettle = null; }
       continue;
     }
     rec.onSettle = null;
-    rec.image.onload = null;
-    rec.image.onerror = null;
-    rec.image.src = '';
-    session.preloads.delete(src);
+    cancelImage(rec.image);
+    session.preloads.delete(key);
   }
 }
 
@@ -1531,9 +1628,9 @@ function prunePreloads() {
  */
 function preloadAdjacent(token) {
   if (!session || token !== renderToken) return;
-  for (const src of preloadTargets()) {
-    if (session.preloads.has(src)) continue;
-    track(src, 'preload', true).image.src = src;
+  for (const it of preloadItems()) {
+    if (session.preloads.has(loadKey(it.src, it))) continue;
+    track(it.src, 'preload', true, it).image.src = it.src;
   }
 }
 
@@ -1711,7 +1808,7 @@ function showVideo(item, token) {
   const { videoMount, img, spinner } = ui;
   clearFit(); // v0.114.0: fill applies to images only
   img.hidden = true;
-  img.removeAttribute('src');
+  clearImgSource(img);
   spinner.hidden = true;
   videoMount.hidden = false;
   const abort = new AbortController();
@@ -1774,7 +1871,7 @@ function show(idx, dir = 0) {
     ui.videoMount.hidden = true;
     const src = item.type === 'video' ? item.poster : item.src;
     if (src) showImage(src, item, token);
-    else { ui.img.hidden = true; ui.img.removeAttribute('src'); }
+    else { ui.img.hidden = true; clearImgSource(ui.img); }
   }
 
   const ctx = ctxOf();
@@ -1987,7 +2084,7 @@ function openViewer(items, options = {}) {
   if (lifecycle !== 'open') {
     // The singleton <img> still holds the previous session's image (kept on close so the fade-out shows it). A fresh
     // open must not paint it while the new one loads (the old frame used to fade out over the new open) → drop it now.
-    ui.img.removeAttribute('src');
+    clearImgSource(ui.img);
     ui.img.alt = '';
     clearFocusHandoff(ui.overlay);
     viewer = {
@@ -2103,6 +2200,8 @@ function readItem(el, p = 'td') {
     alt: (img && img.getAttribute('alt')) || '',
     width: a('-width'),   // v0.114.0 (QĐ4): validated by normalizeItem
     height: a('-height'),
+    srcset: a('-srcset') || undefined, // K5 (validated by normalizeItem)
+    sizes: a('-sizes') || undefined,
     data: el,
   };
 }

@@ -13,7 +13,7 @@ album, thư viện media. **Không** dùng để hiện form hay hộp thoại x
 | Import | `import { TdLightbox } from '@dazzxq/td-components/lightbox'` |
 | Loại | API JS tĩnh (static class), không có tag |
 | Form-associated | không |
-| Từ phiên bản | 0.6.0 (handle `setPanel` / `addToolbarButton`, `itemEl` / `groupEl`, `attrPrefix` / `filter`: 0.15.0; vùng bấm hai bên, `filmstrip`, `thumb`, tải sẵn, màn lỗi, hiệu ứng trượt: 0.24.0; `fit: 'fill'`, `sheet: 'stack'`, `item.width` / `height`, handle `setSheet` / `sheetOpen`: 0.114.0) |
+| Từ phiên bản | 0.6.0 (`item.srcset` / `sizes`: 0.145.0; handle `setPanel` / `addToolbarButton`, `itemEl` / `groupEl`, `attrPrefix` / `filter`: 0.15.0; vùng bấm hai bên, `filmstrip`, `thumb`, tải sẵn, màn lỗi, hiệu ứng trượt: 0.24.0; `fit: 'fill'`, `sheet: 'stack'`, `item.width` / `height`, handle `setSheet` / `sheetOpen`: 0.114.0) |
 | CSS | cần `td.css` (`src/styles/components/lightbox.css`) |
 | Quyết định kiến trúc | [ADR 0009](../internal/decisions/0009-td-lightbox-hooks.md) |
 
@@ -72,6 +72,8 @@ if (lb) {
   data?: any,                 // dữ liệu của bạn, trả lại trong ctx.item.data; nếu là Element → ctx.itemEl
   width?: number,             // 0.114.0: cỡ gốc của ảnh (px, số dương; chuỗi số như "1200" cũng nhận) — chỉ dùng cho
   height?: number,            //   fit: 'fill' để đặt khung đúng tỉ lệ trước khi ảnh tải xong
+  srcset?: string,            // 0.145.0: nguồn responsive của ẢNH (cú pháp srcset của <img>); mọi URL trong đó qua isAllowedUrl
+  sizes?: string,             // 0.145.0: `sizes` đi kèm srcset (không có srcset thì bị bỏ)
 }
 ```
 
@@ -81,6 +83,14 @@ if (lb) {
 - Không còn item nào xem được → `open()` trả `null`, không mở gì.
 - Item video có `src` hợp lệ → chạy video hook; hook từ chối → hiện `poster` như ảnh.
 - `width` / `height` (0.114.0) không phải số dương hữu hạn (0, âm, `NaN`, `Infinity`, `"12px"`…) → bị bỏ, không lỗi.
+- `srcset` / `sizes` (0.145.0, K5): chỉ nhận chuỗi (trim; không phải chuỗi / rỗng → bỏ, không lỗi) và chỉ cho item ảnh
+  (video: ảnh `poster` dùng `src`/`poster` như cũ). Kit gắn chúng vào `<img>` của slide bằng `setAttribute`, **trước** `src`;
+  `src` vẫn bắt buộc (fallback, nút tải xuống, khoá preload). Mỗi URL trong `srcset` đi qua cùng `isAllowedUrl` như
+  `src`; **một** URL bị từ chối → cả `srcset` bị bỏ (item vẫn mở bằng `src`). `sizes` không có `srcset` thì không gắn.
+  Item không có `srcset` → `<img>` không có attribute `srcset` / `sizes`, y như trước.
+  Preload (`preload`) và lần tải chính dùng cùng `srcset` / `sizes` nên trình duyệt chọn cùng file với `<img>`
+  (hãy dùng `sizes` theo viewport như `100vw`: ảnh tải ngoài DOM không có layout). Mỗi URL trong `srcset` cũng qua cổng
+  cross-origin của preload (`'all'` / `allowCrossOrigin`).
 
 ### 2. Mở bằng code và điều khiển qua handle
 
@@ -130,6 +140,7 @@ Cách kit đọc một item (`readItem`):
 | `poster` | `data-td-lightbox-poster` |
 | `provider` | `data-td-lightbox-provider` (mặc định `html5`) |
 | `width` / `height` | `data-td-lightbox-width` / `data-td-lightbox-height` (0.114.0; cùng tiền tố với `-src`) |
+| `srcset` / `sizes` | `data-td-lightbox-srcset` / `data-td-lightbox-sizes` (0.145.0; cùng tiền tố với `-src`; chỉ ảnh) |
 | `data` | chính phần tử item → thành `ctx.itemEl` |
 
 Chỉ mục mở ra là **vị trí của phần tử được click trong số item hợp lệ** (item có URL bị từ chối không được tính, và
