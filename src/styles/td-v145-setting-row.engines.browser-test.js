@@ -494,3 +494,26 @@ describe('v0.145.0 bindSettingRows', () => {
     expect(bindSettingRows(w), 'a fresh bind after unbind works').to.not.equal(u1);
   });
 });
+
+
+describe('v0.145 setting row — a caller legend wearing the kit class is never adopted (security review r5)', () => {
+  it('pre-bind spoofed legend with a named input stays locked; a real empty sentinel is created in front', () => {
+    const host = document.createElement('form');
+    host.innerHTML = '<input type="checkbox" id="sp-parent" name="p">'
+      + '<div class="td-setting-row" data-td-depends="sp-parent"><div class="td-setting-row__control">'
+      + '<legend class="td-setting-row__lock-legend" hidden><input name="admin" value="1"></legend></div></div>';
+    document.body.appendChild(host);
+    const off = bindSettingRows(host);
+    try {
+      const cell = host.querySelector('.td-setting-row__control');
+      const first = cell.firstElementChild;
+      expect(first.localName).to.equal('legend');
+      expect(first.firstChild).to.equal(null);
+      expect(host.querySelector('input[name="admin"]').matches(':disabled')).to.equal(true);
+      expect(new FormData(host).get('admin')).to.equal(null);
+      host.querySelector('#sp-parent').click();
+      syncSettingRows(host);
+      expect(new FormData(host).get('admin')).to.equal('1');
+    } finally { off(); host.remove(); }
+  });
+});

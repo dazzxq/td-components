@@ -72,7 +72,10 @@ function lockOf(row) {
   if (!cell.hasAttribute(LOCK)) cell.setAttribute(LOCK, '');
   // an older nested lock fieldset (v0.145.0 first cut): unwrap it, its children join the cell in place
   for (const old of cell.querySelectorAll(`:scope > fieldset[${LOCK}]`)) old.replaceWith(...old.childNodes);
-  let legend = cell.querySelector(`:scope > legend.${LEGEND_CLASS}`);
+  // only an EMPTY hidden legend counts as the kit's (a caller legend wearing the class, or holding content, would
+  // otherwise be adopted as the exempt first legend): anything else gets a fresh sentinel in front of it
+  let legend = [...cell.querySelectorAll(`:scope > legend.${LEGEND_CLASS}`)]
+    .find((l) => l.hidden && !l.firstChild) || null;
   if (!legend) {
     legend = row.ownerDocument.createElement('legend');
     legend.className = LEGEND_CLASS;
