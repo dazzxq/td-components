@@ -2759,8 +2759,11 @@ namespace {
      * dependent row), layout ('stack' | 'inline': force the narrow-screen placement; anything else = auto by control type),
      * depends (id of the parent toggle → `data-td-depends`; the JS binder `bindSettingRows` keeps the row in sync),
      * depends_on (bool, default true = the parent is ON; false → the row prints locked WITHOUT JS: `aria-disabled="true"`
-     * + the fieldset disabled). With a valid `depends` the control is ALWAYS wrapped in `<fieldset class="td-setting-row__lock"
-     * data-td-row-lock>` (what the binder toggles; SSR markup = markup after bind); `disabled` only when depends_on is false.
+     * + the fieldset disabled). With a valid `depends` the control cell is ALWAYS `<fieldset class="td-setting-row__control"
+     * data-td-row-lock>` whose first child is the kit's empty hidden `<legend class="td-setting-row__lock-legend" hidden>`
+     * (the fieldset is what the binder toggles; a browser exempts the first legend child of a disabled fieldset, so the kit
+     * legend goes first and a caller's own legend is locked; SSR markup = markup after bind); `disabled` only when
+     * depends_on is false. Without `depends` the cell stays a plain `div.td-setting-row__control`.
      * `depends_on` has no effect without a valid `depends`.
      */
     function td_setting_row(string $label, string|TdComponents\TdTrustedHtml $control, array $o = []): string
@@ -2789,9 +2792,10 @@ namespace {
         }
 
         $body = $control instanceof TdComponents\TdTrustedHtml ? $control->html() : Td::e($control);
-        if ($depends !== null) {
-            $body = '<fieldset class="td-setting-row__lock" data-td-row-lock' . ($locked ? ' disabled' : '') . '>' . $body . '</fieldset>';
-        }
+        $cell = $depends !== null
+            ? '<fieldset class="td-setting-row__control" data-td-row-lock' . ($locked ? ' disabled' : '') . '>'
+                . '<legend class="td-setting-row__lock-legend" hidden></legend>' . $body . '</fieldset>'
+            : '<div class="td-setting-row__control">' . $body . '</div>';
 
         $taken = [];
         $html = '<div' . Td::ownAttrs([
@@ -2802,8 +2806,7 @@ namespace {
         ], $taken);
         $extra = is_array($o['attrs'] ?? null) ? $o['attrs'] : [];
         $taken = td__reserve(['class', 'id', 'aria-disabled'], $extra, $taken);
-        return $html . Td::attrs($extra, $taken) . '><div class="td-setting-row__text">' . $text . '</div>'
-            . '<div class="td-setting-row__control">' . $body . '</div></div>';
+        return $html . Td::attrs($extra, $taken) . '><div class="td-setting-row__text">' . $text . '</div>' . $cell . '</div>';
     }
 
     /**

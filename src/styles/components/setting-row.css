@@ -6,9 +6,11 @@
  * always beside the label, even narrow). [aria-disabled="true"] = a dependent row whose parent toggle is off (binder:
  * src/utils/setting-row.js; or printed by td_setting_row): the label / hint dim by COLOUR (never element opacity, as button.css);
  * the controls carry their own disabled look.
- * Narrow (row container < 480px, kit breakpoint sm): a NARROW control (toggle, checkbox, number input — direct child of
- * __control, or of the helper's fieldset[data-td-row-lock]) stays on the inline-end side; every other control drops under
+ * Narrow (row container < 480px, kit breakpoint sm): a NARROW control (toggle, checkbox, number input — a direct child of
+ * __control) stays on the inline-end side; every other control drops under
  * the label, full width. Recognised by :has(> …); a browser without :has() just stacks (safe default).
+ * With a `depends` the control cell is a <fieldset class="td-setting-row__control" data-td-row-lock> (PHP helper / binder, ADR 0053):
+ * it is reset to look like the plain div (no border / padding / margin) and its first child, the kit's hidden lock legend, is display: none.
  * Not interactive itself: no :hover, no cursor: pointer; the hit target is the control's (touch.md).
  */
 @layer td.tokens {
@@ -92,28 +94,25 @@
 		min-inline-size: 0;
 	}
 
-	/* the lock fieldset (td_setting_row with depends, or created by the binder; ADR 0053): reset it to a plain box, invisible to layout */
-	.td-setting-row__control > fieldset {
-		display: flex;
-		align-items: center;
-		justify-content: flex-end;
+	/* the lock fieldset IS the cell (td_setting_row with depends, or converted by the binder; ADR 0053): reset the UA fieldset box */
+	fieldset.td-setting-row__control {
 		margin: 0;
 		padding: 0;
 		border: 0;
 		min-inline-size: 0;
 	}
 
-	.td-setting-row__control > fieldset > * {
-		flex: 1 1 auto;
-		min-inline-size: 0;
+	/* the kit's empty legend (always the first child, so a caller's own legend is never the exempt one) */
+	.td-setting-row__lock-legend {
+		display: none;
 	}
 
 	/* narrow controls: own width, inline-end side */
-	.td-setting-row__control:has(> :is(td-toggle, td-checkbox, td-number-input, .td-switch, .td-checkbox, .td-number, input[type="number"], input[type="checkbox"]), > fieldset[data-td-row-lock] > :is(td-toggle, td-checkbox, td-number-input, .td-switch, .td-checkbox, .td-number, input[type="number"], input[type="checkbox"])) {
+	.td-setting-row__control:has(> :is(td-toggle, td-checkbox, td-number-input, .td-switch, .td-checkbox, .td-number, input[type="number"], input[type="checkbox"])) {
 		inline-size: auto;
 	}
 
-	:is(.td-setting-row__control, .td-setting-row__control > fieldset) > :is(td-number-input, .td-number, input[type="number"]) {
+	.td-setting-row__control > :is(td-number-input, .td-number, input[type="number"]) {
 		box-sizing: border-box;
 		flex: 0 0 var(--td-setting-row-narrow-w);
 		inline-size: var(--td-setting-row-narrow-w);
@@ -132,8 +131,7 @@
 		inline-size: auto;
 	}
 
-	.td-setting-row--stack > .td-setting-row__control > *,
-	.td-setting-row--stack > .td-setting-row__control > fieldset > * {
+	.td-setting-row--stack > .td-setting-row__control > * {
 		flex: 1 1 auto;
 		inline-size: auto;
 	}
@@ -148,7 +146,7 @@
 
 		/* … except a narrow one (needs :has(); a browser without it keeps the safe stacked default) */
 		@supports selector(:has(*)) {
-			.td-setting-row:not(.td-setting-row--inline) > .td-setting-row__control:has(> :is(td-toggle, td-checkbox, td-number-input, .td-switch, .td-checkbox, .td-number, input[type="number"], input[type="checkbox"]), > fieldset[data-td-row-lock] > :is(td-toggle, td-checkbox, td-number-input, .td-switch, .td-checkbox, .td-number, input[type="number"], input[type="checkbox"])) {
+			.td-setting-row:not(.td-setting-row--inline) > .td-setting-row__control:has(> :is(td-toggle, td-checkbox, td-number-input, .td-switch, .td-checkbox, .td-number, input[type="number"], input[type="checkbox"])) {
 				grid-column: auto;
 				justify-self: end;
 			}

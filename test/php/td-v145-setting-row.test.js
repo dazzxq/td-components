@@ -45,8 +45,8 @@ describe('php/td.php — td_setting_row (v0.145.0)', opts, () => {
       '<div class="td-setting-row td-setting-row--child td-setting-row--inline a b" id="r1" data-td-depends="feat">'
       + '<div class="td-setting-row__text"><label class="td-setting-row__label" for="lim">Giới hạn</label>'
       + '<span class="td-setting-row__hint" id="r1-hint">Tối đa 100</span></div>'
-      + '<div class="td-setting-row__control"><fieldset class="td-setting-row__lock" data-td-row-lock><input id="lim" type="number"></fieldset></div></div>');
-    assert.doesNotMatch(h, /aria-disabled|disabled/);
+      + '<fieldset class="td-setting-row__control" data-td-row-lock><legend class="td-setting-row__lock-legend" hidden></legend><input id="lim" type="number"></fieldset></div>');
+    assert.doesNotMatch(h, /aria-disabled|disabled=|\sdisabled[\s>]/);
   });
 
   test('escaping: label / hint text / control string are TEXT; Td::html markup verbatim', () => {
@@ -76,17 +76,24 @@ describe('php/td.php — td_setting_row (v0.145.0)', opts, () => {
     assert.match(row('L', 'x', { child: 0 }), /^<div class="td-setting-row">/);
   });
 
-  test('depends → ALWAYS the lock fieldset; depends_on:false adds aria-disabled + fieldset[disabled]; no valid depends → no fieldset', () => {
+  test('depends → ALWAYS the control cell as the lock fieldset (kit legend first); depends_on:false adds aria-disabled + fieldset[disabled]; no valid depends → plain div cell', () => {
+    const LEG = '<legend class="td-setting-row__lock-legend" hidden></legend>';
     const locked = row('L', '<i>c</i>', { depends: 'p', depends_on: false }, { control: true });
     assert.match(locked, /^<div class="td-setting-row" data-td-depends="p" aria-disabled="true">/);
-    assert.match(locked, /<div class="td-setting-row__control"><fieldset class="td-setting-row__lock" data-td-row-lock disabled><i>c<\/i><\/fieldset><\/div>/);
+    assert.ok(locked.endsWith('<fieldset class="td-setting-row__control" data-td-row-lock disabled>' + LEG + '<i>c</i></fieldset></div>'), locked);
+    assert.doesNotMatch(locked, /<div class="td-setting-row__control"/);
     for (const o of [{ depends: 'p', depends_on: true }, { depends: 'p' }]) {
       const h = row('L', 'x', o);
-      assert.match(h, /<fieldset class="td-setting-row__lock" data-td-row-lock>x<\/fieldset>/, JSON.stringify(o));
+      assert.ok(h.endsWith('<fieldset class="td-setting-row__control" data-td-row-lock>' + LEG + 'x</fieldset></div>'), JSON.stringify(o));
       assert.doesNotMatch(h, /aria-disabled|disabled/, JSON.stringify(o));
     }
+    // a caller's own <legend> in the control comes AFTER the kit legend (first legend child = the kit one)
+    const own = row('L', '<legend><input name="x"></legend>', { depends: 'p' }, { control: true });
+    assert.ok(own.indexOf('td-setting-row__lock-legend') < own.indexOf('<legend><input'), own);
     for (const o of [{ depends_on: false }, { depends: 'p x', depends_on: false }]) {
-      assert.doesNotMatch(row('L', 'x', o), /aria-disabled|fieldset/, JSON.stringify(o));
+      const h = row('L', 'x', o);
+      assert.doesNotMatch(h, /aria-disabled|fieldset|legend/, JSON.stringify(o));
+      assert.match(h, /<div class="td-setting-row__control">x<\/div>/);
     }
   });
 

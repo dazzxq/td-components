@@ -99,19 +99,27 @@ describe('v0.145.0 .td-setting-row layout', () => {
     expect(rect(cb).width).to.be.at.most(390 * 0.6 + 1);
   });
 
-  it('PHP no-JS lock: a narrow control inside fieldset[data-td-row-lock] stays beside the label at 390px; the fieldset has no border / padding', async () => {
-    const wrap = mount(row('Nhãn', `<fieldset disabled data-td-row-lock>${SWITCH_NATIVE}</fieldset>`, '', 'aria-disabled="true"'), 390);
-    const wide = mount(row('Nhãn', `<fieldset disabled data-td-row-lock><td-dropdown name="z" aria-label="x"></td-dropdown></fieldset>`, '', 'aria-disabled="true"'), 390);
+  it('PHP no-JS lock: the control cell is the fieldset; a narrow control stays beside the label at 390px; the fieldset has no border / padding and the kit legend takes no room', async () => {
+    const cellOf = (inner) => `<fieldset class="td-setting-row__control" disabled data-td-row-lock><legend class="td-setting-row__lock-legend" hidden></legend>${inner}</fieldset>`;
+    const mk = (inner) => `<div class="td-setting-row" aria-disabled="true"><div class="td-setting-row__text"><span class="td-setting-row__label">Nhãn</span><span class="td-setting-row__hint">Gợi ý</span></div>${cellOf(inner)}</div>`;
+    const wrap = mount(mk(SWITCH_NATIVE), 390);
+    const wide = mount(mk('<td-dropdown name="z" aria-label="x"></td-dropdown>'), 390);
+    const wide9 = mount(mk('<td-dropdown name="z" aria-label="x"></td-dropdown>'), 900);
+    const plain = mount(row('Nhãn', '<td-dropdown name="z" aria-label="x"></td-dropdown>'), 900);
     await wait(30);
     const r = wrap.querySelector('.td-setting-row'), text = r.querySelector('.td-setting-row__text'), ctl = r.querySelector('.td-setting-row__control');
+    expect(ctl.localName).to.equal('fieldset');
     expect(rect(ctl).left).to.be.at.least(rect(text).right - 1);
     expect(near(rect(ctl).right, rect(r).right)).to.equal(true);
-    const fs = r.querySelector('fieldset');
-    expect(parseFloat(getComputedStyle(fs).borderTopWidth)).to.equal(0);
-    expect(parseFloat(getComputedStyle(fs).paddingTop)).to.equal(0);
-    expect(rect(fs).width, 'fieldset fills only the control').to.be.at.most(rect(ctl).width + 1);
+    expect(parseFloat(getComputedStyle(ctl).borderTopWidth)).to.equal(0);
+    expect(parseFloat(getComputedStyle(ctl).paddingTop)).to.equal(0);
+    expect(parseFloat(getComputedStyle(ctl).marginTop)).to.equal(0);
+    expect(getComputedStyle(ctl.querySelector('legend')).display).to.equal('none');
     const r2 = wide.querySelector('.td-setting-row');
     expect(rect(r2.querySelector('.td-setting-row__control')).top).to.be.at.least(rect(r2.querySelector('.td-setting-row__text')).bottom - 1);
+    // 1280-like: same box as the div cell
+    const a = rect(wide9.querySelector('.td-setting-row__control')), b = rect(plain.querySelector('.td-setting-row__control'));
+    expect(near(a.width, b.width) && near(a.height, b.height) && near(a.left, b.left), 'fieldset cell = div cell').to.equal(true);
   });
 
   it('--child is indented; rows are separated by a divider, child rows are not', async () => {
@@ -153,7 +161,7 @@ describe('v0.145.0 bindSettingRows', () => {
   const q = (w, sel) => w.querySelector(sel);
   const click = (toggle) => toggle.querySelector('input').click();
 
-  const fsOf = (w, id) => q(w, '#' + id + ' fieldset[data-td-row-lock]');
+  const fsOf = (w, id) => q(w, '#' + id + ' > fieldset.td-setting-row__control[data-td-row-lock]');
 
   it('parent OFF at bind: rows stay visible + aria-disabled, the lock fieldset is disabled, controls are inert and out of FormData; parent ON opens; the binder never writes a control\'s disabled', async () => {
     const w = page(false);
@@ -300,46 +308,163 @@ describe('v0.145.0 bindSettingRows', () => {
     expect(n.matches(':disabled')).to.equal(true);
   });
 
+  const SSR = (inner, disabled) => '<fieldset class="td-setting-row__control" data-td-row-lock' + (disabled ? ' disabled' : '') + '><legend class="td-setting-row__lock-legend" hidden></legend>' + inner + '</fieldset>';
+  const ssrRow = (inner, disabled, attrs = '') => '<div class="td-setting-row" data-td-depends="p"' + (disabled ? ' aria-disabled="true"' : '') + attrs + '><div class="td-setting-row__text"><span class="td-setting-row__label">L</span></div>' + SSR(inner, disabled) + '</div>';
+
   it('SSR markup (td_setting_row, depends_on false): bind moves no node and only toggles the printed fieldset', async () => {
     const w = mount('<input type="checkbox" id="p" aria-label="p">'
-      + row('L', '<fieldset class="td-setting-row__lock" data-td-row-lock disabled><input type="text" id="n" aria-label="x"><td-toggle id="k" aria-label="k"></td-toggle></fieldset>', '', 'data-td-depends="p" aria-disabled="true"'));
+      + ssrRow('<input type="text" id="n" aria-label="x"><td-toggle id="k" aria-label="k"></td-toggle>', true));
     await wait(30);
-    const fs = q(w, 'fieldset');
+    const cell = q(w, '.td-setting-row__control');
+    const legend = q(w, 'legend');
     const n = q(w, '#n');
     const k = q(w, '#k');
-    const cell = q(w, '.td-setting-row__control');
+    const kids = [...cell.childNodes];
     cleanup.push(bindSettingRows(w));
-    expect(q(w, 'fieldset'), 'same fieldset').to.equal(fs);
-    expect(q(w, '#n').parentNode).to.equal(fs);
-    expect(q(w, '#n')).to.equal(n);
-    expect(q(w, '#k')).to.equal(k);
-    expect(cell.children.length).to.equal(1);
-    expect(fs.disabled).to.equal(true);
+    expect(q(w, '.td-setting-row__control'), 'same cell').to.equal(cell);
+    expect([...cell.childNodes], 'no node added / moved / removed').to.deep.equal(kids);
+    expect(q(w, 'legend')).to.equal(legend);
+    expect(cell.disabled).to.equal(true);
+    expect(n.matches(':disabled')).to.equal(true);
     q(w, '#p').click();
     await wait(30);
-    expect(fs.disabled).to.equal(false);
-    expect(fs.hasAttribute('data-td-row-lock'), 'mark stays: it is the structure, not a state').to.equal(true);
+    expect(cell.disabled).to.equal(false);
+    expect(cell.hasAttribute('data-td-row-lock'), 'mark stays: it is the structure, not a state').to.equal(true);
     expect(q(w, '.td-setting-row').hasAttribute('aria-disabled')).to.equal(false);
     expect(n.matches(':disabled')).to.equal(false);
+    expect(w.querySelectorAll('fieldset').length).to.equal(1);
   });
 
-  it('markup without a fieldset: the binder wraps the control cell content once (nodes moved, not cloned) and a re-sync reuses it', async () => {
+  it('old markup (div.__control): bind replaces the div ONCE by a fieldset (class + attributes kept), child nodes keep their identity, kit legend first; re-sync is a no-op', async () => {
     const w = mount('<input type="checkbox" id="p" checked aria-label="p">'
-      + row('L', '<input type="text" id="n" aria-label="x">', '', 'data-td-depends="p"'));
+      + row('L', '<input type="text" id="n" aria-label="x"><td-toggle id="k" aria-label="k"></td-toggle>', '', 'data-td-depends="p"').replace('class="td-setting-row__control"', 'class="td-setting-row__control my-extra" data-keep="1" id="cell"'));
     const n = q(w, '#n');
-    const u = bindSettingRows(w);
-    cleanup.push(u);
-    const fs = q(w, 'fieldset[data-td-row-lock]');
-    expect(fs.className).to.equal('td-setting-row__lock');
+    const k = q(w, '#k');
+    const div = q(w, '#cell');
+    expect(div.localName).to.equal('div');
+    cleanup.push(bindSettingRows(w));
+    const cell = q(w, '#cell');
+    expect(cell.localName).to.equal('fieldset');
+    expect(cell.className).to.equal('td-setting-row__control my-extra');
+    expect(cell.getAttribute('data-keep')).to.equal('1');
+    expect(cell.hasAttribute('data-td-row-lock')).to.equal(true);
+    expect(cell.firstElementChild.matches('legend.td-setting-row__lock-legend[hidden]')).to.equal(true);
     expect(q(w, '#n')).to.equal(n);
-    expect(n.parentNode).to.equal(fs);
-    expect(fs.disabled).to.equal(false);
+    expect(q(w, '#k')).to.equal(k);
+    expect(n.parentNode).to.equal(cell);
+    expect(cell.disabled).to.equal(false);
+    const kids = [...cell.childNodes];
     syncSettingRows(w);
+    expect(q(w, '#cell')).to.equal(cell);
+    expect([...cell.childNodes]).to.deep.equal(kids);
     expect(w.querySelectorAll('fieldset').length).to.equal(1);
     q(w, '#p').click();
     await wait(10);
-    expect(fs.disabled).to.equal(true);
+    expect(cell.disabled).to.equal(true);
     expect(n.matches(':disabled')).to.equal(true);
+    expect(k.querySelector('input').matches(':disabled')).to.equal(true);
+  });
+
+  it('an older nested fieldset[data-td-row-lock] is unwrapped (children stay, in place); a legend that is not the kit one is pushed behind the kit legend', async () => {
+    const w = mount('<input type="checkbox" id="p" aria-label="p">'
+      + row('L', '<fieldset class="td-setting-row__lock" data-td-row-lock><input type="text" id="n" aria-label="x"></fieldset>', '', 'data-td-depends="p"'));
+    const n = q(w, '#n');
+    cleanup.push(bindSettingRows(w));
+    const cell = q(w, '.td-setting-row__control');
+    expect(cell.querySelectorAll('fieldset').length, 'no nested fieldset left').to.equal(0);
+    expect(n.parentNode).to.equal(cell);
+    expect(n.matches(':disabled')).to.equal(true);
+    // a host puts its own legend FIRST after bind: the next sync restores the kit legend as the first child
+    const own = document.createElement('legend');
+    const ownInput = document.createElement('input');
+    ownInput.type = 'text';
+    own.appendChild(ownInput);
+    cell.prepend(own);
+    syncSettingRows(w);
+    expect(cell.firstElementChild.classList.contains('td-setting-row__lock-legend')).to.equal(true);
+    expect(cell.querySelectorAll('legend.td-setting-row__lock-legend').length).to.equal(1);
+    expect(ownInput.matches(':disabled'), 'the caller legend content is locked').to.equal(true);
+  });
+
+  for (const kind of ['bound from old markup', 'SSR markup']) {
+    it(`fail-open (1): a control inside the caller's own <legend> in the cell is locked, inert and out of FormData (${kind}); the parent turning on opens it`, async () => {
+      const inner = '<legend><input type="text" name="x" id="lx" aria-label="x"></legend><input type="text" name="y" aria-label="y">';
+      const w = mount('<form><input type="checkbox" id="p" aria-label="p">' + (kind === 'SSR markup' ? ssrRow(inner, true) : row('L', inner, '', 'data-td-depends="p"')) + '</form>');
+      await wait(30);
+      const form = q(w, 'form');
+      cleanup.push(bindSettingRows(form));
+      const x = q(w, '#lx');
+      expect(x.matches(':disabled'), 'legend child is locked').to.equal(true);
+      x.value = 'v';
+      x.focus();
+      expect(document.activeElement === x, 'cannot take focus').to.equal(false);
+      expect(new FormData(form).has('x')).to.equal(false);
+      expect(new FormData(form).has('y')).to.equal(false);
+      q(w, '#p').click();
+      await wait(30);
+      expect(x.matches(':disabled')).to.equal(false);
+      expect(new FormData(form).get('x')).to.equal('v');
+    });
+  }
+
+  it('fail-open (2): a native input / td-toggle appended to the cell AFTER bind while the parent is off is locked at once, without a sync; it opens when the parent turns on', async () => {
+    const w = mount('<form><input type="checkbox" id="p" aria-label="p">' + row('L', '<input type="text" aria-label="a">', '', 'data-td-depends="p"') + '</form>');
+    await wait(30);
+    const form = q(w, 'form');
+    cleanup.push(bindSettingRows(form));
+    const cell = q(w, '.td-setting-row__control');
+    const input = document.createElement('input');
+    input.name = 'late';
+    input.value = '1';
+    input.setAttribute('aria-label', 'late');
+    const tg = document.createElement('td-toggle');
+    tg.setAttribute('name', 'latet');
+    tg.setAttribute('aria-label', 'latet');
+    tg.setAttribute('checked', '');
+    cell.append(input, tg);
+    await wait(30);
+    expect(input.matches(':disabled'), 'native').to.equal(true);
+    expect(tg.querySelector('input').matches(':disabled'), 'td-toggle inner input').to.equal(true);
+    const before = tg.querySelector('input').checked;
+    tg.querySelector('input').click();
+    expect(tg.querySelector('input').checked, 'cannot be toggled').to.equal(before);
+    const fd = new FormData(form);
+    expect(fd.has('late')).to.equal(false);
+    expect(fd.has('latet')).to.equal(false);
+    q(w, '#p').click();
+    await wait(30);
+    expect(input.matches(':disabled')).to.equal(false);
+    expect(tg.querySelector('input').matches(':disabled')).to.equal(false);
+    expect(new FormData(form).has('late')).to.equal(true);
+  });
+
+  it('host disabled true -> false while the parent is off stays locked; parent on opens; host disabled true + parent on stays disabled (native + td-toggle, form-level)', async () => {
+    const w = mount('<form><input type="checkbox" id="p" aria-label="p">'
+      + row('L', '<input type="text" name="n" id="n" aria-label="x"><td-toggle name="k" id="k" aria-label="k" checked></td-toggle>', '', 'data-td-depends="p"') + '</form>');
+    await wait(30);
+    const form = q(w, 'form');
+    cleanup.push(bindSettingRows(form));
+    const n = q(w, '#n'), k = q(w, '#k');
+    n.disabled = true; n.disabled = false;
+    k.setAttribute('disabled', ''); k.removeAttribute('disabled');
+    await wait(30);
+    expect(n.matches(':disabled')).to.equal(true);
+    expect(k.querySelector('input').matches(':disabled')).to.equal(true);
+    expect(new FormData(form).has('n') || new FormData(form).has('k')).to.equal(false);
+    q(w, '#p').click();
+    await wait(30);
+    expect(n.matches(':disabled')).to.equal(false);
+    expect(new FormData(form).has('n') && new FormData(form).has('k')).to.equal(true);
+    n.disabled = true;
+    k.setAttribute('disabled', '');
+    await wait(30);
+    expect(n.matches(':disabled')).to.equal(true);
+    expect(k.querySelector('input').matches(':disabled')).to.equal(true);
+    q(w, '#p').click();
+    await wait(30);
+    q(w, '#p').click();
+    await wait(30);
+    expect(n.disabled, 'host-disabled stays disabled across parent off / on').to.equal(true);
   });
 
   it('the parent is looked up inside the root only; syncSettingRows picks up a JS change; unbind stops the listener; idempotent bind', async () => {

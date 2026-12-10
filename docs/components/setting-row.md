@@ -59,7 +59,7 @@ Dòng **con** phụ thuộc một công tắc cha: cha tắt thì dòng con vẫ
 - Bề rộng hàng **≥ 480px**: control ở cột phải. Control rộng có bề rộng `--td-setting-row-control-w` (18rem); control hẹp giữ bề rộng riêng
   (ô số: `--td-setting-row-narrow-w`, 8rem).
 - Bề rộng hàng **< 480px**: control **hẹp** ở lại cột phải; control khác xuống hàng dưới nhãn, full width.
-- Kit **tự nhận** loại control bằng `:has(> …)` (luật màn hẹp: mọi control xếp chồng, riêng control hẹp ở lại bên phải nhờ `@supports selector(:has(*))`). Control hẹp = con **trực tiếp** của `.td-setting-row__control` (hoặc của `fieldset[data-td-row-lock]`,
+- Kit **tự nhận** loại control bằng `:has(> …)` (luật màn hẹp: mọi control xếp chồng, riêng control hẹp ở lại bên phải nhờ `@supports selector(:has(*))`). Control hẹp = con **trực tiếp** của `.td-setting-row__control` (kể cả khi ô đó là fieldset khoá,
   xem [PHP](#php)) thuộc: `td-toggle`, `td-checkbox`, `td-number-input`, `.td-switch`, `.td-checkbox`, `.td-number` (ô số native của `td_number_input`),
   `input[type=number]`, `input[type=checkbox]`. Mọi thứ khác = rộng. Bọc control trong thêm một thẻ thì mất nhận diện: dùng modifier bên dưới.
   Trình duyệt không có `:has()` (Chrome 102–104) luôn xếp chồng ở màn hẹp (mặc định an toàn).
@@ -78,9 +78,9 @@ syncSettingRows(form);                  // đồng bộ tay (đổi `checked` b�
 ```
 
 - Cha **tắt**: hàng có `aria-disabled="true"` (nhãn / gợi ý đổi sang `--td-setting-row-fg-disabled`, **bằng màu**, không opacity) và mọi control trong
-  `<fieldset class="td-setting-row__lock" data-td-row-lock>` bọc nội dung `__control` bị `disabled` (fieldset disabled khoá mọi control bên trong: native, và `td-*` qua `formDisabledCallback` / input bên trong). Hàng **vẫn hiện**. Cha **bật**: mở lại.
+  **ô control** `<fieldset class="td-setting-row__control" data-td-row-lock>` bị `disabled` (fieldset disabled khoá mọi control bên trong: native, và `td-*` qua `formDisabledCallback` / input bên trong; control host thêm vào ô sau này cũng nằm trong vùng khoá, không cần sync). Hàng **vẫn hiện**. Cha **bật**: mở lại.
 - **Binder chỉ ghi `fieldset.disabled`**, không bao giờ đọc / ghi `disabled` của control. Host tự do `disabled` control; kết hợp tự nhiên với fieldset (control bị khoá nếu fieldset **hoặc** chính nó disabled): host đặt `disabled=true` rồi `false` lúc cha tắt vẫn không mở được hàng, và control host đã `disabled` vẫn `disabled` khi cha bật. Không có `MutationObserver`, không sổ sở hữu.
-- **Fieldset**: `td_setting_row` với `depends` luôn in sẵn (SSR = markup sau bind). Markup tự viết không có fieldset: binder tạo **một lần** khi sync và **chuyển** các con của `__control` vào đó (node được chuyển, không clone; in sẵn fieldset để tránh di chuyển).
+- **Ô control là fieldset; legend đầu là của kit**: trình duyệt miễn khoá cho mọi thứ nằm trong `<legend>` là con đầu tiên của fieldset disabled, nên con ĐẦU TIÊN của ô luôn là `<legend class="td-setting-row__lock-legend" hidden></legend>` của kit (rỗng, ẩn). Legend của caller đứng sau nó không bao giờ là legend miễn trừ → control trong đó vẫn bị khoá. `td_setting_row` với `depends` luôn in sẵn cả fieldset lẫn legend (SSR = markup sau bind, binder không di chuyển node). Markup tự viết có `div.td-setting-row__control`: binder **thay div bằng fieldset một lần** (giữ class + attribute, **chuyển** con sang, không clone: node con giữ identity, chỉ phần tử div bị thay), và mỗi lần sync bảo đảm legend kit là con đầu (prepend nếu thiếu / bị chen trước) và gỡ fieldset khoá lồng kiểu cũ nếu gặp.
 - **Cascade**: cha mà hàng của nó đang bị khoá thì con cũng khoá. Vòng phụ thuộc không khoá ai.
 - Tìm cha **trong chính vùng chứa** truyền vào; id không thấy → hàng giữ nguyên. Gọi lại `bindSettingRows` trên cùng vùng chứa trả về hàm huỷ cũ.
   Huỷ binder chỉ gỡ listener, hàng giữ trạng thái hiện tại.
@@ -106,7 +106,7 @@ td_setting_row(string $label, string|TdTrustedHtml $control, array $o = []): str
 | `child` | `true` → `.td-setting-row--child` |
 | `layout` | `'stack'` / `'inline'` → modifier tương ứng; giá trị khác = tự nhận |
 | `depends` | id công tắc cha → `data-td-depends` |
-| `depends_on` | (mặc định `true`) trạng thái ban đầu của cha. `false` → hàng in sẵn `aria-disabled="true"` và fieldset khoá có `disabled`: **khoá được cả khi không có JS**. Binder mở fieldset đó khi cha bật. Có `depends` hợp lệ thì control **luôn** bọc trong `<fieldset class="td-setting-row__lock" data-td-row-lock>` (disabled chỉ khi `depends_on` false). Cần `depends` hợp lệ |
+| `depends_on` | (mặc định `true`) trạng thái ban đầu của cha. `false` → hàng in sẵn `aria-disabled="true"` và fieldset khoá có `disabled`: **khoá được cả khi không có JS**. Binder mở fieldset đó khi cha bật. Có `depends` hợp lệ thì ô control **luôn** là `<fieldset class="td-setting-row__control" data-td-row-lock>` với legend kit đứng đầu (disabled chỉ khi `depends_on` false); không `depends` thì vẫn là `div`. Cần `depends` hợp lệ |
 
 id-like option (`id`, `for`, `depends`, `hint_id`) có khoảng trắng hoặc rỗng bị bỏ. Control **element mode** (`td_toggle` có `element`) có `id` ở host; control
 native có `id` ở input: `for` chỉ dùng được với control native.
@@ -134,7 +134,7 @@ div.td-setting-row[.td-setting-row--child|--stack|--inline][data-td-depends][ari
 ├─ div.td-setting-row__text
 │  ├─ label|span.td-setting-row__label
 │  └─ span.td-setting-row__hint            (tuỳ chọn)
-└─ div.td-setting-row__control             (control của site; hàng có depends: fieldset.td-setting-row__lock[data-td-row-lock] > control)
+└─ div.td-setting-row__control             (control của site; hàng có depends: fieldset.td-setting-row__control[data-td-row-lock] > legend.td-setting-row__lock-legend[hidden] + control)
 ```
 
 ## Bàn phím & trợ năng

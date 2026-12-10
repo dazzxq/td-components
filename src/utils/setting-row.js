@@ -3,19 +3,27 @@
  *
  * A dependent `.td-setting-row` declares its parent toggle with `data-td-depends="<id>"` (the id of a `<td-toggle>`,
  * `<td-checkbox>` or a native checkbox). While the parent is OFF the row stays visible but locked: `aria-disabled="true"`
- * on the row (CSS dims the label / hint) and `disabled` on the row's lock `<fieldset class="td-setting-row__lock"
- * data-td-row-lock>`, which wraps the content of `.td-setting-row__control`. A disabled fieldset disables every control inside
- * it (native controls natively, kit form elements through formDisabledCallback).
+ * on the row (CSS dims the label / hint) and `disabled` on the row's control cell, which IS a lock fieldset:
+ * `<fieldset class="td-setting-row__control" data-td-row-lock>`. A disabled fieldset disables every control inside it
+ * (native controls natively, kit form elements through formDisabledCallback), including anything the host appends to the
+ * cell later (no re-sync needed).
+ *
+ * The first child of the lock fieldset is ALWAYS the kit's empty hidden `<legend class="td-setting-row__lock-legend" hidden>`.
+ * A browser exempts the descendants of a disabled fieldset's first `<legend>` child from the lock; with the kit legend first,
+ * a caller's own `<legend>` is never that one, so a control inside it is locked like any other.
  *
  *   const unbind = bindSettingRows(root = document); // syncs NOW, then on every `change` inside root; returns unbind
  *   syncSettingRows(root = document);                // re-sync by hand (a `checked` set from JS emits no `change`)
  *
- * - The binder writes ONLY `fieldset.disabled`; it never reads or writes the `disabled` of a control. The host stays free to
- *   set `disabled` on a control: it combines with the fieldset (disabled if the fieldset OR the control is), so a host write
- *   can never open a locked row, and a host-disabled control stays disabled when the parent turns on.
- * - The fieldset is reused when the markup already has it (`td_setting_row` with `depends` always prints it). Otherwise the
- *   binder creates it once, on the first sync of a row with a known parent, and moves the children of `__control` into it
- *   (so the control nodes are moved ONCE; print the fieldset to avoid that).
+ * - The binder writes ONLY `fieldset.disabled` (+ the row's aria-disabled); it never reads or writes the `disabled` of a
+ *   control. The host stays free to set `disabled` on a control: it combines with the fieldset (disabled if the fieldset OR
+ *   the control is), so a host write can never open a locked row, and a host-disabled control stays disabled when the parent
+ *   turns on.
+ * - The cell is reused when the markup already has it (`td_setting_row` with `depends` always prints it, legend included).
+ *   Otherwise (a `div.td-setting-row__control`) the binder replaces the div ONCE, on the first sync of a row with a known
+ *   parent, by a fieldset that keeps its class and attributes and receives its child nodes (moved, not cloned: node identity
+ *   stays; the div element itself is replaced). Every sync makes sure the kit legend is the first child (it is prepended when
+ *   missing or when another element sits before it) and unwraps an older nested `fieldset[data-td-row-lock]` inside the cell.
  * - The parent is looked up INSIDE `root` (an id elsewhere on the page is ignored). Unknown / missing parent → the row is left alone.
  * - Cascade: a parent whose own row is locked counts as off (cycle-safe: a cycle leaves the rows enabled).
  * - bindSettingRows twice on the same root returns the first unbind (idempotent). unbind removes the listener only; the
@@ -24,7 +32,8 @@
 
 const ROW = '.td-setting-row';
 const LOCK = 'data-td-row-lock';
-const LOCK_CLASS = 'td-setting-row__lock';
+const CELL = '.td-setting-row__control';
+const LEGEND_CLASS = 'td-setting-row__lock-legend';
 
 /** @type {WeakMap<object, () => void>} root → unbind */
 const bound = new WeakMap();
@@ -46,19 +55,31 @@ function isOn(el) {
   return inner ? inner.checked : el.hasAttribute('checked');
 }
 
-/** The row's lock fieldset (printed by td_setting_row, or created here once); null when the row has no control cell. */
+/**
+ * The row's control cell as the lock fieldset (printed by td_setting_row, or converted here once); null when the row has no
+ * control cell. Always leaves the kit legend as the first child and no nested old-style lock fieldset.
+ */
 function lockOf(row) {
-  const cell = row.querySelector(':scope > .td-setting-row__control');
+  let cell = row.querySelector(`:scope > ${CELL}`);
   if (!cell) return null;
-  let fs = cell.querySelector(`:scope > fieldset[${LOCK}]`);
-  if (!fs) {
-    fs = row.ownerDocument.createElement('fieldset');
-    fs.className = LOCK_CLASS;
-    fs.setAttribute(LOCK, '');
+  if (cell.localName !== 'fieldset') {
+    const fs = row.ownerDocument.createElement('fieldset');
+    for (const attr of cell.attributes) fs.setAttribute(attr.name, attr.value);
     fs.append(...cell.childNodes);
-    cell.appendChild(fs);
+    cell.replaceWith(fs);
+    cell = fs;
   }
-  return fs;
+  if (!cell.hasAttribute(LOCK)) cell.setAttribute(LOCK, '');
+  // an older nested lock fieldset (v0.145.0 first cut): unwrap it, its children join the cell in place
+  for (const old of cell.querySelectorAll(`:scope > fieldset[${LOCK}]`)) old.replaceWith(...old.childNodes);
+  let legend = cell.querySelector(`:scope > legend.${LEGEND_CLASS}`);
+  if (!legend) {
+    legend = row.ownerDocument.createElement('legend');
+    legend.className = LEGEND_CLASS;
+    legend.hidden = true;
+  }
+  if (cell.firstElementChild !== legend) cell.prepend(legend);
+  return cell;
 }
 
 /**

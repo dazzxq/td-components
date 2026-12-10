@@ -9135,14 +9135,14 @@
   "td-setting-row": [
     {
       "state": "inline",
-      "setup": "const w=document.createElement('div'); w.style.setProperty('width','640px'); window.__mount.appendChild(w); w.innerHTML=\"<div class=\\\"td-setting-row\\\"><div class=\\\"td-setting-row__text\\\"><span class=\\\"td-setting-row__label\\\">Giới hạn</span><span class=\\\"td-setting-row__hint\\\">Tối đa 100</span></div><div class=\\\"td-setting-row__control\\\"><select class=\\\"td-native-select\\\" aria-label=\\\"s\\\"><option>A</option></select></div></div><div class=\\\"td-setting-row td-setting-row--child\\\" aria-disabled=\\\"true\\\"><div class=\\\"td-setting-row__text\\\"><span class=\\\"td-setting-row__label\\\">Con</span></div><div class=\\\"td-setting-row__control\\\"><fieldset disabled data-td-row-lock><label class=\\\"td-switch td-switch--md\\\"><input type=\\\"checkbox\\\" role=\\\"switch\\\" class=\\\"td-switch__input\\\" aria-label=\\\"Con\\\"><span class=\\\"td-switch__track\\\" aria-hidden=\\\"true\\\"><span class=\\\"td-switch__thumb\\\"></span></span></label></fieldset></div></div>\";",
+      "setup": "const w=document.createElement('div'); w.style.setProperty('width','640px'); window.__mount.appendChild(w); w.innerHTML=\"<div class=\\\"td-setting-row\\\"><div class=\\\"td-setting-row__text\\\"><span class=\\\"td-setting-row__label\\\">Giới hạn</span><span class=\\\"td-setting-row__hint\\\">Tối đa 100</span></div><div class=\\\"td-setting-row__control\\\"><select class=\\\"td-native-select\\\" aria-label=\\\"s\\\"><option>A</option></select></div></div><div class=\\\"td-setting-row td-setting-row--child\\\" aria-disabled=\\\"true\\\"><div class=\\\"td-setting-row__text\\\"><span class=\\\"td-setting-row__label\\\">Con</span></div><fieldset class=\\\"td-setting-row__control\\\" disabled data-td-row-lock><legend class=\\\"td-setting-row__lock-legend\\\" hidden></legend><label class=\\\"td-switch td-switch--md\\\"><input type=\\\"checkbox\\\" role=\\\"switch\\\" class=\\\"td-switch__input\\\" aria-label=\\\"Con\\\"><span class=\\\"td-switch__track\\\" aria-hidden=\\\"true\\\"><span class=\\\"td-switch__thumb\\\"></span></span></label></fieldset></div>\";",
       "selectors": [
         ".td-setting-row",
         ".td-setting-row__text",
         ".td-setting-row__label",
         ".td-setting-row__hint",
         ".td-setting-row__control",
-        ".td-setting-row__control > fieldset",
+        ".td-setting-row__lock-legend",
         ".td-setting-row--child",
         ".td-setting-row[aria-disabled=\"true\"] .td-setting-row__label"
       ],
@@ -9156,14 +9156,14 @@
     },
     {
       "state": "stacked",
-      "setup": "const w=document.createElement('div'); w.style.setProperty('width','360px'); window.__mount.appendChild(w); w.innerHTML=\"<div class=\\\"td-setting-row\\\"><div class=\\\"td-setting-row__text\\\"><span class=\\\"td-setting-row__label\\\">Giới hạn</span><span class=\\\"td-setting-row__hint\\\">Tối đa 100</span></div><div class=\\\"td-setting-row__control\\\"><select class=\\\"td-native-select\\\" aria-label=\\\"s\\\"><option>A</option></select></div></div><div class=\\\"td-setting-row td-setting-row--child\\\" aria-disabled=\\\"true\\\"><div class=\\\"td-setting-row__text\\\"><span class=\\\"td-setting-row__label\\\">Con</span></div><div class=\\\"td-setting-row__control\\\"><fieldset disabled data-td-row-lock><label class=\\\"td-switch td-switch--md\\\"><input type=\\\"checkbox\\\" role=\\\"switch\\\" class=\\\"td-switch__input\\\" aria-label=\\\"Con\\\"><span class=\\\"td-switch__track\\\" aria-hidden=\\\"true\\\"><span class=\\\"td-switch__thumb\\\"></span></span></label></fieldset></div></div>\";",
+      "setup": "const w=document.createElement('div'); w.style.setProperty('width','360px'); window.__mount.appendChild(w); w.innerHTML=\"<div class=\\\"td-setting-row\\\"><div class=\\\"td-setting-row__text\\\"><span class=\\\"td-setting-row__label\\\">Giới hạn</span><span class=\\\"td-setting-row__hint\\\">Tối đa 100</span></div><div class=\\\"td-setting-row__control\\\"><select class=\\\"td-native-select\\\" aria-label=\\\"s\\\"><option>A</option></select></div></div><div class=\\\"td-setting-row td-setting-row--child\\\" aria-disabled=\\\"true\\\"><div class=\\\"td-setting-row__text\\\"><span class=\\\"td-setting-row__label\\\">Con</span></div><fieldset class=\\\"td-setting-row__control\\\" disabled data-td-row-lock><legend class=\\\"td-setting-row__lock-legend\\\" hidden></legend><label class=\\\"td-switch td-switch--md\\\"><input type=\\\"checkbox\\\" role=\\\"switch\\\" class=\\\"td-switch__input\\\" aria-label=\\\"Con\\\"><span class=\\\"td-switch__track\\\" aria-hidden=\\\"true\\\"><span class=\\\"td-switch__thumb\\\"></span></span></label></fieldset></div>\";",
       "selectors": [
         ".td-setting-row",
         ".td-setting-row__text",
         ".td-setting-row__label",
         ".td-setting-row__hint",
         ".td-setting-row__control",
-        ".td-setting-row__control > fieldset",
+        ".td-setting-row__lock-legend",
         ".td-setting-row--child",
         ".td-setting-row[aria-disabled=\"true\"] .td-setting-row__label"
       ],

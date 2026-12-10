@@ -421,16 +421,16 @@
       "--_td-mf-crop-h": "",
       "--_td-toast-seq": ""
     },
-    ".td-setting-row__control > fieldset": {
-      "min-height": "auto",
+    ".td-setting-row__lock-legend": {
+      "min-height": "0px",
       "max-height": "none",
       "padding-top": "0px",
       "padding-bottom": "0px",
-      "padding-left": "0px",
-      "padding-right": "0px",
+      "padding-left": "2px",
+      "padding-right": "2px",
       "margin-top": "0px",
       "margin-bottom": "0px",
-      "display": "flex",
+      "display": "none",
       "position": "static",
       "top": "auto",
       "left": "auto",

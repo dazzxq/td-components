@@ -15,7 +15,7 @@ All notable changes to **td-components** are documented here.
   - Below 480px of row width (a container query), narrow controls stay on the right: toggle, checkbox, number. Wider controls drop under the label at full width.
   - The control is detected with `:has()`. A control wrapped in an extra element counts as wide, so use `--inline` for it.
   - Child rows: `data-td-depends="<id of the parent toggle>"` together with `bindSettingRows(root)` from `@dazzxq/td-components/setting-row`. A row whose parent is off stays visible but is dimmed and its control is disabled. It cascades, and dependency cycles are detected.
-  - PHP: `td_setting_row($label, Td::html($control), [...])`. With `depends_on => false` the control is locked even without JS, through a `<fieldset disabled>`. (dcms2)
+  - PHP: `td_setting_row($label, Td::html($control), [...])`. With `depends_on => false` the control is locked even without JS, through a `<fieldset disabled>`: with `depends` the control cell itself is the lock `<fieldset class="td-setting-row__control" data-td-row-lock>`, led by the kit's hidden `<legend>`, so a caller's own `<legend>` or a control appended later cannot escape the lock. (dcms2)
 - `td-lightbox`: per-item `srcset` / `sizes`, or `data-td-lightbox-srcset` / `-sizes` on a thumbnail. They apply to the displayed image and to the preload.
   - Every `srcset` URL goes through the same URL policy as `src` (`isAllowedUrl`, cross-origin gate). If one URL is rejected, the whole `srcset` is dropped and the image opens with `src`.
   - Without the fields, the DOM is unchanged. (dcms2 K5)
