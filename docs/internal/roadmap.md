@@ -7,7 +7,6 @@ Việc đã xong không ghi lại ở roadmap; tra bằng `git log` hoặc CHANG
 ## Now
 
 - Hàng đợi yêu cầu consumer (dcms2, 10/12, không gấp — cần owner chốt UX trước khi lên plan):
-  - Thanh điều hướng theo mục có scroll-spy (sticky, tô sáng mục đang xem, bàn phím, dark mode).
   - Primitive "settings row": nhãn + mô tả bên trái, control bên phải; dòng con thụt vào, disabled theo toggle cha; 390px
     giữ ô số bên phải, control rộng xuống dòng.
 
