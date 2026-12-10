@@ -3672,6 +3672,7 @@ namespace {
         // v0.113.0 (QĐ4b): crop_mode 'focal' → name[crop] is always null (the `crop` attribute is kept, unused)
         $cropInput = $named && $usage ? $hidden('td-media-field__crop', $name . '[crop]', $cropMode === 'focal' ? 'null' : ($crop ?? 'null')) : '';
         $cropLabel = $L[$cropMode === 'focal' ? 'focalEdit' : 'crop'];
+        $cropIcon = $cropMode === 'focal' ? 'crosshair' : 'crop'; // v0.144.0 (dcms2 KG-2)
         $focalInput = $named && $focalOn ? $hidden('td-media-field__focal', $name . '[focal]', $focal ?? 'null') : '';
 
         if (!$filled) {
@@ -3738,7 +3739,7 @@ namespace {
             . ($croppable
                 ? '<button type="button" class="td-media-field__tool td-media-field__crop-btn" aria-haspopup="dialog" aria-labelledby="'
                     . $hid . '-crop-t ' . $hid . '-label" title="' . Td::e($cropLabel) . '"' . ($filled && $k === 'image' && $src !== null ? '' : ' hidden') . $dis . '>'
-                    . '<span class="td-media-field__icon" data-td-icon="crop" aria-hidden="true">' . Td::icon('crop') . '</span>'
+                    . '<span class="td-media-field__icon" data-td-icon="' . $cropIcon . '" aria-hidden="true">' . Td::icon($cropIcon) . '</span>'
                     . '<span class="td-sr-only" id="' . $hid . '-crop-t">' . Td::e($cropLabel) . '</span></button>'
                 : '')
             . '<button type="button" class="td-media-field__tool td-media-field__remove" aria-labelledby="' . $hid . '-remove-t ' . $hid . '-label" title="'

@@ -506,6 +506,40 @@
 		justify-content: flex-end;
 	}
 
+	/* v0.144.0: focal mode ratio previews under the cropper (canvas frames, equal height, wrap when narrow) */
+	.td-crop-dialog__previews {
+		display: flex;
+		flex: 0 0 auto;
+		flex-wrap: wrap;
+		align-items: flex-start;
+		gap: var(--td-space-xs) var(--td-space-sm);
+		margin-block-start: var(--td-space-sm);
+	}
+
+	.td-crop-dialog__preview {
+		display: flex;
+		flex-direction: column;
+		gap: var(--td-space-2xs);
+		max-width: 100%;
+		margin: 0;
+	}
+
+	.td-crop-dialog__preview-canvas {
+		display: block;
+		box-sizing: border-box;
+		width: calc(var(--td-crop-preview-h, 88px) * var(--_tdp-ratio, 1));
+		max-width: 100%;
+		height: auto;
+		aspect-ratio: var(--_tdp-ratio, 1);
+		border: 1px solid var(--td-color-border);
+		border-radius: var(--td-radius-sm);
+	}
+
+	.td-crop-dialog__preview-caption {
+		font-size: var(--td-text-xs);
+		color: var(--td-color-text-muted);
+	}
+
 	/* v0.117.0: the footer message (the media picker's minimum size / a rejected "Áp dụng"), created on first use only */
 	.td-crop-dialog__message {
 		flex: 1 1 12rem;
@@ -579,6 +613,10 @@
 
 		.td-crop-dialog__cropper .td-cropper__toolbar {
 			margin-block-end: var(--td-space-2xs);
+		}
+
+		.td-crop-dialog__preview-canvas {
+			width: calc(var(--td-crop-preview-h, 64px) * var(--_tdp-ratio, 1)); /* v0.144.0: leave the stage its room on a phone */
 		}
 	}
 

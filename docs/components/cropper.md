@@ -334,6 +334,7 @@ TdCropper.openDialog(opts: {
   focalPoint?: FocalPoint;         // điểm hiện tại
   allowFocalPoint?: boolean;       // bật công cụ điểm trọng tâm
   focalPointOptional?: boolean;    // 0.119.0: true + allowFocalPoint (box / pan) ⇒ <td-cropper focal-optional> (điểm được để trống); 0.120.0: mode 'focal' cũng nhận, không cần allowFocalPoint
+  focalPreviews?: { label: string; ratio: number }[];   // 0.144.0: chỉ mode 'focal' — 0–4 khung xem trước theo tỉ lệ dưới ảnh (mục dưới)
   presets?: { label: string; ratio: number | null }[];   // 0.119.0: preset tỉ lệ CHO LẦN MỞ NÀY (không sửa TdCropper.presets; box / pan)
   ratioLabel?: string;             // 0.119.0: hậu tố tiêu đề khi khoá tỉ lệ (" · Banner 14:1"); rỗng / thiếu ⇒ như cũ
   title?: string;                  // mặc định "Cắt ảnh"; khoá tỉ lệ ⇒ tự thêm " · 16:9" (nhãn preset nếu khớp)
@@ -357,6 +358,12 @@ TdCropper.openDialog(opts: {
   lệ). `aspectRatio` / `shape` / `crop` / `allowFocalPoint` bị bỏ qua. "Áp dụng" bật ngay khi ảnh sẵn sàng (không cần crop) và
   resolve `{ status: 'applied', crop: null, focalPoint, changed }` với `changed` = điểm lệch điểm vào quá 1e-6 (không có
   `focalPoint` đầu vào ⇒ `changed: true`, vì giữa ảnh là giá trị mới cần lưu). Focus vào điểm trọng tâm thay cho khung.
+- **`focalPreviews` (0.144.0, chỉ `mode: 'focal'`)**: `[{ label, ratio }]`, tối đa 4 mục (`label` chuỗi không rỗng, `ratio` = rộng / cao, số hữu hạn > 0).
+  Mục sai bị bỏ, dư thì lấy 4 đầu (một `console.warn` mỗi lần mở); không phải mảng / rỗng / thiếu ⇒ không có dải (DOM như cũ). Dải nằm **dưới
+  ảnh**, các khung cao đều, xuống dòng khi hẹp; mỗi khung là một `<canvas>` vẽ bằng `drawImage` từ chính `<img>` đã tải của cropper
+  (không tải thêm ảnh) theo `object-fit: cover` + `object-position` = điểm đang hiển thị, cập nhật cùng khung hình khi kéo (nghe
+  `focal-input`). Trợ năng: nhóm `role="group"` tên `labels.focalPreviews`, canvas `aria-hidden`, caption là tên, không phần tử nào focus được.
+  Ảnh khác origin vẫn vẽ được (canvas bị "tainted", kit không đọc pixel). Chiều cao khung: `--td-crop-preview-h` (88px, 64px trên điện thoại).
 - **Huỷ resolve**, không reject (Escape / × / "Huỷ" / `signal` abort ⇒ `{ status: 'cancelled' }`). Promise **chỉ reject**
   khi đã có một hộp cắt khác đang mở (một hộp một lúc — picker và field dùng chung).
 - `crop = null` khi khung phủ toàn ảnh (0.128.0: lệch toàn ảnh không quá 1 pixel mỗi trục cũng tính là toàn ảnh — làm tròn của khung lớn nhất đúng tỉ lệ). `changed = false` khi kết quả lệch giá trị đầu vào **không quá 1 pixel ảnh gốc** mỗi trục (`null` đầu vào = toàn ảnh) và focal không đổi (sai số
@@ -421,11 +428,12 @@ Phát trên host, `bubbles`. Không phát khi gán bằng code.
 |---|---|---|
 | `crop-input` | `{ crop, source }` | Trong lúc kéo / pinch (gộp theo khung hình) |
 | `crop-change` | `{ crop, source }` | Kết thúc cử chỉ có thay đổi; mỗi bước phím / nút / lăn chuột; đổi preset; "Đặt lại" |
+| `focal-input` | `{ focalPoint, source }` | 0.144.0: điểm **hiển thị** đổi — mỗi khung hình khi kéo / nhấn đặt điểm, ngay trước mỗi `focal-change`, và `source: 'cancel'` khi Escape huỷ lượt kéo (điểm cũ trả về). Không phát khi gán bằng code. Dùng để vẽ xem trước theo điểm đang kéo |
 | `focal-change` | `{ focalPoint, source }` | Bật / tắt / đặt / kéo điểm trọng tâm; `source: 'clear'` = nút "Dùng giữa ảnh" (`focal-optional`, `focalPoint: null`) |
 | `image-ready` | `{ naturalWidth, naturalHeight, pixelsKnown }` | Ảnh decode xong, kích thước hợp lệ |
 | `image-error` | `{ kind: 'src' \| 'load' \| 'size' \| 'ratio' }` | Xem [mục 5](#5-nguồn-ảnh-phải-là-ảnh-nguyên-không-cắt-sẵn) |
 
-`source`: `'pointer'` · `'pinch'` · `'wheel'` · `'keyboard'` · `'button'` · `'preset'` · `'reset'` · `'clear'` (chỉ `focal-change`).
+`source`: `'pointer'` · `'pinch'` · `'wheel'` · `'keyboard'` · `'button'` · `'preset'` · `'reset'` · `'clear'` (chỉ `focal-change` / `focal-input`) · `'cancel'` (chỉ `focal-input`).
 
 **Đã chuyển sang [Cropper: nhãn, tuỳ biến giao diện, DOM và class](../reference/cropper-labels-dom.md):**
 

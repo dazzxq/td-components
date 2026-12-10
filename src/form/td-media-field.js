@@ -89,7 +89,7 @@ const fill = (t, params) => String(t ?? '').replace(/\{(\w+)\}/g, (m, k) => (k i
  *       <div class="td-media-field__tools" [hidden when empty]>
  *         [croppable + usage: <button type="button" class="td-media-field__tool td-media-field__crop-btn" aria-haspopup="dialog"
  *                 aria-labelledby="{id}-crop-t {id}-label" title="Cắt ảnh" [hidden]><span class="td-media-field__icon"
- *                 data-td-icon="crop" aria-hidden="true"></span><span class="td-sr-only" id="{id}-crop-t">Cắt ảnh</span></button>]
+ *                 data-td-icon="crop|crosshair (crop-mode=focal)" aria-hidden="true"></span><span class="td-sr-only" id="{id}-crop-t">Cắt ảnh</span></button>]
  *         <button type="button" class="td-media-field__tool td-media-field__remove" aria-labelledby="{id}-remove-t {id}-label"
  *                 title="Gỡ"><span class="td-media-field__icon" data-td-icon="close" aria-hidden="true"></span>
  *                 <span class="td-sr-only" id="{id}-remove-t">Gỡ</span></button>
@@ -123,6 +123,7 @@ const fill = (t, params) => String(t ?? '').replace(/\{(\w+)\}/g, (m, k) => (k i
  * @attr {boolean} focal-point - v0.35 (usage only): submit `name[focal]` (+ edited in the crop dialog when croppable)
  * @attr {string} focal - v0.35: JSON v1 `{"v":1,"x","y"}` (kept as is)
  * @attr {boolean} focal-optional - v0.119.0 (box / pan with `focal-point`; v0.120.0: `crop-mode="focal"` too, no `focal-point` needed): the focal point may stay unset (null) in the crop dialog
+ * @attr {string} focal-previews - v0.144.0: `crop-mode="focal"` only — JSON `[{ "label": "…", "ratio": number }]` (≤ 4): ratio frames previewed under the focal dialog's image (`openCropDialog` `focalPreviews`); invalid JSON → one warning
  * @attr {string} crop-presets - v0.119.0: JSON `[{ "label": "…", "ratio": number|null }]` — the crop dialog's ratio presets
  *   (both paths; invalid JSON → ignored + one warning; invalid entries dropped; empty → the global `TdCropper.presets`)
  * @attr {string} crop-ratio-label - v0.119.0: the dialog title suffix of a locked ratio ("Cắt ảnh · {label}")
@@ -169,7 +170,7 @@ export class TdMediaField extends TdFormElement {
     return [...super.observedAttributes, 'value', 'label', 'aspect-ratio', 'preview-fit', 'accept-kind', 'usage',
       'preview-src', 'preview-alt', 'kind', 'alt', 'crop', 'prompt', 'error-text',
       'croppable', 'crop-ratio', 'crop-mode', 'crop-shape', 'focal-point', 'focal', 'preview-shape',
-      'focal-optional', 'crop-presets', 'crop-ratio-label', 'crop-output'];
+      'focal-optional', 'crop-presets', 'crop-ratio-label', 'crop-output', 'focal-previews'];
   }
 
   static get booleanAttributes() { return [...super.booleanAttributes, 'usage', 'croppable', 'focal-point', 'focal-optional']; }
@@ -435,6 +436,19 @@ export class TdMediaField extends TdFormElement {
     return list.length ? list : null;
   }
 
+  /** @private v0.144.0: `focal-previews` (focal mode) → the JSON array as is (the crop dialog cleans it); invalid JSON warns once, null */
+  _focalPreviews() {
+    const raw = this.getAttribute('focal-previews');
+    if (raw == null || !raw.trim()) return null;
+    let v;
+    try { v = JSON.parse(raw); } catch { v = undefined; }
+    if (!Array.isArray(v)) {
+      this._warnOnce('focal-previews', 'td-media-field: focal-previews must be a JSON array of { label, ratio } — ignored.');
+      return null;
+    }
+    return v;
+  }
+
   /** @private v0.119.0 (QĐ3): `crop-ratio-label` (trimmed, ≤ 40) or '' */
   _cropRatioLabel() { return (this.getAttribute('crop-ratio-label') || '').trim().slice(0, 40); }
 
@@ -678,7 +692,7 @@ export class TdMediaField extends TdFormElement {
       + `<div class="td-media-field__tools"${filled ? '' : ' hidden'}>`
       + (croppable
         ? `<button type="button" class="td-media-field__tool td-media-field__crop-btn" aria-haspopup="dialog" aria-labelledby="${e(id)}-crop-t ${e(id)}-label" title="${e(cropLabel)}"${this._cropBtnShown() ? '' : ' hidden'}${dis}>`
-          + `<span class="td-media-field__icon" data-td-icon="crop" aria-hidden="true"></span><span class="td-sr-only" id="${e(id)}-crop-t">${e(cropLabel)}</span></button>`
+          + `<span class="td-media-field__icon" data-td-icon="${this._focalMode() ? 'crosshair' : 'crop'}" aria-hidden="true"></span><span class="td-sr-only" id="${e(id)}-crop-t">${e(cropLabel)}</span></button>`
         : '')
       + `<button type="button" class="td-media-field__tool td-media-field__remove" aria-labelledby="${e(id)}-remove-t ${e(id)}-label" title="${e(this._label('remove'))}"${dis}>`
       + `<span class="td-media-field__icon" data-td-icon="close" aria-hidden="true"></span><span class="td-sr-only" id="${e(id)}-remove-t">${e(this._label('remove'))}</span></button></div></div>`
@@ -817,6 +831,13 @@ export class TdMediaField extends TdFormElement {
       if (t && t.textContent !== wt) t.textContent = wt;
       if (btns[i].title !== w.title) btns[i].title = w.title;
       if (btns[i].hidden !== w.hidden) btns[i].hidden = w.hidden;
+      // v0.144.0: the crop button's icon follows crop-mode (crosshair in focal, crop otherwise)
+      const wi = w.querySelector('[data-td-icon]');
+      const li = btns[i].querySelector('[data-td-icon]');
+      if (wi && li && li.getAttribute('data-td-icon') !== wi.getAttribute('data-td-icon')) {
+        li.setAttribute('data-td-icon', wi.getAttribute('data-td-icon'));
+        fillIconSlots(btns[i]);
+      }
     });
     const status = this._part('status');
     if (status && status.textContent !== this._cropStatus) status.textContent = this._cropStatus;
@@ -1032,6 +1053,7 @@ export class TdMediaField extends TdFormElement {
       case 'crop-shape':
       case 'focal-optional': // v0.119.0
       case 'crop-presets':
+      case 'focal-previews': // v0.144.0
       case 'crop-ratio-label':
       case 'crop-output':
         return; // read when the picker / crop dialog opens
@@ -1341,6 +1363,7 @@ export class TdMediaField extends TdFormElement {
         ...common, mode: 'focal', aspectRatio: null, shape: 'rect', crop: null, focalPoint: this._focalPoint(),
         allowFocalPoint: true, title: this._label('focalTitle'),
         ...(this._focalOptional() ? { focalPointOptional: true } : {}), // v0.120.0 (QĐ7d)
+        ...(this._focalPreviews() ? { focalPreviews: this._focalPreviews() } : {}), // v0.144.0
       };
     } else {
       const crop = this._cropRaw ? parseCrop(this._cropRaw)?.crop ?? null : null;

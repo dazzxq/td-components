@@ -304,6 +304,19 @@ describe('cropChanged / focalChanged (crop dialog `changed`)', () => {
   });
 });
 
+// v0.144.0: the focal previews module paints on-screen <canvas> frames from the cropper's own <img> (not part of the crop
+// output): canvas drawing is allowed there, reading pixels back / encoding / any network is not.
+describe('static guard (v0.144.0): the focal previews draw only — no pixel read-back, no encoding, no network', () => {
+  const path = fileURLToPath(new URL('../feedback/crop-dialog-previews.js', import.meta.url));
+  it('../feedback/crop-dialog-previews.js', () => {
+    assert.ok(existsSync(path));
+    const code = readFileSync(path, 'utf8').replace(/\/\*[\s\S]*?\*\//g, '').replace(/(^|[^:])\/\/.*$/gm, '$1');
+    for (const re of [/toBlob/, /toDataURL/, /getImageData/, /\bfetch\s*\(/, /createObjectURL/, /crossorigin/i, /XMLHttpRequest/, /sendBeacon/, /new Image\b/, /createElement\(['"]img/]) {
+      assert.equal(re.test(code), false, `crop-dialog-previews.js must not use ${re}`);
+    }
+  });
+});
+
 describe('static guard (decision 2): coordinates only — no pixels, no network', () => {
   const files = ['./crop-geometry.js', '../form/td-cropper.js', '../feedback/crop-dialog.js'];
   const banned = [/canvas/i, /toBlob/, /toDataURL/, /getImageData/, /\bfetch\s*\(/, /createObjectURL/, /crossorigin/i,

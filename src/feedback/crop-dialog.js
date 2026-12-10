@@ -23,6 +23,8 @@
  *         (v0.117.0: + p.td-crop-dialog__message first in the footer, created only when `minSize` / `onApply` needs it)
  *     </div>
  *   </div>
+ *   (v0.144.0, mode 'focal' + `focalPreviews`: `div.td-crop-dialog__previews[role=group]` > `figure.td-crop-dialog__preview` >
+ *   `canvas.td-crop-dialog__preview-canvas[aria-hidden]` + `figcaption`, after the cropper inside the body)
  *
  * @module feedback/crop-dialog
  */
@@ -34,6 +36,7 @@ import { TdCropper } from '../form/td-cropper.js';
 import { cropChanged, focalChanged, isWholeImage, clampFocal, round4 } from '../utils/crop-geometry.js';
 import { cropRatioInRange, parseCropMode, parseCropShape } from '../utils/media-field-model.js';
 import { setButtonBusy } from '../form/button-busy.js';
+import { normalizeFocalPreviews, mountPreviews } from './crop-dialog-previews.js';
 
 /** = cropper.css `@media (max-width: 719.98px), (max-height: 500px)`: the crop dialog is full viewport */
 const CROP_FULL_MQ = `${mqBelow('md')}, ${MQ_SHORT}`;
@@ -138,6 +141,9 @@ function boxOpt(v) {
  * @param {string} [opts.cancelLabel] default 'Huỷ'
  * @param {boolean} [opts.nested=false] opened over another dialog (picker): no scroll lease of its own, class
  *   `td-crop-dialog--nested`
+ * @param {{ label: string, ratio: number }[]} [opts.focalPreviews] v0.144.0 (mode `'focal'` only; ignored otherwise): 0–4 ratio
+ *   frames (`label` non-empty text, `ratio` w / h finite > 0) previewed under the cropper as `<canvas>` drawn from the cropper's
+ *   own loaded image with `object-fit: cover` at the live focal point. Invalid / extra items ignored (one warn); absent ⇒ no strip.
  * @param {AbortSignal} [opts.signal] abort ⇒ the dialog closes AND its root is removed at once (no exit transition —
  *   owner teardown), resolves `{ status: 'cancelled' }`
  * @param {HTMLElement|null} [opts.opener] focus restore target (default: the focused element at open)
@@ -242,6 +248,18 @@ export function openCropDialog(opts = /** @type {any} */ ({})) {
   cropper.setAttribute('src', typeof o.src === 'string' ? o.src : '');
   q('.td-crop-dialog__body').appendChild(cropper);
 
+  // v0.144.0: focal mode only — a strip of ratio previews under the cropper (one <canvas> per frame, drawn from the
+  // cropper's own already-loaded <img>: no extra fetch). No option ⇒ no DOM (the pre-0.144 dialog).
+  /** @type {ResizeObserver|null} */
+  let previewRO = null;
+  if (focal && o.focalPreviews !== undefined) {
+    const fp = normalizeFocalPreviews(o.focalPreviews);
+    if (fp.notArray || fp.dropped || fp.extra) {
+      console.warn('td-crop-dialog: focalPreviews wants up to 4 items { label: string, ratio: number > 0 } — invalid / extra items ignored.');
+    }
+    if (fp.items.length) previewRO = mountPreviews(cropper, fp.items, str(L.focalPreviews, ''));
+  }
+
   // v0.117.0: the footer message (min size / a rejected `onApply`), created on first use only (the default DOM is unchanged)
   /** @type {HTMLElement|null} */
   let msgEl = null;
@@ -315,6 +333,7 @@ export function openCropDialog(opts = /** @type {any} */ ({})) {
   const finish = (result, immediate = false) => {
     if (done) return;
     done = true;
+    if (previewRO) { previewRO.disconnect(); previewRO = null; }
     if (gateCtrl) { gateCtrl.abort(); gateCtrl = null; } // v0.117.0: closing during an `onApply` gate aborts it
     if (current && current.root === root) current = null;
     if (signal) signal.removeEventListener('abort', onAbort);

@@ -6542,6 +6542,42 @@
         "margin-left"
       ],
       "excludeNote": "the tools row is pushed to the inline end with margin-left:auto, whose used px value depends on the page font's text widths (macOS vs Linux CI); position is covered by the cropper geometry tests"
+    },
+    {
+      "state": "focal-previews-dialog",
+      "setup": "const w = (ms) => new Promise((r) => setTimeout(r, ms)); TdCropper.openDialog({ src: '/test/fixtures/crop-16x9.svg', naturalWidth: 1600, naturalHeight: 900, alt: 'Ảnh mẫu 16:9', mode: 'focal', focalPoint: { x: 0.3, y: 0.4 }, focalPreviews: [{ label: '16:9', ratio: 1.7778 }, { label: '4:5', ratio: 0.8 }, { label: '3:2', ratio: 1.5 }] }); await w(800);",
+      "selectors": [
+        ".td-crop-dialog",
+        ".td-crop-dialog__dialog",
+        ".td-crop-dialog__body",
+        ".td-crop-dialog td-cropper",
+        ".td-crop-dialog .td-cropper__stage",
+        ".td-crop-dialog .td-cropper__focal",
+        ".td-crop-dialog__previews",
+        ".td-crop-dialog__preview",
+        ".td-crop-dialog__preview-canvas",
+        ".td-crop-dialog__preview-caption"
+      ],
+      "portal": [
+        ".td-crop-dialog",
+        ".td-crop-dialog__dialog",
+        ".td-crop-dialog__body",
+        ".td-crop-dialog td-cropper",
+        ".td-crop-dialog .td-cropper__stage",
+        ".td-crop-dialog .td-cropper__focal",
+        ".td-crop-dialog__previews",
+        ".td-crop-dialog__preview",
+        ".td-crop-dialog__preview-canvas",
+        ".td-crop-dialog__preview-caption"
+      ],
+      "settle": 600,
+      "selectorNote": "v0.144.0: the focal crop dialog with a strip of three ratio previews (16:9 / 4:5 / 3:2) — canvas frames sized by CSSOM --_tdp-ratio, caption text",
+      "excludeProps": [
+        "width",
+        "height",
+        "margin-left"
+      ],
+      "excludeNote": "v0.144.0: the dialog holds text (caption, title, footer): width / height / margin-left follow the platform font metrics (Linux CI differs from macOS), same as td-media-gallery crop-dialog; the layout budgets are gated by the engines test"
     }
   ],
   "td-action-button": [
