@@ -654,6 +654,7 @@
     "icon-owner-tự-vẽ-0940",
     "icon-trong-markup-render-sẵn",
     "icon-tô-đặc-01040",
+    "iconsruntime--api-icon-không-kèm-registry",
     "lưu-ý--lỗi-thường-gặp",
     "markup-hợp-đồng-ssr",
     "quy-tắc-an-toàn-định-nghĩa-chỉ-là-dữ-liệu",
@@ -661,6 +662,7 @@
     "trợ-năng",
     "tuỳ-biến-giao-diện",
     "tên-alias-0180",
+    "tải-icon-theo-component-01480",
     "ví-dụ-nhanh",
     "xem-thêm",
     "đăng-ký-icon-của-site--registericons"
@@ -1291,6 +1293,19 @@
     "ví-dụ-nhanh",
     "xem-thêm"
   ],
+  "docs/components/setting-row.md": [
+    "bàn-phím--trợ-năng",
+    "bố-cục",
+    "cách-dùng",
+    "cấu-trúc-dom",
+    "dòng-con-phụ-thuộc-công-tắc-cha",
+    "hàng-cài-đặt--td-setting-row",
+    "lưu-ý",
+    "php",
+    "php--td_setting_row",
+    "token-css",
+    "ví-dụ-nhanh"
+  ],
   "docs/components/slider.md": [
     "attribute",
     "bàn-phím--trợ-năng",
@@ -1327,6 +1342,8 @@
     "attribute",
     "bàn-phím--trợ-năng",
     "bảo-mật",
+    "create-sortable",
+    "createsortable-01410",
     "cách-dùng",
     "cảm-ứng",
     "cấu-trúc-dom--class",
@@ -1836,6 +1853,10 @@
     "td-chip-multi-1",
     "td-chip-multi-2"
   ],
+  "docs/guides/class-names.md": [
+    "kiểm-tra-va-chạm-tên-class-với-css-của-site",
+    "ví-dụ-tìm-class-của-kit-trong-css-của-site"
+  ],
   "docs/guides/cropper-server-crop.md": [
     "8-dùng-toạ-độ-ở-server-cắt-thật-bằng-tham-số-đã-ký",
     "cropper-dùng-toạ-độ-ở-server-cắt-thật-bằng-tham-số-đã-ký",
@@ -2063,6 +2084,7 @@
     "tải-thêm--loadmore-01100"
   ],
   "docs/guides/media-picker-selection-actions.md": [
+    "chip-đang-chọn-ở-chế-độ-một-ảnh-01380",
     "chọn-đơn--nhiều",
     "copy-link",
     "media-picker-chọn-đơn--nhiều-xoá-tải-về-copy-link",
@@ -2070,6 +2092,7 @@
     "media-picker-delete",
     "media-picker-download",
     "media-picker-selection",
+    "media-picker-single-chip",
     "tải-về-bản-gốc",
     "tự-chọn-ảnh-đầu-khi-mở--autoselectfirst-0670",
     "xoá"

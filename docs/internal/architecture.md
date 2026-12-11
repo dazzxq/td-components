@@ -45,7 +45,7 @@ connectedCallback (lần đầu)
   _setupProperties()            accessor + replay property gán sớm (render bị chặn); tên đã replay → _earlyProps (0.26)
                                 0.54.1: replay MỌI setter của class (tự dò prototype), không chỉ tên observed attribute
   _initialized = true
-  canHydrate()                  hook, mặc định false — đọc host SAU replay; không được sửa DOM
+  canHydrate()                  hook, mặc định false — đọc host SAU replay; không được sửa DOM (0.148.0: có thể trả Promise)
   hydratable → gỡ data-td-ssr   dấu đã dùng (nhận hay không), lần render sau không đọc nhầm
   ├─ true  → _hydrated = true; hydrateExisting() (hook, không đụng innerHTML); _bindStep()
   └─ false → _doRender()        innerHTML = render(); _bindStep()   ← như cũ (form: rồi khôi phục state, xem dưới)
@@ -76,7 +76,10 @@ connectedCallback (gắn lại sau disconnect)
 - **Không hoãn (review round 3, ADR 0012 mục 5):** bản đầu 0.26 cho `canHydrate()` trả `'defer'` (chờ `blur` khi
   control lệch đang focus, kèm `deferHydration` / `_deferred` / `_ssrMirror`); ba vòng review liên tiếp tìm lỗi ở
   đường đó nên đã **gỡ hẳn**. `canHydrate()` chỉ trả boolean; mọi lệch markup của control có state → render an toàn
-  ngay + khôi phục.
+  ngay + khôi phục. Ngoại lệ hẹp 0.148.0 ([ADR 0054](decisions/0054-icons-per-import.md)): `td-timeline` (component hiển thị,
+  không phải control form) trả `Promise<boolean>` khi phép so khớp chặt chỉ chờ icon core tải lười; base
+  (`_deferHydrate`) giữ nguyên markup, chưa bind, rồi adopt / render theo kết quả của **cùng** phép so khớp chạy lại;
+  render xen giữa thắng, tách khỏi DOM lúc chờ → lần nối lại render.
 - **Khung hydrate form** (`TdFormElement`): `canHydrate()` của component (dấu đúng tên — schema khác 1 vẫn đi đường
   giữ state, IMPL-1) tìm control → ghi `_ssrDefaults` (mặc định native) → `_ssrDecide(control, khớp, live)`. Nhận tại
   chỗ chỉ khi **cả** bốn cổng qua: so cấu trúc chặt với `render()` (`_markupMatches(true)`: dấu `*` ⇔ `required`, ghi

@@ -494,6 +494,11 @@ Từ 0.148.0 `fillIconSlots` **giữ** SVG render sẵn khi slot chỉ chứa đ
 — kể cả khi registry đầy đủ chưa tải: markup SSR từ `td_icon()` không bị vẽ lại và không kích hoạt tải bù. SVG không khớp
 thì bị thay như trước.
 
+Component có cổng SSR chặt (`td-timeline`: SVG trong ô icon phải **đúng từng node** bản của registry) mà ô icon mang tên icon
+core do host truyền, trên trang không import `./icons`: quyết định adopt **chờ** registry tải lười (một lần) rồi so khớp
+**y như cũ**; khớp → adopt tại chỗ (giữ trạng thái người dùng đã đổi trước khi nâng cấp, ví dụ `<details>` đã mở), không khớp
+hoặc tải lỗi → render lại như mọi markup không khớp. Trong lúc chờ markup SSR giữ nguyên, chưa gắn sự kiện.
+
 ## Tuỳ biến giao diện
 
 | Token | Mặc định | Tác dụng |

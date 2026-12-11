@@ -68,7 +68,9 @@ export class TdBaseElement extends HTMLElement {
       // anything else renders as before. canHydrate() reads the host AFTER the early-property replay above.
       const hydrate = this.canHydrate();
       if (this.constructor.hydratable) this.removeAttribute('data-td-ssr'); // consumed: a later render never re-reads it
-      if (hydrate) {
+      if (hydrate && typeof hydrate.then === 'function') {
+        this._deferHydrate(hydrate);
+      } else if (hydrate) {
         this._hydrated = true;
         this.hydrateExisting();
         this._bindStep();
@@ -79,6 +81,12 @@ export class TdBaseElement extends HTMLElement {
       // Moved/re-inserted: disconnect ran every cleanup (listeners, timers). A hydratable component re-binds in place
       // (same nodes, focus kept) when its markup still passes canRebind(); the others render again to re-bind.
       this._needsRebind = false;
+      // v0.148.0: the server markup was never adopted (decision still deferred, or settled while detached) → render
+      if (this._ssrWait || this._ssrUnsettled) {
+        this._ssrUnsettled = false;
+        this._doRender();
+        return;
+      }
       // Review round 1 (IMPL-2): a render while DETACHED (e.g. a structural attribute changed) already bound listeners
       // — drop them first so the bind below is the only one.
       this._cleanups.forEach((fn) => fn());
@@ -99,11 +107,39 @@ export class TdBaseElement extends HTMLElement {
   /** @returns {string} HTML string. Override in subclass. */
   render() { return ''; }
 
+  /**
+   * @private v0.148.0 (ADR 0054): canHydrate() returned a promise — the strict SSR comparison waits for the lazy core
+   * icon registry, then runs again. Until it settles the server markup stays as it is (not adopted, not bound, not
+   * replaced). true → adopted in place; false → rendered. A render in between (property / attribute change) wins.
+   * @param {Promise<boolean>} decision
+   */
+  _deferHydrate(decision) {
+    const token = {};
+    this._ssrWait = token;
+    Promise.resolve(decision).catch(() => false).then((ok) => {
+      if (this._ssrWait !== token) return; // rendered meanwhile
+      this._ssrWait = null;
+      if (!this.isConnected) {
+        this._ssrUnsettled = true; // the re-connect renders
+        return;
+      }
+      if (ok) {
+        this._hydrated = true;
+        this.hydrateExisting();
+        this._bindStep();
+      } else {
+        this._doRender();
+      }
+    });
+  }
+
   /** @private */
   _doRender() {
     // Shared choke point: subclasses that re-render straight from their own attributeChangedCallback also land here,
     // so the property replay in _setupProperties() never renders a half-set state.
     if (this._suppressRender) return;
+    this._ssrWait = null; // v0.148.0: a render settles a deferred SSR decision (_deferHydrate)
+    this._ssrUnsettled = false;
     // v0.135.0 (leak audit): listen() cleanups on nodes INSIDE the host before this render…
     const inside = (t) => !!t && t !== this && typeof t.nodeType === 'number' && typeof this.contains === 'function'
       && this.contains(t);
@@ -143,8 +179,10 @@ export class TdBaseElement extends HTMLElement {
    * Hook: can the CURRENT children (server-rendered, marked `data-td-ssr="<name>@<schema>"`) be adopted as they are?
    * Called once, on the first connect, after the early-property replay. Must not modify the DOM. Default: false
    * (render as before). A stateful component that refuses the markup captures its state here and restores it after the
-   * render (v0.26.0, ADR 0012 §5 — there is no deferral: refused markup is always replaced at once).
-   * @returns {boolean}
+   * render (v0.26.0, ADR 0012 §5 — refused markup is replaced at once). v0.148.0 (ADR 0054): may return a
+   * Promise<boolean> instead — the decision waits (td-timeline: for the lazy core icon registry, then the SAME strict
+   * comparison runs again); the markup stays untouched and unbound until it settles (`_deferHydrate`).
+   * @returns {boolean|Promise<boolean>}
    */
   canHydrate() { return false; }
 

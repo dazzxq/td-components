@@ -40,6 +40,19 @@ const rt = await import('./icon-runtime.js');
 let loads = 0;
 rt._setIconLoader(() => { loads += 1; return import('./registry.js'); });
 
+test('whenCoreIconsLoaded(): starts the single load and settles true once it landed (separate instance)', async () => {
+  const w = await import('./icon-runtime.js?when');
+  let calls = 0;
+  w._setIconLoader(() => { calls += 1; return import('./registry.js'); });
+  const [a, b] = await Promise.all([w.whenCoreIconsLoaded(), w.whenCoreIconsLoaded()]);
+  assert.equal(a, true);
+  assert.equal(b, true);
+  assert.equal(calls, 1);
+  assert.equal(w._iconLazyState().status, 'loaded');
+  assert.equal(await w.whenCoreIconsLoaded(), true);
+  assert.equal(calls, 1);
+});
+
 test('core name not installed: hasIcon / resolve true, pending svg, one loader call, completed in place', async () => {
   assert.deepEqual(rt.listIcons(), []);
   assert.equal(rt.hasIcon('close'), true);
@@ -107,6 +120,9 @@ test('a failed load: one warning, pending forgotten, no retry, later renders emp
     assert.match(warns[0], /failed to load/);
     assert.equal(f.tdIcon('nope'), null); // unknown names: unchanged (warn + null)
     assert.equal(warns.length, 2);
+    // the strict SSR gates wait on this: false after a failed load, no second loader call
+    assert.equal(await f.whenCoreIconsLoaded(), false);
+    assert.equal(calls, 1);
   } finally {
     console.warn = orig;
   }

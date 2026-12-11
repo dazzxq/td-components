@@ -1,5 +1,5 @@
 import { TdBaseElement } from '../base/td-base-element.js';
-import { tdIcon, resolveIconName } from '../icons/icon-runtime.js';
+import { tdIcon, resolveIconName, whenCoreIconsLoaded } from '../icons/icon-runtime.js';
 import '../icons/uses/td-timeline.js';
 import {
   normalizeItems, sortItems, groupItems, dayLabel, timeText, lastKnown, mergeAppend, isoOf, Generation,
@@ -285,7 +285,12 @@ export class TdTimeline extends TdBaseElement {
   // --- attributes ---
 
   attributeChangedCallback(name, oldVal, newVal) {
-    if (oldVal === newVal || !this._initialized || !this._root) return;
+    if (oldVal === newVal || !this._initialized) return;
+    if (this._ssrWait) { // v0.148.0: SSR decision still deferred (lazy icons) — a change renders from the items read
+      this._doRender();
+      return;
+    }
+    if (!this._root) return;
     if (name === 'has-more' || name === 'more-href') {
       this._syncMore();
       this._checkMoreSoon();
@@ -418,6 +423,8 @@ export class TdTimeline extends TdBaseElement {
 
   _doRender() {
     if (this._suppressRender) return;
+    this._ssrWait = null; // v0.148.0: a render settles a deferred SSR decision (TdBaseElement._deferHydrate)
+    this._ssrUnsettled = false;
     this._abortDetails(); // review ISSUE-2: the old nodes go — their pending loads too
     const marks = { wild: new WeakSet(), icons: new WeakMap() };
     this.replaceChildren(...this._tree(TdTimeline.labels, false, marks));
@@ -781,14 +788,39 @@ export class TdTimeline extends TdBaseElement {
     }
     if (parsed) {
       this._items = sortItems(parsed, this._order());
-      for (const L of new Set([TdTimeline.labels, TIMELINE_LABELS])) {
-        const marks = { wild: new WeakSet(), icons: new WeakMap() };
-        if (sameChildren(this.childNodes, this._tree(L, true, marks), { wildText: marks.wild, iconSlot: marks.icons })) return true;
+      const first = this._ssrSame();
+      if (first.same) return true;
+      // v0.148.0 (ADR 0054): an icon slot held a core icon whose geometry is not loaded yet (a host icon name this module
+      // does not draw, no ./icons on the page) → the expected SVG is still pending and cannot match. Wait for the one
+      // lazy registry load, then run the SAME strict comparison again (nothing relaxed); a failed load → not adopted.
+      if (first.pending) {
+        return whenCoreIconsLoaded().then((loaded) => {
+          if (loaded && this.isConnected && this._ssrSame().same) return true;
+          this._refuseSsr();
+          return false;
+        });
       }
     }
+    this._refuseSsr();
+    return false;
+  }
+
+  /** @private The strict comparison (ADR 0012 / review ISSUE-1) with both label sets; `pending`: an expected icon was pending. */
+  _ssrSame() {
+    let pendingIcon = false;
+    for (const L of new Set([TdTimeline.labels, TIMELINE_LABELS])) {
+      const marks = { wild: new WeakSet(), icons: new Map() };
+      if (sameChildren(this.childNodes, this._tree(L, true, marks), { wildText: marks.wild, iconSlot: marks.icons })) return { same: true };
+      // a pending core icon (lazy registry not landed) has no viewBox yet; every drawn icon has one
+      for (const svg of marks.icons.values()) if (svg && !svg.hasAttribute('viewBox')) pendingIcon = true;
+    }
+    return { same: false, pending: pendingIcon };
+  }
+
+  /** @private refused server markup: rendered empty + one warning */
+  _refuseSsr() {
     this._items = [];
     this._warnOnce('td-timeline: server markup does not match timeline@1 — not adopted (rendered empty).');
-    return false;
   }
 
   hydrateExisting() {

@@ -105,6 +105,15 @@ function loadAll() {
 }
 
 /**
+ * @internal v0.148.0 (ADR 0054), for the strict SSR gates: settles once the lazy full registry has loaded (true) or
+ * failed (false). Starts the single load when nothing started it yet; never retries a failed one (loadAll keeps it).
+ * @returns {Promise<boolean>}
+ */
+export function whenCoreIconsLoaded() {
+  return loadAll().then(() => lazyStatus === 'loaded');
+}
+
+/**
  * @internal test / diagnostics only: names that needed the lazy registry, pending svg count, load status.
  * @returns {{ requested: string[], pending: number, status: 'idle'|'loading'|'loaded'|'failed' }}
  */

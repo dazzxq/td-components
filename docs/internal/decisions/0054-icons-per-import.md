@@ -24,7 +24,11 @@ Mọi component import `src/icons/td-icon.js`, file này import tĩnh `registry.
    một `console.warn`, SVG chờ để trống, không thử lại (không fallback `<i>`: `hasIcon` đã true).
 4. **`listIcons()` thứ tự chuẩn**: icon core đã cài theo thứ tự `icons.json`, rồi icon site theo thứ tự đăng ký — dưới facade y hệt
    0.146.0 dù component được import trước.
-5. **SSR adoption**: `fillIconSlots` giữ `svg.td-icon` render sẵn khớp tên / class / kích thước, không tải bù.
+5. **SSR adoption**: `fillIconSlots` giữ `svg.td-icon` render sẵn khớp tên / class / kích thước, không tải bù. Cổng SSR
+   chặt (ADR 0012, `td-timeline`, review ISSUE-1) **không nới**: khi so khớp trượt mà cây mong đợi có icon core đang chờ,
+   `canHydrate()` trả một Promise (`TdBaseElement._deferHydrate`): chờ `whenCoreIconsLoaded()` rồi chạy lại đúng phép so khớp đó;
+   khớp → adopt, không khớp / tải lỗi → render. Markup giữ nguyên, chưa bind trong lúc chờ; render xen giữa (property /
+   attribute) thắng. Owner 12/12: site hiện có không phải sửa gì (không chấp nhận mất adoption).
 6. **Export cộng thêm `./icons/runtime`** (`src/icons/runtime.js`, re-export tường minh, không side effect) cho site chỉ vẽ icon riêng.
 7. **Gate**: bộ dò độc lập `scripts/check-icon-uses.mjs` (trong `check:icons`) quét mọi module shipped: literal trùng tên core phải
    nằm trong `icons` hoặc `notIcons`; module in tên core phải import `uses/` của nó; đúng một cạnh động runtime → registry, không cạnh
