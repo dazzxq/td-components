@@ -131,7 +131,7 @@ Site tự cắt ảnh ở server theo điểm trọng tâm (render ảnh gốc),
   `crop: { enabled: true, mode: 'focal', allowFocalPoint: true, focalPoint }`, `focalPoint` = giá trị `focal` hiện có).
 - **Khung xem trước (0.144.0)**: `focal-previews='[{"label":"16:9","ratio":1.7778},{"label":"4:5","ratio":0.8}]'` (JSON, tối đa 4 mục;
   chỉ có tác dụng với `crop-mode="focal"`) thêm một dải khung theo tỉ lệ **dưới ảnh** trong hộp chọn điểm, cập nhật theo điểm đang kéo — xem
-  [Cropper › focalPreviews](../components/cropper.md). Từ 0.145.0 bước chọn điểm của **picker** (chọn ảnh mới) cũng có dải này: field chuyển nó vào
+  [Cropper › focalPreviews](../components/cropper.md). Từ 0.146.0 bước chọn điểm của **picker** (chọn ảnh mới) cũng có dải này: field chuyển nó vào
   option `focalPreviews` của picker (thắng `pickerOptions.focalPreviews`). JSON hỏng → cảnh báo một lần, không có dải.
 - `focal-point` được **ngầm bật**: luôn gửi `og[focal]` (JSON v1 hoặc `null`), không cần thuộc tính `focal-point`.
 - `og[crop]` **luôn `null`**, `selection[0].usage.crop` luôn `null`, ảnh xem trước không áp CSS cắt. Thuộc tính `crop`

@@ -1,6 +1,6 @@
 import { expect } from '@esm-bundle/chai';
 
-// v0.145.0 — focalPreviews reaches the picker's focal step (the shipped picker + dialog + cropper, no stub), directly and
+// v0.146.0 — focalPreviews reaches the picker's focal step (the shipped picker + dialog + cropper, no stub), directly and
 // through <td-media-field focal-previews>. Every wait is on a real signal (dialog / cropper data-state, the outcome promise).
 const link = document.createElement('link');
 link.rel = 'stylesheet';
@@ -61,7 +61,7 @@ const finish = async (promise) => {
   return promise;
 };
 
-describe('td-media-picker focalPreviews → the focal step (v0.145.0)', () => {
+describe('td-media-picker focalPreviews → the focal step (v0.146.0)', () => {
   it('open({ focalPreviews }) → one strip with that many frames, captions and the group label', async () => {
     const promise = TdMediaPicker.open({ autoSelectFirst: false, adapter: createMockAdapter(), crop: { mode: 'focal' }, focalPreviews: PREV3 });
     await select('m60');
@@ -112,7 +112,7 @@ describe('td-media-picker focalPreviews → the focal step (v0.145.0)', () => {
   });
 });
 
-describe('td-media-field focal-previews → the picker focal step (v0.145.0)', () => {
+describe('td-media-field focal-previews → the picker focal step (v0.146.0)', () => {
   const mount = (attrs) => {
     const form = document.createElement('form');
     const el = document.createElement('td-media-field');

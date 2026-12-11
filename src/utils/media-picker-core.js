@@ -208,7 +208,7 @@ import { clampFocal, normalizeFocalPreviews } from './crop-geometry.js';
  *   REPLACES the grid; true = `{ trigger: 'auto' }` = the next page is APPENDED (sentinel + "Tải thêm"); see `normalizeLoadMore`
  * @property {'absolute'|'relative'|((asset: any, ctx: any) => string)} [cardMeta] v0.118.0: the grid card's meta line (default 'absolute' = `{size} • {DD/MM/YYYY HH:mm}`; 'relative' = `{short size} · {5 phút trước}` on one line; a function = the app's text)
  * @property {1|2|3} [nameLines] v0.118.0: the card name clamp (default 1 = one ellipsis line)
- * @property {Array<{ label: string, ratio: number }>} [focalPreviews] v0.145.0: with `crop.mode = 'focal'` — 0–4 ratio frames previewed
+ * @property {Array<{ label: string, ratio: number }>} [focalPreviews] v0.146.0: with `crop.mode = 'focal'` — 0–4 ratio frames previewed
  *   under the focal step's image (same shape as `openCropDialog` `focalPreviews`); invalid items / extras dropped + one warning
  * @property {(asset: MediaAsset, ctx: { defaults: Array<{ key: string, label: string, tone: string }>,
  *   place: 'card'|'detail' }) => Array<{ key?: string, label: string, tone?: string }>|undefined} [badges] v0.132.0: the
@@ -838,7 +838,7 @@ export function normalizeCardMeta(v, warn = console.warn) {
 }
 
 /**
- * v0.145.0: the `focalPreviews` option → the clean items (≤ 4, fresh objects) or undefined. Absent / null → undefined, silent.
+ * v0.146.0: the `focalPreviews` option → the clean items (≤ 4, fresh objects) or undefined. Absent / null → undefined, silent.
  * A non-array, an invalid item or items past 4 → dropped + ONE warning per module.
  * @param {unknown} v @param {(...a: unknown[]) => void} [warn]
  * @returns {Array<{ label: string, ratio: number }>|undefined}
@@ -1094,7 +1094,7 @@ export function resolveOptions(defaults, ...layers) {
     // v0.118.0 (QĐ1 / QĐ2)
     cardMeta: normalizeCardMeta(merged.cardMeta, warn),
     nameLines: normalizeNameLines(merged.nameLines, warn),
-    focalPreviews: normalizePickerFocalPreviews(merged.focalPreviews, warn), // v0.145.0
+    focalPreviews: normalizePickerFocalPreviews(merged.focalPreviews, warn), // v0.146.0
     pagination,
     columns,
     upload: {

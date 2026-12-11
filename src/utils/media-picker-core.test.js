@@ -1728,7 +1728,7 @@ describe('v0.113.0 cropResolved: crop.mode = focal (CHANGELOG v0.113.0)', () => 
   });
 });
 
-describe('resolveOptions focalPreviews (v0.145.0)', () => {
+describe('resolveOptions focalPreviews (v0.146.0)', () => {
   const PREV = [{ label: '16:9', ratio: 16 / 9 }, { label: '4:5', ratio: 0.8 }];
   const res = (fp, layers = []) => {
     const warns = [];

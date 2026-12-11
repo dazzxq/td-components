@@ -4012,7 +4012,7 @@ export class TdMediaPicker extends HTMLElement {
         ...(cfg.focalPointOptional ? { focalPointOptional: true } : {}), // v0.120.0 (QĐ7b): focal mode too
         ...(cfg.presets && !focal ? { presets: cfg.presets.map((p) => ({ ...p })) } : {}),
         ...(cfg.ratioLabel && !focal ? { ratioLabel: cfg.ratioLabel } : {}),
-        // v0.145.0: the ratio previews strip of the focal step only (resolveOptions already cleaned the items)
+        // v0.146.0: the ratio previews strip of the focal step only (resolveOptions already cleaned the items)
         ...(focal && s.opts.focalPreviews ? { focalPreviews: s.opts.focalPreviews.map((p) => ({ ...p })) } : {}),
         title: this._t(focal ? 'focalTitle' : 'cropTitle'),
         confirmLabel: this._t('cropConfirm'),
