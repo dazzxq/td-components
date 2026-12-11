@@ -1,0 +1,6 @@
+{
+  "version": 3,
+  "sources": ["../../../src/utils/download-name.js"],
+  "mappings": "+EAKA,MAAMA,EAAoB,IAQnB,SAASC,EAAqBC,EAAM,CACzC,GAAI,OAAOA,GAAS,SAAU,MAAO,GACrC,MAAMC,EAAQD,EAAK,QAAQ,0CAA2C,EAAE,EAAE,QAAQ,mBAAoB,EAAE,EACxG,OAAO,MAAM,KAAKC,CAAK,EAAE,MAAM,EAAG,GAAiB,EAAE,KAAK,EAAE,EAAE,KAAK,CACrE,CAJgBC,EAAAH,EAAA",
+  "names": ["DOWNLOAD_NAME_MAX", "sanitizeDownloadName", "name", "clean", "__name"]
+}

@@ -496,6 +496,10 @@ Chuẩn chung: [Cảm ứng](../guides/touch.md).
   `isForeignLayerOpen` mặc định chỉ coi là "lớp lạ" các lớp nằm **trên** lightbox (không còn chặn chỉ vì có modal
   đang mở bên dưới).
 - **Popup trong lightbox (0.21.1):** dropdown / menu mở từ panel hay toolbar đóng ngay khi lightbox đóng.
+- **Menu tải về / "Thêm" tải khi dùng lần đầu (0.147.0):** `td-lightbox.js` không còn import tĩnh `td-menu.js`; module
+  menu được `import()` khi người dùng mở một trong hai menu lần đầu (lần mở đầu chờ module tải về, các lần sau tức thì).
+  ARIA của nút và cách mở (bấm, `Enter` / `Space`, `↓` / `↑`) không đổi; không đổi API. Lỗi mạng khi tải chỉ ghi một
+  `console.warn`, lightbox vẫn chạy.
 - **`open()` trả `null`**: mọi `src` bị `isAllowedUrl` từ chối — hay gặp nhất là ảnh `http://` trên trang `https://`,
   hoặc `blob:` / `data:` chưa được cho phép.
 - **Không thấy nút tải**: ảnh khác origin (mặc định chỉ ảnh cùng origin). Dùng hook `download` trỏ tới proxy.

@@ -335,9 +335,9 @@
       "src/utils/layers.js"
     ],
     "src/feedback/td-lightbox.js": [
-      "src/feedback/td-menu.js",
       "src/icons/td-icon.js",
       "src/utils/breakpoints.js",
+      "src/utils/download-name.js",
       "src/utils/gesture.js",
       "src/utils/layers.js",
       "src/utils/preload-window.js",
@@ -382,6 +382,7 @@
       "src/icons/td-icon.js",
       "src/utils/breakpoints-internal.js",
       "src/utils/check-mark.js",
+      "src/utils/download-name.js",
       "src/utils/floating.js",
       "src/utils/layers.js",
       "src/utils/typeahead.js"
@@ -763,6 +764,7 @@
     "src/utils/dom-utils.js": [
       "src/theme/color.js"
     ],
+    "src/utils/download-name.js": [],
     "src/utils/escape.js": [],
     "src/utils/external-overlay.js": [],
     "src/utils/filter-chips-model.js": [],

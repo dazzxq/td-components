@@ -35,7 +35,9 @@ import {
   LAYERS, register as registerLayer, hasActiveAbove, trapTab, setFocusHandoff, clearFocusHandoff, restoreFocus, followFocusHandoff,
   floatingContains, coverFloatingIn,
 } from '../utils/layers.js';
-import { TdMenu, sanitizeDownloadName } from './td-menu.js';
+// v0.147.0 (K3): no static import of td-menu.js (81 KB source) — the two lightbox menus load it on first use
+// (see "lazy menus" below); the download-name sanitiser lives in its own tiny module.
+import { sanitizeDownloadName } from '../utils/download-name.js';
 
 const LIGHTBOX_LAYER = LAYERS.lightbox; // --td-z-lightbox
 import { tdIcon, hasIcon } from '../icons/td-icon.js';
@@ -588,8 +590,8 @@ function build() {
   // closes on every slide change, so the item at open time is the one on screen).
   // v0.36.0: the lightbox's own menus use the internal 'swallow' dismissal — a mouse press outside only closes the menu
   // (never also zooms / pans / closes the viewer); touch / pen stay pass-through
-  TdMenu.bind(dlMenuBtn, downloadMenuItems, { align: 'end', isAllowedUrl: downloadMenuPolicy, dismiss: 'swallow' });
-  TdMenu.bind(moreBtn, overflowMenuItems, { align: 'end', dismiss: 'swallow' });
+  // v0.147.0 (K3): the same TdMenu.bind() calls, deferred until one of the two menus is first opened (bindMenus)
+  bindLazyMenus();
   grab.addEventListener('click', (e) => { e.stopPropagation(); setSheet(ui.panel.getAttribute('data-sheet') !== 'open'); });
   bindPanelSwipe(panel);
   bindPointer(col);
@@ -798,7 +800,10 @@ function syncOverflow() {
     if (!keep && !button.hidden) any = true;
   }
   ui.moreBtn.hidden = !any;
-  if (!any && TdMenu.isOpen(ui.moreBtn)) TdMenu.close();
+  if (!any) {
+    if (menuPending && menuPending.trigger === ui.moreBtn) menuPending = null;
+    if (menuMod && menuMod.TdMenu.isOpen(ui.moreBtn)) menuMod.TdMenu.close();
+  }
 }
 
 /** TdMenu items of "Thêm" (lazy: read at open) — the overflowed controls, in toolbar order; selecting one clicks it. */
@@ -1960,9 +1965,104 @@ function downloadMenuPolicy(url) {
   return !!allowed(url, session.items[session.index], session.isAllowedUrl);
 }
 
-/** Close the download / "Thêm" menu when it is open (slide change / lightbox close). */
+/** Close the download / "Thêm" menu when it is open (slide change / lightbox close); drops an open still loading. */
 function closeDownloadMenu() {
-  if (ui && (TdMenu.isOpen(ui.dlMenuBtn) || TdMenu.isOpen(ui.moreBtn))) TdMenu.close();
+  menuPending = null;
+  if (ui && menuMod && (menuMod.TdMenu.isOpen(ui.dlMenuBtn) || menuMod.TdMenu.isOpen(ui.moreBtn))) menuMod.TdMenu.close();
+}
+
+/* ------------------------------------------------------------------ v0.147.0 (K3): lazy menus */
+
+/** The td-menu module once loaded (null before: no lightbox menu can be open then). */
+let menuMod = null;
+/** @type {Promise<void>|null} the import in flight / done (reset after a failure so a later use retries) */
+let menuLoad = null;
+let menuWarned = false;
+/** @type {{ trigger: HTMLElement, focus: 'first'|'last', viewer: object }|null} the open asked for while loading */
+let menuPending = null;
+/** @type {(() => void)|null} removes the pre-load listeners */
+let lazyMenuOff = null;
+let menuTriggerSeq = 0;
+
+/** The two lightbox menus: trigger, lazy items, TdMenu options (unchanged from the former static bind). */
+function menuSpecs() {
+  return [
+    [ui.dlMenuBtn, downloadMenuItems, { align: 'end', isAllowedUrl: downloadMenuPolicy, dismiss: 'swallow' }],
+    [ui.moreBtn, overflowMenuItems, { align: 'end', dismiss: 'swallow' }],
+  ];
+}
+
+function bindMenus(mod) {
+  for (const [trigger, items, opts] of menuSpecs()) mod.TdMenu.bind(trigger, items, opts);
+}
+
+/**
+ * Before td-menu.js loads: the trigger ARIA TdMenu.bind() sets (id, aria-haspopup="menu", aria-expanded="false") and
+ * the same activations — click (Enter / Space) → focus on the first item, ArrowDown / ArrowUp → first / last. The first
+ * activation imports the module, binds both triggers for real and opens the asked-for menu.
+ */
+function bindLazyMenus() {
+  if (menuMod) {
+    bindMenus(menuMod);
+    return;
+  }
+  const offs = [];
+  for (const [trigger] of menuSpecs()) {
+    if (!trigger.id) trigger.id = `td-lightbox-menu-trigger-${++menuTriggerSeq}`; // aria-labelledby of the menu
+    trigger.setAttribute('aria-haspopup', 'menu');
+    trigger.setAttribute('aria-expanded', 'false');
+    const onClick = (e) => {
+      e.preventDefault();
+      requestMenu(trigger, 'first', true);
+    };
+    const onKeydown = (e) => {
+      if (e.key !== 'ArrowDown' && e.key !== 'ArrowUp') return;
+      e.preventDefault();
+      requestMenu(trigger, e.key === 'ArrowUp' ? 'last' : 'first', false);
+    };
+    trigger.addEventListener('click', onClick);
+    trigger.addEventListener('keydown', onKeydown);
+    offs.push(() => {
+      trigger.removeEventListener('click', onClick);
+      trigger.removeEventListener('keydown', onKeydown);
+    });
+  }
+  lazyMenuOff = () => { for (const off of offs) off(); };
+}
+
+/** An activation before the module is in: remember it (a second click on the same trigger toggles it off) and load. */
+function requestMenu(trigger, focus, toggle) {
+  if (menuMod || lifecycle !== 'open' || !viewer) return;
+  if (menuPending && menuPending.trigger === trigger) {
+    if (toggle) menuPending = null;
+    return;
+  }
+  menuPending = { trigger, focus, viewer };
+  loadMenu();
+}
+
+function loadMenu() {
+  if (menuLoad) return menuLoad;
+  menuLoad = import('./td-menu.js').then((mod) => {
+    menuMod = mod;
+    if (lazyMenuOff) { lazyMenuOff(); lazyMenuOff = null; }
+    if (ui) bindMenus(mod);
+    const p = menuPending;
+    menuPending = null;
+    // not for a lightbox closed (or closed + reopened) meanwhile; a slide change / hidden "Thêm" cleared it already
+    if (!p || !ui || lifecycle !== 'open' || viewer !== p.viewer || p.viewer.closed) return;
+    if (p.trigger.hidden || !p.trigger.isConnected) return;
+    const spec = menuSpecs().find(([t]) => t === p.trigger);
+    if (spec) mod.TdMenu.open(p.trigger, spec[1], { ...spec[2], focus: p.focus });
+  }, (err) => {
+    menuLoad = null; // a later activation retries
+    menuPending = null;
+    if (!menuWarned) {
+      menuWarned = true;
+      console.warn('TdLightbox: the menu module (td-menu.js) failed to load', err);
+    }
+  });
+  return menuLoad;
 }
 
 function navigate(dir) {
