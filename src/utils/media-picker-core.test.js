@@ -1727,3 +1727,44 @@ describe('v0.113.0 cropResolved: crop.mode = focal (CHANGELOG v0.113.0)', () => 
     }
   });
 });
+
+describe('resolveOptions focalPreviews (v0.145.0)', () => {
+  const PREV = [{ label: '16:9', ratio: 16 / 9 }, { label: '4:5', ratio: 0.8 }];
+  const res = (fp, layers = []) => {
+    const warns = [];
+    const o = resolveOptions({ adapter: adapter() }, { focalPreviews: fp }, ...layers, { warn: (m) => warns.push(m) });
+    return { o, warns };
+  };
+  it('absent / null → undefined, silent; valid → fresh clean items', () => {
+    _resetCoreWarnings();
+    assert.equal(resolveOptions({ adapter: adapter() }).focalPreviews, undefined);
+    assert.equal(res(null).o.focalPreviews, undefined);
+    assert.deepEqual(res(null).warns, []);
+    const r = res(PREV);
+    assert.deepEqual(r.o.focalPreviews, PREV);
+    assert.notEqual(r.o.focalPreviews[0], PREV[0]);
+    assert.deepEqual(r.warns, []);
+  });
+  it('invalid items dropped, extras cut to 4, non-array dropped — one warning per module', () => {
+    _resetCoreWarnings();
+    const a = res([PREV[0], { label: '', ratio: 1 }, { label: 'x', ratio: 0 }, PREV[1]]);
+    assert.deepEqual(a.o.focalPreviews, PREV);
+    assert.equal(a.warns.length, 1);
+    assert.match(a.warns[0], /focalPreviews/);
+    const b = res('nope');
+    assert.equal(b.o.focalPreviews, undefined);
+    assert.equal(b.warns.length, 0, 'once per module');
+    _resetCoreWarnings();
+    const c = res([1, 2, 3, 4, 5].map((n) => ({ label: 'r' + n, ratio: n })));
+    assert.equal(c.o.focalPreviews.length, 4);
+    assert.equal(c.warns.length, 1);
+    _resetCoreWarnings();
+    assert.equal(res([]).o.focalPreviews, undefined);
+    assert.equal(res([]).warns.length, 0, 'an empty array is valid, no previews');
+  });
+  it('comes from defaults and the open layer wins', () => {
+    const o = resolveOptions({ adapter: adapter(), focalPreviews: PREV }, { focalPreviews: [PREV[1]] });
+    assert.deepEqual(o.focalPreviews, [PREV[1]]);
+    assert.deepEqual(resolveOptions({ adapter: adapter(), focalPreviews: PREV }).focalPreviews, PREV);
+  });
+});

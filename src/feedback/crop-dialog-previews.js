@@ -8,28 +8,11 @@
  * @module feedback/crop-dialog-previews
  */
 
-/** v0.144.0: at most this many ratio previews under a focal-mode cropper */
-export const MAX_FOCAL_PREVIEWS = 4;
-const fin = (v) => typeof v === 'number' && Number.isFinite(v);
+import { normalizeFocalPreviews, MAX_FOCAL_PREVIEWS } from '../utils/crop-geometry.js';
 
-/**
- * v0.144.0 (pure): normalise the `focalPreviews` option. Valid item = `{ label: non-empty string, ratio: finite > 0 }`;
- * invalid items are dropped, more than 4 ⇒ the first 4; not an array ⇒ no previews.
- * @param {unknown} v
- * @returns {{ items: { label: string, ratio: number }[], dropped: number, extra: number, notArray: boolean }}
- */
-export function normalizeFocalPreviews(v) {
-  if (!Array.isArray(v)) return { items: [], dropped: 0, extra: 0, notArray: v != null };
-  const ok = [];
-  let dropped = 0;
-  for (const it of v) {
-    const label = it && typeof it === 'object' && typeof it.label === 'string' ? it.label.trim() : '';
-    const ratio = it && typeof it === 'object' ? it.ratio : NaN;
-    if (label && fin(ratio) && ratio > 0) ok.push({ label, ratio });
-    else dropped++;
-  }
-  return { items: ok.slice(0, MAX_FOCAL_PREVIEWS), dropped, extra: Math.max(0, ok.length - MAX_FOCAL_PREVIEWS), notArray: false };
-}
+// v0.145.0: the pure normaliser lives in utils/crop-geometry.js (DOM-free; media-picker-core shares it) — re-exported here
+export { normalizeFocalPreviews, MAX_FOCAL_PREVIEWS };
+const fin = (v) => typeof v === 'number' && Number.isFinite(v);
 
 /**
  * v0.144.0 (pure): the source rectangle of `object-fit: cover; object-position: x y` for a frame of `ratio` (w / h) over a
