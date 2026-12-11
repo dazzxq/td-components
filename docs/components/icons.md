@@ -490,8 +490,10 @@ trong ba cách dưới, cả ba ra cùng một `svg.td-icon[data-icon]` đầy �
 
 Component tự render (thẻ `<td-*>`, `TdMenu`, `TdModal`…) tự điền icon của nó — ba cách trên chỉ cho markup **bạn** in ra.
 
-Từ 0.148.0 `fillIconSlots` **giữ** SVG render sẵn khi slot chỉ chứa đúng một `svg.td-icon` khớp tên, class và kích thước
-— kể cả khi registry đầy đủ chưa tải: markup SSR từ `td_icon()` không bị vẽ lại và không kích hoạt tải bù. SVG không khớp
+Từ 0.148.0 `fillIconSlots` **giữ** SVG render sẵn khi slot chỉ chứa đúng một `svg.td-icon` khớp tên, class và kích thước,
+và cả cây đúng hợp đồng markup: thuộc tính gốc đúng như `td_icon()` in (không thừa), các hình qua cùng bộ kiểm hình học
+với `registerIcons` (thẻ, thuộc tính, số hình cho phép; không node lồng, không `foreignObject` / `use` / `href`). Khi đó,
+kể cả lúc registry đầy đủ chưa tải, markup SSR từ `td_icon()` không bị vẽ lại và không kích hoạt tải bù. SVG không khớp
 thì bị thay như trước.
 
 Component có cổng SSR chặt (`td-timeline`: SVG trong ô icon phải **đúng từng node** bản của registry) mà ô icon mang tên icon
