@@ -80,7 +80,8 @@ test('size budgets (gzip -9 of the dist/ closure)', () => {
     assert.ok(kib <= BUDGET[sub], `${sub}: ${kib.toFixed(2)} KiB > ${BUDGET[sub]} KiB`);
   }
   const rt = gz(['src/icons/icon-runtime.js', 'src/icons/core-names.js']) / 1024;
-  assert.ok(rt <= 4.5, `runtime + core-names: ${rt.toFixed(2)} KiB > 4.5 KiB`);
+  // 4.5 → 5.0 (security review: full-tree SSR adoption check + weakly held pending svgs)
+  assert.ok(rt <= 5.0, `runtime + core-names: ${rt.toFixed(2)} KiB > 5.0 KiB`);
   const names = gz(['src/icons/core-names.js']) / 1024;
   assert.ok(names <= 1.5, `core-names: ${names.toFixed(2)} KiB > 1.5 KiB`);
 });

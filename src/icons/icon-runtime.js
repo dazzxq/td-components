@@ -77,8 +77,21 @@ const known = (name) => installed(name) || CORE_NAMES.has(name);
 // renders a PENDING svg at once (class / size / aria / data-icon final; no viewBox / paint / shapes) and starts ONE
 // dynamic import of the full registry for the page. When it lands, every pending svg is completed in place (same
 // markup as an eager render). A failed load warns once, forgets the pending svgs (they stay empty) and never retries.
-/** @type {Map<Element, string>} pending svg → its core icon name */
-const pending = new Map();
+/**
+ * Pending svgs → their core icon name, held WEAKLY (security review: a stalled load never keeps discarded svgs alive);
+ * entries whose svg was collected are pruned as the set grows.
+ * @type {Set<{ ref: { deref(): Element|undefined }, name: string }>}
+ */
+const pending = new Set();
+let pruneAt = 256;
+const weak = (svg) => (typeof WeakRef === 'function' ? new WeakRef(svg) : { deref: () => svg });
+function track(svg, name) {
+  if (pending.size >= pruneAt) {
+    for (const p of pending) if (!p.ref.deref()) pending.delete(p);
+    pruneAt = Math.max(256, pending.size * 2);
+  }
+  pending.add({ ref: weak(svg), name });
+}
 /** core names that needed the lazy registry (tests / diagnostics) */
 const requested = new Set();
 let lazyStatus = /** @type {'idle'|'loading'|'loaded'|'failed'} */ ('idle');
@@ -118,7 +131,9 @@ export function whenCoreIconsLoaded() {
  * @returns {{ requested: string[], pending: number, status: 'idle'|'loading'|'loaded'|'failed' }}
  */
 export function _iconLazyState() {
-  return { requested: [...requested], pending: pending.size, status: lazyStatus };
+  let live = 0;
+  for (const p of pending) if (p.ref.deref()) live += 1;
+  return { requested: [...requested], pending: live, status: lazyStatus };
 }
 
 /**
@@ -199,12 +214,11 @@ export function installCoreIcons(defs) {
     core.set(name, validate(name, def));
   }
   // pending svgs whose geometry just arrived (the lazy registry, or the facade / a component imported later)
-  for (const [svg, name] of pending) {
-    const def = core.get(name);
-    if (def) {
-      pending.delete(svg);
-      completePending(svg, def);
-    }
+  for (const p of pending) {
+    const svg = p.ref.deref();
+    const def = svg && core.get(p.name);
+    if (!svg || def) pending.delete(p);
+    if (def) completePending(svg, def);
   }
 }
 
@@ -281,7 +295,7 @@ export function tdIcon(name, opts = {}) {
   // a core name whose geometry is not installed yet → pending svg, completed when the registry lands
   const svg = buildSvg(name, null, opts);
   if (lazyStatus === 'idle' || lazyStatus === 'loading') {
-    pending.set(svg, name);
+    track(svg, name);
     requested.add(name);
     loadAll();
   }
@@ -355,15 +369,29 @@ function appendShapes(svg, def) {
 
 /**
  * SSR adoption (ADR 0054): a slot whose icon geometry is not installed keeps a server-rendered child that already is
- * that icon (one `svg.td-icon` with the same data-icon, class and px size as tdIcon would print) — no lazy load.
+ * that icon — no lazy load. Security review: the WHOLE tree must be the markup contract: its shapes pass the ONE
+ * geometry validator (allowlisted tags / attributes, 1–64 shapes, no descendants, SVG namespace) and its root carries
+ * exactly the attributes tdIcon prints for that definition (data-icon, class, size, paint, aria). Else it is replaced.
  */
 function adoptsSsr(slot, name, size, extra) {
   if (defOf(name) || slot.children.length !== 1) return false;
   const svg = slot.children[0];
+  for (const n of slot.childNodes) if (n !== svg && (n.nodeType !== 3 || /\S/.test(n.data))) return false;
   if (svg.localName !== 'svg' || svg.namespaceURI !== SVG_NS) return false;
-  const { cls, px } = sizing(size, extra);
-  return svg.getAttribute('data-icon') === name && svg.getAttribute('class') === cls
-    && svg.getAttribute('width') === px && svg.getAttribute('height') === px;
+  const nodes = [];
+  for (const k of svg.childNodes) {
+    if (k.namespaceURI !== SVG_NS || k.childNodes.length) return false;
+    nodes.push([k.localName, Object.fromEntries(k.getAttributeNames().map((a) => [a, k.getAttribute(a)]))]);
+  }
+  let want;
+  try {
+    const paint = svg.getAttribute('fill') === 'currentColor' ? 'fill' : 'stroke';
+    want = buildSvg(name, _validateIconDefinition(name, { viewBox: svg.getAttribute('viewBox') || '', paint, nodes }), { size, class: extra });
+  } catch {
+    return false;
+  }
+  const names = svg.getAttributeNames();
+  return names.length === want.getAttributeNames().length && names.every((a) => svg.getAttribute(a) === want.getAttribute(a));
 }
 
 /**

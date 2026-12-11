@@ -4,6 +4,8 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
+import v8 from 'node:v8';
+import vm from 'node:vm';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -15,6 +17,9 @@ class El {
   setAttribute(k, v) { this._attrs.set(k, String(v)); }
   getAttribute(k) { return this._attrs.has(k) ? this._attrs.get(k) : null; }
   hasAttribute(k) { return this._attrs.has(k); }
+  getAttributeNames() { return [...this._attrs.keys()]; }
+  get nodeType() { return 1; }
+  get childNodes() { return this.children; }
   removeAttribute(k) { this._attrs.delete(k); }
   get attributes() { return [...this._attrs].map(([name, value]) => ({ name, value })); }
   appendChild(c) { this.children.push(c); return c; }
@@ -132,7 +137,16 @@ test('fillIconSlots: keeps a matching SSR svg (no load), replaces one that does 
   return import('./icon-runtime.js?ssr').then((s) => {
     let calls = 0;
     s._setIconLoader(() => { calls += 1; return new Promise(() => {}); }); // never lands: only the call count matters
-    const ssrSvg = (icon, cls) => { const e = new El('svg', SVG_NS); e.setAttribute('class', cls); e.setAttribute('data-icon', icon); return e; };
+    // the server markup of td_icon(): root attributes of the contract + allowlisted shapes
+    const ssrSvg = (icon, cls, { attrs = {}, kids = [['path', { d: 'M18 6 6 18' }]] } = {}) => {
+      const e = new El('svg', SVG_NS);
+      for (const [k, v] of Object.entries({ class: cls, 'data-icon': icon, viewBox: '0 0 24 24', fill: 'none', stroke: 'currentColor',
+        'stroke-width': '2', 'stroke-linecap': 'round', 'stroke-linejoin': 'round', 'aria-hidden': 'true', focusable: 'false', ...attrs })) {
+        if (v !== null) e.setAttribute(k, v);
+      }
+      for (const [tag, a, ns = SVG_NS] of kids) { const k = new El(tag, ns); for (const [n, v] of Object.entries(a)) k.setAttribute(n, v); e.appendChild(k); }
+      return e;
+    };
     const root = new El('div', null);
     const keep = new El('span', null);
     keep.setAttribute('data-td-icon', 'x'); // alias: the SSR markup carries the resolved name
@@ -163,8 +177,59 @@ test('fillIconSlots: keeps a matching SSR svg (no load), replaces one that does 
     assert.notEqual(other.children[0], wrong);
     assert.equal(other.children[0].getAttribute('class'), 'td-icon td-icon--l');
     assert.equal(s._iconLazyState().pending, 1);
+    // security review: only the whole icon markup contract is kept — anything else in the tree is replaced
+    const bad = {
+      'root onload': { attrs: { onload: 'alert(1)' } },
+      'root style': { attrs: { style: 'color:red' } },
+      'no viewBox': { attrs: { viewBox: null } },
+      'bad paint': { attrs: { fill: 'url(#x)' } },
+      foreignObject: { kids: [['foreignObject', {}]] },
+      use: { kids: [['use', { href: '#x' }]] },
+      'a href': { kids: [['a', { href: 'javascript:alert(1)' }]] },
+      'shape onclick': { kids: [['path', { d: 'M1 1', onclick: 'x()' }]] },
+      'shape style': { kids: [['circle', { cx: '1', cy: '1', r: '1', style: 'fill:red' }]] },
+      'html child': { kids: [['img', { src: 'x' }, 'http://www.w3.org/1999/xhtml']] },
+      'no shapes': { kids: [] },
+      'too many shapes': { kids: Array.from({ length: 65 }, () => ['path', { d: 'M1 1' }]) },
+    };
+    for (const [why, o] of Object.entries(bad)) {
+      const slot = new El('span', null);
+      slot.setAttribute('data-td-icon', 'close');
+      const svg = ssrSvg('close', 'td-icon td-icon--m', o);
+      slot.appendChild(svg);
+      const r = new El('div', null);
+      r.appendChild(slot);
+      s.fillIconSlots(r);
+      assert.notEqual(slot.children[0], svg, why);
+      assert.equal(slot.children[0].children.length, 0, `${why}: replaced by a pending svg`);
+    }
+    // a nested child inside an allowlisted shape
+    const nest = ssrSvg('close', 'td-icon td-icon--m');
+    nest.children[0].appendChild(new El('animate', SVG_NS));
+    const ns = new El('span', null);
+    ns.setAttribute('data-td-icon', 'close');
+    ns.appendChild(nest);
+    const r3 = new El('div', null);
+    r3.appendChild(ns);
+    s.fillIconSlots(r3);
+    assert.notEqual(ns.children[0], nest);
     return new Promise((r) => setTimeout(r, 5)).then(() => assert.equal(calls, 1)); // the loader starts a microtask later
   });
+});
+
+test('pending svgs are held weakly: a stalled load keeps no discarded svg alive (pruned as the set grows)', async () => {
+  v8.setFlagsFromString('--expose-gc');
+  const gc = vm.runInNewContext('gc');
+  const p = await import('./icon-runtime.js?weak');
+  p._setIconLoader(() => new Promise(() => {})); // never settles
+  for (let i = 0; i < 5000; i += 1) p.tdIcon('close'); // discarded at once
+  await new Promise((r) => setTimeout(r, 0));
+  gc();
+  await new Promise((r) => setTimeout(r, 0));
+  assert.ok(p._iconLazyState().pending < 50, `${p._iconLazyState().pending} discarded pending svgs still alive`);
+  const keep = p.tdIcon('trash');
+  assert.equal(p._iconLazyState().pending >= 1, true);
+  void keep;
 });
 
 test('listIcons(): canonical order whatever the import / install order (child processes)', () => {
