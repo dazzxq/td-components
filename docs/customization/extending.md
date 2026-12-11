@@ -161,7 +161,8 @@ dõi.
 Nếu component hữu ích cho mọi site, nó thuộc về repo kit chứ không phải repo site. Quy trình tóm tắt (chi tiết trong
 `docs/internal/conventions.md` và `docs/internal/architecture.md`): JS trong `src/<nhóm>/td-<tên>.js`; CSS trong
 `src/styles/components/<tên>.css` bọc `@layer td.component { … }` (token trong `@layer td.tokens { :root { … } }`),
-thêm vào `src/styles/manifest.json` giữa `glass.css` và `utilities.css`, chạy `npm run build:css`; thêm subpath vào
+thêm vào `src/styles/manifest.json` giữa `glass.css` và `utilities.css` và một nút trong `src/styles/css-deps.json`
+(cho [CSS theo component](../guides/css-per-component.md)), chạy `npm run build`; thêm subpath vào
 `exports` của `package.json`, fixture test `test/contracts/<tên>.html` (chỉ trong repo, không ship), markup mẫu trong
 trang tài liệu của component, test, story, và cập nhật CHANGELOG.
 

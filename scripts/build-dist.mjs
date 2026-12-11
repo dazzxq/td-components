@@ -164,14 +164,17 @@ for (const e of entries) {
   if (a !== b) errors.push(`${e}: exports differ (source ${a}, dist ${b})`);
 }
 
-/** v0.116.0 (ADR 0045 QĐ4): dist/embed/ is owned by scripts/build-embed.mjs (check:embed) — never cleaned or flagged here. */
+/** v0.116.0 (ADR 0045 QĐ4): dist/embed/ is owned by scripts/build-embed.mjs (check:embed); v0.149.0 (ADR 0055): dist/css/
+ * by scripts/build-css-parts.mjs (check:css-parts) — never cleaned or flagged here. */
 const EMBED_DIR = join(DIST, 'embed');
-const ownedByEmbed = (rel) => rel === 'dist/embed' || rel.startsWith('dist/embed/');
+const PARTS_DIR = join(DIST, 'css');
+const ownedElsewhere = (rel) => rel === 'dist/embed' || rel.startsWith('dist/embed/') || rel === 'dist/css' || rel.startsWith('dist/css/');
 if (existsSync(EMBED_DIR) && isLink(EMBED_DIR)) throw new Error('build-dist: dist/embed is a symbolic link — refusing to read through it');
+if (existsSync(PARTS_DIR) && isLink(PARTS_DIR)) throw new Error('build-dist: dist/css is a symbolic link — refusing to read through it');
 /** Files and symbolic links under dist/ now (package-relative; links never followed; dist/embed/ left out). */
 const distTree = existsSync(DIST) ? walk(DIST) : { files: [], links: [] };
-distTree.files = distTree.files.filter((rel) => !ownedByEmbed(rel));
-distTree.links = distTree.links.filter((rel) => !ownedByEmbed(rel));
+distTree.files = distTree.files.filter((rel) => !ownedElsewhere(rel));
+distTree.links = distTree.links.filter((rel) => !ownedElsewhere(rel));
 const onDisk = distTree.files;
 
 if (CHECK) {
@@ -239,7 +242,7 @@ if (CHECK) {
   }
   // empty directories left by removed modules
   const prune = (dir) => {
-    if (dir === EMBED_DIR) return; // build-embed.mjs owns it
+    if (dir === EMBED_DIR || dir === PARTS_DIR) return; // build-embed.mjs / build-css-parts.mjs own them
     for (const name of readdirSync(dir)) {
       const p = join(dir, name);
       if (lstatSync(p).isDirectory()) prune(p);

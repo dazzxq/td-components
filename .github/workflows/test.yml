@@ -78,7 +78,7 @@ jobs:
       - if: matrix.shard == 'dist'
         run: npm run test:browser:dist
 
-  # CSP parity gate, td-only and legacy+td profiles, and td-only on the minified dist/ (v0.64.0) — one job each. Linux runner: text-metric geometry is skipped
+  # CSP parity gate, td-only, legacy+td and split (per-component dist/css/, v0.149.0) profiles, and td-only on the minified dist/ (v0.64.0) — one job each. Linux runner: text-metric geometry is skipped
   # (baselines are captured on macOS — test/csp/csp.spec.mjs BASELINE_PLATFORM).
   csp:
     runs-on: ubuntu-24.04
@@ -86,7 +86,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        gate: [test:csp, test:csp:combined, test:csp:dist]
+        gate: [test:csp, test:csp:combined, test:csp:split, test:csp:dist]
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0

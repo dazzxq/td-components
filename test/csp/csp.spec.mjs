@@ -59,8 +59,35 @@ const ORIGIN = 'http://csp.local';
 //   legacy     — Tailwind fixture only (default; the original gate, unchanged)
 //   legacy+td  — Tailwind fixture THEN the kit's td.css. Compared against the SAME legacy
 //                baselines → proves td.css is reset-free for legacy components.
+//   split      — v0.149.0 (K2, ADR 0055): instead of td.css, the per-component stylesheets of dist/css/ — each component
+//                gets ONLY the <link>s of its closure (src/styles/css-deps.json "tags" → dist/css/manifest.json), and a
+//                component whose closure lies inside the frontsite profile runs a second time with
+//                profiles/frontsite.css alone. Compared against the SAME baselines (npm run test:csp:split).
 const PROFILE = process.env.CSP_PROFILE || 'legacy';
-if (!['legacy', 'legacy+td'].includes(PROFILE)) throw new Error(`unknown CSP_PROFILE: ${PROFILE}`);
+if (!['legacy', 'legacy+td', 'split'].includes(PROFILE)) throw new Error(`unknown CSP_PROFILE: ${PROFILE}`);
+const SPLIT = PROFILE === 'split';
+const CSS_DEPS = SPLIT ? JSON.parse(await readFile(join(REPO_ROOT, 'src/styles/css-deps.json'), 'utf8')) : null;
+const CSS_MANIFEST = SPLIT ? JSON.parse(await readFile(join(REPO_ROOT, 'dist/css/manifest.json'), 'utf8')) : null;
+/**
+ * split: the dist/css/-relative closure of a matrix component (its tag's key(s), merged in manifest order); a state whose
+ * markup composes other components (a td-choice-group in a menu panel, a toggle in a settings row) names its keys as
+ * "<tag>.<state>" in css-deps.json "tags".
+ */
+function splitFiles(component, state) {
+  const keys = [].concat(CSS_DEPS.tags[`${component}.${state}`] ?? CSS_DEPS.tags[component] ?? []);
+  if (!keys.length) throw new Error(`split: ${component} has no key in src/styles/css-deps.json "tags"`);
+  const set = new Set(keys.flatMap((k) => {
+    const list = CSS_MANIFEST.components[k];
+    if (!list) throw new Error(`split: key "${k}" is not in dist/css/manifest.json`);
+    return list;
+  }));
+  return CSS_MANIFEST.order.filter((p) => set.has(p));
+}
+/** split: whether a component's closure lies inside the frontsite profile (then it also runs on the profile alone). */
+function inFrontsite(component, state) {
+  const profile = new Set(CSS_DEPS.profiles.frontsite.flatMap((k) => CSS_MANIFEST.components[k]));
+  return splitFiles(component, state).every((p) => profile.has(p));
+}
 const EXTRA_CSS = PROFILE === 'legacy+td' ? `<link rel="stylesheet" href="${'http://csp.local'}/td.css">` : '';
 const CSP_HEADER = "default-src 'self'; style-src 'self'; script-src 'self'";
 const PX_TOLERANCE = 0.5;
@@ -112,7 +139,12 @@ async function fulfillFromDisk(route, request) {
     const TW = `<link rel="stylesheet" href="${ORIGIN}/fixture/tailwind.css">`;
     const TD = `<link rel="stylesheet" href="${ORIGIN}/td.css">`;
     const RESET = `<link rel="stylesheet" href="${ORIGIN}/fixture/harness.css">`;
-    const css = p === 'td' ? RESET + TD : p === 'legacy+td' ? TW + TD : TW;
+    // split: the dist/css/ files named by ?css= (base.css first), one <link> each — paths checked against the manifest
+    const split = () => (u.searchParams.get('css') || '').split(',').filter(Boolean).map((rel) => {
+      if (rel !== CSS_MANIFEST?.profiles?.frontsite && !CSS_MANIFEST?.order?.includes(rel)) throw new Error(`split: unknown css ${rel}`);
+      return `<link rel="stylesheet" href="${ORIGIN}/dist/css/${rel}">`;
+    }).join('');
+    const css = p === 'td' ? RESET + TD : p === 'legacy+td' ? TW + TD : p === 'split' ? RESET + split() : TW;
     const html = `<!doctype html><html><head><meta charset="utf-8">` + css +
       `</head><body><div id="__mount"></div></body></html>`;
     return route.fulfill({
@@ -165,7 +197,7 @@ async function checkSentinels(page, pageProfile = PROFILE) {
     const got = await page.evaluate(() => getComputedStyle(document.documentElement).getPropertyValue('--td-glass-radius').trim());
     return { class: ':root (td.css)', prop: '--td-glass-radius', expected: '20px', got, ok: got === '20px' };
   };
-  if (pageProfile === 'td') return [await tdSentinel()];
+  if (pageProfile === 'td' || pageProfile === 'split') return [await tdSentinel()];
   const result = await page.evaluate(({ sentinels }) => {
     const mount = document.getElementById('__mount');
     const probe = document.createElement('div');
@@ -195,7 +227,7 @@ async function checkSentinels(page, pageProfile = PROFILE) {
 const TOUCH_CONTEXT = { hasTouch: true, isMobile: true, viewport: { width: 1280, height: 720 } };
 const TOUCH_QUERY = '(hover: none), (pointer: coarse)';
 
-async function freshPage(browser, reducedMotion, pageProfile = PROFILE, touch = false) {
+async function freshPage(browser, reducedMotion, pageProfile = PROFILE, touch = false, cssFiles = null) {
   const ctx = await browser.newContext({ ...(reducedMotion ? { reducedMotion: 'reduce' } : {}), ...(touch ? TOUCH_CONTEXT : {}) });
   const page = await ctx.newPage();
   const violations = [];
@@ -216,7 +248,8 @@ async function freshPage(browser, reducedMotion, pageProfile = PROFILE, touch = 
   });
 
   await page.route('**/*', (route, request) => fulfillFromDisk(route, request));
-  await page.goto(`${ORIGIN}/mount.html?profile=${encodeURIComponent(pageProfile)}`, { waitUntil: 'load' });
+  const cssQuery = cssFiles ? `&css=${encodeURIComponent(cssFiles.join(','))}` : '';
+  await page.goto(`${ORIGIN}/mount.html?profile=${encodeURIComponent(pageProfile)}${cssQuery}`, { waitUntil: 'load' });
   await page.evaluate(() => { window.__mount = document.getElementById('__mount'); });
   return { ctx, page, violations, errors, consoleCsp };
 }
@@ -290,16 +323,19 @@ function numericClose(a, b) {
   return true;
 }
 
-async function runState(browser, component, modulePath, state) {
+async function runState(browser, component, modulePath, state, splitVariant = 'closure') {
   const reduced = !!state.reducedMotion;
   // Token-native components: td.css only in the default run; Tailwind + td.css in the combined run.
   const tokenNative = (MATRIX._meta.tokenNative || []).includes(component);
   // Mixed: a legacy component rendering token-native children (td-table → pagination/empty-state) always
   // gets Tailwind + td.css.
   const mixed = (MATRIX._meta.mixed || []).includes(component);
-  const pageProfile = tokenNative ? (PROFILE === 'legacy' ? 'td' : 'legacy+td') : mixed ? 'legacy+td' : PROFILE;
-  const { ctx, page, violations, errors, consoleCsp } = await freshPage(browser, reduced, pageProfile, !!state.touch);
-  const result = { component, state: state.state, pass: true, reasons: [] };
+  const pageProfile = SPLIT && (tokenNative || mixed) ? 'split'
+    : tokenNative ? (PROFILE === 'legacy' ? 'td' : 'legacy+td') : mixed ? 'legacy+td' : SPLIT ? 'legacy' : PROFILE;
+  const cssFiles = pageProfile !== 'split' ? null
+    : splitVariant === 'frontsite' ? [CSS_MANIFEST.profiles.frontsite] : splitFiles(component, state.state);
+  const { ctx, page, violations, errors, consoleCsp } = await freshPage(browser, reduced, pageProfile, !!state.touch, cssFiles);
+  const result = { component, state: splitVariant === 'frontsite' ? `${state.state} [frontsite.css]` : state.state, pass: true, reasons: [] };
   try {
     // A touch state must really be a touch page (asserted first), or parity would compare desktop styling.
     if (state.touch && !(await page.evaluate((q) => matchMedia(q).matches, TOUCH_QUERY))) {
@@ -470,7 +506,7 @@ async function assertLoadingLiveness(page, state, reduced) {
  * "the gate passes for clean code" is proven here rather than via parity.
  */
 async function runCleanComponent(browser, name, modulePath, exercise) {
-  const { ctx, page, violations, errors, consoleCsp } = await freshPage(browser, false);
+  const { ctx, page, violations, errors, consoleCsp } = await freshPage(browser, false, PROFILE, false, SPLIT ? ['base.css'] : null);
   const result = { component: name, state: 'clean-smoke', pass: true, reasons: [] };
   try {
     const sentinels = await checkSentinels(page);
@@ -629,6 +665,11 @@ async function main() {
         const r = await runState(browser, component, state.module || modulePath, state);
         results.push(r);
         console.log(fmt(r));
+        if (SPLIT && inFrontsite(component, state.state)) {
+          const f = await runState(browser, component, state.module || modulePath, state, 'frontsite');
+          results.push(f);
+          console.log(fmt(f));
+        }
       }
     }
 

@@ -4,6 +4,31 @@ All notable changes to **td-components** are documented here.
 
 ## Unreleased
 
+### Added
+- CSS theo component (K2, dcms2; [ADR 0055](docs/internal/decisions/0055-css-per-component.md), guide
+  [CSS theo component](docs/guides/css-per-component.md)): `dist/css/base.css` (layer + token lõi + `.td-sr-only`, ~2,3 KB
+  gzip), một file minify mỗi file CSS nguồn (`dist/css/components/*.css`), profile `dist/css/profiles/frontsite.css`
+  (lightbox, glass, icon, menu, input-field, checkbox, toggle, button, dropdown, native-select, modal; ~20 KB gzip) và
+  `dist/css/manifest.json` (closure đã giải từng key, `base.css` đầu, sắp theo thứ tự tổng). Export `./css/*`.
+  `td.css` không đổi.
+- PHP: `td_stylesheet_tags(array $keys, ?string $nonce = null)` / `Td::stylesheetTags()` và `Td::cssFiles(array $keys)`
+  (hợp + khử trùng closure; key lạ → `InvalidArgumentException`, manifest hỏng → `RuntimeException`; `assets: 'source'`
+  → một link `td.css`). `td_stylesheet_tag()` không đổi.
+- Cổng: `check:css-parts` (trong `test:ci:static`: đồ thị `src/styles/css-deps.json` hợp lệ, `dist/css/` tươi, nối các
+  part tương đương `dist/td.css` theo layer), `test/css/` (ngân sách gzip), `test/engines/css-split.spec.mjs` (3 engine,
+  sáng / tối: td.css = closure = profile), `npm run test:csp:split` (ma trận CSP chỉ với closure từng component +
+  `frontsite.css`, cùng baseline; job CI `csp`).
+
+### Changed
+- CSS nguồn (K4, ADR 0055): `tokens.css` / `theme-dark.css` chỉ còn token lõi (được ≥ 3 component đọc). Token chỉ một
+  tính năng dùng dời vào đầu file của tính năng, cùng giá trị, cùng scope: `--td-btn-*` (trừ primary bg / fg, danger /
+  info pressed, disabled, lift) + giá trị dark → `components/button.css`; `--td-switch-*` → `switch.css`;
+  `--td-checkbox-border` (và `--td-checkbox-radius` từ `checkbox.css`: mọi ô tick `.td-check` đọc nó) → `check.css`; `--td-icon-l` / `--td-icon-stroke` → `icon.css`; `--td-glass-bg`,
+  `--td-glass-shadow-lg` (+ dark), thanh lightbox `--td-glass-clear-*`, `--td-glass-capsule`, `--td-glass-blur-lg`,
+  `--td-scroll-edge-*` và token glass deprecated → `glass.css`. `td.css` khai báo đúng cùng tập khai báo (chỉ đổi vị
+  trí trong `@layer td.tokens`; golden + CSP baseline không đổi). Tên file và `src/styles/manifest.json` giữ nguyên. **Tool
+  cắt subset từ `src/styles/` (dwp)**: lấy `tokens.css` mà bỏ file component vẫn dùng các token trên sẽ thiếu chúng.
+
 ### Docs
 - Docs: tổ chức lại docs (AGENTS.md, docs-standard.md, lớp QA, roadmap Now/Next/Later, dọn plans).
 

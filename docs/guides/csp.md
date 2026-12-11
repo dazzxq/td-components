@@ -127,6 +127,8 @@ Lưu ý:
 - Nonce phải **giống nhau** giữa header và thẻ trong cùng một response. Sinh một lần, lưu vào biến tĩnh.
 - `<link rel="stylesheet" nonce>` hoạt động với `style-src 'nonce-…'` trên Chromium, Firefox và WebKit (gate `nonce`
   ở trên). Với Mẫu A/B có `'self'`, `<link>` cùng origin không cần nonce.
+- CSS theo component (0.149.0, [css-per-component](css-per-component.md)): mỗi `<link>` cần nonce riêng;
+  `td_stylesheet_tags($keys, $nonce)` in nonce cho từng link.
 - **Import map phải đứng trước mọi `<script type="module">`**. Import map in sau module đầu tiên bị bỏ qua hoàn toàn,
   triệu chứng là "Failed to resolve module specifier".
 - Giá trị trong import map phải là URL tuyệt đối hoặc bắt đầu bằng `/`, `./`, `../` (`vendor/x.js` bị từ chối).

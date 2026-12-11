@@ -112,10 +112,11 @@ Td::html(string $html): TdTrustedHtml   // 0.50.0: đánh dấu markup TIN CẬY
 td_import_map(array $extra = []): array
 td_import_map_tag(array $extra = [], ?string $nonce = null): string
 td_stylesheet_tag(?string $nonce = null): string
+td_stylesheet_tags(array $keys, ?string $nonce = null): string   // 0.149.0: CSS theo component (dist/css/), xem docs/guides/css-per-component.md
 ```
 
 Class `TdComponents\Td` (static): `configure` (+ option `ssr_elements`, 0.25.0), `ssrElements()`, `baseUrl`, `kitDir`,
-`importMap`, `importMapTag`, `stylesheetTag`, `modulePreloads` (0.25.0),
+`importMap`, `importMapTag`, `stylesheetTag`, `stylesheetTags` / `cssFiles` (0.149.0), `modulePreloads` (0.25.0),
 `registerIcons`, `siteIcons`, `hasIcon`, `iconAliases()`, `icon($name, $size, $label, $class, $variant)` (`$variant = 'filled'` vẽ bản tô đặc như `tdIcon(name, { variant: 'filled' })`, 0.104.0; tên chưa có bản tô đặc vẽ bản nét, xem [icons › Icon tô đặc](../components/icons.md#icon-tô-đặc-01040); 0.26.0: `$size` nhận cả số
 nguyên 8–128 = px → `width` / `height`, như `tdIcon(name, { size: n })`), và các tiện ích an toàn dùng lại được
 trong template của site: `e()` (escape), `attrs()` (in attribute đã lọc), `safeUrl()`, `classTokens()`, `uid()`,

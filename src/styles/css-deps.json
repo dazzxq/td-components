@@ -1,0 +1,954 @@
+{
+  "$comment": "v0.149.0 (K2, ADR 0055): the CSS dependency graph of dist/css/ — written by hand, reviewed, checked by scripts/css-deps.mjs (npm run check:css-parts). base = dist/css/base.css. nodes.<key> = { files (src/styles/-relative, each manifest file in exactly one node or the base), deps }; key = the package export without './' when there is one. Adding a component CSS file = add it to manifest.json AND a node here. profiles = kit-owned single files (dist/css/profiles/<name>.css). noCss = JS exports that need no CSS. unstyledOk = td-* names a JS closure prints whose CSS is intentionally not in its closure. tokensOk = tokens a file reads only in rules for another component's elements. tags = custom element / CSP matrix entry → key(s) (test:csp:split); \"<tag>.<state>\" = one matrix state whose markup composes other components.",
+  "schema": 1,
+  "base": [
+    "layers.css",
+    "tokens.css",
+    "theme-dark.css",
+    "utilities.css"
+  ],
+  "nodes": {
+    "glass": {
+      "files": [
+        "glass.css"
+      ],
+      "deps": []
+    },
+    "icon": {
+      "files": [
+        "components/icon.css"
+      ],
+      "deps": []
+    },
+    "icons": {
+      "files": [],
+      "deps": [
+        "icon"
+      ]
+    },
+    "icons/runtime": {
+      "files": [],
+      "deps": [
+        "icon"
+      ]
+    },
+    "icon-element": {
+      "files": [],
+      "deps": [
+        "icon"
+      ]
+    },
+    "field": {
+      "files": [
+        "components/field.css"
+      ],
+      "deps": [
+        "icon"
+      ]
+    },
+    "hint": {
+      "files": [
+        "components/hint.css"
+      ],
+      "deps": [
+        "field"
+      ]
+    },
+    "input-field": {
+      "files": [],
+      "deps": [
+        "field",
+        "hint"
+      ]
+    },
+    "native-select": {
+      "files": [
+        "components/native-select.css"
+      ],
+      "deps": [
+        "field",
+        "icon"
+      ]
+    },
+    "spinner": {
+      "files": [
+        "components/spinner.css"
+      ],
+      "deps": []
+    },
+    "skeleton": {
+      "files": [
+        "components/skeleton.css"
+      ],
+      "deps": []
+    },
+    "button": {
+      "files": [
+        "components/button.css"
+      ],
+      "deps": [
+        "icon",
+        "spinner",
+        "glass"
+      ]
+    },
+    "button-busy": {
+      "files": [],
+      "deps": [
+        "button"
+      ]
+    },
+    "action-button": {
+      "files": [
+        "components/action-button.css"
+      ],
+      "deps": [
+        "button",
+        "tooltip"
+      ]
+    },
+    "check": {
+      "files": [
+        "components/check.css"
+      ],
+      "deps": []
+    },
+    "checkbox": {
+      "files": [
+        "components/checkbox.css"
+      ],
+      "deps": [
+        "check",
+        "field",
+        "hint"
+      ]
+    },
+    "toggle": {
+      "files": [
+        "components/switch.css"
+      ],
+      "deps": [
+        "icon",
+        "field",
+        "hint"
+      ]
+    },
+    "loading": {
+      "files": [
+        "components/loading.css"
+      ],
+      "deps": [
+        "spinner",
+        "glass"
+      ]
+    },
+    "slider": {
+      "files": [
+        "components/slider.css"
+      ],
+      "deps": [
+        "field",
+        "hint"
+      ]
+    },
+    "pagination": {
+      "files": [
+        "components/pagination.css"
+      ],
+      "deps": [
+        "button",
+        "native-select"
+      ]
+    },
+    "badge": {
+      "files": [
+        "components/badge.css"
+      ],
+      "deps": [
+        "icon"
+      ]
+    },
+    "tabs": {
+      "files": [
+        "components/tabs.css"
+      ],
+      "deps": [
+        "badge",
+        "icon"
+      ]
+    },
+    "empty-state": {
+      "files": [
+        "components/empty-state.css"
+      ],
+      "deps": [
+        "icon",
+        "button"
+      ]
+    },
+    "menu": {
+      "files": [
+        "components/menu.css"
+      ],
+      "deps": [
+        "glass",
+        "check",
+        "icon"
+      ]
+    },
+    "lightbox": {
+      "files": [
+        "components/lightbox.css"
+      ],
+      "deps": [
+        "glass",
+        "button",
+        "icon",
+        "spinner",
+        "menu"
+      ]
+    },
+    "toast": {
+      "files": [
+        "components/toast.css"
+      ],
+      "deps": [
+        "glass",
+        "button",
+        "icon"
+      ]
+    },
+    "tooltip": {
+      "files": [
+        "components/tooltip.css"
+      ],
+      "deps": [
+        "glass"
+      ]
+    },
+    "modal": {
+      "files": [
+        "components/modal.css"
+      ],
+      "deps": [
+        "glass",
+        "button",
+        "icon",
+        "field"
+      ]
+    },
+    "dropdown": {
+      "files": [
+        "components/dropdown.css"
+      ],
+      "deps": [
+        "field",
+        "hint",
+        "glass",
+        "native-select",
+        "badge",
+        "icon"
+      ]
+    },
+    "table": {
+      "files": [
+        "components/table.css"
+      ],
+      "deps": [
+        "skeleton",
+        "check",
+        "button",
+        "icon",
+        "empty-state",
+        "pagination",
+        "menu"
+      ]
+    },
+    "calendar": {
+      "files": [
+        "components/calendar.css"
+      ],
+      "deps": [
+        "field"
+      ]
+    },
+    "datetime-picker": {
+      "files": [
+        "components/datetime-picker.css"
+      ],
+      "deps": [
+        "field",
+        "hint",
+        "calendar",
+        "glass",
+        "modal",
+        "button"
+      ]
+    },
+    "sample": {
+      "files": [
+        "components/sample.css"
+      ],
+      "deps": [
+        "button"
+      ]
+    },
+    "form-validation": {
+      "files": [
+        "components/form-validation.css"
+      ],
+      "deps": [
+        "field",
+        "icon"
+      ]
+    },
+    "chip-input": {
+      "files": [
+        "components/chip-input.css"
+      ],
+      "deps": [
+        "field",
+        "hint",
+        "dropdown",
+        "action-button",
+        "glass",
+        "check"
+      ]
+    },
+    "hovercard": {
+      "files": [
+        "components/hovercard.css"
+      ],
+      "deps": [
+        "glass",
+        "skeleton"
+      ]
+    },
+    "password-meter": {
+      "files": [
+        "components/password-meter.css"
+      ],
+      "deps": [
+        "field",
+        "icon"
+      ]
+    },
+    "scroll-top": {
+      "files": [
+        "components/scroll-top.css"
+      ],
+      "deps": [
+        "glass",
+        "icon"
+      ]
+    },
+    "progress": {
+      "files": [
+        "components/progress.css"
+      ],
+      "deps": []
+    },
+    "dropzone": {
+      "files": [
+        "components/dropzone.css"
+      ],
+      "deps": [
+        "field",
+        "hint",
+        "progress",
+        "button",
+        "badge",
+        "icon"
+      ]
+    },
+    "avatar": {
+      "files": [
+        "components/avatar.css"
+      ],
+      "deps": [
+        "icon"
+      ]
+    },
+    "card": {
+      "files": [
+        "components/card.css"
+      ],
+      "deps": [
+        "icon",
+        "badge"
+      ]
+    },
+    "alert": {
+      "files": [
+        "components/alert.css"
+      ],
+      "deps": [
+        "icon",
+        "button"
+      ]
+    },
+    "media-grid": {
+      "files": [
+        "components/media-grid.css"
+      ],
+      "deps": [
+        "check",
+        "icon"
+      ]
+    },
+    "selection-bar": {
+      "files": [
+        "components/selection-bar.css"
+      ],
+      "deps": [
+        "glass",
+        "action-button",
+        "button",
+        "menu",
+        "media-grid"
+      ]
+    },
+    "otp-input": {
+      "files": [
+        "components/otp-input.css"
+      ],
+      "deps": [
+        "field",
+        "hint"
+      ]
+    },
+    "drawer": {
+      "files": [
+        "components/drawer.css"
+      ],
+      "deps": [
+        "glass",
+        "button",
+        "icon"
+      ]
+    },
+    "copy": {
+      "files": [
+        "components/copy.css"
+      ],
+      "deps": [
+        "field",
+        "icon"
+      ]
+    },
+    "tree": {
+      "files": [
+        "components/tree.css"
+      ],
+      "deps": [
+        "check",
+        "checkbox",
+        "field",
+        "icon"
+      ]
+    },
+    "tree-select": {
+      "files": [
+        "components/tree-select.css"
+      ],
+      "deps": [
+        "tree",
+        "dropdown",
+        "field",
+        "hint",
+        "glass"
+      ]
+    },
+    "number-input": {
+      "files": [
+        "components/number-input.css"
+      ],
+      "deps": [
+        "field",
+        "hint"
+      ]
+    },
+    "repeater": {
+      "files": [
+        "components/repeater.css"
+      ],
+      "deps": [
+        "field",
+        "button",
+        "sortable",
+        "icon"
+      ]
+    },
+    "sortable": {
+      "files": [
+        "components/sortable.css"
+      ],
+      "deps": [
+        "icon"
+      ]
+    },
+    "masked-value": {
+      "files": [
+        "components/masked-value.css"
+      ],
+      "deps": [
+        "copy",
+        "spinner",
+        "icon"
+      ]
+    },
+    "thumb": {
+      "files": [
+        "components/thumb.css"
+      ],
+      "deps": [
+        "skeleton"
+      ]
+    },
+    "thumb-loader": {
+      "files": [],
+      "deps": [
+        "thumb"
+      ]
+    },
+    "media-picker": {
+      "files": [
+        "components/media-picker.css"
+      ],
+      "deps": [
+        "media-picker-upload",
+        "modal",
+        "glass",
+        "button",
+        "action-button",
+        "pagination",
+        "dropzone",
+        "media-grid",
+        "empty-state",
+        "skeleton",
+        "thumb",
+        "progress",
+        "alert",
+        "badge",
+        "toast",
+        "copy",
+        "dropdown",
+        "chip-input",
+        "cropper",
+        "field",
+        "icon",
+        "toggle",
+        "datetime-picker"
+      ]
+    },
+    "media-field": {
+      "files": [
+        "components/media-field.css"
+      ],
+      "deps": [
+        "media-picker",
+        "field",
+        "hint"
+      ]
+    },
+    "media-gallery": {
+      "files": [
+        "components/media-gallery.css"
+      ],
+      "deps": [
+        "media-picker",
+        "media-field",
+        "sortable",
+        "tooltip",
+        "field",
+        "hint"
+      ]
+    },
+    "cropper": {
+      "files": [
+        "components/cropper.css"
+      ],
+      "deps": [
+        "slider",
+        "button",
+        "modal",
+        "glass",
+        "icon"
+      ]
+    },
+    "scan-input": {
+      "files": [
+        "components/scan-input.css"
+      ],
+      "deps": [
+        "field",
+        "hint",
+        "button",
+        "dropdown",
+        "modal"
+      ]
+    },
+    "filter-chips": {
+      "files": [
+        "components/filter-chips.css"
+      ],
+      "deps": [
+        "button",
+        "icon"
+      ]
+    },
+    "datetime-range": {
+      "files": [
+        "components/datetime-range.css"
+      ],
+      "deps": [
+        "datetime-picker",
+        "calendar",
+        "field",
+        "hint",
+        "modal",
+        "button",
+        "glass"
+      ]
+    },
+    "steps": {
+      "files": [
+        "components/steps.css"
+      ],
+      "deps": [
+        "alert",
+        "icon"
+      ]
+    },
+    "timeline": {
+      "files": [
+        "components/timeline.css"
+      ],
+      "deps": [
+        "alert",
+        "button",
+        "skeleton",
+        "spinner",
+        "icon"
+      ]
+    },
+    "diff": {
+      "files": [
+        "components/diff.css"
+      ],
+      "deps": []
+    },
+    "check-matrix": {
+      "files": [
+        "components/check-matrix.css"
+      ],
+      "deps": [
+        "check",
+        "field",
+        "hint",
+        "action-button",
+        "button",
+        "icon"
+      ]
+    },
+    "color-picker": {
+      "files": [
+        "components/color-picker.css"
+      ],
+      "deps": [
+        "field",
+        "hint",
+        "glass",
+        "button",
+        "icon",
+        "check"
+      ]
+    },
+    "color-panel": {
+      "files": [],
+      "deps": [
+        "color-picker"
+      ]
+    },
+    "icon-picker": {
+      "files": [
+        "components/icon-picker.css"
+      ],
+      "deps": [
+        "field",
+        "hint",
+        "glass",
+        "button",
+        "icon"
+      ]
+    },
+    "choice-group": {
+      "files": [
+        "components/choice-group.css"
+      ],
+      "deps": [
+        "field",
+        "hint",
+        "icon"
+      ]
+    },
+    "rating": {
+      "files": [
+        "components/rating.css"
+      ],
+      "deps": [
+        "icon"
+      ]
+    },
+    "carousel": {
+      "files": [
+        "components/carousel.css"
+      ],
+      "deps": [
+        "button",
+        "icon"
+      ]
+    },
+    "rich-text": {
+      "files": [
+        "components/rich-text.css"
+      ],
+      "deps": [
+        "field",
+        "hint",
+        "action-button",
+        "checkbox",
+        "icon",
+        "modal"
+      ]
+    },
+    "page-actions": {
+      "files": [
+        "components/page-actions.css"
+      ],
+      "deps": [
+        "button",
+        "menu",
+        "icon"
+      ]
+    },
+    "toolbar": {
+      "files": [
+        "components/toolbar.css"
+      ],
+      "deps": [
+        "action-button"
+      ]
+    },
+    "setting-row": {
+      "files": [
+        "components/setting-row.css"
+      ],
+      "deps": [
+        "field"
+      ]
+    },
+    "media-picker-upload": {
+      "files": [
+        "components/media-picker-upload.css"
+      ],
+      "deps": [
+        "dropzone",
+        "progress",
+        "button",
+        "tabs"
+      ]
+    }
+  },
+  "profiles": {
+    "frontsite": [
+      "lightbox",
+      "glass",
+      "icon",
+      "menu",
+      "input-field",
+      "checkbox",
+      "toggle",
+      "button",
+      "dropdown",
+      "native-select",
+      "modal"
+    ]
+  },
+  "noCss": {
+    "./base": "base class of every component — the component export brings its own CSS",
+    "./form-element": "base class of form components — the component export brings its own CSS",
+    "./datetime": "date / time helpers (no DOM)",
+    "./modal-stack": "stacking helper of td-modal (load ./modal for the CSS)",
+    "./dom-utils": "DOM helpers (no markup of their own)",
+    "./breakpoints": "breakpoint constants (no DOM)",
+    "./external-overlay": "registers foreign overlays with the layer stack (no markup)",
+    "./theme-bridge": "copies theme tokens across a portal (no markup)",
+    "./theme": "palette generator / theme contract (no DOM)"
+  },
+  "unstyledOk": {
+    "*": {
+      "td-btn__label": "td-button / td-action-button label span: styled through .td-btn; media-picker.css styles it only inside its own toolbar"
+    },
+    "toggle": {
+      "td-checkbox": "td-checkable-element (base of td-checkbox and td-toggle) names both blocks; prints only its own",
+      "td-checkbox__mark": "td-checkable-element (base of td-checkbox and td-toggle) names both blocks; prints only its own"
+    },
+    "checkbox": {
+      "td-switch": "td-checkable-element (base of td-checkbox and td-toggle) names both blocks; prints only its own",
+      "td-switch__state": "td-checkable-element (base of td-checkbox and td-toggle) names both blocks; prints only its own",
+      "td-switch__track": "td-checkable-element (base of td-checkbox and td-toggle) names both blocks; prints only its own"
+    },
+    "button": {
+      "td-action-button": "src/form/button-busy.js checks a busy host's tag (td-button / td-action-button); prints nothing"
+    },
+    "button-busy": {
+      "td-action-button": "src/form/button-busy.js checks a busy host's tag (td-button / td-action-button); prints nothing"
+    },
+    "cropper": {
+      "td-action-button": "src/form/button-busy.js checks a busy host's tag (td-button / td-action-button); prints nothing"
+    },
+    "table": {
+      "td-action-button": "src/form/button-busy.js checks a busy host's tag (td-button / td-action-button); prints nothing",
+      "td-tree": "src/utils/tree-model.js (shared with td-tree): console.warn text 'td-tree: …'; prints nothing"
+    },
+    "pagination": {
+      "td-action-button": "src/form/button-busy.js checks a busy host's tag (td-button / td-action-button); prints nothing"
+    },
+    "media-field": {
+      "td-checkbox": "td-checkable-element (base of td-checkbox and td-toggle) names both blocks; prints only its own",
+      "td-selection-bar": "src/utils/media-selection-group.js: lookups + console.warn text; prints nothing"
+    },
+    "media-gallery": {
+      "td-checkbox": "td-checkable-element (base of td-checkbox and td-toggle) names both blocks; prints only its own",
+      "td-selection-bar": "src/utils/media-selection-group.js: lookups + console.warn text; prints nothing"
+    },
+    "media-picker": {
+      "td-checkbox": "td-checkable-element (base of td-checkbox and td-toggle) names both blocks; prints only its own",
+      "td-selection-bar": "src/utils/media-selection-group.js: lookups + console.warn text; prints nothing"
+    },
+    "drawer": {
+      "td-field": "src/utils/keyboard-viewport.js: closest('.td-field') to scroll a focused field into view; prints nothing"
+    },
+    "otp-input": {
+      "td-modal__dialog": "closest() lookup of an enclosing TdModal (Enter submits its default button); prints nothing",
+      "td-modal__footer": "same lookup",
+      "td-btn--primary": "same lookup"
+    },
+    "number-input": {
+      "td-number": "block class on the td-field; field.css styles its parts, setting-row.css the rest in a settings row"
+    },
+    "form-validation": {
+      "td-modal": "closest() lookup to scroll inside an open modal; prints nothing"
+    },
+    "media-grid": {
+      "td-selection-bar": "looks up a selection bar of its group; prints nothing"
+    },
+    "page-actions": {
+      "td-media-grid": "lookup of a grid it acts on; prints nothing",
+      "td-selection-bar": "lookup of a selection bar; prints nothing"
+    }
+  },
+  "tags": {
+    "td-toggle": "toggle",
+    "td-checkbox": "checkbox",
+    "td-slider": "slider",
+    "td-input-field": "input-field",
+    "td-dropdown": "dropdown",
+    "td-button": "button",
+    "td-tabs": "tabs",
+    "td-pagination": "pagination",
+    "td-empty-state": "empty-state",
+    "td-table": "table",
+    "td-modal": "modal",
+    "td-toast": "toast",
+    "td-loading": "loading",
+    "td-datetime-picker": "datetime-picker",
+    "td-tooltip": "tooltip",
+    "td-menu": "menu",
+    "td-menu.panel-custom": [
+      "menu",
+      "choice-group"
+    ],
+    "td-menu.panel-dark": [
+      "menu",
+      "choice-group"
+    ],
+    "td-chip-input": "chip-input",
+    "td-form-validation": "form-validation",
+    "td-hovercard": "hovercard",
+    "td-password-meter": "password-meter",
+    "td-scroll-top": "scroll-top",
+    "td-progress": "progress",
+    "td-dropzone": "dropzone",
+    "td-alert": "alert",
+    "td-badge": "badge",
+    "td-media-grid": "media-grid",
+    "td-lightbox": "lightbox",
+    "td-otp-input": "otp-input",
+    "td-drawer": "drawer",
+    "td-copy": "copy",
+    "td-skeleton": "skeleton",
+    "td-tree": "tree",
+    "td-tree-select": "tree-select",
+    "td-number-input": "number-input",
+    "td-repeater": "repeater",
+    "td-sortable": "sortable",
+    "td-sortable.media-grid": [
+      "sortable",
+      "media-grid"
+    ],
+    "td-masked-value": "masked-value",
+    "td-media-picker": "media-picker",
+    "td-media-field": "media-field",
+    "td-cropper": "cropper",
+    "td-action-button": "action-button",
+    "td-scan-input": "scan-input",
+    "td-filter-chips": "filter-chips",
+    "td-datetime-range": "datetime-range",
+    "td-theme-scope": [
+      "dropdown",
+      "modal",
+      "input-field"
+    ],
+    "td-media-gallery": "media-gallery",
+    "td-steps": "steps",
+    "td-timeline": "timeline",
+    "td-diff": "diff",
+    "td-check-matrix": "check-matrix",
+    "td-color-picker": "color-picker",
+    "td-choice-group": "choice-group",
+    "td-rating": "rating",
+    "td-carousel": "carousel",
+    "td-hint": "hint",
+    "td-rich-text": "rich-text",
+    "td-icon-picker": "icon-picker",
+    "td-selection-bar": "selection-bar",
+    "td-card": "card",
+    "td-page-actions": "page-actions",
+    "td-avatar": "avatar",
+    "td-native-select": "native-select",
+    "td-toolbar": "toolbar",
+    "td-color-panel": "color-panel",
+    "td-setting-row": "setting-row",
+    "td-setting-row.inline": [
+      "setting-row",
+      "native-select",
+      "toggle"
+    ],
+    "td-setting-row.stacked": [
+      "setting-row",
+      "native-select",
+      "toggle"
+    ]
+  },
+  "tokensOk": {
+    "--td-number-affix-fg": "field.css styles the affix of .td-number (td-number-input) — the token comes with number-input.css",
+    "--td-number-affix-gap": "field.css styles the affix of .td-number (td-number-input) — the token comes with number-input.css",
+    "--td-checkbox-box": "check.css sizes .td-checkbox__mark (td-checkbox) — the token comes with checkbox.css",
+    "--td-modal-pad-x": "calendar.css pads the calendar inside a td-modal sheet — the token comes with modal.css",
+    "--td-media-grid-cols": "sortable.css lays out a sortable td-media-grid with the grid tokens — they come with media-grid.css",
+    "--td-media-grid-gap": "sortable.css lays out a sortable td-media-grid with the grid tokens — they come with media-grid.css",
+    "--td-media-grid-tick-inset": "sortable.css lays out a sortable td-media-grid with the grid tokens — they come with media-grid.css"
+  }
+}

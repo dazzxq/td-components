@@ -11,6 +11,7 @@ Mục lục các how-to (làm xong một việc cụ thể). Một dòng mỗi t
 - [Chip input: chọn nhiều từ danh sách (multi-select)](chip-input-multiselect.md)
 - [Cropper: dùng toạ độ ở server (cắt thật bằng tham số đã ký)](cropper-server-crop.md)
 - [Content Security Policy (CSP)](csp.md)
+- [CSS theo component: `dist/css/`, profile `frontsite.css` (0.149.0)](css-per-component.md)
 - [Datetime picker: gõ tay (`editable`)](datetime-picker-editable.md)
 - [Dropdown: nạp danh sách bất đồng bộ và tìm phía server](dropdown-async-data.md)
 - [Dropdown: dòng "Thêm mới" và chế độ chọn để thêm](dropdown-create-and-action.md)

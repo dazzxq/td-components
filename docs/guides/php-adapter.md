@@ -109,6 +109,8 @@ Một hợp đồng, hai cách gọi:
 | `Td::importMap(array $extra = []): array` / `td_import_map(array $extra = [])` | mảng `specifier => URL`: mọi entry `.js` trong `exports` (kit trước, theo thứ tự `exports`), rồi `$extra` |
 | `td_import_map_tag(array $extra = [], ?string $nonce = null): string` | `<script type="importmap" nonce="…">{"imports":…}</script>` |
 | `td_stylesheet_tag(?string $nonce = null): string` | `<link rel="stylesheet" href="{baseUrl}/td.css" nonce="…">` (`assets` `'dist'`: `{baseUrl}/dist/td.css`) |
+| `td_stylesheet_tags(array $keys, ?string $nonce = null): string` / `Td::stylesheetTags()` (0.149.0) | một `<link>` mỗi file CSS của các component `$keys` (`{baseUrl}/dist/css/…`, `base.css` đầu, hợp + khử trùng); `assets` `'source'`: một link `td.css`. Xem [CSS theo component](css-per-component.md#css-per-component-php) |
+| `Td::cssFiles(array $keys): array` (0.149.0) | danh sách đường dẫn (tương đối `dist/css/`) mà `td_stylesheet_tags` in; key lạ → `InvalidArgumentException` |
 | `Td::modulePreloads(array $names, ?string $nonce = null): string` (0.25.0) | `<link rel="modulepreload" href="…">` cho từng module kit trong `$names`, từ 0.64.0 kèm mọi module chúng import tĩnh |
 
 ### Thứ tự nạp và `Td::modulePreloads` (0.25.0)

@@ -202,6 +202,8 @@ stylesheet và preload ([adapter PHP](../guides/php-adapter.md#bản-minify-và-
 - **Copy cả `src/`.** Source map trỏ về `src/`, và adapter PHP còn đọc `src/icons/icons.json`.
 - `module-graph.json` liệt kê import tĩnh của từng module; adapter PHP dùng nó để in preload (bước 3).
 - **Vite / bundler không cần `dist/`:** `exports` vẫn trỏ `src/`, và bundler tự minify khi build.
+- **CSS theo component (0.149.0):** `dist/css/` có `base.css`, một file mỗi component và profile `frontsite.css`, cho
+  trang chỉ cần vài component. Cách nạp, thứ tự, helper PHP: [CSS theo component](../guides/css-per-component.md).
 
 **Từ 0.42.0 gói có thêm `bin/`** (CLI `td-theme` sinh palette): site copy file bằng tay phải copy cả `bin/` và bỏ `bin/*.test.mjs`. Cách chạy CLI và việc sinh lại CSS theme sau khi nâng cấp: [WordPress & PHP](../guides/wordpress-php.md) (đoạn "Từ 0.42.0 gói có thêm `bin/`") và [Theming](../customization/theming.md#palette-tuỳ-biến-td-theme-0420).
 

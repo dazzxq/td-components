@@ -14,6 +14,9 @@ Quy ước code của kit. Docs đặt ở đâu, vòng đời plan (`work/activ
 - Scalar qua **attribute** (kebab-case), dữ liệu mảng/object/callback qua **JS property**. Event là `CustomEvent`
   qua `this.emit()`, tên kebab-case (`tab-change`, `page-change`) hoặc tên native (`change`, `input`, `click`).
 - Class CSS custom có tiền tố `td-`. Từ v0.5: BEM `td-x__el--mod`, state qua `aria-*` / `data-state` ([ADR 0008](decisions/0008-drop-tailwind-token-css.md)).
+- CSS component mới: file `src/styles/components/<tên>.css` trong `manifest.json` **và** một nút `src/styles/css-deps.json`
+  (file + dep; key = tên export). Token chỉ file đó đọc khai ở đầu chính file đó, không trong `tokens.css`
+  ([ADR 0055](decisions/0055-css-per-component.md)).
 - Stories: `*.stories.js`, CSF với template là **chuỗi HTML thường** (không lit-html).
 - JS + JSDoc, không TypeScript.
 
@@ -56,9 +59,12 @@ Lệnh chính xác: script `test`, `test:ci:*`, `test:*`, `check:*` ở `package
 
 Quy trình phát hành (bump version, build, CI, merge, tag, báo consumer, checklist iPhone thật): [release-process.md](release-process.md).
 
-**Hợp đồng nguồn CSS (05/11, dwp):** dwp photos tự build một file CSS con từ `src/styles/` của bản kit đã vendor (owner chốt:
-kit không làm subset build, K4 huỷ). Vì vậy package phải tiếp tục ship `src/styles/` + `manifest.json` (đã có qua `files: ["src", …]`),
-và manifest giữ dạng máy đọc được. Đổi cấu trúc `manifest.json`, đổi thứ tự `@layer`, tách / gộp / đổi tên file component CSS
+**Hợp đồng nguồn CSS (05/11, dwp):** dwp photos tự build một file CSS con từ `src/styles/` của bản kit đã vendor.
+Vì vậy package phải tiếp tục ship `src/styles/` + `manifest.json` (đã có qua `files: ["src", …]`), và manifest giữ dạng máy
+đọc được. K4 làm ở v0.149.0 (ADR 0055): tên file + thứ tự `manifest.json` giữ nguyên, `tokens.css` / `theme-dark.css` chỉ còn token
+lõi (được ≥ 3 component đọc); token của một tính năng nằm đầu file của tính năng đó (`components/button.css`, `check.css`,
+`switch.css`, `icon.css`, `glass.css` …) — subset nguồn phải lấy file component cùng token của nó. Lựa chọn khuyên dùng thay
+tự build: `dist/css/manifest.json` (closure đã giải, [css-per-component](../guides/css-per-component.md)). Đổi cấu trúc `manifest.json`, đổi thứ tự `@layer`, tách / gộp / đổi tên file component CSS
 → ghi rõ trong `CHANGELOG.md` để tool của dwp báo lỗi thay vì âm thầm thiếu rule.
 
 ## Vòng đời listener và rò rỉ

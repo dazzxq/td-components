@@ -465,6 +465,11 @@ Từ 0.41.0, token của component chỉ đọc từ bộ token dưới đây (h
 <a id="tokens-per-component"></a>
 ## Token riêng của từng component
 
+Từ 0.149.0 ([ADR 0055](../internal/decisions/0055-css-per-component.md)) token chỉ một tính năng đọc (`--td-btn-*`
+phần riêng của nút, `--td-switch-*`, `--td-checkbox-border`, `--td-icon-l` / `-stroke`, `--td-glass-bg` / `-shadow-lg` /
+`-clear-*`) được khai ở đầu file CSS của tính năng thay vì `tokens.css`: cùng giá trị, cùng selector, nên ghi đè như
+cũ. Với [CSS theo component](../guides/css-per-component.md), token đó chỉ có khi file của tính năng được nạp.
+
 Mỗi component có thêm token với tiền tố riêng; bảng đầy đủ (mặc định, tác dụng, ví dụ) nằm ở mục **Tuỳ biến giao
 diện** của trang component. Cột "Khai báo ở" cho biết ghi đè ở đâu mới có tác dụng.
 

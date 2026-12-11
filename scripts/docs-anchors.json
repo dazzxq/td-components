@@ -1876,6 +1876,23 @@
     "xem-thêm",
     "xử-lý-sự-cố"
   ],
+  "docs/guides/css-per-component.md": [
+    "csp",
+    "css-per-component-csp",
+    "css-per-component-keys",
+    "css-per-component-php",
+    "css-per-component-pitfalls",
+    "css-per-component-profile",
+    "css-per-component-rules",
+    "css-per-component-vite",
+    "css-theo-component-distcss",
+    "key",
+    "luật-nạp",
+    "lỗi-hay-gặp",
+    "php",
+    "profile-frontsitecss",
+    "vite--bundler"
+  ],
   "docs/guides/datetime-picker-editable.md": [
     "11-gõ-tay-editable-0630",
     "datetime-picker-guide-editable",

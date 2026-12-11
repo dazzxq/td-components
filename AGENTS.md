@@ -57,10 +57,11 @@ Danh sách chính xác ở `package.json` (`scripts`); chi tiết từng cổng:
 | `npm run test:node` | mọi thay đổi JS (nhanh, không trình duyệt) |
 | `npm run check:docs` | sau khi sửa `docs/` (link + anchor, bảng tag → trang, metadata `work/active`, anchor tương thích; `npm run docs:anchors` ghi lại `docs-anchors.json` khi chủ ý đổi anchor) |
 | `npm run check:css` | sau khi sửa `src/styles/` (`td.css` sinh ra khớp từng byte + lint hover / nhấn / breakpoint) |
-| `npm run build` | sinh lại `td.css`, icon, rich-text engine + policy, `dist/`, embed; commit đầu ra |
+| `npm run check:css-parts` | sau khi sửa `src/styles/` hoặc `css-deps.json` (`dist/css/` khớp từng byte, đồ thị CSS theo component hợp lệ, tương đương `dist/td.css`) |
+| `npm run build` | sinh lại `td.css`, icon, rich-text engine + policy, `dist/`, `dist/css/`, embed; commit đầu ra |
 | `npm run test:ci:static` | mọi cổng tĩnh (`check:*`) + node + golden |
 | `npm run test:browser` | hành vi component trong trình duyệt thật |
-| `npm run test:csp` (+ `test:csp:combined`) | sau khi sửa CSS của element trong ma trận CSP |
+| `npm run test:csp` (+ `test:csp:combined`, `test:csp:split`) | sau khi sửa CSS của element trong ma trận CSP |
 | `npm run test:engines` / `test:responsive` / `test:touch` / `test:theme` / `test:a11y` | khi đụng vùng tương ứng |
 | `npm test` | đủ mọi cổng một lượt (nặng) |
 | `gh workflow run test.yml --ref <nhánh>` | chạy CI trên nhánh đã push, không chiếm trình duyệt máy dev |

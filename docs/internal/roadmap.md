@@ -6,7 +6,7 @@ Việc đã xong không ghi lại ở roadmap; tra bằng `git log` hoặc CHANG
 
 ## Now
 
-- dcms2 frontsite (11/12): K3 + K7 phát hành 0.147.0. K1 icon theo từng import phát hành 0.148.0 (ADR 0054); K4 + K2 CSS theo component + profile `frontsite.css` → 0.149.0 (plan `work/active/v0.149.0-css-per-component.md`); K8 guide trang public sau cùng. Owner chốt hướng 11/12.
+- dcms2 frontsite (11/12): K3 + K7 phát hành 0.147.0. K1 icon theo từng import phát hành 0.148.0 (ADR 0054); K4 + K2 CSS theo component + profile `frontsite.css` phát hành 0.149.0 (ADR 0055; còn báo dcms2 / dwp); K8 guide trang public sau cùng. Owner chốt hướng 11/12.
 
 ## Next
 

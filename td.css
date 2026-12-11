@@ -2628,6 +2628,11 @@
  */
 /* v0.149.0 (K4): moved from tokens.css (--td-checkbox-color, read by ≥ 3 components, stays there) */
 @layer td.tokens {
+	:root {
+		/* v0.149.0: from checkbox.css — every .td-check (menu / tree / media-grid / chip-input ticks) is rounded by it */
+		--td-checkbox-radius: 50%;
+	}
+
 	:root, [data-td-theme] {
 		/* v0.14.1: resting border = the soft token (~1.5:1, below WCAG 1.4.11 by owner choice); hover: --td-control-border-hover */
 		--td-checkbox-border: var(--td-control-border-soft);
@@ -2820,11 +2825,11 @@
  * td-checkbox (src/form/td-checkbox.js). Content-layer control: solid, never glass.
  * State: :checked / :disabled / :focus-visible on .td-checkbox__input, [aria-invalid] for the error contract.
  * Host custom property --td-checkbox-color (from the `color` attribute) overrides the token.
- * v0.14.0 (liquid-glass G7): round by default — override --td-checkbox-radius (e.g. 6px) for a square box.
+ * v0.14.0 (liquid-glass G7): round by default — override --td-checkbox-radius (e.g. 6px) for a square box
+ * (v0.149.0: declared in check.css, which every .td-check reads it from — menu / tree / media-grid ticks too).
  */
 @layer td.tokens {
 	:root {
-		--td-checkbox-radius: 50%;
 		--td-checkbox-box: 1.25rem; /* v0.16.0: on :root (was .td-checkbox); --sm / --lg still set it on the element */
 	}
 }

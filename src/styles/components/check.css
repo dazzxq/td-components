@@ -14,6 +14,11 @@
  */
 /* v0.149.0 (K4): moved from tokens.css (--td-checkbox-color, read by ≥ 3 components, stays there) */
 @layer td.tokens {
+	:root {
+		/* v0.149.0: from checkbox.css — every .td-check (menu / tree / media-grid / chip-input ticks) is rounded by it */
+		--td-checkbox-radius: 50%;
+	}
+
 	:root, [data-td-theme] {
 		/* v0.14.1: resting border = the soft token (~1.5:1, below WCAG 1.4.11 by owner choice); hover: --td-control-border-hover */
 		--td-checkbox-border: var(--td-control-border-soft);

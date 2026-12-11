@@ -322,6 +322,11 @@ component legacy; peer Tailwind bỏ ở 0.11.0).
 - **Một file `td.css` duy nhất**, build bằng script node concat tất định từ `src/styles/*.css` theo manifest:
   prelude layer → tokens → foundations → components → utilities. File build được commit; CI build lại và diff.
   - Vite: `import '@dazzxq/td-components/td.css'`. PHP: `<link rel="stylesheet" nonce>`.
+  - v0.149.0 ([ADR 0055](decisions/0055-css-per-component.md)): cùng nguồn còn sinh `dist/css/` (`scripts/build-css-parts.mjs`):
+    `base.css` (layers + tokens + theme-dark + utilities, không class component), một file nguyên tử mỗi file nguồn,
+    `profiles/frontsite.css`, `manifest.json` (closure từng key, sắp theo thứ tự manifest). Đồ thị phụ thuộc khai tay ở
+    `src/styles/css-deps.json`, `scripts/css-deps.mjs` kiểm (var / keyframes / container đóng, lớp JS có CSS). Hành vi
+    `td.css` không đổi; `check:css-parts` so tương đương theo layer.
   - v0.96.0 ([ADR 0042](decisions/0042-modal-external-overlays-wp.md)): `compat/td-<hệ>.css` ở gốc package (không build,
     không `dist/`, không trong `td.css`) — rule **không layer**, chỉ `revert-layer`, để gỡ CSS không layer của môi trường
     chủ (đầu tiên: `td-wp-admin.css`). Lint: `src/styles/td-v096-wp-admin-compat-css.test.js`.
@@ -343,17 +348,20 @@ component legacy; peer Tailwind bỏ ở 0.11.0).
 | File | Layer | Nội dung |
 |---|---|---|
 | `src/styles/layers.css` | — | Câu khai báo thứ tự layer duy nhất (phải đứng đầu manifest) |
-| `src/styles/tokens.css` | `td.tokens` | Token public: type, spacing, gray, radius, shadow, z-index, motion, màu semantic, accent, control, button, bề mặt `--td-glass-*` (nền / viền / blur / shadow / lightbox / geometry; token deprecated 0.20.0) |
+| `src/styles/tokens.css` | `td.tokens` | Token **lõi** (v0.149.0, ADR 0055: được ≥ 3 component đọc): type, spacing, gray, radius, shadow, z-index, motion, touch, option row, màu semantic, accent, control, phần chung của button / bề mặt `--td-glass-*`. Token chỉ một tính năng đọc nằm đầu file tính năng (`button.css`, `check.css`, `switch.css`, `icon.css`, `glass.css`) |
 | `src/styles/theme-dark.css` | `td.tokens` | `:root[data-td-theme="dark"]` — dark **chỉ bật khi site đặt attribute**, không tự theo OS. 0.41.0: `light` / `auto` (`color-scheme`); nhánh tối của `auto` = bản sao **sinh lúc build** của mọi rule dark (`scripts/css-theme.mjs`, QĐ4 plan v0.41.0) |
 | `src/styles/glass.css` | `td.component` + `td.tokens` | Recipe `.td-glass-surface(--strong/--lg/--clear)`, nhóm bề mặt đặc (modal / loading / tooltip / scroll-top), `.td-glass-tint` + khối fallback (`.td-glass-dim` deprecated) |
 | `src/styles/utilities.css` | `td.utilities` | `.td-sr-only` |
 | `src/styles/manifest.json` | — | Thứ tự build |
+| `src/styles/css-deps.json` | — | v0.149.0: đồ thị CSS theo component (base, nút, profile, tag → key) cho `dist/css/` |
 | `td.css` (root) | — | File build (commit), `npm run build:css`; `npm run check:css` fail nếu cũ |
 
 ### Viết CSS cho component token-native
 
 1. Tạo `src/styles/components/<tên>.css`, bọc trong `@layer td.component { … }`, thêm vào `manifest.json`
-   (sau `glass.css`, trước `utilities.css`), chạy `npm run build:css`.
+   (sau `glass.css`, trước `utilities.css`) **và** một nút trong `src/styles/css-deps.json` (file + dep; tag vào `tags` nếu
+   nằm trong ma trận CSP), chạy `npm run build` (`check:css-parts` báo file mồ côi / var treo / lớp thiếu CSS). Token chỉ
+   component này đọc khai ở đầu chính file đó (`@layer td.tokens`), không thêm vào `tokens.css`.
 2. Chỉ đọc token (`var(--td-*)`); giá trị per-instance (vị trí, kích thước động) ghi bằng CSSOM
    `el.style.setProperty('--td-x', …)` — CSP cho phép.
 3. Class BEM `.td-x__el--mod`; trạng thái qua `aria-*` / `[hidden]` / `data-state`, không bật tắt class hiển thị.

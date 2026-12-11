@@ -15,7 +15,7 @@ Có hai kiểu component:
 `required`, reset theo form…). Xem [hướng dẫn Form](../guides/forms.md).
 
 Mọi import đều theo dạng `@dazzxq/td-components/<tên>` (xem [Cài đặt](../getting-started/installation.md)). Luôn
-nạp `td.css` một lần cho cả trang.
+nạp `td.css` một lần cho cả trang (hoặc chỉ CSS của component dùng trên trang: [CSS theo component](../guides/css-per-component.md)).
 
 **Render phía server (SSR) từ PHP:** dùng [adapter PHP](../guides/php-adapter.md) `php/td.php` ship kèm gói; danh sách helper `td_*` đầy đủ ở [Adapter PHP › Bảng hàm](../guides/php-adapter.md#bảng-hàm). Helper in đúng markup của component (control native, chạy không cần JS). Component không có helper PHP (menu, table, tabs, pagination, trigger
 lightbox, hovercard, drawer, repeater, sortable…) có mẫu markup ngay trong trang của nó (mục cấu trúc DOM / SSR).

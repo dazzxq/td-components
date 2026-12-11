@@ -174,6 +174,8 @@ namespace TdComponents {
         private static string $assets = 'dist';
         /** v0.64.0: parsed module-graph.json of the configured kit: null = not read yet, false = no file, else path => deps. */
         private static array|false|null $graph = null;
+        /** v0.149.0 (ADR 0055): parsed {kitDir}/dist/css/manifest.json (cssFiles), reset by configure(). */
+        private static ?array $cssManifest = null;
 
         /** SSR contract markers (ADR 0012): `data-td-ssr` value printed by element-mode helpers. */
         public const SSR_BUTTON = 'button@1';
@@ -569,6 +571,7 @@ namespace TdComponents {
             self::$ssrElements = $options['ssr_elements'] ?? false;
             self::$assets = $assets;
             self::$graph = null;
+            self::$cssManifest = null;
         }
 
         /** v0.64.0 (ADR 0034): 'source' or 'dist' (Td::configure(..., ['assets' => …])). */
@@ -783,6 +786,123 @@ namespace TdComponents {
         public static function stylesheetTag(?string $nonce = null): string
         {
             return '<link rel="stylesheet" href="' . self::e(self::assetBase() . '/td.css') . '"' . self::nonceAttr($nonce) . '>';
+        }
+
+        /**
+         * v0.149.0 (K2, ADR 0055): the per-component stylesheets of `{kitDir}/dist/css/` needed by `$keys` (keys of
+         * dist/css/manifest.json "components": an export short name such as 'button', 'input-field', 'lightbox', or an
+         * internal key such as 'field' / 'glass'), as dist/css/-relative paths: their closures merged, de-duplicated and
+         * sorted by the manifest "order" — 'base.css' first. One call per page: two separate lists on one page would load
+         * shared files twice and break the order. An unknown / empty / non-string key or an empty list throws
+         * InvalidArgumentException; a missing or malformed manifest throws RuntimeException.
+         * @param array<int,string> $keys
+         * @return array<int,string>
+         */
+        public static function cssFiles(array $keys): array
+        {
+            if ($keys === []) {
+                throw new InvalidArgumentException('Td::cssFiles: give at least one key');
+            }
+            $m = self::cssManifest();
+            $set = [];
+            foreach ($keys as $key) {
+                if (!is_string($key) || $key === '') {
+                    throw new InvalidArgumentException('Td::cssFiles: keys must be non-empty strings');
+                }
+                if (!array_key_exists($key, $m['components'])) {
+                    throw new InvalidArgumentException('Td::cssFiles: "' . $key . '" is not a key of dist/css/manifest.json');
+                }
+                foreach ($m['components'][$key] as $path) {
+                    $set[$path] = true;
+                }
+            }
+            $out = [];
+            foreach ($m['order'] as $path) {
+                if (isset($set[$path])) {
+                    $out[] = $path;
+                }
+            }
+            return $out;
+        }
+
+        /**
+         * v0.149.0 (K2, ADR 0055): one `<link rel="stylesheet">` per file of cssFiles($keys) (`{base}/dist/css/…`), base.css
+         * first, + optional nonce on each — print it INSTEAD of stylesheetTag(), before the site's own CSS. With
+         * assets 'source' (no minified mirror) it prints stylesheetTag() (td.css, a superset). For one fixed set prefer a
+         * kit profile (`{base}/dist/css/profiles/frontsite.css`, a single file); never mix a profile with these links.
+         * @param array<int,string> $keys
+         */
+        public static function stylesheetTags(array $keys, ?string $nonce = null): string
+        {
+            if (self::$assets !== 'dist') {
+                foreach ($keys as $key) {
+                    if (!is_string($key) || $key === '') {
+                        throw new InvalidArgumentException('Td::stylesheetTags: keys must be non-empty strings');
+                    }
+                }
+                return self::stylesheetTag($nonce);
+            }
+            $out = '';
+            foreach (self::cssFiles($keys) as $path) {
+                $out .= '<link rel="stylesheet" href="' . self::e(self::assetBase() . '/css/' . $path) . '"' . self::nonceAttr($nonce) . '>';
+            }
+            return $out;
+        }
+
+        /**
+         * v0.149.0: `{kitDir}/dist/css/manifest.json` ({"schema":1,"order":[…],"components":{key:[…]},…}), read once per
+         * configure(). Every path must be canonical (cssPathOk) and every closure path must be in "order".
+         * @return array{order: array<int,string>, components: array<string,array<int,string>>}
+         */
+        private static function cssManifest(): array
+        {
+            if (self::$cssManifest !== null) {
+                return self::$cssManifest;
+            }
+            $file = self::kitDir() . '/dist/css/manifest.json';
+            if (!is_file($file)) {
+                throw new RuntimeException('td-components: dist/css/manifest.json not found in the kit directory (kit < 0.149.0, '
+                    . 'or dist/ not copied)');
+            }
+            $raw = @file_get_contents($file);
+            if ($raw === false) {
+                throw new RuntimeException('td-components: dist/css/manifest.json is not readable');
+            }
+            try {
+                $data = json_decode($raw, true, 64, JSON_THROW_ON_ERROR);
+            } catch (\JsonException $e) {
+                throw new RuntimeException('td-components: dist/css/manifest.json is not valid JSON', 0, $e);
+            }
+            if (!is_array($data) || ($data['schema'] ?? null) !== 1 || !is_array($data['order'] ?? null)
+                || !self::isList($data['order']) || !is_array($data['components'] ?? null) || self::isList($data['components'])) {
+                throw new RuntimeException('td-components: dist/css/manifest.json must be {"schema":1,"order":[…],"components":{…}}');
+            }
+            $order = [];
+            foreach ($data['order'] as $path) {
+                if (!is_string($path) || !self::cssPathOk($path) || isset($order[$path])) {
+                    throw new RuntimeException('td-components: dist/css/manifest.json has an invalid "order" entry');
+                }
+                $order[$path] = true;
+            }
+            $components = [];
+            foreach ($data['components'] as $key => $list) {
+                if (!is_string($key) || $key === '' || !is_array($list) || !self::isList($list) || $list === []) {
+                    throw new RuntimeException('td-components: dist/css/manifest.json has an invalid component entry');
+                }
+                foreach ($list as $path) {
+                    if (!is_string($path) || !isset($order[$path])) {
+                        throw new RuntimeException('td-components: dist/css/manifest.json has a component path that is not in "order"');
+                    }
+                }
+                $components[$key] = $list;
+            }
+            return self::$cssManifest = ['order' => array_keys($order), 'components' => $components];
+        }
+
+        /** v0.149.0: `base.css` or `components/<name>.css` (lower-case letters, digits, '-'; an allowlist like graphPathOk). */
+        private static function cssPathOk(string $path): bool
+        {
+            return preg_match('~\A(?:base\.css|components/[a-z0-9][a-z0-9-]*\.css)\z~', $path) === 1;
         }
 
         private static function nonceAttr(?string $nonce): string
@@ -1491,6 +1611,12 @@ namespace {
     function td_stylesheet_tag(?string $nonce = null): string
     {
         return Td::stylesheetTag($nonce);
+    }
+
+    /** v0.149.0 (ADR 0055): Td::stylesheetTags() — the per-component stylesheets of $keys (base.css first). */
+    function td_stylesheet_tags(array $keys, ?string $nonce = null): string
+    {
+        return Td::stylesheetTags($keys, $nonce);
     }
 
     function td_icon(string $name, string $size = 'm', string $label = '', string $variant = ''): string
