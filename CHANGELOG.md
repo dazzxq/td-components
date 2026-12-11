@@ -4,14 +4,22 @@ All notable changes to **td-components** are documented here.
 
 ## Unreleased
 
+### Docs
+- Docs: tổ chức lại docs (AGENTS.md, docs-standard.md, lớp QA, roadmap Now/Next/Later, dọn plans).
+
+## 0.147.0
+
+### Added
+- `td-classes.json` (import `@dazzxq/td-components/classes.json`): danh sách tên class `td.css` định nghĩa, sinh bởi `npm run build:classes`, cổng `check:classes`; hướng dẫn [class-names](docs/guides/class-names.md) (dcms2 K7).
+
 ### Changed
 - Lightbox (K3, dcms2): `td-lightbox.js` không còn import tĩnh `td-menu.js` — menu tải về (≥ 2 biến thể) và menu
   "Thêm" nạp `td-menu.js` bằng `import()` lần đầu được mở (ARIA nút + cách mở giữ nguyên; lỗi tải → một
   `console.warn`, lightbox vẫn chạy). `sanitizeDownloadName` chuyển sang `src/utils/download-name.js`, `td-menu.js`
   vẫn re-export (API không đổi).
 
-### Docs
-- Docs: tổ chức lại docs (AGENTS.md, docs-standard.md, lớp QA, roadmap Now/Next/Later, dọn plans).
+### Tests
+- `td-media-field`: test khoá hành vi 0.146.0 — `focal-previews` có mặt mà JSON hỏng / rỗng thắng `pickerOptions.focalPreviews` (không dải); vắng attribute thì `pickerOptions.focalPreviews` áp dụng.
 
 ## 0.146.0
 

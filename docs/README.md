@@ -94,6 +94,7 @@ Chung:
 - [Giới hạn khi upload ảnh](guides/image-upload-limits.md) — `imageResize`: thu nhỏ / nén ảnh trong trình duyệt trước khi upload.
 - [WordPress & PHP](guides/wordpress-php.md) — tích hợp vào dwp và 135.
 - [Adapter PHP](guides/php-adapter.md) — `php/td.php`: import map, `td.css`, markup render phía server.
+- [Kiểm tra va chạm tên class (`td-classes.json`)](guides/class-names.md) — danh sách class kit định nghĩa, để host tự dò trùng.
 - [Nhúng vào trang lạ (td embed)](guides/embed.md) — đặt một số component vào shadow root trên trang của bên thứ ba (userscript, CMS).
 
 ## Nâng cấp
