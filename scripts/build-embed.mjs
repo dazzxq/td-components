@@ -428,7 +428,7 @@ export async function buildEmbed({ root = ROOT, minify = true } = {}) {
   const plugin = {
     name: 'td-embed',
     setup(b) {
-      b.onResolve({ filter: /^\.\/registry\.js$/ }, (a) => (a.importer === tdIcon ? { path: 'icons', namespace: 'td-embed' } : undefined));
+      b.onResolve({ filter: /^\.\/registry\.js$/ }, (a) => (a.importer === tdIcon || a.importer === iconRuntime ? { path: 'icons', namespace: 'td-embed' } : undefined));
       b.onResolve({ filter: /^\.\/core-names\.js$/ }, (a) => (a.importer === iconRuntime ? { path: 'core-names', namespace: 'td-embed' } : undefined));
       b.onResolve({ filter: /^\.\/css\.js$/ }, (a) => (dirname(a.importer) === embedDir ? { path: 'css', namespace: 'td-embed' } : undefined));
       b.onLoad({ filter: /.*/, namespace: 'td-embed' }, (a) => ({

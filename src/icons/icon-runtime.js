@@ -69,6 +69,73 @@ const site = new Map();
 const defOf = (name) => core.get(name) ?? site.get(name);
 /** a name with a definition installed now */
 const installed = (name) => core.has(name) || site.has(name);
+/** a name the runtime answers for: installed, or a core name whose geometry is not installed yet (lazy fallback) */
+const known = (name) => installed(name) || CORE_NAMES.has(name);
+
+// ---- Lazy fallback (ADR 0054) ---------------------------------------------------------------------------------------
+// A core name drawn before its geometry is installed (a name the host passes in: menu items, tabs, <td-icon name>…)
+// renders a PENDING svg at once (class / size / aria / data-icon final; no viewBox / paint / shapes) and starts ONE
+// dynamic import of the full registry for the page. When it lands, every pending svg is completed in place (same
+// markup as an eager render). A failed load warns once, forgets the pending svgs (they stay empty) and never retries.
+/** @type {Map<Element, string>} pending svg → its core icon name */
+const pending = new Map();
+/** core names that needed the lazy registry (tests / diagnostics) */
+const requested = new Set();
+let lazyStatus = /** @type {'idle'|'loading'|'loaded'|'failed'} */ ('idle');
+let lazyLoad = null;
+let loader = () => import('./registry.js');
+
+function loadAll() {
+  if (lazyLoad) return lazyLoad;
+  lazyStatus = 'loading';
+  lazyLoad = Promise.resolve()
+    .then(() => loader())
+    .then((mod) => {
+      installCoreIcons(mod.default);
+      lazyStatus = 'loaded';
+      pending.clear(); // anything still pending has no geometry anywhere (never expected)
+    }, (err) => {
+      lazyStatus = 'failed';
+      pending.clear();
+      if (typeof console !== 'undefined') {
+        console.warn(`td icons: the core icon registry could not be loaded (${err && err.message ? err.message : err}); icons not bundled with a component stay empty`);
+      }
+    });
+  return lazyLoad;
+}
+
+/**
+ * @internal test / diagnostics only: names that needed the lazy registry, pending svg count, load status.
+ * @returns {{ requested: string[], pending: number, status: 'idle'|'loading'|'loaded'|'failed' }}
+ */
+export function _iconLazyState() {
+  return { requested: [...requested], pending: pending.size, status: lazyStatus };
+}
+
+/**
+ * @internal node tests only: replace the registry loader (e.g. to simulate a failed load) before the first lazy load.
+ * @param {() => Promise<{ default: Record<string, object> }>} fn
+ */
+export function _setIconLoader(fn) {
+  loader = fn;
+}
+
+/** Attributes the markup contract puts AFTER viewBox / paint (lifted and put back when a pending svg is completed). */
+const TAIL_ATTRS = ['role', 'aria-label', 'aria-hidden', 'focusable'];
+
+/** Complete a pending svg in place: viewBox + paint attributes in contract order, then the shapes after any <title>. */
+function completePending(svg, def) {
+  const tail = [];
+  for (const a of TAIL_ATTRS) {
+    if (svg.hasAttribute(a)) {
+      tail.push([a, svg.getAttribute(a)]);
+      svg.removeAttribute(a);
+    }
+  }
+  paintAttrs(svg, def);
+  for (const [a, v] of tail) svg.setAttribute(a, v);
+  appendShapes(svg, def);
+}
 
 /**
  * Validate + deep-copy + freeze one definition. Throws on anything outside the allowlist.
@@ -122,21 +189,30 @@ export function installCoreIcons(defs) {
     if (!CORE_NAMES.has(name)) throw new TypeError(`installCoreIcons: "${name}" is not a core icon`);
     core.set(name, validate(name, def));
   }
+  // pending svgs whose geometry just arrived (the lazy registry, or the facade / a component imported later)
+  for (const [svg, name] of pending) {
+    const def = core.get(name);
+    if (def) {
+      pending.delete(svg);
+      completePending(svg, def);
+    }
+  }
 }
 
 /** @type {Map<string, string>} alias → core name (own keys only; never the prototype) */
 const ALIASES = new Map(Object.entries(CORE_ALIASES || {}));
 
 /**
- * Resolve a name to a registered icon name: the name itself when registered, else its alias target, else null.
+ * Resolve a name to a registered icon name: the name itself when registered (core — installed or not yet — or site),
+ * else its alias target, else null.
  * @param {string} name
  * @returns {string|null}
  */
 export function resolveIconName(name) {
   if (typeof name !== 'string') return null;
-  if (installed(name)) return name;
+  if (known(name)) return name;
   const target = ALIASES.get(name);
-  return target !== undefined && installed(target) ? target : null;
+  return target !== undefined && known(target) ? target : null;
 }
 
 /**
@@ -155,12 +231,18 @@ export function registerIcons(defs) {
   for (const [name, def] of staged) site.set(name, def); // all-or-nothing
 }
 
-/** @param {string} name @returns {boolean} registered (core / site) or an alias of a core icon */
+/**
+ * @param {string} name
+ * @returns {boolean} registered (site, or a core name — installed or not yet: it renders, lazily if needed) or an alias
+ */
 export function hasIcon(name) {
   return resolveIconName(name) !== null;
 }
 
-/** @returns {string[]} registered names (aliases not included — see resolveIconName) */
+/**
+ * @returns {string[]} installed names (aliases not included — see resolveIconName): core names in icons.json order, then
+ *   site icons in registration order. Without the facade (`./icons`) only the core icons installed so far are listed.
+ */
 export function listIcons() {
   const out = [];
   for (const name of CORE_NAMES) if (core.has(name)) out.push(name);
@@ -184,36 +266,48 @@ export function tdIcon(name, opts = {}) {
   }
   const { variant = 'outline' } = opts || {};
   // v0.104.0: variant 'filled' draws `<name>-filled` when registered, else the outline (no warning).
-  name = variant === 'filled' && installed(`${resolved}-filled`) ? `${resolved}-filled` : resolved;
-  return buildSvg(name, defOf(name), opts);
+  name = targetName(resolved, variant);
+  const def = defOf(name);
+  if (def) return buildSvg(name, def, opts);
+  // a core name whose geometry is not installed yet → pending svg, completed when the registry lands
+  const svg = buildSvg(name, null, opts);
+  if (lazyStatus === 'idle' || lazyStatus === 'loading') {
+    pending.set(svg, name);
+    requested.add(name);
+    loadAll();
+  }
+  return svg;
 }
 
-/** The SVG element of a definition, `data-icon` = name (markup contract above). */
-function buildSvg(name, def, opts) {
-  const { size = 'm', label = '', class: extra = '' } = opts || {};
-  const svg = document.createElementNS(SVG_NS, 'svg');
+/** v0.104.0: variant 'filled' draws `<name>-filled` when it exists (core or site), else the outline (no warning). */
+function targetName(resolved, variant) {
+  return variant === 'filled' && known(`${resolved}-filled`) ? `${resolved}-filled` : resolved;
+}
+
+/** class attribute + px size of an icon (markup contract). */
+function sizing(size, extra) {
   const classes = ['td-icon'];
-  if (typeof size === 'number' && Number.isInteger(size) && size >= 8 && size <= 128) {
-    svg.setAttribute('width', String(size));
-    svg.setAttribute('height', String(size));
-  } else {
-    classes.push(`td-icon--${SIZES.includes(size) ? size : 'm'}`);
-  }
+  let px = null;
+  if (typeof size === 'number' && Number.isInteger(size) && size >= 8 && size <= 128) px = String(size);
+  else classes.push(`td-icon--${SIZES.includes(size) ? size : 'm'}`);
   if (typeof extra === 'string') {
     for (const c of extra.split(/\s+/)) if (CLASS_RE.test(c)) classes.push(c);
   }
-  svg.setAttribute('class', classes.join(' '));
-  svg.setAttribute('data-icon', name);
-  svg.setAttribute('viewBox', def.viewBox);
-  if (def.paint === 'stroke') {
-    svg.setAttribute('fill', 'none');
-    svg.setAttribute('stroke', 'currentColor');
-    svg.setAttribute('stroke-width', '2');
-    svg.setAttribute('stroke-linecap', 'round');
-    svg.setAttribute('stroke-linejoin', 'round');
-  } else {
-    svg.setAttribute('fill', 'currentColor');
+  return { cls: classes.join(' '), px };
+}
+
+/** The SVG element of a definition, `data-icon` = name (markup contract above). `def` null → pending (no geometry). */
+function buildSvg(name, def, opts) {
+  const { size = 'm', label = '', class: extra = '' } = opts || {};
+  const svg = document.createElementNS(SVG_NS, 'svg');
+  const { cls, px } = sizing(size, extra);
+  if (px) {
+    svg.setAttribute('width', px);
+    svg.setAttribute('height', px);
   }
+  svg.setAttribute('class', cls);
+  svg.setAttribute('data-icon', name);
+  if (def) paintAttrs(svg, def);
   const text = typeof label === 'string' ? label.trim() : '';
   if (text) {
     svg.setAttribute('role', 'img');
@@ -225,12 +319,42 @@ function buildSvg(name, def, opts) {
     svg.setAttribute('aria-hidden', 'true');
   }
   svg.setAttribute('focusable', 'false');
+  if (def) appendShapes(svg, def);
+  return svg;
+}
+
+function paintAttrs(svg, def) {
+  svg.setAttribute('viewBox', def.viewBox);
+  if (def.paint === 'stroke') {
+    svg.setAttribute('fill', 'none');
+    svg.setAttribute('stroke', 'currentColor');
+    svg.setAttribute('stroke-width', '2');
+    svg.setAttribute('stroke-linecap', 'round');
+    svg.setAttribute('stroke-linejoin', 'round');
+  } else {
+    svg.setAttribute('fill', 'currentColor');
+  }
+}
+
+function appendShapes(svg, def) {
   for (const [tag, attrs] of def.nodes) {
     const el = document.createElementNS(SVG_NS, tag);
     for (const [k, v] of Object.entries(attrs)) el.setAttribute(k, v);
     svg.appendChild(el);
   }
-  return svg;
+}
+
+/**
+ * SSR adoption (ADR 0054): a slot whose icon geometry is not installed keeps a server-rendered child that already is
+ * that icon (one `svg.td-icon` with the same data-icon, class and px size as tdIcon would print) — no lazy load.
+ */
+function adoptsSsr(slot, name, size, extra) {
+  if (defOf(name) || slot.children.length !== 1) return false;
+  const svg = slot.children[0];
+  if (svg.localName !== 'svg' || svg.namespaceURI !== SVG_NS) return false;
+  const { cls, px } = sizing(size, extra);
+  return svg.getAttribute('data-icon') === name && svg.getAttribute('class') === cls
+    && svg.getAttribute('width') === px && svg.getAttribute('height') === px;
 }
 
 /**
@@ -245,11 +369,12 @@ export function fillIconSlots(root, selector = '[data-td-icon]') {
   for (const slot of root.querySelectorAll(selector)) {
     const rawSize = slot.getAttribute('data-td-icon-size') || 'm';
     const size = /^\d+$/.test(rawSize) ? Number(rawSize) : rawSize;
-    const svg = tdIcon(slot.getAttribute('data-td-icon'), {
-      size,
-      class: slot.getAttribute('data-td-icon-class') || '',
-      variant: slot.getAttribute('data-td-icon-variant') || 'outline',
-    });
+    const name = slot.getAttribute('data-td-icon');
+    const extra = slot.getAttribute('data-td-icon-class') || '';
+    const variant = slot.getAttribute('data-td-icon-variant') || 'outline';
+    const resolved = resolveIconName(name);
+    if (resolved !== null && adoptsSsr(slot, targetName(resolved, variant), size, extra)) continue;
+    const svg = tdIcon(name, { size, class: extra, variant });
     slot.replaceChildren(...(svg ? [svg] : []));
   }
 }
