@@ -82,12 +82,17 @@ describe('Td::cssFiles / Td::stylesheetTags (v0.149.0)', opts, () => {
 
   test('assets "source": stylesheetTags falls back to the td.css link (a superset); keys are still type-checked', () => {
     const kitDir = fixtureKit(null);
-    const [t, bad] = runPhp([
+    const [t, bad, empty, flat] = runPhp([
       { fn: 'Td::stylesheetTags', args: [['button'], 'n1'] },
       { fn: 'Td::stylesheetTags', args: [[2]] },
+      { fn: 'Td::stylesheetTags', args: [[]] },
+      { fn: 'td_stylesheet_tags', args: [[]] },
     ], { baseUrl: BASE, kitDir, options: { assets: 'source' } });
     assert.equal(t.out, `<link rel="stylesheet" href="${BASE}/td.css" nonce="n1">`);
     assert.equal(bad.error, 'InvalidArgumentException');
+    // an empty list throws in every asset mode (review v0.149.0), not only through cssFiles() in dist mode
+    assert.equal(empty.error, 'InvalidArgumentException');
+    assert.equal(flat.error, 'InvalidArgumentException');
   });
 
   test('configure() resets the cached manifest: kit A then kit B answers from B', () => {

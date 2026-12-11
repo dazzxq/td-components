@@ -834,6 +834,9 @@ namespace TdComponents {
          */
         public static function stylesheetTags(array $keys, ?string $nonce = null): string
         {
+            if ($keys === []) {
+                throw new InvalidArgumentException('Td::stylesheetTags: at least one key is required');
+            }
             if (self::$assets !== 'dist') {
                 foreach ($keys as $key) {
                     if (!is_string($key) || $key === '') {
