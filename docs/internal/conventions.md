@@ -83,6 +83,10 @@ và manifest giữ dạng máy đọc được. Đổi cấu trúc `manifest.jso
 - Menu dropdown portal ra `document.body` với `position: fixed`.
 - Modal/empty-state dùng `<button>` HTML thường, không phụ thuộc `td-button`. Icon là SVG inline, không Font Awesome
   (ngoại lệ: attribute `icon` của `td-button` nhận class icon của host).
+- Icon core trong component (0.148.0, [ADR 0054](decisions/0054-icons-per-import.md)): import `../icons/icon-runtime.js` (không
+  import facade `td-icon.js`) + `import '../icons/uses/<basename>.js';`; mọi tên icon core module tự vẽ khai trong
+  `src/icons/icon-uses.json` (chuỗi trùng tên mà không phải icon → `notIcons`). `check:icons` chạy bộ dò độc lập
+  `scripts/check-icon-uses.mjs` chặn thiếu khai / thiếu import / cạnh tới registry.
 - Tabs đổi active bằng cập nhật DOM trực tiếp để indicator trượt mượt; toggle cập nhật DOM nhẹ để transition chạy.
 - `TdModal.loading()` đã bỏ, dùng `TdLoading.show()/hide()`.
 - `td-modal` mặc định không đóng khi click backdrop và không đóng bằng ESC; opt-in `backdropCloses` / `escapeCloses` ([ADR 0006](decisions/0006-modal-no-backdrop-close.md), [modal.md](../components/modal.md)).

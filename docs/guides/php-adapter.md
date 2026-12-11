@@ -131,7 +131,9 @@ Thứ tự khuyến nghị trong `<head>` — **stylesheet → import map → mo
 - **0.64.0:** khi thư mục kit có `module-graph.json`, sau các module được nêu tên, hàm in thêm **mọi module chúng import tĩnh**
   (trực tiếp hoặc gián tiếp). Phần thêm này sắp theo đường dẫn, không trùng giữa các tên. Trình duyệt nhờ vậy tải song song
   cả chuỗi, không phải tải xong tầng này mới biết tầng sau. Thư mục kit thiếu file thì in như 0.25 (chỉ các tên).
-  Module nạp lười bằng `import()` (ví dụ `td-modal.js` cho hộp xác nhận) không được preload.
+  Module nạp lười bằng `import()` (ví dụ `td-modal.js` cho hộp xác nhận) không được preload — kể cả registry icon đầy đủ
+  `src/icons/registry.js` (0.148.0: component chỉ import tĩnh icon nó tự vẽ). Icon SSR của `td_icon()` được `fillIconSlots` / `<td-icon>`
+  giữ nguyên, không kích hoạt tải registry ([Icon](../components/icons.md#tải-icon-theo-component-01480)).
 - Tên không phải module JS của kit (`'td.css'`, `'app'`, gõ nhầm…), tên rỗng hoặc không phải chuỗi →
   `InvalidArgumentException`.
 - `href` và nonce được escape. Với CSP nonce, truyền cùng `$nonce` như các thẻ khác.

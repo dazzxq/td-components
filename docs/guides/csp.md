@@ -97,6 +97,11 @@ Những thứ **không** cần và **không nên** thêm vì kit:
 - `data:` / `blob:` trong `img-src` (trừ khi bật `preview` của `td-dropzone`, xem bảng nguồn ảnh bên dưới) — td.css không có `url()`, icon là SVG dựng bằng DOM. Chevron của select trước nâng cấp (0.51.1) là `linear-gradient` — không phải tài nguyên ảnh, `img-src` không chi phối. (Site có thể cần vì lý do
   khác, ví dụ icon CSS riêng dùng `mask-image: url("data:…")` — `img-src` **có** chi phối `mask-image`.)
 
+Icon tải lười (0.148.0): khi trang dùng một tên icon core mà component đã import không tự mang, runtime tải `src/icons/registry.js`
+bằng `import()` động — một module script **cùng thư mục kit** (cùng origin với các module kit khác), nên `script-src 'self'` (hoặc
+origin bạn host kit) là đủ; không có `<script>` inline, không `eval`. Gate: case `td-icons-lazy` của `npm run test:csp`.
+Chi tiết: [Icon](../components/icons.md#tải-icon-theo-component-01480).
+
 Vì sao giữ `'self'` cạnh nonce trong `script-src`: một số chỗ in `<link rel="modulepreload">` **không có nonce** (ví dụ
 WordPress in modulepreload cho dependency của script module). `'self'` cho phép các file cùng origin đó.
 

@@ -16,7 +16,8 @@ src/feedback/            modal, modal-stack, toast, tooltip, loading, … (API i
 src/display/             table, tabs, pagination, empty-state, tree, carousel, … (nhiều hơn)
 src/utils/               escape, css-safe, datetime, dom-utils, layers, inert-lock, scroll-lock, floating
 src/styles/              tokens + component CSS → build td.css (manifest.json)
-src/icons/               icon registry (Lucide)
+src/icons/               icon registry (Lucide); 0.148.0 (ADR 0054): icon-runtime.js + core-names.js (lõi), td-icon.js (facade cài
+                         registry.js đầy đủ), core/<tên>.js + uses/<module>.js (sinh từ icon-uses.json), runtime.js (./icons/runtime)
 src/theme/               bộ sinh palette `td-theme` (CLI + `./theme`)
 src/embed/               bản nhúng (mount / registry)
 src/vendor/              engine vendor hoá (rich text)

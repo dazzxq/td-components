@@ -72,7 +72,7 @@ node_modules/@dazzxq/td-components/
 ├── php/td.php        ← adapter PHP chính thức (import map, <link> td.css, markup SSR)
 ├── src/
 │   ├── base/ form/ feedback/ display/   mỗi component một file (danh sách: components/README.md); base/ có TdBaseElement, TdFormElement, td-sample
-│   ├── icons/        registry icon + <td-icon>
+│   ├── icons/        registry icon + <td-icon>; 0.148.0: icon-runtime.js, core/ (mỗi icon một file), uses/ (icon của từng component)
 │   ├── utils/        dom-utils, datetime, form-validation, breakpoints, external-overlay, thumb-loader, …
 │   ├── theme/        bộ sinh palette (subpath ./theme, lõi của CLI td-theme)
 │   ├── embed/        nguồn của bundle ./embed (guides/embed.md)
@@ -118,6 +118,10 @@ import { TdModal } from '@dazzxq/td-components/modal';
 
 TdToast.success('Đã lưu');
 ```
+
+Từ 0.148.0 mỗi component chỉ kéo theo các icon core nó tự vẽ (không còn cả registry 241 icon, nhẹ đi khoảng 11 KB gzip
+mỗi entry); tên icon core do bạn truyền mà component không tự vẽ được tải bù một lần. Muốn mọi tên core có sẵn đồng bộ:
+import thêm `@dazzxq/td-components/icons` hoặc dùng barrel. Chi tiết: [Icon](../components/icons.md#tải-icon-theo-component-01480).
 
 Chỉ import qua các **subpath có trong bảng export** (xem [cuối trang](#danh-sách-subpath-được-export)). Đường dẫn sâu
 như `@dazzxq/td-components/src/utils/layers.js` bị `exports` chặn trong bundler: đó là file nội bộ, có thể đổi bất kỳ
@@ -246,6 +250,7 @@ sẽ bị dịch thành `/vendor/td-components-0.96.2/button` (không tồn tạ
   "imports": {
     "@dazzxq/td-components": "/vendor/td-components-0.96.2/index.js",
     "@dazzxq/td-components/icons": "/vendor/td-components-0.96.2/src/icons/td-icon.js",
+    "@dazzxq/td-components/icons/runtime": "/vendor/td-components-0.96.2/src/icons/runtime.js",
     "@dazzxq/td-components/icon-element": "/vendor/td-components-0.96.2/src/icons/td-icon-element.js",
     "@dazzxq/td-components/base": "/vendor/td-components-0.96.2/src/base/td-base-element.js",
     "@dazzxq/td-components/form-element": "/vendor/td-components-0.96.2/src/base/td-form-element.js",
@@ -352,6 +357,11 @@ $tdMap = [
 <script type="importmap"><?= json_encode(['imports' => $tdMap], JSON_UNESCAPED_SLASHES) ?></script>
 <script type="module" src="/assets/js/app.js"></script>
 ```
+
+Icon (0.148.0): component import các file nhỏ trong `src/icons/core/` và `src/icons/uses/` bằng đường dẫn tương đối — không cần
+thêm mục import map, nhưng số request nhiều hơn (mỗi component +1 file `uses/` + mỗi icon nó vẽ một file `core/`). File
+`src/icons/registry.js` chỉ được tải (một lần, `import()` động) khi trang dùng một tên icon core mà không component nào đã
+import tự mang; nó nằm sẵn trong thư mục kit đã copy.
 
 ### Bước 4: cache và nâng cấp
 
@@ -564,6 +574,7 @@ Nguồn: `package.json#exports`.
 | `@dazzxq/td-components/pagination` | `src/display/td-pagination.js` | `<td-pagination>`, `TdPagination` |
 | `@dazzxq/td-components/empty-state` | `src/display/td-empty-state.js` | `<td-empty-state>`, `TdEmptyState` |
 | `@dazzxq/td-components/icons` | `src/icons/td-icon.js` | Hàm icon (`tdIcon`, `registerIcons`, …) |
+| `@dazzxq/td-components/icons/runtime` | `src/icons/runtime.js` | Hàm icon không kèm registry đầy đủ (0.148.0, [Icon](../components/icons.md#iconsruntime--api-icon-không-kèm-registry)) |
 | `@dazzxq/td-components/icon-element` | `src/icons/td-icon-element.js` | `<td-icon>`, `TdIconElement` |
 | `@dazzxq/td-components/icons.json` | `src/icons/icons.json` | Dữ liệu icon (JSON) |
 | `@dazzxq/td-components/dom-utils` | `src/utils/dom-utils.js` | Tiện ích DOM |

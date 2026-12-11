@@ -10,7 +10,7 @@ Kiểm thử là bằng chứng chạy được; mọi lời "đạt" trong docs
 
 | Tầng | Công cụ / nơi | Chứng minh gì | Engine |
 |---|---|---|---|
-| Tĩnh (`check:*`) | `scripts/build-*.mjs --check`, `check-stories` | Đầu ra sinh ra (`td.css`, icon, engine + policy rich-text, `dist/`, embed) khớp từng byte với nguồn; lint CSS hover / nhấn / breakpoint; story hợp lệ | không cần |
+| Tĩnh (`check:*`) | `scripts/build-*.mjs --check`, `check-stories`, `check-icon-uses` | Đầu ra sinh ra (`td.css`, icon, engine + policy rich-text, `dist/`, embed) khớp từng byte với nguồn; lint CSS hover / nhấn / breakpoint; story hợp lệ; tên icon core mỗi module tự vẽ đã khai trong `icon-uses.json` (0.148.0) | không cần |
 | Docs (`check:docs`) | `scripts/check-docs.mjs` + `docs-map.json` + `docs-anchors.json` | Link nội bộ + anchor tồn tại; mọi tag / export công khai có trang docs được catalog link; metadata plan `work/active`; anchor cũ của trang components / guides / customization không mất | không cần |
 | Đơn vị (node) | `node --test` + DOM shim: `src/**/*.test.js`, `test/php`, `test/tokens`, `test/dist`, `test/embed`, `bin/` | Logic thuần, luật CSS tĩnh, PHP helper (chạy PHP thật qua harness), build script | Node, không trình duyệt |
 | Trình duyệt | `@web/test-runner` + Playwright: `*.browser-test.js`, `*.engines.browser-test.js` | Hành vi component thật (lifecycle, focus, form, pre-upgrade). File `*.engines.*` chạy ở cả 3 engine; file thường chỉ Chromium | Chromium; `engines` thêm Firefox + WebKit |

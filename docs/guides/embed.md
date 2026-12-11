@@ -191,6 +191,8 @@ Embed chỉ mang bảy icon: `info`, `success`, `warning`, `error`, `close`, `ey
 Tên khác không vẽ gì (như light DOM với tên lạ). Cần thêm icon thì gọi `registerIcons({ ten: { viewBox, nodes } })`
 (export từ embed, cùng định dạng như light DOM, xem [Icon](../components/icons.md)) trước khi tạo element dùng nó.
 Icon dùng chung nhiều nơi thì nên xin thêm vào bộ của kit (`scripts/embed-manifest.json`).
+Embed không tải icon lười như light DOM 0.148.0 ([Icon](../components/icons.md#tải-icon-theo-component-01480)): bộ icon trên nằm sẵn trong bundle,
+và build báo lỗi nếu một component đóng gói vẽ icon ngoài bộ.
 
 ## Giới hạn
 

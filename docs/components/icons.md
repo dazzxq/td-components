@@ -9,12 +9,13 @@ cũng không dùng font icon (Font Awesome…) cho UI mới.
 
 | | |
 |---|---|
-| Import | `import { tdIcon, registerIcons, hasIcon, listIcons, resolveIconName } from '@dazzxq/td-components/icons'` · façade: `import '@dazzxq/td-components/icon-element'` (class: `import { TdIconElement } from '@dazzxq/td-components/icon-element'`, hoặc từ entry gốc `@dazzxq/td-components` từ 0.16.0) · dữ liệu: `@dazzxq/td-components/icons.json` |
+| Import | `import { tdIcon, registerIcons, hasIcon, listIcons, resolveIconName } from '@dazzxq/td-components/icons'` · không kèm registry đầy đủ (0.148.0): `@dazzxq/td-components/icons/runtime` ([xem dưới](#tải-icon-theo-component-01480)) · façade: `import '@dazzxq/td-components/icon-element'` (class: `import { TdIconElement } from '@dazzxq/td-components/icon-element'`, hoặc từ entry gốc `@dazzxq/td-components` từ 0.16.0) · dữ liệu: `@dazzxq/td-components/icons.json` |
 | Loại | API JS (hàm) + custom element tuỳ chọn `<td-icon>` |
 | Form-associated | không |
 | Từ phiên bản | 0.6.0 ([ADR 0010](../internal/decisions/0010-icon-registry.md)); alias từ 0.18.0 |
 
-Module `./icons` **không có side effect** khi import (không định nghĩa element nào). Chỉ `./icon-element` mới định
+Module `./icons` không định nghĩa element nào; từ 0.148.0 import nó **cài toàn bộ icon core** vào runtime dùng chung
+(vì thế nó nằm trong `sideEffects` của `package.json`). Chỉ `./icon-element` mới định
 nghĩa `<td-icon>` — và từ 0.16.0 entry gốc `@dazzxq/td-components` (barrel) cũng import nó, nên import barrel là có
 `<td-icon>`. Từ 0.17.0 entry gốc cũng re-export `tdIcon`, `registerIcons`, `hasIcon`, `listIcons`, `fillIconSlots`
 (`import { tdIcon } from '@dazzxq/td-components'`); `svgStringToDefinition` / `renderIconDefinition` vẫn chỉ có ở
@@ -350,15 +351,52 @@ cục.
 Nhiều component nhận **tên icon** trực tiếp: `td-button icon="download"`, `td-tabs` (`tabs[].icon`), `td-empty-state
 icon="search"`, thanh công cụ của lightbox, mục của menu… Icon bạn `registerIcons()` dùng được ở tất cả những chỗ này.
 
+## Tải icon theo component (0.148.0)
+
+Từ 0.148.0 mỗi component chỉ kéo theo **những icon core nó tự vẽ** (nút đóng của modal, dấu tích của checkbox…), không
+còn kéo cả registry 241 icon. Import `@dazzxq/td-components/checkbox` một mình nhẹ đi khoảng 11 KB gzip; đo từng entry
+ở `test/dist/icon-closure.test.js` ([ADR 0054](../internal/decisions/0054-icons-per-import.md)).
+
+- **Import `./icons` hoặc entry gốc `@dazzxq/td-components`**: như trước — cài đủ icon core, mọi tên vẽ đồng bộ,
+  `listIcons()` y hệt 0.146.0.
+- **Chỉ import component** (`./button`, `./lightbox`…): icon của chính component vẽ đồng bộ. Tên icon core **do bạn
+  truyền vào** mà component không tự vẽ (`td-button icon="calendar"`, `<td-icon name="star">`) vẫn hiện: kit chèn ngay
+  một `<svg>` đúng class / `data-icon` / kích thước / `aria-*` nhưng chưa có hình, rồi tải registry đầy đủ **một lần**
+  (dynamic `import()`, file `registry.js` cạnh runtime) và điền hình vào đúng các SVG đó. Bố cục không nhảy (kích thước
+  đã đúng từ đầu).
+- **Tải lỗi** (mạng, file thiếu khi vendor): các SVG chờ để trống, `console.warn` **một lần**, không thử lại, không ném lỗi.
+  Không quay về `<i>` cũ vì `hasIcon()` đã trả `true`.
+- Muốn mọi tên core đồng bộ mà vẫn import lẻ: import thêm `@dazzxq/td-components/icons` (một lần, ở đâu cũng được — kể
+  cả sau component).
+- **CSP**: chunk tải sau là một module script cùng origin với kit — `script-src 'self'` (hoặc origin CDN của kit) là
+  đủ, không cần thêm gì. Xem [CSP](../guides/csp.md).
+- **Import map không bundler**: mỗi component thêm một module `uses/…` và một file nhỏ cho mỗi icon (`core/…`) — nhiều
+  request hơn, đều nằm trong thư mục kit đã vendor, không cần thêm mục import map.
+
+### `./icons/runtime` — API icon không kèm registry
+
+`import { … } from '@dazzxq/td-components/icons/runtime'` cho site tự vẽ icon (`registerIcons`) và import component lẻ, không
+muốn kéo registry đầy đủ. Không có side effect.
+
+| Export | Như ở `./icons` | Khác biệt |
+|---|---|---|
+| `tdIcon`, `fillIconSlots` | có | Tên core chưa cài → SVG chờ + tải bù (như trên). |
+| `registerIcons` | có | Cùng kiểm tra, cùng lỗi trùng tên (kể cả tên core chưa cài). |
+| `hasIcon`, `resolveIconName` | có | Tên core luôn được coi là có (đã cài hay chưa). |
+| `listIcons` | có | Chỉ tên **đã cài** (icon core của component đã import + icon site). |
+
+`svgStringToDefinition` / `renderIconDefinition` / `SVG_*` chỉ có ở `./icons`. Dùng `./icons` khi cần mọi tên core đồng bộ
+(ô chọn icon, trang liệt kê icon); dùng `./icons/runtime` khi chỉ vẽ icon site + icon của component.
+
 ## API (`@dazzxq/td-components/icons`)
 
 | Hàm | Chữ ký | Mô tả |
 |---|---|---|
 | `tdIcon` | `(name: string, opts?: { size?: 's'\|'m'\|'l'\|number, label?: string, class?: string, variant?: 'outline'\|'filled' }) => SVGSVGElement \| null` | Dựng phần tử SVG bằng `createElementNS`. Tên không tồn tại → `null` + `console.warn('tdIcon: unknown icon "…"')`. Mỗi lần gọi trả về một node **mới**. |
 | `registerIcons` | `(defs: Record<string, IconDef>) => void` | Đăng ký icon của site. Ném lỗi nếu có mục không hợp lệ (xem dưới). |
-| `hasIcon` | `(name: string) => boolean` | Tên đã có trong registry chưa (tính cả alias từ 0.18.0). |
+| `hasIcon` | `(name: string) => boolean` | Tên đã có chưa (tính cả alias từ 0.18.0). Từ 0.148.0: icon đã cài **hoặc** là tên core (kể cả khi registry đầy đủ chưa tải). |
 | `resolveIconName` | `(name: string) => string \| null` | Tên đã đăng ký → chính nó; alias → tên core đích; không có → `null`. (0.18.0) |
-| `listIcons` | `() => string[]` | Mọi tên hiện có (core + đã đăng ký), theo thứ tự thêm. Không gồm alias. |
+| `listIcons` | `() => string[]` | Mọi tên đã cài: icon core theo thứ tự `icons.json`, rồi icon site theo thứ tự đăng ký. Không gồm alias. Có `./icons` / entry gốc → đủ core (y hệt trước 0.148.0, kể cả khi component được import trước); chỉ có `./icons/runtime` → chỉ icon core đã cài. |
 | `fillIconSlots` | `(root: ParentNode, selector?: string) => void` | Tìm mọi phần tử khớp `selector` (mặc định `[data-td-icon]`, tên icon ở `data-td-icon="tên"`) trong `root` và thay nội dung bằng icon (tuỳ chọn `data-td-icon-size`, `data-td-icon-class`, `data-td-icon-variant`). Dùng khi bạn render HTML chuỗi (xem [base-element](base-element.md)). Gọi lại nhiều lần vẫn đúng. |
 | `svgStringToDefinition` | `(str: string) => IconDef \| null` | Chuyển chuỗi SVG thành định nghĩa đã kiểm tra, hoặc `null`. Dùng cho dữ liệu cũ (ví dụ `icon` của `td-empty-state` là chuỗi SVG). |
 | `renderIconDefinition` | `(def: IconDef, opts?: { size?, class? }) => SVGSVGElement \| null` | Vẽ một định nghĩa mà không đăng ký (`data-icon="custom"`). Định nghĩa được kiểm tra lại, không hợp lệ → `null`. |
@@ -452,6 +490,10 @@ trong ba cách dưới, cả ba ra cùng một `svg.td-icon[data-icon]` đầy �
 
 Component tự render (thẻ `<td-*>`, `TdMenu`, `TdModal`…) tự điền icon của nó — ba cách trên chỉ cho markup **bạn** in ra.
 
+Từ 0.148.0 `fillIconSlots` **giữ** SVG render sẵn khi slot chỉ chứa đúng một `svg.td-icon` khớp tên, class và kích thước
+— kể cả khi registry đầy đủ chưa tải: markup SSR từ `td_icon()` không bị vẽ lại và không kích hoạt tải bù. SVG không khớp
+thì bị thay như trước.
+
 ## Tuỳ biến giao diện
 
 | Token | Mặc định | Tác dụng |
@@ -494,16 +536,21 @@ Class: `.td-icon` (khối), `.td-icon--s|m|l`; thuộc tính nhận diện `data
    0039](../internal/decisions/0039-owner-drawn-icons.md)). Đúng **một** trong hai.
 2. Thêm mục cùng tên vào `src/icons/icons-search.json` (nhãn + từ khoá EN / VI); khoá phải khớp **đúng** tập tên của
    `icons.json`.
-3. `npm run build:icons` → sinh lại `src/icons/registry.js` và `src/icons/icons-search.js` (file sinh ra, không sửa tay).
-4. `npm run check:icons` (có trong `npm test`) báo lỗi nếu hai file sinh ra lệch nguồn, metadata thiếu / thừa khoá, hoặc
-   icon thiếu cả `lucide` lẫn `source`.
+3. `npm run build:icons` → sinh lại `src/icons/registry.js`, `src/icons/icons-search.js`, `src/icons/core-names.js`,
+   `src/icons/core/<tên>.js` (mỗi icon một file) và `src/icons/uses/<module>.js` (file sinh ra, không sửa tay).
+4. `npm run check:icons` (có trong `npm test`) báo lỗi nếu file sinh ra lệch nguồn, metadata thiếu / thừa khoá, icon thiếu
+   cả `lucide` lẫn `source`, hoặc (0.148.0) bộ dò độc lập `scripts/check-icon-uses.mjs` thấy một module vẽ tên icon core
+   mà không khai.
+
+Component dùng icon core (0.148.0): khai tên vào `src/icons/icon-uses.json` (`"src/…/td-x.js": { "icons": [...] }`; chuỗi
+trùng tên icon mà không phải icon → `notIcons`), import `../icons/icon-runtime.js` (không import `td-icon.js`) và
+`import '../icons/uses/td-x.js';`, rồi `npm run build:icons`.
 
 Thêm alias: thêm `"<alias>": "<tên core>"` vào mục `aliases` rồi `npm run build:icons`. Build báo lỗi nếu alias trùng
 tên một icon core, sai dạng tên, hoặc trỏ tới icon không tồn tại.
 
 Giấy phép: hình học từ [Lucide](https://lucide.dev) (ISC; phần kế thừa Feather: MIT), xem `THIRD_PARTY_NOTICES.md` trong
-gói. Tập icon cố ý nhỏ: registry theo tên không tree-shake từng icon, nên dung lượng được giữ bằng cách chỉ thêm icon
-kit thực sự dùng.
+gói. Tập icon cố ý nhỏ: `./icons` và entry gốc vẫn kéo cả registry, nên chỉ thêm icon kit thực sự dùng.
 
 ## Lưu ý & lỗi thường gặp
 

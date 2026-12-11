@@ -4,6 +4,18 @@ All notable changes to **td-components** are documented here.
 
 ## Unreleased
 
+### Added
+- Export `@dazzxq/td-components/icons/runtime` (`src/icons/runtime.js`): `tdIcon`, `registerIcons`, `hasIcon`, `listIcons`, `resolveIconName`, `fillIconSlots` không kèm registry icon đầy đủ, không side effect ([Icon](docs/components/icons.md#iconsruntime--api-icon-không-kèm-registry), [ADR 0054](docs/internal/decisions/0054-icons-per-import.md)). Có trong `td_import_map()`.
+
+### Changed
+- Icon theo import (K1, dcms2 frontsite): mỗi component chỉ import tĩnh các icon core nó tự vẽ (`src/icons/uses/` + `src/icons/core/`, sinh từ `src/icons/icon-uses.json`), không còn kéo `registry.js` 241 icon. gzip closure: checkbox 26,6 → 15,1 KB, button 27,3 → 15,7, toggle 28,1 → 16,7, toast 28,0 → 16,5, input-field 33,2 → 22,0, modal 37,1 → 25,7, menu 36,5 → 25,0, dropdown 48,4 → 36,9, lightbox 41,3 → 30,1. Tên icon core do host truyền mà component không tự vẽ: SVG đúng class / kích thước / `aria-*` hiện ngay, hình điền sau **một** lần tải lười `registry.js`; lỗi tải → icon trống + một `console.warn`. `./icons` và entry gốc giữ nguyên hành vi (cài đủ core, `listIcons()` cùng phần tử, cùng thứ tự với 0.146.0). `hasIcon` = đã cài hoặc là tên core.
+- `fillIconSlots` / `<td-icon>` giữ SVG render sẵn (SSR `td_icon()`) khớp tên, class, kích thước — không vẽ lại, không tải registry.
+- `./icons` (`src/icons/td-icon.js`) vào `sideEffects` (cài icon core khi import), cùng `src/icons/uses/*.js`.
+- Embed: tập icon con vẫn nằm sẵn trong bundle (không lazy); build lỗi nếu component đóng gói vẽ icon ngoài `embed-manifest.json`. gzip 34 942 → 35 781 byte (mã lazy của runtime), budget giữ nguyên.
+
+### Tests
+- `test/dist/icon-closure.test.js` (closure tĩnh + ngân sách gzip từng entry), `scripts/check-icon-uses.mjs` trong `check:icons` (+ `test/dist/check-icon-uses.test.js`), `src/icons/icon-runtime.test.js`, browser: lazy / SSR / thứ tự `listIcons` / `./icon-element` / `./icons/runtime` / lưới frontsite no-lazy / clone SVG chờ (page-actions, lightbox "Thêm"), case CSP `td-icons-lazy`, parity PHP `core-names.js`.
+
 ### Docs
 - Docs: tổ chức lại docs (AGENTS.md, docs-standard.md, lớp QA, roadmap Now/Next/Later, dọn plans).
 
