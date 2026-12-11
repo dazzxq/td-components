@@ -160,6 +160,7 @@
   "sideEffects": [
     "*.css",
     "./src/base/sample/td-sample.js",
+    "./src/icons/td-icon.js",
     "./src/icons/td-icon-element.js",
     "./src/feedback/td-progress.js",
     "./src/feedback/td-alert.js",

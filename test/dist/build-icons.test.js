@@ -8,7 +8,7 @@ import { mkdtempSync, mkdirSync, writeFileSync, readFileSync, rmSync } from 'nod
 import { tmpdir } from 'node:os';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { buildIconOutputs } from '../../scripts/build-icons.mjs';
+import { buildIconOutputs, buildIconModules } from '../../scripts/build-icons.mjs';
 
 const SCRIPT = join(dirname(fileURLToPath(import.meta.url)), '..', '..', 'scripts', 'build-icons.mjs');
 const dirs = [];
@@ -67,6 +67,18 @@ describe('buildIconOutputs', () => {
   });
 });
 
+describe('buildIconModules (v0.148.0)', () => {
+  test('core-names.js: every core name in icons.json order + the aliases, no geometry', async () => {
+    const files = buildIconModules(iconsJson());
+    const text = files.get('src/icons/core-names.js');
+    assert.ok(text.includes('export const CORE_NAMES = new Set(["minus","align-none"]);'), text);
+    assert.ok(text.includes('export const aliases = {"dash":"minus"};'), text);
+    assert.ok(!text.includes('M5 12h14'));
+    const mod = await import(`data:text/javascript,${encodeURIComponent(text)}`);
+    assert.deepEqual([...mod.CORE_NAMES], ['minus', 'align-none']);
+  });
+});
+
 describe('build-icons script (--root fixture)', () => {
   function fixture() {
     const root = mkdtempSync(join(tmpdir(), 'td-icons-'));
@@ -84,6 +96,7 @@ describe('build-icons script (--root fixture)', () => {
     assert.equal(r.status, 1);
     assert.match(r.stderr, /src\/icons\/registry\.js is stale/);
     assert.match(r.stderr, /src\/icons\/icons-search\.js is stale/);
+    assert.match(r.stderr, /src\/icons\/core-names\.js is stale/);
     r = run(root);
     assert.equal(r.status, 0, r.stderr);
     assert.match(readFileSync(join(root, 'src', 'icons', 'icons-search.js'), 'utf8'), /"align-none"/);
@@ -94,7 +107,7 @@ describe('build-icons script (--root fixture)', () => {
     r = run(root, '--check');
     assert.equal(r.status, 1);
     assert.match(r.stderr, /icons-search\.js is stale/);
-    assert.doesNotMatch(r.stderr, /registry\.js/);
+    assert.doesNotMatch(r.stderr, /registry\.js|core-names\.js/);
   });
 
   test('an invalid source fails the build without writing', () => {

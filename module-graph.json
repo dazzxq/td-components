@@ -682,6 +682,10 @@
     "src/form/typed-mask.js": [
       "src/utils/datetime.js"
     ],
+    "src/icons/core-names.js": [],
+    "src/icons/icon-runtime.js": [
+      "src/icons/core-names.js"
+    ],
     "src/icons/icon-search-schema.js": [],
     "src/icons/icons-search.js": [],
     "src/icons/registry.js": [],
@@ -689,6 +693,7 @@
       "src/icons/td-icon.js"
     ],
     "src/icons/td-icon.js": [
+      "src/icons/icon-runtime.js",
       "src/icons/registry.js"
     ],
     "src/theme/builder/theme-builder.js": [
