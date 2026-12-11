@@ -1,4 +1,13 @@
 /* td icons (src/icons/td-icon.js). Sizes are tokens; numeric sizes use width/height attributes. */
+/* v0.149.0 (K4): --td-icon-s / -m (read by several components) stay in tokens.css */
+@layer td.tokens {
+	:root {
+		/* ===== Icons (src/icons) ===== */
+		--td-icon-l: 1.5rem;
+		--td-icon-stroke: 2;
+	}
+}
+
 @layer td.component {
 	.td-icon {
 		display: inline-block;

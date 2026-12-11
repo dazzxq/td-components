@@ -49,7 +49,8 @@ test('QĐ 18: --td-solid-{v}-{bg,fg,hover,border} in tokens.css and the SAME val
 });
 
 test('QĐ 19 + 25: semantic buttons read the solid tokens; the pastel palette stays declared (deprecated)', async () => {
-  const light = decls(await read('src/styles/tokens.css'), ':root');
+  // v0.149.0 (K4): the --td-btn-{v}-* tokens live at the top of button.css (pastel / solid stay in tokens.css)
+  const light = { ...decls(await read('src/styles/tokens.css'), ':root'), ...decls(await read('src/styles/components/button.css'), ':root') };
   for (const v of Object.keys(SOLID)) {
     for (const k of ['bg', 'fg', 'border', 'hover']) assert.equal(light[`--td-btn-${v}-${k}`], `var(--td-solid-${v}-${k})`, `btn ${v}-${k}`);
     for (const k of ['bg', 'border', 'fg']) assert.match(light[`--td-pastel-${v}-${k}`] || '', /^#[0-9a-f]{6}$/, `pastel ${v}-${k} kept`);

@@ -14,6 +14,86 @@
  * Plain (v0.69.0): ghost's look without the horizontal padding — a text action inside a line of text (see below).
  * Per-instance colours: host custom properties --td-btn-bg / --td-btn-fg (+ .td-btn--custom) — same solid contract.
  */
+/* v0.149.0 (K4, ADR 0055): the button tokens moved here from tokens.css / theme-dark.css (same values, same scopes);
+   the ones read by ≥ 3 components (primary fill / label, danger / info pressed, disabled, lift) stay in tokens.css. */
+@layer td.tokens {
+	:root {
+		/* ===== Buttons — v0.20.0 minimal surfaces: SOLID fill + one soft shadow (--td-btn-lift), no blur / film / sheen /
+		   rim / glow / scale. v0.21.0: primary is BLACK (dark theme: inverted) with its own hover token. v0.36.0: success /
+		   danger / warning / info are SOLID (--td-solid-*: fill + white / dark label + -border, hover one step darker). Each filled variant reads
+		   -bg / -fg / -border / -hover. A site that changes -bg should set -hover too (otherwise hover keeps the default).
+		   Primary back on the site accent: --td-btn-primary-bg: var(--td-accent-fill) + --td-btn-primary-hover.
+		   Compatibility alias for one cycle: a site that still sets --td-btn-{primary,success,danger,info,warning}-tint
+		   gets that colour as the fill AND border, hover = 8 % darker (button.css) — the kit no longer declares -tint. */
+		--td-btn-radius: var(--td-radius-lg); /* capsule on coarse pointers (button.css) */
+		/* deprecated v0.20.0 — still declared, no effect (removed in a later major): glass-button films / sheen / alpha */
+		--td-btn-primary-alpha: 94%;
+		--td-btn-success-alpha: 94%;
+		--td-btn-danger-alpha: 94%;
+		--td-btn-info-alpha: 94%;
+		--td-btn-warning-alpha: 86%;
+		--td-btn-sheen: none;                           /* deprecated v0.20.0 */
+	}
+
+	:root, [data-td-theme] {
+		--td-btn-primary-hover: #3f3f46;                /* black can't get darker: hover lightens */
+		--td-btn-primary-border: transparent;
+		--td-btn-secondary-bg: var(--td-color-fill);
+		--td-btn-secondary-fg: var(--td-color-text);
+		--td-btn-secondary-border: rgb(0 0 0 / 12%);
+		--td-btn-secondary-hover: var(--td-gray-200);
+		--td-btn-success-bg: var(--td-solid-success-bg);
+		--td-btn-success-fg: var(--td-solid-success-fg);
+		--td-btn-success-border: var(--td-solid-success-border);
+		--td-btn-success-hover: var(--td-solid-success-hover);
+		--td-btn-danger-bg: var(--td-solid-danger-bg);
+		--td-btn-danger-fg: var(--td-solid-danger-fg);
+		--td-btn-danger-border: var(--td-solid-danger-border);
+		--td-btn-danger-hover: var(--td-solid-danger-hover);
+		--td-btn-info-bg: var(--td-solid-info-bg);
+		--td-btn-info-fg: var(--td-solid-info-fg);
+		--td-btn-info-border: var(--td-solid-info-border);
+		--td-btn-info-hover: var(--td-solid-info-hover);
+		--td-btn-warning-bg: var(--td-solid-warning-bg);
+		--td-btn-warning-fg: var(--td-solid-warning-fg);
+		--td-btn-warning-border: var(--td-solid-warning-border);
+		--td-btn-warning-hover: var(--td-solid-warning-hover);
+		/* v0.36.2 (ADR 0019): pressed = one step past hover (primary black: one step lighter), label still ≥ 4.7:1
+		   (contrast gate); precomputed hex, no color-mix() in tokens. A site that changes -bg should set -pressed too. */
+		--td-btn-primary-pressed: #52525b;
+		--td-btn-secondary-pressed: var(--td-gray-300);
+		--td-btn-success-pressed: #14532d;
+		--td-btn-warning-pressed: #cc6d05;              /* dark label keeps 4.86:1 (amber-700 would be 3.5) */
+		--td-btn-primary-film: rgb(0 0 0 / 10%);
+		--td-btn-success-film: rgb(0 0 0 / 13%);
+		--td-btn-danger-film: rgb(0 0 0 / 6%);
+		--td-btn-info-film: rgb(0 0 0 / 6%);
+		--td-btn-warning-film: rgb(255 255 255 / 10%);
+		--td-btn-secondary-glass: var(--td-btn-secondary-bg);     /* deprecated v0.20.0 → --td-btn-secondary-bg */
+		--td-btn-secondary-edge: var(--td-btn-secondary-border);  /* deprecated v0.20.0 → --td-btn-secondary-border */
+		/* v0.17.0 ghost button: accent label straight on the page background (contrast gate: ≥ 4.7:1 on white in light,
+		   black in dark), a soft hover fill. Both follow the theme (dark remaps --td-accent / --td-color-hover). */
+		--td-btn-ghost-fg: var(--td-accent);
+		--td-btn-ghost-hover-bg: var(--td-color-hover);
+		--td-btn-ghost-pressed: var(--td-color-pressed); /* v0.36.2 */
+		/* hover label one step darker than the accent so it keeps ≥ 4.5:1 on the hover fill (the accent alone is ~4.5
+		   there); follows a site's --td-accent. Fallback without color-mix(): the fixed step in button.css. */
+		--td-btn-ghost-hover-fg: color-mix(in srgb, var(--td-btn-ghost-fg) 82%, #000);
+		--td-btn-ghost-hover-fg-fallback: #1d4ed8; /* v0.41.0: was a literal in button.css (dark: theme-dark.css) */
+	}
+
+	:root[data-td-theme="dark"], [data-td-theme][data-td-theme="dark"] {
+		/* v0.21.0: primary inverted (theme-dark.css keeps the fill / label) */
+		--td-btn-primary-hover: #d4d4d8;
+		--td-btn-primary-pressed: #a1a1aa;              /* v0.36.2: one step darker (6.9:1 with the dark label) */
+		--td-btn-secondary-border: rgb(255 255 255 / 12%);
+		--td-btn-secondary-hover: #3a3a3e;
+		--td-btn-secondary-pressed: #45454b;            /* v0.36.2 */
+		--td-btn-ghost-hover-fg: color-mix(in srgb, var(--td-btn-ghost-fg) 70%, #fff); /* lighter step on the dark fill */
+		--td-btn-ghost-hover-fg-fallback: #93c5fd;     /* v0.41.0: engines without color-mix() (#1d4ed8 was 2.5:1 here) */
+	}
+}
+
 @layer td.component {
 	td-button {
 		display: inline-block;

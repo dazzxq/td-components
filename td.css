@@ -21,6 +21,10 @@
  * theme scope: `<section data-td-theme="dark">`); geometry / type / spacing / radius / z-index / motion and the grey
  * ramp stay on `:root`, so a site's `:root { --td-radius-lg: … }` still reaches inside scopes. The build lints both
  * directions (scripts/css-theme.mjs checkThemeScope).
+ * v0.149.0 (K4, ADR 0055): this file holds the CORE tokens only — geometry / type / spacing / ramp / radius / z-index /
+ * motion / touch / option rows, and the core colours — every one read by ≥ 3 components. A token of one feature lives
+ * at the top of that feature's file (components/button.css, check.css, switch.css, icon.css, glass.css …), so
+ * dist/css/base.css stays small; td.css (all files, manifest order) still declares every token.
  */
 @layer td.tokens {
 	:root {
@@ -106,45 +110,10 @@
 		--td-control-radius: var(--td-radius-md);
 		--td-touch-min: 44px; /* minimum hit target for touch controls */
 
-		/* ===== Buttons — v0.20.0 minimal surfaces: SOLID fill + one soft shadow (--td-btn-lift), no blur / film / sheen /
-		   rim / glow / scale. v0.21.0: primary is BLACK (dark theme: inverted) with its own hover token. v0.36.0: success /
-		   danger / warning / info are SOLID (--td-solid-*: fill + white / dark label + -border, hover one step darker). Each filled variant reads
-		   -bg / -fg / -border / -hover. A site that changes -bg should set -hover too (otherwise hover keeps the default).
-		   Primary back on the site accent: --td-btn-primary-bg: var(--td-accent-fill) + --td-btn-primary-hover.
-		   Compatibility alias for one cycle: a site that still sets --td-btn-{primary,success,danger,info,warning}-tint
-		   gets that colour as the fill AND border, hover = 8 % darker (button.css) — the kit no longer declares -tint. */
-		--td-btn-radius: var(--td-radius-lg); /* capsule on coarse pointers (button.css) */
-		/* deprecated v0.20.0 — still declared, no effect (removed in a later major): glass-button films / sheen / alpha */
-		--td-btn-primary-alpha: 94%;
-		--td-btn-success-alpha: 94%;
-		--td-btn-danger-alpha: 94%;
-		--td-btn-info-alpha: 94%;
-		--td-btn-warning-alpha: 86%;
-		--td-btn-sheen: none;                           /* deprecated v0.20.0 */
-
 		/* ===== Icons (src/icons) ===== */
 		--td-icon-s: 1rem;
 		--td-icon-m: 1.25rem;
-		--td-icon-l: 1.5rem;
-		--td-icon-stroke: 2;
 		--td-glass-blur: blur(12px);
-		--td-glass-blur-lg: blur(12px);
-
-		/* Lightbox bars (toolbar / counter, `--clear`): dark, never themed (the backdrop is the photo). */
-		--td-glass-clear-bg: rgb(20 20 22 / 88%);
-		--td-glass-clear-solid: #141416;
-		--td-glass-clear-fg: #fff;
-		--td-glass-clear-border: rgb(255 255 255 / 12%);
-		--td-glass-clear-shadow: 0 4px 16px rgb(0 0 0 / 24%);
-		--td-glass-sheen: none;
-		--td-glass-clear-edge: rgb(255 255 255 / 48%);
-		--td-glass-clear-glyph-shadow: none;
-		--td-glass-tint-alpha: 100%;
-		--td-glass-glow-size: 0px;
-		--td-glass-press-scale: 1;
-		--td-glass-lift-scale: 1;
-		--td-glass-enter-scale: 1;
-		--td-scroll-edge-size: 40px;                   /* soft fade under a floating bar */
 
 		/* ================= Glass motion ================= */
 		--td-glass-dur: var(--td-dur-base);
@@ -154,7 +123,6 @@
 		--td-glass-pad: 6px;
 		--td-glass-radius-min: 4px;
 		--td-glass-radius-inner: max(var(--td-glass-radius-min), calc(var(--td-glass-radius) - var(--td-glass-pad)));
-		--td-glass-capsule: 9999px;
 	}
 
 	/* v0.42.0 (QĐ15, ADR 0020): colour / shadow tokens re-resolve in every theme scope */
@@ -265,37 +233,11 @@
 		--td-solid-info-fg: #fff;
 		--td-solid-info-hover: #1d4ed8;
 		--td-solid-info-border: #1d4ed8;
+		/* v0.149.0 (K4): the button tokens read by ≥ 3 components stay here (primary fill / label, two pressed steps,
+		   disabled, lift); every other --td-btn-* token (+ its dark value) lives in components/button.css. */
 		--td-btn-primary-bg: #18181b;
 		--td-btn-primary-fg: #fff;
-		--td-btn-primary-hover: #3f3f46;                /* black can't get darker: hover lightens */
-		--td-btn-primary-border: transparent;
-		--td-btn-secondary-bg: var(--td-color-fill);
-		--td-btn-secondary-fg: var(--td-color-text);
-		--td-btn-secondary-border: rgb(0 0 0 / 12%);
-		--td-btn-secondary-hover: var(--td-gray-200);
-		--td-btn-success-bg: var(--td-solid-success-bg);
-		--td-btn-success-fg: var(--td-solid-success-fg);
-		--td-btn-success-border: var(--td-solid-success-border);
-		--td-btn-success-hover: var(--td-solid-success-hover);
-		--td-btn-danger-bg: var(--td-solid-danger-bg);
-		--td-btn-danger-fg: var(--td-solid-danger-fg);
-		--td-btn-danger-border: var(--td-solid-danger-border);
-		--td-btn-danger-hover: var(--td-solid-danger-hover);
-		--td-btn-info-bg: var(--td-solid-info-bg);
-		--td-btn-info-fg: var(--td-solid-info-fg);
-		--td-btn-info-border: var(--td-solid-info-border);
-		--td-btn-info-hover: var(--td-solid-info-hover);
-		--td-btn-warning-bg: var(--td-solid-warning-bg);
-		--td-btn-warning-fg: var(--td-solid-warning-fg);
-		--td-btn-warning-border: var(--td-solid-warning-border);
-		--td-btn-warning-hover: var(--td-solid-warning-hover);
-		/* v0.36.2 (ADR 0019): pressed = one step past hover (primary black: one step lighter), label still ≥ 4.7:1
-		   (contrast gate); precomputed hex, no color-mix() in tokens. A site that changes -bg should set -pressed too. */
-		--td-btn-primary-pressed: #52525b;
-		--td-btn-secondary-pressed: var(--td-gray-300);
-		--td-btn-success-pressed: #14532d;
 		--td-btn-danger-pressed: #991b1b;
-		--td-btn-warning-pressed: #cc6d05;              /* dark label keeps 4.86:1 (amber-700 would be 3.5) */
 		--td-btn-info-pressed: #1e40af;
 		/* v0.14.3: disabled reads as greyed out — pale fill, muted label (WCAG 1.4.3 exempts disabled controls; the
 		   contrast gate keeps it ≥ 2.2:1 so it stays legible). Opaque: a state colour, never element opacity. */
@@ -303,39 +245,9 @@
 		--td-btn-disabled-fg: #a1a1aa;
 		--td-btn-disabled-border: #e4e4e7;
 		--td-btn-lift: 0 1px 3px rgb(0 0 0 / 10%), 0 4px 10px -2px rgb(0 0 0 / 12%); /* the ONE button shadow (v0.21.0: stronger) */
-		--td-btn-primary-film: rgb(0 0 0 / 10%);
-		--td-btn-success-film: rgb(0 0 0 / 13%);
-		--td-btn-danger-film: rgb(0 0 0 / 6%);
-		--td-btn-info-film: rgb(0 0 0 / 6%);
-		--td-btn-warning-film: rgb(255 255 255 / 10%);
-		--td-btn-secondary-glass: var(--td-btn-secondary-bg);     /* deprecated v0.20.0 → --td-btn-secondary-bg */
-		--td-btn-secondary-edge: var(--td-btn-secondary-border);  /* deprecated v0.20.0 → --td-btn-secondary-border */
-		/* v0.17.0 ghost button: accent label straight on the page background (contrast gate: ≥ 4.7:1 on white in light,
-		   black in dark), a soft hover fill. Both follow the theme (dark remaps --td-accent / --td-color-hover). */
-		--td-btn-ghost-fg: var(--td-accent);
-		--td-btn-ghost-hover-bg: var(--td-color-hover);
-		--td-btn-ghost-pressed: var(--td-color-pressed); /* v0.36.2 */
-		/* hover label one step darker than the accent so it keeps ≥ 4.5:1 on the hover fill (the accent alone is ~4.5
-		   there); follows a site's --td-accent. Fallback without color-mix(): the fixed step in button.css. */
-		--td-btn-ghost-hover-fg: color-mix(in srgb, var(--td-btn-ghost-fg) 82%, #000);
-		--td-btn-ghost-hover-fg-fallback: #1d4ed8; /* v0.41.0: was a literal in button.css (dark: theme-dark.css) */
 
-		/* ===== Checkbox / switch — v0.14.1: resting borders use the soft token (~1.5:1, below WCAG 1.4.11 by owner
-		   choice); hover uses --td-control-border-hover (~2.2:1, v0.14.2); switch on-colours still ≥ 3:1 ===== */
+		/* tick colour (check, media grid, check matrix); the other checkbox / switch tokens: check.css / switch.css */
 		--td-checkbox-color: var(--td-accent);
-		--td-checkbox-border: var(--td-control-border-soft);
-		--td-switch-on: #16a34a;       /* 3.3:1 vs white page; white thumb on it 3.3:1 */
-		--td-switch-off: var(--td-color-fill);
-		--td-switch-edge: var(--td-control-border-soft);
-		--td-switch-thumb: #fff;
-		/* v0.52.0: the knob while ON (= the knob; a tone sets it) and the tone
-		   tracks — theme-contract only: the palette solver keeps every status colour ≥ 4.7 on every surface and
-		   --td-color-on-status ≥ 4.7 on every status colour, so track / page and knob / track stay ≥ 3:1 in light, dark,
-		   theme scopes and generated palettes (no scheme token: in dark the toned knob is the dark on-status ink) */
-		--td-switch-thumb-on: var(--td-switch-thumb);
-		--td-switch-on-success: var(--td-color-success);
-		--td-switch-on-warning: var(--td-color-warning);
-		--td-switch-thumb-tone: var(--td-color-on-status);
 
 		/* ===== Form errors (error contract) ===== */
 		--td-field-error: var(--td-color-error);
@@ -344,31 +256,15 @@
 		   docs/internal/design/liquid-glass.md. Every floating surface = background + ONE thin border + ONE soft shadow,
 		   plus blur(12px) only on small popups (menu, dropdown, chip-input suggestions, hovercard, toast). Modal, loading
 		   card, tooltip and scroll-top are opaque (--td-glass-solid). The token names keep "glass" (public API). */
-		--td-glass-bg: rgb(255 255 255 / 90%);
 		--td-glass-bg-strong: rgb(255 255 255 / 94%);  /* small popups (blurred) */
 		--td-glass-solid: var(--td-color-surface-raised); /* opaque surfaces + every fallback (v0.41.0: was #fff) */
 		--td-glass-fg: #18181b;
 		--td-glass-border: rgb(0 0 0 / 7%);
 		/* v0.21.0: stronger — a tight contact layer + a soft ambient layer (one token = one shadow) */
 		--td-glass-shadow: 0 2px 6px rgb(0 0 0 / 6%), 0 8px 24px rgb(0 0 0 / 12%);
-		--td-glass-shadow-lg: 0 4px 12px rgb(0 0 0 / 8%), 0 20px 48px rgb(0 0 0 / 18%);
 
-		/* deprecated v0.20.0 — still declared, no effect (removed in a later major): rims, hairline, sheen, local dim,
-		   glyph shadow, translucent tint, hover glow, decorative scales */
-		--td-glass-edge: rgb(255 255 255 / 82%);
-		--td-glass-side-edge: rgb(255 255 255 / 22%);
-		--td-glass-bottom: rgb(0 0 0 / 8%);
-		--td-glass-outline: rgb(0 0 0 / 8%);
-		--td-glass-dim: transparent;
-		--td-glass-dim-text: transparent;
-		--td-glass-tint: var(--td-accent);
-		--td-glass-tint-fg: var(--td-accent-contrast);
-		--td-glass-tint-edge: transparent;
-		--td-glass-glow: transparent;
-
-		/* ================= Scrim / scroll edge / geometry ================= */
+		/* ================= Scrim (scroll edge + floating-bar geometry: glass.css) ================= */
 		--td-glass-scrim: var(--td-color-overlay);     /* behind modals; NOT blurred */
-		--td-scroll-edge-hard-bg: var(--td-glass-bg-strong); /* hard style: pinned table header */
 	}
 
 	/* Reduce Motion — "disables any elastic properties" (W219). Literals only (no var() → safe on
@@ -486,27 +382,18 @@
 		/* v0.21.0: primary inverted (a black fill would sink into the dark page) */
 		--td-btn-primary-bg: #f4f4f5;
 		--td-btn-primary-fg: #18181b;
-		--td-btn-primary-hover: #d4d4d8;
-		--td-btn-primary-pressed: #a1a1aa;              /* v0.36.2: one step darker (6.9:1 with the dark label) */
-		--td-btn-secondary-border: rgb(255 255 255 / 12%);
-		--td-btn-secondary-hover: #3a3a3e;
-		--td-btn-secondary-pressed: #45454b;            /* v0.36.2 */
-		--td-btn-ghost-hover-fg: color-mix(in srgb, var(--td-btn-ghost-fg) 70%, #fff); /* lighter step on the dark fill */
-		--td-btn-ghost-hover-fg-fallback: #93c5fd;     /* v0.41.0: engines without color-mix() (#1d4ed8 was 2.5:1 here) */
 		--td-btn-disabled-bg: #202024;
 		--td-btn-disabled-fg: #6b6b73;                 /* greyed out, ≥ 2.2:1 (v0.14.3) */
 		--td-btn-disabled-border: rgb(255 255 255 / 6%);
 		--td-btn-lift: 0 1px 3px rgb(0 0 0 / 20%), 0 4px 10px -2px rgb(0 0 0 / 24%); /* v0.21.0: light alpha × 2 */
 
 		/* v0.20.0 minimal surfaces (blur / clear tokens are theme-independent: tokens.css) */
-		--td-glass-bg: rgb(28 28 30 / 90%);
 		--td-glass-bg-strong: rgb(28 28 30 / 94%);
 		--td-glass-fg: #f5f5f7;
 		/* v0.41.0: on a dark page a shadow barely shows — floating surfaces are told apart by a thin LIGHT edge (14 %,
 		   was 10 %) plus deeper shadows; --td-shadow-1..3 get dark values (they had none) */
 		--td-glass-border: rgb(255 255 255 / 14%);
 		--td-glass-shadow: 0 2px 6px rgb(0 0 0 / 24%), 0 8px 24px rgb(0 0 0 / 40%);
-		--td-glass-shadow-lg: 0 4px 12px rgb(0 0 0 / 32%), 0 20px 48px rgb(0 0 0 / 56%);
 		--td-shadow-1: 0 1px 2px rgb(0 0 0 / 30%);
 		--td-shadow-2: 0 2px 8px rgb(0 0 0 / 40%);
 		--td-shadow-3: 0 8px 24px rgb(0 0 0 / 50%);
@@ -590,27 +477,18 @@
 			/* v0.21.0: primary inverted (a black fill would sink into the dark page) */
 			--td-btn-primary-bg: #f4f4f5;
 			--td-btn-primary-fg: #18181b;
-			--td-btn-primary-hover: #d4d4d8;
-			--td-btn-primary-pressed: #a1a1aa;              /* v0.36.2: one step darker (6.9:1 with the dark label) */
-			--td-btn-secondary-border: rgb(255 255 255 / 12%);
-			--td-btn-secondary-hover: #3a3a3e;
-			--td-btn-secondary-pressed: #45454b;            /* v0.36.2 */
-			--td-btn-ghost-hover-fg: color-mix(in srgb, var(--td-btn-ghost-fg) 70%, #fff); /* lighter step on the dark fill */
-			--td-btn-ghost-hover-fg-fallback: #93c5fd;     /* v0.41.0: engines without color-mix() (#1d4ed8 was 2.5:1 here) */
 			--td-btn-disabled-bg: #202024;
 			--td-btn-disabled-fg: #6b6b73;                 /* greyed out, ≥ 2.2:1 (v0.14.3) */
 			--td-btn-disabled-border: rgb(255 255 255 / 6%);
 			--td-btn-lift: 0 1px 3px rgb(0 0 0 / 20%), 0 4px 10px -2px rgb(0 0 0 / 24%); /* v0.21.0: light alpha × 2 */
 	
 			/* v0.20.0 minimal surfaces (blur / clear tokens are theme-independent: tokens.css) */
-			--td-glass-bg: rgb(28 28 30 / 90%);
 			--td-glass-bg-strong: rgb(28 28 30 / 94%);
 			--td-glass-fg: #f5f5f7;
 			/* v0.41.0: on a dark page a shadow barely shows — floating surfaces are told apart by a thin LIGHT edge (14 %,
 			   was 10 %) plus deeper shadows; --td-shadow-1..3 get dark values (they had none) */
 			--td-glass-border: rgb(255 255 255 / 14%);
 			--td-glass-shadow: 0 2px 6px rgb(0 0 0 / 24%), 0 8px 24px rgb(0 0 0 / 40%);
-			--td-glass-shadow-lg: 0 4px 12px rgb(0 0 0 / 32%), 0 20px 48px rgb(0 0 0 / 56%);
 			--td-shadow-1: 0 1px 2px rgb(0 0 0 / 30%);
 			--td-shadow-2: 0 2px 8px rgb(0 0 0 / 40%);
 			--td-shadow-3: 0 8px 24px rgb(0 0 0 / 50%);
@@ -656,6 +534,64 @@
  * layer (important declarations in an earlier layer beat later layers and unlayered CSS), so a
  * site's token overrides can never defeat reduced-transparency / glass-off / contrast / forced-colors.
  */
+/* v0.149.0 (K4, ADR 0055): surface tokens read by fewer than 3 components (moved from tokens.css / theme-dark.css,
+   same values, same scopes). The shared ones (--td-glass-bg-strong / -solid / -fg / -border / -shadow, blur, motion,
+   radius, scrim) stay in tokens.css. */
+@layer td.tokens {
+	:root {
+		--td-glass-blur-lg: blur(12px);
+
+		/* Lightbox bars (toolbar / counter, `--clear`): dark, never themed (the backdrop is the photo). */
+		--td-glass-clear-bg: rgb(20 20 22 / 88%);
+		--td-glass-clear-solid: #141416;
+		--td-glass-clear-fg: #fff;
+		--td-glass-clear-border: rgb(255 255 255 / 12%);
+		--td-glass-clear-shadow: 0 4px 16px rgb(0 0 0 / 24%);
+		--td-glass-sheen: none;
+		--td-glass-clear-edge: rgb(255 255 255 / 48%);
+		--td-glass-clear-glyph-shadow: none;
+		--td-glass-tint-alpha: 100%;
+		--td-glass-glow-size: 0px;
+		--td-glass-press-scale: 1;
+		--td-glass-lift-scale: 1;
+		--td-glass-enter-scale: 1;
+		--td-scroll-edge-size: 40px;                   /* soft fade under a floating bar */
+		--td-glass-capsule: 9999px;
+	}
+
+	:root, [data-td-theme] {
+		--td-glass-bg: rgb(255 255 255 / 90%);
+		--td-glass-shadow-lg: 0 4px 12px rgb(0 0 0 / 8%), 0 20px 48px rgb(0 0 0 / 18%);
+
+		/* deprecated v0.20.0 — still declared, no effect (removed in a later major): rims, hairline, sheen, local dim,
+		   glyph shadow, translucent tint, hover glow, decorative scales */
+		--td-glass-edge: rgb(255 255 255 / 82%);
+		--td-glass-side-edge: rgb(255 255 255 / 22%);
+		--td-glass-bottom: rgb(0 0 0 / 8%);
+		--td-glass-outline: rgb(0 0 0 / 8%);
+		--td-glass-dim: transparent;
+		--td-glass-dim-text: transparent;
+		--td-glass-tint: var(--td-accent);
+		--td-glass-tint-fg: var(--td-accent-contrast);
+		--td-glass-tint-edge: transparent;
+		--td-glass-glow: transparent;
+
+		--td-scroll-edge-hard-bg: var(--td-glass-bg-strong); /* hard style: pinned table header */
+	}
+
+	:root[data-td-theme="dark"], [data-td-theme][data-td-theme="dark"] {
+		--td-glass-bg: rgb(28 28 30 / 90%);
+		--td-glass-shadow-lg: 0 4px 12px rgb(0 0 0 / 32%), 0 20px 48px rgb(0 0 0 / 56%);
+	}
+	/* td: generated auto theme (QĐ4) */
+	@media (prefers-color-scheme: dark) {
+		:root[data-td-theme="auto"], [data-td-theme][data-td-theme="auto"] {
+			--td-glass-bg: rgb(28 28 30 / 90%);
+			--td-glass-shadow-lg: 0 4px 12px rgb(0 0 0 / 32%), 0 20px 48px rgb(0 0 0 / 56%);
+		}
+	}
+}
+
 @layer td.component {
 	.td-glass-surface {
 		background-color: var(--_td-glass-fill, var(--td-glass-bg));
@@ -781,6 +717,15 @@
 
 /* ---- src/styles/components/icon.css ---- */
 /* td icons (src/icons/td-icon.js). Sizes are tokens; numeric sizes use width/height attributes. */
+/* v0.149.0 (K4): --td-icon-s / -m (read by several components) stay in tokens.css */
+@layer td.tokens {
+	:root {
+		/* ===== Icons (src/icons) ===== */
+		--td-icon-l: 1.5rem;
+		--td-icon-stroke: 2;
+	}
+}
+
 @layer td.component {
 	.td-icon {
 		display: inline-block;
@@ -2080,6 +2025,99 @@
  * Plain (v0.69.0): ghost's look without the horizontal padding — a text action inside a line of text (see below).
  * Per-instance colours: host custom properties --td-btn-bg / --td-btn-fg (+ .td-btn--custom) — same solid contract.
  */
+/* v0.149.0 (K4, ADR 0055): the button tokens moved here from tokens.css / theme-dark.css (same values, same scopes);
+   the ones read by ≥ 3 components (primary fill / label, danger / info pressed, disabled, lift) stay in tokens.css. */
+@layer td.tokens {
+	:root {
+		/* ===== Buttons — v0.20.0 minimal surfaces: SOLID fill + one soft shadow (--td-btn-lift), no blur / film / sheen /
+		   rim / glow / scale. v0.21.0: primary is BLACK (dark theme: inverted) with its own hover token. v0.36.0: success /
+		   danger / warning / info are SOLID (--td-solid-*: fill + white / dark label + -border, hover one step darker). Each filled variant reads
+		   -bg / -fg / -border / -hover. A site that changes -bg should set -hover too (otherwise hover keeps the default).
+		   Primary back on the site accent: --td-btn-primary-bg: var(--td-accent-fill) + --td-btn-primary-hover.
+		   Compatibility alias for one cycle: a site that still sets --td-btn-{primary,success,danger,info,warning}-tint
+		   gets that colour as the fill AND border, hover = 8 % darker (button.css) — the kit no longer declares -tint. */
+		--td-btn-radius: var(--td-radius-lg); /* capsule on coarse pointers (button.css) */
+		/* deprecated v0.20.0 — still declared, no effect (removed in a later major): glass-button films / sheen / alpha */
+		--td-btn-primary-alpha: 94%;
+		--td-btn-success-alpha: 94%;
+		--td-btn-danger-alpha: 94%;
+		--td-btn-info-alpha: 94%;
+		--td-btn-warning-alpha: 86%;
+		--td-btn-sheen: none;                           /* deprecated v0.20.0 */
+	}
+
+	:root, [data-td-theme] {
+		--td-btn-primary-hover: #3f3f46;                /* black can't get darker: hover lightens */
+		--td-btn-primary-border: transparent;
+		--td-btn-secondary-bg: var(--td-color-fill);
+		--td-btn-secondary-fg: var(--td-color-text);
+		--td-btn-secondary-border: rgb(0 0 0 / 12%);
+		--td-btn-secondary-hover: var(--td-gray-200);
+		--td-btn-success-bg: var(--td-solid-success-bg);
+		--td-btn-success-fg: var(--td-solid-success-fg);
+		--td-btn-success-border: var(--td-solid-success-border);
+		--td-btn-success-hover: var(--td-solid-success-hover);
+		--td-btn-danger-bg: var(--td-solid-danger-bg);
+		--td-btn-danger-fg: var(--td-solid-danger-fg);
+		--td-btn-danger-border: var(--td-solid-danger-border);
+		--td-btn-danger-hover: var(--td-solid-danger-hover);
+		--td-btn-info-bg: var(--td-solid-info-bg);
+		--td-btn-info-fg: var(--td-solid-info-fg);
+		--td-btn-info-border: var(--td-solid-info-border);
+		--td-btn-info-hover: var(--td-solid-info-hover);
+		--td-btn-warning-bg: var(--td-solid-warning-bg);
+		--td-btn-warning-fg: var(--td-solid-warning-fg);
+		--td-btn-warning-border: var(--td-solid-warning-border);
+		--td-btn-warning-hover: var(--td-solid-warning-hover);
+		/* v0.36.2 (ADR 0019): pressed = one step past hover (primary black: one step lighter), label still ≥ 4.7:1
+		   (contrast gate); precomputed hex, no color-mix() in tokens. A site that changes -bg should set -pressed too. */
+		--td-btn-primary-pressed: #52525b;
+		--td-btn-secondary-pressed: var(--td-gray-300);
+		--td-btn-success-pressed: #14532d;
+		--td-btn-warning-pressed: #cc6d05;              /* dark label keeps 4.86:1 (amber-700 would be 3.5) */
+		--td-btn-primary-film: rgb(0 0 0 / 10%);
+		--td-btn-success-film: rgb(0 0 0 / 13%);
+		--td-btn-danger-film: rgb(0 0 0 / 6%);
+		--td-btn-info-film: rgb(0 0 0 / 6%);
+		--td-btn-warning-film: rgb(255 255 255 / 10%);
+		--td-btn-secondary-glass: var(--td-btn-secondary-bg);     /* deprecated v0.20.0 → --td-btn-secondary-bg */
+		--td-btn-secondary-edge: var(--td-btn-secondary-border);  /* deprecated v0.20.0 → --td-btn-secondary-border */
+		/* v0.17.0 ghost button: accent label straight on the page background (contrast gate: ≥ 4.7:1 on white in light,
+		   black in dark), a soft hover fill. Both follow the theme (dark remaps --td-accent / --td-color-hover). */
+		--td-btn-ghost-fg: var(--td-accent);
+		--td-btn-ghost-hover-bg: var(--td-color-hover);
+		--td-btn-ghost-pressed: var(--td-color-pressed); /* v0.36.2 */
+		/* hover label one step darker than the accent so it keeps ≥ 4.5:1 on the hover fill (the accent alone is ~4.5
+		   there); follows a site's --td-accent. Fallback without color-mix(): the fixed step in button.css. */
+		--td-btn-ghost-hover-fg: color-mix(in srgb, var(--td-btn-ghost-fg) 82%, #000);
+		--td-btn-ghost-hover-fg-fallback: #1d4ed8; /* v0.41.0: was a literal in button.css (dark: theme-dark.css) */
+	}
+
+	:root[data-td-theme="dark"], [data-td-theme][data-td-theme="dark"] {
+		/* v0.21.0: primary inverted (theme-dark.css keeps the fill / label) */
+		--td-btn-primary-hover: #d4d4d8;
+		--td-btn-primary-pressed: #a1a1aa;              /* v0.36.2: one step darker (6.9:1 with the dark label) */
+		--td-btn-secondary-border: rgb(255 255 255 / 12%);
+		--td-btn-secondary-hover: #3a3a3e;
+		--td-btn-secondary-pressed: #45454b;            /* v0.36.2 */
+		--td-btn-ghost-hover-fg: color-mix(in srgb, var(--td-btn-ghost-fg) 70%, #fff); /* lighter step on the dark fill */
+		--td-btn-ghost-hover-fg-fallback: #93c5fd;     /* v0.41.0: engines without color-mix() (#1d4ed8 was 2.5:1 here) */
+	}
+	/* td: generated auto theme (QĐ4) */
+	@media (prefers-color-scheme: dark) {
+		:root[data-td-theme="auto"], [data-td-theme][data-td-theme="auto"] {
+			/* v0.21.0: primary inverted (theme-dark.css keeps the fill / label) */
+			--td-btn-primary-hover: #d4d4d8;
+			--td-btn-primary-pressed: #a1a1aa;              /* v0.36.2: one step darker (6.9:1 with the dark label) */
+			--td-btn-secondary-border: rgb(255 255 255 / 12%);
+			--td-btn-secondary-hover: #3a3a3e;
+			--td-btn-secondary-pressed: #45454b;            /* v0.36.2 */
+			--td-btn-ghost-hover-fg: color-mix(in srgb, var(--td-btn-ghost-fg) 70%, #fff); /* lighter step on the dark fill */
+			--td-btn-ghost-hover-fg-fallback: #93c5fd;     /* v0.41.0: engines without color-mix() (#1d4ed8 was 2.5:1 here) */
+		}
+	}
+}
+
 @layer td.component {
 	td-button {
 		display: inline-block;
@@ -2588,6 +2626,14 @@
  * v0.47.0 (ADR 0017 amendment): `.td-check--drawn` = the same mark with the ✓ drawn by ::before (a rotated L of the
  * Lucide check geometry) instead of an SVG — td-check-matrix prints up to 10 000 marks (CHANGELOG v0.47.0).
  */
+/* v0.149.0 (K4): moved from tokens.css (--td-checkbox-color, read by ≥ 3 components, stays there) */
+@layer td.tokens {
+	:root, [data-td-theme] {
+		/* v0.14.1: resting border = the soft token (~1.5:1, below WCAG 1.4.11 by owner choice); hover: --td-control-border-hover */
+		--td-checkbox-border: var(--td-control-border-soft);
+	}
+}
+
 @layer td.component {
 	.td-check {
 		--_td-check-size: 1.25rem;
@@ -2936,6 +2982,24 @@
 		--td-switch-w: 2.75rem;
 		--td-switch-h: 1.5rem;
 		--td-switch-thumb-d: 1.125rem;
+	}
+
+	/* v0.149.0 (K4): moved from tokens.css (same values, same scope) */
+	:root, [data-td-theme] {
+		/* ===== Checkbox / switch — v0.14.1: resting borders use the soft token (~1.5:1, below WCAG 1.4.11 by owner
+		   choice); hover uses --td-control-border-hover (~2.2:1, v0.14.2); switch on-colours still ≥ 3:1 ===== */
+		--td-switch-on: #16a34a;       /* 3.3:1 vs white page; white thumb on it 3.3:1 */
+		--td-switch-off: var(--td-color-fill);
+		--td-switch-edge: var(--td-control-border-soft);
+		--td-switch-thumb: #fff;
+		/* v0.52.0: the knob while ON (= the knob; a tone sets it) and the tone
+		   tracks — theme-contract only: the palette solver keeps every status colour ≥ 4.7 on every surface and
+		   --td-color-on-status ≥ 4.7 on every status colour, so track / page and knob / track stay ≥ 3:1 in light, dark,
+		   theme scopes and generated palettes (no scheme token: in dark the toned knob is the dark on-status ink) */
+		--td-switch-thumb-on: var(--td-switch-thumb);
+		--td-switch-on-success: var(--td-color-success);
+		--td-switch-on-warning: var(--td-color-warning);
+		--td-switch-thumb-tone: var(--td-color-on-status);
 	}
 }
 

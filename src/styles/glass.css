@@ -21,6 +21,57 @@
  * layer (important declarations in an earlier layer beat later layers and unlayered CSS), so a
  * site's token overrides can never defeat reduced-transparency / glass-off / contrast / forced-colors.
  */
+/* v0.149.0 (K4, ADR 0055): surface tokens read by fewer than 3 components (moved from tokens.css / theme-dark.css,
+   same values, same scopes). The shared ones (--td-glass-bg-strong / -solid / -fg / -border / -shadow, blur, motion,
+   radius, scrim) stay in tokens.css. */
+@layer td.tokens {
+	:root {
+		--td-glass-blur-lg: blur(12px);
+
+		/* Lightbox bars (toolbar / counter, `--clear`): dark, never themed (the backdrop is the photo). */
+		--td-glass-clear-bg: rgb(20 20 22 / 88%);
+		--td-glass-clear-solid: #141416;
+		--td-glass-clear-fg: #fff;
+		--td-glass-clear-border: rgb(255 255 255 / 12%);
+		--td-glass-clear-shadow: 0 4px 16px rgb(0 0 0 / 24%);
+		--td-glass-sheen: none;
+		--td-glass-clear-edge: rgb(255 255 255 / 48%);
+		--td-glass-clear-glyph-shadow: none;
+		--td-glass-tint-alpha: 100%;
+		--td-glass-glow-size: 0px;
+		--td-glass-press-scale: 1;
+		--td-glass-lift-scale: 1;
+		--td-glass-enter-scale: 1;
+		--td-scroll-edge-size: 40px;                   /* soft fade under a floating bar */
+		--td-glass-capsule: 9999px;
+	}
+
+	:root, [data-td-theme] {
+		--td-glass-bg: rgb(255 255 255 / 90%);
+		--td-glass-shadow-lg: 0 4px 12px rgb(0 0 0 / 8%), 0 20px 48px rgb(0 0 0 / 18%);
+
+		/* deprecated v0.20.0 — still declared, no effect (removed in a later major): rims, hairline, sheen, local dim,
+		   glyph shadow, translucent tint, hover glow, decorative scales */
+		--td-glass-edge: rgb(255 255 255 / 82%);
+		--td-glass-side-edge: rgb(255 255 255 / 22%);
+		--td-glass-bottom: rgb(0 0 0 / 8%);
+		--td-glass-outline: rgb(0 0 0 / 8%);
+		--td-glass-dim: transparent;
+		--td-glass-dim-text: transparent;
+		--td-glass-tint: var(--td-accent);
+		--td-glass-tint-fg: var(--td-accent-contrast);
+		--td-glass-tint-edge: transparent;
+		--td-glass-glow: transparent;
+
+		--td-scroll-edge-hard-bg: var(--td-glass-bg-strong); /* hard style: pinned table header */
+	}
+
+	:root[data-td-theme="dark"], [data-td-theme][data-td-theme="dark"] {
+		--td-glass-bg: rgb(28 28 30 / 90%);
+		--td-glass-shadow-lg: 0 4px 12px rgb(0 0 0 / 32%), 0 20px 48px rgb(0 0 0 / 56%);
+	}
+}
+
 @layer td.component {
 	.td-glass-surface {
 		background-color: var(--_td-glass-fill, var(--td-glass-bg));

@@ -102,27 +102,18 @@
 		/* v0.21.0: primary inverted (a black fill would sink into the dark page) */
 		--td-btn-primary-bg: #f4f4f5;
 		--td-btn-primary-fg: #18181b;
-		--td-btn-primary-hover: #d4d4d8;
-		--td-btn-primary-pressed: #a1a1aa;              /* v0.36.2: one step darker (6.9:1 with the dark label) */
-		--td-btn-secondary-border: rgb(255 255 255 / 12%);
-		--td-btn-secondary-hover: #3a3a3e;
-		--td-btn-secondary-pressed: #45454b;            /* v0.36.2 */
-		--td-btn-ghost-hover-fg: color-mix(in srgb, var(--td-btn-ghost-fg) 70%, #fff); /* lighter step on the dark fill */
-		--td-btn-ghost-hover-fg-fallback: #93c5fd;     /* v0.41.0: engines without color-mix() (#1d4ed8 was 2.5:1 here) */
 		--td-btn-disabled-bg: #202024;
 		--td-btn-disabled-fg: #6b6b73;                 /* greyed out, ≥ 2.2:1 (v0.14.3) */
 		--td-btn-disabled-border: rgb(255 255 255 / 6%);
 		--td-btn-lift: 0 1px 3px rgb(0 0 0 / 20%), 0 4px 10px -2px rgb(0 0 0 / 24%); /* v0.21.0: light alpha × 2 */
 
 		/* v0.20.0 minimal surfaces (blur / clear tokens are theme-independent: tokens.css) */
-		--td-glass-bg: rgb(28 28 30 / 90%);
 		--td-glass-bg-strong: rgb(28 28 30 / 94%);
 		--td-glass-fg: #f5f5f7;
 		/* v0.41.0: on a dark page a shadow barely shows — floating surfaces are told apart by a thin LIGHT edge (14 %,
 		   was 10 %) plus deeper shadows; --td-shadow-1..3 get dark values (they had none) */
 		--td-glass-border: rgb(255 255 255 / 14%);
 		--td-glass-shadow: 0 2px 6px rgb(0 0 0 / 24%), 0 8px 24px rgb(0 0 0 / 40%);
-		--td-glass-shadow-lg: 0 4px 12px rgb(0 0 0 / 32%), 0 20px 48px rgb(0 0 0 / 56%);
 		--td-shadow-1: 0 1px 2px rgb(0 0 0 / 30%);
 		--td-shadow-2: 0 2px 8px rgb(0 0 0 / 40%);
 		--td-shadow-3: 0 8px 24px rgb(0 0 0 / 50%);

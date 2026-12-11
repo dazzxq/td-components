@@ -12,6 +12,14 @@
  * v0.47.0 (ADR 0017 amendment): `.td-check--drawn` = the same mark with the ✓ drawn by ::before (a rotated L of the
  * Lucide check geometry) instead of an SVG — td-check-matrix prints up to 10 000 marks (CHANGELOG v0.47.0).
  */
+/* v0.149.0 (K4): moved from tokens.css (--td-checkbox-color, read by ≥ 3 components, stays there) */
+@layer td.tokens {
+	:root, [data-td-theme] {
+		/* v0.14.1: resting border = the soft token (~1.5:1, below WCAG 1.4.11 by owner choice); hover: --td-control-border-hover */
+		--td-checkbox-border: var(--td-control-border-soft);
+	}
+}
+
 @layer td.component {
 	.td-check {
 		--_td-check-size: 1.25rem;
