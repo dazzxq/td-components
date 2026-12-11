@@ -7,6 +7,11 @@ All notable changes to **td-components** are documented here.
 ### Docs
 - Docs: tổ chức lại docs (AGENTS.md, docs-standard.md, lớp QA, roadmap Now/Next/Later, dọn plans).
 
+## 0.146.0
+
+### Added
+- `td-media-picker`: option `focalPreviews: [{ label, ratio }]` (0–4 entries) on `open()` / `configureDefaults()`. It is forwarded to the picker's own focal step (`crop.mode: 'focal'`), which now shows the same ratio preview strip as the media-field dialog (v0.144.0). Invalid entries are dropped with one warning. `td-media-field` with `crop-mode="focal"` forwards its `focal-previews` attribute to the picker, and the attribute wins over `pickerOptions.focalPreviews`. Without the option, nothing changes. (dcms2)
+
 ## 0.145.0
 
 ### Added
