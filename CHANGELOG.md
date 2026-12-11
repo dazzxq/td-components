@@ -4,6 +4,11 @@ All notable changes to **td-components** are documented here.
 
 ## Unreleased
 
+### Docs
+- Docs: tổ chức lại docs (AGENTS.md, docs-standard.md, lớp QA, roadmap Now/Next/Later, dọn plans).
+
+## 0.149.0
+
 ### Added
 - CSS theo component (K2, dcms2; [ADR 0055](docs/internal/decisions/0055-css-per-component.md), guide
   [CSS theo component](docs/guides/css-per-component.md)): `dist/css/base.css` (layer + token lõi + `.td-sr-only`, ~2,3 KB
@@ -28,9 +33,6 @@ All notable changes to **td-components** are documented here.
   `--td-scroll-edge-*` và token glass deprecated → `glass.css`. `td.css` khai báo đúng cùng tập khai báo (chỉ đổi vị
   trí trong `@layer td.tokens`; golden + CSP baseline không đổi). Tên file và `src/styles/manifest.json` giữ nguyên. **Tool
   cắt subset từ `src/styles/` (dwp)**: lấy `tokens.css` mà bỏ file component vẫn dùng các token trên sẽ thiếu chúng.
-
-### Docs
-- Docs: tổ chức lại docs (AGENTS.md, docs-standard.md, lớp QA, roadmap Now/Next/Later, dọn plans).
 
 ## 0.148.0
 
