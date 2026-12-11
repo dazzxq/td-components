@@ -6,9 +6,7 @@ Việc đã xong không ghi lại ở roadmap; tra bằng `git log` hoặc CHANG
 
 ## Now
 
-- Hàng đợi yêu cầu consumer (dcms2 frontsite, 11/12, không gấp): K1 icon theo từng import, K2 CSS theo component, K3 lightbox
-  không kéo theo menu, K4 tách token lõi, K7 danh sách class dạng JSON, K8 guide trang public. K1 / K2 / K4 cần
-  `codex-think-about` + owner chốt trước khi lên plan.
+- dcms2 frontsite (11/12): K3 + K7 phát hành 0.147.0. K1 icon theo từng import → 0.148.0 (plan `work/active/v0.148.0-icons-per-import.md`); K4 + K2 CSS theo component + profile `frontsite.css` → 0.149.0 (plan `work/active/v0.149.0-css-per-component.md`); K8 guide trang public sau cùng. Owner chốt hướng 11/12.
 
 ## Next
 

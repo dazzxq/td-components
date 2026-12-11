@@ -153,4 +153,32 @@ describe('td-media-field focal-previews → the picker focal step (v0.146.0)', (
       expect(strip()).to.equal(null);
     } finally { console.warn = w; }
   });
+
+  it('a present but invalid / empty focal-previews overrides pickerOptions.focalPreviews (no strip)', async () => {
+    const w = console.warn;
+    console.warn = () => {};
+    try {
+      for (const bad of ['{nope', '[]']) {
+        const el = mount({ 'focal-previews': bad });
+        el.pickerOptions = { focalPreviews: PREV3 };
+        el.querySelector('.td-media-field__open').click();
+        await until(() => pickerRoot(), 4000, `picker open (${bad})`);
+        await select('m60');
+        await openStep();
+        expect(strip(), bad).to.equal(null);
+        q('.td-crop-dialog__confirm', cropRoot()).click();
+        await until(() => !document.body.querySelector(':scope > .td-media-picker, :scope > .td-crop-dialog'), 4000, 'closed');
+      }
+    } finally { console.warn = w; }
+  });
+
+  it('no focal-previews attribute → pickerOptions.focalPreviews applies', async () => {
+    const el = mount({});
+    el.pickerOptions = { focalPreviews: PREV3 };
+    el.querySelector('.td-media-field__open').click();
+    await until(() => pickerRoot(), 4000, 'picker open');
+    await select('m60');
+    await openStep();
+    expect(strip().querySelectorAll('.td-crop-dialog__preview').length).to.equal(3);
+  });
 });
