@@ -45,6 +45,7 @@ Mục lục các how-to (làm xong một việc cụ thể). Một dòng mỗi t
 - [Bảng dữ liệu: chọn dòng](table-selection.md)
 - [Bảng dữ liệu: bảng cây](table-tree.md)
 - [Theming: đổi màu thương hiệu và theme theo vùng](theming-brand-and-scopes.md)
+- [Kiểm tra va chạm tên class với CSS của site](class-names.md)
 - [Cảm ứng (touch)](touch.md)
 - [WordPress (dwp): lightbox, wp.media, menu registry, hovercard REST](wordpress-php-wp-recipes.md)
 - [Tích hợp với WordPress (dwp) và PHP thuần (135)](wordpress-php.md)

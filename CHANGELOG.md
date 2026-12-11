@@ -4,6 +4,9 @@ All notable changes to **td-components** are documented here.
 
 ## Unreleased
 
+### Added
+- `td-classes.json` (import `@dazzxq/td-components/classes.json`): danh sách tên class `td.css` định nghĩa, sinh bởi `npm run build:classes`, cổng `check:classes`; hướng dẫn [class-names](docs/guides/class-names.md) (dcms2 K7).
+
 ### Docs
 - Docs: tổ chức lại docs (AGENTS.md, docs-standard.md, lớp QA, roadmap Now/Next/Later, dọn plans).
 

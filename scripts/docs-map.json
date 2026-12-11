@@ -132,6 +132,7 @@
     ".": "docs/getting-started/installation.md",
     "./td.css": "docs/getting-started/installation.md",
     "./compat/td-wp-admin.css": "docs/guides/wordpress-php.md",
+    "./classes.json": "docs/guides/class-names.md",
     "./icons.json": "docs/components/icons.md",
     "./rich-text-policy.json": "docs/components/rich-text.md",
     "./embed": "docs/guides/embed.md",
