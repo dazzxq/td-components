@@ -50,6 +50,9 @@ Luồng (giống dcms2: cắt **sau khi chọn**):
   cảnh báo), `shape: 'rect'`. `crop.focalPoint` (`{ x, y }` 0..1, kẹp + làm tròn như `clampFocal`; sai → bỏ qua im lặng) là
   điểm bắt đầu (chưa có → giữa ảnh), thành `cropResolved.focalPoint`. Kết quả luôn `usage = { crop: null, focalPoint }`.
   [Media field](../components/media-field.md) `crop-mode="focal"` tự đặt key này kèm `focal` hiện có.
+  **`focalPreviews` (0.145.0)**: option top-level (ngoài `crop`) `focalPreviews: [{ label: '16:9', ratio: 16 / 9 }, …]` (≤ 4 mục) thêm dải khung xem trước
+  dưới ảnh ở bước này, đúng như hộp chọn điểm đứng riêng ([Cropper › focalPreviews](../components/cropper.md)). `resolveOptions` làm sạch: mục sai
+  (thiếu nhãn, `ratio` không phải số > 0) / thừa quá 4 bị bỏ + một cảnh báo; vắng hoặc `null` = không dải; kiểu `box` / `pan` bỏ qua.
 
   ```js
   const r = await TdMediaPicker.open({ selection: { mode: 'single', kinds: ['image'] },

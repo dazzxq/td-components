@@ -247,7 +247,9 @@
     "src/embed/suppress.js": [
       "src/base/define.js"
     ],
-    "src/feedback/crop-dialog-previews.js": [],
+    "src/feedback/crop-dialog-previews.js": [
+      "src/utils/crop-geometry.js"
+    ],
     "src/feedback/crop-dialog.js": [
       "src/feedback/crop-dialog-previews.js",
       "src/feedback/dialog-layer.js",

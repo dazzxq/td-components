@@ -1110,6 +1110,8 @@ export class TdMediaField extends TdFormElement {
             ...(this._derivedOutput() ? { output: 'new-asset' } : {}), // v0.119.0 (QĐ4)
           },
     };
+    // v0.145.0: `focal-previews` (focal field only) reaches the picker's focal step; absent / invalid → pickerOptions untouched
+    if (this._croppable() && this._focalMode() && this._focalPreviews()) opts.focalPreviews = this._focalPreviews();
     if (this._croppable() && this._focalMode()) this._derivedOutput(); // v0.119.0: focal + new-asset → its one warning
     const label = this.getAttribute('label');
     if (label) opts.title = label;

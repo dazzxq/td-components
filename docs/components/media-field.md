@@ -371,7 +371,7 @@ X / cắt là nút tròn nằm trong góc khung). Khung ảnh không bao giờ r
 | `focal-point` | boolean | — | 0.35: điểm trọng tâm + mục `name[focal]` (cần `usage`) |
 | `focal` | JSON v1 `{"v":1,"x","y"}` | — | 0.35: focal mặc định; sai → `null` |
 | `focal-optional` | boolean | — | 0.119.0: điểm trọng tâm được để trống (kèm `focal-point`, kiểu `box` / `pan`; 0.120.0: `crop-mode="focal"` không cần `focal-point`) |
-| `focal-previews` | JSON `[{label, ratio}]` (≤ 4) | — | 0.144.0: chỉ `crop-mode="focal"` — dải khung xem trước theo tỉ lệ dưới ảnh trong hộp chọn điểm (option `focalPreviews` của hộp cắt, [Cropper](cropper.md)); JSON hỏng → cảnh báo một lần. Nút mở hộp dùng icon `crosshair` thay `crop` ở `crop-mode="focal"` |
+| `focal-previews` | JSON `[{label, ratio}]` (≤ 4) | — | 0.144.0: chỉ `crop-mode="focal"` — dải khung xem trước theo tỉ lệ dưới ảnh trong hộp chọn điểm (option `focalPreviews` của hộp cắt, [Cropper](cropper.md); 0.145.0: field cũng chuyển nó cho bước chọn điểm của picker khi chọn ảnh, option `focalPreviews` của [Media picker](media-picker.md), thắng `pickerOptions.focalPreviews`); JSON hỏng → cảnh báo một lần. Nút mở hộp dùng icon `crosshair` thay `crop` ở `crop-mode="focal"` |
 | `crop-presets` | JSON `[{label, ratio}]` | `TdCropper.presets` | 0.119.0: nút tỉ lệ của hộp cắt cho field này |
 | `crop-ratio-label` | string | tỉ lệ ("14:1") | 0.119.0: hậu tố tiêu đề hộp cắt khi khoá tỉ lệ |
 | `crop-output` | `metadata` \| `new-asset` | `metadata` | 0.119.0: `new-asset` = site cắt thành ảnh mới (`adapter.createCropDerivative`) |

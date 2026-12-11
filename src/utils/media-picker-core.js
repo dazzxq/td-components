@@ -20,7 +20,7 @@
  */
 
 // v0.113.0: the one import of this core — a pure, DOM-free geometry helper (focal point clamp + quantise)
-import { clampFocal } from './crop-geometry.js';
+import { clampFocal, normalizeFocalPreviews } from './crop-geometry.js';
 
 /** @typedef {string|number|boolean|null} Scalar */
 /** @typedef {Scalar|Scalar[]} FilterValue */
@@ -208,6 +208,8 @@ import { clampFocal } from './crop-geometry.js';
  *   REPLACES the grid; true = `{ trigger: 'auto' }` = the next page is APPENDED (sentinel + "Tải thêm"); see `normalizeLoadMore`
  * @property {'absolute'|'relative'|((asset: any, ctx: any) => string)} [cardMeta] v0.118.0: the grid card's meta line (default 'absolute' = `{size} • {DD/MM/YYYY HH:mm}`; 'relative' = `{short size} · {5 phút trước}` on one line; a function = the app's text)
  * @property {1|2|3} [nameLines] v0.118.0: the card name clamp (default 1 = one ellipsis line)
+ * @property {Array<{ label: string, ratio: number }>} [focalPreviews] v0.145.0: with `crop.mode = 'focal'` — 0–4 ratio frames previewed
+ *   under the focal step's image (same shape as `openCropDialog` `focalPreviews`); invalid items / extras dropped + one warning
  * @property {(asset: MediaAsset, ctx: { defaults: Array<{ key: string, label: string, tone: string }>,
  *   place: 'card'|'detail' }) => Array<{ key?: string, label: string, tone?: string }>|undefined} [badges] v0.132.0: the
  *   badges shown on the card / in the detail (undefined → the asset's own; [] → none; refused → the asset's own + one
@@ -791,6 +793,7 @@ let warnedCardMeta = false;
 let warnedNameLines = false;
 let warnedCropInitial = false;
 let warnedCropOutput = false;
+let warnedFocalPreviews = false;
 
 /**
  * v0.110.0: the `loadMore` option → `null` (off: each page replaces the grid)
@@ -832,6 +835,22 @@ export function normalizeCardMeta(v, warn = console.warn) {
     try { warn("td-media-picker: options.cardMeta must be 'absolute' | 'relative' | a function — using 'absolute'."); } catch { /* ignore */ }
   }
   return 'absolute';
+}
+
+/**
+ * v0.145.0: the `focalPreviews` option → the clean items (≤ 4, fresh objects) or undefined. Absent / null → undefined, silent.
+ * A non-array, an invalid item or items past 4 → dropped + ONE warning per module.
+ * @param {unknown} v @param {(...a: unknown[]) => void} [warn]
+ * @returns {Array<{ label: string, ratio: number }>|undefined}
+ */
+export function normalizePickerFocalPreviews(v, warn = console.warn) {
+  if (v === undefined || v === null) return undefined;
+  const n = normalizeFocalPreviews(v);
+  if ((n.notArray || n.dropped || n.extra) && !warnedFocalPreviews) {
+    warnedFocalPreviews = true;
+    try { warn('td-media-picker: options.focalPreviews wants up to 4 items { label: string, ratio: number > 0 } — invalid / extra items ignored.'); } catch { /* ignore */ }
+  }
+  return n.items.length ? n.items : undefined;
 }
 
 /**
@@ -1075,6 +1094,7 @@ export function resolveOptions(defaults, ...layers) {
     // v0.118.0 (QĐ1 / QĐ2)
     cardMeta: normalizeCardMeta(merged.cardMeta, warn),
     nameLines: normalizeNameLines(merged.nameLines, warn),
+    focalPreviews: normalizePickerFocalPreviews(merged.focalPreviews, warn), // v0.145.0
     pagination,
     columns,
     upload: {
@@ -1326,7 +1346,7 @@ export async function runBeforeApply(hook, selection, signal, text) {
 /** Test hook: forget the one-time crop warnings. */
 export function _resetCoreWarnings() {
   warnedCropRatio = false; warnedCropMultiple = false; warnedLoadMore = false; warnedCardMeta = false; warnedNameLines = false;
-  warnedCropInitial = false; warnedCropOutput = false;
+  warnedCropInitial = false; warnedCropOutput = false; warnedFocalPreviews = false;
 }
 
 /**
