@@ -528,3 +528,16 @@ test('v0.130.0: ./theme-bridge export (pure re-export: NOT in sideEffects), barr
   const barrel = await readFile(join(ROOT, 'index.js'), 'utf8');
   assert.match(barrel, /export \{ bridgeTheme \} from '\.\/src\/utils\/theme-bridge\.js';/);
 });
+
+test('v0.148.0 (ADR 0054): ./icons/runtime export → an existing module, explicit re-exports, no side effect; uses/ modules are side effects', async () => {
+  assert.equal(pkg.exports['./icons/runtime'], './src/icons/runtime.js');
+  assert.ok(existsSync(join(ROOT, 'src/icons/runtime.js')));
+  const src = stripComments(await readFile(join(ROOT, 'src/icons/runtime.js'), 'utf8'));
+  assert.ok(!/export\s*\*/.test(src), 'no export *');
+  assert.ok(!/^\s*import\s/m.test(src), 'no import (re-exports only)');
+  for (const name of ['tdIcon', 'registerIcons', 'hasIcon', 'listIcons', 'resolveIconName', 'fillIconSlots']) assert.match(src, new RegExp(`\\b${name}\\b`), name);
+  assert.ok(pkg.sideEffects.includes('./src/icons/uses/*.js'), 'uses/ modules install icons on import');
+  assert.ok(pkg.sideEffects.includes('./src/icons/td-icon.js'), 'the facade installs the full registry on import');
+  assert.ok(!pkg.sideEffects.includes('./src/icons/runtime.js'));
+  assert.ok(!Object.keys(pkg.exports).some((s) => /icons\/(core|uses)/.test(s)), 'core/ and uses/ stay internal');
+});

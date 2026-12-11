@@ -499,6 +499,16 @@ describe('php/td.php', opts, () => {
     assert.ok(!keys.some((k) => /td\.css|icons\.json|package\.json/.test(map[k])), 'only .js entries');
     for (const i of [1, 2, 3, 4]) assert.equal(res[i].error, 'InvalidArgumentException', `case ${i}`);
     assert.deepEqual(res[5].out, Object.fromEntries(Object.entries(map).slice(0, kit.length)));
+    // v0.148.0 (ADR 0054): the icon runtime without the full registry is an import-map entry too
+    assert.equal(map['@dazzxq/td-components/icons/runtime'], '/vendor/td/0.17.0/dist/src/icons/runtime.js');
+  });
+
+  test('v0.148.0 parity: core-names.js = icons.json keys; its aliases = Td::iconAliases()', async () => {
+    const json = JSON.parse(readFileSync(join(ROOT, 'src', 'icons', 'icons.json'), 'utf8'));
+    const { CORE_NAMES, aliases } = await import('../../src/icons/core-names.js');
+    assert.deepEqual([...CORE_NAMES], Object.keys(json.icons));
+    const [res] = runPhp([{ fn: 'Td::iconAliases', args: [] }]);
+    assert.deepEqual(aliases, res.out);
   });
 
   test('import map tag: HEX-escaped JSON, nonce escaped, parses back to the same map', () => {

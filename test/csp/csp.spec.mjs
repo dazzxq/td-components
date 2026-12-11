@@ -572,6 +572,19 @@ const CLEAN = [
       h.unmount();
     `,
   },
+  {
+    // v0.148.0 (ADR 0054): a component page without the facade; a host core name the button does not draw itself →
+    // the lazy registry chunk (a same-origin module script) loads under the strict CSP and completes the pending SVG.
+    name: 'td-icons-lazy',
+    module: '/src/form/td-button.js',
+    exercise: `
+      window.__mount.innerHTML = '<td-button label="Lịch" icon="calendar"></td-button>';
+      const svg = () => window.__mount.querySelector('td-button svg[data-icon="calendar"]');
+      if (!svg()) throw new Error('td-icons-lazy: no pending svg');
+      for (let i = 0; i < 200 && !svg().childElementCount; i++) await new Promise((r) => setTimeout(r, 10));
+      if (!svg().childElementCount) throw new Error('td-icons-lazy: icon not completed by the lazy registry');
+    `,
+  },
 ];
 
 function fmt(result) {
