@@ -1,0 +1,2 @@
+var t={viewBox:"0 0 24 24",paint:"stroke",nodes:[["rect",{width:"18",height:"18",x:"3",y:"3",rx:"2"}],["path",{d:"M9 3v18"}],["path",{d:"M15 3v18"}]]};export{t as default};
+//# sourceMappingURL=columns.js.map

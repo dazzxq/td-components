@@ -1,6 +1,7 @@
 import { TdBaseElement, ssrMarker } from '../base/td-base-element.js';
 import { ssrContentNodes, ssrSamePart } from '../base/td-form-element.js';
-import { fillIconSlots } from '../icons/td-icon.js';
+import { fillIconSlots } from '../icons/icon-runtime.js';
+import '../icons/uses/td-masked-value.js';
 import './td-copy.js';
 
 const UPGRADE_PROPS = ['reveal'];

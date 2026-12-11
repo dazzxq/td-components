@@ -1,0 +1,6 @@
+{
+  "version": 3,
+  "sources": ["../../../../src/icons/core/mail.js"],
+  "mappings": "AAEA,IAAOA,EAAQ,CAAC,QAAU,YAAY,MAAQ,SAAS,MAAQ,CAAC,CAAC,OAAO,CAAC,EAAI,yCAAyC,CAAC,EAAE,CAAC,OAAO,CAAC,EAAI,IAAI,EAAI,IAAI,MAAQ,KAAK,OAAS,KAAK,GAAK,GAAG,CAAC,CAAC,CAAC",
+  "names": ["mail_default"]
+}

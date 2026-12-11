@@ -11,6 +11,7 @@
  * Escaping = PHP htmlspecialchars(ENT_QUOTES) byte for byte (`'` → `&#039;`), so the strings compare equal.
  */
 import { isLocked, isNa, OVERRIDE_STATES } from './check-matrix-model.js';
+import '../icons/uses/check-matrix-render.js';
 
 /** @param {unknown} s */
 export const escMatrix = (s) => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')

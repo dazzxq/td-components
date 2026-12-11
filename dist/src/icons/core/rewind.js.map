@@ -1,0 +1,6 @@
+{
+  "version": 3,
+  "sources": ["../../../../src/icons/core/rewind.js"],
+  "mappings": "AAEA,IAAOA,EAAQ,CAAC,QAAU,YAAY,MAAQ,SAAS,MAAQ,CAAC,CAAC,OAAO,CAAC,EAAI,yEAAyE,CAAC,EAAE,CAAC,OAAO,CAAC,EAAI,yEAAyE,CAAC,CAAC,CAAC",
+  "names": ["rewind_default"]
+}

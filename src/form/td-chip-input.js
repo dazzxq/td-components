@@ -3,7 +3,8 @@ import { createCheckMark } from '../utils/check-mark.js';
 import { placeFloating, isReferenceHidden, watchReference } from '../utils/floating.js';
 import { LAYERS, register as registerLayer, bridgeTheme } from '../utils/layers.js';
 import { TdFormElement } from '../base/td-form-element.js';
-import { fillIconSlots } from '../icons/td-icon.js';
+import { fillIconSlots } from '../icons/icon-runtime.js';
+import '../icons/uses/td-chip-input.js';
 
 const OPTION_PX = 40; // --td-dropdown-option-h: the list shows up to MAX_VISIBLE options before it scrolls
 const MAX_VISIBLE = 8;

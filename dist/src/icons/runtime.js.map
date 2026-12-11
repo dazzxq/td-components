@@ -1,0 +1,6 @@
+{
+  "version": 3,
+  "sources": ["../../../src/icons/runtime.js"],
+  "mappings": "AAOA,OAAS,UAAAA,EAAQ,iBAAAC,EAAe,WAAAC,EAAS,aAAAC,EAAW,mBAAAC,EAAiB,iBAAAC,MAAqB",
+  "names": ["tdIcon", "registerIcons", "hasIcon", "listIcons", "resolveIconName", "fillIconSlots"]
+}

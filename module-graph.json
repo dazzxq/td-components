@@ -87,7 +87,7 @@
     "src/base/td-checkable-element.js": [
       "src/base/td-base-element.js",
       "src/base/td-form-element.js",
-      "src/icons/td-icon.js",
+      "src/icons/icon-runtime.js",
       "src/utils/safe-call.js"
     ],
     "src/base/td-form-element.js": [
@@ -112,7 +112,8 @@
     ],
     "src/display/td-carousel.js": [
       "src/base/td-base-element.js",
-      "src/icons/td-icon.js",
+      "src/icons/icon-runtime.js",
+      "src/icons/uses/td-carousel.js",
       "src/utils/breakpoints.js",
       "src/utils/carousel-model.js",
       "src/utils/carousel-scroll.js"
@@ -120,7 +121,8 @@
     "src/display/td-copy.js": [
       "src/base/td-base-element.js",
       "src/base/td-form-element.js",
-      "src/icons/td-icon.js"
+      "src/icons/icon-runtime.js",
+      "src/icons/uses/td-copy.js"
     ],
     "src/display/td-diff.js": [
       "src/base/td-base-element.js",
@@ -129,18 +131,21 @@
     ],
     "src/display/td-empty-state.js": [
       "src/base/td-base-element.js",
-      "src/icons/td-icon.js"
+      "src/icons/icon-runtime.js",
+      "src/icons/uses/td-empty-state.js"
     ],
     "src/display/td-filter-chips.js": [
       "src/base/td-base-element.js",
-      "src/icons/td-icon.js",
+      "src/icons/icon-runtime.js",
+      "src/icons/uses/td-filter-chips.js",
       "src/utils/filter-chips-model.js"
     ],
     "src/display/td-masked-value.js": [
       "src/base/td-base-element.js",
       "src/base/td-form-element.js",
       "src/display/td-copy.js",
-      "src/icons/td-icon.js"
+      "src/icons/icon-runtime.js",
+      "src/icons/uses/td-masked-value.js"
     ],
     "src/display/td-media-grid.js": [
       "src/base/td-base-element.js",
@@ -153,40 +158,46 @@
       "src/base/td-base-element.js",
       "src/feedback/td-menu.js",
       "src/form/td-button.js",
-      "src/icons/td-icon.js",
+      "src/icons/icon-runtime.js",
+      "src/icons/uses/td-page-actions.js",
       "src/utils/action-fold.js",
       "src/utils/media-selection-group.js"
     ],
     "src/display/td-pagination.js": [
       "src/base/td-base-element.js",
       "src/form/td-button.js",
-      "src/icons/td-icon.js",
+      "src/icons/icon-runtime.js",
+      "src/icons/uses/td-pagination.js",
       "src/theme/color.js",
       "src/utils/page-info.js"
     ],
     "src/display/td-rating.js": [
       "src/base/td-base-element.js",
-      "src/icons/td-icon.js",
+      "src/icons/icon-runtime.js",
+      "src/icons/uses/td-rating.js",
       "src/utils/rating-model.js"
     ],
     "src/display/td-selection-bar.js": [
       "src/base/td-base-element.js",
       "src/display/td-media-grid.js",
       "src/feedback/td-menu.js",
-      "src/icons/td-icon.js",
+      "src/icons/icon-runtime.js",
+      "src/icons/uses/td-selection-bar.js",
       "src/utils/action-fold.js",
       "src/utils/media-selection-group.js"
     ],
     "src/display/td-sortable.js": [
       "src/base/td-base-element.js",
-      "src/icons/td-icon.js",
+      "src/icons/icon-runtime.js",
+      "src/icons/uses/td-sortable.js",
       "src/utils/create-sortable.js",
       "src/utils/ordered-collection.js",
       "src/utils/sortable-controller.js"
     ],
     "src/display/td-steps.js": [
       "src/base/td-base-element.js",
-      "src/icons/td-icon.js",
+      "src/icons/icon-runtime.js",
+      "src/icons/uses/td-steps.js",
       "src/utils/filter-chips-model.js",
       "src/utils/ssr-tree.js",
       "src/utils/steps-model.js"
@@ -196,7 +207,8 @@
       "src/display/td-empty-state.js",
       "src/display/td-pagination.js",
       "src/feedback/td-menu.js",
-      "src/icons/td-icon.js",
+      "src/icons/icon-runtime.js",
+      "src/icons/uses/td-table.js",
       "src/utils/check-mark.js",
       "src/utils/css-safe.js",
       "src/utils/key-selection.js",
@@ -206,12 +218,13 @@
     ],
     "src/display/td-tabs.js": [
       "src/base/td-base-element.js",
-      "src/icons/td-icon.js",
+      "src/icons/icon-runtime.js",
       "src/utils/media-url.js"
     ],
     "src/display/td-timeline.js": [
       "src/base/td-base-element.js",
-      "src/icons/td-icon.js",
+      "src/icons/icon-runtime.js",
+      "src/icons/uses/td-timeline.js",
       "src/utils/datetime.js",
       "src/utils/filter-chips-model.js",
       "src/utils/ssr-tree.js",
@@ -255,7 +268,8 @@
       "src/feedback/dialog-layer.js",
       "src/form/button-busy.js",
       "src/form/td-cropper.js",
-      "src/icons/td-icon.js",
+      "src/icons/icon-runtime.js",
+      "src/icons/uses/crop-dialog.js",
       "src/utils/breakpoints-internal.js",
       "src/utils/crop-geometry.js",
       "src/utils/layers.js",
@@ -276,7 +290,8 @@
       "src/feedback/td-progress.js",
       "src/feedback/td-toast.js",
       "src/form/td-dropzone.js",
-      "src/icons/td-icon.js",
+      "src/icons/icon-runtime.js",
+      "src/icons/uses/media-picker-drop.js",
       "src/utils/image-size.js",
       "src/utils/upload-queue.js"
     ],
@@ -291,7 +306,8 @@
     "src/feedback/media-picker-filters.js": [
       "src/feedback/dialog-layer.js",
       "src/feedback/media-picker-fields.js",
-      "src/icons/td-icon.js",
+      "src/icons/icon-runtime.js",
+      "src/icons/uses/media-picker-filters.js",
       "src/utils/keyboard-viewport.js",
       "src/utils/layers.js"
     ],
@@ -306,7 +322,8 @@
       "src/form/td-button.js",
       "src/form/td-dropzone.js",
       "src/form/td-input-field.js",
-      "src/icons/td-icon.js",
+      "src/icons/icon-runtime.js",
+      "src/icons/uses/media-picker-upload.js",
       "src/utils/dom-utils.js",
       "src/utils/keyboard-viewport.js",
       "src/utils/layers.js",
@@ -320,11 +337,13 @@
     "src/feedback/td-alert.js": [
       "src/base/define.js",
       "src/base/td-base-element.js",
-      "src/icons/td-icon.js"
+      "src/icons/icon-runtime.js",
+      "src/icons/uses/td-alert.js"
     ],
     "src/feedback/td-drawer.js": [
       "src/feedback/dialog-layer.js",
-      "src/icons/td-icon.js",
+      "src/icons/icon-runtime.js",
+      "src/icons/uses/td-drawer.js",
       "src/utils/external-overlay.js",
       "src/utils/layers.js",
       "src/utils/transition.js",
@@ -335,7 +354,8 @@
       "src/utils/layers.js"
     ],
     "src/feedback/td-lightbox.js": [
-      "src/icons/td-icon.js",
+      "src/icons/icon-runtime.js",
+      "src/icons/uses/td-lightbox.js",
       "src/utils/breakpoints.js",
       "src/utils/download-name.js",
       "src/utils/gesture.js",
@@ -368,7 +388,8 @@
       "src/form/td-action-button.js",
       "src/form/td-button.js",
       "src/form/td-input-field.js",
-      "src/icons/td-icon.js",
+      "src/icons/icon-runtime.js",
+      "src/icons/uses/td-media-picker.js",
       "src/utils/breakpoints.js",
       "src/utils/dom-utils.js",
       "src/utils/image-resize.js",
@@ -379,7 +400,8 @@
       "src/utils/thumb-loader.js"
     ],
     "src/feedback/td-menu.js": [
-      "src/icons/td-icon.js",
+      "src/icons/icon-runtime.js",
+      "src/icons/uses/td-menu.js",
       "src/utils/breakpoints-internal.js",
       "src/utils/check-mark.js",
       "src/utils/download-name.js",
@@ -394,7 +416,8 @@
     "src/feedback/td-modal.js": [
       "src/feedback/dialog-layer.js",
       "src/feedback/td-modal-stack.js",
-      "src/icons/td-icon.js",
+      "src/icons/icon-runtime.js",
+      "src/icons/uses/td-modal.js",
       "src/utils/confirm-phrase.js",
       "src/utils/external-overlay.js",
       "src/utils/layers.js",
@@ -405,13 +428,15 @@
     ],
     "src/feedback/td-scroll-top.js": [
       "src/base/td-base-element.js",
-      "src/icons/td-icon.js",
+      "src/icons/icon-runtime.js",
+      "src/icons/uses/td-scroll-top.js",
       "src/utils/reading-progress.js",
       "src/utils/scroll-top-colors.js"
     ],
     "src/feedback/td-toast.js": [
       "src/feedback/toast-placement.js",
-      "src/icons/td-icon.js",
+      "src/icons/icon-runtime.js",
+      "src/icons/uses/td-toast.js",
       "src/utils/layers.js",
       "src/utils/press.js",
       "src/utils/transition.js"
@@ -426,7 +451,8 @@
     "src/form/button-busy.js": [],
     "src/form/button-structure.js": [],
     "src/form/calendar-grid.js": [
-      "src/icons/td-icon.js",
+      "src/icons/icon-runtime.js",
+      "src/icons/uses/calendar-grid.js",
       "src/utils/calendar-model.js"
     ],
     "src/form/calendar-labels.js": [],
@@ -443,7 +469,8 @@
       "src/feedback/td-tooltip.js",
       "src/form/button-structure.js",
       "src/form/td-button.js",
-      "src/icons/td-icon.js",
+      "src/icons/icon-runtime.js",
+      "src/icons/uses/td-action-button.js",
       "src/utils/log-safe.js"
     ],
     "src/form/td-button.js": [
@@ -451,22 +478,24 @@
       "src/base/td-base-element.js",
       "src/form/button-busy.js",
       "src/form/button-structure.js",
-      "src/icons/td-icon.js",
+      "src/icons/icon-runtime.js",
       "src/theme/color.js"
     ],
     "src/form/td-check-matrix.js": [
       "src/base/td-base-element.js",
       "src/base/td-form-element.js",
-      "src/icons/td-icon.js",
+      "src/icons/icon-runtime.js",
       "src/utils/check-matrix-model.js",
       "src/utils/check-matrix-render.js"
     ],
     "src/form/td-checkbox.js": [
-      "src/base/td-checkable-element.js"
+      "src/base/td-checkable-element.js",
+      "src/icons/uses/td-checkbox.js"
     ],
     "src/form/td-chip-input.js": [
       "src/base/td-form-element.js",
-      "src/icons/td-icon.js",
+      "src/icons/icon-runtime.js",
+      "src/icons/uses/td-chip-input.js",
       "src/utils/check-mark.js",
       "src/utils/floating.js",
       "src/utils/layers.js",
@@ -475,7 +504,7 @@
     "src/form/td-choice-group.js": [
       "src/base/td-base-element.js",
       "src/base/td-form-element.js",
-      "src/icons/td-icon.js",
+      "src/icons/icon-runtime.js",
       "src/utils/choice-options.js",
       "src/utils/css-safe.js",
       "src/utils/media-url.js",
@@ -490,7 +519,8 @@
     "src/form/td-color-picker.js": [
       "src/base/td-base-element.js",
       "src/base/td-form-element.js",
-      "src/icons/td-icon.js",
+      "src/icons/icon-runtime.js",
+      "src/icons/uses/td-color-picker.js",
       "src/theme/color.js",
       "src/utils/color-picker-model.js",
       "src/utils/color-swatches.js",
@@ -501,7 +531,8 @@
       "src/base/td-base-element.js",
       "src/feedback/crop-dialog.js",
       "src/form/td-slider.js",
-      "src/icons/td-icon.js",
+      "src/icons/icon-runtime.js",
+      "src/icons/uses/td-cropper.js",
       "src/utils/crop-geometry.js",
       "src/utils/media-field-model.js",
       "src/utils/media-url.js"
@@ -514,7 +545,8 @@
       "src/form/calendar-labels.js",
       "src/form/time-step.js",
       "src/form/typed-mask.js",
-      "src/icons/td-icon.js",
+      "src/icons/icon-runtime.js",
+      "src/icons/uses/td-datetime-picker.js",
       "src/utils/breakpoints-internal.js",
       "src/utils/calendar-model.js",
       "src/utils/datetime.js",
@@ -530,7 +562,8 @@
       "src/form/calendar-labels.js",
       "src/form/time-step.js",
       "src/form/typed-mask.js",
-      "src/icons/td-icon.js",
+      "src/icons/icon-runtime.js",
+      "src/icons/uses/td-datetime-range.js",
       "src/utils/breakpoints-internal.js",
       "src/utils/calendar-model.js",
       "src/utils/date-presets.js",
@@ -540,7 +573,8 @@
     ],
     "src/form/td-dropdown.js": [
       "src/base/td-form-element.js",
-      "src/icons/td-icon.js",
+      "src/icons/icon-runtime.js",
+      "src/icons/uses/td-dropdown.js",
       "src/utils/breakpoints.js",
       "src/utils/floating.js",
       "src/utils/font-family.js",
@@ -556,7 +590,8 @@
       "src/base/td-base-element.js",
       "src/base/td-form-element.js",
       "src/feedback/td-progress.js",
-      "src/icons/td-icon.js",
+      "src/icons/icon-runtime.js",
+      "src/icons/uses/td-dropzone.js",
       "src/utils/dom-utils.js",
       "src/utils/image-resize.js",
       "src/utils/upload-queue.js"
@@ -570,6 +605,7 @@
       "src/icons/icon-search-schema.js",
       "src/icons/registry.js",
       "src/icons/td-icon.js",
+      "src/icons/uses/td-icon-picker.js",
       "src/utils/breakpoints.js",
       "src/utils/floating.js",
       "src/utils/icon-search-model.js",
@@ -580,7 +616,8 @@
       "src/base/td-base-element.js",
       "src/base/td-form-element.js",
       "src/form/field-affix.js",
-      "src/icons/td-icon.js",
+      "src/icons/icon-runtime.js",
+      "src/icons/uses/td-input-field.js",
       "src/utils/root.js",
       "src/utils/safe-call.js"
     ],
@@ -589,7 +626,8 @@
       "src/base/td-form-element.js",
       "src/feedback/crop-dialog.js",
       "src/feedback/td-media-picker.js",
-      "src/icons/td-icon.js",
+      "src/icons/icon-runtime.js",
+      "src/icons/uses/td-media-field.js",
       "src/utils/media-field-model.js",
       "src/utils/media-picker-core.js",
       "src/utils/media-url.js",
@@ -600,7 +638,8 @@
       "src/base/td-form-element.js",
       "src/feedback/crop-dialog.js",
       "src/feedback/td-media-picker.js",
-      "src/icons/td-icon.js",
+      "src/icons/icon-runtime.js",
+      "src/icons/uses/td-media-gallery.js",
       "src/utils/media-field-model.js",
       "src/utils/media-picker-core.js",
       "src/utils/media-url.js",
@@ -612,7 +651,8 @@
       "src/base/td-base-element.js",
       "src/base/td-form-element.js",
       "src/form/field-affix.js",
-      "src/icons/td-icon.js",
+      "src/icons/icon-runtime.js",
+      "src/icons/uses/td-number-input.js",
       "src/utils/number-format.js",
       "src/utils/number-locale.js"
     ],
@@ -623,11 +663,13 @@
     ],
     "src/form/td-password-meter.js": [
       "src/base/td-base-element.js",
-      "src/icons/td-icon.js"
+      "src/icons/icon-runtime.js",
+      "src/icons/uses/td-password-meter.js"
     ],
     "src/form/td-repeater.js": [
       "src/base/td-base-element.js",
-      "src/icons/td-icon.js",
+      "src/icons/icon-runtime.js",
+      "src/icons/uses/td-repeater.js",
       "src/utils/log-safe.js",
       "src/utils/ordered-collection.js",
       "src/utils/sortable-controller.js"
@@ -637,13 +679,15 @@
       "src/form/rich-text/rich-text-html.js",
       "src/form/rich-text/rich-text-policy.js",
       "src/form/rich-text/rich-text-schema.js",
-      "src/icons/td-icon.js",
+      "src/icons/icon-runtime.js",
+      "src/icons/uses/td-rich-text.js",
       "src/vendor/td-rich-text-engine.js"
     ],
     "src/form/td-scan-input.js": [
       "src/base/td-base-element.js",
       "src/base/td-form-element.js",
-      "src/icons/td-icon.js",
+      "src/icons/icon-runtime.js",
+      "src/icons/uses/td-scan-input.js",
       "src/utils/beep.js",
       "src/utils/layers.js",
       "src/utils/scan-burst.js"
@@ -654,13 +698,15 @@
     ],
     "src/form/td-toggle.js": [
       "src/base/td-checkable-element.js",
-      "src/icons/td-icon.js",
+      "src/icons/icon-runtime.js",
+      "src/icons/uses/td-toggle.js",
       "src/utils/safe-call.js"
     ],
     "src/form/td-tree-select.js": [
       "src/base/td-form-element.js",
       "src/form/td-tree.js",
-      "src/icons/td-icon.js",
+      "src/icons/icon-runtime.js",
+      "src/icons/uses/td-tree-select.js",
       "src/utils/breakpoints.js",
       "src/utils/floating.js",
       "src/utils/layers.js",
@@ -669,13 +715,15 @@
     ],
     "src/form/td-tree.js": [
       "src/base/td-form-element.js",
-      "src/icons/td-icon.js",
+      "src/icons/icon-runtime.js",
+      "src/icons/uses/td-tree.js",
       "src/utils/check-mark.js",
       "src/utils/tree-model.js"
     ],
     "src/form/time-step.js": [
       "src/form/time-wheels.js",
-      "src/icons/td-icon.js",
+      "src/icons/icon-runtime.js",
+      "src/icons/uses/time-step.js",
       "src/utils/calendar-model.js"
     ],
     "src/form/time-wheels.js": [],
@@ -683,18 +731,571 @@
       "src/utils/datetime.js"
     ],
     "src/icons/core-names.js": [],
+    "src/icons/core/activity.js": [],
+    "src/icons/core/align-center.js": [],
+    "src/icons/core/align-full.js": [],
+    "src/icons/core/align-justify.js": [],
+    "src/icons/core/align-left.js": [],
+    "src/icons/core/align-none.js": [],
+    "src/icons/core/align-right.js": [],
+    "src/icons/core/align-wide.js": [],
+    "src/icons/core/archive.js": [],
+    "src/icons/core/arrow-down-to-line.js": [],
+    "src/icons/core/arrow-down.js": [],
+    "src/icons/core/arrow-left.js": [],
+    "src/icons/core/arrow-right.js": [],
+    "src/icons/core/arrow-up.js": [],
+    "src/icons/core/at-sign.js": [],
+    "src/icons/core/back.js": [],
+    "src/icons/core/ban.js": [],
+    "src/icons/core/battery-full.js": [],
+    "src/icons/core/bell.js": [],
+    "src/icons/core/bold.js": [],
+    "src/icons/core/book-open.js": [],
+    "src/icons/core/book.js": [],
+    "src/icons/core/box.js": [],
+    "src/icons/core/brand.js": [],
+    "src/icons/core/bug.js": [],
+    "src/icons/core/calculator.js": [],
+    "src/icons/core/calendar-days-filled.js": [],
+    "src/icons/core/calendar-days.js": [],
+    "src/icons/core/calendar.js": [],
+    "src/icons/core/camera.js": [],
+    "src/icons/core/category.js": [],
+    "src/icons/core/chart-no-axes-column-filled.js": [],
+    "src/icons/core/chart-no-axes-column.js": [],
+    "src/icons/core/chart-pie.js": [],
+    "src/icons/core/chart.js": [],
+    "src/icons/core/check-check.js": [],
+    "src/icons/core/check.js": [],
+    "src/icons/core/circle-check-filled.js": [],
+    "src/icons/core/circle-check.js": [],
+    "src/icons/core/circle-pause-filled.js": [],
+    "src/icons/core/circle-pause.js": [],
+    "src/icons/core/circle-plus.js": [],
+    "src/icons/core/circle-small.js": [],
+    "src/icons/core/circle-x.js": [],
+    "src/icons/core/circle.js": [],
+    "src/icons/core/clipboard-list.js": [],
+    "src/icons/core/clipboard.js": [],
+    "src/icons/core/clock-filled.js": [],
+    "src/icons/core/clock.js": [],
+    "src/icons/core/close.js": [],
+    "src/icons/core/cloud.js": [],
+    "src/icons/core/code-xml.js": [],
+    "src/icons/core/code.js": [],
+    "src/icons/core/coffee.js": [],
+    "src/icons/core/columns.js": [],
+    "src/icons/core/copy.js": [],
+    "src/icons/core/corner-right-down-filled.js": [],
+    "src/icons/core/corner-right-down.js": [],
+    "src/icons/core/cpu.js": [],
+    "src/icons/core/credit-card.js": [],
+    "src/icons/core/crop.js": [],
+    "src/icons/core/crosshair.js": [],
+    "src/icons/core/database.js": [],
+    "src/icons/core/door-closed.js": [],
+    "src/icons/core/door-open.js": [],
+    "src/icons/core/down.js": [],
+    "src/icons/core/download.js": [],
+    "src/icons/core/edit.js": [],
+    "src/icons/core/eraser.js": [],
+    "src/icons/core/error.js": [],
+    "src/icons/core/external.js": [],
+    "src/icons/core/eye-filled.js": [],
+    "src/icons/core/eye-off.js": [],
+    "src/icons/core/eye.js": [],
+    "src/icons/core/feather.js": [],
+    "src/icons/core/file-image.js": [],
+    "src/icons/core/file-spreadsheet.js": [],
+    "src/icons/core/file-text.js": [],
+    "src/icons/core/file.js": [],
+    "src/icons/core/filter.js": [],
+    "src/icons/core/fingerprint.js": [],
+    "src/icons/core/flame-filled.js": [],
+    "src/icons/core/flame.js": [],
+    "src/icons/core/flask-conical.js": [],
+    "src/icons/core/float-left.js": [],
+    "src/icons/core/float-right.js": [],
+    "src/icons/core/float-wide-left.js": [],
+    "src/icons/core/float-wide-right.js": [],
+    "src/icons/core/folder-minus.js": [],
+    "src/icons/core/folder-open.js": [],
+    "src/icons/core/folder-plus.js": [],
+    "src/icons/core/folder.js": [],
+    "src/icons/core/fullscreen.js": [],
+    "src/icons/core/gauge.js": [],
+    "src/icons/core/gift.js": [],
+    "src/icons/core/globe.js": [],
+    "src/icons/core/grid.js": [],
+    "src/icons/core/grip.js": [],
+    "src/icons/core/hand.js": [],
+    "src/icons/core/hard-drive.js": [],
+    "src/icons/core/heading-2.js": [],
+    "src/icons/core/heading-3.js": [],
+    "src/icons/core/heading.js": [],
+    "src/icons/core/headphones.js": [],
+    "src/icons/core/help.js": [],
+    "src/icons/core/history.js": [],
+    "src/icons/core/home-filled.js": [],
+    "src/icons/core/home.js": [],
+    "src/icons/core/hourglass.js": [],
+    "src/icons/core/image.js": [],
+    "src/icons/core/images.js": [],
+    "src/icons/core/inbox.js": [],
+    "src/icons/core/indent-decrease.js": [],
+    "src/icons/core/indent-increase.js": [],
+    "src/icons/core/info.js": [],
+    "src/icons/core/italic.js": [],
+    "src/icons/core/key-command.js": [],
+    "src/icons/core/key-control.js": [],
+    "src/icons/core/key-option.js": [],
+    "src/icons/core/key-round.js": [],
+    "src/icons/core/key-shift.js": [],
+    "src/icons/core/keyboard.js": [],
+    "src/icons/core/laptop.js": [],
+    "src/icons/core/layers.js": [],
+    "src/icons/core/layout-grid.js": [],
+    "src/icons/core/lightbulb.js": [],
+    "src/icons/core/link.js": [],
+    "src/icons/core/list-checks.js": [],
+    "src/icons/core/list-ordered.js": [],
+    "src/icons/core/list.js": [],
+    "src/icons/core/lock.js": [],
+    "src/icons/core/log-in.js": [],
+    "src/icons/core/log-out.js": [],
+    "src/icons/core/mail.js": [],
+    "src/icons/core/map-pin.js": [],
+    "src/icons/core/megaphone.js": [],
+    "src/icons/core/menu.js": [],
+    "src/icons/core/message-circle.js": [],
+    "src/icons/core/mic.js": [],
+    "src/icons/core/minimize.js": [],
+    "src/icons/core/minus.js": [],
+    "src/icons/core/monitor.js": [],
+    "src/icons/core/moon.js": [],
+    "src/icons/core/more.js": [],
+    "src/icons/core/mouse.js": [],
+    "src/icons/core/move-horizontal.js": [],
+    "src/icons/core/move.js": [],
+    "src/icons/core/music.js": [],
+    "src/icons/core/network.js": [],
+    "src/icons/core/newspaper.js": [],
+    "src/icons/core/next.js": [],
+    "src/icons/core/package-check.js": [],
+    "src/icons/core/package-open.js": [],
+    "src/icons/core/package-x.js": [],
+    "src/icons/core/paint-bucket.js": [],
+    "src/icons/core/paintbrush.js": [],
+    "src/icons/core/paperclip.js": [],
+    "src/icons/core/pause.js": [],
+    "src/icons/core/pencil-line.js": [],
+    "src/icons/core/pencil.js": [],
+    "src/icons/core/percent.js": [],
+    "src/icons/core/phone-filled.js": [],
+    "src/icons/core/phone-off-filled.js": [],
+    "src/icons/core/phone-off.js": [],
+    "src/icons/core/phone.js": [],
+    "src/icons/core/photostory-left.js": [],
+    "src/icons/core/photostory-right.js": [],
+    "src/icons/core/pilcrow.js": [],
+    "src/icons/core/pipette.js": [],
+    "src/icons/core/play.js": [],
+    "src/icons/core/plug.js": [],
+    "src/icons/core/plus.js": [],
+    "src/icons/core/pointer.js": [],
+    "src/icons/core/prev.js": [],
+    "src/icons/core/price.js": [],
+    "src/icons/core/printer.js": [],
+    "src/icons/core/product.js": [],
+    "src/icons/core/puzzle.js": [],
+    "src/icons/core/quote.js": [],
+    "src/icons/core/redo-2.js": [],
+    "src/icons/core/refresh.js": [],
+    "src/icons/core/remove-formatting.js": [],
+    "src/icons/core/reply.js": [],
+    "src/icons/core/restore.js": [],
+    "src/icons/core/rewind.js": [],
+    "src/icons/core/rotate-ccw.js": [],
+    "src/icons/core/rotate-cw.js": [],
+    "src/icons/core/save-filled.js": [],
+    "src/icons/core/save.js": [],
+    "src/icons/core/scan.js": [],
+    "src/icons/core/search.js": [],
+    "src/icons/core/send.js": [],
+    "src/icons/core/settings-2.js": [],
+    "src/icons/core/settings.js": [],
+    "src/icons/core/shapes.js": [],
+    "src/icons/core/shield-check.js": [],
+    "src/icons/core/shield.js": [],
+    "src/icons/core/shopping-cart.js": [],
+    "src/icons/core/smartphone.js": [],
+    "src/icons/core/sort.js": [],
+    "src/icons/core/square-terminal.js": [],
+    "src/icons/core/star.js": [],
+    "src/icons/core/sticky-note.js": [],
+    "src/icons/core/stop.js": [],
+    "src/icons/core/strikethrough.js": [],
+    "src/icons/core/success.js": [],
+    "src/icons/core/sun.js": [],
+    "src/icons/core/swap.js": [],
+    "src/icons/core/table.js": [],
+    "src/icons/core/tablet.js": [],
+    "src/icons/core/tags.js": [],
+    "src/icons/core/ticket-percent.js": [],
+    "src/icons/core/trash-filled.js": [],
+    "src/icons/core/trash.js": [],
+    "src/icons/core/truck.js": [],
+    "src/icons/core/type.js": [],
+    "src/icons/core/underline.js": [],
+    "src/icons/core/undo-2.js": [],
+    "src/icons/core/unlink.js": [],
+    "src/icons/core/unlock.js": [],
+    "src/icons/core/unpublish.js": [],
+    "src/icons/core/up.js": [],
+    "src/icons/core/upload.js": [],
+    "src/icons/core/user-check.js": [],
+    "src/icons/core/user-minus-filled.js": [],
+    "src/icons/core/user-minus.js": [],
+    "src/icons/core/user-pen.js": [],
+    "src/icons/core/user-plus-filled.js": [],
+    "src/icons/core/user-plus.js": [],
+    "src/icons/core/user-x.js": [],
+    "src/icons/core/user.js": [],
+    "src/icons/core/users.js": [],
+    "src/icons/core/video.js": [],
+    "src/icons/core/volume-off.js": [],
+    "src/icons/core/volume.js": [],
+    "src/icons/core/wallet.js": [],
+    "src/icons/core/warning.js": [],
+    "src/icons/core/wrap-text.js": [],
+    "src/icons/core/wrench.js": [],
+    "src/icons/core/zoom-in.js": [],
+    "src/icons/core/zoom-out.js": [],
     "src/icons/icon-runtime.js": [
       "src/icons/core-names.js"
     ],
     "src/icons/icon-search-schema.js": [],
     "src/icons/icons-search.js": [],
     "src/icons/registry.js": [],
+    "src/icons/runtime.js": [
+      "src/icons/icon-runtime.js"
+    ],
     "src/icons/td-icon-element.js": [
-      "src/icons/td-icon.js"
+      "src/icons/icon-runtime.js"
     ],
     "src/icons/td-icon.js": [
       "src/icons/icon-runtime.js",
       "src/icons/registry.js"
+    ],
+    "src/icons/uses/calendar-grid.js": [
+      "src/icons/core/next.js",
+      "src/icons/core/prev.js",
+      "src/icons/icon-runtime.js"
+    ],
+    "src/icons/uses/check-mark.js": [
+      "src/icons/core/check.js",
+      "src/icons/icon-runtime.js"
+    ],
+    "src/icons/uses/check-matrix-render.js": [
+      "src/icons/core/next.js",
+      "src/icons/icon-runtime.js"
+    ],
+    "src/icons/uses/crop-dialog.js": [
+      "src/icons/core/close.js",
+      "src/icons/icon-runtime.js"
+    ],
+    "src/icons/uses/media-picker-drop.js": [
+      "src/icons/core/close.js",
+      "src/icons/core/error.js",
+      "src/icons/core/file.js",
+      "src/icons/core/image.js",
+      "src/icons/core/video.js",
+      "src/icons/icon-runtime.js"
+    ],
+    "src/icons/uses/media-picker-filters.js": [
+      "src/icons/core/close.js",
+      "src/icons/icon-runtime.js"
+    ],
+    "src/icons/uses/media-picker-upload.js": [
+      "src/icons/core/close.js",
+      "src/icons/core/link.js",
+      "src/icons/core/upload.js",
+      "src/icons/icon-runtime.js"
+    ],
+    "src/icons/uses/td-action-button.js": [
+      "src/icons/core/archive.js",
+      "src/icons/core/arrow-down-to-line.js",
+      "src/icons/core/arrow-down.js",
+      "src/icons/core/arrow-up.js",
+      "src/icons/core/ban.js",
+      "src/icons/core/copy.js",
+      "src/icons/core/download.js",
+      "src/icons/core/external.js",
+      "src/icons/core/eye.js",
+      "src/icons/core/hand.js",
+      "src/icons/core/history.js",
+      "src/icons/core/key-round.js",
+      "src/icons/core/layers.js",
+      "src/icons/core/pencil.js",
+      "src/icons/core/reply.js",
+      "src/icons/core/restore.js",
+      "src/icons/core/rewind.js",
+      "src/icons/core/rotate-cw.js",
+      "src/icons/core/send.js",
+      "src/icons/core/success.js",
+      "src/icons/core/trash.js",
+      "src/icons/core/undo-2.js",
+      "src/icons/core/user-x.js",
+      "src/icons/icon-runtime.js"
+    ],
+    "src/icons/uses/td-alert.js": [
+      "src/icons/core/close.js",
+      "src/icons/core/error.js",
+      "src/icons/core/info.js",
+      "src/icons/core/success.js",
+      "src/icons/core/warning.js",
+      "src/icons/icon-runtime.js"
+    ],
+    "src/icons/uses/td-carousel.js": [
+      "src/icons/core/next.js",
+      "src/icons/core/prev.js",
+      "src/icons/icon-runtime.js"
+    ],
+    "src/icons/uses/td-checkbox.js": [
+      "src/icons/core/check.js",
+      "src/icons/icon-runtime.js"
+    ],
+    "src/icons/uses/td-chip-input.js": [
+      "src/icons/core/close.js",
+      "src/icons/core/plus.js",
+      "src/icons/icon-runtime.js"
+    ],
+    "src/icons/uses/td-color-picker.js": [
+      "src/icons/core/close.js",
+      "src/icons/core/pipette.js",
+      "src/icons/icon-runtime.js"
+    ],
+    "src/icons/uses/td-copy.js": [
+      "src/icons/core/check.js",
+      "src/icons/core/copy.js",
+      "src/icons/core/error.js",
+      "src/icons/icon-runtime.js"
+    ],
+    "src/icons/uses/td-cropper.js": [
+      "src/icons/core/crosshair.js",
+      "src/icons/core/rotate-ccw.js",
+      "src/icons/core/zoom-in.js",
+      "src/icons/core/zoom-out.js",
+      "src/icons/icon-runtime.js"
+    ],
+    "src/icons/uses/td-datetime-picker.js": [
+      "src/icons/core/calendar.js",
+      "src/icons/core/close.js",
+      "src/icons/icon-runtime.js"
+    ],
+    "src/icons/uses/td-datetime-range.js": [
+      "src/icons/core/calendar.js",
+      "src/icons/icon-runtime.js"
+    ],
+    "src/icons/uses/td-drawer.js": [
+      "src/icons/core/close.js",
+      "src/icons/icon-runtime.js"
+    ],
+    "src/icons/uses/td-dropdown.js": [
+      "src/icons/core/check.js",
+      "src/icons/core/down.js",
+      "src/icons/core/plus.js",
+      "src/icons/icon-runtime.js"
+    ],
+    "src/icons/uses/td-dropzone.js": [
+      "src/icons/core/close.js",
+      "src/icons/core/upload.js",
+      "src/icons/icon-runtime.js"
+    ],
+    "src/icons/uses/td-empty-state.js": [
+      "src/icons/core/inbox.js",
+      "src/icons/icon-runtime.js"
+    ],
+    "src/icons/uses/td-filter-chips.js": [
+      "src/icons/core/close.js",
+      "src/icons/icon-runtime.js"
+    ],
+    "src/icons/uses/td-icon-picker.js": [
+      "src/icons/core/ban.js",
+      "src/icons/core/close.js",
+      "src/icons/core/down.js",
+      "src/icons/icon-runtime.js"
+    ],
+    "src/icons/uses/td-input-field.js": [
+      "src/icons/core/eye-off.js",
+      "src/icons/core/eye.js",
+      "src/icons/icon-runtime.js"
+    ],
+    "src/icons/uses/td-lightbox.js": [
+      "src/icons/core/back.js",
+      "src/icons/core/close.js",
+      "src/icons/core/download.js",
+      "src/icons/core/fullscreen.js",
+      "src/icons/core/image.js",
+      "src/icons/core/more.js",
+      "src/icons/core/next.js",
+      "src/icons/core/prev.js",
+      "src/icons/icon-runtime.js"
+    ],
+    "src/icons/uses/td-masked-value.js": [
+      "src/icons/core/eye-off.js",
+      "src/icons/core/eye.js",
+      "src/icons/icon-runtime.js"
+    ],
+    "src/icons/uses/td-media-field.js": [
+      "src/icons/core/close.js",
+      "src/icons/core/crop.js",
+      "src/icons/core/crosshair.js",
+      "src/icons/core/file.js",
+      "src/icons/core/image.js",
+      "src/icons/core/video.js",
+      "src/icons/icon-runtime.js"
+    ],
+    "src/icons/uses/td-media-gallery.js": [
+      "src/icons/core/close.js",
+      "src/icons/core/crop.js",
+      "src/icons/core/file.js",
+      "src/icons/core/grip.js",
+      "src/icons/core/image.js",
+      "src/icons/core/pencil.js",
+      "src/icons/core/plus.js",
+      "src/icons/core/star.js",
+      "src/icons/core/video.js",
+      "src/icons/icon-runtime.js"
+    ],
+    "src/icons/uses/td-media-picker.js": [
+      "src/icons/core/back.js",
+      "src/icons/core/check.js",
+      "src/icons/core/close.js",
+      "src/icons/core/file.js",
+      "src/icons/core/filter.js",
+      "src/icons/core/image.js",
+      "src/icons/core/layers.js",
+      "src/icons/core/next.js",
+      "src/icons/core/prev.js",
+      "src/icons/core/search.js",
+      "src/icons/core/upload.js",
+      "src/icons/core/video.js",
+      "src/icons/icon-runtime.js"
+    ],
+    "src/icons/uses/td-menu.js": [
+      "src/icons/core/check.js",
+      "src/icons/core/more.js",
+      "src/icons/icon-runtime.js"
+    ],
+    "src/icons/uses/td-modal.js": [
+      "src/icons/core/close.js",
+      "src/icons/core/error.js",
+      "src/icons/core/info.js",
+      "src/icons/core/success.js",
+      "src/icons/icon-runtime.js"
+    ],
+    "src/icons/uses/td-number-input.js": [
+      "src/icons/core/minus.js",
+      "src/icons/core/plus.js",
+      "src/icons/icon-runtime.js"
+    ],
+    "src/icons/uses/td-page-actions.js": [
+      "src/icons/core/more.js",
+      "src/icons/icon-runtime.js"
+    ],
+    "src/icons/uses/td-pagination.js": [
+      "src/icons/core/next.js",
+      "src/icons/core/prev.js",
+      "src/icons/icon-runtime.js"
+    ],
+    "src/icons/uses/td-password-meter.js": [
+      "src/icons/core/check.js",
+      "src/icons/icon-runtime.js"
+    ],
+    "src/icons/uses/td-rating.js": [
+      "src/icons/core/star.js",
+      "src/icons/icon-runtime.js"
+    ],
+    "src/icons/uses/td-repeater.js": [
+      "src/icons/core/close.js",
+      "src/icons/core/down.js",
+      "src/icons/core/grip.js",
+      "src/icons/core/plus.js",
+      "src/icons/core/up.js",
+      "src/icons/icon-runtime.js"
+    ],
+    "src/icons/uses/td-rich-text.js": [
+      "src/icons/core/bold.js",
+      "src/icons/core/check.js",
+      "src/icons/core/italic.js",
+      "src/icons/core/link.js",
+      "src/icons/core/strikethrough.js",
+      "src/icons/core/underline.js",
+      "src/icons/icon-runtime.js"
+    ],
+    "src/icons/uses/td-scan-input.js": [
+      "src/icons/core/scan.js",
+      "src/icons/core/volume-off.js",
+      "src/icons/core/volume.js",
+      "src/icons/icon-runtime.js"
+    ],
+    "src/icons/uses/td-scroll-top.js": [
+      "src/icons/core/check.js",
+      "src/icons/core/up.js",
+      "src/icons/icon-runtime.js"
+    ],
+    "src/icons/uses/td-selection-bar.js": [
+      "src/icons/core/close.js",
+      "src/icons/core/more.js",
+      "src/icons/icon-runtime.js"
+    ],
+    "src/icons/uses/td-sortable.js": [
+      "src/icons/core/grip.js",
+      "src/icons/icon-runtime.js"
+    ],
+    "src/icons/uses/td-steps.js": [
+      "src/icons/core/check.js",
+      "src/icons/core/error.js",
+      "src/icons/icon-runtime.js"
+    ],
+    "src/icons/uses/td-table.js": [
+      "src/icons/core/columns.js",
+      "src/icons/core/down.js",
+      "src/icons/core/more.js",
+      "src/icons/core/next.js",
+      "src/icons/core/sort.js",
+      "src/icons/core/up.js",
+      "src/icons/icon-runtime.js"
+    ],
+    "src/icons/uses/td-timeline.js": [
+      "src/icons/core/down.js",
+      "src/icons/icon-runtime.js"
+    ],
+    "src/icons/uses/td-toast.js": [
+      "src/icons/core/close.js",
+      "src/icons/icon-runtime.js"
+    ],
+    "src/icons/uses/td-toggle.js": [
+      "src/icons/core/check.js",
+      "src/icons/core/clock.js",
+      "src/icons/core/close.js",
+      "src/icons/core/lock.js",
+      "src/icons/icon-runtime.js"
+    ],
+    "src/icons/uses/td-tree-select.js": [
+      "src/icons/core/close.js",
+      "src/icons/core/down.js",
+      "src/icons/icon-runtime.js"
+    ],
+    "src/icons/uses/td-tree.js": [
+      "src/icons/core/next.js",
+      "src/icons/icon-runtime.js"
+    ],
+    "src/icons/uses/time-step.js": [
+      "src/icons/core/prev.js",
+      "src/icons/icon-runtime.js"
     ],
     "src/theme/builder/theme-builder.js": [
       "index.js",
@@ -736,10 +1337,12 @@
     "src/utils/carousel-model.js": [],
     "src/utils/carousel-scroll.js": [],
     "src/utils/check-mark.js": [
-      "src/icons/td-icon.js"
+      "src/icons/icon-runtime.js",
+      "src/icons/uses/check-mark.js"
     ],
     "src/utils/check-matrix-model.js": [],
     "src/utils/check-matrix-render.js": [
+      "src/icons/uses/check-matrix-render.js",
       "src/utils/check-matrix-model.js"
     ],
     "src/utils/choice-options.js": [],

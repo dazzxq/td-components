@@ -1,0 +1,6 @@
+{
+  "version": 3,
+  "sources": ["../../../../src/icons/core/trash-filled.js"],
+  "mappings": "AAEA,IAAOA,EAAQ,CAAC,QAAU,YAAY,MAAQ,OAAO,MAAQ,CAAC,CAAC,OAAO,CAAC,EAAI,mpBAAmpB,CAAC,CAAC,CAAC",
+  "names": ["trash_filled_default"]
+}

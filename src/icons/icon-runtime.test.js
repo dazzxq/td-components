@@ -104,7 +104,7 @@ test('a failed load: one warning, pending forgotten, no retry, later renders emp
     assert.equal(f._iconLazyState().pending, 0);
     assert.equal(calls, 1);
     assert.equal(warns.length, 1);
-    assert.match(warns[0], /could not be loaded/);
+    assert.match(warns[0], /failed to load/);
     assert.equal(f.tdIcon('nope'), null); // unknown names: unchanged (warn + null)
     assert.equal(warns.length, 2);
   } finally {

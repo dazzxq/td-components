@@ -2,7 +2,8 @@ import {
   TdFormElement, ssrClassKey, ssrContentNodes, ssrSameAttrs, ssrSamePart, ssrIsErrorNote,
 } from '../base/td-form-element.js';
 import { ssrMarker } from '../base/td-base-element.js';
-import { fillIconSlots } from '../icons/td-icon.js';
+import { fillIconSlots } from '../icons/icon-runtime.js';
+import '../icons/uses/td-media-field.js';
 import { TdMediaPicker, onDefaultsChange } from '../feedback/td-media-picker.js';
 import { openCropDialog } from '../feedback/crop-dialog.js';
 import {

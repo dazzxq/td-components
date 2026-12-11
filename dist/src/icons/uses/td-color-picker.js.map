@@ -1,0 +1,6 @@
+{
+  "version": 3,
+  "sources": ["../../../../src/icons/uses/td-color-picker.js"],
+  "mappings": "AAEA,OAAS,oBAAAA,MAAwB,qBACjC,OAAOC,MAAa,mBACpB,OAAOC,MAAe,qBAEtBF,EAAiB,CAAE,MAASC,EAAS,QAAWC,CAAU,CAAC",
+  "names": ["installCoreIcons", "i_close", "i_pipette"]
+}

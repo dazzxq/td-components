@@ -2,6 +2,7 @@ import { expect } from '@esm-bundle/chai';
 import { TdMenu } from './td-menu.js';
 import { TdModal } from './td-modal.js';
 import { MENU_SNAPSHOT_LISTS, normaliseMenuHtml } from '../../test/fixtures/menu-v052-lists.js';
+import '../icons/td-icon.js'; // v0.148.0 (ADR 0054): every core icon synchronous, as the markup snapshots below assume
 
 // v0.53.0 (CHANGELOG v0.53.0): TdMenu `type: 'custom'` — DOM of the
 // menu panel, render(ctx) lifecycle, rejection paths, signals. Keyboard / focus / pointer: the .engines. file.

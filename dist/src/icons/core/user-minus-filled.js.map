@@ -1,0 +1,6 @@
+{
+  "version": 3,
+  "sources": ["../../../../src/icons/core/user-minus-filled.js"],
+  "mappings": "AAEA,IAAOA,EAAQ,CAAC,QAAU,YAAY,MAAQ,OAAO,MAAQ,CAAC,CAAC,OAAO,CAAC,EAAI,whBAAwhB,CAAC,CAAC,CAAC",
+  "names": ["user_minus_filled_default"]
+}

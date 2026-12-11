@@ -1,6 +1,6 @@
 import { TdFormElement, ssrClassKey } from '../base/td-form-element.js';
 import { ssrMarker } from '../base/td-base-element.js';
-import { fillIconSlots } from '../icons/td-icon.js';
+import { fillIconSlots } from '../icons/icon-runtime.js';
 import {
   validateMatrix, MatrixState, OverrideState, OVERRIDE_STATES, decodeMatrixState, isLocked, isNa, MATRIX_LIMITS, matrixJsonBytes,
 } from '../utils/check-matrix-model.js';

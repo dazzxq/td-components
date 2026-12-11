@@ -2,7 +2,8 @@ import {
   TdFormElement, ssrClassKey, ssrContentNodes, ssrSameAttrs, ssrSamePart, ssrIsErrorNote, SSR_ARIA_DATA, SSR_CONTROL_ATTRS,
 } from '../base/td-form-element.js';
 import { ssrMarker } from '../base/td-base-element.js';
-import { tdIcon } from '../icons/td-icon.js';
+import { tdIcon } from '../icons/icon-runtime.js';
+import '../icons/uses/td-color-picker.js';
 import { placeFloating, isReferenceHidden, watchReference, viewportBox } from '../utils/floating.js';
 import { LAYERS, register as registerLayer, bridgeTheme, focusablesIn } from '../utils/layers.js';
 import { contrast } from '../theme/color.js';

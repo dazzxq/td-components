@@ -1,4 +1,5 @@
 import { TdCheckableElement } from '../base/td-checkable-element.js';
+import '../icons/uses/td-checkbox.js';
 
 /**
  * Checkbox — token-native (needs td.css; no Tailwind). Styles: src/styles/components/checkbox.css.

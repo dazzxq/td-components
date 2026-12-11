@@ -1,5 +1,6 @@
 import { TdBaseElement } from '../base/td-base-element.js';
-import { tdIcon } from '../icons/td-icon.js';
+import { tdIcon } from '../icons/icon-runtime.js';
+import '../icons/uses/td-rating.js';
 import { RATING_LABELS, ratingModel, parseValue, parseMax, parseCount, formatValueAttr } from '../utils/rating-model.js';
 
 const SSR_NAME = 'rating';

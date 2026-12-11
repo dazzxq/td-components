@@ -1,0 +1,6 @@
+{
+  "version": 3,
+  "sources": ["../../../../src/icons/uses/td-dropzone.js"],
+  "mappings": "AAEA,OAAS,oBAAAA,MAAwB,qBACjC,OAAOC,MAAa,mBACpB,OAAOC,MAAc,oBAErBF,EAAiB,CAAE,MAASC,EAAS,OAAUC,CAAS,CAAC",
+  "names": ["installCoreIcons", "i_close", "i_upload"]
+}

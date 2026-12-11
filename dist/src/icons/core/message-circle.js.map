@@ -1,0 +1,6 @@
+{
+  "version": 3,
+  "sources": ["../../../../src/icons/core/message-circle.js"],
+  "mappings": "AAEA,IAAOA,EAAQ,CAAC,QAAU,YAAY,MAAQ,SAAS,MAAQ,CAAC,CAAC,OAAO,CAAC,EAAI,6HAA6H,CAAC,CAAC,CAAC",
+  "names": ["message_circle_default"]
+}

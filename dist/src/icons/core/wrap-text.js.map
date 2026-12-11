@@ -1,0 +1,6 @@
+{
+  "version": 3,
+  "sources": ["../../../../src/icons/core/wrap-text.js"],
+  "mappings": "AAEA,IAAOA,EAAQ,CAAC,QAAU,YAAY,MAAQ,SAAS,MAAQ,CAAC,CAAC,OAAO,CAAC,EAAI,gBAAgB,CAAC,EAAE,CAAC,OAAO,CAAC,EAAI,6BAA6B,CAAC,EAAE,CAAC,OAAO,CAAC,EAAI,SAAS,CAAC,EAAE,CAAC,OAAO,CAAC,EAAI,SAAS,CAAC,CAAC,CAAC",
+  "names": ["wrap_text_default"]
+}

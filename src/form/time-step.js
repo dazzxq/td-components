@@ -1,4 +1,5 @@
-import { fillIconSlots } from '../icons/td-icon.js';
+import { fillIconSlots } from '../icons/icon-runtime.js';
+import '../icons/uses/time-step.js';
 import { weekdayOf } from '../utils/calendar-model.js';
 import { TimeWheels } from './time-wheels.js';
 

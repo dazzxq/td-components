@@ -1,0 +1,6 @@
+{
+  "version": 3,
+  "sources": ["../../../../src/icons/core/photostory-right.js"],
+  "mappings": "AAEA,IAAOA,EAAQ,CAAC,QAAU,YAAY,MAAQ,OAAO,MAAQ,CAAC,CAAC,OAAO,CAAC,EAAI,IAAI,EAAI,IAAI,MAAQ,KAAK,OAAS,IAAI,CAAC,EAAE,CAAC,OAAO,CAAC,EAAI,IAAI,EAAI,IAAI,MAAQ,IAAI,OAAS,GAAG,CAAC,EAAE,CAAC,OAAO,CAAC,EAAI,IAAI,EAAI,IAAI,MAAQ,IAAI,OAAS,GAAG,CAAC,CAAC,CAAC",
+  "names": ["photostory_right_default"]
+}

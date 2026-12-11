@@ -1,6 +1,7 @@
 import { TdFormElement, ssrContentNodes, ssrSamePart, ssrSameAttrs } from '../base/td-form-element.js';
 import { ssrMarker } from '../base/td-base-element.js';
-import { fillIconSlots, tdIcon } from '../icons/td-icon.js';
+import { fillIconSlots, tdIcon } from '../icons/icon-runtime.js';
+import '../icons/uses/td-dropzone.js';
 import { formatFileSize } from '../utils/dom-utils.js';
 import { normalizeImageResizePolicy } from '../utils/image-resize.js';
 import { UploadQueue, acceptsFile, parseFileSize } from '../utils/upload-queue.js';

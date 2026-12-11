@@ -1,0 +1,2 @@
+var t={viewBox:"0 0 24 24",paint:"stroke",nodes:[["path",{d:"M21 5H3"}],["path",{d:"M17 12H7"}],["path",{d:"M19 19H5"}]]};export{t as default};
+//# sourceMappingURL=align-center.js.map

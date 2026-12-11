@@ -1,0 +1,6 @@
+{
+  "version": 3,
+  "sources": ["../../../../src/icons/uses/td-datetime-picker.js"],
+  "mappings": "AAEA,OAAS,oBAAAA,MAAwB,qBACjC,OAAOC,MAAgB,sBACvB,OAAOC,MAAa,mBAEpBF,EAAiB,CAAE,SAAYC,EAAY,MAASC,CAAQ,CAAC",
+  "names": ["installCoreIcons", "i_calendar", "i_close"]
+}

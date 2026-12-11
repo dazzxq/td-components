@@ -20,6 +20,7 @@ import {
 } from '../base/td-form-element.js';
 import { ssrMarker } from '../base/td-base-element.js';
 import { tdIcon, listIcons, resolveIconName } from '../icons/td-icon.js';
+import '../icons/uses/td-icon-picker.js';
 import CORE_ICONS, { aliases as CORE_ALIASES } from '../icons/registry.js';
 import { validateSearchEntry, validateIconGroups, isSearchText, ICON_SEARCH_LIMITS } from '../icons/icon-search-schema.js';
 import { buildIconIndex, isIconIndexCurrent, searchIcons, normalizeIconQuery } from '../utils/icon-search-model.js';

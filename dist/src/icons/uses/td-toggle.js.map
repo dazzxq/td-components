@@ -1,0 +1,6 @@
+{
+  "version": 3,
+  "sources": ["../../../../src/icons/uses/td-toggle.js"],
+  "mappings": "AAEA,OAAS,oBAAAA,MAAwB,qBACjC,OAAOC,MAAa,mBACpB,OAAOC,MAAa,mBACpB,OAAOC,MAAa,mBACpB,OAAOC,MAAY,kBAEnBJ,EAAiB,CAAE,MAASC,EAAS,MAASC,EAAS,MAASC,EAAS,KAAQC,CAAO,CAAC",
+  "names": ["installCoreIcons", "i_check", "i_clock", "i_close", "i_lock"]
+}

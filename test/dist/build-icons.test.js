@@ -71,11 +71,29 @@ describe('buildIconModules (v0.148.0)', () => {
   test('core-names.js: every core name in icons.json order + the aliases, no geometry', async () => {
     const files = buildIconModules(iconsJson());
     const text = files.get('src/icons/core-names.js');
-    assert.ok(text.includes('export const CORE_NAMES = new Set(["minus","align-none"]);'), text);
+    assert.ok(text.includes('export const CORE_NAMES = new Set("minus align-none".split(\' \'));'), text);
     assert.ok(text.includes('export const aliases = {"dash":"minus"};'), text);
     assert.ok(!text.includes('M5 12h14'));
     const mod = await import(`data:text/javascript,${encodeURIComponent(text)}`);
     assert.deepEqual([...mod.CORE_NAMES], ['minus', 'align-none']);
+    assert.equal(files.size, 1); // without icon-uses.json: core-names.js only
+  });
+
+  test('core/<name>.js per icon (geometry only) + uses/<basename>.js per module with icons', () => {
+    const files = buildIconModules(iconsJson(), { $comment: 'x', 'src/a/m.js': { icons: ['minus', 'align-none'] }, 'src/b/n.js': { icons: [], notIcons: ['minus'] } });
+    assert.deepEqual([...files.keys()].sort(), ['src/icons/core-names.js', 'src/icons/core/align-none.js', 'src/icons/core/minus.js', 'src/icons/uses/m.js']);
+    assert.match(files.get('src/icons/core/minus.js'), /export default \{"viewBox":"0 0 24 24","paint":"stroke","nodes":\[\["path",\{"d":"M5 12h14"\}\]\]\};/);
+    assert.ok(!files.get('src/icons/core/minus.js').includes('lucide'));
+    assert.match(files.get('src/icons/uses/m.js'), /installCoreIcons\(\{ "align-none": i_align_none, "minus": i_minus \}\);/);
+  });
+
+  test('icon-uses.json errors: unknown name, duplicate basename, bad path, duplicate icon', () => {
+    assert.throws(() => buildIconModules(iconsJson(), { 'src/a.js': { icons: ['dash'] } }), /"dash" is not a core icon/);
+    assert.throws(() => buildIconModules(iconsJson(), { 'src/a.js': { icons: [], notIcons: ['nope'] } }), /notIcons: "nope"/);
+    assert.throws(() => buildIconModules(iconsJson(), { 'src/a/m.js': { icons: ['minus'] }, 'src/b/m.js': { icons: ['minus'] } }), /share the basename "m"/);
+    assert.throws(() => buildIconModules(iconsJson(), { '../x.js': { icons: [] } }), /not a package module path/);
+    assert.throws(() => buildIconModules(iconsJson(), { 'src/a.js': { icons: ['minus', 'minus'] } }), /twice/);
+    assert.throws(() => buildIconModules(iconsJson(), { 'src/a.js': {} }), /needs an "icons" array/);
   });
 });
 
@@ -86,6 +104,7 @@ describe('build-icons script (--root fixture)', () => {
     mkdirSync(join(root, 'src', 'icons'), { recursive: true });
     writeFileSync(join(root, 'src', 'icons', 'icons.json'), JSON.stringify(iconsJson()));
     writeFileSync(join(root, 'src', 'icons', 'icons-search.json'), JSON.stringify(searchJson()));
+    writeFileSync(join(root, 'src', 'icons', 'icon-uses.json'), JSON.stringify({ 'src/form/x.js': { icons: ['minus'] } }));
     return root;
   }
   const run = (root, ...args) => spawnSync(process.execPath, [SCRIPT, '--root', root, ...args], { encoding: 'utf8' });
@@ -97,8 +116,18 @@ describe('build-icons script (--root fixture)', () => {
     assert.match(r.stderr, /src\/icons\/registry\.js is stale/);
     assert.match(r.stderr, /src\/icons\/icons-search\.js is stale/);
     assert.match(r.stderr, /src\/icons\/core-names\.js is stale/);
+    assert.match(r.stderr, /src\/icons\/core\/minus\.js is stale/);
+    assert.match(r.stderr, /src\/icons\/uses\/x\.js is stale/);
     r = run(root);
     assert.equal(r.status, 0, r.stderr);
+    assert.match(readFileSync(join(root, 'src', 'icons', 'uses', 'x.js'), 'utf8'), /import i_minus from '\.\.\/core\/minus\.js';\n\ninstallCoreIcons\(\{ "minus": i_minus \}\);/);
+    // a file in a generated directory that is not an output: --check names it, a build removes it
+    writeFileSync(join(root, 'src', 'icons', 'uses', 'old.js'), 'export {};\n');
+    r = run(root, '--check');
+    assert.equal(r.status, 1);
+    assert.match(r.stderr, /src\/icons\/uses\/old\.js is not a build output/);
+    assert.equal(run(root).status, 0);
+    assert.throws(() => readFileSync(join(root, 'src', 'icons', 'uses', 'old.js')));
     assert.match(readFileSync(join(root, 'src', 'icons', 'icons-search.js'), 'utf8'), /"align-none"/);
     assert.equal(run(root, '--check').status, 0);
     // only the metadata source changes → only icons-search.js is stale

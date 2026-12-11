@@ -9,7 +9,8 @@
  * Always aria-hidden: the container carries the semantics (aria-pressed / aria-checked / aria-selected). Never nest a
  * <td-checkbox> instead (nested interactive controls, form-associated → FormData leak, two sources of state).
  */
-import { tdIcon } from '../icons/td-icon.js';
+import { tdIcon } from '../icons/icon-runtime.js';
+import '../icons/uses/check-mark.js';
 
 const SIZES = ['sm', 'md', 'lg'];
 

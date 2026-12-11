@@ -18,7 +18,8 @@
 import { openDialogLayer } from './dialog-layer.js';
 import { nearestScroller } from '../utils/keyboard-viewport.js';
 import { LAYERS } from '../utils/layers.js';
-import { fillIconSlots } from '../icons/td-icon.js';
+import { fillIconSlots } from '../icons/icon-runtime.js';
+import '../icons/uses/media-picker-filters.js';
 import { createFacetControl } from './media-picker-fields.js';
 
 /** Texts (merged into TdMediaPicker.labels). */

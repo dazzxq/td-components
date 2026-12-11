@@ -1,0 +1,6 @@
+{
+  "version": 3,
+  "sources": ["../../../../src/icons/core/map-pin.js"],
+  "mappings": "AAEA,IAAOA,EAAQ,CAAC,QAAU,YAAY,MAAQ,SAAS,MAAQ,CAAC,CAAC,OAAO,CAAC,EAAI,sGAAsG,CAAC,EAAE,CAAC,SAAS,CAAC,GAAK,KAAK,GAAK,KAAK,EAAI,GAAG,CAAC,CAAC,CAAC",
+  "names": ["map_pin_default"]
+}

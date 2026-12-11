@@ -1,0 +1,6 @@
+{
+  "version": 3,
+  "sources": ["../../../../src/icons/uses/td-steps.js"],
+  "mappings": "AAEA,OAAS,oBAAAA,MAAwB,qBACjC,OAAOC,MAAa,mBACpB,OAAOC,MAAa,mBAEpBF,EAAiB,CAAE,MAASC,EAAS,MAASC,CAAQ,CAAC",
+  "names": ["installCoreIcons", "i_check", "i_error"]
+}

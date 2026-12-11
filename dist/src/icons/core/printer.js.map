@@ -1,0 +1,6 @@
+{
+  "version": 3,
+  "sources": ["../../../../src/icons/core/printer.js"],
+  "mappings": "AAEA,IAAOA,EAAQ,CAAC,QAAU,YAAY,MAAQ,SAAS,MAAQ,CAAC,CAAC,OAAO,CAAC,EAAI,4EAA4E,CAAC,EAAE,CAAC,OAAO,CAAC,EAAI,yCAAyC,CAAC,EAAE,CAAC,OAAO,CAAC,EAAI,IAAI,EAAI,KAAK,MAAQ,KAAK,OAAS,IAAI,GAAK,GAAG,CAAC,CAAC,CAAC",
+  "names": ["printer_default"]
+}

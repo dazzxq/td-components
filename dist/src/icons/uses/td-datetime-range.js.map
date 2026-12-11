@@ -1,0 +1,6 @@
+{
+  "version": 3,
+  "sources": ["../../../../src/icons/uses/td-datetime-range.js"],
+  "mappings": "AAEA,OAAS,oBAAAA,MAAwB,qBACjC,OAAOC,MAAgB,sBAEvBD,EAAiB,CAAE,SAAYC,CAAW,CAAC",
+  "names": ["installCoreIcons", "i_calendar"]
+}

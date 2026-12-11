@@ -1,0 +1,2 @@
+var e={viewBox:"0 0 24 24",paint:"stroke",nodes:[["circle",{cx:"12",cy:"12",r:"10"}],["path",{d:"M4.929 4.929 19.07 19.071"}]]};export{e as default};
+//# sourceMappingURL=ban.js.map

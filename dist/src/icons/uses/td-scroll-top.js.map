@@ -1,0 +1,6 @@
+{
+  "version": 3,
+  "sources": ["../../../../src/icons/uses/td-scroll-top.js"],
+  "mappings": "AAEA,OAAS,oBAAAA,MAAwB,qBACjC,OAAOC,MAAa,mBACpB,OAAOC,MAAU,gBAEjBF,EAAiB,CAAE,MAASC,EAAS,GAAMC,CAAK,CAAC",
+  "names": ["installCoreIcons", "i_check", "i_up"]
+}

@@ -1,0 +1,6 @@
+{
+  "version": 3,
+  "sources": ["../../../../src/icons/uses/media-picker-drop.js"],
+  "mappings": "AAEA,OAAS,oBAAAA,MAAwB,qBACjC,OAAOC,MAAa,mBACpB,OAAOC,MAAa,mBACpB,OAAOC,MAAY,kBACnB,OAAOC,MAAa,mBACpB,OAAOC,MAAa,mBAEpBL,EAAiB,CAAE,MAASC,EAAS,MAASC,EAAS,KAAQC,EAAQ,MAASC,EAAS,MAASC,CAAQ,CAAC",
+  "names": ["installCoreIcons", "i_close", "i_error", "i_file", "i_image", "i_video"]
+}

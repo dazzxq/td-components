@@ -1,0 +1,6 @@
+{
+  "version": 3,
+  "sources": ["../../../../src/icons/core/chart-no-axes-column-filled.js"],
+  "mappings": "AAEA,IAAOA,EAAQ,CAAC,QAAU,YAAY,MAAQ,OAAO,MAAQ,CAAC,CAAC,OAAO,CAAC,EAAI,uSAAuS,CAAC,CAAC,CAAC",
+  "names": ["chart_no_axes_column_filled_default"]
+}

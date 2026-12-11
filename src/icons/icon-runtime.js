@@ -98,7 +98,7 @@ function loadAll() {
       lazyStatus = 'failed';
       pending.clear();
       if (typeof console !== 'undefined') {
-        console.warn(`td icons: the core icon registry could not be loaded (${err && err.message ? err.message : err}); icons not bundled with a component stay empty`);
+        console.warn(`td icons: the core icon registry failed to load (${err && err.message ? err.message : err}); those icons stay empty`);
       }
     });
   return lazyLoad;

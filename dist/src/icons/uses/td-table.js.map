@@ -1,0 +1,6 @@
+{
+  "version": 3,
+  "sources": ["../../../../src/icons/uses/td-table.js"],
+  "mappings": "AAEA,OAAS,oBAAAA,MAAwB,qBACjC,OAAOC,MAAe,qBACtB,OAAOC,MAAY,kBACnB,OAAOC,MAAY,kBACnB,OAAOC,MAAY,kBACnB,OAAOC,MAAY,kBACnB,OAAOC,MAAU,gBAEjBN,EAAiB,CAAE,QAAWC,EAAW,KAAQC,EAAQ,KAAQC,EAAQ,KAAQC,EAAQ,KAAQC,EAAQ,GAAMC,CAAK,CAAC",
+  "names": ["installCoreIcons", "i_columns", "i_down", "i_more", "i_next", "i_sort", "i_up"]
+}

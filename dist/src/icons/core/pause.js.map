@@ -1,0 +1,6 @@
+{
+  "version": 3,
+  "sources": ["../../../../src/icons/core/pause.js"],
+  "mappings": "AAEA,IAAOA,EAAQ,CAAC,QAAU,YAAY,MAAQ,SAAS,MAAQ,CAAC,CAAC,OAAO,CAAC,EAAI,KAAK,EAAI,IAAI,MAAQ,IAAI,OAAS,KAAK,GAAK,GAAG,CAAC,EAAE,CAAC,OAAO,CAAC,EAAI,IAAI,EAAI,IAAI,MAAQ,IAAI,OAAS,KAAK,GAAK,GAAG,CAAC,CAAC,CAAC",
+  "names": ["pause_default"]
+}

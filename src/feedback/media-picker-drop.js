@@ -74,7 +74,8 @@ import { createAdapterUpload } from './media-picker-upload.js';
 import { getUploadStore } from './media-picker-uploads.js';
 import { batchDoneText } from './media-picker-batch.js';
 import { TdToast } from './td-toast.js';
-import { tdIcon } from '../icons/td-icon.js';
+import { tdIcon } from '../icons/icon-runtime.js';
+import '../icons/uses/media-picker-drop.js';
 import './td-progress.js';
 
 /**

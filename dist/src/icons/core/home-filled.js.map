@@ -1,0 +1,6 @@
+{
+  "version": 3,
+  "sources": ["../../../../src/icons/core/home-filled.js"],
+  "mappings": "AAEA,IAAOA,EAAQ,CAAC,QAAU,YAAY,MAAQ,OAAO,MAAQ,CAAC,CAAC,OAAO,CAAC,EAAI,8UAA8U,CAAC,CAAC,CAAC",
+  "names": ["home_filled_default"]
+}

@@ -2,7 +2,7 @@ import {
   TdFormElement, ssrClassKey, ssrContentNodes, ssrSamePart, ssrSameAttrs, ssrIsErrorNote, ssrIsHelperNote, SSR_ARIA_DATA,
   SSR_CONTROL_ATTRS,
 } from './td-form-element.js';
-import { fillIconSlots } from '../icons/td-icon.js';
+import { fillIconSlots } from '../icons/icon-runtime.js';
 import { ssrMarker } from './td-base-element.js';
 import { defineCallbackProps, fireCallback } from '../utils/safe-call.js';
 

@@ -1,0 +1,6 @@
+{
+  "version": 3,
+  "sources": ["../../../../src/icons/uses/td-empty-state.js"],
+  "mappings": "AAEA,OAAS,oBAAAA,MAAwB,qBACjC,OAAOC,MAAa,mBAEpBD,EAAiB,CAAE,MAASC,CAAQ,CAAC",
+  "names": ["installCoreIcons", "i_inbox"]
+}

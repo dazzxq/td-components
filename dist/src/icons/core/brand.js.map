@@ -1,0 +1,6 @@
+{
+  "version": 3,
+  "sources": ["../../../../src/icons/core/brand.js"],
+  "mappings": "AAEA,IAAOA,EAAQ,CAAC,QAAU,YAAY,MAAQ,SAAS,MAAQ,CAAC,CAAC,OAAO,CAAC,EAAI,sJAAsJ,CAAC,EAAE,CAAC,SAAS,CAAC,GAAK,MAAM,GAAK,MAAM,EAAI,IAAI,CAAC,CAAC,CAAC",
+  "names": ["brand_default"]
+}

@@ -1,0 +1,2 @@
+var t={viewBox:"0 0 24 24",paint:"stroke",nodes:[["path",{d:"M5 21v-6"}],["path",{d:"M12 21V3"}],["path",{d:"M19 21V9"}]]};export{t as default};
+//# sourceMappingURL=chart-no-axes-column.js.map

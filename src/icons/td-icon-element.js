@@ -3,7 +3,7 @@
  * Importing THIS module defines the element (the factory module stays side-effect free).
  * If SSR already rendered the canonical <svg class="td-icon" data-icon="…"> child, it is kept.
  */
-import { hasIcon, tdIcon } from './td-icon.js';
+import { hasIcon, tdIcon } from './icon-runtime.js';
 
 export class TdIconElement extends HTMLElement {
   static get observedAttributes() { return ['name', 'size', 'label', 'variant']; }

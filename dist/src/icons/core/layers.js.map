@@ -1,0 +1,6 @@
+{
+  "version": 3,
+  "sources": ["../../../../src/icons/core/layers.js"],
+  "mappings": "AAEA,IAAOA,EAAQ,CAAC,QAAU,YAAY,MAAQ,SAAS,MAAQ,CAAC,CAAC,OAAO,CAAC,EAAI,8GAA8G,CAAC,EAAE,CAAC,OAAO,CAAC,EAAI,2EAA2E,CAAC,EAAE,CAAC,OAAO,CAAC,EAAI,2EAA2E,CAAC,CAAC,CAAC",
+  "names": ["layers_default"]
+}

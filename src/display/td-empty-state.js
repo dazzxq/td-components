@@ -1,5 +1,6 @@
 import { TdBaseElement } from '../base/td-base-element.js';
-import { fillIconSlots, hasIcon, svgStringToDefinition, renderIconDefinition } from '../icons/td-icon.js';
+import { fillIconSlots, hasIcon, svgStringToDefinition, renderIconDefinition } from '../icons/icon-runtime.js';
+import '../icons/uses/td-empty-state.js';
 
 const SIZES = { sm: 28, md: 40, lg: 56 };
 const VARIANTS = new Set(['primary', 'secondary', 'danger']);

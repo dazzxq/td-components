@@ -1,0 +1,2 @@
+import{installCoreIcons as o}from"../icon-runtime.js";import r from"../core/back.js";import m from"../core/close.js";import i from"../core/download.js";import e from"../core/fullscreen.js";import t from"../core/image.js";import f from"../core/more.js";import p from"../core/next.js";import l from"../core/prev.js";o({back:r,close:m,download:i,fullscreen:e,image:t,more:f,next:p,prev:l});
+//# sourceMappingURL=td-lightbox.js.map

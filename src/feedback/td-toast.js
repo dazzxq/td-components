@@ -52,7 +52,8 @@
  *   every request.
  */
 
-import { tdIcon } from '../icons/td-icon.js';
+import { tdIcon } from '../icons/icon-runtime.js';
+import '../icons/uses/td-toast.js';
 import { LAYERS, register as registerLayer, bridgeTheme } from '../utils/layers.js';
 import { transitionEndMs } from '../utils/transition.js';
 import { ensurePressStates } from '../utils/press.js';

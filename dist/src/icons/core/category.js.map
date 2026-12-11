@@ -1,0 +1,6 @@
+{
+  "version": 3,
+  "sources": ["../../../../src/icons/core/category.js"],
+  "mappings": "AAEA,IAAOA,EAAQ,CAAC,QAAU,YAAY,MAAQ,SAAS,MAAQ,CAAC,CAAC,OAAO,CAAC,EAAI,oHAAoH,CAAC,EAAE,CAAC,OAAO,CAAC,EAAI,0HAA0H,CAAC,EAAE,CAAC,OAAO,CAAC,EAAI,sBAAsB,CAAC,EAAE,CAAC,OAAO,CAAC,EAAI,yBAAyB,CAAC,CAAC,CAAC",
+  "names": ["category_default"]
+}

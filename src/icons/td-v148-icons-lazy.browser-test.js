@@ -47,7 +47,8 @@ describe('v0.148.0 icon runtime: SSR adoption, lazy fallback, barrel order', () 
     host.remove();
   });
 
-  it('the barrel imported later: listIcons() = core (icons.json order) then site icons', async () => {
+  it('the barrel imported later: listIcons() = core (icons.json order) then site icons', async function () {
+    this.timeout(60000); // the barrel = ~280 modules (dist: one request each), slow under three parallel engines
     const core = Object.keys((await import('./registry.js')).default);
     const barrel = await import('../../index.js');
     barrel.registerIcons({ 'site-two': SITE });

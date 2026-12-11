@@ -1,6 +1,6 @@
 import { TdBaseElement } from '../base/td-base-element.js';
 import { luminance, pickPole } from '../theme/color.js';
-import { fillIconSlots, hasIcon } from '../icons/td-icon.js';
+import { fillIconSlots, hasIcon } from '../icons/icon-runtime.js';
 // v0.36.0: the SSR structure check (allowlists + sameControlStructure) lives in a shared internal module so
 // td-action-button can reuse it with its own allowlists.
 import { sameControlStructure, contentNodes, safeDownloadName } from './button-structure.js';

@@ -1,5 +1,6 @@
 import { TdBaseElement } from '../base/td-base-element.js';
-import { tdIcon, resolveIconName } from '../icons/td-icon.js';
+import { tdIcon, resolveIconName } from '../icons/icon-runtime.js';
+import '../icons/uses/td-timeline.js';
 import {
   normalizeItems, sortItems, groupItems, dayLabel, timeText, lastKnown, mergeAppend, isoOf, Generation,
   TIMELINE_LABELS, MAX_ITEMS, MAX_TOTAL,

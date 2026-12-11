@@ -1,5 +1,5 @@
 import { TdBaseElement } from '../base/td-base-element.js';
-import { fillIconSlots, hasIcon } from '../icons/td-icon.js';
+import { fillIconSlots, hasIcon } from '../icons/icon-runtime.js';
 import { safeLinkUrl } from '../utils/media-url.js';
 
 let _autoIdCounter = 0;

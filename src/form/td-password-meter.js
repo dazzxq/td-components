@@ -1,5 +1,6 @@
 import { TdBaseElement } from '../base/td-base-element.js';
-import { tdIcon } from '../icons/td-icon.js';
+import { tdIcon } from '../icons/icon-runtime.js';
+import '../icons/uses/td-password-meter.js';
 
 /** `{name}` placeholders from `vars`; unknown ones are kept as written. */
 const format = (tpl, vars = {}) => String(tpl ?? '').replace(/\{(\w+)\}/g, (m, k) => (k in vars ? String(vars[k]) : m));

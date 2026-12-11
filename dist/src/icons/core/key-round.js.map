@@ -1,0 +1,6 @@
+{
+  "version": 3,
+  "sources": ["../../../../src/icons/core/key-round.js"],
+  "mappings": "AAEA,IAAOA,EAAQ,CAAC,QAAU,YAAY,MAAQ,SAAS,MAAQ,CAAC,CAAC,OAAO,CAAC,EAAI,4KAA4K,CAAC,EAAE,CAAC,SAAS,CAAC,GAAK,OAAO,GAAK,MAAM,EAAI,IAAI,CAAC,CAAC,CAAC",
+  "names": ["key_round_default"]
+}

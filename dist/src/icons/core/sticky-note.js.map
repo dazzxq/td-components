@@ -1,0 +1,6 @@
+{
+  "version": 3,
+  "sources": ["../../../../src/icons/core/sticky-note.js"],
+  "mappings": "AAEA,IAAOA,EAAQ,CAAC,QAAU,YAAY,MAAQ,SAAS,MAAQ,CAAC,CAAC,OAAO,CAAC,EAAI,mHAAmH,CAAC,EAAE,CAAC,OAAO,CAAC,EAAI,yBAAyB,CAAC,CAAC,CAAC",
+  "names": ["sticky_note_default"]
+}

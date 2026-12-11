@@ -1,0 +1,6 @@
+{
+  "version": 3,
+  "sources": ["../../../../src/icons/uses/td-action-button.js"],
+  "mappings": "AAEA,OAAS,oBAAAA,MAAwB,qBACjC,OAAOC,MAAe,qBACtB,OAAOC,MAAkB,wBACzB,OAAOC,MAA0B,gCACjC,OAAOC,MAAgB,sBACvB,OAAOC,MAAW,iBAClB,OAAOC,MAAY,kBACnB,OAAOC,MAAgB,sBACvB,OAAOC,MAAgB,sBACvB,OAAOC,MAAW,iBAClB,OAAOC,MAAY,kBACnB,OAAOC,MAAe,qBACtB,OAAOC,MAAiB,uBACxB,OAAOC,MAAc,oBACrB,OAAOC,MAAc,oBACrB,OAAOC,MAAa,mBACpB,OAAOC,MAAe,qBACtB,OAAOC,MAAc,oBACrB,OAAOC,MAAiB,uBACxB,OAAOC,MAAY,kBACnB,OAAOC,MAAe,qBACtB,OAAOC,MAAa,mBACpB,OAAOC,MAAc,oBACrB,OAAOC,MAAc,oBAErBvB,EAAiB,CAAE,QAAWC,EAAW,aAAcC,EAAc,qBAAsBC,EAAsB,WAAYC,EAAY,IAAOC,EAAO,KAAQC,EAAQ,SAAYC,EAAY,SAAYC,EAAY,IAAOC,EAAO,KAAQC,EAAQ,QAAWC,EAAW,YAAaC,EAAa,OAAUC,EAAU,OAAUC,EAAU,MAASC,EAAS,QAAWC,EAAW,OAAUC,EAAU,YAAaC,EAAa,KAAQC,EAAQ,QAAWC,EAAW,MAASC,EAAS,SAAUC,EAAU,SAAUC,CAAS,CAAC",
+  "names": ["installCoreIcons", "i_archive", "i_arrow_down", "i_arrow_down_to_line", "i_arrow_up", "i_ban", "i_copy", "i_download", "i_external", "i_eye", "i_hand", "i_history", "i_key_round", "i_layers", "i_pencil", "i_reply", "i_restore", "i_rewind", "i_rotate_cw", "i_send", "i_success", "i_trash", "i_undo_2", "i_user_x"]
+}

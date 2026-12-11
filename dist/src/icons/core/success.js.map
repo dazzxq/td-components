@@ -1,0 +1,6 @@
+{
+  "version": 3,
+  "sources": ["../../../../src/icons/core/success.js"],
+  "mappings": "AAEA,IAAOA,EAAQ,CAAC,QAAU,YAAY,MAAQ,SAAS,MAAQ,CAAC,CAAC,OAAO,CAAC,EAAI,iCAAiC,CAAC,EAAE,CAAC,OAAO,CAAC,EAAI,gBAAgB,CAAC,CAAC,CAAC",
+  "names": ["success_default"]
+}

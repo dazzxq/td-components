@@ -1,0 +1,6 @@
+{
+  "version": 3,
+  "sources": ["../../../../src/icons/uses/td-lightbox.js"],
+  "mappings": "AAEA,OAAS,oBAAAA,MAAwB,qBACjC,OAAOC,MAAY,kBACnB,OAAOC,MAAa,mBACpB,OAAOC,MAAgB,sBACvB,OAAOC,MAAkB,wBACzB,OAAOC,MAAa,mBACpB,OAAOC,MAAY,kBACnB,OAAOC,MAAY,kBACnB,OAAOC,MAAY,kBAEnBR,EAAiB,CAAE,KAAQC,EAAQ,MAASC,EAAS,SAAYC,EAAY,WAAcC,EAAc,MAASC,EAAS,KAAQC,EAAQ,KAAQC,EAAQ,KAAQC,CAAO,CAAC",
+  "names": ["installCoreIcons", "i_back", "i_close", "i_download", "i_fullscreen", "i_image", "i_more", "i_next", "i_prev"]
+}

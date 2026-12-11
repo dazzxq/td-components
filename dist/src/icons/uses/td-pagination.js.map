@@ -1,0 +1,6 @@
+{
+  "version": 3,
+  "sources": ["../../../../src/icons/uses/td-pagination.js"],
+  "mappings": "AAEA,OAAS,oBAAAA,MAAwB,qBACjC,OAAOC,MAAY,kBACnB,OAAOC,MAAY,kBAEnBF,EAAiB,CAAE,KAAQC,EAAQ,KAAQC,CAAO,CAAC",
+  "names": ["installCoreIcons", "i_next", "i_prev"]
+}

@@ -31,7 +31,8 @@
 import { openDialogLayer } from './dialog-layer.js';
 import { LAYERS } from '../utils/layers.js';
 import { mqBelow, MQ_SHORT, matches } from '../utils/breakpoints-internal.js';
-import { fillIconSlots } from '../icons/td-icon.js';
+import { fillIconSlots } from '../icons/icon-runtime.js';
+import '../icons/uses/crop-dialog.js';
 import { TdCropper } from '../form/td-cropper.js';
 import { cropChanged, focalChanged, isWholeImage, clampFocal, round4 } from '../utils/crop-geometry.js';
 import { cropRatioInRange, parseCropMode, parseCropShape } from '../utils/media-field-model.js';

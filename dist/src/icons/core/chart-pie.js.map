@@ -1,0 +1,6 @@
+{
+  "version": 3,
+  "sources": ["../../../../src/icons/core/chart-pie.js"],
+  "mappings": "AAEA,IAAOA,EAAQ,CAAC,QAAU,YAAY,MAAQ,SAAS,MAAQ,CAAC,CAAC,OAAO,CAAC,EAAI,sGAAsG,CAAC,EAAE,CAAC,OAAO,CAAC,EAAI,iCAAiC,CAAC,CAAC,CAAC",
+  "names": ["chart_pie_default"]
+}

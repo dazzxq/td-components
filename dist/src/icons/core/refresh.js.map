@@ -1,0 +1,6 @@
+{
+  "version": 3,
+  "sources": ["../../../../src/icons/core/refresh.js"],
+  "mappings": "AAEA,IAAOA,EAAQ,CAAC,QAAU,YAAY,MAAQ,SAAS,MAAQ,CAAC,CAAC,OAAO,CAAC,EAAI,oDAAoD,CAAC,EAAE,CAAC,OAAO,CAAC,EAAI,YAAY,CAAC,EAAE,CAAC,OAAO,CAAC,EAAI,qDAAqD,CAAC,EAAE,CAAC,OAAO,CAAC,EAAI,WAAW,CAAC,CAAC,CAAC",
+  "names": ["refresh_default"]
+}

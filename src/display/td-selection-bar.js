@@ -1,5 +1,6 @@
 import { TdBaseElement } from '../base/td-base-element.js';
-import { tdIcon } from '../icons/td-icon.js';
+import { tdIcon } from '../icons/icon-runtime.js';
+import '../icons/uses/td-selection-bar.js';
 import { TdMenu } from '../feedback/td-menu.js';
 // pure helper only — the group STORE is never reached from here (§4.1: always through the defined grid class)
 import { fitActions, fitSecondaries } from '../utils/media-selection-group.js';

@@ -1,5 +1,6 @@
 import { TdButton } from './td-button.js';
-import { hasIcon } from '../icons/td-icon.js';
+import { hasIcon } from '../icons/icon-runtime.js';
+import '../icons/uses/td-action-button.js';
 import { tdTooltip } from '../feedback/td-tooltip.js'; // self-initialising: the label is shown as a tooltip
 import { sameControlStructure, contentNodes, safeDownloadName, PART_ATTRS } from './button-structure.js';
 import { logSafe, logLength } from '../utils/log-safe.js';

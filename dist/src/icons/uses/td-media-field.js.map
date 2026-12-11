@@ -1,0 +1,6 @@
+{
+  "version": 3,
+  "sources": ["../../../../src/icons/uses/td-media-field.js"],
+  "mappings": "AAEA,OAAS,oBAAAA,MAAwB,qBACjC,OAAOC,MAAa,mBACpB,OAAOC,MAAY,kBACnB,OAAOC,MAAiB,uBACxB,OAAOC,MAAY,kBACnB,OAAOC,MAAa,mBACpB,OAAOC,MAAa,mBAEpBN,EAAiB,CAAE,MAASC,EAAS,KAAQC,EAAQ,UAAaC,EAAa,KAAQC,EAAQ,MAASC,EAAS,MAASC,CAAQ,CAAC",
+  "names": ["installCoreIcons", "i_close", "i_crop", "i_crosshair", "i_file", "i_image", "i_video"]
+}

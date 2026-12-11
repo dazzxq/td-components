@@ -1,0 +1,6 @@
+{
+  "version": 3,
+  "sources": ["../../../../src/icons/uses/td-media-picker.js"],
+  "mappings": "AAEA,OAAS,oBAAAA,MAAwB,qBACjC,OAAOC,MAAY,kBACnB,OAAOC,MAAa,mBACpB,OAAOC,MAAa,mBACpB,OAAOC,MAAY,kBACnB,OAAOC,MAAc,oBACrB,OAAOC,MAAa,mBACpB,OAAOC,MAAc,oBACrB,OAAOC,MAAY,kBACnB,OAAOC,MAAY,kBACnB,OAAOC,MAAc,oBACrB,OAAOC,MAAc,oBACrB,OAAOC,MAAa,mBAEpBZ,EAAiB,CAAE,KAAQC,EAAQ,MAASC,EAAS,MAASC,EAAS,KAAQC,EAAQ,OAAUC,EAAU,MAASC,EAAS,OAAUC,EAAU,KAAQC,EAAQ,KAAQC,EAAQ,OAAUC,EAAU,OAAUC,EAAU,MAASC,CAAQ,CAAC",
+  "names": ["installCoreIcons", "i_back", "i_check", "i_close", "i_file", "i_filter", "i_image", "i_layers", "i_next", "i_prev", "i_search", "i_upload", "i_video"]
+}

@@ -40,7 +40,8 @@ import {
 import { sanitizeDownloadName } from '../utils/download-name.js';
 
 const LIGHTBOX_LAYER = LAYERS.lightbox; // --td-z-lightbox
-import { tdIcon, hasIcon } from '../icons/td-icon.js';
+import { tdIcon, hasIcon } from '../icons/icon-runtime.js';
+import '../icons/uses/td-lightbox.js';
 import { matchesBelow, isCoarsePointer, isShort } from '../utils/breakpoints.js';
 import { ensurePressStates } from '../utils/press.js';
 import { axisLock, dragSlop, releaseVelocity, rubberBand, swipeOutcome } from '../utils/gesture.js';

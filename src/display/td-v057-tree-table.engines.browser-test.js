@@ -3,6 +3,7 @@ import { sendKeys } from '@web/test-runner-commands';
 import { TdTable } from './td-table.js';
 import '../form/td-toggle.js';
 import { SNAP_SETUP, FLAT_SNAPSHOT } from './td-v057-flat-snapshot.fixture.js';
+import '../icons/td-icon.js'; // v0.148.0 (ADR 0054): every core icon synchronous, as the markup snapshots below assume
 
 // v0.57.0 — `td-table tree`: treegrid ARIA, row focus +
 // roving tabindex (QĐ 7), the toggle button (QĐ 8), per-row table features (QĐ 9–12, 16), lazy children + status rows +

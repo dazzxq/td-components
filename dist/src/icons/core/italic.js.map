@@ -1,0 +1,6 @@
+{
+  "version": 3,
+  "sources": ["../../../../src/icons/core/italic.js"],
+  "mappings": "AAEA,IAAOA,EAAQ,CAAC,QAAU,YAAY,MAAQ,SAAS,MAAQ,CAAC,CAAC,OAAO,CAAC,EAAI,UAAU,CAAC,EAAE,CAAC,OAAO,CAAC,EAAI,UAAU,CAAC,EAAE,CAAC,OAAO,CAAC,EAAI,YAAY,CAAC,CAAC,CAAC",
+  "names": ["italic_default"]
+}

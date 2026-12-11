@@ -1,0 +1,6 @@
+{
+  "version": 3,
+  "sources": ["../../../../src/icons/core/circle-small.js"],
+  "mappings": "AAEA,IAAOA,EAAQ,CAAC,QAAU,YAAY,MAAQ,SAAS,MAAQ,CAAC,CAAC,SAAS,CAAC,GAAK,KAAK,GAAK,KAAK,EAAI,GAAG,CAAC,CAAC,CAAC",
+  "names": ["circle_small_default"]
+}

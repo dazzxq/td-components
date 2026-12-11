@@ -1,6 +1,7 @@
 import * as PM from '../vendor/td-rich-text-engine.js';
 import { TdFormElement } from '../base/td-form-element.js';
-import { hasIcon, tdIcon } from '../icons/td-icon.js';
+import { hasIcon, tdIcon } from '../icons/icon-runtime.js';
+import '../icons/uses/td-rich-text.js';
 import { isSafeUrl, normalizeLinkTarget, resolveFeatures } from './rich-text/rich-text-policy.js';
 import { buildSchema, markOf } from './rich-text/rich-text-schema.js';
 import { RICH_TEXT_MAX_HTML, isEmptyDoc, parseHtml, serializeHtml, stripUnsafe, visibleText, warnOversize } from './rich-text/rich-text-html.js';

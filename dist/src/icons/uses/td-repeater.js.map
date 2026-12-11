@@ -1,0 +1,6 @@
+{
+  "version": 3,
+  "sources": ["../../../../src/icons/uses/td-repeater.js"],
+  "mappings": "AAEA,OAAS,oBAAAA,MAAwB,qBACjC,OAAOC,MAAa,mBACpB,OAAOC,MAAY,kBACnB,OAAOC,MAAY,kBACnB,OAAOC,MAAY,kBACnB,OAAOC,MAAU,gBAEjBL,EAAiB,CAAE,MAASC,EAAS,KAAQC,EAAQ,KAAQC,EAAQ,KAAQC,EAAQ,GAAMC,CAAK,CAAC",
+  "names": ["installCoreIcons", "i_close", "i_down", "i_grip", "i_plus", "i_up"]
+}

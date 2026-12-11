@@ -2,7 +2,8 @@ import {
   TdFormElement, ssrClassKey, ssrContentNodes, ssrSameAttrs, ssrSamePart, ssrIsErrorNote, SSR_ARIA_DATA, SSR_CONTROL_ATTRS,
 } from '../base/td-form-element.js';
 import { ssrMarker } from '../base/td-base-element.js';
-import { fillIconSlots } from '../icons/td-icon.js';
+import { fillIconSlots } from '../icons/icon-runtime.js';
+import '../icons/uses/td-scan-input.js';
 import { hasActiveAbove } from '../utils/layers.js';
 import {
   createBurst, normalizeScan, normalizeValues, scanInt, parseTerminator, isDuplicate, createScanQueue, SCAN_LIMITS,

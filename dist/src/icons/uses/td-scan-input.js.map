@@ -1,0 +1,6 @@
+{
+  "version": 3,
+  "sources": ["../../../../src/icons/uses/td-scan-input.js"],
+  "mappings": "AAEA,OAAS,oBAAAA,MAAwB,qBACjC,OAAOC,MAAY,kBACnB,OAAOC,MAAc,oBACrB,OAAOC,MAAkB,wBAEzBH,EAAiB,CAAE,KAAQC,EAAQ,OAAUC,EAAU,aAAcC,CAAa,CAAC",
+  "names": ["installCoreIcons", "i_scan", "i_volume", "i_volume_off"]
+}

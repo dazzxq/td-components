@@ -1,5 +1,6 @@
 import { TdBaseElement } from '../base/td-base-element.js';
-import { fillIconSlots, tdIcon } from '../icons/td-icon.js';
+import { fillIconSlots, tdIcon } from '../icons/icon-runtime.js';
+import '../icons/uses/td-steps.js';
 import {
   normalizeSteps, deriveStates, isClickable, summaryText, normalizeNavigation, STEPS_LABELS, MAX_STEPS,
 } from '../utils/steps-model.js';

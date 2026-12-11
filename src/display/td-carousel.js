@@ -1,5 +1,6 @@
 import { TdBaseElement } from '../base/td-base-element.js';
-import { tdIcon } from '../icons/td-icon.js';
+import { tdIcon } from '../icons/icon-runtime.js';
+import '../icons/uses/td-carousel.js';
 import { BREAKPOINTS, matchesBelow } from '../utils/breakpoints.js';
 import {
   CAROUSEL_LABELS, pageTargets, slideTargets, nearestIndex, nextTarget, prevTarget, firstVisible, visibleRange,

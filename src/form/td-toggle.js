@@ -1,5 +1,6 @@
 import { TdCheckableElement } from '../base/td-checkable-element.js';
-import { fillIconSlots } from '../icons/td-icon.js';
+import { fillIconSlots } from '../icons/icon-runtime.js';
+import '../icons/uses/td-toggle.js';
 import { fireCallback } from '../utils/safe-call.js';
 
 /** v0.52.0: code-point cap of status-text / locked-reason (= php Td::TOGGLE_TEXT_MAX; longer is cut). */

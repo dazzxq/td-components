@@ -1,0 +1,6 @@
+{
+  "version": 3,
+  "sources": ["../../../../src/icons/uses/td-media-gallery.js"],
+  "mappings": "AAEA,OAAS,oBAAAA,MAAwB,qBACjC,OAAOC,MAAa,mBACpB,OAAOC,MAAY,kBACnB,OAAOC,MAAY,kBACnB,OAAOC,MAAY,kBACnB,OAAOC,MAAa,mBACpB,OAAOC,MAAc,oBACrB,OAAOC,MAAY,kBACnB,OAAOC,MAAY,kBACnB,OAAOC,MAAa,mBAEpBT,EAAiB,CAAE,MAASC,EAAS,KAAQC,EAAQ,KAAQC,EAAQ,KAAQC,EAAQ,MAASC,EAAS,OAAUC,EAAU,KAAQC,EAAQ,KAAQC,EAAQ,MAASC,CAAQ,CAAC",
+  "names": ["installCoreIcons", "i_close", "i_crop", "i_file", "i_grip", "i_image", "i_pencil", "i_plus", "i_star", "i_video"]
+}

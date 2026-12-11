@@ -1,0 +1,6 @@
+{
+  "version": 3,
+  "sources": ["../../../../src/icons/uses/td-rich-text.js"],
+  "mappings": "AAEA,OAAS,oBAAAA,MAAwB,qBACjC,OAAOC,MAAY,kBACnB,OAAOC,MAAa,mBACpB,OAAOC,MAAc,oBACrB,OAAOC,MAAY,kBACnB,OAAOC,MAAqB,2BAC5B,OAAOC,MAAiB,uBAExBN,EAAiB,CAAE,KAAQC,EAAQ,MAASC,EAAS,OAAUC,EAAU,KAAQC,EAAQ,cAAiBC,EAAiB,UAAaC,CAAY,CAAC",
+  "names": ["installCoreIcons", "i_bold", "i_check", "i_italic", "i_link", "i_strikethrough", "i_underline"]
+}

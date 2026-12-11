@@ -1,0 +1,6 @@
+{
+  "version": 3,
+  "sources": ["../../../../src/icons/uses/td-cropper.js"],
+  "mappings": "AAEA,OAAS,oBAAAA,MAAwB,qBACjC,OAAOC,MAAiB,uBACxB,OAAOC,MAAkB,wBACzB,OAAOC,MAAe,qBACtB,OAAOC,MAAgB,sBAEvBJ,EAAiB,CAAE,UAAaC,EAAa,aAAcC,EAAc,UAAWC,EAAW,WAAYC,CAAW,CAAC",
+  "names": ["installCoreIcons", "i_crosshair", "i_rotate_ccw", "i_zoom_in", "i_zoom_out"]
+}

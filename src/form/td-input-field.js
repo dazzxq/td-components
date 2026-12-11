@@ -2,7 +2,8 @@ import {
   TdFormElement, ssrClassKey, ssrContentNodes, ssrSameAttrs, ssrSamePart, ssrIsErrorNote, SSR_ARIA_DATA, SSR_CONTROL_ATTRS,
 } from '../base/td-form-element.js';
 import { ssrMarker } from '../base/td-base-element.js';
-import { fillIconSlots } from '../icons/td-icon.js';
+import { fillIconSlots } from '../icons/icon-runtime.js';
+import '../icons/uses/td-input-field.js';
 import {
   affixIcon, affixMarkup, detachAffixSlots, mountAffixSlots, renderKeepingSlotFocus, slotInteractive, takeAffixSlots,
   warnLateSlots,

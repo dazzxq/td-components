@@ -1,4 +1,5 @@
 import { expect } from '@esm-bundle/chai';
+import '../icons/td-icon.js'; // v0.148.0 (ADR 0054): every core icon synchronous, as the markup snapshots below assume
 // DOM nodes are compared as booleans: a failing chai assertion carrying DOM nodes hangs the runner.
 // NO static import of the component: <td-action-button> is defined LATE (dynamic import below), after the no-JS checks.
 

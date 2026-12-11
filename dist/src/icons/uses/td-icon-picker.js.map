@@ -1,0 +1,6 @@
+{
+  "version": 3,
+  "sources": ["../../../../src/icons/uses/td-icon-picker.js"],
+  "mappings": "AAEA,OAAS,oBAAAA,MAAwB,qBACjC,OAAOC,MAAW,iBAClB,OAAOC,MAAa,mBACpB,OAAOC,MAAY,kBAEnBH,EAAiB,CAAE,IAAOC,EAAO,MAASC,EAAS,KAAQC,CAAO,CAAC",
+  "names": ["installCoreIcons", "i_ban", "i_close", "i_down"]
+}

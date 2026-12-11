@@ -1,4 +1,5 @@
 import { expect } from '@esm-bundle/chai';
+import '../icons/td-icon.js'; // v0.148.0 (ADR 0054): the exact-SVG gate (ISSUE-1) compares against the full registry geometry
 // DOM nodes are compared as booleans (`a === b`): a failing chai assertion carrying DOM nodes hangs the runner.
 // NO static import of the component: <td-timeline> is defined LATE (dynamic import below), after the no-JS checks.
 

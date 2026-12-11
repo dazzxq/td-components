@@ -2,7 +2,8 @@ import { TdFormElement, ssrContentNodes, ssrSameAttrs, ssrSamePart, ssrIsErrorNo
 import { ssrMarker } from '../base/td-base-element.js';
 import { ValueTitleWatcher, displayedValueText } from '../utils/value-title.js';
 import { TdModal } from '../feedback/td-modal.js';
-import { fillIconSlots } from '../icons/td-icon.js';
+import { fillIconSlots } from '../icons/icon-runtime.js';
+import '../icons/uses/td-datetime-picker.js';
 import { placeFloating, viewportBox, isReferenceHidden, watchReference } from '../utils/floating.js';
 import { LAYERS, register as registerLayer, bridgeTheme, focusablesIn } from '../utils/layers.js';
 import { matchesBelow, matches, MQ_COARSE } from '../utils/breakpoints-internal.js';

@@ -1,0 +1,6 @@
+{
+  "version": 3,
+  "sources": ["../../../../src/icons/uses/check-matrix-render.js"],
+  "mappings": "AAEA,OAAS,oBAAAA,MAAwB,qBACjC,OAAOC,MAAY,kBAEnBD,EAAiB,CAAE,KAAQC,CAAO,CAAC",
+  "names": ["installCoreIcons", "i_next"]
+}

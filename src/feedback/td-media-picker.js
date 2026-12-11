@@ -92,7 +92,8 @@ import { TdModal } from './td-modal.js';
 import { TdModalStackManager } from './td-modal-stack.js';
 import { TdToast } from './td-toast.js';
 import { LAYERS } from '../utils/layers.js';
-import { fillIconSlots, tdIcon } from '../icons/td-icon.js';
+import { fillIconSlots, tdIcon } from '../icons/icon-runtime.js';
+import '../icons/uses/td-media-picker.js';
 import { formatFileSize } from '../utils/dom-utils.js';
 import { safeMediaUrl, safeLinkUrl } from '../utils/media-url.js';
 import {

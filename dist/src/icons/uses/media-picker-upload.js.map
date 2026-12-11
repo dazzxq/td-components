@@ -1,0 +1,6 @@
+{
+  "version": 3,
+  "sources": ["../../../../src/icons/uses/media-picker-upload.js"],
+  "mappings": "AAEA,OAAS,oBAAAA,MAAwB,qBACjC,OAAOC,MAAa,mBACpB,OAAOC,MAAY,kBACnB,OAAOC,MAAc,oBAErBH,EAAiB,CAAE,MAASC,EAAS,KAAQC,EAAQ,OAAUC,CAAS,CAAC",
+  "names": ["installCoreIcons", "i_close", "i_link", "i_upload"]
+}

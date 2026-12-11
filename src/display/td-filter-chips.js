@@ -1,5 +1,6 @@
 import { TdBaseElement } from '../base/td-base-element.js';
-import { fillIconSlots } from '../icons/td-icon.js';
+import { fillIconSlots } from '../icons/icon-runtime.js';
+import '../icons/uses/td-filter-chips.js';
 import { normalizeItems, cleanHref, fill, MAX_ITEMS } from '../utils/filter-chips-model.js';
 
 const SSR_NAME = 'filter-chips';

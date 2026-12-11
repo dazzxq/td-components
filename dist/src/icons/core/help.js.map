@@ -1,0 +1,6 @@
+{
+  "version": 3,
+  "sources": ["../../../../src/icons/core/help.js"],
+  "mappings": "AAEA,IAAOA,EAAQ,CAAC,QAAU,YAAY,MAAQ,SAAS,MAAQ,CAAC,CAAC,SAAS,CAAC,GAAK,KAAK,GAAK,KAAK,EAAI,IAAI,CAAC,EAAE,CAAC,OAAO,CAAC,EAAI,sCAAsC,CAAC,EAAE,CAAC,OAAO,CAAC,EAAI,YAAY,CAAC,CAAC,CAAC",
+  "names": ["help_default"]
+}

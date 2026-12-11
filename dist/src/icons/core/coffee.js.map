@@ -1,0 +1,6 @@
+{
+  "version": 3,
+  "sources": ["../../../../src/icons/core/coffee.js"],
+  "mappings": "AAEA,IAAOA,EAAQ,CAAC,QAAU,YAAY,MAAQ,SAAS,MAAQ,CAAC,CAAC,OAAO,CAAC,EAAI,SAAS,CAAC,EAAE,CAAC,OAAO,CAAC,EAAI,SAAS,CAAC,EAAE,CAAC,OAAO,CAAC,EAAI,yFAAyF,CAAC,EAAE,CAAC,OAAO,CAAC,EAAI,QAAQ,CAAC,CAAC,CAAC",
+  "names": ["coffee_default"]
+}

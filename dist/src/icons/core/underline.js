@@ -1,0 +1,2 @@
+var t={viewBox:"0 0 24 24",paint:"stroke",nodes:[["path",{d:"M6 4v6a6 6 0 0 0 12 0V4"}],["path",{d:"M4 20h16"}]]};export{t as default};
+//# sourceMappingURL=underline.js.map

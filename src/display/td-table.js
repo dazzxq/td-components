@@ -1,6 +1,7 @@
 import { TdBaseElement } from '../base/td-base-element.js';
 import { safeCssDimension, applyStyles } from '../utils/css-safe.js';
-import { tdIcon, hasIcon, fillIconSlots } from '../icons/td-icon.js';
+import { tdIcon, hasIcon, fillIconSlots } from '../icons/icon-runtime.js';
+import '../icons/uses/td-table.js';
 import { TdMenu } from '../feedback/td-menu.js';
 import { cardRoles } from '../utils/table-card-role.js';
 import { KeySelection, keyId } from '../utils/key-selection.js';

@@ -1,6 +1,7 @@
 import { TdFormElement } from '../base/td-form-element.js';
 import { createCheckMark } from '../utils/check-mark.js';
-import { tdIcon } from '../icons/td-icon.js';
+import { tdIcon } from '../icons/icon-runtime.js';
+import '../icons/uses/td-tree.js';
 import { TreeModel } from '../utils/tree-model.js';
 
 const TYPEAHEAD_MS = 500;

@@ -103,7 +103,8 @@ import {
 } from '../utils/layers.js';
 import { placeFloating, placeBeside, inTriangle, isReferenceHidden, watchReference, viewportBox } from '../utils/floating.js';
 import { nextTypeaheadIndex } from '../utils/typeahead.js';
-import { fillIconSlots, hasIcon } from '../icons/td-icon.js';
+import { fillIconSlots, hasIcon } from '../icons/icon-runtime.js';
+import '../icons/uses/td-menu.js';
 import { createCheckMark } from '../utils/check-mark.js';
 import { MQ_COARSE, matches, matchesBelow } from '../utils/breakpoints-internal.js';
 // v0.147.0 (K3): moved to a tiny module (td-lightbox uses it without loading the menu); still exported from here

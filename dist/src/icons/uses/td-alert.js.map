@@ -1,0 +1,6 @@
+{
+  "version": 3,
+  "sources": ["../../../../src/icons/uses/td-alert.js"],
+  "mappings": "AAEA,OAAS,oBAAAA,MAAwB,qBACjC,OAAOC,MAAa,mBACpB,OAAOC,MAAa,mBACpB,OAAOC,MAAY,kBACnB,OAAOC,MAAe,qBACtB,OAAOC,MAAe,qBAEtBL,EAAiB,CAAE,MAASC,EAAS,MAASC,EAAS,KAAQC,EAAQ,QAAWC,EAAW,QAAWC,CAAU,CAAC",
+  "names": ["installCoreIcons", "i_close", "i_error", "i_info", "i_success", "i_warning"]
+}

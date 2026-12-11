@@ -1,0 +1,6 @@
+{
+  "version": 3,
+  "sources": ["../../../../src/icons/core/user-pen.js"],
+  "mappings": "AAEA,IAAOA,EAAQ,CAAC,QAAU,YAAY,MAAQ,SAAS,MAAQ,CAAC,CAAC,OAAO,CAAC,EAAI,4BAA4B,CAAC,EAAE,CAAC,OAAO,CAAC,EAAI,iIAAiI,CAAC,EAAE,CAAC,SAAS,CAAC,GAAK,KAAK,GAAK,IAAI,EAAI,GAAG,CAAC,CAAC,CAAC",
+  "names": ["user_pen_default"]
+}

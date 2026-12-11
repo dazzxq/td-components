@@ -1,0 +1,6 @@
+{
+  "version": 3,
+  "sources": ["../../../../src/icons/core/log-out.js"],
+  "mappings": "AAEA,IAAOA,EAAQ,CAAC,QAAU,YAAY,MAAQ,SAAS,MAAQ,CAAC,CAAC,OAAO,CAAC,EAAI,gBAAgB,CAAC,EAAE,CAAC,OAAO,CAAC,EAAI,UAAU,CAAC,EAAE,CAAC,OAAO,CAAC,EAAI,yCAAyC,CAAC,CAAC,CAAC",
+  "names": ["log_out_default"]
+}

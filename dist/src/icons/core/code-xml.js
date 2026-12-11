@@ -1,0 +1,2 @@
+var t={viewBox:"0 0 24 24",paint:"stroke",nodes:[["path",{d:"m18 16 4-4-4-4"}],["path",{d:"m6 8-4 4 4 4"}],["path",{d:"m14.5 4-5 16"}]]};export{t as default};
+//# sourceMappingURL=code-xml.js.map

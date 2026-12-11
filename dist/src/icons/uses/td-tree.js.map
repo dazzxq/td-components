@@ -1,0 +1,6 @@
+{
+  "version": 3,
+  "sources": ["../../../../src/icons/uses/td-tree.js"],
+  "mappings": "AAEA,OAAS,oBAAAA,MAAwB,qBACjC,OAAOC,MAAY,kBAEnBD,EAAiB,CAAE,KAAQC,CAAO,CAAC",
+  "names": ["installCoreIcons", "i_next"]
+}

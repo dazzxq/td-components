@@ -1,7 +1,8 @@
 import { TdBaseElement } from '../base/td-base-element.js';
 import { TdButton } from '../form/td-button.js';
 import { pickPole } from '../theme/color.js';
-import { fillIconSlots } from '../icons/td-icon.js';
+import { fillIconSlots } from '../icons/icon-runtime.js';
+import '../icons/uses/td-pagination.js';
 import { pageRange, hookText } from '../utils/page-info.js';
 
 /** `{name}` placeholders from `vars`; unknown ones are kept as written. */

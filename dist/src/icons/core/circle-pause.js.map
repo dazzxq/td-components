@@ -1,0 +1,6 @@
+{
+  "version": 3,
+  "sources": ["../../../../src/icons/core/circle-pause.js"],
+  "mappings": "AAEA,IAAOA,EAAQ,CAAC,QAAU,YAAY,MAAQ,SAAS,MAAQ,CAAC,CAAC,SAAS,CAAC,GAAK,KAAK,GAAK,KAAK,EAAI,IAAI,CAAC,EAAE,CAAC,OAAO,CAAC,GAAK,KAAK,GAAK,KAAK,GAAK,KAAK,GAAK,GAAG,CAAC,EAAE,CAAC,OAAO,CAAC,GAAK,KAAK,GAAK,KAAK,GAAK,KAAK,GAAK,GAAG,CAAC,CAAC,CAAC",
+  "names": ["circle_pause_default"]
+}

@@ -76,7 +76,8 @@
  * @module form/td-cropper
  */
 import { TdBaseElement } from '../base/td-base-element.js';
-import { fillIconSlots } from '../icons/td-icon.js';
+import { fillIconSlots } from '../icons/icon-runtime.js';
+import '../icons/uses/td-cropper.js';
 import { safeMediaUrl } from '../utils/media-url.js';
 import { parseAspectRatio, parseCrop, parseFocal, cropRatioInRange } from '../utils/media-field-model.js';
 

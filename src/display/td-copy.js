@@ -1,6 +1,7 @@
 import { TdBaseElement, ssrMarker } from '../base/td-base-element.js';
 import { ssrContentNodes, ssrSamePart } from '../base/td-form-element.js';
-import { fillIconSlots } from '../icons/td-icon.js';
+import { fillIconSlots } from '../icons/icon-runtime.js';
+import '../icons/uses/td-copy.js';
 
 const DEFAULT_DURATION = 2000;
 

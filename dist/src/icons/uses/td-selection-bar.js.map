@@ -1,0 +1,6 @@
+{
+  "version": 3,
+  "sources": ["../../../../src/icons/uses/td-selection-bar.js"],
+  "mappings": "AAEA,OAAS,oBAAAA,MAAwB,qBACjC,OAAOC,MAAa,mBACpB,OAAOC,MAAY,kBAEnBF,EAAiB,CAAE,MAASC,EAAS,KAAQC,CAAO,CAAC",
+  "names": ["installCoreIcons", "i_close", "i_more"]
+}

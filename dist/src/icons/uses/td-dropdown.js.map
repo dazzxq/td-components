@@ -1,0 +1,6 @@
+{
+  "version": 3,
+  "sources": ["../../../../src/icons/uses/td-dropdown.js"],
+  "mappings": "AAEA,OAAS,oBAAAA,MAAwB,qBACjC,OAAOC,MAAa,mBACpB,OAAOC,MAAY,kBACnB,OAAOC,MAAY,kBAEnBH,EAAiB,CAAE,MAASC,EAAS,KAAQC,EAAQ,KAAQC,CAAO,CAAC",
+  "names": ["installCoreIcons", "i_check", "i_down", "i_plus"]
+}

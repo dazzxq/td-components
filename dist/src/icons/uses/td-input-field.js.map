@@ -1,0 +1,6 @@
+{
+  "version": 3,
+  "sources": ["../../../../src/icons/uses/td-input-field.js"],
+  "mappings": "AAEA,OAAS,oBAAAA,MAAwB,qBACjC,OAAOC,MAAW,iBAClB,OAAOC,MAAe,qBAEtBF,EAAiB,CAAE,IAAOC,EAAO,UAAWC,CAAU,CAAC",
+  "names": ["installCoreIcons", "i_eye", "i_eye_off"]
+}

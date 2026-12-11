@@ -4,7 +4,7 @@ import { defineCallbackProps, fireCallback } from '../utils/safe-call.js';
 import { safeColor } from '../utils/css-safe.js';
 import { safeMediaUrl } from '../utils/media-url.js';
 import { normalizeOptions, sameValueList, CHOICE_LIMITS } from '../utils/choice-options.js';
-import { fillIconSlots, hasIcon } from '../icons/td-icon.js';
+import { fillIconSlots, hasIcon } from '../icons/icon-runtime.js';
 import { decideLayout, minWidth } from '../utils/segmented-layout.js';
 
 const VARIANTS = ['button', 'swatch', 'segmented', 'tiles']; // v0.87.0: tiles

@@ -1,0 +1,6 @@
+{
+  "version": 3,
+  "sources": ["../../../../src/icons/core/hand.js"],
+  "mappings": "AAEA,IAAOA,EAAQ,CAAC,QAAU,YAAY,MAAQ,SAAS,MAAQ,CAAC,CAAC,OAAO,CAAC,EAAI,sCAAsC,CAAC,EAAE,CAAC,OAAO,CAAC,EAAI,wCAAwC,CAAC,EAAE,CAAC,OAAO,CAAC,EAAI,0CAA0C,CAAC,EAAE,CAAC,OAAO,CAAC,EAAI,mGAAmG,CAAC,CAAC,CAAC",
+  "names": ["hand_default"]
+}

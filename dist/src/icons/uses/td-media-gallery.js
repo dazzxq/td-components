@@ -1,0 +1,2 @@
+import{installCoreIcons as i}from"../icon-runtime.js";import o from"../core/close.js";import r from"../core/crop.js";import m from"../core/file.js";import p from"../core/grip.js";import t from"../core/image.js";import f from"../core/pencil.js";import e from"../core/plus.js";import l from"../core/star.js";import _ from"../core/video.js";i({close:o,crop:r,file:m,grip:p,image:t,pencil:f,plus:e,star:l,video:_});
+//# sourceMappingURL=td-media-gallery.js.map

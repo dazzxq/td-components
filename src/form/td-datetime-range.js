@@ -2,7 +2,8 @@ import { TdFormElement, ssrContentNodes, ssrSameAttrs, ssrSamePart, ssrIsErrorNo
 import { ssrMarker } from '../base/td-base-element.js';
 import { ValueTitleWatcher, displayedValueText } from '../utils/value-title.js';
 import { TdModal } from '../feedback/td-modal.js';
-import { fillIconSlots } from '../icons/td-icon.js';
+import { fillIconSlots } from '../icons/icon-runtime.js';
+import '../icons/uses/td-datetime-range.js';
 import { CalendarGrid } from './calendar-grid.js';
 import { refuseNonDigits, maskOnInput, compositionStarted, maskAfterComposition } from './typed-mask.js';
 import { TimeStep } from './time-step.js';

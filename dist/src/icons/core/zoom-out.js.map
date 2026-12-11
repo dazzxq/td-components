@@ -1,0 +1,6 @@
+{
+  "version": 3,
+  "sources": ["../../../../src/icons/core/zoom-out.js"],
+  "mappings": "AAEA,IAAOA,EAAQ,CAAC,QAAU,YAAY,MAAQ,SAAS,MAAQ,CAAC,CAAC,SAAS,CAAC,GAAK,KAAK,GAAK,KAAK,EAAI,GAAG,CAAC,EAAE,CAAC,OAAO,CAAC,EAAI,kBAAkB,CAAC,EAAE,CAAC,OAAO,CAAC,EAAI,SAAS,CAAC,CAAC,CAAC",
+  "names": ["zoom_out_default"]
+}

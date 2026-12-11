@@ -1,5 +1,6 @@
 import { TdBaseElement } from '../base/td-base-element.js';
-import { fillIconSlots } from '../icons/td-icon.js';
+import { fillIconSlots } from '../icons/icon-runtime.js';
+import '../icons/uses/td-scroll-top.js';
 import { resolveScrollTopColors, syncScrollTopVars } from '../utils/scroll-top-colors.js';
 import { readingProgress } from '../utils/reading-progress.js';
 

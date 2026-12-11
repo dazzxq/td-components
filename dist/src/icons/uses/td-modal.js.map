@@ -1,0 +1,6 @@
+{
+  "version": 3,
+  "sources": ["../../../../src/icons/uses/td-modal.js"],
+  "mappings": "AAEA,OAAS,oBAAAA,MAAwB,qBACjC,OAAOC,MAAa,mBACpB,OAAOC,MAAa,mBACpB,OAAOC,MAAY,kBACnB,OAAOC,MAAe,qBAEtBJ,EAAiB,CAAE,MAASC,EAAS,MAASC,EAAS,KAAQC,EAAQ,QAAWC,CAAU,CAAC",
+  "names": ["installCoreIcons", "i_close", "i_error", "i_info", "i_success"]
+}

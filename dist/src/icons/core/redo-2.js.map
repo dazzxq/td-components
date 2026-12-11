@@ -1,0 +1,6 @@
+{
+  "version": 3,
+  "sources": ["../../../../src/icons/core/redo-2.js"],
+  "mappings": "AAEA,IAAOA,EAAQ,CAAC,QAAU,YAAY,MAAQ,SAAS,MAAQ,CAAC,CAAC,OAAO,CAAC,EAAI,gBAAgB,CAAC,EAAE,CAAC,OAAO,CAAC,EAAI,wDAAwD,CAAC,CAAC,CAAC",
+  "names": ["redo_2_default"]
+}
