@@ -31,6 +31,10 @@ const lb = () => document.querySelector('.td-lightbox');
 const dlLink = () => lb().querySelector('[data-action="download"]');
 const dlMenuBtn = () => lb().querySelector('[data-action="downloads"]');
 const IMG = (n) => `/test/fixtures/${n}.svg`;
+/** v0.147.0 (K3): the lightbox loads td-menu.js on the first open → that open lands after the import resolves. */
+async function opened() {
+  for (let i = 0; i < 300 && !TdMenu.isOpen(dlMenuBtn()); i++) await frames(1);
+}
 const center = (n) => {
   const r = n.getBoundingClientRect();
   return [Math.round(r.left + r.width / 2), Math.round(r.top + r.height / 2)];
@@ -222,6 +226,7 @@ describe('v0.17 E6 — lightbox downloads', () => {
     expect(dlMenuBtn().getAttribute('aria-haspopup')).to.equal('menu');
     expect(dlMenuBtn().getAttribute('aria-label')).to.equal('Tải xuống');
     dlMenuBtn().click();
+    await opened();
     ok(TdMenu.isOpen(dlMenuBtn()), 'menu open');
     const its = menuItems();
     expect(its.length).to.equal(3);
@@ -250,6 +255,7 @@ describe('v0.17 E6 — lightbox downloads', () => {
     });
     await frames();
     dlMenuBtn().click();
+    await opened();
     const its = menuItems();
     expect(its.map((n) => n.getAttribute('href'))).to.deep.equal([b1, b2]);
     expect(its.map((n) => n.getAttribute('download'))).to.deep.equal(['a.bin', '']);
@@ -289,6 +295,7 @@ describe('v0.17 E6 — lightbox downloads', () => {
     ok(calls.length === 2 && calls.every((c) => c.priv === false), 'filter called with the public item');
     calls.length = 0;
     dlMenuBtn().click();
+    await opened();
     expect(menuItems().length).to.equal(3);
     ok(calls.length === 2 && calls.every((c) => c.priv === false), 'menu policy called with the viewed item');
   });
@@ -298,6 +305,7 @@ describe('v0.17 E6 — lightbox downloads', () => {
     await frames();
     dlMenuBtn().focus();
     await sendKeys({ press: 'ArrowDown' });
+    await opened();
     ok(TdMenu.isOpen(dlMenuBtn()), 'open');
     const [a, b] = menuItems();
     ok(document.activeElement === a, 'first focused');
@@ -312,6 +320,7 @@ describe('v0.17 E6 — lightbox downloads', () => {
     ok(document.activeElement === dlMenuBtn(), 'focus back on the download button');
     // Enter opens, Enter on a link activates it (default cancelled by the test) and closes the menu.
     await sendKeys({ press: 'Enter' });
+    await opened();
     ok(TdMenu.isOpen(dlMenuBtn()), 'reopened');
     await sendKeys({ press: 'Enter' });
     await wait(10);
@@ -323,6 +332,7 @@ describe('v0.17 E6 — lightbox downloads', () => {
     TdLightbox.open([IMG(1)], { downloads: two });
     await frames();
     await sendMouse({ type: 'click', position: center(dlMenuBtn()) });
+    await opened();
     ok(TdMenu.isOpen(dlMenuBtn()), 'open');
     await sendMouse({ type: 'click', position: center(menuItems()[1]) });
     await wait(10);
@@ -334,10 +344,12 @@ describe('v0.17 E6 — lightbox downloads', () => {
     const h = TdLightbox.open([IMG(1), IMG(2)], { downloads: two });
     await frames();
     dlMenuBtn().click();
+    await opened();
     ok(TdMenu.isOpen(dlMenuBtn()), 'open');
     h.next();
     ok(!TdMenu.isOpen(), 'closed on slide change');
     dlMenuBtn().click();
+    await opened();
     expect(menuItems()[0].getAttribute('href')).to.equal(new URL(`${IMG(2)}?size=orig`, document.baseURI).href); // v0.24.0: canonical
   });
 
@@ -348,6 +360,7 @@ describe('v0.17 E6 — lightbox downloads', () => {
     await frames();
     dlMenuBtn().focus();
     await sendKeys({ press: 'ArrowDown' });
+    await opened();
     ok(TdMenu.isOpen(dlMenuBtn()), 'open');
     TdLightbox.close();
     ok(!TdMenu.isOpen(), 'menu closed');

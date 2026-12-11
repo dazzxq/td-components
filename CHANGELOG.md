@@ -4,6 +4,12 @@ All notable changes to **td-components** are documented here.
 
 ## Unreleased
 
+### Changed
+- Lightbox (K3, dcms2): `td-lightbox.js` không còn import tĩnh `td-menu.js` — menu tải về (≥ 2 biến thể) và menu
+  "Thêm" nạp `td-menu.js` bằng `import()` lần đầu được mở (ARIA nút + cách mở giữ nguyên; lỗi tải → một
+  `console.warn`, lightbox vẫn chạy). `sanitizeDownloadName` chuyển sang `src/utils/download-name.js`, `td-menu.js`
+  vẫn re-export (API không đổi).
+
 ### Docs
 - Docs: tổ chức lại docs (AGENTS.md, docs-standard.md, lớp QA, roadmap Now/Next/Later, dọn plans).
 

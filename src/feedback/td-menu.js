@@ -106,6 +106,10 @@ import { nextTypeaheadIndex } from '../utils/typeahead.js';
 import { fillIconSlots, hasIcon } from '../icons/td-icon.js';
 import { createCheckMark } from '../utils/check-mark.js';
 import { MQ_COARSE, matches, matchesBelow } from '../utils/breakpoints-internal.js';
+// v0.147.0 (K3): moved to a tiny module (td-lightbox uses it without loading the menu); still exported from here
+import { sanitizeDownloadName } from '../utils/download-name.js';
+
+export { sanitizeDownloadName };
 
 const TYPEAHEAD_MS = 500;
 const LIST_MAX = 448; // px, 28rem at 16px: the menu itself scrolls beyond this (or the room on the chosen side)
@@ -163,20 +167,6 @@ export function safeMenuHref(href, page = typeof location !== 'undefined' ? loca
   if (url.protocol === 'https:') return norm;
   if (url.protocol === 'http:' && page && page.protocol === 'http:') return norm;
   return null;
-}
-
-const DOWNLOAD_NAME_MAX = 200;
-
-/**
- * Sanitise a download file name (v0.17.0 E5a): drops path separators / reserved characters (/ \ : * ? " < > |)
- * and control characters, trims spaces/dots at the ends, caps the length. '' when nothing usable remains.
- * @param {unknown} name
- * @returns {string}
- */
-export function sanitizeDownloadName(name) {
-  if (typeof name !== 'string') return '';
-  const clean = name.replace(/[/\\:*?"<>|\u0000-\u001f\u007f-\u009f]/g, '').replace(/^[\s.]+|[\s.]+$/g, '');
-  return Array.from(clean).slice(0, DOWNLOAD_NAME_MAX).join('').trim();
 }
 
 /**
