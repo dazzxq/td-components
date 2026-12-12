@@ -31,27 +31,34 @@ let counter = 0;
 const text = (v) => (v === null || v === undefined ? '' : String(v));
 
 /**
- * Nearest ancestor-or-self KIT host (a `td-*` element whose class carries the package brand `static errorContract`) that
- * exposes setError, or null. Positive identity, not duck typing: a foreign custom element that merely has a `setError()` is
- * never called with the message (its method need not be text-only); markup inside it takes the safe `.td-field` path.
+ * The kit field tags that own the error contract (`static errorContract` = true, `error-text` / `helper-text` attributes).
+ * A FIXED list, not duck typing: a foreign custom element (whatever it is called, whatever it exposes) is never given the
+ * message, because its method need not be text-only. A kit test keeps the list equal to the classes in src/.
  */
+const KIT_FIELD_TAGS = new Set([
+  'td-checkbox', 'td-choice-group', 'td-chip-input', 'td-color-picker', 'td-datetime-picker', 'td-datetime-range', 'td-dropdown',
+  'td-dropzone', 'td-icon-picker', 'td-input-field', 'td-media-field', 'td-media-gallery', 'td-number-input', 'td-otp-input',
+  'td-rich-text', 'td-scan-input', 'td-slider', 'td-toggle', 'td-tree', 'td-tree-select',
+]);
+
+/** Nearest ancestor-or-self element whose tag is a kit field tag AND exposes setError (= upgraded), or null. */
 function hostOf(target) {
   for (let n = target; n && n.nodeType === 1; n = n.parentElement) {
-    if (n.localName.startsWith('td-') && typeof n.setError === 'function' && n.constructor && 'errorContract' in n.constructor) return n;
+    if (KIT_FIELD_TAGS.has(n.localName) && typeof n.setError === 'function') return n;
   }
   return null;
 }
 
 /**
- * Kit host whose module has not defined it yet (`<td-input-field>` printed by the server, the page has not imported the
- * component): it has no setError() until then, so the intent is kept in the declarative attributes `error-text` /
- * `helper-text` that the component reads when it upgrades (it hydrates the server markup in place). Only an undefined `td-*`
- * element that is the target itself or carries the server marker `data-td-ssr` counts; any other undefined `td-*` ancestor
- * is not trusted (markup inside it takes the `.td-field` path).
+ * Kit field host whose module has not defined it yet (`<td-input-field>` printed by the server, the page has not imported
+ * the component): it has no setError() until then, so the intent is kept in the declarative attributes `error-text` /
+ * `helper-text` that the component reads when it upgrades (it hydrates the server markup in place). Only a kit field tag that
+ * is the target itself or carries the server marker `data-td-ssr` counts; any other element is not trusted (markup inside it
+ * takes the `.td-field` path).
  */
 function pendingHostOf(target) {
   for (let n = target; n && n.nodeType === 1; n = n.parentElement) {
-    if (n.localName.startsWith('td-') && typeof n.setError !== 'function' && (n === target || n.hasAttribute('data-td-ssr'))) {
+    if (KIT_FIELD_TAGS.has(n.localName) && typeof n.setError !== 'function' && (n === target || n.hasAttribute('data-td-ssr'))) {
       const reg = n.ownerDocument.defaultView && n.ownerDocument.defaultView.customElements;
       if (reg && !reg.get(n.localName)) return n;
     }
@@ -66,9 +73,7 @@ function resolve(target, fn) {
     if (pending) return { pending };
     const host = hostOf(target);
     if (host) {
-      if (host.constructor && host.constructor.errorContract === false) {
-        throw new TypeError(`${fn}: <${host.localName}> has no error contract`);
-      }
+      if (host.constructor.errorContract !== true) throw new TypeError(`${fn}: <${host.localName}> has no error contract`);
       return { host };
     }
     const field = target.closest('.td-field');

@@ -277,7 +277,7 @@ describe('foreign wrappers are never called (security review SEC-1)', () => {
   });
 
   it('an undefined td-* ancestor without the server marker is not trusted (no attribute written); the target itself or data-td-ssr is', () => {
-    const wrap = new FakeEl('td-unknown', doc);
+    const wrap = new FakeEl('td-input-field', doc); // kit tag, not defined, no data-td-ssr
     const f = field();
     wrap.appendChild(f.root);
     setFieldError(f.input, 'Sai');
@@ -287,6 +287,58 @@ describe('foreign wrappers are never called (security review SEC-1)', () => {
     assert.equal(f.footer.children[0].textContent, 'Sai');
     setFieldError(wrap, 'Tự nó'); // the target itself: a declarative attribute
     assert.equal(wrap.getAttribute('error-text'), 'Tự nó');
+  });
+});
+
+describe('foreign td-* look-alikes with a forged errorContract (security review SEC-1, round 2)', () => {
+  it('a td-* tag outside the fixed kit list is never a host whatever errorContract / setError it carries', () => {
+    for (const contract of [true, null, undefined, 0, 'yes']) {
+      const calls = [];
+      const wrap = new FakeEl('td-foreign-field', doc);
+      wrap.setError = (m) => calls.push(m);
+      wrap.setHelper = (m) => calls.push(m);
+      Object.defineProperty(wrap, 'constructor', { value: class Forged { static errorContract = contract; } });
+      const f = field();
+      wrap.appendChild(f.root);
+      setFieldError(f.input, '<b>x</b>');
+      setFieldNote(f.input, 'n');
+      assert.deepEqual(calls, [], String(contract));
+      assert.equal(f.footer.children[0].textContent, '<b>x</b>');
+    }
+  });
+
+  it('an undefined foreign td-* target, or an unknown ancestor carrying data-td-ssr, gets no attribute', () => {
+    const own = new FakeEl('td-foreign-field', doc);
+    assert.throws(() => setFieldError(own, 'x'), TypeError); // not a kit host, not inside .td-field
+    const wrap = new FakeEl('td-foreign-wrap', doc);
+    wrap.setAttribute('data-td-ssr', 'x@1');
+    const f = field();
+    wrap.appendChild(f.root);
+    setFieldError(f.input, 'Sai');
+    assert.equal(wrap.hasAttribute('error-text'), false);
+    assert.equal(f.footer.children[0].textContent, 'Sai');
+  });
+
+  it('a kit tag whose class does not opt in (errorContract !== true) is a TypeError, not a call', () => {
+    const h = new FakeEl('td-dropdown', doc);
+    h.setError = () => assert.fail('must not be called');
+    Object.defineProperty(h, 'constructor', { value: class NoOptIn { static errorContract = null; } });
+    assert.throws(() => setFieldError(h, 'x'), /no error contract/);
+  });
+
+  it('the fixed tag list equals the kit classes that opt in (src/form + the checkable base)', async () => {
+    const { readFile, readdir } = await import('node:fs/promises');
+    const dir = new URL('./', import.meta.url);
+    const mine = await readFile(new URL('./field-error.js', import.meta.url), 'utf8');
+    const listed = new Set([...mine.match(/KIT_FIELD_TAGS = new Set\(\[([\s\S]*?)\]\)/)[1].matchAll(/'(td-[a-z-]+)'/g)].map((m) => m[1]));
+    const found = new Set();
+    for (const name of await readdir(dir)) {
+      if (!/^td-[a-z-]+\.js$/.test(name) || /\.(test|stories|browser-test)\.js$/.test(name)) continue;
+      const text = await readFile(new URL(name, dir), 'utf8');
+      const tag = /(?:defineElement|customElements\.define)\(\s*'(td-[a-z-]+)'/.exec(text);
+      if (tag && (/static get errorContract\(\) \{ return true; \}/.test(text) || /extends TdCheckableElement/.test(text))) found.add(tag[1]);
+    }
+    assert.deepEqual([...listed].sort(), [...found].sort());
   });
 });
 
