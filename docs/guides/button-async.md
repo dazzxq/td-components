@@ -92,6 +92,28 @@ Giới hạn của guard: chỉ có từ lần bận **đầu tiên** của docu
 `td-button` thì chưa được bảo vệ); listener capture trên `window` hoặc đăng ký trên `document` trước đó vẫn chạy trước;
 `form.submit()` / `form.requestSubmit()` gọi bằng code không đi qua nút nên không bị chặn.
 
+### Đổi chữ nút `.td-btn` thường: `setButtonLabel`
+
+```js
+import { setButtonLabel } from '@dazzxq/td-components/button-busy'; // hoặc từ barrel '@dazzxq/td-components'
+
+setButtonLabel(btn, 'Đã sao chép');
+setTimeout(() => setButtonLabel(btn, 'Sao chép'), 1500);
+```
+
+| `target` | Hành vi |
+|---|---|
+| `button.td-btn`, `a.td-btn` | Chữ vào `.td-btn__label` bằng `textContent` (luôn là text, không bao giờ HTML). Chữ trần được gói vào `.td-btn__label` một lần; nút chưa có label (ví dụ nút chỉ icon) được tạo một `<span class="td-btn__label">` trước spinner (không có spinner thì ở cuối). Node nút, icon, spinner và focus giữ nguyên. |
+| `<td-button>` / `<td-action-button>` (host, hay nút bên trong host) | Đặt attribute `label` (component tự vẽ lại tại chỗ). `null` / `''` → quay về chữ ban đầu của host. |
+| Khác | Ném `TypeError`. |
+
+`null` / `undefined` → `''`; giá trị khác được ép bằng `String()`. Không gọi hàm thì chữ in sẵn không đổi (mặc định không đổi).
+Nút đang bận vẫn đổi chữ được (label mờ dưới spinner). Nút chỉ icon có `aria-label`: `aria-label` vẫn là tên truy cập.
+
+**Chuyển từ code cũ:** `btn.querySelector('.td-btn__label').textContent = x` → `setButtonLabel(btn, x)`;
+`btn.querySelector('.td-btn__spinner').hidden = !busy` → `setButtonBusy(btn, busy)` (hoặc `<td-button loading>`, `run()`):
+spinner, `aria-busy`, chặn click và giữ focus do kit lo, site không chạm `.td-btn__spinner`.
+
 ### Mẫu AJAX với nút thường
 
 ```js

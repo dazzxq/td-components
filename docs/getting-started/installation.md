@@ -510,7 +510,7 @@ Nguồn: `package.json#exports`.
 | `@dazzxq/td-components/compat/td-wp-admin.css` | `compat/td-wp-admin.css` | CSS tương thích cho wp-admin (0.96.0), nạp sau `td.css`, xem [WordPress & PHP](../guides/wordpress-php.md) |
 | `@dazzxq/td-components/button` | `src/form/td-button.js` | `<td-button>`, `TdButton` |
 | `@dazzxq/td-components/action-button` | `src/form/td-action-button.js` | `<td-action-button>`, `TdActionButton`, `canonAction` (0.36.0), xem [action-button](../components/action-button.md) |
-| `@dazzxq/td-components/button-busy` | `src/form/button-busy.js` | `setButtonBusy`, `runWithButton`, `ensureSpinner`, `syncButtonState`, `ensureGuard` (trạng thái chờ của nút), xem [button](../components/button.md) |
+| `@dazzxq/td-components/button-busy` | `src/form/button-busy.js` | `setButtonBusy`, `runWithButton`, `setButtonLabel`, `ensureSpinner`, `syncButtonState`, `ensureGuard` (trạng thái chờ của nút), xem [button](../components/button.md) |
 | `@dazzxq/td-components/input-field` | `src/form/td-input-field.js` | `<td-input-field>`, `TdInputField` |
 | `@dazzxq/td-components/hint` | `src/form/td-hint.js` | `<td-hint>`, `TdHint` (0.54.0; dùng độc lập với `for`, hoặc làm con của một control để chèn hint có link / `<code>`) |
 | `@dazzxq/td-components/checkbox` | `src/form/td-checkbox.js` | `<td-checkbox>`, `TdCheckbox` |

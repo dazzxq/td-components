@@ -538,7 +538,7 @@ test('v0.96.0: ./button-busy export (pure module: NOT in sideEffects), setButton
   assert.equal(pkg.exports['./button-busy'], './src/form/button-busy.js');
   assert.ok(!pkg.sideEffects.includes('./src/form/button-busy.js'), 'no customElements.define → no side effect');
   const src = await readFile(join(ROOT, 'index.js'), 'utf8');
-  assert.match(src, /export \{ setButtonBusy, runWithButton \} from '\.\/src\/form\/button-busy\.js';/);
+  assert.match(src, /export \{ setButtonBusy, runWithButton, setButtonLabel \} from '\.\/src\/form\/button-busy\.js';/);
   assert.doesNotMatch(src, /syncButtonState/, 'the internal writer is not exported');
 });
 

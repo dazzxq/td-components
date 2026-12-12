@@ -63,3 +63,4 @@ và cách đổi quyết định: [docs-standard.md](../docs-standard.md#adr).
 | [0054](0054-icons-per-import.md) | Icon theo import: component chỉ kéo icon core nó vẽ, registry đầy đủ tải lười, `./icons/runtime` (Amends 0010) | Accepted 2026-12-11 |
 | [0055](0055-css-per-component.md) | CSS theo component: file nguyên tử + đồ thị khai báo tay + profile do kit giữ; token tính năng về file tính năng | Accepted 2026-12-11 |
 | [0056](0056-scroll-lock-padding-default.md) | Khoá cuộn mặc định bằng cách đệm (host giữ rãnh thì tôn trọng, cách giữ rãnh cũ là opt-in); z-index lớp nổi +10000 | Accepted 2026-12-12 |
+| [0057](0057-button-label-helper.md) | `setButtonLabel`: đổi chữ nút `.td-btn` bằng hàm công khai, chỉ text (Amends 0043) | Accepted 2026-12-13 |

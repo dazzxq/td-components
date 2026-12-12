@@ -146,6 +146,22 @@ document.querySelector('#send').setAttribute('label', 'Đang chờ duyệt');
 
 Nếu không có `label` và cũng không có chữ, nút hiện chữ mặc định `Button` (trừ trường hợp nút chỉ có icon, xem dưới).
 
+### Đổi chữ bằng code: `setButtonLabel`
+
+`<td-button>` (kể cả nút in sẵn bằng SSR, sau khi hydrate): gán property `btn.label = '…'` (= đổi attribute `label`), đổi tại
+chỗ, chỉ là text, nút và focus giữ nguyên. Với nút `.td-btn` thường (PHP `td_button()`, markup viết tay) không có host để gán
+`label`: dùng hàm `setButtonLabel(target, text)` (cùng module `button-busy` với `setButtonBusy`), **đừng** ghi
+`btn.querySelector('.td-btn__label').textContent` từ site.
+
+```js
+import { setButtonLabel, setButtonBusy } from '@dazzxq/td-components/button-busy'; // hoặc barrel '@dazzxq/td-components'
+
+setButtonLabel(copyBtn, 'Đã sao chép');   // button.td-btn, a.td-btn, <td-button>, <td-action-button> (host hoặc nút bên trong)
+setButtonBusy(saveBtn, isSaving);         // thay cho `btn.querySelector('.td-btn__spinner').hidden = …`
+```
+
+Chi tiết, hành vi và ví dụ: [Đổi chữ nút `.td-btn` thường](../guides/button-async.md#đổi-chữ-nút-td-btn-thường-setbuttonlabel).
+
 ### Nút có icon, nút chỉ có icon
 
 ```html

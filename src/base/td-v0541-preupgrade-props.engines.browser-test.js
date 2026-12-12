@@ -153,6 +153,11 @@ const CASES = [
     check(el) { expect(el.textContent.includes('Sự kiện A')).to.equal(true); },
   },
   { tag: 'td-checkbox', attrs: { label: 'Ô' }, props: () => ({ indeterminate: true }) },
+  // ADR 0057: td-button `label` property (the setter behind setButtonLabel(host, …)) assigned before the upgrade renders
+  {
+    tag: 'td-button', props: () => ({ label: 'Nhãn sớm' }),
+    check(el) { expect(el.querySelector('.td-btn__label').textContent).to.equal('Nhãn sớm'); },
+  },
   // v0.59.1: labelPosition is a class accessor of the shared checkable base (the attribute
   // is a CSS hook only, not observed) — assigned before the upgrade it must still reach the host attribute
   {

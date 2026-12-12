@@ -22,7 +22,7 @@ const EXPORTS = [
   'bindSettingRows', 'bridgeTheme', 'configureThumbBudget', 'contrastRatio', 'createThumbLoader', 'debounce', 'fillIconSlots', 'formatFileSize', 'formatNumber', 'getAccessibleTextColor', 'getThumbBudget', 'hasIcon',
   'isCoarsePointer', 'isShort', 'listIcons', 'matchesBelow', 'mqBelow', 'parseColorToRgb', 'registerExternalOverlay', 'registerIconSearchData',
   'registerIcons',
-  'relativeLuminance', 'runWithButton', 'setButtonBusy', 'slugify', 'syncSettingRows', 'tdAvatar', 'tdIcon', 'tdTooltip', 'throttle', 'trackFormDirty',
+  'relativeLuminance', 'runWithButton', 'setButtonBusy', 'setButtonLabel', 'slugify', 'syncSettingRows', 'tdAvatar', 'tdIcon', 'tdTooltip', 'throttle', 'trackFormDirty',
 ];
 const NOT_FUNCTIONS = { BREAKPOINTS: 'object', SHORT_MAX: 'number', tdTooltip: 'object' };
 

@@ -2,7 +2,7 @@ import { expect } from '@esm-bundle/chai';
 import { sendKeys } from '@web/test-runner-commands';
 import './td-button.js';
 import './td-action-button.js';
-import { setButtonBusy, runWithButton } from './button-busy.js';
+import { setButtonBusy, runWithButton, setButtonLabel } from './button-busy.js';
 import { fillIconSlots } from '../icons/td-icon.js';
 
 // v0.96.0 (ADR 0043) — setButtonBusy / runWithButton on plain `.td-btn`
@@ -299,5 +299,58 @@ describe('v0.96.0 runWithButton + forms', () => {
     input.focus();
     await sendKeys({ press: 'Enter' });
     await until(() => submits === 1, 'submits when idle');
+  });
+});
+
+// ADR 0057 — setButtonLabel: text-only label change for plain `.td-btn` and SSR-hydrated hosts; no call = no change.
+describe('setButtonLabel — plain button.td-btn and an SSR-hydrated <td-button>', () => {
+  it('plain PHP button: label text replaced as TEXT, same button / icon / spinner nodes, box recomputed by CSS only', async () => {
+    const wrap = mount(PHP_BUTTON);
+    const b = wrap.querySelector('button');
+    const icon = b.querySelector('.td-btn__icon');
+    const spinner = b.querySelector('.td-btn__spinner');
+    b.focus();
+    setButtonLabel(b, '<b>Đã sao chép</b>');
+    expect(b.querySelector('.td-btn__label').textContent).to.equal('<b>Đã sao chép</b>');
+    expect(b.querySelectorAll('.td-btn__label b').length).to.equal(0);
+    expect(b.querySelectorAll('.td-btn__label').length).to.equal(1);
+    expect(b.querySelector('.td-btn__icon') === icon, 'icon node kept').to.equal(true);
+    expect(b.querySelector('.td-btn__spinner') === spinner, 'spinner node kept').to.equal(true);
+    expect(spinner.hidden).to.equal(true);
+    expect(document.activeElement === b, 'focus kept').to.equal(true);
+    expect(b.hasAttribute('style')).to.equal(false);
+    await raf();
+  });
+
+  it('default unchanged: without a call the printed label stays, and busy / idle never touches the text', () => {
+    const wrap = mount(PHP_BUTTON);
+    const b = wrap.querySelector('button');
+    setButtonBusy(b, true);
+    setButtonBusy(b, false);
+    expect(b.querySelector('.td-btn__label').textContent).to.equal('Lưu');
+  });
+
+  it('icon-only plain button (no label): setButtonLabel adds one label span after the icon, before the spinner', () => {
+    const wrap = mount(`<button type="button" class="td-btn td-btn--primary td-btn--md" aria-label="Lưu">${ICON}${SPINNER}</button>`);
+    const b = wrap.querySelector('button');
+    setButtonLabel(b, 'Lưu');
+    expect([...b.children].map((c) => c.className.split(' ')[0])).to.deep.equal(['td-btn__icon', 'td-btn__label', 'td-btn__spinner']);
+  });
+
+  it('SSR-printed <td-button>: host or inner control → label attribute; the adopted control is kept (no re-render), text only', async () => {
+    const wrap = mount(`<td-button data-td-ssr="button@1" variant="primary" label="Lưu">${PHP_BUTTON}</td-button>`);
+    const host = wrap.querySelector('td-button');
+    await raf();
+    const control = host.querySelector(':scope > .td-btn');
+    expect(host.hasAttribute('data-td-ssr'), 'hydrated').to.equal(false);
+    setButtonLabel(host, 'Đang chờ');
+    expect(host.getAttribute('label')).to.equal('Đang chờ');
+    expect(host.querySelector('.td-btn__label').textContent).to.equal('Đang chờ');
+    expect(host.querySelector(':scope > .td-btn') === control, 'same control node').to.equal(true);
+    setButtonLabel(control, '<i>x</i>');
+    expect(host.label).to.equal('<i>x</i>');
+    expect(host.querySelector('.td-btn__label').textContent).to.equal('<i>x</i>');
+    expect(host.querySelectorAll('.td-btn__label i').length).to.equal(0);
+    expect(host.querySelector(':scope > .td-btn') === control, 'same control node').to.equal(true);
   });
 });

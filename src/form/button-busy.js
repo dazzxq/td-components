@@ -15,6 +15,8 @@
  *     Enter / Space and implicit form submission all arrive as a `click`;
  *   - the shared spinner `.td-btn__spinner` is shown (built once with createElement when hand-written markup has none).
  *
+ * `setButtonLabel(btn, text)` (ADR 0057) changes the visible text of the same targets (textContent only).
+ *
  * No side effects on import. No `instanceof` (elements of another document / iframe work), no `Function.name`, no
  * `innerHTML`, no `style` attribute (CSP `style-src-attr 'none'`).
  * The lightbox toolbar mirrors this contract on `.td-lightbox__btn` without the spinner (td-lightbox.js `setExtraBusy`).
@@ -223,6 +225,37 @@ export function setButtonBusy(target, busy) {
   const t = resolveTarget(target, 'setButtonBusy');
   if ('host' in t) setHostBusy(t.host, !!busy);
   else setControlBusy(t.control, !!busy);
+}
+
+/**
+ * Change the visible text of a `.td-btn` button (ADR 0057). Text only: written with `textContent`, never as HTML, and the
+ * icon / spinner / button node (focus, listeners) stay as they are.
+ * - `button.td-btn` / `a.td-btn`: the text goes into `.td-btn__label` (bare text is wrapped once, a button without a label
+ *   gets one, built with createElement, before the spinner or at the end).
+ * - `<td-button>` / `<td-action-button>` host (or its inner control): sets the `label` attribute, so the component keeps
+ *   rendering its own label; `''` / null falls back to the text the host started with (`label` attribute rule).
+ * @param {HTMLButtonElement|HTMLAnchorElement|HTMLElement} target see setButtonBusy
+ * @param {string|number|null|undefined} text null / undefined = ''
+ * @throws {TypeError} any other target
+ */
+export function setButtonLabel(target, text) {
+  const t = resolveTarget(target, 'setButtonLabel');
+  const value = text === null || text === undefined ? '' : String(text);
+  if ('host' in t) {
+    t.host.setAttribute('label', value);
+    return;
+  }
+  const control = t.control;
+  wrapBareText(control);
+  let label = childWithClass(control, 'td-btn__label');
+  if (!label) {
+    label = control.ownerDocument.createElement('span');
+    label.setAttribute('class', 'td-btn__label');
+    const spinner = childWithClass(control, 'td-btn__spinner');
+    if (spinner) control.insertBefore(label, spinner);
+    else control.appendChild(label);
+  }
+  label.textContent = value;
 }
 
 /**

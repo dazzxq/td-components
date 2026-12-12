@@ -5,7 +5,7 @@
  */
 import { describe, it } from 'node:test';
 import assert from 'node:assert/strict';
-import { setButtonBusy, runWithButton, syncButtonState, ensureSpinner, ensureGuard } from './button-busy.js';
+import { setButtonBusy, runWithButton, setButtonLabel, syncButtonState, ensureSpinner, ensureGuard } from './button-busy.js';
 
 // ------------------------------------------------------------------------------------------------ minimal DOM
 class FakeText {
@@ -42,6 +42,11 @@ class FakeElement {
     return c;
   }
   get textContent() { return this.childNodes.map((n) => (n.nodeType === 3 ? n.data : n.textContent)).join(''); }
+  set textContent(v) {
+    for (const c of this.childNodes) c.parentNode = null;
+    this.childNodes = [];
+    if (v !== '') this.appendChild(this.ownerDocument.createTextNode(String(v)));
+  }
 }
 
 class FakeDocument {
@@ -398,5 +403,76 @@ describe('syncButtonState (td-button path)', () => {
     a.log.length = 0;
     syncButtonState(a, { busy: false, inert: false, restore: { href: '/h', tabindex: '2' } });
     assert.deepEqual(a.log, [], 'idempotent: no redundant writes');
+  });
+});
+
+// ------------------------------------------------------------------------------------------------ setButtonLabel (ADR 0057)
+describe('setButtonLabel', () => {
+  it('plain button: rewrites .td-btn__label text, keeps the label / spinner nodes and the button itself', () => {
+    const doc = new FakeDocument();
+    const label = LABEL(doc, 'Sao chép');
+    const spin = SPIN(doc);
+    const b = el(doc, 'button', { class: 'td-btn' }, [label, spin]);
+    setButtonLabel(b, 'Đã sao chép');
+    assert.equal(label.textContent, 'Đã sao chép');
+    assert.deepEqual(b.children, [label, spin], 'same nodes, same order');
+    assert.equal(spin.hidden, true, 'spinner untouched');
+    assert.equal(b.attrs.size, 1, 'no attribute written on the button');
+  });
+
+  it('text is text: markup-looking input is never parsed; null / undefined / number are normalised', () => {
+    const doc = new FakeDocument();
+    const label = LABEL(doc);
+    const b = el(doc, 'button', { class: 'td-btn' }, [label]);
+    setButtonLabel(b, '<img src=x onerror=alert(1)>');
+    assert.equal(label.textContent, '<img src=x onerror=alert(1)>');
+    assert.equal(label.children.length, 0, 'no element was created from the string');
+    setButtonLabel(b, null);
+    assert.equal(label.textContent, '');
+    setButtonLabel(b, 5);
+    assert.equal(label.textContent, '5');
+    setButtonLabel(b, undefined);
+    assert.equal(label.textContent, '');
+  });
+
+  it('bare text is wrapped once; a button without any text gets a label (before the spinner, else at the end)', () => {
+    const doc = new FakeDocument();
+    const bare = el(doc, 'button', { class: 'td-btn' }, ['Lưu']);
+    setButtonLabel(bare, 'Đang lưu');
+    setButtonLabel(bare, 'Xong');
+    const labels = bare.children.filter((k) => k.classList.contains('td-btn__label'));
+    assert.equal(labels.length, 1);
+    assert.equal(bare.textContent, 'Xong');
+
+    const spin = SPIN(doc);
+    const icon = el(doc, 'span', { class: 'td-btn__icon' });
+    const empty = el(doc, 'button', { class: 'td-btn' }, [icon, spin]);
+    setButtonLabel(empty, 'Chữ');
+    assert.deepEqual(empty.children.map((k) => k.attrs.get('class').split(' ')[0]), ['td-btn__icon', 'td-btn__label', 'td-btn__spinner']);
+    const plain = el(doc, 'a', { class: 'td-btn' }, [icon]);
+    setButtonLabel(plain, 'Link');
+    assert.equal(plain.children[1].textContent, 'Link');
+  });
+
+  it('host (and its inner control) → the label attribute, nullish → "" (td-button falls back to its initial text)', () => {
+    const doc = new FakeDocument();
+    for (const tag of ['td-button', 'td-action-button']) {
+      const ctl = el(doc, 'button', { class: 'td-btn' }, [LABEL(doc)]);
+      const host = el(doc, tag, {}, [ctl]);
+      setButtonLabel(host, 'Mới');
+      assert.equal(host.getAttribute('label'), 'Mới');
+      setButtonLabel(ctl, 'Mới hơn');
+      assert.equal(host.getAttribute('label'), 'Mới hơn');
+      assert.equal(ctl.textContent, 'Lưu', 'the helper does not touch the control of a host: the component renders it');
+      setButtonLabel(host, null);
+      assert.equal(host.getAttribute('label'), '');
+    }
+  });
+
+  it('anything else → TypeError', () => {
+    const doc = new FakeDocument();
+    for (const t of [null, undefined, 'button', {}, el(doc, 'div', { class: 'td-btn' }), el(doc, 'button')]) {
+      assert.throws(() => setButtonLabel(t, 'x'), (e) => e instanceof TypeError && /setButtonLabel: expected button\.td-btn/.test(e.message));
+    }
   });
 });
