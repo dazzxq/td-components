@@ -416,6 +416,9 @@ Tương phản cao → nền `--td-color-surface`, viền rõ, không bóng.
 :root { --td-modal-enter-ease: cubic-bezier(0.4, 0, 0.2, 1); }
 ```
 
+<a id="overlay-inset"></a>
+**Thanh cố định đầu trang (0.152.0):** Lớp gốc (kể cả nền mờ) bắt đầu dưới thanh đó và thấp đi tương ứng, nên hộp thoại không bị thanh che và không tràn đáy. Site có thanh dính ở đầu `<body>` (ví dụ dải cảnh báo) đặt `:root { --td-overlay-inset-block-start: var(--chieu-cao-thanh); }`; mặc định `0px` không đổi gì. Chi tiết: [Token › Lớp phủ dưới thanh đầu trang](../reference/tokens.md#overlay-inset-block-start).
+
 ## Cấu trúc DOM & class
 
 Mỗi modal đang mở là một phần tử gắn thẳng vào `<body>`:

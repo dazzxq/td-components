@@ -33,6 +33,9 @@
 		--td-w-wide: 960px;
 		--td-w-wider: 1280px;
 		--td-gutter: 16px;
+		/* v0.152: host token — a site bar fixed at the top (e.g. height of a sticky alert strip): the full-viewport layers
+		   (modal, drawer, lightbox, loading, toast root) start below it. 0px = unchanged. */
+		--td-overlay-inset-block-start: 0px;
 		--td-gap: 24px;
 
 		/* ===== Type ===== */
@@ -3402,6 +3405,7 @@
 	.td-loading {
 		position: fixed;
 		inset: 0;
+		top: var(--td-overlay-inset-block-start); /* below a site top bar (--td-overlay-inset-block-start, default 0px) */
 		z-index: var(--td-z-loading);
 		display: flex;
 		align-items: center;
@@ -4767,6 +4771,7 @@
 
 		position: fixed;
 		inset: 0;
+		top: var(--td-overlay-inset-block-start); /* below a site top bar; the 100dvh / 100vh bounds below subtract the same token */
 		z-index: var(--td-z-lightbox);
 		display: flex;
 		align-items: center;
@@ -5327,7 +5332,7 @@
 
 	/* media never run under the rail (no filmstrip: the stage is centred in the first row, bounded by the viewport) */
 	.td-lightbox[data-nav="rail"]:not([data-filmstrip]) :is(.td-lightbox__stage, .td-lightbox__img, .td-lightbox__video-el) {
-		max-height: calc(100dvh - var(--td-lb-rail-reserve));
+		max-height: calc(100dvh - var(--td-overlay-inset-block-start) - var(--td-lb-rail-reserve));
 	}
 
 	.td-lightbox[data-nav="rail"]:not([data-filmstrip]) .td-lightbox__caption {
@@ -5358,7 +5363,7 @@
 	}
 
 	.td-lightbox[data-nav="rail"][data-panel]:not([data-filmstrip]) :is(.td-lightbox__stage, .td-lightbox__img, .td-lightbox__video-el) {
-		max-height: calc(100dvh - var(--td-lb-rail-reserve) - var(--td-lb-sheet-peek));
+		max-height: calc(100dvh - var(--td-overlay-inset-block-start) - var(--td-lb-rail-reserve) - var(--td-lb-sheet-peek));
 	}
 
 	/* ── Panel mode ([data-panel] only when a panel renderer returned an element) ─────────────────── */
@@ -5425,7 +5430,7 @@
 
 		.td-lightbox[data-panel] .td-lightbox__img {
 			max-width: 100%;
-			max-height: 100vh;
+			max-height: calc(100vh - var(--td-overlay-inset-block-start));
 		}
 
 		.td-lightbox[data-panel] .td-lightbox__panel {
@@ -5452,7 +5457,7 @@
 		.td-lightbox[data-panel] .td-lightbox__stage,
 		.td-lightbox[data-panel] .td-lightbox__img {
 			max-width: 100vw;
-			max-height: calc(100dvh - var(--td-lb-sheet-peek) - 1rem);
+			max-height: calc(100dvh - var(--td-overlay-inset-block-start) - var(--td-lb-sheet-peek) - 1rem);
 		}
 
 		/* Bottom sheet, closed by default: only the grab handle peeks out. Swipe up / tap to open.
@@ -5524,7 +5529,7 @@
 		.td-lightbox__img,
 		.td-lightbox__video-el {
 			max-width: 100vw;
-			max-height: 100dvh;
+			max-height: calc(100dvh - var(--td-overlay-inset-block-start));
 		}
 	}
 
@@ -5568,7 +5573,7 @@
 
 	.td-lightbox[data-filmstrip] .td-lightbox__video-el {
 		max-width: 100%;
-		max-height: calc(100dvh - var(--td-lb-filmstrip-h) - 6rem);
+		max-height: calc(100dvh - var(--td-overlay-inset-block-start) - var(--td-lb-filmstrip-h) - 6rem);
 	}
 
 	/* side strips end just above the first row's bottom (the caption has its own row) */
@@ -5721,7 +5726,7 @@
 		}
 
 		.td-lightbox[data-filmstrip] .td-lightbox__video-el {
-			max-height: calc(100dvh - 2rem);
+			max-height: calc(100dvh - var(--td-overlay-inset-block-start) - 2rem);
 		}
 
 		.td-lightbox__toolbar {
@@ -5787,7 +5792,7 @@
 		}
 
 		.td-lightbox[data-panel][data-sheet-mode="stack"] .td-lightbox__panel[data-sheet="open"] {
-			max-height: calc(100dvh - var(--td-lb-stack-image-min));
+			max-height: calc(100dvh - var(--td-overlay-inset-block-start) - var(--td-lb-stack-image-min));
 			overflow-y: auto;
 		}
 	}
@@ -6217,6 +6222,7 @@
 	.td-toast-root {
 		position: fixed;
 		inset: 0;
+		top: var(--td-overlay-inset-block-start); /* below a site top bar: the fixed stacks / lanes inside are laid out against this box (contain: layout) */
 		z-index: var(--td-z-toast);
 		/* v0.150.0 (dcms2): the scroll lock's padding path removes the classic scrollbar and widens the viewport by
 		   --td-scroll-lock-gap (utils/scroll-lock.js): the root keeps its old inline end, and `contain: layout` makes it the
@@ -6671,9 +6677,9 @@
 		inset: 0;
 		/* v0.36.2 (ADR 0019): the root follows the VISUAL viewport while an on-screen keyboard is up (--td-vv-* written
 		   by utils/keyboard-viewport.js, not an API) — dialog, sheet, full-viewport surface and footer stay above it */
-		top: var(--td-vv-top, 0);
+		top: calc(var(--td-vv-top, 0px) + var(--td-overlay-inset-block-start));
 		bottom: auto;
-		height: var(--td-vv-height, 100%);
+		height: calc(var(--td-vv-height, 100%) - var(--td-overlay-inset-block-start));
 		/* v0.150.0 (dcms2): full-bleed on every scroll-lock path (≤ 0.149: inset-inline-end: var(--td-scroll-lock-gap) left
 		   a strip / shrank the phone sheet on the padding path). On a gutter path the viewport already excludes the gutter. */
 		z-index: var(--td-z-modal);
@@ -14736,9 +14742,9 @@
 
 		position: fixed;
 		inset: 0;
-		top: var(--td-vv-top, 0); /* v0.36.2 (ADR 0019): follows the visual viewport while the keyboard is up */
+		top: calc(var(--td-vv-top, 0px) + var(--td-overlay-inset-block-start)); /* v0.36.2 (ADR 0019): follows the visual viewport while the keyboard is up */
 		bottom: auto;
-		height: var(--td-vv-height, 100%);
+		height: calc(var(--td-vv-height, 100%) - var(--td-overlay-inset-block-start));
 		z-index: var(--td-z-modal);
 		box-sizing: border-box;
 		font-family: var(--td-font-sans);
@@ -20508,7 +20514,7 @@
 
 	/* ===== crop dialog (overlay ⇒ @media, ADR 0014 §3) ===== */
 	.td-crop-dialog .td-modal__dialog {
-		height: min(calc(100dvh - 2 * var(--td-modal-gap)), 44rem);
+		height: min(calc(100dvh - var(--td-overlay-inset-block-start) - 2 * var(--td-modal-gap)), 44rem);
 	}
 
 	.td-crop-dialog__body {
@@ -20599,7 +20605,7 @@
 		.td-modal.td-crop-dialog[data-state] .td-modal__dialog {
 			--td-modal-enter-from: none;
 			width: 100%;
-			height: 100dvh;
+			height: calc(100dvh - var(--td-overlay-inset-block-start));
 			max-height: none;
 			padding-bottom: 0;
 			border-width: 0;

@@ -4,6 +4,9 @@ All notable changes to **td-components** are documented here.
 
 ## Unreleased
 
+### Added
+- Token host `--td-overlay-inset-block-start` (mặc định `0px`, dsuite Critical Bar): lớp phủ toàn viewport (modal, drawer, lightbox, loading, gốc toast, hộp thoại cắt ảnh) bắt đầu dưới thanh cố định ở đầu trang và thấp đi tương ứng; mọi chiều cao tối đa theo `100dvh`/`100vh` trong lightbox / cropper trừ cùng giá trị. Mặc định không đổi gì. Dropdown / popover neo phần tử và phần tử neo đáy không đổi. [Token](docs/reference/tokens.md#overlay-inset-block-start), [guide](docs/guides/public-site.md#public-site-top-bar). Test engines khoá.
+
 ### Docs
 - Docs: tổ chức lại docs (AGENTS.md, docs-standard.md, lớp QA, roadmap Now/Next/Later, dọn plans).
 

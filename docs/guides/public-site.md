@@ -83,6 +83,15 @@ không nhích. Chi tiết và hai lựa chọn khác: [Modal › khoá cuộn](.
 - Site đặt `html { scrollbar-gutter: stable }`: kit giữ rãnh đó (không đệm) và tô rãnh theo màu lớp phủ.
 - Muốn cách giữ rãnh của bản ≤ 0.149: `:root { --td-scroll-lock-strategy: gutter; }`.
 
+<a id="public-site-top-bar"></a>
+## Thanh cố định ở đầu trang
+
+Site có thanh dính ở đầu `<body>` (dải cảnh báo, banner) cần lớp phủ của kit bắt đầu dưới thanh đó, không ghi đè CSS kit: đặt token
+`--td-overlay-inset-block-start` bằng chiều cao thanh, ví dụ `:root { --td-overlay-inset-block-start: var(--ds-critical-h); }`
+(thanh tự ghi chiều cao vào `--ds-critical-h`). Modal, drawer, lightbox, loading và toast neo trên dịch xuống; chiều cao tối đa
+theo viewport giảm tương ứng. Mặc định `0px`. Dropdown / menu / popover neo theo phần tử nên không cần. Chi tiết:
+[Token](../reference/tokens.md#overlay-inset-block-start).
+
 <a id="public-site-z-index"></a>
 ## Z-index
 

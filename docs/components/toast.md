@@ -249,6 +249,9 @@ ngược lại trong 180ms.
 `prefers-reduced-motion: reduce` → chỉ đổi độ mờ. Tương phản cao (`prefers-contrast: more`) → viền theo màu chữ, bỏ
 bóng; forced colors → `Canvas` / `CanvasText`, viền thật. `data-td-glass="off"` không còn ảnh hưởng toast (vốn đã đặc).
 
+<a id="overlay-inset"></a>
+**Thanh cố định đầu trang (0.152.0):** Gốc toast (`.td-toast-root`) bắt đầu dưới thanh đó nên toast neo mép trên (kể cả làn trên ở màn hẹp) nằm dưới thanh; toast neo đáy không đổi. Site có thanh dính ở đầu `<body>` (ví dụ dải cảnh báo) đặt `:root { --td-overlay-inset-block-start: var(--chieu-cao-thanh); }`; mặc định `0px` không đổi gì. Chi tiết: [Token › Lớp phủ dưới thanh đầu trang](../reference/tokens.md#overlay-inset-block-start).
+
 ## Cấu trúc DOM & class
 
 Đổi từ 0.21.0: **bỏ** `span.td-toast__icon` và hai class `td-glass-surface td-glass-surface--strong`; **thêm**

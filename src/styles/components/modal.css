@@ -68,9 +68,9 @@
 		inset: 0;
 		/* v0.36.2 (ADR 0019): the root follows the VISUAL viewport while an on-screen keyboard is up (--td-vv-* written
 		   by utils/keyboard-viewport.js, not an API) — dialog, sheet, full-viewport surface and footer stay above it */
-		top: var(--td-vv-top, 0);
+		top: calc(var(--td-vv-top, 0px) + var(--td-overlay-inset-block-start));
 		bottom: auto;
-		height: var(--td-vv-height, 100%);
+		height: calc(var(--td-vv-height, 100%) - var(--td-overlay-inset-block-start));
 		/* v0.150.0 (dcms2): full-bleed on every scroll-lock path (≤ 0.149: inset-inline-end: var(--td-scroll-lock-gap) left
 		   a strip / shrank the phone sheet on the padding path). On a gutter path the viewport already excludes the gutter. */
 		z-index: var(--td-z-modal);

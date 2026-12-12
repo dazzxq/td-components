@@ -470,6 +470,9 @@ Những giả định tin cậy mà site phải biết:
 
 Xem [Hướng dẫn bảo mật](../guides/security.md).
 
+<a id="overlay-inset"></a>
+**Thanh cố định đầu trang (0.152.0):** Lớp lightbox bắt đầu dưới thanh đó; chiều cao tối đa của ảnh / video / sheet trừ cùng giá trị nên không tràn đáy. Site có thanh dính ở đầu `<body>` (ví dụ dải cảnh báo) đặt `:root { --td-overlay-inset-block-start: var(--chieu-cao-thanh); }`; mặc định `0px` không đổi gì. Chi tiết: [Token › Lớp phủ dưới thanh đầu trang](../reference/tokens.md#overlay-inset-block-start).
+
 ## Cảm ứng
 
 Thứ tự ưu tiên cử chỉ: **pinch** (hai ngón, zoom) > **pan** (đang zoom > 1) > **khoá trục** ở 8 px đầu tiên > vuốt

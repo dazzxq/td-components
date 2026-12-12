@@ -512,6 +512,9 @@ Chuẩn chung: [Cảm ứng](../guides/touch.md).
 
 **Class chỉ dùng làm hook JS (0.150.0):** `td-cropper__corner-desc`, `td-cropper__desc`, `td-cropper__focal-clear`, `td-cropper__focal-desc`, `td-cropper__live`, `td-cropper__reset`. JS gắn các class này; chúng cố ý không có rule trong `td.css` (phần tử được style bằng class khác, là giá trị mặc định, hoặc không cần style) nên không có trong `td-classes.json`. Xem [Tên class › Hook JS](../guides/class-names.md#class-names-js-hooks).
 
+<a id="overlay-inset"></a>
+**Thanh cố định đầu trang (0.152.0):** Hộp thoại cắt ảnh nằm trong modal nên theo cùng token (kể cả kiểu toàn màn hình trên điện thoại). Site có thanh dính ở đầu `<body>` (ví dụ dải cảnh báo) đặt `:root { --td-overlay-inset-block-start: var(--chieu-cao-thanh); }`; mặc định `0px` không đổi gì. Chi tiết: [Token › Lớp phủ dưới thanh đầu trang](../reference/tokens.md#overlay-inset-block-start).
+
 ## Xem thêm
 
 - [Media picker › Cắt ảnh](media-picker.md#cắt-ảnh--option-crop-0350) · [Media field › Cắt ảnh](media-field.md#9-cắt-ảnh--croppable-0350)

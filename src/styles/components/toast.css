@@ -257,6 +257,7 @@
 	.td-toast-root {
 		position: fixed;
 		inset: 0;
+		top: var(--td-overlay-inset-block-start); /* below a site top bar: the fixed stacks / lanes inside are laid out against this box (contain: layout) */
 		z-index: var(--td-z-toast);
 		/* v0.150.0 (dcms2): the scroll lock's padding path removes the classic scrollbar and widens the viewport by
 		   --td-scroll-lock-gap (utils/scroll-lock.js): the root keeps its old inline end, and `contain: layout` makes it the

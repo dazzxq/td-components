@@ -23,6 +23,9 @@
 		--td-w-wide: 960px;
 		--td-w-wider: 1280px;
 		--td-gutter: 16px;
+		/* v0.152: host token — a site bar fixed at the top (e.g. height of a sticky alert strip): the full-viewport layers
+		   (modal, drawer, lightbox, loading, toast root) start below it. 0px = unchanged. */
+		--td-overlay-inset-block-start: 0px;
 		--td-gap: 24px;
 
 		/* ===== Type ===== */

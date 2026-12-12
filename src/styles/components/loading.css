@@ -7,6 +7,7 @@
 	.td-loading {
 		position: fixed;
 		inset: 0;
+		top: var(--td-overlay-inset-block-start); /* below a site top bar (--td-overlay-inset-block-start, default 0px) */
 		z-index: var(--td-z-loading);
 		display: flex;
 		align-items: center;

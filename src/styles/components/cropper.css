@@ -474,7 +474,7 @@
 
 	/* ===== crop dialog (overlay ⇒ @media, ADR 0014 §3) ===== */
 	.td-crop-dialog .td-modal__dialog {
-		height: min(calc(100dvh - 2 * var(--td-modal-gap)), 44rem);
+		height: min(calc(100dvh - var(--td-overlay-inset-block-start) - 2 * var(--td-modal-gap)), 44rem);
 	}
 
 	.td-crop-dialog__body {
@@ -565,7 +565,7 @@
 		.td-modal.td-crop-dialog[data-state] .td-modal__dialog {
 			--td-modal-enter-from: none;
 			width: 100%;
-			height: 100dvh;
+			height: calc(100dvh - var(--td-overlay-inset-block-start));
 			max-height: none;
 			padding-bottom: 0;
 			border-width: 0;

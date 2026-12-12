@@ -1510,6 +1510,7 @@
     "@color-scheme": "dark"
   },
   "added": {
+    "--td-overlay-inset-block-start": { "light": "0px", "dark": "0px", "why": "v0.152 token host: lớp phủ toàn viewport bắt đầu dưới thanh cố định đầu trang (dsuite Critical Bar); 0px = không đổi" },
     "--td-setting-row-control-w": { "light": "18rem", "dark": "18rem", "why": "v0.145.0 .td-setting-row (ADR 0053): bề rộng control rộng cạnh nhãn" },
     "--td-setting-row-divider": { "light": "rgb(228, 228, 231)", "dark": "rgb(51, 51, 56)", "why": "v0.145.0 .td-setting-row (ADR 0053): đường kẻ giữa hàng (alias --td-color-border)" },
     "--td-setting-row-fg-disabled": { "light": "rgb(138, 138, 147)", "dark": "rgb(138, 138, 147)", "why": "v0.145.0 .td-setting-row (ADR 0053): nhãn / gợi ý của hàng khoá (alias --td-color-text-subtle)" },

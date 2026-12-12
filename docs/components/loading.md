@@ -192,6 +192,9 @@ spinner.style.setProperty('--td-spinner-color', '#16a34a');
 `prefers-reduced-motion: reduce` → spinner ngừng quay (cung đứng yên, vẫn thể hiện "đang bận"); overlay không có hiệu
 ứng mờ. Forced colors → spinner dùng `CanvasText`.
 
+<a id="overlay-inset"></a>
+**Thanh cố định đầu trang (0.152.0):** Lớp phủ bắt đầu dưới thanh đó. Site có thanh dính ở đầu `<body>` (ví dụ dải cảnh báo) đặt `:root { --td-overlay-inset-block-start: var(--chieu-cao-thanh); }`; mặc định `0px` không đổi gì. Chi tiết: [Token › Lớp phủ dưới thanh đầu trang](../reference/tokens.md#overlay-inset-block-start).
+
 ## Cấu trúc DOM & class
 
 Overlay (một phần tử duy nhất, gắn vào `<body>`):

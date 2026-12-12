@@ -345,6 +345,9 @@ drawer.style.setProperty('--td-drawer-w', '30rem');
 Panel dùng bề mặt Minimal: **nền đặc** (không blur) + viền mảnh + bóng `lg`, trên scrim thường (không làm mờ trang). Xem
 [Theming](../customization/theming.md#bề-mặt-nổi---td-glass-).
 
+<a id="overlay-inset"></a>
+**Thanh cố định đầu trang (0.152.0):** Lớp gốc (kể cả nền mờ) bắt đầu dưới thanh đó và thấp đi tương ứng. Site có thanh dính ở đầu `<body>` (ví dụ dải cảnh báo) đặt `:root { --td-overlay-inset-block-start: var(--chieu-cao-thanh); }`; mặc định `0px` không đổi gì. Chi tiết: [Token › Lớp phủ dưới thanh đầu trang](../reference/tokens.md#overlay-inset-block-start).
+
 ## Cấu trúc DOM & class
 
 Lúc đóng, `<td-drawer>` đã định nghĩa là `display: none` và chỉ chứa các node của bạn. Lúc mở, có **một** root là con
