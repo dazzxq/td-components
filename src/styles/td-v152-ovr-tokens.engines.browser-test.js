@@ -84,7 +84,7 @@ describe('v0.152.0 inline link hooks (K-OVR-1)', () => {
   });
 });
 
-// v0.153.0 (K-OVR-1b): --td-inline-link-focus-fg + --td-inline-link-transition
+// v0.154.0 (K-OVR-1b): --td-inline-link-focus-fg + --td-inline-link-transition
 async function keyboardFocus(a) {
   a.blur();
   document.body.focus();
@@ -93,7 +93,7 @@ async function keyboardFocus(a) {
   expect(a.matches(':focus-visible'), ':focus-visible').to.equal(true);
 }
 
-describe('v0.153.0 inline link focus + transition hooks (K-OVR-1b)', () => {
+describe('v0.154.0 inline link focus + transition hooks (K-OVR-1b)', () => {
   for (const [name, [markup, sel]] of Object.entries(LINKS)) {
     it(name + ': default focus-visible colour = resting colour, no transition (unchanged)', async () => {
       const wrap = mount(markup);

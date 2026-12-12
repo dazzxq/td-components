@@ -36,6 +36,7 @@
       "src/feedback/td-toast.js",
       "src/feedback/td-tooltip.js",
       "src/form/button-busy.js",
+      "src/form/field-error.js",
       "src/form/td-action-button.js",
       "src/form/td-button.js",
       "src/form/td-check-matrix.js",
@@ -461,6 +462,7 @@
       "src/utils/escape.js",
       "src/utils/root.js"
     ],
+    "src/form/field-error.js": [],
     "src/form/rich-text/rich-text-html.js": [],
     "src/form/rich-text/rich-text-policy.js": [],
     "src/form/rich-text/rich-text-schema.js": [

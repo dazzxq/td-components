@@ -294,7 +294,7 @@ TdHovercard.sanitize = (html) => policy.createHTML(html);
 | `--td-hovercard-status-fg` | `var(--td-color-text-muted)` | Màu dòng trạng thái (chữ "Đang tải…" chỉ dành cho trình đọc màn hình từ 0.62.0) |
 | `--td-hovercard-error-fg` | `var(--td-color-error)` (dark: `#fca5a5`) | Màu dòng lỗi |
 | `--td-hovercard-link-fg` | `var(--td-accent)` (dark: `#93c5fd`) | Màu link trong card |
-| `--td-inline-link-decoration` / `-hover-decoration` / `-hover-fg` / `-focus-fg` / `-transition` | `underline` / theo token trước / màu link lúc nghỉ / theo `-hover-fg` / `0s` | 0.152.0 (+ `-focus-fg`, `-transition` ở 0.153.0: focus bàn phím đổi màu như hover, cả trên cảm ứng): gạch chân và màu hover của link trong card (không đụng link-nút `.td-btn`), xem [Link trong dòng chữ](../customization/styling.md#link-trong-dòng-chữ) |
+| `--td-inline-link-decoration` / `-hover-decoration` / `-hover-fg` / `-focus-fg` / `-transition` | `underline` / theo token trước / màu link lúc nghỉ / theo `-hover-fg` / `0s` | 0.152.0 (+ `-focus-fg`, `-transition` ở 0.154.0: focus bàn phím đổi màu như hover, cả trên cảm ứng): gạch chân và màu hover của link trong card (không đụng link-nút `.td-btn`), xem [Link trong dòng chữ](../customization/styling.md#link-trong-dòng-chữ) |
 
 ```css
 :root {

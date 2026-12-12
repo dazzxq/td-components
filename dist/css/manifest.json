@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "version": "0.153.0",
+  "version": "0.154.0",
   "order": [
     "base.css",
     "components/glass.css",
@@ -296,6 +296,11 @@
       "components/empty-state.css"
     ],
     "field": [
+      "base.css",
+      "components/icon.css",
+      "components/field.css"
+    ],
+    "field-error": [
       "base.css",
       "components/icon.css",
       "components/field.css"

@@ -195,7 +195,7 @@
 		}
 	}
 
-	/* v0.153.0 (K-OVR-1b): keyboard focus colours like hover (also on coarse pointers); --td-inline-link-focus-fg, else the hover colour, else the resting colour */
+	/* v0.154.0 (K-OVR-1b): keyboard focus colours like hover (also on coarse pointers); --td-inline-link-focus-fg, else the hover colour, else the resting colour */
 	a.td-timeline__title:focus-visible,
 	a.td-timeline__actor:focus-visible {
 		color: var(--td-inline-link-focus-fg, var(--td-inline-link-hover-fg, var(--td-accent)));
