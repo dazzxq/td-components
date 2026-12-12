@@ -2522,17 +2522,20 @@ window.__contrastSetup = async (i, theme, backdrop, hideInk) => {
   // check below stays strict (=== 1) once the animations have finished.
   const settleAnimations = async () => {
     const rel = (t) => !!t && (t.contains(el) || el.contains(t));
-    for (let pass = 0; pass < 5; pass++) {
+    const deadline = Date.now() + 3000; // ONE overall bound (never per pass)
+    while (Date.now() < deadline) {
       const running = document.getAnimations().filter((a) => {
         if (a.playState === 'finished' || a.playState === 'idle') return false;
-        const t = a.effect && a.effect.target;
-        return rel(t);
+        if (!a.effect || a.effect.getComputedTiming().endTime === Infinity) return false; // spinners / shimmer never end: not a fade
+        return rel(a.effect.target);
       });
       if (!running.length) return;
+      let timer;
       await Promise.race([
         Promise.allSettled(running.map((a) => a.finished)),
-        new Promise((r) => setTimeout(r, 3000)),
+        new Promise((r) => { timer = setTimeout(r, Math.max(0, deadline - Date.now())); }),
       ]);
+      clearTimeout(timer);
     }
   };
   await settleAnimations();
