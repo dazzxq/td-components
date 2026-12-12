@@ -511,7 +511,7 @@ export class TdModal {
    * - `label` (string): the button text (text only). With a `shortLabel` it is the new full label; the short one stays.
    * - `busy` (boolean): true → the button is busy (`aria-busy`, spinner) and the other actions + X are disabled, Escape /
    *   scrim / X do not close — the same lock as an `onClick` that returns a thenable; false → release. Only a busy set
-   *   here is released here: a busy cycle owned by the action's own pending `onClick` ends by itself.
+   *   here is released here (the pending `onClick` thenable holds its own busy; the button stays busy until both end).
    * @param {string} modalId id returned by `show()`
    * @param {string|number} ref `actions[].id` (string) or the original index (integer)
    * @param {{ busy?: boolean, disabled?: boolean, label?: string }} state
@@ -526,12 +526,10 @@ export class TdModal {
     if ('label' in state && state.label != null) TdModal._applyActionLabel(entry, String(state.label));
     if ('busy' in state && state.busy !== undefined) {
       if (state.busy) {
-        if (inst.busy) return !!entry.externalBusy; // another busy cycle (or already busy here) — never stack
-        entry.externalBusy = true;
-        entry.setBusy(true);
+        if (inst.busy && !entry.ownBusy && !entry.externalBusy) return false; // another action is busy — never stack
+        entry.setOwnerBusy('externalBusy', true);
       } else if (entry.externalBusy) {
-        entry.externalBusy = false;
-        entry.setBusy(false);
+        entry.setOwnerBusy('externalBusy', false);
       }
     }
     return true;
@@ -1249,7 +1247,10 @@ export class TdModal {
     actions.forEach((a, index) => {
       if (!a || typeof a !== 'object') return;
       const btn = makeButton(a.label, typeof a.variant === 'string' ? a.variant : 'secondary');
-      const entry = { btn, disabled: !!a.disabled, short: null, externalBusy: false, setBusy: (busy) => setBusy(btn, busy) };
+      const entry = { btn, disabled: !!a.disabled, short: null, externalBusy: false, ownBusy: false,
+        // two independent owners of the busy state: the onClick thenable ('ownBusy') and TdModal.setActionState ('externalBusy');
+        // the button is busy while either holds it, and each releases only its own hold
+        setOwnerBusy: (owner, on) => { entry[owner] = on; setBusy(btn, entry.ownBusy || entry.externalBusy); } };
       if (typeof a.id === 'string' && a.id) {
         if (byId.has(a.id)) console.warn(`TdModal: duplicate action id "${a.id}" ignored (the first one wins)`);
         else byId.set(a.id, entry);
@@ -1277,14 +1278,14 @@ export class TdModal {
           if (result !== false && shouldClose) closeWith(a.value);
           return;
         }
-        setBusy(btn, true);
+        entry.setOwnerBusy('ownBusy', true);
         Promise.resolve(result).then((v) => {
           if (instance && instance.closed) return;
-          setBusy(btn, false);
+          entry.setOwnerBusy('ownBusy', false);
           if (v !== false && shouldClose) closeWith(a.value);
         }, (err) => {
           if (instance && instance.closed) return;
-          setBusy(btn, false);
+          entry.setOwnerBusy('ownBusy', false);
           console.warn('TdModal action rejected:', err);
         });
       });

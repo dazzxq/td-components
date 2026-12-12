@@ -164,6 +164,39 @@ describe('K-DSU-15 setActionState', () => {
     expect(btns(id)[1].disabled).to.equal(false);
   });
 
+  it('external busy and the onClick thenable hold the button independently: it stays busy until both release', async () => {
+    const d = deferred();
+    const id = await open({ actions: [{ label: 'A', id: 'a', close: false, onClick: (ctx) => {
+      TdModal.setActionState(ctx.id, 'a', { busy: true });
+      return d.promise;
+    } }, { label: 'B', id: 'b' }] });
+    const [a, b] = btns(id);
+    a.click();
+    await frame();
+    expect(a.getAttribute('aria-busy')).to.equal('true');
+    d.resolve(false);
+    await frame();
+    await frame();
+    expect(a.getAttribute('aria-busy'), 'promise settled, external hold remains').to.equal('true');
+    expect(b.disabled).to.equal(true);
+    expect(TdModal.setActionState(id, 'a', { busy: false })).to.equal(true);
+    expect(a.hasAttribute('aria-busy')).to.equal(false);
+    expect(b.disabled).to.equal(false);
+    // the other order: external released while the thenable still runs
+    const d2 = deferred();
+    const id2 = await open({ actions: [{ label: 'A', id: 'a', close: false, onClick: (ctx) => {
+      TdModal.setActionState(ctx.id, 'a', { busy: true });
+      return d2.promise;
+    } }] });
+    const a2 = btns(id2)[0];
+    a2.click();
+    await frame();
+    TdModal.setActionState(id2, 'a', { busy: false });
+    expect(a2.getAttribute('aria-busy'), 'thenable still holds it').to.equal('true');
+    d2.resolve(false);
+    await until(() => !a2.hasAttribute('aria-busy'), 3000, 'both released');
+  });
+
   it('refuses unknown targets and non-object state without throwing', async () => {
     const id = await open({ actions: [{ label: 'A', id: 'a' }] });
     expect(TdModal.setActionState(id, 'zzz', { busy: true })).to.equal(false);

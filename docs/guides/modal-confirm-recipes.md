@@ -164,8 +164,8 @@ TdModal.getAction(id, 'save')?.focus(); // nút đã dựng, nếu cần focus /
 - `ref` là `id` của action hoặc chỉ số trong mảng `actions` bạn truyền (cùng quy ước với `setActionDisabled`).
 - `disabled` là trạng thái **gốc** (giống `setActionDisabled`); `busy` dùng cùng cơ chế khoá với `onClick` trả Promise.
   `busy: true` khi một action khác đang bận bị từ chối (trả `false`).
-- Không nhả được vòng bận do `onClick` đang chờ Promise: nó tự kết thúc. Muốn tự điều khiển busy thì đừng trả Promise
-  từ `onClick`.
+- `busy` của `setActionState` và vòng bận do `onClick` trả Promise là hai nguồn độc lập: nút bận tới khi cả hai nhả, mỗi
+  bên chỉ nhả phần của mình (`busy: false` không cắt ngang một Promise đang chờ).
 - Có `shortLabel`: `label` mới là nhãn đầy đủ (tên truy cập + tooltip dưới 720px), nhãn ngắn giữ nguyên.
 - Mọi hàm trả `false` / `null` (không throw) khi modal đã đóng hoặc không có `actions`.
 
