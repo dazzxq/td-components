@@ -807,6 +807,35 @@
     "button": {
       "td-action-button": "src/form/button-busy.js checks a busy host's tag (td-button / td-action-button); prints nothing"
     },
+    "field-error": {
+      ".td-checkbox": "src/form/field-error.js lists the kit field tags it delegates to (KIT_FIELD_TAGS); it only compares tag names, prints no markup",
+      ".td-chip-input": "src/form/field-error.js lists the kit field tags it delegates to (KIT_FIELD_TAGS); it only compares tag names, prints no markup",
+      ".td-dropdown": "src/form/field-error.js lists the kit field tags it delegates to (KIT_FIELD_TAGS); it only compares tag names, prints no markup",
+      ".td-dropzone": "src/form/field-error.js lists the kit field tags it delegates to (KIT_FIELD_TAGS); it only compares tag names, prints no markup",
+      ".td-icon-picker": "src/form/field-error.js lists the kit field tags it delegates to (KIT_FIELD_TAGS); it only compares tag names, prints no markup",
+      ".td-rich-text": "src/form/field-error.js lists the kit field tags it delegates to (KIT_FIELD_TAGS); it only compares tag names, prints no markup",
+      ".td-slider": "src/form/field-error.js lists the kit field tags it delegates to (KIT_FIELD_TAGS); it only compares tag names, prints no markup",
+      ".td-tree": "src/form/field-error.js lists the kit field tags it delegates to (KIT_FIELD_TAGS); it only compares tag names, prints no markup",
+      ".td-tree-select": "src/form/field-error.js lists the kit field tags it delegates to (KIT_FIELD_TAGS); it only compares tag names, prints no markup",
+      "td-checkbox": "src/form/field-error.js lists the kit field tags it delegates to (KIT_FIELD_TAGS); it only compares tag names, prints no markup",
+      "td-chip-input": "src/form/field-error.js lists the kit field tags it delegates to (KIT_FIELD_TAGS); it only compares tag names, prints no markup",
+      "td-choice-group": "src/form/field-error.js lists the kit field tags it delegates to (KIT_FIELD_TAGS); it only compares tag names, prints no markup",
+      "td-color-picker": "src/form/field-error.js lists the kit field tags it delegates to (KIT_FIELD_TAGS); it only compares tag names, prints no markup",
+      "td-datetime-picker": "src/form/field-error.js lists the kit field tags it delegates to (KIT_FIELD_TAGS); it only compares tag names, prints no markup",
+      "td-datetime-range": "src/form/field-error.js lists the kit field tags it delegates to (KIT_FIELD_TAGS); it only compares tag names, prints no markup",
+      "td-dropdown": "src/form/field-error.js lists the kit field tags it delegates to (KIT_FIELD_TAGS); it only compares tag names, prints no markup",
+      "td-dropzone": "src/form/field-error.js lists the kit field tags it delegates to (KIT_FIELD_TAGS); it only compares tag names, prints no markup",
+      "td-icon-picker": "src/form/field-error.js lists the kit field tags it delegates to (KIT_FIELD_TAGS); it only compares tag names, prints no markup",
+      "td-media-field": "src/form/field-error.js lists the kit field tags it delegates to (KIT_FIELD_TAGS); it only compares tag names, prints no markup",
+      "td-media-gallery": "src/form/field-error.js lists the kit field tags it delegates to (KIT_FIELD_TAGS); it only compares tag names, prints no markup",
+      "td-otp-input": "src/form/field-error.js lists the kit field tags it delegates to (KIT_FIELD_TAGS); it only compares tag names, prints no markup",
+      "td-rich-text": "src/form/field-error.js lists the kit field tags it delegates to (KIT_FIELD_TAGS); it only compares tag names, prints no markup",
+      "td-scan-input": "src/form/field-error.js lists the kit field tags it delegates to (KIT_FIELD_TAGS); it only compares tag names, prints no markup",
+      "td-slider": "src/form/field-error.js lists the kit field tags it delegates to (KIT_FIELD_TAGS); it only compares tag names, prints no markup",
+      "td-toggle": "src/form/field-error.js lists the kit field tags it delegates to (KIT_FIELD_TAGS); it only compares tag names, prints no markup",
+      "td-tree": "src/form/field-error.js lists the kit field tags it delegates to (KIT_FIELD_TAGS); it only compares tag names, prints no markup",
+      "td-tree-select": "src/form/field-error.js lists the kit field tags it delegates to (KIT_FIELD_TAGS); it only compares tag names, prints no markup"
+    },
     "button-busy": {
       "td-action-button": "src/form/button-busy.js checks a busy host's tag (td-button / td-action-button); prints nothing"
     },

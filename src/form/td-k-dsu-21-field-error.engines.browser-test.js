@@ -94,7 +94,7 @@ describe('field-error: host-less .td-field (td_field() native markup)', () => {
     expect(err.textContent).to.equal('Sai số');
     expect(shown(err)).to.equal(true);
     expect(q('#ph').getAttribute('aria-errormessage')).to.equal(err.id);
-    expect(q('.td-field').id).to.match(/^ph-?|^td-field-\d+$/);
+    expect(err.id).to.equal('ph-error'); // the control id is the base when the field has none
   });
 
   it('default unchanged: not calling the helper leaves the printed markup alone, and importing it changes nothing', async () => {
