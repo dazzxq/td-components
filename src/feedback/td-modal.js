@@ -61,6 +61,7 @@ import { mqBelow } from '../utils/breakpoints.js';
 const MODAL_LAYER = LAYERS.modal; // --td-z-modal
 const SIZES = ['xs', 'sm', 'md', 'lg', 'xl', '2xl', '3xl', '4xl', '5xl', 'full'];
 const BTN_VARIANTS = ['primary', 'secondary', 'danger', 'success', 'warning', 'info'];
+const CLASS_TOKEN = /^[A-Za-z_][A-Za-z0-9_-]*$/;
 const OVERFLOWS = ['visible', 'hidden', 'auto', 'scroll', 'clip'];
 const FIELD = 'input:not([disabled]):not([type="hidden"]), textarea:not([disabled]), select:not([disabled])';
 const EXIT_MS = 240; // min wait before the root is removed (≥ --td-modal-exit-dur 200ms + margin; longer tokens extend it)
@@ -81,6 +82,28 @@ const isThenable = (v) => !!v && (typeof v === 'object' || typeof v === 'functio
  * @param {unknown} value
  * @param {string} option name for the warning
  */
+/**
+ * K-DSU-6: add site-owned classes (whitespace-separated string) to a modal part. A token must be a plain class name
+ * (letters, digits, `_`, `-`; not starting with a digit or `-`) and must not start with `td-` (the kit's own
+ * namespace: a site cannot fake `td-modal--viewport` & co). Bad tokens are skipped with a console.warn; a value that
+ * is not a string is ignored. classList only (no attribute string, no markup) so it is CSP-safe.
+ * @param {Element} el
+ * @param {*} value
+ * @param {string} option name for the warning
+ */
+function addPartClasses(el, value, option) {
+  if (value === undefined || value === null) return;
+  if (typeof value !== 'string') {
+    console.warn(`TdModal: ignored ${option} (a string of class names is required)`);
+    return;
+  }
+  for (const token of value.split(/\s+/)) {
+    if (!token) continue;
+    if (CLASS_TOKEN.test(token) && !token.startsWith('td-')) el.classList.add(token);
+    else console.warn(`TdModal: ignored invalid class "${token}" in ${option}`);
+  }
+}
+
 function cssValue(prop, value, option) {
   if (value === null || value === undefined || value === '') return '';
   const v = String(value).trim();
@@ -219,6 +242,14 @@ export class TdModal {
    *   transparency, `data-td-glass="off"`, more contrast and forced colours. Any other value = solid.
    * @param {'default'|'fade'} [options.motion='default'] - v0.102.0: `'fade'` = this dialog only fades in / out (no
    *   scale, no sheet slide; class `td-modal--fade`). Any other value = the default motion, `fullViewport` included.
+   * @param {'fill'} [options.footerLayout] - K-DSU-6: `'fill'` = the footer's actions take the free width of the row
+   *   (`flex: 1 1 auto`) and never wrap their text, at every width (class `td-modal--footer-fill`). Any other value =
+   *   unchanged. `actions[].grow` / `shortLabel` still work (they are a subset of / complementary to `fill`).
+   * @param {string} [options.class] - K-DSU-6: site classes (whitespace-separated) added to the `.td-modal` root.
+   * @param {string} [options.dialogClass] - same, on `.td-modal__dialog`.
+   * @param {string} [options.titleClass] - same, on `.td-modal__title`.
+   * @param {string} [options.bodyClass] - same, on `.td-modal__body`. Tokens must be plain class names and must not start
+   *   with `td-`; bad ones are skipped with a console.warn. Promise dialogs ignore all of these.
    * @param {boolean} [options.showHeader=true] - Without a header the title becomes the dialog's `aria-label`.
    * @param {string} [options.labelledBy] - K-DSU-15: id of an element INSIDE the body that names the dialog: sets
    *   `aria-labelledby` to it and drops `aria-label` (replaces the title as the accessible name). An id that is not in the
@@ -282,6 +313,14 @@ export class TdModal {
     if (!internal && opts.surface === 'glass') root.classList.add('td-modal--glass');
     // v0.102.0: opt-in fade-only motion (no scale / slide), show() only; any other value = the default motion
     if (!internal && opts.motion === 'fade') root.classList.add('td-modal--fade');
+    // K-DSU-6: opt-in footer layout + site classes on the parts, show() only (after _configureModal reset root.className)
+    if (!internal) {
+      if (opts.footerLayout === 'fill') root.classList.add('td-modal--footer-fill');
+      addPartClasses(root, opts.class, 'class');
+      addPartClasses(dialog, opts.dialogClass, 'dialogClass');
+      addPartClasses(root.querySelector('.td-modal__title'), opts.titleClass, 'titleClass');
+      addPartClasses(root.querySelector('.td-modal__body'), opts.bodyClass, 'bodyClass');
+    }
     // v0.78.0 (ADR 0006 addendum): opt-in backdrop close, show() only (the Promise dialogs never take it)
     if (!internal && opts.backdropCloses === true) TdModal._bindBackdropClose(instance);
     if (internal && internal.role) dialog.setAttribute('role', internal.role);

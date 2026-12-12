@@ -259,6 +259,12 @@
 		border-top: 1px solid var(--td-hairline);
 	}
 
+	/* K-DSU-6 show({ footerLayout: 'fill' }): the actions share the row at every width and never wrap their text */
+	.td-modal--footer-fill .td-modal__footer > * {
+		flex: 1 1 auto;
+		white-space: nowrap;
+	}
+
 	/* Promise dialogs (confirm / success / error / info). */
 	.td-modal__message {
 		display: flex;

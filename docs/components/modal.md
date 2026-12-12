@@ -201,6 +201,8 @@ window.addEventListener('beforeunload', (e) => {
 | `themeRoot` | `Element` | — | 0.42.0: hiển thị theo theme của vùng `[data-td-theme]` chứa phần tử này ([theming › Theme theo vùng](../customization/theming.md#popup-mở-từ-trong-vùng), ADR 0020). Không truyền → theme của trang. |
 | `surface` | `'solid' \| 'glass'` | `'solid'` | 0.96.0: `'glass'` = dialog kính mờ (class `td-modal--glass`, token `--td-modal-glass-bg` / `--td-modal-glass-blur`). Giá trị khác = đục. Hộp thoại Promise bỏ qua. Xem [Nền kính mờ](../guides/modal-lifecycle-recipes.md#10-nền-kính-mờ-surface-glass-0960). |
 | `motion` | `'default' \| 'fade'` | `'default'` | 0.102.0: `'fade'` = modal này chỉ mờ dần khi mở / đóng (không phóng, không trượt sheet; class `td-modal--fade`), ở mọi bề rộng. Giá trị khác = chuyển động mặc định, kể cả `fullViewport`. Hộp thoại Promise bỏ qua. Xem "Chuyển động" trong [Tuỳ biến giao diện](#tuỳ-biến-giao-diện). |
+| `footerLayout` | `'fill'` | — | K-DSU-6: `'fill'` = các nút của footer chia đều bề rộng hàng (`flex: 1 1 auto`) và không xuống dòng chữ (`white-space: nowrap`) ở **mọi** bề rộng (class `td-modal--footer-fill`). Giá trị khác / không đặt = footer như cũ. Hộp thoại Promise bỏ qua. `flex-wrap` giữ nguyên (bottom sheet < 720px luôn một hàng). Gồm hiệu ứng của [`grow`](#nhãn-ngắn-và-nút-rộng-hơn-trên-điện-thoại-shortlabel-grow) cho mọi nút ở mọi bề rộng (`grow` thành thừa, vô hại); `shortLabel` vẫn đổi chữ dưới 720px. Xem [công thức](../guides/modal-confirm-recipes.md#3f-footer-chia-đều-và-class-cho-từng-phần-footerlayout-class). |
+| `class`, `dialogClass`, `titleClass`, `bodyClass` | `string` | — | K-DSU-6: class của **site** (nhiều class cách nhau bằng khoảng trắng) thêm vào `.td-modal` (root), `.td-modal__dialog`, `.td-modal__title`, `.td-modal__body`, để site tô giao diện bằng CSS của mình mà không phải chạm `.td-modal__*` từ JS. Mỗi class phải là tên class thường (chữ, số, `_`, `-`; không bắt đầu bằng số / `-`) và **không** bắt đầu bằng `td-` (namespace của kit); class sai bị bỏ + `console.warn`, class đúng còn lại vẫn áp. Không phải chuỗi → bỏ qua + `console.warn`. Không đặt → không đổi. Hộp thoại Promise bỏ qua. Xem [công thức](../guides/modal-confirm-recipes.md#3f-footer-chia-đều-và-class-cho-từng-phần-footerlayout-class). |
 | `beforeClose` | `({ reason, value }) => boolean \| void \| PromiseLike<boolean \| void>` | — | 0.44.0: guard của các đường đóng do người dùng (X, Escape khi `escapeCloses`, bấm nền khi `backdropCloses`, action có đóng, `requestClose`). `false` / throw / reject → ở lại. Xem [Chặn đóng khi có thay đổi chưa lưu](../guides/modal-lifecycle-recipes.md#8-chặn-đóng-khi-có-thay-đổi-chưa-lưu-beforeclose-0440). |
 
 ### Action (nút footer)
@@ -436,7 +438,7 @@ Tương phản cao → nền `--td-color-surface`, viền rõ, không bóng.
 Mỗi modal đang mở là một phần tử gắn thẳng vào `<body>`:
 
 ```html
-<div id="td-modal-…" class="td-modal td-modal--md" data-state="open">   <!-- + td-modal--glass khi surface: 'glass' -->
+<div id="td-modal-…" class="td-modal td-modal--md" data-state="open">   <!-- + td-modal--glass khi surface: 'glass'; + td-modal--footer-fill khi footerLayout: 'fill'; + class của site khi `class` -->
   <div class="td-modal__backdrop" aria-hidden="true"></div>
   <div class="td-modal__dialog td-glass-surface td-glass-surface--strong td-glass-surface--lg"
        role="dialog" aria-modal="true" aria-labelledby="td-modal-…-title" tabindex="-1">

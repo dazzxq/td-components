@@ -181,3 +181,31 @@ TdModal.show({
 ```
 
 `id` phải thuộc phần tử trong `body` (không phải tiêu đề dựng sẵn); không có → `console.warn` và giữ tên mặc định.
+
+<a id="3f-footer-chia-đều-và-class-cho-từng-phần-footerlayout-class"></a>
+## 3f. Footer chia đều và class cho từng phần (`footerLayout`, `class`)
+
+Footer có 3–4 nút trên màn hình hẹp, hoặc muốn tô riêng dialog / tiêu đề / body theo giao diện site? Dùng tuỳ chọn của kit thay vì
+ghi đè `.td-modal__*` trong CSS site. Tuỳ chọn: [show()](../components/modal.md#tuỳ-chọn-show).
+
+```js
+TdModal.show({
+  title: 'Chọn phiên bản',
+  body: form,
+  footerLayout: 'fill',            // các nút chia đều hàng, không xuống dòng chữ
+  class: 'shop-modal',             // .td-modal
+  dialogClass: 'shop-modal__dialog',
+  titleClass: 'shop-modal__title',
+  bodyClass: 'shop-modal__body',
+  actions: [{ label: 'Hủy' }, { label: 'Thêm vào giỏ', variant: 'primary' }],
+});
+```
+
+```css
+/* CSS của site, đặt theo class của chính site (không đụng .td-modal__*) */
+.shop-modal__title { font-weight: 700; }
+.shop-modal__body { background: var(--td-color-surface-muted); }
+```
+
+Class phải là tên class thường và không bắt đầu bằng `td-`; class sai bị bỏ kèm `console.warn`. Hộp thoại Promise (`confirm`,
+`success`, …) bỏ qua các tuỳ chọn này. Không đặt gì → modal giữ nguyên như trước.
