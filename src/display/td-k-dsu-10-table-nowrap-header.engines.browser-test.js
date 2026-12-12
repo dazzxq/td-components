@@ -103,6 +103,22 @@ describe('K-DSU-10 td-table nowrap-header', () => {
     expect(dflt.querySelector('.td-table').classList.contains('td-table--sticky-end')).to.equal(true);
   });
 
+  it('7. fixed layout: a one-line header longer than its column is clipped; nowrapHeader: false wraps instead', async () => {
+    const cols = (extra) => [
+      { key: 'a', label: LONG, width: '100px', widthType: 'fixed', ...extra },
+      { key: 'b', label: 'B', width: '100px', widthType: 'fixed' },
+    ];
+    const el = await mk('layout="table" nowrap-header', cols({}), 200);
+    expect(el.querySelector('.td-table').classList.contains('td-table--fixed')).to.equal(true);
+    expect(getComputedStyle(th(el, 0)).overflowX).to.equal('hidden');
+    expect(lines(th(el, 0))).to.equal(1);
+    const el2 = await mk('layout="table" nowrap-header', cols({ nowrapHeader: false }), 200);
+    expect(getComputedStyle(th(el2, 0)).overflowX).to.equal('visible');
+    expect(lines(th(el2, 0))).to.be.greaterThan(1);
+    const el3 = await mk('layout="table"', cols({}), 200);
+    expect(getComputedStyle(th(el3, 0)).overflowX).to.equal('visible');
+  });
+
   it('6. cards layout: the (visually hidden) header is unchanged by the attribute', async () => {
     const a = await mk('layout="cards"');
     const b = await mk('layout="cards" nowrap-header');
@@ -110,5 +126,8 @@ describe('K-DSU-10 td-table nowrap-header', () => {
       expect(ws(th(el, 0))).to.equal('nowrap');
       expect(Math.round(th(el, 0).getBoundingClientRect().width)).to.equal(1);
     }
+    // a sortable chip with nowrapHeader: false keeps its one-line label
+    const c = await mk('layout="cards"', COLS([{ sortable: true, nowrapHeader: false }, {}, {}]));
+    expect(ws(th(c, 0).querySelector('.td-table__sort-label'))).to.equal('nowrap');
   });
 });

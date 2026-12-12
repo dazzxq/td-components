@@ -282,6 +282,16 @@
 		white-space: normal;
 	}
 
+	/* table-layout: fixed cannot widen a column: a one-line label longer than its width is clipped, not painted over the next header */
+	:where(td-table[nowrap-header]) .td-table--fixed .td-table__th,
+	.td-table--fixed .td-table__th--nowrap {
+		overflow: hidden;
+	}
+
+	.td-table--fixed .td-table__th--wrap {
+		overflow: visible;
+	}
+
 	.td-table__cell {
 		padding-block: var(--td-table-cell-py);
 		color: var(--td-table-fg);
@@ -759,6 +769,11 @@
 		clip: rect(0, 0, 0, 0);
 		white-space: nowrap;
 		border: 0;
+	}
+
+	/* K-DSU-10: the chip label stays one line whatever the table-mode header options say (nowrapHeader: false must not wrap a chip) */
+	:where(td-table[layout="cards"]) .td-table .td-table__th .td-table__sort-label {
+		white-space: nowrap;
 	}
 
 	:where(td-table[layout="cards"]) .td-table .td-table__th--sortable {
