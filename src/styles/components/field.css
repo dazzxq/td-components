@@ -103,6 +103,14 @@
 		min-inline-size: 0; /* shrink in grid / flex tracks (ADR 0014 §5, v0.34.0) */
 	}
 
+	/* K-DSU-13: opt-in `full-width` — the host fills its flex row / grid cell (display:block + min-inline-size:0 are already the default); no attribute = no rule matches */
+	td-input-field[full-width],
+	.td-field--full { /* PHP td_field / td_number_input without element mode: the bare .td-field root has no host */
+		flex: 1 1 auto;
+		justify-self: stretch;
+		min-inline-size: 0;
+	}
+
 	/* v0.25.0 safety net (ADR 0012): hand-written host before define → reserve one field height (no fake styling) */
 	td-input-field:not(:defined):not([data-td-ssr]) {
 		display: block;

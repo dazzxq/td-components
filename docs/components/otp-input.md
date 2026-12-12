@@ -264,6 +264,7 @@ option và id: [Adapter PHP › td_otp_input](../guides/php-adapter.md#td_otp_in
 | `label` | string | — | Nhãn hiển thị (`<label for>` nội bộ). Đổi → render lại. |
 | `required` | boolean | — | Rỗng → `valueMissing`. |
 | `disabled` | boolean | — | Khoá input, không gửi giá trị. |
+| `full-width` | boolean | không | **0.153.0** Host lấp hết phần còn lại của hàng flex / ô grid chứa nó (`flex: 1 1 auto`, `justify-self: stretch`; `display: block` + `min-inline-size: 0` đã là mặc định). Chỉ CSS, đổi tại chỗ được; vắng = như cũ. Từ PHP: `full_width => true`. Xem [Field vừa hàng](input-field.md#field-vừa-hàng-full-width-01530). |
 | `readonly` | boolean | — | Xem được, không sửa; ô có nền read-only. |
 | `error-text` | string | — | Lỗi hiển thị (error contract). |
 | `aria-label` | string | — | Tên truy cập khi không có `label`. |

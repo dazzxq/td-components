@@ -228,6 +228,7 @@ thuần, ba trạng thái): [Media gallery › Hai dạng gửi form](../compone
 | `start_name`, `end_name` | ghi đè tên hai mục (dcms2: `date_from` / `date_to`) |
 | `error` | `error-text` trên host + dòng lỗi + `aria-invalid` / `aria-describedby` trên hai ô native |
 | `id`, `class` | id / class của **host** (ô native: `{id}-start` / `{id}-end`, trigger `{id}-trigger`) |
+| `full_width` | 0.153.0: truthy → host `<td-datetime-range full-width>`. Chỉ CSS: host lấp hết hàng flex / ô grid ([Field vừa hàng](../components/input-field.md#field-vừa-hàng-full-width-01530)). Không truyền → markup y hệt cũ; `attrs` không đặt được attribute này |
 | `attrs` | attribute thêm trên **host** (allowlist). Giữ chỗ: `id` `class` `name` `mode` `start` `end` `start-name` `end-name` `label` `placeholder` `min` `max` `max-days` `minute-step` `form-value-format` `open-at` `required` `disabled` `error-text` `value` `allow-open-end` `editable` + mọi `data-td-*` |
 
 Chữ "Từ" / "Đến" / placeholder / "Không hạn" (0.59.0) = `Td::RANGE_LABELS` (= `TdDatetimeRange.labels`); site đổi chữ phía JS thì markup PHP bị
@@ -292,6 +293,7 @@ giới hạn như `td_datetime_range`.
 | `minute_step` (1–30, chia hết 60), `form_value_format` (`iso` / `display` / `db`), `open_at` (`today` / `min` / `max` / một ngày) | attribute của host (`minute-step` → ô native `step` = phút × 60, chỉ `datetime`); sai → bỏ |
 | `helper_text` (alias `hint`), `error` | gợi ý / lỗi ([ADR 0027](../internal/decisions/0027-shared-helper-contract.md)): ghi chú + `aria-describedby` trên ô native; có lỗi thì gợi ý ẩn |
 | `id`, `class` | id / class của **host** (ô native `{id}-native`, trigger `{id}-trigger`) |
+| `full_width` | 0.153.0: truthy → host `<td-datetime-picker full-width>`. Chỉ CSS: host lấp hết hàng flex / ô grid ([Field vừa hàng](../components/input-field.md#field-vừa-hàng-full-width-01530)). Không truyền → markup y hệt cũ; `attrs` không đặt được attribute này |
 | `clearable` | 0.59.0: host `clearable` + `div.td-dtp--clearable` + nút xoá sau trigger (`hidden` khi chưa có giá trị / `required` / `disabled`; vô hình tới khi module chạy — giữ chỗ, không có nút "chết" khi không JS). Tên nút `Td::DTP_LABELS['clear']` |
 | `editable` | 0.63.0: host `editable` — gõ ngày bằng tay trên máy tính ([datetime-picker › Gõ tay](../components/datetime-picker.md#11-gõ-tay-editable-0630)). Chỉ in attribute; markup SSR không đổi (element render an toàn, giữ giá trị native) |
 | `attrs` | attribute thêm trên **host** (allowlist). Giữ chỗ: `id` `class` `name` `mode` `value` `label` `placeholder` `min` `max` `minute-step` `form-value-format` `open-at` `required` `disabled` `helper-text` `error-text` `aria-label` `clearable` `editable` + mọi `data-td-*` |

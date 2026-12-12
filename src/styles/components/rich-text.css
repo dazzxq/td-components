@@ -31,6 +31,12 @@
 		min-inline-size: 0; /* shrink in grid / flex tracks (ADR 0014 §5) */
 	}
 
+	/* K-DSU-13: opt-in `full-width` — the host fills its flex row / grid cell (display:block + min-inline-size:0 are already the default); no attribute = no rule matches */
+	td-rich-text[full-width] {
+		flex: 1 1 auto;
+		justify-self: stretch;
+	}
+
 	td-rich-text:not(:defined) {
 		display: block;
 		min-block-size: var(--td-rich-text-min-height);

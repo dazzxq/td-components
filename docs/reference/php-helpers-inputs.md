@@ -41,6 +41,7 @@ Tham số, markup và hợp đồng SSR của `td_otp_input`, `td_multiselect`, 
 | `aria_label` | tên truy cập khi **không** có `label`; mặc định `Mã xác thực` (element: in `aria-label` lên host chỉ khi truyền) |
 | `id` | id của **input** (`<label for>` của site trỏ đúng trước và sau JS) — xem bảng id dưới |
 | `class` | class thêm: native → wrapper `div.td-otp`; element → host |
+| `full_width` | 0.153.0, **chỉ chế độ element**: host `<td-otp-input full-width>` ([Field vừa hàng](../components/input-field.md#field-vừa-hàng-full-width-01530)); native bỏ qua. Không truyền → markup y hệt cũ |
 | `attrs` | attribute thêm trên **input** (allowlist). Giữ chỗ — bị bỏ khỏi `attrs`, không phân biệt hoa thường: `type` `class` `id` `inputmode` `autocomplete` `name` `maxlength` `minlength` `pattern` `value` `required` `disabled` `readonly` `autofocus` `aria-label` `aria-labelledby` `aria-invalid` `aria-errormessage` `aria-describedby` + mọi `data-td-*` |
 
 **Id:**
@@ -123,6 +124,7 @@ sau khi nâng cấp = thứ tự **chọn** của người dùng.
 | `max_items` | element: số mục tối đa (≥ 1) → `max-items` (chế độ native không giới hạn được — server tự kiểm) |
 | `close_on_select` | element: đóng popup sau mỗi lần chọn |
 | `density` | 0.141.0, element: `'compact'` → `density="compact"` trên host (số đo desktop trên con trỏ thô, nút xoá 24 × 24, vỏ SSR cao bằng ô desktop — [chip input](../components/chip-input.md#cảm-ứng), [ADR 0051](../internal/decisions/0051-chip-input-density-compact.md)); giá trị khác bị bỏ qua; chế độ native không in |
+| `full_width` | 0.153.0, **chỉ chế độ element**: host `<td-chip-input full-width>` ([Field vừa hàng](../components/input-field.md#field-vừa-hàng-full-width-01530)); native bỏ qua. Không truyền → markup y hệt cũ |
 | `attrs` | attribute thêm trên **wrapper / host** (allowlist). Element: giữ chỗ (bỏ khỏi `attrs`, không phân biệt hoa thường) `id` `class` `label` `placeholder` `selection-only` `select-all` `max-items` `close-on-select` `name` `value` `required` `disabled` `aria-label` `aria-labelledby` `value-key` `label-key` `min-chars` `search-delay` `allow-create` `show-on-focus` `max-length` `error-text` `helper-text` `density` + mọi `data-td-*` |
 
 Kết quả (element, thực tế in liền một dòng):
@@ -187,6 +189,7 @@ Thụt lề = **NBSP ở đầu chữ** (2 mỗi cấp; popup native của Safar
 | `size` | số hàng của `multiple` ở chế độ native (mặc định 8); element mode không in `size` |
 | `id` | id của host; select = `{id}-select`. Không có → `td-{name đã làm sạch}-{n}` |
 | `class` | class thêm trên host |
+| `full_width` | 0.153.0: truthy → host `<td-tree-select full-width>`. Chỉ CSS: host lấp hết hàng flex / ô grid ([Field vừa hàng](../components/input-field.md#field-vừa-hàng-full-width-01530)). Không truyền → markup y hệt cũ; `attrs` không đặt được attribute này |
 | `aria_label` | `aria-label` của select (tên khi không có `label`); `attrs['aria-label']` cũng vậy |
 | `attrs` | attribute thêm trên host (allowlist). Giữ chỗ (không phân biệt hoa thường): `id` `class` `label` `placeholder` `multiple` `cascade` `searchable` `allow-clear` `display` `name` `value` `value-label` `value-labels` `required` `disabled` `aria-label` `aria-labelledby` `error-text` + mọi `data-td-*` |
 | `element` | `true` / `false` ghi đè `Td::configure(…, ['ssr_elements' => …])` |
@@ -275,6 +278,7 @@ Không có helper cho `<td-tree>` dạng cây luôn hiện (cây quyền là tra
 | `attrs` | attribute thêm trên **input** (allowlist). Giữ chỗ (bị bỏ, không phân biệt hoa thường): `type` `class` `id` `inputmode` `autocomplete` `spellcheck` `name` `value` `min` `max` `step` `placeholder` `required` `aria-required` `disabled` `readonly` `aria-label` `aria-labelledby` `aria-describedby` `aria-invalid` `aria-errormessage` `pattern` `maxlength` `minlength` `list` + mọi `data-td-*` |
 | `stepper` | 0.49.0, **chỉ chế độ element**: host `stepper` + `td-number--stepper` + hai `button.td-number__step` (`type=button`, `tabindex=-1`, `aria-controls`, icon `minus` / `plus`) ở hai đầu hộp — `td.css` ẩn chúng (vẫn giữ chỗ) tới khi module định nghĩa element; tên nút ("Giảm / Tăng {label}") do component đặt. Chế độ native bỏ qua (`type=number` có nút xoay của trình duyệt) |
 | `signed` | 0.59.0, **chỉ chế độ element**: host `signed` — sau khi JS chạy, số dương hiện `+` (`+300.000`); giá trị in và gửi vẫn là số chuẩn (`300000`). Chế độ native bỏ qua im lặng (`type=number` không hiện được `+`) |
+| `full_width` | 0.153.0: element: host `<td-number-input full-width>`; native: class `td-field--full` trên gốc `.td-field` ([Field vừa hàng](../components/input-field.md#field-vừa-hàng-full-width-01530)). Không truyền → markup y hệt cũ |
 
 ```html
 <!-- td_number_input('price', '12990000', ['label' => 'Giá bán', 'suffix' => '₫', 'required' => true, 'element' => true]) -->
@@ -336,6 +340,7 @@ Laravel: `ConvertEmptyStringsToNull` biến ô trống (`''`) thành `null` — 
 | `error` | dòng lỗi `span.td-field-error` (+ `aria-invalid` trên input ở chế độ đơn); element: `error-text` trên host |
 | `id` | id của **input**; element: host = `{id}-host` (giống `td_otp_input`) |
 | `class` | native → wrapper `div.td-scan`; element → host |
+| `full_width` | 0.153.0, **chỉ chế độ element**: host `<td-scan-input full-width>` ([Field vừa hàng](../components/input-field.md#field-vừa-hàng-full-width-01530)); native bỏ qua. Không truyền → markup y hệt cũ |
 | `attrs` | attribute thêm trên **input** (allowlist). Giữ chỗ: `type` `class` `id` `autocomplete` `autocapitalize` `autocorrect` `spellcheck` `enterkeyhint` `inputmode` `placeholder` `name` `value` `required` `disabled` `readonly` `autofocus` `maxlength` `minlength` `pattern` `aria-label` `aria-labelledby` `aria-invalid` `aria-errormessage` `aria-describedby` + mọi `data-td-*` |
 
 Markup `multiple` bị sửa (hidden lệch danh sách, hidden thừa, `formaction`…) → component render an toàn, danh sách
@@ -349,6 +354,7 @@ Markup `multiple` bị sửa (hidden lệch danh sách, hidden thừa, `formacti
 `<td-color-picker data-td-ssr="color-picker@1">` nhận **tại chỗ** khi nạp module. Option, luật `value` / `presets`
 (giữ / bỏ giá trị lỗi, giới hạn 48 / 192 / 12 288) và `attrs` giữ chỗ (và `placement` = `'top'` | `'bottom'`, 0.131.0: phía popup, chỉ chế độ element): xem
 [Không JS (SSR)](../components/color-picker.md#không-js-ssr) và [Phía server](../components/color-picker.md#phía-server-bắt-buộc).
+Option `full_width` (0.153.0, chỉ chế độ element) → host `full-width`: field lấp hết hàng flex / ô grid, xem [Field vừa hàng](../components/input-field.md#field-vừa-hàng-full-width-01530).
 
 `td_color_value(mixed $v): ?string` — **gọi khi nhận POST, trước khi kiểm / lưu**: `#rgb` / `#rrggbb` → `#rrggbb` chữ thường,
 rỗng → `''`, còn lại → `null` (trả 422). Bảng vào / ra + mã mẫu (PHP thuần, Laravel):
@@ -362,6 +368,7 @@ chế độ element (không có bản native): host `<td-icon-picker data-td-ssr
 mà component dựng (nhãn, nút ô với icon + **tên canonical** — hoặc nhãn VI ở chế độ `trigger_text => 'label'` (0.96.1), nút xoá, chevron) và một `input type="hidden"` mang `name` /
 `value` để form gửi được trước khi JS tải. Có JS: nhận **tại chỗ**, gỡ input ẩn (không trùng FormData). `name` in cả trên
 host.
+Option `full_width` (0.153.0) → host `full-width`: field lấp hết hàng flex / ô grid, xem [Field vừa hàng](../components/input-field.md#field-vừa-hàng-full-width-01530).
 
 ```php
 <?= td_icon_picker('menu_icon', [

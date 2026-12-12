@@ -220,6 +220,7 @@ el.presets = [TdDatetimeRange.presets[0], TdDatetimeRange.presets[1]];
 | `open-at` | — | Mốc trống mở ở đâu: `today` \| `min` \| `max` \| một ngày |
 | `required` | — | Bảng dưới |
 | `disabled` | tắt | Khoá (cả qua `<fieldset disabled>`) |
+| `full-width` | không | **0.153.0** Host lấp hết phần còn lại của hàng flex / ô grid chứa nó (`flex: 1 1 auto`, `justify-self: stretch`; `display: block` + `min-inline-size: 0` đã là mặc định). Chỉ CSS, đổi tại chỗ được; vắng = như cũ. Từ PHP: `full_width => true`. Xem [Field vừa hàng](input-field.md#field-vừa-hàng-full-width-01530). |
 | `allow-open-end` | tắt | **0.59.0** Ngày kết thúc có thể trống = "Không hạn" (không bao giờ bắt buộc) — [Không hạn](#không-hạn-allow-open-end-0590). Property `allowOpenEnd`. |
 | `editable` | tắt | **0.63.0** Gõ hai mốc bằng tay trên máy tính (cảm ứng vẫn chạm để mở) — [Gõ tay](#gõ-tay-editable-0630). Bật / tắt lúc chạy → render lại phần ô. Property `editable`. |
 | `error-text` | — | Lỗi của app (hợp đồng lỗi chung; `setError()` / `clearError()`) |

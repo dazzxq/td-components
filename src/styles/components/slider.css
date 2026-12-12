@@ -43,6 +43,12 @@
 		max-width: 100%;
 	}
 
+	/* K-DSU-13: opt-in `full-width` — the host fills its flex row / grid cell (display:block + min-inline-size:0 are already the default); no attribute = no rule matches */
+	td-slider[full-width] {
+		flex: 1 1 auto;
+		justify-self: stretch;
+	}
+
 	.td-slider {
 		--td-slider-h: var(--td-slider-h-md);
 		--td-slider-thumb: var(--td-slider-thumb-md);

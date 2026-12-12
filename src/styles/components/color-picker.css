@@ -35,6 +35,12 @@
 		min-inline-size: 0; /* shrink in grid / flex tracks (ADR 0014 §5) */
 	}
 
+	/* K-DSU-13: opt-in `full-width` — the host fills its flex row / grid cell (display:block + min-inline-size:0 are already the default); no attribute = no rule matches */
+	td-color-picker[full-width] {
+		flex: 1 1 auto;
+		justify-self: stretch;
+	}
+
 	/* v0.136.0: the panel-only palette — a plain column inside the site's popover */
 	td-color-panel {
 		box-sizing: border-box;

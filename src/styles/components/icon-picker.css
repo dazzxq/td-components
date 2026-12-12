@@ -27,6 +27,12 @@
 		min-inline-size: 0; /* shrink in grid / flex tracks (ADR 0014 §5) */
 	}
 
+	/* K-DSU-13: opt-in `full-width` — the host fills its flex row / grid cell (display:block + min-inline-size:0 are already the default); no attribute = no rule matches */
+	td-icon-picker[full-width] {
+		flex: 1 1 auto;
+		justify-self: stretch;
+	}
+
 	/* safety net (ADR 0012): hand-written host before define → reserve one field height (no fake styling) */
 	td-icon-picker:not(:defined):not([data-td-ssr]) {
 		min-height: 2.5rem;

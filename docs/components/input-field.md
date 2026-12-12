@@ -300,6 +300,31 @@ document.getElementById('fs').disabled = true;          // field bị disabled, 
 - `<fieldset disabled>` bao ngoài làm field disabled mà không đổi attribute `disabled` của nó.
 - Khôi phục trạng thái (autofill, back/forward cache): giá trị được đặt lại qua `setValue()`.
 
+<a id="field-vừa-hàng-full-width-01530"></a>
+### Field vừa hàng — `full-width` (0.153.0)
+
+Field nằm trong hàng flex (ô tìm kiếm + nút, thanh bộ lọc) mặc định giữ bề rộng theo nội dung: host là `display: block` nhưng `flex: 0 1 auto`. Thêm attribute `full-width` để host lấp hết phần còn lại của hàng — site không cần CSS cho host:
+
+```html
+<div class="site-row"><!-- display: flex; gap: .5rem -->
+  <td-input-field full-width label="Tìm sản phẩm" name="q"></td-input-field>
+  <td-button>Tìm</td-button>
+</div>
+```
+
+```php
+<?= td_field('q', '', ['label' => 'Tìm sản phẩm', 'full_width' => true]) ?>
+<?= td_dropdown('city', $cities, $city, ['label' => 'Thành phố', 'full_width' => true]) ?>
+```
+
+- **Một tên cho mọi field**: boolean `full-width` (cùng tên với `<td-button full-width>`), trên `td-input-field`, `td-number-input`, `td-dropdown`, `td-datetime-picker`, `td-datetime-range`, `td-chip-input`, `td-tree-select`, `td-color-picker`, `td-scan-input`, `td-icon-picker`, `td-slider`, `td-rich-text`, `td-otp-input`.
+- **Tác dụng**: `flex: 1 1 auto` + `justify-self: stretch` — trong hàng flex host giãn vào chỗ anh em để lại (anh em `flex: none` giữ nguyên bề rộng); trong grid có `justify-items: start` host phủ hết ô. `display: block` và `min-inline-size: 0` (co được trong track) vốn đã là mặc định nên không đổi.
+- **Mặc định không đổi**: không có attribute thì không rule nào khớp. Chỉ CSS (không render lại, đổi tại chỗ được, có tác dụng cả trước khi JS nạp vì SSR in sẵn attribute trên host).
+- **Không phải bề rộng cố định**: muốn field rộng đúng 16rem, đặt class của site lên host (`inline-size` / `flex-basis`). `full-width` chỉ nói "lấp hàng".
+- **Từ PHP**: option `full_width` (truthy) → host `full-width` ở `td_field`, `td_number_input`, `td_dropdown`, `td_multiselect`, `td_tree_select`, `td_datetime_picker` / `td_date`, `td_datetime_range`, `td_scan_input`, `td_color_picker`, `td_icon_picker`, `td_otp_input` (chế độ element). Không truyền / falsy → markup y hệt cũ; `attrs` không đặt được attribute này. Bản native không có host (`td_field` / `td_number_input` không element): class `td-field--full` lên gốc `.td-field` (cùng tác dụng); `td_multiselect` / `td_scan_input` / `td_color_picker` / `td_otp_input` native là `<div>` không phải host của kit nên bỏ qua option.
+- **Không áp dụng** cho: `td-button` (đã có `full-width` riêng, nghĩa khác: nút rộng 100%), `td-choice-group` (có `stretch` cho thanh segmented), `td-media-field` (bề rộng theo `--td-media-field-w`), `td-checkbox` / `td-toggle` / `td-hint` / `td-action-button`.
+- Hàng flex xếp **cột** với `align-items` khác `stretch`: đặt `align-self: stretch` (hoặc `align-items: stretch`) cho host, `full-width` chỉ lo trục chính.
+
 ## Attribute
 
 | Attribute | Kiểu | Mặc định | Mô tả |
@@ -314,6 +339,7 @@ document.getElementById('fs').disabled = true;          // field bị disabled, 
 | `error-text` | string | — | Dòng lỗi (error contract). |
 | `required` | boolean | không | Bắt buộc: dấu `*`, `aria-required`, `valueMissing` khi rỗng. |
 | `disabled` | boolean | không | Tắt ô (cũng có tác dụng qua `<fieldset disabled>`). Không gửi trong form. |
+| `full-width` | boolean | không | **0.153.0** Host lấp hết phần còn lại của hàng flex / ô grid chứa nó (`flex: 1 1 auto`, `justify-self: stretch`; `display: block` + `min-inline-size: 0` đã là mặc định). Chỉ CSS, đổi tại chỗ được; vắng = như cũ. Từ PHP: `full_width => true`. Xem [Field vừa hàng](#field-vừa-hàng-full-width-01530). |
 | `readonly` | boolean | không | Chỉ đọc (vẫn focus được, vẫn gửi trong form). |
 | `max-length` | number | — | Giới hạn ký tự/từ, hiện bộ đếm. Phải là số nguyên dương, khác thì bỏ qua. |
 | `limit-type` | string | `char` | `char` \| `word`. |

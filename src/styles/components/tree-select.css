@@ -18,6 +18,12 @@
 		min-inline-size: 0; /* shrink in grid / flex tracks (ADR 0014 §5, v0.34.0) */
 	}
 
+	/* K-DSU-13: opt-in `full-width` — the host fills its flex row / grid cell (display:block + min-inline-size:0 are already the default); no attribute = no rule matches */
+	td-tree-select[full-width] {
+		flex: 1 1 auto;
+		justify-self: stretch;
+	}
+
 	/* v0.25.0 safety net (ADR 0012): hand-written host before define → one control height reserved */
 	td-tree-select:not(:defined):not([data-td-ssr]) {
 		display: block;

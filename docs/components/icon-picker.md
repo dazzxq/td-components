@@ -272,6 +272,7 @@ icon core (metadata core là của kit) hoặc đã có metadata; sai bất kỳ
 | `required` | — | Rỗng → `valueMissing` ("Vui lòng chọn icon"); ẩn nút xoá |
 | `allow-clear` | bật | `"false"` / `"0"` / `"off"` → không có nút xoá; luôn ẩn khi `required` |
 | `disabled` / `readonly` | — | Không mở popup, không xoá (`<fieldset disabled>` cũng vậy; popup đang mở thì đóng). `readonly` vẫn gửi giá trị, `disabled` không gửi |
+| `full-width` | không | **0.153.0** Host lấp hết phần còn lại của hàng flex / ô grid chứa nó (`flex: 1 1 auto`, `justify-self: stretch`; `display: block` + `min-inline-size: 0` đã là mặc định). Chỉ CSS, đổi tại chỗ được; vắng = như cũ. Từ PHP: `full_width => true`. Xem [Field vừa hàng](input-field.md#field-vừa-hàng-full-width-01530). |
 | `error-text` | — | Lỗi hiển thị (error contract chung) |
 | `helper-text` | — | Gợi ý dưới control (chữ); ẩn khi có lỗi. Xem [Hint](hint.md) |
 | `aria-label` | — | Tên đọc khi không có `label` |

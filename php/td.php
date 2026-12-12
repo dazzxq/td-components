@@ -2220,7 +2220,7 @@ namespace {
         $wrapTaken = [];
         $wrap = td__part_attrs($o['wrap_attrs'] ?? null, ['id', 'class'], $wrapTaken); // v0.145.0 (K6)
         return '<div class="td-field td-field--' . $size . ($type === 'textarea' ? ' td-field--textarea' : '') . ($aff !== null ? ' td-field--affix' : '')
-            . ($float['class'] ?? '') . Td::e(Td::classTokens($o['class'] ?? null)) . '" id="' . Td::e($id) . '"' . $wrap . '>'
+            . (!empty($o['full_width']) ? ' td-field--full' : '') . ($float['class'] ?? '') . Td::e(Td::classTokens($o['class'] ?? null)) . '" id="' . Td::e($id) . '"' . $wrap . '>'
             . ($float !== null ? $control . $label : $label . $control) // v0.58.0: floating → the control (box) before the label
             . '<div class="td-field__footer"' . ($hint === '' && $error === '' ? ' hidden' : '') . '>' . $footer . '</div></div>';
     }
@@ -2301,6 +2301,7 @@ namespace {
                 ? (string) $o['create_label'] : null,
             // v0.152.0 (K-OVR-5): the label on the trigger's row; only 'inline' is printed (anything else = the stacked default)
             'label-position' => ($o['label_position'] ?? null) === 'inline' ? 'inline' : null,
+            'full-width' => !empty($o['full_width']), // K-DSU-13: the host fills its flex row / grid cell (CSS only)
             'helper-text' => $help,
             'error-text' => $error, // v0.145.0 (K9): like helper-text, the component renders its own error on upgrade
         ];
@@ -2323,7 +2324,7 @@ namespace {
             }
             $taken = td__reserve(['id', 'class', 'label', 'placeholder', 'searchable', 'allow-clear', 'create-label', 'name',
                 'value', 'required', 'disabled', 'aria-label', 'aria-labelledby', 'value-key', 'label-key', 'max-height',
-                'error-text', 'helper-text', 'label-position'], $extra, $taken);
+                'error-text', 'helper-text', 'label-position', 'full-width'], $extra, $taken);
         }
         $html .= Td::attrs($extra, $taken) . '>';
         // Visible label for the no-JS select; the upgrade re-renders the host (its own label from `label`).
@@ -2501,12 +2502,13 @@ namespace {
                 'max-items' => Td::intOpt($o['max_items'] ?? null, 1),
                 'close-on-select' => !empty($o['close_on_select']),
                 'density' => ($o['density'] ?? null) === 'compact' ? 'compact' : null, // v0.141.0 (ADR 0051)
+                'full-width' => !empty($o['full_width']), // K-DSU-13: the host fills its flex row / grid cell (CSS only)
                 'helper-text' => $help,
             ], $taken);
             $taken = td__reserve(['id', 'class', 'label', 'placeholder', 'selection-only', 'select-all', 'max-items',
                 'close-on-select', 'name', 'value', 'required', 'disabled', 'aria-label', 'aria-labelledby', 'value-key',
                 'label-key', 'min-chars', 'search-delay', 'allow-create', 'show-on-focus', 'max-length', 'error-text', 'helper-text',
-                'density'],
+                'density', 'full-width'],
                 $extra, $taken);
         } else {
             $html = '<div' . Td::ownAttrs(['class' => 'td-multiselect' . Td::classTokens($o['class'] ?? null), 'id' => $id], $taken);
@@ -2718,10 +2720,11 @@ namespace {
             'value-labels' => $valueLabels,
             'required' => $required,
             'helper-text' => $help,
+            'full-width' => !empty($o['full_width']), // K-DSU-13: the host fills its flex row / grid cell (CSS only)
         ], $taken);
         $taken = td__reserve(['id', 'class', 'label', 'placeholder', 'multiple', 'cascade', 'searchable', 'allow-clear',
             'display', 'name', 'value', 'value-label', 'value-labels', 'required', 'disabled', 'aria-label',
-            'aria-labelledby', 'error-text', 'helper-text'], $extra, $taken);
+            'aria-labelledby', 'error-text', 'helper-text', 'full-width'], $extra, $taken);
         $html .= Td::attrs($extra, $taken) . '>';
         if ($label !== null) {
             $html .= '<label class="td-field__label" for="' . Td::e($id) . '-select">' . Td::e($label)
@@ -3304,6 +3307,7 @@ namespace {
             'helper-text' => $help,
             'error-text' => $error,
             'aria-label' => $aria,
+            'full-width' => !empty($o['full_width']), // K-DSU-13: the host fills its flex row / grid cell (CSS only)
         ], $hostTaken) . '><div class="td-otp"' . $dataLength . '>' . $labelHtml . '<div class="td-otp__box">' . $input . $cells . '</div></div>'
             . $note . '</td-otp-input>';
     }
@@ -3552,7 +3556,7 @@ namespace {
             . '</div>';
         $footer = $error !== null ? '<span class="td-field-error" id="' . $b . '-error" data-for="' . $b . '">' . Td::e($error) . '</span>' : '';
         $footer .= '<div class="td-field__note" id="' . $b . '-note"' . ($hint === null || $error !== null ? ' hidden' : '') . '>' . Td::e($hint ?? '') . '</div>';
-        $inner = '<div class="td-field td-field--' . $size . ' td-number' . ($stepper ? ' td-number--stepper' : '') . ($element ? '' : Td::e(Td::classTokens($o['class'] ?? null))) . '">'
+        $inner = '<div class="td-field td-field--' . $size . ' td-number' . ($stepper ? ' td-number--stepper' : '') . (!$element && !empty($o['full_width']) ? ' td-field--full' : '') . ($element ? '' : Td::e(Td::classTokens($o['class'] ?? null))) . '">'
             . $labelHtml . $box
             . '<div class="td-field__footer"' . ($hint === null && $error === null ? ' hidden' : '') . '>' . $footer . '</div>'
             . '<span class="td-sr-only" id="' . $b . '-status" role="status"></span></div>';
@@ -3589,6 +3593,7 @@ namespace {
             'aria-label' => $aria,
             'stepper' => $stepper,
             'signed' => !empty($o['signed']),
+            'full-width' => !empty($o['full_width']), // K-DSU-13: the host fills its flex row / grid cell (CSS only)
         ], $hostTaken) . '>' . $inner . '</td-number-input>';
     }
 
@@ -4831,6 +4836,7 @@ namespace {
             'helper-text' => $help,
             'error-text' => $error,
             'aria-label' => $aria,
+            'full-width' => !empty($o['full_width']), // K-DSU-13: the host fills its flex row / grid cell (CSS only)
         ], $hostTaken) . '>';
         if (!$multiple) {
             return $host . '<div class="td-scan">' . $labelHtml . $box . '</div>' . $note . '</td-scan-input>';
@@ -4939,11 +4945,12 @@ namespace {
             'error-text' => $error,
             'allow-open-end' => $openEnd,
             'editable' => $editable,
+            'full-width' => !empty($o['full_width']), // K-DSU-13: the host fills its flex row / grid cell (CSS only)
         ], $taken);
         $extra = is_array($o['attrs'] ?? null) ? $o['attrs'] : [];
         $taken = td__reserve(['id', 'class', 'name', 'mode', 'start', 'end', 'start-name', 'end-name', 'label', 'placeholder', 'min',
             'max', 'max-days', 'minute-step', 'form-value-format', 'open-at', 'required', 'disabled', 'helper-text', 'error-text', 'value',
-            'allow-open-end', 'editable'], $extra, $taken);
+            'allow-open-end', 'editable', 'full-width'], $extra, $taken);
         $html .= Td::attrs($extra, $taken) . '>';
 
         $natives = '';
@@ -5065,10 +5072,11 @@ namespace {
             'aria-label' => $aria,
             'clearable' => $clearable,
             'editable' => $editable,
+            'full-width' => !empty($o['full_width']), // K-DSU-13: the host fills its flex row / grid cell (CSS only)
         ], $taken);
         $extra = is_array($o['attrs'] ?? null) ? $o['attrs'] : [];
         $taken = td__reserve(['id', 'class', 'name', 'mode', 'value', 'label', 'placeholder', 'min', 'max', 'minute-step',
-            'form-value-format', 'open-at', 'required', 'disabled', 'helper-text', 'error-text', 'aria-label', 'clearable', 'editable'], $extra, $taken);
+            'form-value-format', 'open-at', 'required', 'disabled', 'helper-text', 'error-text', 'aria-label', 'clearable', 'editable', 'full-width'], $extra, $taken);
         $html .= Td::attrs($extra, $taken) . '>';
 
         $text = $display($v) ?? ($placeholder ?? ($mode === 'datetime' ? Td::DTP_LABELS['placeholder'] : Td::DTP_LABELS['placeholderDate']));
@@ -6488,6 +6496,7 @@ namespace {
             'revealable' => !empty($o['revealable']), // v0.115.0
             'max-length' => $max,
             'minlength' => $minlength,
+            'full-width' => !empty($o['full_width']), // K-DSU-13: the host fills its flex row / grid cell (CSS only)
         ] + $range + [
             'rows' => $rows,
             'field-id' => $callerId,
@@ -6499,7 +6508,7 @@ namespace {
             'disabled', 'readonly', 'max-length', 'limit-type', 'min', 'max', 'step', 'label', 'error-text', 'helper-text', 'field-id',
             'rows', 'validate-on', 'aria-label', 'aria-labelledby', 'autoresize', 'minlength', 'pattern', 'label-mode', 'revealable',
             'prefix', 'suffix', 'prefix-icon', 'suffix-icon', 'unit-label', 'autocomplete', 'inputmode', 'enterkeyhint',
-            'autocapitalize', 'spellcheck', 'autofocus'], $hostTaken);
+            'autocapitalize', 'spellcheck', 'autofocus', 'full-width'], $hostTaken);
         return '<td-input-field' . $hostHtml . '>' . $inner . '</td-input-field>';
     }
 
@@ -9332,6 +9341,7 @@ namespace {
             'helper-text' => $help,
             'error-text' => $error,
             'aria-label' => $aria,
+            'full-width' => !empty($o['full_width']), // K-DSU-13: the host fills its flex row / grid cell (CSS only)
         ], $hostTaken) . '><div class="td-color">' . $labelHtml . $box . '</div>' . $note . '</td-color-picker>';
     }
 
@@ -9760,6 +9770,7 @@ namespace {
             'helper-text' => $help,
             'error-text' => $error,
             'aria-label' => $aria,
+            'full-width' => !empty($o['full_width']), // K-DSU-13: the host fills its flex row / grid cell (CSS only)
         ], $hostTaken) . '>' . $root . $note . '</td-icon-picker>';
     }
 

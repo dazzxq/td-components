@@ -175,6 +175,7 @@ popup cuộn bình thường. Ô / nút ≥ 44px trên màn hình cảm ứng.
 | `presets` | 16 màu | Xem trên |
 | `required` | — | Rỗng → `valueMissing` ("Vui lòng chọn màu"); ẩn nút xoá |
 | `disabled` / `readonly` | — | Không mở popup, không xoá (`<fieldset disabled>` cũng vậy; popup đang mở thì đóng) |
+| `full-width` | không | **0.153.0** Host lấp hết phần còn lại của hàng flex / ô grid chứa nó (`flex: 1 1 auto`, `justify-self: stretch`; `display: block` + `min-inline-size: 0` đã là mặc định). Chỉ CSS, đổi tại chỗ được; vắng = như cũ. Từ PHP: `full_width => true`. Xem [Field vừa hàng](input-field.md#field-vừa-hàng-full-width-01530). |
 | `custom` | bật | `"false"` → chỉ preset |
 | `contrast` | tắt | Hàng tương phản trắng / đen |
 | `eyedropper` | bật | `"false"` → không có nút lấy màu |

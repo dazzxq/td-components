@@ -121,6 +121,7 @@ Form gửi `body=<p>Xin <strong>chào</strong></p>`. `required` + rỗng → for
 | `required` | boolean | — | Rỗng (sau khi bỏ khoảng trắng) → `valueMissing` |
 | `maxlength` | số nguyên > 0 | — | Giới hạn **ký tự hiển thị**, đếm theo code point (emoji = 1); hết đoạn / xuống dòng = 1 |
 | `disabled` | boolean | — | Khoá, không gửi |
+| `full-width` | boolean | không | **0.153.0** Host lấp hết phần còn lại của hàng flex / ô grid chứa nó (`flex: 1 1 auto`, `justify-self: stretch`; `display: block` + `min-inline-size: 0` đã là mặc định). Chỉ CSS, đổi tại chỗ được; vắng = như cũ. Từ PHP: `full_width => true`. Xem [Field vừa hàng](input-field.md#field-vừa-hàng-full-width-01530). |
 | `readonly` | boolean | — | Chỉ đọc, vẫn gửi |
 | `helper-text` | string | — | Gợi ý dưới ô |
 | `error-text` | string | — | Lỗi hiển thị (`aria-invalid`) |

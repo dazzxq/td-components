@@ -308,6 +308,7 @@ lưới ngày**, không qua lưới tháng) → `[data-pick="month"]` → `[data
 | `form-value-format` | `iso` \| `display` \| `db` | `iso` | Định dạng gửi form. Giá trị lạ → `iso`. |
 | `required` | boolean | `false` | Bắt buộc: `valueMissing` khi trống, `aria-required`, dấu `*` trang trí. |
 | `disabled` | boolean | `false` | Vô hiệu hoá (cũng qua `<fieldset disabled>`); đang mở mà bị disable → đóng hộp thoại. |
+| `full-width` | boolean | không | **0.153.0** Host lấp hết phần còn lại của hàng flex / ô grid chứa nó (`flex: 1 1 auto`, `justify-self: stretch`; `display: block` + `min-inline-size: 0` đã là mặc định). Chỉ CSS, đổi tại chỗ được; vắng = như cũ. Từ PHP: `full_width => true`. Xem [Field vừa hàng](input-field.md#field-vừa-hàng-full-width-01530). |
 | `error-text` | string | — | Thông báo lỗi hiển thị (error contract). |
 | `clearable` | boolean | `false` | **0.59.0** Nút xoá ngày trong ô khi có giá trị và không `required` / `disabled` ([mục 9](#9-nút-xoá-ngày-clearable-0590)). Bật / tắt lúc chạy → render lại. Property `clearable`. |
 | `editable` | boolean | `false` | **0.63.0** Gõ ngày bằng tay trên máy tính (cảm ứng vẫn chạm để mở lịch) — [mục 11](#11-gõ-tay-editable-0630). Bật / tắt lúc chạy → render lại phần ô. Property `editable`. |

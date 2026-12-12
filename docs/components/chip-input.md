@@ -216,6 +216,7 @@ import module (ví dụ script không phải module chạy trước). Khi phần
 | `placeholder` | string | — | Placeholder của ô nhập (không bao giờ dùng làm tên truy cập). |
 | `required` | boolean | `false` | Cần ít nhất 1 mục (`valueMissing`), `aria-required`, dấu `*`. |
 | `disabled` | boolean | `false` | Vô hiệu ô nhập và nút xoá chip (cũng qua `<fieldset disabled>`). |
+| `full-width` | boolean | không | **0.153.0** Host lấp hết phần còn lại của hàng flex / ô grid chứa nó (`flex: 1 1 auto`, `justify-self: stretch`; `display: block` + `min-inline-size: 0` đã là mặc định). Chỉ CSS, đổi tại chỗ được; vắng = như cũ. Từ PHP: `full_width => true`. Xem [Field vừa hàng](input-field.md#field-vừa-hàng-full-width-01530). |
 | `error-text` | string | — | Thông báo lỗi hiển thị (error contract). |
 | `max-items` | number | không giới hạn | Số mục tối đa (≥ 1). |
 | `min-chars` | number | `1` | Số ký tự tối thiểu trước khi tìm (≥ 0). |

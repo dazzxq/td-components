@@ -282,6 +282,7 @@ Chữ `prefix` / `suffix` có từ 0.30. Từ 0.55.0 thêm **icon** và **phần
 | `aria-label` | string | — | Tên truy cập khi không có `label`. |
 | `stepper` | boolean | — | 0.49.0: nút − / + quanh ô ([mục 8](#8-stepper)). Thuộc tính cấu trúc: bật / tắt lúc chạy → vẽ lại, giữ giá trị + focus. |
 | `signed` | boolean | — | 0.59.0: hiện `+` trước số dương ([mục 2b](#2b-hiện-dấu--cho-số-dương-signed-0590)); chỉ hiển thị, giá trị gửi đi không đổi. Đổi lúc chạy: tại chỗ. Property `signed`. |
+| `full-width` | boolean | không | **0.153.0** Host lấp hết phần còn lại của hàng flex / ô grid chứa nó (`flex: 1 1 auto`, `justify-self: stretch`; `display: block` + `min-inline-size: 0` đã là mặc định). Chỉ CSS, đổi tại chỗ được; vắng = như cũ. Từ PHP: `full_width => true`. Xem [Field vừa hàng](input-field.md#field-vừa-hàng-full-width-01530). |
 
 Dấu phân cách là attribute — kit **không đọc** cài đặt tiền tệ nào của site (đó là logic của app).
 

@@ -215,6 +215,7 @@ Lỗi = viền núm màu lỗi + `aria-invalid`/`aria-errormessage`/`aria-descri
 | `show-step-labels` | boolean | không | Hiện min/max dưới thanh (bị bỏ qua khi vạch chia được vẽ). |
 | `show-step-marks` | boolean | không | Vạch + nhãn cho mỗi bước (chỉ khi ≤ 50 bước). |
 | `disabled` | boolean | không | Tắt (cũng qua `<fieldset disabled>`). |
+| `full-width` | boolean | không | **0.153.0** Host lấp hết phần còn lại của hàng flex / ô grid chứa nó (`flex: 1 1 auto`, `justify-self: stretch`; `display: block` + `min-inline-size: 0` đã là mặc định). Chỉ CSS, đổi tại chỗ được; vắng = như cũ. Từ PHP: `full_width => true`. Xem [Field vừa hàng](input-field.md#field-vừa-hàng-full-width-01530). |
 | `error-text` | string | — | Dòng lỗi (error contract). |
 | `id` | string | tự sinh `td-td-slider-{n}` | Tự gán nếu thiếu; id con: `{id}-label`, `{id}-control`, `{id}-error`, `{id}-note` (khi có `helper-text`). |
 | `range` | boolean | không | **0.137.0** Hai núm Từ / Đến ([Hai đầu](#hai-đầu-range-khoảng-giá)). Đổi lúc chạy thì render lại. |

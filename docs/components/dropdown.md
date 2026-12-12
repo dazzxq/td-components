@@ -259,6 +259,7 @@ Cần một `<select>` **native** (không menu tự vẽ, không tìm kiếm) nh
 | `label-key` | string | `label` | Key trong object option dùng làm chữ hiển thị. |
 | `required` | boolean | `false` | Bắt buộc chọn: `valueMissing` khi trống, `aria-required`, dấu `*` trang trí trong label. |
 | `disabled` | boolean | `false` | Vô hiệu hoá (cũng tự vô hiệu trong `<fieldset disabled>`). Đang mở mà bị disable → đóng. |
+| `full-width` | boolean | không | **0.153.0** Host lấp hết phần còn lại của hàng flex / ô grid chứa nó (`flex: 1 1 auto`, `justify-self: stretch`; `display: block` + `min-inline-size: 0` đã là mặc định). Chỉ CSS, đổi tại chỗ được; vắng = như cũ. Từ PHP: `full_width => true`. Xem [Field vừa hàng](input-field.md#field-vừa-hàng-full-width-01530). |
 | `error-text` | string | — | Thông báo lỗi hiển thị (error contract). |
 | `create-label` | string | — | Bật dòng hành động "Thêm mới" cố định ở đáy menu với chữ này (0.22.0). Rỗng / vắng = tắt. Xem [mục 10](#10-dòng--thêm-mới-ở-cuối-menu-create-label-0220). |
 | `label-position` | `inline` | — (nhãn trên trigger) | **0.152.0** Nhãn cùng hàng với trigger, ở phía đầu dòng; trigger giãn hết phần còn lại. Chỉ `inline` có tác dụng, giá trị khác / vắng = bố cục xếp chồng như cũ. Chỉ CSS (không render lại, đổi tại chỗ được); `<label for>` và thứ tự DOM giữ nguyên. Hẹp: hàng tự xuống dòng, xem [Nhãn cùng hàng](#nhãn-cùng-hàng-label-positioninline-01520). Từ PHP: `label_position => 'inline'`. |
