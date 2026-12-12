@@ -2517,6 +2517,25 @@ window.__contrastSetup = async (i, theme, backdrop, hideInk) => {
     ink.label = getComputedStyle(probe).color;
     probe.remove();
   }
+  // Wait for running animations / transitions on the measured element, its ancestors and its subtree (a popup fade-in can
+  // outlast the fixed settle delay on a slow CI engine: opacity 0.999991 was a flake). Real fades still fail: the opacity
+  // check below stays strict (=== 1) once the animations have finished.
+  const settleAnimations = async () => {
+    const rel = (t) => !!t && (t.contains(el) || el.contains(t));
+    for (let pass = 0; pass < 5; pass++) {
+      const running = document.getAnimations().filter((a) => {
+        if (a.playState === 'finished' || a.playState === 'idle') return false;
+        const t = a.effect && a.effect.target;
+        return rel(t);
+      });
+      if (!running.length) return;
+      await Promise.race([
+        Promise.allSettled(running.map((a) => a.finished)),
+        new Promise((r) => setTimeout(r, 3000)),
+      ]);
+    }
+  };
+  await settleAnimations();
   let op = 1;
   for (let n = el; n; n = n.parentElement) op = Math.min(op, Number(getComputedStyle(n).opacity));
   if (hideInk) el.classList.add('td-contrast-probe-noink');
