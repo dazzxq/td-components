@@ -163,7 +163,7 @@
 		align-items: center;
 		justify-content: center;
 		max-width: 92vw;
-		max-height: 88vh;
+		max-height: min(88vh, calc(100vh - var(--td-overlay-inset-block-start)));
 		touch-action: none; /* pinch / pan / swipe are handled with Pointer Events */
 		translate: 0 0;
 		transition:
@@ -389,7 +389,7 @@
 	.td-lightbox__img {
 		display: block;
 		max-width: 92vw;
-		max-height: 88vh;
+		max-height: min(88vh, calc(100vh - var(--td-overlay-inset-block-start)));
 		object-fit: contain;
 		user-select: none;
 		transition: opacity var(--td-lb-dur) var(--td-lb-ease);
@@ -431,7 +431,7 @@
 	.td-lightbox__video-el {
 		display: block;
 		max-width: 92vw;
-		max-height: 88vh;
+		max-height: min(88vh, calc(100vh - var(--td-overlay-inset-block-start)));
 		background: #000;
 	}
 
@@ -797,7 +797,7 @@
 			inset-block: auto 0;
 			inset-inline: 0;
 			width: auto;
-			max-height: 72dvh;
+			max-height: min(72dvh, calc(100dvh - var(--td-overlay-inset-block-start)));
 			padding-block-start: 0;
 			border-start-start-radius: var(--td-radius-lg);
 			border-start-end-radius: var(--td-radius-lg);

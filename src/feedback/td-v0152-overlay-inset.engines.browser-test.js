@@ -108,6 +108,15 @@ describe('--td-overlay-inset-block-start', () => {
     }
   });
 
+  it('a tall bar (300px): the lightbox 88vh media / 72dvh sheet bounds are capped by the shifted root', async () => {
+    html.style.setProperty(TOKEN, '300px');
+    const { lightbox } = await openAll();
+    const cap = (sel) => [...lightbox.querySelectorAll(sel)].map((el) => parseFloat(getComputedStyle(el).maxHeight)).filter((v) => !Number.isNaN(v));
+    for (const v of [...cap('.td-lightbox__stage'), ...cap('.td-lightbox__img'), ...cap('.td-lightbox__video-el'), ...cap('.td-lightbox__panel')]) {
+      expect(v <= innerHeight - 300 + 0.75, 'max-height ' + v + ' <= ' + (innerHeight - 300)).to.equal(true);
+    }
+  });
+
   it('toast root starts at 40; a top toast sits below the bar, a bottom toast does not move', async () => {
     const top = async () => {
       TdToast.show('top', 'info', { duration: 60000, placement: 'top-end' });
