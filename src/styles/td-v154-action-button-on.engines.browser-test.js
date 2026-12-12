@@ -13,6 +13,7 @@ const wait = (ms = 0) => new Promise((r) => setTimeout(r, ms));
 const extra = [];
 afterEach(async () => { extra.splice(0).forEach((f) => f()); await resetMouse(); });
 const cs = (el) => getComputedStyle(el);
+const TRANSPARENT = 'rgba(0, 0, 0, 0)';
 
 function mount(markup, vars = {}) {
   const wrap = document.createElement('div');
@@ -22,14 +23,20 @@ function mount(markup, vars = {}) {
   extra.push(() => wrap.remove());
   return wrap;
 }
+// hover, then wait for the background transition to settle (the control fades its fill)
 async function hover(el) {
   const r = el.getBoundingClientRect();
   await sendMouse({ type: 'move', position: [Math.round(r.left + r.width / 2), Math.round(r.top + r.height / 2)] });
-  await wait(30);
+  let last = '';
+  for (let i = 0; i < 40; i++) {
+    await wait(50);
+    const now = cs(el).backgroundColor;
+    if (now === last && now !== TRANSPARENT) return;
+    last = now;
+  }
 }
 const btn = (pressed, tone = '') => '<button type="button" class="td-btn td-btn--action td-btn--md' + (tone ? ' td-btn--action-' + tone : '') +
   '" aria-label="x"' + (pressed === null ? '' : ' aria-pressed="' + pressed + '"') + '><span class="td-btn__label"></span></button>';
-const TRANSPARENT = 'rgba(0, 0, 0, 0)';
 
 describe('v0.154.0 td-action-button toggled look (K-DSU-3)', () => {
   it('default: aria-pressed="true" looks exactly like "false" / absent (bg, radius, hover fill)', async () => {
