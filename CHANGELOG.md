@@ -4,6 +4,11 @@ All notable changes to **td-components** are documented here.
 
 ## Unreleased
 
+### Docs
+- Docs: tổ chức lại docs (AGENTS.md, docs-standard.md, lớp QA, roadmap Now/Next/Later, dọn plans).
+
+## 0.151.0
+
 ### Fixed
 - CSS theo component (K10, dcms2): closure của key `lightbox` bỏ `button.css` + `spinner.css` (lightbox chỉ in
   `.td-lightbox__btn` / `.td-lightbox__spinner`, không in `.td-btn` / `.td-spinner`; nạp `button.css` làm `.td-btn--lg`
@@ -12,7 +17,7 @@ All notable changes to **td-components** are documented here.
   tên + đường dẫn `dist/css/components/check.css`, ghi rõ trong [guide](docs/guides/css-per-component.md#css-per-component-rules). Test node khoá.
 
 ### Docs
-- Docs: tổ chức lại docs (AGENTS.md, docs-standard.md, lớp QA, roadmap Now/Next/Later, dọn plans).
+- Guide [public-site](docs/guides/public-site.md#public-site-z-index): dropdown của site đặt cứng z-index lấy theo token `--td-z-tooltip` (ghi chú từ dcms2).
 
 ## 0.150.0
 

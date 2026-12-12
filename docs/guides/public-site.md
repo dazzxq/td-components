@@ -90,6 +90,8 @@ Lớp nổi của kit lấy z-index từ token `--td-z-*`; từ 0.150.0 chúng n
 10450, loading 10480, toast 10500, tooltip 10510) nên đè được header cố định thường gặp (999 / 9999). Header của site cao
 hơn nữa thì **dịch cả bộ** token lên cùng một khoảng, giữ thứ tự, đừng đổi riêng một token
 ([Token › Z-index](../reference/tokens.md#z-index)). Site đã tự cộng +10000 trước 0.150.0 nên bỏ phần ghi đè đó.
+Dropdown / menu của site đặt cứng z-index (ví dụ 10010) sẽ chìm dưới modal / khung editor của kit: lấy theo token,
+ví dụ `z-index: calc(var(--td-z-tooltip) + 1)` cho lớp phải nằm trên mọi lớp nổi của kit.
 
 ## Xem thêm
 
