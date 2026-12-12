@@ -404,6 +404,7 @@
     "td-field--always-float",
     "td-field--editable",
     "td-field--floating",
+    "td-field--full",
     "td-field--lg",
     "td-field--ph-label",
     "td-field--sm",

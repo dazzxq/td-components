@@ -7,6 +7,17 @@ All notable changes to **td-components** are documented here.
 ### Docs
 - Docs: tổ chức lại docs (AGENTS.md, docs-standard.md, lớp QA, roadmap Now/Next/Later, dọn plans).
 
+## 0.153.0
+
+dsuite: hook công khai thay override kit (đợt P1).
+
+### Added
+- **button:** thêm `setButtonLabel(target, text)` (module `button-busy` + barrel, K-DSU-16): đổi chữ nút `.td-btn` thường (PHP `td_button()`, markup viết tay) hoặc host `<td-button>` / `<td-action-button>` mà site không phải chạm `.td-btn__label`. Chỉ ghi text (`textContent`, không HTML); nút / icon / spinner / focus giữ nguyên; host thì đặt attribute `label`. Không đổi mặc định. Tài liệu: Button › "Đổi chữ bằng code", guide button-async; thay `.td-btn__spinner.hidden` bằng `setButtonBusy` / `loading`. [ADR 0057](docs/internal/decisions/0057-button-label-helper.md) (Amends 0043).
+- **Thuộc tính `full-width` cho field (K-DSU-13):** boolean, cùng tên với `td-button`, trên `td-input-field`, `td-number-input`, `td-dropdown`, `td-datetime-picker`, `td-datetime-range`, `td-chip-input`, `td-tree-select`, `td-color-picker`, `td-scan-input`, `td-icon-picker`, `td-slider`, `td-rich-text`, `td-otp-input`, `td-dropzone`, `td-check-matrix`: host lấp hết phần còn lại của hàng flex / ô grid chứa nó (`flex: 1 1 auto`, `justify-self: stretch`). Chỉ CSS, không thêm token, đổi tại chỗ được, có tác dụng cả trước khi JS nạp; không có attribute thì không rule nào khớp nên mặc định không đổi. PHP: option `full_width` → host `full-width` (chế độ element); bản native của `td_field` / `td_number_input` thêm class `td-field--full` lên `.td-field`; markup mặc định giống hệt cũ. Công thức + danh sách: [input-field › full-width](docs/components/input-field.md#field-vừa-hàng-full-width-01530).
+- **td-tabs: số đếm dạng chấm (K-DSU-9):** thẻ có `countStyle: 'dot'` (dữ liệu `tabs`, tham số thứ 5 của `setTabCount(tabId, count, tone, countLabel, countStyle)`, `data-count-style="dot"` trên `<a>` server in sẵn) vẽ số đếm thành một chấm đặc 8px, không hiện chữ số; tên truy cập vẫn đọc số hoặc `countLabel`. Màu theo `tone` từ token có sẵn (`--td-badge-{tone}-ink`, neutral `--td-badge-neutral-fg`), không có token mới. Không có `countStyle` thì viên thuốc y như cũ.
+- **PHP `td_tabs()` (K-DSU-24):** in sẵn `<td-tabs>` + hàng thẻ `.td-tabs` đúng như td-tabs dựng (viên chỉ báo, nút thẻ, icon, nhãn, viên số đếm / chấm, thẻ khoá), để trang đúng cao, đúng chỗ trước khi JS tới. Escape bằng `Td::e`, allowlist `tone` / `size` / `layout` / `count_style`, `icon` chỉ nhận tên registry, tối đa 50 thẻ. Chỉ chế độ tablist; td-tabs không đọc hàng này, site vẫn gán `tabs`. [Tabs › PHP](docs/components/tabs.md#php-td_tabs).
+- **Modal: tay cầm tới nút action + `labelledBy` (K-DSU-15):** site không còn phải query `.td-modal__footer button` hay vá `aria-*` của dialog. `actions[].id` đặt tên cho action; `TdModal.getAction(id, ref)` trả nút đã dựng (`ref` = id hoặc chỉ số); `TdModal.setActionState(id, ref, { busy, disabled, label })` đổi trạng thái nút lúc modal đang mở (`disabled` = trạng thái gốc như `setActionDisabled`, `busy` khoá các action khác + X + Escape như `onClick` trả Promise, hai nguồn bận độc lập, `label` là text và tương thích `shortLabel`). Tuỳ chọn `labelledBy` (id phần tử trong body) đặt `aria-labelledby` thay `aria-label`; id không thuộc body → `console.warn`, giữ tên mặc định. Mọi thứ đều opt-in, mặc định không đổi; `setActionDisabled` giữ nguyên. Budget kích thước `./modal` nâng 27.0 → 27.5 KiB gz.
+
 ## 0.152.0
 
 dsuite-platform: kit thay cho override CSS của site/gói.

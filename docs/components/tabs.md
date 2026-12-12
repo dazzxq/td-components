@@ -498,7 +498,7 @@ cột hẹp của trang desktop cũng đúng như trên điện thoại.
   trong repo kit chỉ dùng cho test (không nằm trong gói npm).
 
 <a id="php-td_tabs"></a>
-## PHP: `td_tabs()` (K-DSU-24)
+## PHP: `td_tabs()` (K-DSU-24, 0.153.0)
 
 Server in sẵn **hàng thẻ** để trang đúng cao, đúng chỗ trước khi JS tới (không xô trang, không chớp), thay cho việc tự viết `.td-tabs*` trong Blade / PHP.
 

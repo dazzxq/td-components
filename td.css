@@ -868,6 +868,14 @@
 		min-inline-size: 0; /* shrink in grid / flex tracks (ADR 0014 §5, v0.34.0) */
 	}
 
+	/* K-DSU-13: opt-in `full-width` — the host fills its flex row / grid cell (display:block + min-inline-size:0 are already the default); no attribute = no rule matches */
+	td-input-field[full-width],
+	.td-field--full { /* PHP td_field / td_number_input without element mode: the bare .td-field root has no host */
+		flex: 1 1 auto;
+		justify-self: stretch;
+		min-inline-size: 0;
+	}
+
 	/* v0.25.0 safety net (ADR 0012): hand-written host before define → reserve one field height (no fake styling) */
 	td-input-field:not(:defined):not([data-td-ssr]) {
 		display: block;
@@ -3521,6 +3529,12 @@
 		max-width: 100%;
 	}
 
+	/* K-DSU-13: opt-in `full-width` — the host fills its flex row / grid cell (display:block + min-inline-size:0 are already the default); no attribute = no rule matches */
+	td-slider[full-width] {
+		flex: 1 1 auto;
+		justify-self: stretch;
+	}
+
 	.td-slider {
 		--td-slider-h: var(--td-slider-h-md);
 		--td-slider-thumb: var(--td-slider-thumb-md);
@@ -4495,6 +4509,31 @@
 	.td-tabs__count[data-tone="warning"] { --_td-tabs-count-bg: var(--td-badge-warning-bg); --_td-tabs-count-fg: var(--td-badge-warning-fg); --_td-tabs-count-edge: var(--td-badge-warning-border); }
 	.td-tabs__count[data-tone="danger"] { --_td-tabs-count-bg: var(--td-badge-danger-bg); --_td-tabs-count-fg: var(--td-badge-danger-fg); --_td-tabs-count-edge: var(--td-badge-danger-border); }
 
+	/* K-DSU-9: opt-in `data-count-style="dot"` (tab data `countStyle: 'dot'`): the count is a small solid dot, no number is drawn (the
+	   markup holds only the clipped ", " + the screen-reader text, so the accessible name still reads "Label, 12"). Same private
+	   properties, no new public token: the fill is the tone's solid accent `--td-badge-{tone}-ink` (neutral: `--td-badge-neutral-fg`),
+	   which a site recolours through the badge tokens. It never changes the tab's height (it is shorter than a label line). */
+	.td-tabs__count[data-count-style="dot"],
+	.td-tabs--sm .td-tabs__count[data-count-style="dot"] {
+		--_td-tabs-dot: var(--td-badge-neutral-fg);
+
+		min-inline-size: 0;
+		inline-size: 0.5rem;
+		block-size: 0.5rem;
+		margin-block: 0;
+		padding: 0;
+		font-size: 0;
+		line-height: 0;
+		background-color: var(--_td-tabs-dot);
+		border: 0;
+	}
+
+	.td-tabs__count[data-count-style="dot"][data-tone="info"] { --_td-tabs-dot: var(--td-badge-info-ink); }
+	.td-tabs__count[data-count-style="dot"][data-tone="success"] { --_td-tabs-dot: var(--td-badge-success-ink); }
+	.td-tabs__count[data-count-style="dot"][data-tone="warning"] { --_td-tabs-dot: var(--td-badge-warning-ink); }
+	.td-tabs__count[data-count-style="dot"][data-tone="danger"] { --_td-tabs-dot: var(--td-badge-danger-ink); }
+	.td-tabs__tab[aria-disabled="true"] .td-tabs__count[data-count-style="dot"] { --_td-tabs-dot: var(--td-tabs-fg-disabled); }
+
 	/* the visually hidden ", " that makes the tab's accessible name read "Label, 12" (name from content: clipped, NOT display:none /
 	   aria-hidden, which would drop it from the name) */
 	.td-tabs__count-sep,
@@ -4577,6 +4616,10 @@
 			border-color: ButtonText; /* the fill is forced away: keep the pill's edge */
 		}
 
+		.td-tabs__count[data-count-style="dot"] {
+			background-color: ButtonText; /* K-DSU-9: a system colour survives forced colors; the dot has no border */
+		}
+
 		.td-tabs {
 			border: 1px solid CanvasText;
 		}
@@ -4600,6 +4643,10 @@
 
 		.td-tabs__tab[aria-disabled="true"] .td-tabs__count {
 			border-color: GrayText;
+		}
+
+		.td-tabs__tab[aria-disabled="true"] .td-tabs__count[data-count-style="dot"] {
+			background-color: GrayText;
 		}
 	}
 
@@ -7296,6 +7343,12 @@
 		min-inline-size: 0; /* shrink in grid / flex tracks (ADR 0014 §5, v0.34.0) */
 	}
 
+	/* K-DSU-13: opt-in `full-width` — the host fills its flex row / grid cell (display:block + min-inline-size:0 are already the default); no attribute = no rule matches */
+	td-dropdown[full-width] {
+		flex: 1 1 auto;
+		justify-self: stretch;
+	}
+
 	/*
 	 * v0.152.0 (K-OVR-5): `label-position="inline"` — the label on the inline-start side of the trigger on ONE row, the
 	 * trigger takes the rest. CSS only (DOM order, the label's `for`, ids and focus order are the stacked layout's), keyed on
@@ -9307,6 +9360,12 @@
 		font-family: var(--td-font-sans); /* the error-contract note sits outside .td-dtp */
 	}
 
+	/* K-DSU-13: opt-in `full-width` — the host fills its flex row / grid cell (display:block + min-inline-size:0 are already the default); no attribute = no rule matches */
+	td-datetime-picker[full-width] {
+		flex: 1 1 auto;
+		justify-self: stretch;
+	}
+
 	/*
 	 * v0.56.0 pre-upgrade parity (ADR 0025 kind (a), CHANGELOG v0.56.0 D7): php td_datetime_picker() /
 	 * td_date() print a native date / datetime-local input (the no-JS field) next to the trigger. Until the element is
@@ -11135,6 +11194,12 @@
 		font-family: var(--td-font-sans); /* the error-contract note sits outside .td-chip-input */
 	}
 
+	/* K-DSU-13: opt-in `full-width` — the host fills its flex row / grid cell (display:block + min-inline-size:0 are already the default); no attribute = no rule matches */
+	td-chip-input[full-width] {
+		flex: 1 1 auto;
+		justify-self: stretch;
+	}
+
 	.td-chip-input {
 		box-sizing: border-box;
 		display: block;
@@ -12507,6 +12572,12 @@
 		min-inline-size: 0; /* shrink in grid / flex tracks (ADR 0014 §5, v0.34.0) */
 		font-family: var(--td-font-sans); /* the error-contract note sits inside .td-dropzone, but be explicit */
 		container: td-dropzone / inline-size; /* v0.34.0: needs its width from the parent */
+	}
+
+	/* K-DSU-13: opt-in `full-width` — the host fills its flex row / grid cell (display:block + min-inline-size:0 are already the default); no attribute = no rule matches */
+	td-dropzone[full-width] {
+		flex: 1 1 auto;
+		justify-self: stretch;
 	}
 
 	.td-dropzone {
@@ -14649,6 +14720,12 @@
 		min-inline-size: 0; /* shrink in grid / flex tracks (ADR 0014 §5, v0.34.0) */
 	}
 
+	/* K-DSU-13: opt-in `full-width` — the host fills its flex row / grid cell (display:block + min-inline-size:0 are already the default); no attribute = no rule matches */
+	td-otp-input[full-width] {
+		flex: 1 1 auto;
+		justify-self: stretch;
+	}
+
 	.td-otp {
 		--_td-otp-n: 6;
 
@@ -15698,6 +15775,12 @@
 		min-inline-size: 0; /* shrink in grid / flex tracks (ADR 0014 §5, v0.34.0) */
 	}
 
+	/* K-DSU-13: opt-in `full-width` — the host fills its flex row / grid cell (display:block + min-inline-size:0 are already the default); no attribute = no rule matches */
+	td-tree-select[full-width] {
+		flex: 1 1 auto;
+		justify-self: stretch;
+	}
+
 	/* v0.25.0 safety net (ADR 0012): hand-written host before define → one control height reserved */
 	td-tree-select:not(:defined):not([data-td-ssr]) {
 		display: block;
@@ -16250,6 +16333,12 @@
 	td-number-input {
 		display: block;
 		min-inline-size: 0; /* shrink in grid / flex tracks (ADR 0014 §5, v0.34.0) */
+	}
+
+	/* K-DSU-13: opt-in `full-width` — the host fills its flex row / grid cell (display:block + min-inline-size:0 are already the default); no attribute = no rule matches */
+	td-number-input[full-width] {
+		flex: 1 1 auto;
+		justify-self: stretch;
 	}
 
 	/* ADR 0012 safety net: hand-written host before define → reserve one field height (no fake styling) */
@@ -20938,6 +21027,12 @@
 		container: td-scan-input / inline-size;
 	}
 
+	/* K-DSU-13: opt-in `full-width` — the host fills its flex row / grid cell (display:block + min-inline-size:0 are already the default); no attribute = no rule matches */
+	td-scan-input[full-width] {
+		flex: 1 1 auto;
+		justify-self: stretch;
+	}
+
 	/* safety net (ADR 0012): hand-written host before define → reserve one field height (no fake styling) */
 	td-scan-input:not(:defined):not([data-td-ssr]) {
 		min-height: 2.5rem;
@@ -21568,6 +21663,12 @@
 		display: block;
 		min-inline-size: 0; /* shrink in grid / flex tracks (ADR 0014 §5) */
 		font-family: var(--td-font-sans);
+	}
+
+	/* K-DSU-13: opt-in `full-width` — the host fills its flex row / grid cell (display:block + min-inline-size:0 are already the default); no attribute = no rule matches */
+	td-datetime-range[full-width] {
+		flex: 1 1 auto;
+		justify-self: stretch;
 	}
 
 	/* hand-written host before define: keep the field's height (no fake style) */
@@ -23663,6 +23764,12 @@
 		container: td-check-matrix / inline-size;
 	}
 
+	/* K-DSU-13: opt-in `full-width` — the host fills its flex row / grid cell (display:block + min-inline-size:0 are already the default); no attribute = no rule matches */
+	td-check-matrix[full-width] {
+		flex: 1 1 auto;
+		justify-self: stretch;
+	}
+
 	.td-check-matrix {
 		box-sizing: border-box;
 		display: flex;
@@ -24442,6 +24549,12 @@
 		min-inline-size: 0; /* shrink in grid / flex tracks (ADR 0014 §5) */
 	}
 
+	/* K-DSU-13: opt-in `full-width` — the host fills its flex row / grid cell (display:block + min-inline-size:0 are already the default); no attribute = no rule matches */
+	td-color-picker[full-width] {
+		flex: 1 1 auto;
+		justify-self: stretch;
+	}
+
 	/* v0.136.0: the panel-only palette — a plain column inside the site's popover */
 	td-color-panel {
 		box-sizing: border-box;
@@ -25101,6 +25214,12 @@
 	td-icon-picker {
 		display: block;
 		min-inline-size: 0; /* shrink in grid / flex tracks (ADR 0014 §5) */
+	}
+
+	/* K-DSU-13: opt-in `full-width` — the host fills its flex row / grid cell (display:block + min-inline-size:0 are already the default); no attribute = no rule matches */
+	td-icon-picker[full-width] {
+		flex: 1 1 auto;
+		justify-self: stretch;
 	}
 
 	/* safety net (ADR 0012): hand-written host before define → reserve one field height (no fake styling) */
@@ -26946,6 +27065,12 @@
 	td-rich-text {
 		display: block;
 		min-inline-size: 0; /* shrink in grid / flex tracks (ADR 0014 §5) */
+	}
+
+	/* K-DSU-13: opt-in `full-width` — the host fills its flex row / grid cell (display:block + min-inline-size:0 are already the default); no attribute = no rule matches */
+	td-rich-text[full-width] {
+		flex: 1 1 auto;
+		justify-self: stretch;
 	}
 
 	td-rich-text:not(:defined) {
