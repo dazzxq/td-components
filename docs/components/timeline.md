@@ -169,7 +169,7 @@ detailsLoading, detailsError, retry, more, moreError, loaded }`. Đổi trước
 
 `--td-timeline-marker` (28px), `--td-timeline-line` (2px), `--td-timeline-gap`; màu (theo theme):
 `--td-timeline-marker-{bg,fg,border}`, `--td-timeline-connector`, `--td-timeline-day-fg`. Tông dùng `--td-alert-*`.
-Xem [theming](../customization/theming.md). Host là container `td-timeline / inline-size`: < 480px giờ xuống dưới tiêu đề.
+Xem [theming](../customization/theming.md). 0.152.0: link `a.td-timeline__title` / `a.td-timeline__actor` đọc `--td-inline-link-decoration` / `-hover-decoration` / `-hover-fg` (bỏ gạch chân, đổi màu hover; mặc định không đổi), xem [Link trong dòng chữ](../customization/styling.md#link-trong-dòng-chữ). Host là container `td-timeline / inline-size`: < 480px giờ xuống dưới tiêu đề.
 
 ## PHP — `td_timeline()`
 

@@ -16,6 +16,7 @@ không đủ và bạn cần viết selector CSS chạm vào component. Bạn s�
 - [Giá trị per-instance bằng CSSOM (không `style=""`)](#giá-trị-per-instance-bằng-cssom-không-style)
 - [Nhắm một instance duy nhất](#nhắm-một-instance-duy-nhất)
 - [Override an toàn và override dễ vỡ](#override-an-toàn-và-override-dễ-vỡ)
+- [Link trong dòng chữ](#link-trong-dòng-chữ)
 - [Font](#font)
 - [Dùng lại công thức bề mặt cho phần tử của site](#dùng-lại-công-thức-bề-mặt-cho-phần-tử-của-site)
 - [Sống chung với CSS sẵn có của site (kể cả Tailwind)](#sống-chung-với-css-sẵn-có-của-site-kể-cả-tailwind)
@@ -303,6 +304,38 @@ surfaces**: nền + viền mảnh + một shadow mềm, blur 12px nhẹ), dùng 
   một utility Tailwind thắng kit, dùng CSS không layer hoặc khai báo thứ tự layer như ở
   [trên](#nếu-site-dùng-layer).
 - Đừng thêm class Tailwind vào phần tử **bên trong** component: chúng mất khi render lại (xem đầu trang). Đặt trên host.
+
+## Link trong dòng chữ
+
+Mọi link nằm giữa chữ của kit mặc định **gạch chân**, giữ màu chữ quanh nó (hoặc accent), hover chỉ dày nét gạch (một số
+link). Site muốn link không gạch chân, đổi màu khi hover: đặt token, **không** viết lại selector của kit.
+
+| Token | Mặc định (không đặt) | Tác dụng |
+|---|---|---|
+| `--td-inline-link-decoration` | `underline` | `text-decoration-line` lúc nghỉ (`none` = bỏ gạch chân) |
+| `--td-inline-link-hover-decoration` | theo `--td-inline-link-decoration` | `text-decoration-line` khi hover (chuột / trackpad) |
+| `--td-inline-link-hover-fg` | màu lúc nghỉ của chính link đó | Màu chữ khi hover |
+
+Áp cho: link trong `<td-hint>` ([hint](../components/hint.md)) và gợi ý của `.td-setting-row`, `.td-form-summary__link`
+([form-validation](../components/form-validation.md)), link `a[href]` trong `.td-hovercard` ([hovercard](../components/hovercard.md); link-nút `.td-btn` trong card không đổi),
+`a.td-timeline__title` / `a.td-timeline__actor` ([timeline](../components/timeline.md)), `a.td-media-picker__usage`
+([media-picker](../components/media-picker.md)). **Không** áp cho link trong vùng soạn của [rich-text](../components/rich-text.md)
+(đó là nội dung bài, giữ nguyên để WYSIWYG). Không đặt token nào thì giao diện y như trước; hover trên cảm ứng không đổi
+(chỉ áp trên con trỏ mịn).
+
+```css
+/* CSS của site, không layer: link không gạch chân, hover đổi màu + hiện gạch chân */
+:root {
+  --td-inline-link-decoration: none;
+  --td-inline-link-hover-decoration: underline;
+  --td-inline-link-hover-fg: #1d4ed8;
+}
+/* chỉ một vùng */
+.dashboard { --td-inline-link-decoration: none; }
+```
+
+Chỉ đặt `--td-inline-link-decoration: none` thì hover cũng không gạch chân (hover mặc định theo token này); muốn gạch chân
+xuất hiện lúc hover thì thêm `--td-inline-link-hover-decoration: underline`. Form-summary và timeline vẫn dày nét gạch 2px khi hover như trước.
 
 ## Xem thêm
 

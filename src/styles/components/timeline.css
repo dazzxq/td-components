@@ -180,7 +180,7 @@
 	a.td-timeline__title,
 	a.td-timeline__actor {
 		color: var(--td-accent);
-		text-decoration: underline;
+		text-decoration-line: var(--td-inline-link-decoration, underline);
 		text-underline-offset: 2px;
 		border-radius: 2px;
 		-webkit-tap-highlight-color: transparent;
@@ -189,6 +189,8 @@
 	@media (hover: hover) and (pointer: fine) {
 		a.td-timeline__title:hover,
 		a.td-timeline__actor:hover {
+			color: var(--td-inline-link-hover-fg, var(--td-accent));
+			text-decoration-line: var(--td-inline-link-hover-decoration, var(--td-inline-link-decoration, underline));
 			text-decoration-thickness: 2px;
 		}
 	}

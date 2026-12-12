@@ -116,7 +116,8 @@ test('the kit CSS: 0 pressed-state errors; press.js PRESS_TARGETS = the pressed 
   // field box (focus ring) and its native hue range (thumb follows the finger); v0.55.0: + the td-input-field affix box
   // (.td-field__box — focus ring, like .td-number__box); v0.63.0: + the `editable` picker / range boxes (.td-dtp--editable,
   // .td-dtr--editable — text input boxes, the focus ring is the feedback; their buttons keep their pressed rules); v0.79.0: + the
-  // td-media-field frame hover edge (the frame is not a control — its opener carries the pressed state)
-  assert.equal(exempt.length, 20);
+  // td-media-field frame hover edge (the frame is not a control — its opener carries the pressed state); v0.152.0: + the
+  // four inline links with an opt-in hover (--td-inline-link-hover-*: td-hint, setting-row hint, hovercard, media-picker usage)
+  assert.equal(exempt.length, 24);
   for (const base of ['.td-dropzone .td-dropzone__zone', '.td-toast']) assert.ok(PRESS_TARGETS.includes(base), base);
 });

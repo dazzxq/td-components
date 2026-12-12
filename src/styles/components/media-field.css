@@ -95,11 +95,12 @@
 		/* v0.79.1: dashed in both states, like dcms2 (muted text colour keeps the 3:1 edge) */
 		border: 1px dashed var(--td-color-text-muted);
 		border-radius: var(--td-media-field-frame-radius, var(--td-radius-md));
-		background: var(--td-color-surface);
+		/* v0.152.0 (K-OVR-7): --td-media-field-frame-bg overrides the fill of both states (default: surface / surface-muted) */
+		background: var(--td-media-field-frame-bg, var(--td-color-surface));
 	}
 
 	.td-media-field__frame[data-state="empty"] {
-		background: var(--td-color-surface-muted);
+		background: var(--td-media-field-frame-bg, var(--td-color-surface-muted));
 	}
 
 	.td-media-field__frame:has(> .td-media-field__open[aria-invalid="true"]) {

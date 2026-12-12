@@ -995,7 +995,15 @@
 
 	a.td-media-picker__usage {
 		color: var(--td-accent);
-		text-decoration: underline;
+		text-decoration-line: var(--td-inline-link-decoration, underline);
+	}
+
+	@media (hover: hover) and (pointer: fine) {
+		/* active-exempt: an inline link in a list of usages (WCAG 2.5.8); the hover hook is opt-in, the default repeats the resting look */
+		a.td-media-picker__usage:hover {
+			color: var(--td-inline-link-hover-fg, var(--td-accent));
+			text-decoration-line: var(--td-inline-link-hover-decoration, var(--td-inline-link-decoration, underline));
+		}
 	}
 
 	.td-media-picker__usage-kind {

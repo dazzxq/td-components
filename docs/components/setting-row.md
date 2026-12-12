@@ -127,6 +127,7 @@ native có `id` ở input: `for` chỉ dùng được với control native.
 | `--td-setting-row-hint-fg` | `--td-field-note` | màu gợi ý |
 | `--td-setting-row-divider` | `--td-color-border` | đường kẻ giữa hàng |
 | `--td-setting-row-fg-disabled` | `--td-color-text-subtle` | nhãn / gợi ý của hàng khoá |
+| `--td-inline-link-decoration` / `-hover-decoration` / `-hover-fg` | `underline` / theo token trước / màu gợi ý | 0.152.0: link trong gợi ý của hàng, xem [Link trong dòng chữ](../customization/styling.md#link-trong-dòng-chữ) |
 
 Token màu khai báo ở `:root, [data-td-theme]`: dark theme và `<section data-td-theme="dark">` tự đổi theo token ngữ nghĩa.
 

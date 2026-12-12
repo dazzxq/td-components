@@ -1723,6 +1723,7 @@
     "giá-trị-per-instance-bằng-cssom-không-style",
     "hợp-đồng-class-bem",
     "không-có-shadow-dom-css-của-bạn-chạm-được-mọi-thứ",
+    "link-trong-dòng-chữ",
     "mục-lục",
     "nhắm-một-instance-duy-nhất",
     "nếu-site-dùng-layer",
@@ -1854,6 +1855,8 @@
     "td-chip-multi-2"
   ],
   "docs/guides/class-names.md": [
+    "class-chỉ-dùng-làm-hook-js-01500",
+    "class-names-js-hooks",
     "kiểm-tra-va-chạm-tên-class-với-css-của-site",
     "ví-dụ-tìm-class-của-kit-trong-css-của-site"
   ],
@@ -2253,6 +2256,24 @@
     "xem-thêm",
     "{for}-hint",
     "{id}"
+  ],
+  "docs/guides/public-site.md": [
+    "csp",
+    "dùng-kit-trên-trang-public-frontsite",
+    "khi-chưa-có-js",
+    "khoá-cuộn-và-thanh-cuộn-cổ-điển",
+    "ngân-sách-hiệu-năng",
+    "nạp-css-và-js",
+    "public-site-budget",
+    "public-site-classes",
+    "public-site-csp",
+    "public-site-loading",
+    "public-site-no-js",
+    "public-site-scroll-lock",
+    "public-site-z-index",
+    "va-chạm-tên-class-với-css-của-site",
+    "xem-thêm",
+    "z-index"
   ],
   "docs/guides/security.md": [
     "1-bật-sanitize-khi-fragment-có-nội-dung-do-người-dùng-tạo",

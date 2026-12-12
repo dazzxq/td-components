@@ -43,6 +43,8 @@ const POINTER_FILES = ['src/display/td-v031-sortable.engines.browser-test.js', '
   'src/form/td-v1370-slider-range.engines.browser-test.js',
   // real :hover — headless Firefox only updates :hover for the focused page, so it cannot share a browser with other files
   'src/styles/td-v036-solid-colours.engines.browser-test.js',
+  // v0.152.0: real :hover on the inline links (--td-inline-link-hover-*)
+  'src/styles/td-v152-ovr-tokens.engines.browser-test.js',
   'src/feedback/td-v036-toast-placement.engines.browser-test.js',
   // v0.69.0: real :hover / :active on a plain button (label colour only) — its own browser instances, same reason
   'src/form/td-v069-button-plain.engines.browser-test.js',

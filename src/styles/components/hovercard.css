@@ -100,6 +100,19 @@
 		text-underline-offset: 2px;
 	}
 
+	/* v0.152.0 (K-OVR-1): the inline link hooks; :not(.td-btn) keeps a link-button inside the card (text-decoration: none) untouched */
+	.td-hovercard a[href]:not(.td-btn) {
+		text-decoration-line: var(--td-inline-link-decoration, underline);
+	}
+
+	@media (hover: hover) and (pointer: fine) {
+		/* active-exempt: an inline link inside the card text (WCAG 2.5.8); the hover hook is opt-in, the default repeats the resting look */
+		.td-hovercard a[href]:not(.td-btn):hover {
+			color: var(--td-inline-link-hover-fg, var(--td-hovercard-link-fg));
+			text-decoration-line: var(--td-inline-link-hover-decoration, var(--td-inline-link-decoration, underline));
+		}
+	}
+
 	.td-hovercard :focus-visible {
 		outline: 2px solid transparent;
 		outline-offset: 2px;

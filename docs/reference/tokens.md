@@ -233,6 +233,16 @@ dropdown, ô tìm dropdown, chip-input. Nút / checkbox / switch vẫn dùng `--
 bằng quầng trong suốt kiểu cũ (≈ 1.7:1, không đạt). Thường nên đổi cả hai,
 xem [ví dụ thương hiệu](../customization/theming.md#ví-dụ-đầu-cuối-đổi-màu-thương-hiệu-accent).
 
+### Link trong dòng chữ (0.152.0)
+
+Ba token tuỳ chọn cho mọi link nằm giữa chữ của kit (hint, gợi ý hàng cài đặt, tổng hợp lỗi form, hovercard, timeline, usage của media-picker). **Không khai báo ở `:root`**: không đặt thì giao diện y như trước. Công thức và phạm vi: [Link trong dòng chữ](../customization/styling.md#link-trong-dòng-chữ).
+
+| Token | Mặc định khi không đặt | Tác dụng |
+|---|---|---|
+| `--td-inline-link-decoration` | `underline` | `text-decoration-line` lúc nghỉ |
+| `--td-inline-link-hover-decoration` | giá trị của `--td-inline-link-decoration` | `text-decoration-line` khi hover (con trỏ mịn) |
+| `--td-inline-link-hover-fg` | màu lúc nghỉ của link đó | Màu chữ khi hover |
+
 ### Control (ô nhập, viền mềm)
 
 | Token | Mặc định | Dark | Dùng cho |
@@ -504,7 +514,7 @@ diện** của trang component. Cột "Khai báo ở" cho biết ghi đè ở đ
 | td-number-input `stepper` | `--td-number-step-size` (bề rộng nút − / +, `2.5rem`, ≥ 44px trên cảm ứng), `--td-number-step-fg` (icon, `var(--td-control-fg)`), `--td-number-stepper-w` (bề rộng host, `9rem`) (0.49.0) | `:root` (màu: `:root, [data-td-theme]`) | [number-input.md](../components/number-input.md#8-stepper) |
 | td-choice-group | `--td-choice-*` (ô, màu chọn, swatch) và `--td-choice-seg-*` (segmented); bảng đủ + mặc định ở trang component | `:root` (màu: `:root, [data-td-theme]`) | [choice-group.md](../components/choice-group.md) |
 | td-repeater | `--td-repeater-gap` (khoảng cách trong dòng + đệm dòng, `var(--td-space-sm)`), `--td-repeater-btn-size` (`2rem`, ≥ 44px trên cảm ứng), `--td-repeater-btn-fg` / `-fg-hover` / `-bg-hover` / `-disabled-fg`, `--td-repeater-divider` (0.30.0) | `:root` | [repeater.md](../components/repeater.md) |
-| td-media-field | `--td-media-field-*`: bề rộng host / khung, cạnh ô vuông, bo góc khung, nút X / cắt, vòng icon khung rỗng (bảng đủ ở trang component) | `:root` (hoặc trên từng host) | [media-field.md](../components/media-field.md) |
+| td-media-field | `--td-media-field-*`: bề rộng host / khung, cạnh ô vuông, bo góc khung, nền khung `-frame-bg` (0.152.0), nút X / cắt, vòng icon khung rỗng (bảng đủ ở trang component) | `:root` (hoặc trên từng host) | [media-field.md](../components/media-field.md) |
 | td-cropper | `--td-cropper-*` (chiều cao vùng cắt, vùng mờ, viền khung hai tông, tay nắm, vòng focus, `pan-inset`); `--_tdc-*` (vị trí do JS đặt) là private | `:root` (hoặc trên từng `td-cropper`) | [cropper.md](../components/cropper.md) |
 | td-scan-input | `--td-scan-*` (danh sách mã, chỉ báo sẵn sàng / nghỉ, cỡ chữ ô nhập, nền + hairline danh sách, trạng thái dòng) | `:root` (hoặc trên từng `td-scan-input`) | [scan-input.md](../components/scan-input.md) |
 | td-check-matrix | `--td-check-matrix-*` (hình học ô / cột, khung cuộn, nền header / nhóm, hàng active, dấu "đã đổi" / ghi chú; mode override: cấp / từ chối / kế thừa) | `:root` (màu: `:root, [data-td-theme]`) | [check-matrix.md](../components/check-matrix.md) |

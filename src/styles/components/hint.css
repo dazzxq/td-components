@@ -31,10 +31,19 @@
 		font-size: var(--td-field-note-size);
 	}
 
+	/* v0.152.0 (K-OVR-1): inline link hooks --td-inline-link-{decoration,hover-decoration,hover-fg}; defaults = the look below */
 	td-hint a {
 		color: inherit;
-		text-decoration: underline;
+		text-decoration-line: var(--td-inline-link-decoration, underline);
 		text-underline-offset: 2px;
+	}
+
+	@media (hover: hover) and (pointer: fine) {
+		/* active-exempt: an inline link inside text (WCAG 2.5.8); the hover hook is opt-in, the default repeats the resting look */
+		td-hint a:hover {
+			color: var(--td-inline-link-hover-fg, inherit);
+			text-decoration-line: var(--td-inline-link-hover-decoration, var(--td-inline-link-decoration, underline));
+		}
 	}
 
 	td-hint code {

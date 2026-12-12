@@ -435,6 +435,7 @@ phát event.
 | `--td-media-field-frame-w` | `100%` | Bề rộng của **riêng khung ảnh**: độ dài hoặc phần trăm của host, tối đa bằng host (0.71.0). Xem [khung nhỏ trong ô rộng](#khung-nhỏ-trong-ô-rộng---td-media-field-frame-w-0710) |
 | `--td-media-field-empty-h` | `10rem` | Chiều cao khung rỗng khi **không** có `aspect-ratio` (chỉ `preview-shape="ratio"`) |
 | `--td-media-field-max-h` | `24rem` | Cạnh tối đa của ô vuông xem trước (0.77.0); với `preview-shape="ratio"`: chiều cao tối đa của ảnh khi **không** có `aspect-ratio` |
+| `--td-media-field-frame-bg` | `var(--td-color-surface)` (khung có ảnh) / `var(--td-color-surface-muted)` (khung trống) | 0.152.0: nền khung xem trước, đặt một giá trị thì cả hai trạng thái dùng nó (ví dụ `transparent` hoặc màu ô logo). Đặt trên field hoặc cha |
 | `--td-media-field-frame-radius` | `var(--td-radius-md)` | 0.79.0: bo góc khung; nút mở bo `max(0px, giá trị − 1px)`. `0` = vuông góc |
 | `--td-media-field-tool-size` | `1.75rem` | 0.79.0: đường kính nút X / cắt (vùng chạm trên màn cảm ứng vẫn ≥ `--td-touch-min`, qua `::before`) |
 | `--td-media-field-remove-bg` / `-remove-fg` | `var(--td-solid-danger-bg)` / `var(--td-solid-danger-fg)` | 0.79.0: nền / icon nút X (hover: `--td-solid-danger-hover`) |

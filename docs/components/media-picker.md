@@ -430,6 +430,8 @@ Chuẩn chung: [Cảm ứng](../guides/touch.md).
   ngoài, Esc ở cấp ngoài mới đóng.
 
 <a id="media-picker-related"></a>
+Link usage trong chi tiết asset (`a.td-media-picker__usage`) đọc `--td-inline-link-decoration` / `-hover-decoration` / `-hover-fg` (0.152.0, mặc định không đổi), xem [Link trong dòng chữ](../customization/styling.md#link-trong-dòng-chữ).
+
 ## Hướng dẫn và giải thích liên quan
 
 Các mục dưới đây đã chuyển khỏi trang tra cứu này (mỗi sự thật một chỗ). Anchor cũ vẫn dùng được và trỏ tới trang mới.

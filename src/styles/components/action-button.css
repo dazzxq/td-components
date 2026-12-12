@@ -68,12 +68,13 @@
 	}
 
 	.td-btn.td-btn--action {
-		--td-btn-bg-v: transparent;
-		--td-btn-border-v: transparent;
+		/* v0.152.0 (K-OVR-6): resting surface hooks, for a button floating over an image (defaults = the flat ghost) */
+		--td-btn-bg-v: var(--td-action-btn-bg, transparent);
+		--td-btn-border-v: var(--td-action-btn-border, transparent);
 		--td-btn-fg-v: var(--td-action-btn-standard-fg);
 		--td-btn-hover-v: var(--td-action-btn-standard-hover-bg);
 		--td-btn-pressed-v: var(--td-action-btn-standard-pressed-bg);
-		--_td-btn-lift: none;
+		--_td-btn-lift: var(--td-action-btn-shadow, none);
 		--_td-action-size: var(--td-action-btn-size-md);
 		--_td-action-icon: 1.125rem;
 
@@ -110,10 +111,11 @@
 		height: var(--_td-action-icon);
 	}
 
-	/* Disabled stays a ghost: no fill / border, greyed icon (button.css sets the disabled colour). */
+	/* Disabled stays a ghost: no fill / border, greyed icon (button.css sets the disabled colour). A site that sets
+	   --td-action-btn-bg / -border (a button over an image) keeps that surface here too: disabled must not vanish. */
 	.td-btn--action:is(:disabled, [aria-disabled="true"]:not([aria-busy="true"]), a[aria-disabled="true"][tabindex="-1"]) {
-		background-color: transparent;
-		border-color: transparent;
+		background-color: var(--td-action-btn-bg, transparent);
+		border-color: var(--td-action-btn-border, transparent);
 	}
 
 	.td-action-group {

@@ -196,6 +196,15 @@ bản JS sẽ bị render lại (an toàn) bằng dữ liệu JS — không nhá
 | `--td-action-btn-standard-fg` / `-hover-bg` | `var(--td-color-text-label)` (gray-700; 0.41.0) / `var(--td-color-hover)` | Tone standard |
 | `--td-action-btn-warning-fg` / `-hover-bg` | `var(--td-color-warning)` (`#b45309`; 0.41.0) / `#fffbeb` | Tone warning |
 | `--td-action-btn-danger-fg` / `-hover-bg` | `var(--td-color-error)` (`#b91c1c`; 0.41.0) / `var(--td-pastel-danger-bg)` | Tone danger |
+| `--td-action-btn-bg` / `-border` / `-shadow` | `transparent` / `transparent` / `none` | 0.152.0: nền, viền, bóng lúc nghỉ (mọi tone; nút bị khoá giữ nền + viền, không đổ bóng). Cho nút nổi trên ảnh, xem công thức dưới |
+
+Nút nổi trên ảnh (không cần viết lại selector của kit):
+
+```css
+.photo-tools { --td-action-btn-bg: rgb(255 255 255 / 92%); --td-action-btn-border: var(--td-color-border); --td-action-btn-shadow: 0 1px 3px rgb(0 0 0 / 25%); }
+```
+
+Hover và nhấn vẫn đổi nền theo tone (`-hover-bg`, `-pressed-bg`).
 
 Icon ≥ 4.7:1 trên trắng **và** trên nền hover của nó (gate `npm run test:contrast`). Warning hover dùng amber-50
 `#fffbeb` thay pastel `#fef3c7` (trên đó `#b45309` chỉ 4.5:1).
