@@ -4,11 +4,26 @@ All notable changes to **td-components** are documented here.
 
 ## Unreleased
 
-### Added
-- Token host `--td-overlay-inset-block-start` (mặc định `0px`, dsuite Critical Bar): lớp phủ toàn viewport (modal, drawer, lightbox, loading, gốc toast, hộp thoại cắt ảnh) bắt đầu dưới thanh cố định ở đầu trang và thấp đi tương ứng; mọi chiều cao tối đa theo `100dvh`/`100vh` trong lightbox / cropper trừ cùng giá trị. Mặc định không đổi gì. Dropdown / popover neo phần tử và phần tử neo đáy không đổi. [Token](docs/reference/tokens.md#overlay-inset-block-start), [guide](docs/guides/public-site.md#public-site-top-bar). Test engines khoá.
-
 ### Docs
 - Docs: tổ chức lại docs (AGENTS.md, docs-standard.md, lớp QA, roadmap Now/Next/Later, dọn plans).
+
+## 0.152.0
+
+dsuite-platform: kit thay cho override CSS của site/gói.
+
+### Added
+- Token host `--td-overlay-inset-block-start` (mặc định `0px`, dsuite Critical Bar): lớp phủ toàn viewport (modal, drawer, lightbox, loading, gốc toast, hộp thoại cắt ảnh) bắt đầu dưới thanh cố định ở đầu trang và thấp đi tương ứng; mọi chiều cao tối đa theo `100dvh`/`100vh` trong lightbox / cropper trừ cùng giá trị. Mặc định không đổi gì. Dropdown / popover neo phần tử và phần tử neo đáy không đổi. [Token](docs/reference/tokens.md#overlay-inset-block-start), [guide](docs/guides/public-site.md#public-site-top-bar). Test engines khoá.
+- `td-modal`: `actions[].shortLabel` và `actions[].grow` (K-OVR-2). Hai tuỳ chọn mới, không bắt buộc, cho từng nút footer của `TdModal.show({ actions })`. `shortLabel: 'Lưu'`: khi viewport < 720px (breakpoint `md`) nút hiện nhãn ngắn trên một dòng (không xuống dòng); nhãn đầy đủ là tên truy cập (`aria-label`) và hiện thành tooltip (`data-tooltip`, nạp lười `td-tooltip`), đổi theo ngay khi đổi cỡ cửa sổ. `grow: true`: khi < 720px nút chiếm phần bề rộng còn trống của hàng nút ở footer (`flex-grow: 1`). Không đặt thì footer giữ nguyên, từ 720px trở lên không có gì đổi. CSS theo từng component: closure của `modal` nay kèm `tooltip.css`. Xem [Modal › Action](docs/components/modal.md#action-nút-footer) và công thức 3d trong [modal-confirm-recipes](docs/guides/modal-confirm-recipes.md).
+- `td-table`: `stickyMinFrame` trên cột ghim (K-OVR-3). Cột `sticky: 'end'` nhận thêm tuỳ chọn `stickyMinFrame` (px, số > 0): khi khung cuộn **hẹp hơn** giá trị này, cột không ghim, đi cùng đường bỏ ghim của 0.124.0 (không nền / đường ngăn / bóng, `scroll-padding` 0, không `data-sticky-covered`), tự cập nhật khi khung đổi khổ. Bổ sung cho `stickyMax` (tỉ lệ) vì tỉ lệ không diễn đạt được "chỉ ghim khi khung ≥ 720px". Không đặt = hành vi cũ, không đổi markup; giá trị sai → bỏ qua + một cảnh báo. Dùng chung với `stickyMax`: bỏ ghim khi bất kỳ điều kiện nào đúng. Xem [Table](docs/components/table.md) + recipe trong [table-layout](docs/guides/table-layout.md).
+- `td-pagination`: `layout="bar"` (K-OVR-4, opt-in, chỉ CSS, không dựng lại; property `layout` đọc `'bar'` / `'default'`). Thanh luôn một hàng, không xuống dòng; dưới 720px dòng "Hiển thị x–y / z" được ẩn khỏi mắt nhưng vẫn là vùng `aria-live` (trình đọc màn hình vẫn đọc); dưới 360px giữ dạng số trang gọn `‹ 1 … 7 … 516 ›` thay cho dạng trạng thái "57 / 200". Với `hide-single-page` và một trang, dòng thông tin vẫn hiện ở mọi bề rộng. Không có `layout` thì bố cục mặc định không đổi. Xem [Pagination › 7](docs/components/pagination.md).
+- `td-dropdown`: `label-position="inline"` (K-OVR-5): nhãn nằm cùng hàng với trigger, ở phía đầu dòng, trigger giãn hết phần còn lại. Mặc định không đổi (không attribute hoặc giá trị khác = nhãn trên trigger). Chỉ CSS (đổi attribute tại chỗ được), `<label for>` và thứ tự DOM giữ nguyên. Màn hẹp: hàng tự xuống dòng khi nhãn + khoảng cách + `--td-dropdown-inline-trigger-min` không vừa; không dùng media query. Vỏ SSR trước khi upgrade cũng cùng hàng nên không xô lệch. Token mới: `--td-dropdown-inline-gap`, `--td-dropdown-inline-label-max`, `--td-dropdown-inline-trigger-min`. PHP: `td_dropdown(..., ['label_position' => 'inline'])`. Các field còn lại chưa có (cần lớp bố cục field chung).
+- Link trong dòng chữ: token tuỳ chọn (K-OVR-1): `--td-inline-link-decoration`, `--td-inline-link-hover-decoration`, `--td-inline-link-hover-fg` cho link trong `td-hint`, gợi ý của `td-setting-row`, `.td-form-summary__link`, link trong `td-hovercard`, `a.td-timeline__title` / `__actor`, `a.td-media-picker__usage` (không áp cho vùng soạn của rich-text). Không đặt token thì giao diện y như trước; hover chỉ áp trên con trỏ mịn. Công thức: [styling › Link trong dòng chữ](docs/customization/styling.md#link-trong-dòng-chữ).
+- `td-action-button`: nền / viền / bóng tuỳ chọn (K-OVR-6): `--td-action-btn-bg`, `--td-action-btn-border`, `--td-action-btn-shadow` (mặc định `transparent` / `transparent` / `none`) cho nút nổi trên ảnh; nút bị khoá giữ nền + viền.
+- `td-media-field`: `--td-media-field-frame-bg` (K-OVR-7): nền khung xem trước cho cả khung trống và khung có ảnh; mặc định giữ surface / surface-muted.
+- `td-button` `full-width` (PHP `full_width`) đã có sẵn từ trước nên không thêm thuộc tính mới (khối `block` của K-OVR-7 không thêm).
+
+### Changed
+- Test `active-exempt` của chuẩn cảm ứng: 20 → 24 (4 link trong dòng chữ chỉ có hover opt-in).
 
 ## 0.151.0
 

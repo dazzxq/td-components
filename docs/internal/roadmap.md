@@ -6,10 +6,11 @@ Việc đã xong không ghi lại ở roadmap; tra bằng `git log` hoặc CHANG
 
 ## Now
 
-- dcms2 frontsite (11/12): K3 + K7 phát hành 0.147.0. K1 icon theo từng import phát hành 0.148.0 (ADR 0054); K4 + K2 CSS theo component + profile `frontsite.css` phát hành 0.149.0 (ADR 0055); K8 guide trang public + khoá cuộn mặc định cách đệm + z-index +10000 phát hành 0.150.0 (ADR 0056). K10 (closure lightbox bỏ button + spinner) + K11 (`check` = dấu tick dùng chung, giữ tên) xong ở Unreleased. Token `--td-overlay-inset-block-start` (dsuite Critical Bar: lớp phủ toàn viewport bắt đầu dưới thanh cố định đầu trang) xong ở Unreleased, nhánh `feat/overlay-inset-token`. Còn: báo dcms2 / dwp (bỏ ghi đè z-index +10000 của site); báo dsuite đặt token = `var(--ds-critical-h)`.
+- dcms2 frontsite (11/12): K3 + K7 phát hành 0.147.0. K1 icon theo từng import phát hành 0.148.0 (ADR 0054); K4 + K2 CSS theo component + profile `frontsite.css` phát hành 0.149.0 (ADR 0055); K8 guide trang public + khoá cuộn mặc định cách đệm + z-index +10000 phát hành 0.150.0 (ADR 0056). K10 (closure lightbox bỏ button + spinner) + K11 (`check` = dấu tick dùng chung, giữ tên) phát hành 0.151.0. dsuite-platform phát hành 0.152.0: token `--td-overlay-inset-block-start`, token link trong dòng chữ / nút action / khung media-field, `td-modal` `shortLabel` + `grow`, `td-table` `stickyMinFrame`, `td-pagination` `layout="bar"`, `td-dropdown` `label-position="inline"`. Còn: báo dcms2 / dwp (bỏ ghi đè z-index +10000 của site); báo dsuite đặt token = `var(--ds-critical-h)` và gỡ các override CSS đã có kit thay.
 
 ## Next
 
+- `label-position="inline"` cho các field còn lại (input-field, number, datetime, chip-input, tree-select, media-field) — cần lớp bố cục field chung
 - Kiểm tay VoiceOver / NVDA: toggle `locked` (v0.52) + menu panel (v0.53) — owner: phát hành trước, kiểm sau
 - Kiểm tay VoiceOver / NVDA nhãn nổi (`label-mode="floating"`, v0.58)
 

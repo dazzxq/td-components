@@ -418,6 +418,7 @@
       "src/feedback/td-modal-stack.js",
       "src/icons/icon-runtime.js",
       "src/icons/uses/td-modal.js",
+      "src/utils/breakpoints.js",
       "src/utils/confirm-phrase.js",
       "src/utils/external-overlay.js",
       "src/utils/layers.js",

@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "version": "0.151.0",
+  "version": "0.152.0",
   "order": [
     "base.css",
     "components/glass.css",
@@ -222,6 +222,7 @@
       "components/spinner.css",
       "components/button.css",
       "components/slider.css",
+      "components/tooltip.css",
       "components/modal.css",
       "components/cropper.css"
     ],
@@ -233,6 +234,7 @@
       "components/hint.css",
       "components/spinner.css",
       "components/button.css",
+      "components/tooltip.css",
       "components/modal.css",
       "components/datetime-picker.css",
       "components/calendar.css"
@@ -245,6 +247,7 @@
       "components/hint.css",
       "components/spinner.css",
       "components/button.css",
+      "components/tooltip.css",
       "components/modal.css",
       "components/datetime-picker.css",
       "components/calendar.css",
@@ -524,6 +527,7 @@
       "components/field.css",
       "components/spinner.css",
       "components/button.css",
+      "components/tooltip.css",
       "components/modal.css"
     ],
     "native-select": [
@@ -623,6 +627,7 @@
       "components/hint.css",
       "components/spinner.css",
       "components/button.css",
+      "components/tooltip.css",
       "components/modal.css",
       "components/dropdown.css",
       "components/badge.css",
