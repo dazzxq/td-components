@@ -96,6 +96,17 @@
 		box-shadow: var(--td-focus-ring);
 	}
 
+	/* v0.153.0 (K-OVR-1b): keyboard focus colours like hover (also on coarse pointers); --td-inline-link-focus-fg, else the hover colour, else the resting colour */
+	.td-form-summary__link:focus-visible {
+		color: var(--td-inline-link-focus-fg, var(--td-inline-link-hover-fg, inherit));
+	}
+
+	@media (prefers-reduced-motion: no-preference) {
+		.td-form-summary__link {
+			transition: var(--td-inline-link-transition, 0s);
+		}
+	}
+
 	@media (pointer: coarse) {
 		.td-form-summary__link {
 			display: inline-flex;

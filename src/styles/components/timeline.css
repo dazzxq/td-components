@@ -195,6 +195,19 @@
 		}
 	}
 
+	/* v0.153.0 (K-OVR-1b): keyboard focus colours like hover (also on coarse pointers); --td-inline-link-focus-fg, else the hover colour, else the resting colour */
+	a.td-timeline__title:focus-visible,
+	a.td-timeline__actor:focus-visible {
+		color: var(--td-inline-link-focus-fg, var(--td-inline-link-hover-fg, var(--td-accent)));
+	}
+
+	@media (prefers-reduced-motion: no-preference) {
+		a.td-timeline__title,
+		a.td-timeline__actor {
+			transition: var(--td-inline-link-transition, 0s);
+		}
+	}
+
 	/* Pressed (ADR 0019): inline links keep a pressed colour (size exempt: inline in text, WCAG 2.5.8) */
 	a.td-timeline__title:is(:active, [data-td-pressed]),
 	a.td-timeline__actor:is(:active, [data-td-pressed]) {

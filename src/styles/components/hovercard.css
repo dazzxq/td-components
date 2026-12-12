@@ -113,6 +113,17 @@
 		}
 	}
 
+	/* v0.153.0 (K-OVR-1b): keyboard focus colours like hover (also on coarse pointers); --td-inline-link-focus-fg, else the hover colour, else the resting colour */
+	.td-hovercard a[href]:not(.td-btn):focus-visible {
+		color: var(--td-inline-link-focus-fg, var(--td-inline-link-hover-fg, var(--td-hovercard-link-fg)));
+	}
+
+	@media (prefers-reduced-motion: no-preference) {
+		.td-hovercard a[href]:not(.td-btn) {
+			transition: var(--td-inline-link-transition, 0s);
+		}
+	}
+
 	.td-hovercard :focus-visible {
 		outline: 2px solid transparent;
 		outline-offset: 2px;

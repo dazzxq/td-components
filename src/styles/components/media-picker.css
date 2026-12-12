@@ -1006,6 +1006,17 @@
 		}
 	}
 
+	/* v0.153.0 (K-OVR-1b): keyboard focus colours like hover (also on coarse pointers); --td-inline-link-focus-fg, else the hover colour, else the resting colour */
+	a.td-media-picker__usage:focus-visible {
+		color: var(--td-inline-link-focus-fg, var(--td-inline-link-hover-fg, var(--td-accent)));
+	}
+
+	@media (prefers-reduced-motion: no-preference) {
+		a.td-media-picker__usage {
+			transition: var(--td-inline-link-transition, 0s);
+		}
+	}
+
 	.td-media-picker__usage-kind {
 		color: var(--td-color-text-muted);
 	}

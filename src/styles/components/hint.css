@@ -46,6 +46,17 @@
 		}
 	}
 
+	/* v0.153.0 (K-OVR-1b): keyboard focus colours like hover (also on coarse pointers); --td-inline-link-focus-fg, else the hover colour, else the resting colour */
+	td-hint a:focus-visible {
+		color: var(--td-inline-link-focus-fg, var(--td-inline-link-hover-fg, inherit));
+	}
+
+	@media (prefers-reduced-motion: no-preference) {
+		td-hint a {
+			transition: var(--td-inline-link-transition, 0s);
+		}
+	}
+
 	td-hint code {
 		font-family: var(--td-font-mono);
 		font-size: 0.95em;

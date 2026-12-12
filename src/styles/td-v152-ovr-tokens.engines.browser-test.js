@@ -1,5 +1,5 @@
 import { expect } from '@esm-bundle/chai';
-import { sendMouse, resetMouse } from '@web/test-runner-commands';
+import { sendMouse, sendKeys, resetMouse, emulateMedia } from '@web/test-runner-commands';
 
 // v0.152.0 (K-OVR-1 / 6 / 7) — generic opt-in hooks, defaults unchanged. Chromium / Firefox / WebKit.
 //  - --td-inline-link-{decoration,hover-decoration,hover-fg} on every kit inline link;
@@ -13,7 +13,7 @@ await new Promise((r) => { link.onload = r; link.onerror = r; });
 
 const wait = (ms = 0) => new Promise((r) => setTimeout(r, ms));
 const extra = [];
-afterEach(async () => { extra.splice(0).forEach((f) => f()); await resetMouse(); });
+afterEach(async () => { extra.splice(0).forEach((f) => f()); await resetMouse(); await emulateMedia({ reducedMotion: 'no-preference' }); });
 const cs = (el) => getComputedStyle(el);
 
 function mount(markup, style = '') {
@@ -82,6 +82,52 @@ describe('v0.152.0 inline link hooks (K-OVR-1)', () => {
     const wrap = mount('<div class="td-hovercard"><a class="td-btn td-btn--primary td-btn--md" href="#x">Mở</a></div>');
     expect(cs(wrap.querySelector('a')).textDecorationLine).to.equal('none');
   });
+});
+
+// v0.153.0 (K-OVR-1b): --td-inline-link-focus-fg + --td-inline-link-transition
+async function keyboardFocus(a) {
+  a.blur();
+  document.body.focus();
+  await sendKeys({ press: 'Tab' });
+  expect(document.activeElement, 'Tab reaches the link').to.equal(a);
+  expect(a.matches(':focus-visible'), ':focus-visible').to.equal(true);
+}
+
+describe('v0.153.0 inline link focus + transition hooks (K-OVR-1b)', () => {
+  for (const [name, [markup, sel]] of Object.entries(LINKS)) {
+    it(name + ': default focus-visible colour = resting colour, no transition (unchanged)', async () => {
+      const wrap = mount(markup);
+      const a = wrap.querySelector(sel);
+      const rest = cs(a).color;
+      expect(cs(a).transitionDuration).to.equal('0s');
+      await keyboardFocus(a);
+      expect(cs(a).color).to.equal(rest);
+    });
+
+    it(name + ': --td-inline-link-focus-fg colours keyboard focus', async () => {
+      const wrap = mount(markup, '--td-inline-link-focus-fg: rgb(4, 5, 6)');
+      const a = wrap.querySelector(sel);
+      await keyboardFocus(a);
+      expect(cs(a).color).to.equal('rgb(4, 5, 6)');
+    });
+
+    it(name + ': --td-inline-link-hover-fg alone also colours keyboard focus; focus-fg wins over it', async () => {
+      const wrap = mount(markup, '--td-inline-link-hover-fg: rgb(1, 2, 3)');
+      const a = wrap.querySelector(sel);
+      await keyboardFocus(a);
+      expect(cs(a).color).to.equal('rgb(1, 2, 3)');
+      wrap.style.setProperty('--td-inline-link-focus-fg', 'rgb(7, 8, 9)');
+      expect(cs(a).color).to.equal('rgb(7, 8, 9)');
+    });
+
+    it(name + ': --td-inline-link-transition applies, and not under prefers-reduced-motion: reduce', async () => {
+      const wrap = mount(markup, '--td-inline-link-transition: color 200ms linear');
+      const a = wrap.querySelector(sel);
+      expect(cs(a).transitionDuration).to.equal('0.2s');
+      await emulateMedia({ reducedMotion: 'reduce' });
+      expect(cs(a).transitionDuration).to.equal('0s');
+    });
+  }
 });
 
 describe('v0.152.0 td-action-button surface hooks (K-OVR-6)', () => {

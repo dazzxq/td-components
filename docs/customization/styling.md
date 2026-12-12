@@ -315,6 +315,8 @@ link). Site muốn link không gạch chân, đổi màu khi hover: đặt token
 | `--td-inline-link-decoration` | `underline` | `text-decoration-line` lúc nghỉ (`none` = bỏ gạch chân) |
 | `--td-inline-link-hover-decoration` | theo `--td-inline-link-decoration` | `text-decoration-line` khi hover (chuột / trackpad) |
 | `--td-inline-link-hover-fg` | màu lúc nghỉ của chính link đó | Màu chữ khi hover |
+| `--td-inline-link-focus-fg` | theo `--td-inline-link-hover-fg` (không đặt cả hai thì màu lúc nghỉ) | Màu chữ khi focus bàn phím (`:focus-visible`), áp cả trên cảm ứng |
+| `--td-inline-link-transition` | không hiệu ứng (`0s`) | Giá trị `transition` của link, ví dụ `color 150ms ease`; không chạy khi người dùng bật giảm chuyển động |
 
 Áp cho: link trong `<td-hint>` ([hint](../components/hint.md)) và gợi ý của `.td-setting-row`, `.td-form-summary__link`
 ([form-validation](../components/form-validation.md)), link `a[href]` trong `.td-hovercard` ([hovercard](../components/hovercard.md); link-nút `.td-btn` trong card không đổi),
@@ -328,14 +330,20 @@ link). Site muốn link không gạch chân, đổi màu khi hover: đặt token
 :root {
   --td-inline-link-decoration: none;
   --td-inline-link-hover-decoration: underline;
-  --td-inline-link-hover-fg: #1d4ed8;
+  --td-inline-link-hover-fg: #1d4ed8; /* focus bàn phím cũng đổi sang màu này */
+  --td-inline-link-transition: color 150ms ease;
 }
+/* màu focus riêng, khác hover */
+.dashboard { --td-inline-link-focus-fg: #7c3aed; }
 /* chỉ một vùng */
 .dashboard { --td-inline-link-decoration: none; }
 ```
 
 Chỉ đặt `--td-inline-link-decoration: none` thì hover cũng không gạch chân (hover mặc định theo token này); muốn gạch chân
 xuất hiện lúc hover thì thêm `--td-inline-link-hover-decoration: underline`. Form-summary và timeline vẫn dày nét gạch 2px khi hover như trước.
+
+Focus bàn phím đổi màu y như hover (quy tắc chung): đặt `--td-inline-link-hover-fg` là focus cũng đổi theo; muốn màu focus khác thì đặt
+`--td-inline-link-focus-fg`. Vòng focus của kit giữ nguyên. Không đặt token nào thì màu focus = màu lúc nghỉ như trước.
 
 ## Xem thêm
 

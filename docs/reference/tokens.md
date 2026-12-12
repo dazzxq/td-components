@@ -235,13 +235,15 @@ xem [ví dụ thương hiệu](../customization/theming.md#ví-dụ-đầu-cuố
 
 ### Link trong dòng chữ (0.152.0)
 
-Ba token tuỳ chọn cho mọi link nằm giữa chữ của kit (hint, gợi ý hàng cài đặt, tổng hợp lỗi form, hovercard, timeline, usage của media-picker). **Không khai báo ở `:root`**: không đặt thì giao diện y như trước. Công thức và phạm vi: [Link trong dòng chữ](../customization/styling.md#link-trong-dòng-chữ).
+Năm token tuỳ chọn cho mọi link nằm giữa chữ của kit (hint, gợi ý hàng cài đặt, tổng hợp lỗi form, hovercard, timeline, usage của media-picker). **Không khai báo ở `:root`**: không đặt thì giao diện y như trước. Công thức và phạm vi: [Link trong dòng chữ](../customization/styling.md#link-trong-dòng-chữ).
 
 | Token | Mặc định khi không đặt | Tác dụng |
 |---|---|---|
 | `--td-inline-link-decoration` | `underline` | `text-decoration-line` lúc nghỉ |
 | `--td-inline-link-hover-decoration` | giá trị của `--td-inline-link-decoration` | `text-decoration-line` khi hover (con trỏ mịn) |
 | `--td-inline-link-hover-fg` | màu lúc nghỉ của link đó | Màu chữ khi hover |
+| `--td-inline-link-focus-fg` | giá trị của `--td-inline-link-hover-fg` | Màu chữ khi focus bàn phím (`:focus-visible`, cả cảm ứng) |
+| `--td-inline-link-transition` | `0s` (không hiệu ứng) | `transition` của link; bỏ qua khi `prefers-reduced-motion: reduce` |
 
 ### Control (ô nhập, viền mềm)
 
