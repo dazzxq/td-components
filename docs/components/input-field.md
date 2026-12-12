@@ -262,9 +262,9 @@ clearFieldError(field);                                     // hoặc setFieldEr
   footer, ghi chú `hidden`, `aria-invalid="true"` + `aria-errormessage` + `aria-describedby` trên control. Thiếu footer / id
   (markup viết tay) thì hàm tự tạo. `clearFieldError` cũng gỡ được lỗi server đã in sẵn.
 - **Chỉ text**: message / ghi chú đi qua `textContent`; `null` / `undefined` / `''` = xoá. Không có HTML, không `style`.
-- Target là **host của kit** (`<td-input-field>`, `<td-number-input>`…, hoặc phần tử bên trong): hàm gọi đúng
+- Target là **host của kit** (`<td-input-field>`, `<td-number-input>`…, hoặc phần tử bên trong; custom element lạ có method `setError` không được gọi): hàm gọi đúng
   `setError()` / `setHelper()` của host (một dòng lỗi duy nhất, như [mục trên](#hiện-lỗi-từ-server-error-contract)).
-  Host kit mà trang **chưa** nạp module (markup server in, `customElements.get()` rỗng): hàm đặt attribute
+  Host kit mà trang **chưa** nạp module (markup server in có `data-td-ssr`, hoặc chính host là target; `customElements.get()` rỗng): hàm đặt attribute
   `error-text` / `helper-text`, component đọc khi nâng cấp. Target không phải field → `TypeError`.
 - Như error contract, lỗi này **chỉ là hiển thị + trợ năng**, không chặn submit; cần chặn thì gọi thêm
   `input.setCustomValidity(msg)`.

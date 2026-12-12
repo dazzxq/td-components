@@ -208,6 +208,7 @@ describe('setFieldNote', () => {
 describe('td hosts', () => {
   function host(extra = {}) {
     const h = new FakeEl('td-input-field', doc);
+    Object.defineProperty(h, 'constructor', { value: class KitHost { static errorContract = true; } }); // the kit brand
     const calls = [];
     h.setError = (m) => calls.push(['error', m]);
     h.setHelper = (m) => calls.push(['helper', m]);
@@ -235,6 +236,7 @@ describe('td hosts', () => {
 
   it('a kit host that is not defined yet (server markup before the module loads) keeps the intent in error-text / helper-text', () => {
     const h = new FakeEl('td-input-field', doc); // no setError: not upgraded; customElements.get() = undefined
+    h.setAttribute('data-td-ssr', 'input-field@1'); // what the PHP adapter prints
     const inner = new FakeEl('div', doc, 'td-field'); h.appendChild(inner);
     setFieldError(inner, 'Sai');
     setFieldNote(h, 'Gợi ý');
@@ -245,6 +247,46 @@ describe('td hosts', () => {
     setFieldNote(h, null);
     assert.equal(h.hasAttribute('error-text'), false);
     assert.equal(h.hasAttribute('helper-text'), false);
+  });
+});
+
+describe('foreign wrappers are never called (security review SEC-1)', () => {
+  it('a custom element that merely has setError() / setHelper() is not a kit host: the .td-field inside takes the text-only path', () => {
+    const calls = [];
+    const wrap = new FakeEl('ext-wrapper', doc);
+    wrap.setError = (m) => calls.push(['error', m]);
+    wrap.setHelper = (m) => calls.push(['helper', m]);
+    const f = field();
+    wrap.appendChild(f.root);
+    setFieldError(f.input, '<b>x</b>');
+    setFieldNote(f.input, '<i>n</i>');
+    assert.deepEqual(calls, []);
+    assert.equal(f.footer.children[0].textContent, '<b>x</b>');
+  });
+
+  it('a td-* element with setError but without the kit brand (errorContract) is not a kit host either', () => {
+    const calls = [];
+    const wrap = new FakeEl('td-lookalike', doc);
+    wrap.setError = (m) => calls.push(m);
+    Object.defineProperty(wrap, 'constructor', { value: class Plain {} });
+    const f = field();
+    wrap.appendChild(f.root);
+    setFieldError(f.input, 'x');
+    assert.deepEqual(calls, []);
+    assert.equal(f.footer.children[0].textContent, 'x');
+  });
+
+  it('an undefined td-* ancestor without the server marker is not trusted (no attribute written); the target itself or data-td-ssr is', () => {
+    const wrap = new FakeEl('td-unknown', doc);
+    const f = field();
+    wrap.appendChild(f.root);
+    setFieldError(f.input, 'Sai');
+    setFieldNote(f.input, 'Gợi ý');
+    assert.equal(wrap.hasAttribute('error-text'), false);
+    assert.equal(wrap.hasAttribute('helper-text'), false);
+    assert.equal(f.footer.children[0].textContent, 'Sai');
+    setFieldError(wrap, 'Tự nó'); // the target itself: a declarative attribute
+    assert.equal(wrap.getAttribute('error-text'), 'Tự nó');
   });
 });
 

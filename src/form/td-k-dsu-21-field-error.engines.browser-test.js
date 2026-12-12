@@ -156,6 +156,17 @@ describe('field-error: kit hosts', () => {
     expect(host.querySelector('.td-field-error').textContent).to.equal('Quá lớn');
   });
 
+  it('a foreign custom element with setError() is not a host: its method is never called with the message', () => {
+    class ExtWrap extends HTMLElement {
+      setError() { window.__extCalled = true; this.innerHTML = '<b>called</b>'; }
+    }
+    customElements.define('ext-wrap-k21', ExtWrap);
+    mount('<ext-wrap-k21>' + SSR() + '</ext-wrap-k21>');
+    setFieldError(q('#f-control'), '<b>x</b>');
+    expect(window.__extCalled).to.equal(undefined);
+    expect(q('.td-field__footer > .td-field-error').textContent).to.equal('<b>x</b>');
+  });
+
   it('a target that is not a field is a TypeError', () => {
     mount('<div id="x"></div>');
     expect(() => setFieldError(q('#x'), 'a')).to.throw(TypeError);

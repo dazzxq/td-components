@@ -16,8 +16,8 @@ Error contract (`setError` / `error-text` / `setHelper`) chỉ có trên **host*
    `setFieldNote(target, text)`. Không side effect, không CSS / token / attribute mới (footer, `.td-field-error`, `.td-field__note`
    đã có style).
 2. **Chỉ text** (`textContent`); `null` / `undefined` → `''` (= xoá), chuẩn hoá một lần trước mọi nhánh.
-3. **Dùng lại contract sẵn có**: target là host (hoặc nằm trong host) có `setError` → gọi `setError` / `setHelper`; host kit chưa được định nghĩa
-   (server in, module chưa nạp) → attribute `error-text` / `helper-text` (component đọc khi nâng cấp). Host có `errorContract === false` → `TypeError`.
+3. **Dùng lại contract sẵn có**: target là host của kit (tag `td-*`, class mang `static errorContract`; nhận diện dương, không đoán theo tên method — custom element lạ có `setError` không bao giờ bị gọi, markup bên trong đi đường text an toàn) hoặc nằm trong host → gọi `setError` / `setHelper`; host kit chưa được định nghĩa
+   (server in với `data-td-ssr`, hoặc chính target; module chưa nạp) → attribute `error-text` / `helper-text` (component đọc khi nâng cấp). Host có `errorContract === false` → `TypeError`.
 4. **Field không host**: dựng đúng trạng thái `td_field(..., ['error' => …, 'hint' => …])` in (dòng lỗi đầu footer, `data-for` = id field, note `hidden`,
    `aria-invalid` / `aria-errormessage` / `aria-describedby` trên control). `clearFieldError` gỡ cả lỗi server in sẵn.
 5. **Sở hữu ARIA**: `aria-invalid` / `aria-errormessage` chỉ ghi / gỡ khi vắng hoặc đang trỏ tới dòng lỗi của hàm này. **Một nguồn lỗi mỗi

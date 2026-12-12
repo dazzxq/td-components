@@ -30,22 +30,28 @@ let counter = 0;
 
 const text = (v) => (v === null || v === undefined ? '' : String(v));
 
-/** Nearest ancestor-or-self custom element that exposes the error contract (setError), or null. */
+/**
+ * Nearest ancestor-or-self KIT host (a `td-*` element whose class carries the package brand `static errorContract`) that
+ * exposes setError, or null. Positive identity, not duck typing: a foreign custom element that merely has a `setError()` is
+ * never called with the message (its method need not be text-only); markup inside it takes the safe `.td-field` path.
+ */
 function hostOf(target) {
   for (let n = target; n && n.nodeType === 1; n = n.parentElement) {
-    if (n.localName.includes('-') && typeof n.setError === 'function') return n;
+    if (n.localName.startsWith('td-') && typeof n.setError === 'function' && n.constructor && 'errorContract' in n.constructor) return n;
   }
   return null;
 }
 
 /**
- * Nearest ancestor-or-self kit host whose module has not defined it yet (`<td-input-field>` printed by the server, the page
- * has not imported the component): it has no setError() until then, so the intent is kept in the declarative attributes
- * `error-text` / `helper-text` that the component reads when it upgrades (it hydrates the server markup in place).
+ * Kit host whose module has not defined it yet (`<td-input-field>` printed by the server, the page has not imported the
+ * component): it has no setError() until then, so the intent is kept in the declarative attributes `error-text` /
+ * `helper-text` that the component reads when it upgrades (it hydrates the server markup in place). Only an undefined `td-*`
+ * element that is the target itself or carries the server marker `data-td-ssr` counts; any other undefined `td-*` ancestor
+ * is not trusted (markup inside it takes the `.td-field` path).
  */
 function pendingHostOf(target) {
   for (let n = target; n && n.nodeType === 1; n = n.parentElement) {
-    if (n.localName.startsWith('td-') && typeof n.setError !== 'function') {
+    if (n.localName.startsWith('td-') && typeof n.setError !== 'function' && (n === target || n.hasAttribute('data-td-ssr'))) {
       const reg = n.ownerDocument.defaultView && n.ownerDocument.defaultView.customElements;
       if (reg && !reg.get(n.localName)) return n;
     }
