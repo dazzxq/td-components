@@ -261,6 +261,7 @@ Cần một `<select>` **native** (không menu tự vẽ, không tìm kiếm) nh
 | `disabled` | boolean | `false` | Vô hiệu hoá (cũng tự vô hiệu trong `<fieldset disabled>`). Đang mở mà bị disable → đóng. |
 | `error-text` | string | — | Thông báo lỗi hiển thị (error contract). |
 | `create-label` | string | — | Bật dòng hành động "Thêm mới" cố định ở đáy menu với chữ này (0.22.0). Rỗng / vắng = tắt. Xem [mục 10](#10-dòng--thêm-mới-ở-cuối-menu-create-label-0220). |
+| `label-position` | `inline` | — (nhãn trên trigger) | **0.152.0** Nhãn cùng hàng với trigger, ở phía đầu dòng; trigger giãn hết phần còn lại. Chỉ `inline` có tác dụng, giá trị khác / vắng = bố cục xếp chồng như cũ. Chỉ CSS (không render lại, đổi tại chỗ được); `<label for>` và thứ tự DOM giữ nguyên. Hẹp: hàng tự xuống dòng, xem [Nhãn cùng hàng](#nhãn-cùng-hàng-label-positioninline-01520). Từ PHP: `label_position => 'inline'`. |
 | `helper-text` | string | — | **0.54.0** Gợi ý dưới control (chữ, 1–2 câu): ẩn và rời khỏi mô tả khi có lỗi. Nội dung giàu (link, `<code>`): `<td-hint>` con — xem [Hint](hint.md). Property `helperText`, `setHelper(msg)`, `helperMessage`. |
 
 Đổi `value`, `placeholder`, `disabled`, `required`, `name`, `aria-label`, `error-text`, `create-label`, `search-fields`, `trigger-icon`,
@@ -380,10 +381,33 @@ Token riêng của dropdown (khai báo trong `@layer td.tokens`, file `component
 | `--td-dropdown-image-size` | `2rem` | **0.95.0** Cạnh ảnh `image` ở dòng menu (`object-fit: cover`). |
 | `--td-dropdown-image-trigger-size` | `1.25rem` | **0.95.0** Cạnh ảnh của option đang chọn trên trigger. |
 | `--td-dropdown-image-radius` | `var(--td-radius-sm)` | **0.95.0** Bo góc ảnh (dòng + trigger). |
+| `--td-dropdown-inline-gap` | `var(--td-space-xs)` | **0.152.0** Khoảng cách nhãn – trigger (và giữa hai hàng khi xuống dòng) của `label-position="inline"`. |
+| `--td-dropdown-inline-label-max` | `50%` | **0.152.0** Nhãn rộng tối đa bao nhiêu (so với host); dài hơn thì chữ nhãn xuống dòng. |
+| `--td-dropdown-inline-trigger-min` | `14rem` | **0.152.0** Trigger hẹp nhất còn ở cùng hàng với nhãn; không đủ chỗ thì trigger xuống dưới nhãn. Tăng để xuống dòng sớm hơn. |
 | `--td-dropdown-search-bg` | `var(--td-color-hover)` (dark: `rgb(255 255 255 / 6%)`) | Nền ô tìm kiếm. |
 | `--td-dropdown-search-border` | `var(--td-control-border-soft)` | Viền ô tìm kiếm. |
 | `--td-dropdown-hairline` | `var(--td-color-border)` | Đường kẻ dưới ô tìm kiếm và trên dòng "Thêm mới". |
 | `--td-dropdown-create-fg` | accent đậm hơn 18 % (dark: accent pha 45 % trắng) | Màu chữ + icon dòng "Thêm mới" (0.22.0; ≥ 4.7:1 trên nền menu, kể cả khi active). Trình duyệt không có `color-mix()`: màu cố định `--td-dropdown-create-fg-fallback` = `#1d4ed8` (dark `#93c5fd`), cũng đạt ≥ 4.7:1. |
+
+<a id="nhãn-cùng-hàng-label-positioninline-01520"></a>
+### Nhãn cùng hàng (`label-position="inline"`, 0.152.0)
+
+Mặc định nhãn nằm trên trigger. Form dạng "nhãn trái – ô phải" (thanh bộ lọc, hàng cài đặt) chỉ cần thêm attribute, không cần CSS của site:
+
+```html
+<td-dropdown label="Thành phố" label-position="inline" name="city"></td-dropdown>
+```
+
+```php
+<?= td_dropdown('city', $cities, $city, ['label' => 'Thành phố', 'label_position' => 'inline']) ?>
+```
+
+- Nhãn ở phía đầu dòng (theo `dir`), trigger giãn hết phần còn lại, hai bên căn giữa theo chiều dọc. Dòng lỗi / gợi ý nằm dưới cả hàng.
+- **Trợ năng không đổi**: vẫn là `<label for="{id}-trigger">` thật (đặt tên cho combobox), thứ tự DOM nhãn → trigger, thứ tự focus không đổi; chỉ CSS thay đổi.
+- **Màn hẹp (dưới 360px)**: không dùng media query (sai trong sidebar / modal) mà dựa trên độ rộng **host**: khi nhãn + khoảng cách + `--td-dropdown-inline-trigger-min` (mặc định `14rem` = 224px) không vừa một hàng, trigger tự xuống dưới nhãn, đúng bố cục mặc định. Nhãn ngắn ("Tỉnh") vẫn cùng hàng ở 340px; nhãn dài ("Địa chỉ giao hàng mặc định") xuống dòng. Muốn xuống dòng sớm hơn trên điện thoại: tăng `--td-dropdown-inline-trigger-min` (ví dụ `20rem`) trên host hoặc `:root`.
+- Nhãn rộng tối đa `--td-dropdown-inline-label-max` (50% host), dài hơn thì chữ nhãn xuống dòng.
+- Trước khi JS nạp, vỏ SSR của `td_dropdown` (nhãn + `<select>`) đã cùng hàng nên upgrade không xô lệch.
+- Các field khác (`td-input-field`, `td-number-input`, `td-datetime-picker`, `td-chip-input`…) chưa có thuộc tính này: mỗi field có cây DOM riêng, chưa có lớp bố cục dùng chung để gắn vào.
 
 Nút trigger dùng chung token field (`field.css`): `--td-field-bg`, `--td-field-fg`, `--td-field-border`,
 `--td-field-border-hover`, `--td-field-focus`, `--td-field-error`, `--td-field-placeholder`, `--td-field-radius-md`,

@@ -2241,7 +2241,9 @@ namespace {
      * Options: label, placeholder (⇒ an empty first option + the component's clear option), searchable
      * (absent / null = auto when > 8 options; false, 0 and the strings 'false' / '0' / 'off' / 'no' / '' — trimmed,
      * any case — turn it off; anything else keeps PHP truthiness: true, 1, '1', 'true', 'yes', 'on'… → on), required, disabled, aria_label, id (host; select = {id}-select), class,
-     * create_label (v0.22.0 → `create-label`: the "add new" action row, only with JS), attrs (host).
+     * create_label (v0.22.0 → `create-label`: the "add new" action row, only with JS), attrs (host),
+     * v0.152.0 label_position ('inline' → host `label-position="inline"`: the label on the trigger's row, CSS only; any other
+     * value prints nothing = the stacked default).
      * v0.145.0 (dcms2 K9): `error` (non-empty scalar text) → host `error-text`; the `<select>` gets `aria-invalid="true"` +
      * `aria-errormessage="{id}-error"` and `aria-describedby` = the site's tokens + the helper note id (only without an error) + the error id;
      * after the select: the helper note (`hidden` while an error shows) then `span.td-field-error#{id}-error[data-for={id}]` (the
@@ -2297,6 +2299,8 @@ namespace {
             // v0.22.0: fixed "add new" action row at the bottom of the menu (fires `create` { query }).
             'create-label' => isset($o['create_label']) && is_scalar($o['create_label']) && (string) $o['create_label'] !== ''
                 ? (string) $o['create_label'] : null,
+            // v0.152.0 (K-OVR-5): the label on the trigger's row; only 'inline' is printed (anything else = the stacked default)
+            'label-position' => ($o['label_position'] ?? null) === 'inline' ? 'inline' : null,
             'helper-text' => $help,
             'error-text' => $error, // v0.145.0 (K9): like helper-text, the component renders its own error on upgrade
         ];
@@ -2319,7 +2323,7 @@ namespace {
             }
             $taken = td__reserve(['id', 'class', 'label', 'placeholder', 'searchable', 'allow-clear', 'create-label', 'name',
                 'value', 'required', 'disabled', 'aria-label', 'aria-labelledby', 'value-key', 'label-key', 'max-height',
-                'error-text', 'helper-text'], $extra, $taken);
+                'error-text', 'helper-text', 'label-position'], $extra, $taken);
         }
         $html .= Td::attrs($extra, $taken) . '>';
         // Visible label for the no-JS select; the upgrade re-renders the host (its own label from `label`).

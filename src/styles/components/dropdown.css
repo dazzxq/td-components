@@ -18,6 +18,11 @@
 		--td-dropdown-image-size: 2rem; /* v0.95.0: option `image` in a menu row (matches width/height="32") */
 		--td-dropdown-image-trigger-size: 1.25rem; /* v0.95.0: the selected option's image on the trigger */
 		--td-dropdown-image-radius: var(--td-radius-sm); /* v0.95.0: a cover thumbnail, square with a light rounding */
+		/* v0.152.0 (K-OVR-5): label-position="inline" — gap between the label and the trigger, widest the label may get
+		   (a longer one wraps its text), and the narrowest the trigger may shrink to before it wraps UNDER the label */
+		--td-dropdown-inline-gap: var(--td-space-xs);
+		--td-dropdown-inline-label-max: 50%;
+		--td-dropdown-inline-trigger-min: 14rem;
 	}
 
 	/* v0.42.0 (QĐ15, ADR 0020): colour / shadow tokens re-resolve in every theme scope */
@@ -57,6 +62,40 @@
 	td-dropdown {
 		display: block;
 		min-inline-size: 0; /* shrink in grid / flex tracks (ADR 0014 §5, v0.34.0) */
+	}
+
+	/*
+	 * v0.152.0 (K-OVR-5): `label-position="inline"` — the label on the inline-start side of the trigger on ONE row, the
+	 * trigger takes the rest. CSS only (DOM order, the label's `for`, ids and focus order are the stacked layout's), keyed on
+	 * the host attribute so it also works when toggled live; any other value / no attribute = the stacked layout, no rule
+	 * below matches. Narrow: no media query — the row wraps (flex-wrap) when label + gap + --td-dropdown-inline-trigger-min
+	 * no longer fit the host, then the label sits above the trigger exactly like the default. The pre-upgrade shell (host
+	 * before define, or the dropdown@1 element-mode shell holding a focused native select) gets the same row so the upgrade
+	 * does not jump: the select and the label are the flex items, any helper / error note after them takes a full row.
+	 */
+	td-dropdown[label-position="inline"] > .td-dropdown,
+	td-dropdown[label-position="inline"]:is(:not(:defined), [data-td-ssr]:has(> .td-dropdown__native)) {
+		display: flex;
+		flex-flow: row wrap;
+		gap: var(--td-space-2xs) var(--td-dropdown-inline-gap);
+		align-items: center;
+	}
+
+	td-dropdown[label-position="inline"] > .td-dropdown > .td-field__label,
+	td-dropdown[label-position="inline"]:is(:not(:defined), [data-td-ssr]:has(> .td-dropdown__native)) > .td-field__label {
+		flex: 0 1 auto;
+		max-inline-size: var(--td-dropdown-inline-label-max);
+		margin: 0;
+	}
+
+	td-dropdown[label-position="inline"] > .td-dropdown > .td-dropdown__trigger,
+	td-dropdown[label-position="inline"]:is(:not(:defined), [data-td-ssr]:has(> .td-dropdown__native)) > :is(select, .td-dropdown__native) {
+		flex: 1 1 var(--td-dropdown-inline-trigger-min);
+		width: auto;
+	}
+
+	td-dropdown[label-position="inline"]:is(:not(:defined), [data-td-ssr]:has(> .td-dropdown__native)) > :not(.td-field__label, select, .td-dropdown__native) {
+		flex: 0 0 100%;
 	}
 
 	/* v0.25.0 safety net (ADR 0012): hand-written host before define → reserve one trigger height (no fake styling) */
