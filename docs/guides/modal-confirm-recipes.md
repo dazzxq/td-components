@@ -109,3 +109,22 @@ TdModal.setActionDisabled(id, 2, true);
   nhận giá trị mới.
 - Nút đang giữ focus mà bị khoá → focus chuyển về khung dialog trước (không rơi ra ngoài modal, Tab vẫn trong modal).
 - **Không** gán `ctx.button.disabled` trong `onClick`: kit ghi đè nó khi một vòng bận kết thúc. Dùng API này.
+
+## 3d. Nhãn ngắn và nút rộng trên điện thoại (`shortLabel`, `grow`)
+
+Footer bottom sheet (< 720px) hẹp: nhãn dài như "Lưu thay đổi" dễ xuống dòng. Đặt `shortLabel` cho action đó và (tuỳ ý)
+`grow: true` cho nút chính; từ 720px trở lên không có gì đổi. Tuỳ chọn: [Action](../components/modal.md#action-nút-footer).
+
+```js
+TdModal.show({
+  title: 'Chỉnh sửa hồ sơ',
+  body: form,
+  actions: [
+    { label: 'Hủy' },
+    { label: 'Lưu thay đổi', shortLabel: 'Lưu', variant: 'primary', grow: true, onClick: () => save() },
+  ],
+});
+```
+
+Dưới 720px nút hiện "Lưu" (một dòng, rộng hơn nút Hủy); tên truy cập và tooltip vẫn là "Lưu thay đổi". Trên cảm ứng tooltip không
+bật khi chạm (quy tắc chung), nên `shortLabel` phải vẫn tự nói được ý của nút.

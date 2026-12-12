@@ -435,6 +435,15 @@
 			flex-wrap: nowrap;
 		}
 
+		/* K-OVR-2, opt-in per action: `grow` takes the free width of the row; a `shortLabel` never wraps */
+		.td-modal__footer > .td-btn[data-td-grow] {
+			flex-grow: 1;
+		}
+
+		.td-modal__footer > .td-btn[data-td-short] .td-btn__label {
+			white-space: nowrap;
+		}
+
 	}
 
 	@media (pointer: coarse) {

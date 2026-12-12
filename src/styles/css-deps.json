@@ -232,7 +232,8 @@
         "glass",
         "button",
         "icon",
-        "field"
+        "field",
+        "tooltip"
       ]
     },
     "dropdown": {

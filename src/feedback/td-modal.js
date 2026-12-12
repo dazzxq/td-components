@@ -56,6 +56,7 @@ import { transitionEndMs } from '../utils/transition.js';
 import { openDialogLayer } from './dialog-layer.js';
 import { externalOverlayAbove } from '../utils/external-overlay.js';
 import { preparePhrase, phraseMatches } from '../utils/confirm-phrase.js';
+import { mqBelow } from '../utils/breakpoints.js';
 
 const MODAL_LAYER = LAYERS.modal; // --td-z-modal
 const SIZES = ['xs', 'sm', 'md', 'lg', 'xl', '2xl', '3xl', '4xl', '5xl', 'full'];
@@ -197,6 +198,9 @@ export class TdModal {
    *   sync `false`, `close:false` or a rejection keep it open; otherwise it closes and `onClose(value)` gets the
    *   action's `value`. `disabled` is the button's BASE state: a busy cycle restores it when it ends; change it at
    *   runtime with `TdModal.setActionDisabled(id, index, disabled)` (never by assigning `ctx.button.disabled`).
+   *   Opt-in (K-OVR-2): `shortLabel` (string) — under 720 px (kit md) the button shows it, nowrap; the full `label` stays the
+   *   accessible name (`aria-label`) and becomes a td-tooltip. `grow` (boolean) — under 720 px the button takes the free
+   *   width of the footer row (`flex-grow: 1`). Neither set → unchanged.
    * @param {string} [options.size='md'] - xs, sm, md, lg, xl, 2xl, 3xl, 4xl, 5xl, full.
    * @param {string|null} [options.width=null] - Custom width (any valid CSS width without url()/var()).
    * @param {string|null} [options.height=null] - Custom height (same rule).
@@ -525,6 +529,7 @@ export class TdModal {
   static _closeInstance(inst, value) {
     if (inst.closed) return;
     inst.closed = true;
+    if (typeof inst.disposeShortLabels === 'function') inst.disposeShortLabels();
     // v0.27.0 (§A): phase 1 of the shared dialog-layer close (popups covered, closing state + inert dialog, stack
     // bookkeeping, layer released, focus restored by _restoreFocus below, onClose) — then the root is removed after the
     // exit transition (_exitMs). Same steps, same order as before the extraction.
@@ -1150,10 +1155,16 @@ export class TdModal {
       const x = root.querySelector('.td-modal__close');
       if (x) x.disabled = busy;
     };
+    // K-OVR-2: shortLabel entries, swapped by one breakpoint listener per modal (see _bindShortLabels)
+    const shorts = [];
     actions.forEach((a, index) => {
       if (!a || typeof a !== 'object') return;
       const btn = makeButton(a.label, typeof a.variant === 'string' ? a.variant : 'secondary');
       const entry = { btn, disabled: !!a.disabled };
+      if (a.grow === true) btn.setAttribute('data-td-grow', '');
+      if (typeof a.shortLabel === 'string' && a.shortLabel.trim() && a.label != null && a.shortLabel !== String(a.label)) {
+        shorts.push({ btn, label: String(a.label), short: a.shortLabel });
+      }
       btn.disabled = entry.disabled;
       buttons.push(entry);
       byIndex[index] = entry;
@@ -1185,6 +1196,43 @@ export class TdModal {
       });
       footerEl.appendChild(btn);
     });
+    if (shorts.length && instance) TdModal._bindShortLabels(instance, shorts);
+  }
+
+  /**
+   * K-OVR-2: under the kit md breakpoint (720 px) the `shortLabel` actions show their short text (nowrap via
+   * `[data-td-short]`), the full label is the accessible name + a td-tooltip. One MediaQueryList per modal, released when
+   * the modal closes. The tooltip module loads lazily, the first time a short label is shown.
+   * @private
+   */
+  static _bindShortLabels(instance, shorts) {
+    if (typeof window === 'undefined' || typeof window.matchMedia !== 'function') return;
+    const mql = window.matchMedia(mqBelow('md'));
+    const apply = (narrow) => {
+      for (const s of shorts) {
+        const text = s.btn.querySelector('.td-btn__label');
+        if (text) text.textContent = narrow ? s.short : s.label;
+        if (narrow) {
+          s.btn.setAttribute('aria-label', s.label);
+          s.btn.setAttribute('data-tooltip', s.label);
+          s.btn.setAttribute('data-td-short', '');
+        } else {
+          s.btn.removeAttribute('aria-label');
+          s.btn.removeAttribute('data-tooltip');
+          s.btn.removeAttribute('data-td-short');
+        }
+      }
+      if (narrow) import('./td-tooltip.js').catch(() => {}); // self-initialising singleton; a failed load = no tooltip
+    };
+    const onChange = (e) => apply(e.matches);
+    apply(mql.matches);
+    if (typeof mql.addEventListener === 'function') mql.addEventListener('change', onChange);
+    else if (typeof mql.addListener === 'function') mql.addListener(onChange);
+    instance.disposeShortLabels = () => {
+      if (typeof mql.removeEventListener === 'function') mql.removeEventListener('change', onChange);
+      else if (typeof mql.removeListener === 'function') mql.removeListener(onChange);
+      instance.disposeShortLabels = null;
+    };
   }
 
   /**

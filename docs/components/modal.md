@@ -216,6 +216,8 @@ window.addEventListener('beforeunload', (e) => {
   value?: any,                   // truyền cho onClose(value) khi action làm modal đóng
   close?: boolean,               // false → bấm không đóng modal (mặc định đóng)
   disabled?: boolean,            // trạng thái disabled gốc lúc mở; đổi lúc chạy bằng TdModal.setActionDisabled() (0.95.0)
+  shortLabel?: string,           // nhãn ngắn khi viewport < 720px; nhãn đầy đủ = tên truy cập + tooltip (xem bên dưới)
+  grow?: boolean,                // true → dưới 720px nút chiếm phần bề rộng còn trống của hàng nút ở footer
   onClick?: (ctx: { id: string, value: any, button: HTMLButtonElement }) => boolean | void | PromiseLike<any>,
 }
 ```
@@ -235,6 +237,19 @@ Trong lúc bận, bấm lại nút đó hay nút khác đều bị bỏ qua, và
 Khi vòng bận kết thúc, mỗi nút về trạng thái `disabled` **gốc** của nó: lúc đầu là `disabled` của action, sau đó là giá
 trị bạn đặt bằng `TdModal.setActionDisabled()` (0.95.0). Vì vậy gán thẳng `ctx.button.disabled` không bền (bị ghi đè sau
 vòng bận) — xem [3c](../guides/modal-confirm-recipes.md#3c-khoá-nút-cho-tới-khi-dữ-liệu-sẵn-sàng-setactiondisabled-0950).
+
+#### Nhãn ngắn và nút rộng hơn trên điện thoại (`shortLabel`, `grow`)
+
+Hai tuỳ chọn **không bắt buộc**, mỗi action tự bật; không đặt thì footer giữ nguyên (không thêm thuộc tính, không đổi CSS).
+Site không cần ghi đè CSS của kit. Công thức: [3d](../guides/modal-confirm-recipes.md#3d-nhãn-ngắn-và-nút-rộng-trên-điện-thoại-shortlabel-grow).
+
+| Tuỳ chọn | ≥ 720px | < 720px (bottom sheet, breakpoint `md` — [utilities](utilities.md)) |
+|---|---|---|
+| `shortLabel: 'Lưu'` | Hiện `label`. | Hiện `shortLabel` trên một dòng (`data-td-short`); `label` đầy đủ là `aria-label` + [tooltip](tooltip.md) (`data-tooltip`, nạp lười). Đổi theo ngay khi đổi cỡ cửa sổ. |
+| `grow: true` | Không đổi. | `data-td-grow` + `flex-grow: 1`: nút chiếm phần bề rộng còn trống của hàng nút. |
+
+`shortLabel` chỉ có tác dụng khi là chuỗi khác rỗng và khác `label` (luôn là text); `grow` chỉ nhận `true`. CSS theo component:
+closure `modal` đã kèm `tooltip.css`.
 
 ### Tuỳ chọn `confirm()`
 
