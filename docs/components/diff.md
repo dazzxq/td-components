@@ -227,7 +227,7 @@ màu này cho nền của site. Ghi đè thì site tự kiểm tương phản.
 Ô rỗng: `<span class="td-diff__value td-diff__value--empty"><span aria-hidden="true">—</span><span class="td-sr-only">trống</span></span>`.
 Giá trị dài: bản xem trước + `<details class="td-diff__more">`. Mảng: `ul.td-diff__list > li.td-diff__item[data-mark="add|del"]`.
 
-**Class chỉ dùng làm hook JS (0.150.0):** `td-diff__mark`, `td-diff__value--full`. JS gắn các class này để tìm phần tử; chúng cố ý không có rule trong `td.css` (phần tử được style bằng class khác hoặc không cần style) nên không có trong `td-classes.json`. Xem [Tên class › Hook JS](../guides/class-names.md#class-names-js-hooks).
+**Class chỉ dùng làm hook JS (0.150.0):** `td-diff__mark`, `td-diff__value--full`. JS gắn các class này; chúng cố ý không có rule trong `td.css` (phần tử được style bằng class khác, là giá trị mặc định, hoặc không cần style) nên không có trong `td-classes.json`. Xem [Tên class › Hook JS](../guides/class-names.md#class-names-js-hooks).
 
 ## Bàn phím & trợ năng
 

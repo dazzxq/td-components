@@ -255,7 +255,7 @@ gồm hai `.td-field` (`.td-rich-text-link__url`, `.td-rich-text-link__text`, l�
 [checkbox](checkbox.md) `.td-checkbox.td-rich-text-link__check`. Các ô không có `name` (không vào form). Hộp liên kết cũ
 trong host (`.td-rich-text__link*`) đã bỏ.
 
-**Class chỉ dùng làm hook JS (0.150.0):** `td-rich-text-link__text`, `td-rich-text-link__url`, `td-rich-text__label-text`. JS gắn các class này để tìm phần tử; chúng cố ý không có rule trong `td.css` (phần tử được style bằng class khác hoặc không cần style) nên không có trong `td-classes.json`. Xem [Tên class › Hook JS](../guides/class-names.md#class-names-js-hooks).
+**Class chỉ dùng làm hook JS (0.150.0):** `td-rich-text-link__text`, `td-rich-text-link__url`, `td-rich-text__label-text`. JS gắn các class này; chúng cố ý không có rule trong `td.css` (phần tử được style bằng class khác, là giá trị mặc định, hoặc không cần style) nên không có trong `td-classes.json`. Xem [Tên class › Hook JS](../guides/class-names.md#class-names-js-hooks).
 
 ## Tuỳ biến giao diện
 

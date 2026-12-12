@@ -118,6 +118,12 @@ lớp nổi của kit nằm trên header cố định của site (thường 999 
 `--td-z-sticky` (nút / thanh trong trang) không đổi. Site đã tự cộng bộ token (ví dụ `bridge.css` +10000 của dcms2) nên
 bỏ phần ghi đè đó: giá trị mặc định của kit giờ đã nằm ở cùng khoảng.
 
+<a id="scroll-lock-strategy"></a>
+**Khoá cuộn (0.150.0):** `--td-scroll-lock-strategy` (không khai báo trong `td.css`; site đặt trên `:root`) — giá trị
+`gutter` giữ cách giữ rãnh thanh cuộn của bản ≤ 0.149; bỏ trống = cách đệm mặc định. Khi khoá ở cách đệm, kit đặt
+`--td-scroll-lock-gap` (bề rộng thanh cuộn) trên `<html>` cho phần tử cố định neo mép phải. Chi tiết:
+[Modal › khoá cuộn](../components/modal.md#tuỳ-biến-giao-diện).
+
 ### Chuyển động
 
 | Token | Mặc định |

@@ -7,6 +7,38 @@ All notable changes to **td-components** are documented here.
 ### Docs
 - Docs: tổ chức lại docs (AGENTS.md, docs-standard.md, lớp QA, roadmap Now/Next/Later, dọn plans).
 
+## 0.150.0
+
+dcms2 frontsite (K8 + audit khoá cuộn + z-index). [ADR 0056](docs/internal/decisions/0056-scroll-lock-padding-default.md).
+
+### Fixed
+- `package.json#sideEffects` liệt kê thêm đường `./dist/src/…` cho mọi mục `./src/…`: host import `dist/` không còn bị
+  bundler bỏ `dist/src/icons/uses/*.js` (lỗi từ 0.148.0: nút toolbar lightbox trống tới khi registry tải xong). Test
+  node khoá: mỗi pattern src có bản dist, mọi file `dist/src/icons/uses` và mọi module dist gọi `customElements.define`
+  khớp một pattern.
+
+### Changed
+- **Khoá cuộn mặc định = cách đệm** (modal, lightbox, drawer, loading): với thanh cuộn cổ điển, `<html>` nhận
+  `overflow: hidden` + `padding-inline-end` cộng bề rộng thanh cuộn + `--td-scroll-lock-gap`; không còn
+  `scrollbar-gutter: stable` inline, lớp phủ phủ kín tới mép phải. Host đặt `html { scrollbar-gutter: stable }` thì kit
+  tôn trọng (không đệm). **Nâng cấp:** site muốn cách giữ rãnh của ≤ 0.149 đặt `:root { --td-scroll-lock-strategy: gutter; }`
+  ([Modal › khoá cuộn](docs/components/modal.md#tuỳ-biến-giao-diện)).
+- `.td-modal` luôn `inset: 0` (bỏ `inset-inline-end: var(--td-scroll-lock-gap)`). `holdGutterColor` chỉ tô khi rãnh
+  thật sự được giữ (host hoặc opt-in). `.td-toast-root` (+ `contain: layout`) và `.td-scroll-top` cộng
+  `--td-scroll-lock-gap` nên toast / nút lên đầu trang đang hiện không nhích khi khoá. Đánh đổi: dialog đang đóng dịch tối
+  đa nửa bề rộng thanh cuộn trong lúc fade.
+- **z-index lớp nổi +10000, thứ tự giữ nguyên**: `--td-z-overlay` 10300, `-lightbox` 10350, `-modal` 10400, `-popover`
+  10450, `-loading` 10480, `-toast` 10500, `-tooltip` 10510 (`LAYERS`, `TdToast.TOAST_Z_INDEX_BASE` theo).
+  `--td-z-dropdown` / `--td-z-sticky` không đổi. **Nâng cấp:** site đã tự cộng bộ token (ví dụ `bridge.css` +10000 của
+  dcms2) nên bỏ ghi đè đó. Golden token + baseline CSP cập nhật có chủ đích (chỉ `z-index`).
+
+### Added
+- Token opt-in `--td-scroll-lock-strategy: gutter` ([Token](docs/reference/tokens.md#scroll-lock-strategy)).
+- Guide [Dùng kit trên trang public](docs/guides/public-site.md) (K8): ngân sách, nạp CSS / JS, không JS, CSP, va chạm
+  class, khoá cuộn, z-index.
+- Docs: bảng class chỉ dùng làm hook JS ([Tên class › Hook JS](docs/guides/class-names.md#class-names-js-hooks)) + dòng
+  tương ứng ở trang component. Không thiếu style nào.
+
 ## 0.149.0
 
 ### Added

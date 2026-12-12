@@ -50,6 +50,24 @@ test('v0.150.0: every ./src sideEffects pattern has its ./dist/src twin (hosts i
   assert.deepEqual(orphans, [], `dist patterns without a src pattern: ${orphans.join(', ')}`);
 });
 
+test('v0.150.0: every dist/src module that calls customElements.define is covered by sideEffects', async () => {
+  const res = pkg.sideEffects.map(sideEffectRe);
+  const definers = [];
+  async function walk(dir) {
+    for (const ent of await readdir(dir, { withFileTypes: true })) {
+      const p = join(dir, ent.name);
+      if (ent.isDirectory()) await walk(p);
+      else if (p.endsWith('.js') && /customElements\s*\.\s*define\s*\(/.test(await readFile(p, 'utf8'))) {
+        definers.push(`./${relative(ROOT, p).split('\\').join('/')}`);
+      }
+    }
+  }
+  await walk(join(ROOT, 'dist', 'src'));
+  assert.ok(definers.length >= 15, `found ${definers.length} dist definers`);
+  const missing = definers.filter((p) => !res.some((re) => re.test(p)));
+  assert.deepEqual(missing, [], `dist definers missing from sideEffects: ${missing.join(', ')}`);
+});
+
 test('v0.150.0: every file under dist/src/icons/uses matches a sideEffects pattern (0.148.0 regression: lightbox icons tree-shaken)', async () => {
   const dir = join(ROOT, 'dist', 'src', 'icons', 'uses');
   const files = (await readdir(dir)).filter((f) => f.endsWith('.js'));

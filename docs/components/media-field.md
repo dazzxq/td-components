@@ -497,7 +497,7 @@ nhấn có trạng thái `data-td-pressed` (nền đậm hơn). Field `disabled`
   focus. Di chuyển field đã nâng cấp sang chỗ khác → giữ nguyên node; markup bị sửa khi đang tách → render an toàn + khôi
   phục state.
 
-**Class chỉ dùng làm hook JS (0.150.0):** `td-media-field__alt`, `td-media-field__crop`, `td-media-field__crop-btn`, `td-media-field__focal`, `td-media-field__value`. JS gắn các class này để tìm phần tử; chúng cố ý không có rule trong `td.css` (phần tử được style bằng class khác hoặc không cần style) nên không có trong `td-classes.json`. Xem [Tên class › Hook JS](../guides/class-names.md#class-names-js-hooks).
+**Class chỉ dùng làm hook JS (0.150.0):** `td-media-field__alt`, `td-media-field__crop`, `td-media-field__crop-btn`, `td-media-field__focal`, `td-media-field__value`. JS gắn các class này; chúng cố ý không có rule trong `td.css` (phần tử được style bằng class khác, là giá trị mặc định, hoặc không cần style) nên không có trong `td-classes.json`. Xem [Tên class › Hook JS](../guides/class-names.md#class-names-js-hooks).
 
 ## Bàn phím & trợ năng
 

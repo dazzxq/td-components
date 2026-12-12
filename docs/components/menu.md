@@ -406,7 +406,7 @@ Về sự kiện: trigger đã `bind()` thì `bindAll()` bỏ qua click/phím c�
 click hai lần. `bindAll()` gắn ARIA cho trigger có sẵn ngay khi gọi, và cho trigger thêm sau khi chúng nhận focus / bị
 rê chuột / được bấm.
 
-**Class chỉ dùng làm hook JS (0.150.0):** `td-menu__back`, `td-menu__item--parent`. JS gắn các class này để tìm phần tử; chúng cố ý không có rule trong `td.css` (phần tử được style bằng class khác hoặc không cần style) nên không có trong `td-classes.json`. Xem [Tên class › Hook JS](../guides/class-names.md#class-names-js-hooks).
+**Class chỉ dùng làm hook JS (0.150.0):** `td-menu__back`, `td-menu__item--parent`. JS gắn các class này; chúng cố ý không có rule trong `td.css` (phần tử được style bằng class khác, là giá trị mặc định, hoặc không cần style) nên không có trong `td-classes.json`. Xem [Tên class › Hook JS](../guides/class-names.md#class-names-js-hooks).
 
 ## Bàn phím & trợ năng
 

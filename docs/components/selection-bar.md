@@ -270,7 +270,7 @@ Nút `primary` dùng token của [nút primary](button.md) (`--td-btn-primary-*`
 </td-selection-bar>
 ```
 
-**Class chỉ dùng làm hook JS (0.150.0):** `td-selection-bar__count-n`. JS gắn các class này để tìm phần tử; chúng cố ý không có rule trong `td.css` (phần tử được style bằng class khác hoặc không cần style) nên không có trong `td-classes.json`. Xem [Tên class › Hook JS](../guides/class-names.md#class-names-js-hooks).
+**Class chỉ dùng làm hook JS (0.150.0):** `td-selection-bar__count-n`. JS gắn các class này; chúng cố ý không có rule trong `td.css` (phần tử được style bằng class khác, là giá trị mặc định, hoặc không cần style) nên không có trong `td-classes.json`. Xem [Tên class › Hook JS](../guides/class-names.md#class-names-js-hooks).
 
 ## Bàn phím & trợ năng
 

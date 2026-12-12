@@ -34,8 +34,9 @@ Cách xử lý khi trùng: đổi tên class phía site (khuyến nghị), hoặ
 `td.css` không có rule nào: JS dùng chúng để tìm lại phần tử (`querySelector`), test và site cũng có thể bám vào. Chúng
 cố ý không có style riêng vì phần tử đã được style bằng class khác (`td-lightbox__btn td-lightbox__close`,
 `td-btn … td-timeline__more`, `td-sr-only … __live`, `td-modal__dialog … td-crop-dialog__dialog`, phần tử `<td-button>`),
-là `<input type="hidden">` (`__value`, `__crop`, `__focal`, `__hidden`, `__locked`, `__native`) hoặc là phần bọc chữ lấy
-style từ cha. Đợt soát 0.150.0 (dcms2) đối chiếu từng class này giữa JS và `td.css`: không class nào thiếu style do sơ suất.
+là `<input type="hidden">` (`__value`, `__crop`, `__focal`, `__hidden`, `__locked`, `__native`) là phần bọc chữ lấy
+style từ cha, hoặc là modifier của giá trị mặc định sinh bằng template (`td-field--md`, `td-check--md`: cỡ mặc định không
+cần rule). Đợt soát 0.150.0 (dcms2) đối chiếu từng class này giữa JS và `td.css`: không class nào thiếu style do sơ suất.
 
 Hệ quả cho kiểm tra va chạm:
 
@@ -56,13 +57,15 @@ Hệ quả cho kiểm tra va chạm:
 | [dropzone](../components/dropzone.md) | `td-dropzone__live` |
 | [hovercard](../components/hovercard.md) | `td-hovercard__text` |
 | [icon-picker](../components/icon-picker.md) | `td-icon-picker-panel__cell-text`, `td-icon-picker__native` |
+| [input-field](../components/input-field.md) | `td-field--affix`, `td-field--md` |
 | [lightbox](../components/lightbox.md) | `td-lightbox__close` |
 | [media-field](../components/media-field.md) | `td-media-field__alt`, `td-media-field__crop`, `td-media-field__crop-btn`, `td-media-field__focal`, `td-media-field__value` |
 | [media-gallery](../components/media-gallery.md) | `td-media-gallery__crop`, `td-media-gallery__focal`, `td-media-gallery__sort-help`, `td-media-gallery__sort-status`, `td-media-gallery__status`, `td-media-gallery__value` |
 | [media-picker](../components/media-picker.md) | `td-crop-dialog--nested`, `td-crop-dialog__cancel`, `td-crop-dialog__confirm`, `td-crop-dialog__dialog`, `td-media-picker-filters`, `td-media-picker-filters__apply`, `td-media-picker-filters__clear`, `td-media-picker-filters__dialog`, `td-media-picker-filters__footer`, `td-media-picker-upload__close`, `td-media-picker-upload__confirm-text`, `td-media-picker-upload__dialog`, `td-media-picker-upload__dropzone`, `td-media-picker-upload__fields`, `td-media-picker-upload__held-submit`, `td-media-picker-upload__live`, `td-media-picker-upload__note`, `td-media-picker-upload__submit`, `td-media-picker__cancel`, `td-media-picker__confirm`, `td-media-picker__copy`, `td-media-picker__crumb-all`, `td-media-picker__delete`, `td-media-picker__download`, `td-media-picker__download-link`, `td-media-picker__live`, `td-media-picker__more-btn`, `td-media-picker__next`, `td-media-picker__prev`, `td-media-picker__reload`, `td-media-picker__retry`, `td-media-picker__upload-failed-icon`, `td-media-picker__upload-remove-all`, `td-media-picker__upload-retry`, `td-media-picker__upload-retry-all`, `td-media-picker__usage-more` |
 | [menu](../components/menu.md) | `td-menu__back`, `td-menu__item--parent` |
 | [modal](../components/modal.md) | `td-modal__confirm-status` |
-| [number-input](../components/number-input.md) | `td-number__step-icon` |
+| [number-input](../components/number-input.md) | `td-number__step-icon`, `td-number__step-svg` |
+| [pagination](../components/pagination.md) | `td-pagination__nav--next`, `td-pagination__nav--prev` |
 | [password-meter](../components/password-meter.md) | `td-password-meter__text` |
 | [repeater](../components/repeater.md) | `td-repeater__add-label`, `td-repeater__btn--remove`, `td-repeater__btn--sort` |
 | [rich-text](../components/rich-text.md) | `td-rich-text-link__text`, `td-rich-text-link__url`, `td-rich-text__label-text` |

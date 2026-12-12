@@ -457,7 +457,7 @@ Cấu trúc được render **một lần**; dữ liệu, sort, trang, loading v
   `test/contracts/table.html` trong repo kit chỉ dùng cho test (không nằm trong gói npm).
 
 <a id="td-table-a11y"></a>
-**Class chỉ dùng làm hook JS (0.150.0):** `td-table__cell--actions`, `td-table__cell--px`, `td-table__columns-label`, `td-table__pagination--bottom`, `td-table__row--tree-status`, `td-table__sort-label`, `td-table__tree-status-text`. JS gắn các class này để tìm phần tử; chúng cố ý không có rule trong `td.css` (phần tử được style bằng class khác hoặc không cần style) nên không có trong `td-classes.json`. Xem [Tên class › Hook JS](../guides/class-names.md#class-names-js-hooks).
+**Class chỉ dùng làm hook JS (0.150.0):** `td-table__cell--actions`, `td-table__cell--px`, `td-table__columns-label`, `td-table__pagination--bottom`, `td-table__row--tree-status`, `td-table__sort-label`, `td-table__tree-status-text`. JS gắn các class này; chúng cố ý không có rule trong `td.css` (phần tử được style bằng class khác, là giá trị mặc định, hoặc không cần style) nên không có trong `td-classes.json`. Xem [Tên class › Hook JS](../guides/class-names.md#class-names-js-hooks).
 
 ## Bàn phím & trợ năng
 

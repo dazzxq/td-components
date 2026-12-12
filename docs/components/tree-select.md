@@ -214,7 +214,7 @@ và sau nâng cấp cùng **tập** giá trị, với hai ngoại lệ đã bi�
 Shell SSR (PHP element mode): `<td-tree-select data-td-ssr="tree-select@1" …>` + [nhãn] + `select.td-tree-select__native`
 (+ input khoá) — xem [adapter PHP](../guides/php-adapter.md#td_tree_select-0290). Từ 0.92.0 host cũng mang `name` ngay từ server (form tách rời / clone tìm được `td-tree-select[name]` trước nâng cấp).
 
-**Class chỉ dùng làm hook JS (0.150.0):** `td-tree-select__locked`, `td-tree-select__tree`. JS gắn các class này để tìm phần tử; chúng cố ý không có rule trong `td.css` (phần tử được style bằng class khác hoặc không cần style) nên không có trong `td-classes.json`. Xem [Tên class › Hook JS](../guides/class-names.md#class-names-js-hooks).
+**Class chỉ dùng làm hook JS (0.150.0):** `td-tree-select__locked`, `td-tree-select__tree`. JS gắn các class này; chúng cố ý không có rule trong `td.css` (phần tử được style bằng class khác, là giá trị mặc định, hoặc không cần style) nên không có trong `td-classes.json`. Xem [Tên class › Hook JS](../guides/class-names.md#class-names-js-hooks).
 
 ## Bàn phím & trợ năng
 

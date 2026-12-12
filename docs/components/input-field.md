@@ -517,6 +517,8 @@ Input field là tầng nội dung: luôn nền đặc, không bao giờ là kín
 - **Thấy chữ nhãn trong `placeholder` của control** (0.58.0): đúng thiết kế khi không có `placeholder` thật (luôn ẩn) — đừng
   đọc `placeholder` của control để lấy dữ liệu.
 
+**Class chỉ dùng làm hook JS (0.150.0):** `td-field--affix`, `td-field--md`. JS gắn các class này; chúng cố ý không có rule trong `td.css` (phần tử được style bằng class khác, là giá trị mặc định, hoặc không cần style) nên không có trong `td-classes.json`. Xem [Tên class › Hook JS](../guides/class-names.md#class-names-js-hooks).
+
 ## Xem thêm
 
 - [Forms](../guides/forms.md) — FormData, validation, lỗi server, reset, fieldset disabled

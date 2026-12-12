@@ -354,7 +354,7 @@ Site render server-side (dwp/135) chỉ cần in **trigger** (`<a>`/`<button>` v
 [WordPress & PHP › Hovercard](../guides/wordpress-php.md#hovercard-tdhovercardbindallroot) (không có helper PHP; fixture
 `test/contracts/hovercard.html` trong repo kit chỉ dùng cho test, không nằm trong gói npm).
 
-**Class chỉ dùng làm hook JS (0.150.0):** `td-hovercard__text`. JS gắn các class này để tìm phần tử; chúng cố ý không có rule trong `td.css` (phần tử được style bằng class khác hoặc không cần style) nên không có trong `td-classes.json`. Xem [Tên class › Hook JS](../guides/class-names.md#class-names-js-hooks).
+**Class chỉ dùng làm hook JS (0.150.0):** `td-hovercard__text`. JS gắn các class này; chúng cố ý không có rule trong `td.css` (phần tử được style bằng class khác, là giá trị mặc định, hoặc không cần style) nên không có trong `td-classes.json`. Xem [Tên class › Hook JS](../guides/class-names.md#class-names-js-hooks).
 
 ## Bàn phím & trợ năng
 

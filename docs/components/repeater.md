@@ -393,7 +393,7 @@ Không có animation.
 - Icon nút: registry `up` / `down` / `close` / `plus`, và `grip` cho tay nắm khi `sortable` (ghi đè bằng `registerIcons`).
 - Id nhãn sinh từ bộ đếm, không phải API.
 
-**Class chỉ dùng làm hook JS (0.150.0):** `td-repeater__add-label`, `td-repeater__btn--remove`, `td-repeater__btn--sort`. JS gắn các class này để tìm phần tử; chúng cố ý không có rule trong `td.css` (phần tử được style bằng class khác hoặc không cần style) nên không có trong `td-classes.json`. Xem [Tên class › Hook JS](../guides/class-names.md#class-names-js-hooks).
+**Class chỉ dùng làm hook JS (0.150.0):** `td-repeater__add-label`, `td-repeater__btn--remove`, `td-repeater__btn--sort`. JS gắn các class này; chúng cố ý không có rule trong `td.css` (phần tử được style bằng class khác, là giá trị mặc định, hoặc không cần style) nên không có trong `td-classes.json`. Xem [Tên class › Hook JS](../guides/class-names.md#class-names-js-hooks).
 
 ## Bàn phím & trợ năng
 

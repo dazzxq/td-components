@@ -282,6 +282,8 @@ chỉ `active-color` mới tự tính màu chữ.
   sẵn và chỉ cập nhật dòng thông tin + phần nút. Pagination không có helper PHP; fixture `test/contracts/pagination.html`
   trong repo kit chỉ dùng cho test (không nằm trong gói npm).
 
+**Class chỉ dùng làm hook JS (0.150.0):** `td-pagination__nav--next`, `td-pagination__nav--prev`. JS gắn các class này; chúng cố ý không có rule trong `td.css` (phần tử được style bằng class khác, là giá trị mặc định, hoặc không cần style) nên không có trong `td-classes.json`. Xem [Tên class › Hook JS](../guides/class-names.md#class-names-js-hooks).
+
 ## Bàn phím & trợ năng
 
 - Mọi nút là `<button>` thật: Tab qua từng nút, Enter/Space để bấm.
