@@ -4,6 +4,13 @@ All notable changes to **td-components** are documented here.
 
 ## Unreleased
 
+### Fixed
+- CSS theo component (K10, dcms2): closure của key `lightbox` bỏ `button.css` + `spinner.css` (lightbox chỉ in
+  `.td-lightbox__btn` / `.td-lightbox__spinner`, không in `.td-btn` / `.td-spinner`; nạp `button.css` làm `.td-btn--lg`
+  của trang đổi 45 → 48px). Profile `frontsite.css` không đổi (vẫn có `button`). Test node khoá.
+- K11 (dcms2): `check` vốn là dấu tick dùng chung, không phải td-checkbox (key `checkbox` đã có và kèm `check`); giữ
+  tên + đường dẫn `dist/css/components/check.css`, ghi rõ trong [guide](docs/guides/css-per-component.md#css-per-component-rules). Test node khoá.
+
 ### Docs
 - Docs: tổ chức lại docs (AGENTS.md, docs-standard.md, lớp QA, roadmap Now/Next/Later, dọn plans).
 

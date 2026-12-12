@@ -202,9 +202,7 @@
       ],
       "deps": [
         "glass",
-        "button",
         "icon",
-        "spinner",
         "menu"
       ]
     },

@@ -75,7 +75,7 @@ Key là tên export của component (bỏ `./`): `button`, `input-field`, `light
 | `icons` | icon |
 | `icons/runtime` | icon |
 | `input-field` | icon, field, hint |
-| `lightbox` | glass, icon, spinner, button, check, lightbox, menu |
+| `lightbox` | glass, icon, check, lightbox, menu |
 | `loading` | glass, spinner, loading |
 | `masked-value` | icon, field, spinner, copy, masked-value |
 | `media-field` | glass, icon, field, native-select, hint, spinner, skeleton, button, action-button, check, switch, slider, pagination, tabs, empty-state, toast, tooltip, modal, dropdown, datetime-picker, calendar, chip-input, progress, dropzone, badge, alert, media-grid, copy, thumb, media-picker, media-picker-upload, media-field, cropper |
@@ -121,7 +121,14 @@ Lưu ý:
 
 - `td_dropdown()` in một `<select>` native trước khi nâng cấp: key `dropdown` đã kèm `native-select`.
 - Module JS không có CSS (`theme`, `datetime`, `modal-stack`, `breakpoints`, `base`, `form-element`…) không có key.
-- Component mở một component khác (lightbox mở menu, modal có nút) đã có file đó trong closure.
+- Component mở một component khác (lightbox mở menu, modal có nút) đã có file đó trong closure. Closure chỉ chứa file
+  component thật sự in ra: lightbox tự vẽ nút (`.td-lightbox__btn`) và vòng chờ (`.td-lightbox__spinner`), không dùng
+  `.td-btn` / `.td-spinner`, nên từ bản sau 0.150.0 closure của nó không còn `button.css` + `spinner.css` (nạp
+  `button.css` còn đổi chiều cao `.td-btn--lg` của chính trang). Trang tự in `.td-btn` thêm key `button`.
+- Key `check` (`components/check.css`) là **dấu tick dùng chung**: `.td-check` (menu, tree, media-grid, chip-input)
+  và `.td-checkbox__mark`; nó **không** phải td-checkbox. Component `td-checkbox` (nhãn, cỡ, hint) là key
+  `checkbox` và đã kèm `check`. Trang chỉ cần checkbox dùng `checkbox`, không dùng `check` (key `check` giữ nguyên
+  tên và đường dẫn đã công bố; không đổi tên).
 
 <a id="css-per-component-profile"></a>
 ## Profile `frontsite.css`

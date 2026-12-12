@@ -29,6 +29,32 @@ test('the frontsite profile only names existing keys and includes the lightbox â
   assert.ok(resolveCss(['lightbox'], deps).includes('components/menu.css'), 'lightbox needs menu.css (td-menu is loaded lazily)');
 });
 
+test('K10: the lightbox closure has no button.css / spinner.css (it prints .td-lightbox__btn, never .td-btn / .td-spinner)', async () => {
+  const deps = readCssDeps();
+  const files = resolveCss(['lightbox'], deps);
+  assert.ok(!files.includes('components/button.css') && !files.includes('components/spinner.css'), files.join(', '));
+  for (const f of ['glass.css', 'components/icon.css', 'components/menu.css', 'components/check.css', 'components/lightbox.css']) assert.ok(files.includes(f), f);
+  const { readFileSync } = await import('node:fs');
+  const src = readFileSync(new URL('../../src/feedback/td-lightbox.js', import.meta.url), 'utf8');
+  assert.ok(!/td-btn|td-button|['"`\s]td-spinner/.test(src.replace(/\/\*[\s\S]*?\*\//g, '').replace(/^\s*\/\/.*$/gm, '')), 'td-lightbox.js prints no kit button / spinner class');
+  assert.ok(resolveCss(['button'], deps).includes('components/button.css'), 'the button key still has it');
+  assert.ok(deps.profiles.frontsite.includes('button'), 'frontsite profile keeps button explicitly');
+});
+
+test('K11: "check" is the shared tick mark (not td-checkbox); "checkbox" is a separate key that includes it; the old key + file stay', async () => {
+  const { readFileSync } = await import('node:fs');
+  const deps = readCssDeps();
+  assert.deepEqual(deps.nodes.check.files, ['components/check.css']);
+  assert.ok(deps.nodes.checkbox.deps.includes('check'));
+  assert.deepEqual(deps.nodes.checkbox.files, ['components/checkbox.css']);
+  const css = readFileSync(new URL('../../src/styles/components/check.css', import.meta.url), 'utf8');
+  assert.ok(/\.td-check\b/.test(css) && /\.td-checkbox__mark/.test(css));
+  assert.ok(!/\.td-checkbox(?![\w-])/.test(css.replace(/\/\*[\s\S]*?\*\//g, '')), 'check.css styles no .td-checkbox root (that is checkbox.css)');
+  const manifest = JSON.parse(readFileSync(new URL('../../dist/css/manifest.json', import.meta.url), 'utf8'));
+  assert.deepEqual(manifest.components.check, ['base.css', 'components/check.css']);
+  assert.ok(manifest.components.checkbox.includes('components/check.css') && manifest.components.checkbox.includes('components/checkbox.css'));
+});
+
 // ---- bad fixtures -------------------------------------------------------------------------------------------------
 const MANIFEST = ['layers.css', 'tokens.css', 'components/a.css', 'components/b.css', 'utilities.css'];
 const PARTS = {

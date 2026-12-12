@@ -363,8 +363,6 @@
       "base.css",
       "components/glass.css",
       "components/icon.css",
-      "components/spinner.css",
-      "components/button.css",
       "components/check.css",
       "components/lightbox.css",
       "components/menu.css"
