@@ -2,7 +2,7 @@
 // `full-width` (td_button vocabulary), printed on the element host only; no option / falsy = markup byte-identical to before.
 // The attribute is owned by the helper (`attrs` / `wrap_attrs` cannot set it). Native (no host) output of td_field /
 // td_number_input gets the `td-field--full` class on the bare `.td-field` root; the bare-div fallbacks without a kit host
-// (td_multiselect / td_scan_input / td_color_picker / td_otp_input native) ignore the option.
+// (td_multiselect / td_scan_input / td_color_picker / td_otp_input / td_dropzone native) ignore the option.
 import { test, describe } from 'node:test';
 import assert from 'node:assert/strict';
 import { HAS_PHP, runPhp } from './php.mjs';
@@ -30,6 +30,8 @@ const HOSTS = [
   ['td_color_picker', (o) => ['n', { id: 'x', label: 'L', element: true, ...o }], 'td-color-picker', false],
   ['td_icon_picker', (o) => ['n', { id: 'x', label: 'L', ...o }], 'td-icon-picker', false],
   ['td_otp_input', (o) => ['n', { id: 'x', label: 'L', element: true, ...o }], 'td-otp-input', false],
+  ['td_dropzone', (o) => ['n', { id: 'x', label: 'L', element: true, ...o }], 'td-dropzone', false],
+  ['td_check_matrix', (o) => ['n', [{ key: 'a', label: 'A' }], [{ key: 'r', label: 'R' }], {}, { id: 'x', label: 'L', ...o }], 'td-check-matrix', false],
   ['td_field', (o) => ['n', '', { id: 'x', label: 'L', element: true, ...o }], 'td-input-field', false],
 ];
 
@@ -46,7 +48,7 @@ describe('php/td.php — full_width option (K-DSU-13)', opts, () => {
   }
 
   test('attrs / wrap_attrs cannot set the attribute on the host (it is owned)', () => {
-    for (const [fn, args, tag] of HOSTS.filter(([f]) => ['td_dropdown', 'td_multiselect', 'td_tree_select', 'td_datetime_range', 'td_datetime_picker'].includes(f))) {
+    for (const [fn, args, tag] of HOSTS.filter(([f]) => ['td_dropdown', 'td_multiselect', 'td_tree_select', 'td_datetime_range', 'td_datetime_picker', 'td_check_matrix'].includes(f))) {
       const out = call(fn, args({ element: true, attrs: { 'full-width': true } }));
       assert.ok(!new RegExp(`^<${tag}[^>]* full-width`).test(out), fn + ': ' + out.slice(0, 200));
     }
@@ -71,6 +73,7 @@ describe('php/td.php — full_width option (K-DSU-13)', opts, () => {
       ['td_scan_input', (o) => ['n', { id: 'x', element: false, ...o }]],
       ['td_color_picker', (o) => ['n', { id: 'x', element: false, ...o }]],
       ['td_otp_input', (o) => ['n', { id: 'x', element: false, ...o }]],
+      ['td_dropzone', (o) => ['n', { id: 'x', element: false, ...o }]],
     ]) {
       assert.equal(call(fn, args({ full_width: true })), call(fn, args({})), fn);
     }

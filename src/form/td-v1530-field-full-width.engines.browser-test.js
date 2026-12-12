@@ -27,7 +27,7 @@ function mount(html, containerCss) {
 const near = (a, b, tol = 1.5) => Math.abs(a - b) <= tol;
 
 const TAGS = ['input-field', 'number-input', 'dropdown', 'datetime-picker', 'datetime-range', 'chip-input', 'tree-select',
-  'color-picker', 'scan-input', 'icon-picker', 'slider', 'rich-text', 'otp-input'];
+  'color-picker', 'scan-input', 'icon-picker', 'slider', 'rich-text', 'otp-input', 'dropzone', 'check-matrix'];
 const ROW = 'display:flex;inline-size:600px;gap:8px;align-items:flex-start';
 const SIDE = '<span style="flex:none;inline-size:80px;block-size:10px"></span>';
 

@@ -323,6 +323,7 @@ nhóm); `$value`: `['owner' => ['dashboard.view', …]]`. Luật khoá, trần c
 | `max_height` | string | `none` hoặc số + `px`/`rem`/`em`/`vh`/`svh`/`dvh`/`lvh`/`%` (sai → bỏ, không bao giờ `style=""`) |
 | `disabled` | bool | Mọi input `disabled` → không gửi gì |
 | `id`, `class`, `attrs` | | Host (`attrs` theo allowlist; tên của component + `data-td-*` bị chặn) |
+| `full_width` | bool | **0.153.0** truthy → host `<td-check-matrix full-width>` (lấp hết hàng flex / ô grid, [Field vừa hàng](../components/input-field.md#field-vừa-hàng-full-width-01530)). Không truyền → markup y hệt cũ |
 | `labels` | array | Ghi đè chữ (`Td::CHECK_MATRIX_LABELS` = `TdCheckMatrix.labels`) |
 | `mode` | `check` \| `override` | **0.95.0** `override` = ba trạng thái kế thừa / cấp / từ chối ([ADR 0040](../internal/decisions/0040-check-matrix-override-mode.md)). Giá trị lạ → `check` + một `E_USER_WARNING` |
 

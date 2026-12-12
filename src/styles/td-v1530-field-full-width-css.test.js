@@ -10,6 +10,7 @@ const FILES = {
   'field.css': 'input-field', 'number-input.css': 'number-input', 'dropdown.css': 'dropdown', 'datetime-picker.css': 'datetime-picker',
   'datetime-range.css': 'datetime-range', 'chip-input.css': 'chip-input', 'tree-select.css': 'tree-select', 'color-picker.css': 'color-picker',
   'scan-input.css': 'scan-input', 'icon-picker.css': 'icon-picker', 'slider.css': 'slider', 'rich-text.css': 'rich-text', 'otp-input.css': 'otp-input',
+  'dropzone.css': 'dropzone', 'check-matrix.css': 'check-matrix',
 };
 
 for (const [file, tag] of Object.entries(FILES)) {

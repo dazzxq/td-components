@@ -9047,8 +9047,9 @@ namespace {
             'disabled' => $disabled,
             'data' => $json,
             'helper-text' => $help,
+            'full-width' => !empty($o['full_width']), // K-DSU-13: the host fills its flex row / grid cell (CSS only)
         ], $taken);
-        $taken = td__reserve(['id', 'class', 'name', 'label', 'mode', 'layout', 'max-height', 'disabled', 'data', 'value', 'helper-text'],
+        $taken = td__reserve(['id', 'class', 'name', 'label', 'mode', 'layout', 'max-height', 'disabled', 'data', 'value', 'helper-text', 'full-width'],
             $extra, $taken);
         $host .= Td::attrs($extra, $taken) . '>';
         $nameEl = $label !== '' ? '<p class="td-field__label" id="' . $hid . '-label">' . Td::e($label) . '</p>'
@@ -9554,6 +9555,7 @@ namespace {
             'disabled' => $disabled,
             'helper-text' => $help,
             'aria-label' => $aria,
+            'full-width' => !empty($o['full_width']), // K-DSU-13: the host fills its flex row / grid cell (CSS only)
         ], $hostTaken) . '>' . $root . '</td-dropzone>';
     }
 

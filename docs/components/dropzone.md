@@ -324,6 +324,7 @@ không có bố cục hẹp này (không có dự phòng theo viewport); chức 
 | `preview` | boolean | `false` | Thumbnail cho ảnh (object URL). |
 | `required` | boolean | `false` | Bắt buộc có ít nhất một file. |
 | `disabled` | boolean | `false` | Vô hiệu hoá (xem mục 3). |
+| `full-width` | boolean | không | **0.153.0** Host lấp hết phần còn lại của hàng flex / ô grid chứa nó (`flex: 1 1 auto`, `justify-self: stretch`; `display: block` + `min-inline-size: 0` đã là mặc định). Chỉ CSS, đổi tại chỗ được; vắng = như cũ. Từ PHP: `full_width => true`. Xem [Field vừa hàng](input-field.md#field-vừa-hàng-full-width-01530). |
 | `error-text` | string | — | Thông báo lỗi hiển thị dưới component (như các field khác). |
 | `prompt-title` | string | — | 0.33.0 — tiêu đề vùng chọn kiểu xếp chồng (mục 6). Text. |
 | `prompt-text` | string | — | 0.33.0 — dòng phụ dưới tiêu đề (mục 6). Text. |

@@ -380,6 +380,7 @@ dạng của chế độ mới.
 | `max-height` | `none` \| số + `px`/`rem`/`em`/`vh`/`svh`/`dvh`/`lvh`/`%` | token `70vh` | Chiều cao khung cuộn. Sai (vd. `calc()`, `var()`) → bỏ qua + một cảnh báo |
 | `data` | JSON | — | `{"v":1,"columns":[…],"rows":[…],"cells":{…},"value":{…}}` (≤ 512 KiB) — cùng đường validate; override: `"v":2` |
 | `disabled` | boolean | — | Khoá mọi ô, không gửi gì. `<fieldset disabled>` cũng vậy |
+| `full-width` | boolean | không | **0.153.0** Host lấp hết phần còn lại của hàng flex / ô grid chứa nó (`flex: 1 1 auto`, `justify-self: stretch`; `display: block` + `min-inline-size: 0` đã là mặc định). Chỉ CSS, đổi tại chỗ được; vắng = như cũ. Từ PHP: `full_width => true`. Xem [Field vừa hàng](input-field.md#field-vừa-hàng-full-width-01530). |
 | `aria-label` | string | — | Tên lưới khi không có `label` |
 | `helper-text` | string | — | **0.54.0** Gợi ý dưới control (chữ, 1–2 câu): ẩn và rời khỏi mô tả khi có lỗi. Nội dung giàu (link, `<code>`): `<td-hint>` con — xem [Hint](hint.md). Property `helperText`, `setHelper(msg)`, `helperMessage`. Không có lỗi riêng: gợi ý luôn hiện, id đi theo ô đang active. |
 
