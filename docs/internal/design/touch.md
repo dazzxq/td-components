@@ -48,7 +48,7 @@ tiền tố / hậu tố của `td-input-field` — ô nhập: focus ring là ph
 `.td-tree-select__native` (select native, UA tự vẽ) · `.td-slider__input` (range native, thumb theo ngón) · 0.48.0: `.td-color__box` (ô nhập màu: focus ring là phản hồi), `.td-color-panel__hue` (range native sắc độ) ·
 `.td-table .td-table__row` (hàng không kích hoạt được) · `.td-lightbox__grab` (tay nắm sheet, sheet theo ngón) ·
 `.td-media-grid__item` + luật trả lại `[data-selected] … --mark` (opener / tick mang hình nhấn) · 0.79.0: `.td-media-field__frame[data-state="filled"]` (cạnh hover của khung ảnh `td-media-field`: khung không phải control, nút mở `.td-media-field__open` mang hình nhấn) · tay nắm
-`.td-tree__toggle` của mục disabled (hàng mang hình nhấn) · 0.152.0: link trong dòng chữ (`td-hint a`, `.td-setting-row__hint a`, `.td-hovercard a[href]`, `a.td-media-picker__usage`: chỉ hover opt-in bằng `--td-inline-link-hover-*`, link nằm giữa chữ nên không có hình nhấn riêng, miễn kích thước theo WCAG 2.5.8). `hover-exempt`: **0**.
+`.td-tree__toggle` của mục disabled (hàng mang hình nhấn) · 0.152.0: link trong dòng chữ (`td-hint a`, `.td-setting-row__hint a`, `.td-hovercard a[href]`, `a.td-media-picker__usage`: chỉ hover opt-in bằng `--td-inline-link-hover-*`; 0.153.0: màu focus bàn phím `--td-inline-link-focus-fg` áp cả trên con trỏ thô (`:focus-visible` ngoài cổng hover), link nằm giữa chữ nên không có hình nhấn riêng, miễn kích thước theo WCAG 2.5.8). `hover-exempt`: **0**.
 
 Không miễn (review vòng 1, ISSUE-1): **vùng `.td-dropzone__zone`** (chạm = mở chọn file) có hình nhấn
 `--td-dropzone-bg-pressed` + viền accent, **trừ** khi dropzone `data-disabled` hoặc `data-state="dragover"`; **toast**

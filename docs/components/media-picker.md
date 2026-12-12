@@ -430,7 +430,7 @@ Chuẩn chung: [Cảm ứng](../guides/touch.md).
   ngoài, Esc ở cấp ngoài mới đóng.
 
 <a id="media-picker-related"></a>
-Link usage trong chi tiết asset (`a.td-media-picker__usage`) đọc `--td-inline-link-decoration` / `-hover-decoration` / `-hover-fg` (0.152.0, mặc định không đổi), xem [Link trong dòng chữ](../customization/styling.md#link-trong-dòng-chữ).
+Link usage trong chi tiết asset (`a.td-media-picker__usage`) đọc `--td-inline-link-decoration` / `-hover-decoration` / `-hover-fg` / `-focus-fg` / `-transition` (0.152.0, 0.153.0; mặc định không đổi), xem [Link trong dòng chữ](../customization/styling.md#link-trong-dòng-chữ).
 
 ## Hướng dẫn và giải thích liên quan
 
