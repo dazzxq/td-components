@@ -4258,7 +4258,8 @@ namespace {
      * Options: label, helper_text, error_text, required, disabled, min, max (integer 1..100, default and ceiling 100),
      * usage, croppable / crop_ratio / crop_mode / crop_shape (v0.75.0: `pan` / `circle`, v0.113.0 crop_mode `focal` — implies
      * focal_point, every `name[i][crop]` null —, else nothing printed) / focal_point (usage only — else dropped + ONE E_USER_WARNING), cover, aspect_ratio
-     * (`W/H`, `W:H` or one number; the tile ratio, default 1:1), preview_fit (cover|contain), accept_kind, prompt, id,
+     * (`W/H`, `W:H` or one number; the tile ratio, default 1:1), preview_fit (cover|contain), empty_layout (`tile`
+     * only — an empty list shows one square tile; anything else is dropped), accept_kind, prompt, id,
      * class, attrs (host: allowlisted; owned names and data-td-* reserved).
      * Fail closed (decision 15) — items not a list / > 100 / an item without a valid unique id / an id of another type /
      * the `items` JSON over 256 KiB, or a `name` ending in `[]`: the broken tree, NO input at all + ONE E_USER_WARNING
@@ -4299,6 +4300,7 @@ namespace {
             trigger_error('td_media_gallery: aspect_ratio is not W/H, W:H or a positive number (≤ 10000, ≤ 4 decimals) — ignored', E_USER_WARNING);
         }
         $fit = in_array($o['preview_fit'] ?? null, ['cover', 'contain'], true) ? $o['preview_fit'] : null;
+        $emptyLayout = ($o['empty_layout'] ?? null) === 'tile' ? 'tile' : null; // K-DSU-12: CSS-only host attribute
         // croppable / crop_ratio / focal_point: usage mode only (fail closed: the reference shape has no crop entry)
         $croppable = false;
         $focalOn = false;
@@ -4427,6 +4429,7 @@ namespace {
             'cover' => $cover,
             'aspect-ratio' => $ratio !== null ? $ratioRaw : null,
             'preview-fit' => $fit,
+            'empty-layout' => $emptyLayout,
             'accept-kind' => array_key_exists('accept_kind', $o) && $o['accept_kind'] !== null ? implode(' ', $kinds) : null,
             'min' => $min !== null ? (string) $min : null,
             'max' => $max !== null ? (string) $max : null,
@@ -4440,7 +4443,7 @@ namespace {
         ], $taken);
         $extra = is_array($o['attrs'] ?? null) ? $o['attrs'] : [];
         $taken = td__reserve(['id', 'class', 'name', 'label', 'items', 'usage', 'croppable', 'crop-ratio', 'crop-mode', 'crop-shape', 'focal-point', 'cover',
-            'aspect-ratio', 'preview-fit', 'accept-kind', 'min', 'max', 'required', 'disabled', 'prompt', 'helper-text',
+            'aspect-ratio', 'preview-fit', 'empty-layout', 'accept-kind', 'min', 'max', 'required', 'disabled', 'prompt', 'helper-text',
             'error-text', 'value', 'caption', 'alt-maxlength', 'caption-maxlength'], $extra, $taken);
         $html .= Td::attrs($extra, $taken) . '>'
             . '<div class="td-media-gallery__head"><span class="td-media-gallery__label" id="' . $hid . '-label">' . Td::e($label)

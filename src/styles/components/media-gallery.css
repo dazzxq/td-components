@@ -18,7 +18,8 @@
  * Touch (ADR 0019): `touch-action` only on the handle (shared rule), every tile button ≥ 44px on coarse pointers,
  * :hover inside the hover gate, pressed = colour only.
  * Tokens: --td-media-gallery-tile-min, --td-media-gallery-gap, --td-media-gallery-empty-h; v0.81.0 -tool-size,
- * -tool-bg / -tool-fg, -remove-bg / -remove-fg; v0.130.2 -radius.
+ * -tool-bg / -tool-fg, -remove-bg / -remove-fg; v0.130.2 -radius; K-DSU-12 -empty-prompt-size / -empty-icon-size
+ * (not declared on :root; fallbacks only) and the [empty-layout="tile"] host attribute (an empty list = one square tile).
  * CSP: classes / data / aria attributes only; per-instance values through CSSOM custom properties.
  */
 @layer td.tokens {
@@ -515,8 +516,36 @@
 	}
 
 	.td-media-gallery__add[data-state="empty"] .td-media-gallery__icon svg {
-		inline-size: 1.75rem;
-		block-size: 1.75rem;
+		inline-size: var(--td-media-gallery-empty-icon-size, 1.75rem);
+		block-size: var(--td-media-gallery-empty-icon-size, 1.75rem);
+	}
+
+	/* K-DSU-12: hook for the prompt size of the empty Add (1em = the inherited size = the pre-0.154 look) */
+	.td-media-gallery__add[data-state="empty"] > .td-media-gallery__prompt {
+		font-size: var(--td-media-gallery-empty-prompt-size, 1em);
+	}
+
+	/* K-DSU-12: [empty-layout="tile"] — an empty list shows ONE square tile (one grid track, the size of an image
+	   tile) instead of the full-row dashed strip. Opt-in: no attribute = unchanged. Prompt / icon default to the filled
+	   Add tile's xs / 1.5rem, overridable with --td-media-gallery-empty-prompt-size / -icon-size. */
+	td-media-gallery[empty-layout="tile" i] .td-media-gallery__add-cell:only-child {
+		grid-column: auto;
+	}
+
+	td-media-gallery[empty-layout="tile" i] .td-media-gallery__add[data-state="empty"] {
+		aspect-ratio: 1;
+		min-block-size: 0;
+		padding: 0 var(--td-space-2xs);
+	}
+
+	td-media-gallery[empty-layout="tile" i] .td-media-gallery__add[data-state="empty"] > .td-media-gallery__prompt {
+		max-inline-size: 100%;
+		font-size: var(--td-media-gallery-empty-prompt-size, var(--td-text-xs));
+	}
+
+	td-media-gallery[empty-layout="tile" i] .td-media-gallery__add[data-state="empty"] .td-media-gallery__icon svg {
+		inline-size: var(--td-media-gallery-empty-icon-size, 1.5rem);
+		block-size: var(--td-media-gallery-empty-icon-size, 1.5rem);
 	}
 
 	@media (hover: hover) and (pointer: fine) {
@@ -685,8 +714,9 @@
 			font-size: var(--td-text-sm);
 		}
 
-		.td-media-gallery__add {
-			min-block-size: var(--td-touch-min, 44px);
+		.td-media-gallery__add,
+		td-media-gallery[empty-layout="tile" i] .td-media-gallery__add[data-state="empty"] {
+			min-block-size: var(--td-touch-min, 44px); /* the tile layout keeps the touch minimum (ADR 0019) */
 		}
 	}
 

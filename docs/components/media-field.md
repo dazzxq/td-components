@@ -325,7 +325,15 @@ Form chỉ có ô ảnh (avatar, logo) thường không cần nhãn hiện ra ha
 <td-media-field name="avatar" label="Ảnh đại diện" hide-label hide-hints></td-media-field>
 ```
 
-Bỏ bo góc khung: `--td-media-field-frame-radius: 0` (đặt trên field hoặc cha). Nút mở bo theo `max(0px, frame-radius − 1px)` để ôm viền khung.
+Bỏ bo góc khung: `--td-media-field-frame-radius: 0` (đặt trên field hoặc cha). Nút mở bo theo `max(0px, frame-radius − 1px)` để ôm viền khung. Ảnh nằm trong nút mở (`overflow: hidden`) nên bị cắt theo đúng góc đó, **không cần** đè `.td-media-field__img` / `img`. 
+
+##### Bỏ bo góc khung và ô ảnh của gallery
+
+[Media gallery](media-gallery.md#tuỳ-biến-giao-diện) dùng token riêng `--td-media-gallery-radius` (ô ảnh, phần ảnh, ô Thêm). Một slot ảnh vuông góc có cả hai thì đặt cả hai trên cùng class, không cần đè `.td-media-*` bằng CSS site:
+
+```css
+.my-square-media { --td-media-field-frame-radius: 0; --td-media-gallery-radius: 0; }
+```
 
 #### Bỏ CSS đè của site khi nâng lên 0.79.0
 
@@ -436,7 +444,7 @@ phát event.
 | `--td-media-field-empty-h` | `10rem` | Chiều cao khung rỗng khi **không** có `aspect-ratio` (chỉ `preview-shape="ratio"`) |
 | `--td-media-field-max-h` | `24rem` | Cạnh tối đa của ô vuông xem trước (0.77.0); với `preview-shape="ratio"`: chiều cao tối đa của ảnh khi **không** có `aspect-ratio` |
 | `--td-media-field-frame-bg` | `var(--td-color-surface)` (khung có ảnh) / `var(--td-color-surface-muted)` (khung trống) | 0.152.0: nền khung xem trước, đặt một giá trị thì cả hai trạng thái dùng nó (ví dụ `transparent` hoặc màu ô logo). Đặt trên field hoặc cha |
-| `--td-media-field-frame-radius` | `var(--td-radius-md)` | 0.79.0: bo góc khung; nút mở bo `max(0px, giá trị − 1px)`. `0` = vuông góc |
+| `--td-media-field-frame-radius` | `var(--td-radius-md)` | 0.79.0: bo góc khung; nút mở bo `max(0px, giá trị − 1px)`; ảnh bị cắt theo nút mở. `0` = vuông góc |
 | `--td-media-field-tool-size` | `1.75rem` | 0.79.0: đường kính nút X / cắt (vùng chạm trên màn cảm ứng vẫn ≥ `--td-touch-min`, qua `::before`) |
 | `--td-media-field-remove-bg` / `-remove-fg` | `var(--td-solid-danger-bg)` / `var(--td-solid-danger-fg)` | 0.79.0: nền / icon nút X (hover: `--td-solid-danger-hover`) |
 | `--td-media-field-tool-bg` / `-tool-fg` | `rgb(0 0 0 / 60%)` / `#fff` | 0.79.0: nền / icon nút cắt |

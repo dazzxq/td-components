@@ -197,7 +197,7 @@ if (array_key_exists('gallery', $_POST)) {               // không có key → g
 
 ### 2. Thêm ảnh
 
-Nút **Thêm ảnh** là **ô cuối của lưới** (0.81: `li.td-media-gallery__add-cell` — cùng cỡ với ô ảnh, đúng tới từng pixel từ 0.130.2; tỉ lệ rất rộng (≈ ≥ 2.3:1) thì ô Thêm giữ chiều cao biểu tượng + chữ; gallery rỗng: ô chiếm cả hàng, cao `--td-media-gallery-empty-h`, "Chọn ảnh" + tỉ lệ). Bấm → `TdMediaPicker.open()` với:
+Nút **Thêm ảnh** là **ô cuối của lưới** (0.81: `li.td-media-gallery__add-cell` — cùng cỡ với ô ảnh, đúng tới từng pixel từ 0.130.2; tỉ lệ rất rộng (≈ ≥ 2.3:1) thì ô Thêm giữ chiều cao biểu tượng + chữ; gallery rỗng: ô chiếm cả hàng, cao `--td-media-gallery-empty-h`, "Chọn ảnh" + tỉ lệ; muốn **một ô vuông** thay vì dải trọn hàng: `empty-layout="tile"` — cỡ = một cột lưới (`--td-media-gallery-tile-min`), chữ `--td-text-xs`, biểu tượng `1.5rem`, vẫn giữ vùng chạm `--td-touch-min` trên màn cảm ứng; có ảnh rồi thì ô Thêm vẫn như cũ). Bấm → `TdMediaPicker.open()` với:
 
 ```js
 { selection: { mode: 'multiple', initialIds: [], maxItems: max - count, kinds }, crop: { enabled: false },
@@ -436,6 +436,7 @@ từng byte). Trang đã cache với marker `@1` (trước 0.81) được JS **r
 | `cover` | boolean | — | Badge "Ảnh bìa" trên ô đầu |
 | `aspect-ratio` | `W/H` · `W:H` · số | `1:1` | Tỉ lệ ô |
 | `preview-fit` | `cover` · `contain` | `cover` | |
+| `empty-layout` | `tile` | — | Gallery **rỗng** hiện một ô vuông cỡ ô ảnh thay vì dải gạch đứt trọn hàng; vắng hoặc giá trị khác = dải như cũ. Chỉ CSS, không phân biệt hoa thường, đổi lúc chạy áp ngay. PHP: option `empty_layout` (chỉ `tile`) |
 | `accept-kind` | `image` · `video` · `file` (danh sách) | `image` | `kinds` của picker; loại đầu quyết định chữ |
 | `min` | số nguyên ≥ 0 | 0 | Kẹp ≤ `max` |
 | `max` | 1…100 | 100 | |
@@ -484,8 +485,8 @@ PHP (`Td::MEDIA_GALLERY_LABELS`) được render lại an toàn (không nhận t
 |---|---|---|
 | `--td-media-gallery-tile-min` | `8rem` | Bề rộng tối thiểu một ô (số cột tự tính) |
 | `--td-media-gallery-gap` | `var(--td-space-xs)` | Khe lưới |
-| `--td-media-gallery-empty-h` | `8rem` | Chiều cao khung "Chọn ảnh" khi rỗng |
-| `--td-media-gallery-radius` | `var(--td-radius-md)` | 0.130.2: bo góc ô ảnh, phần ảnh và ô Thêm; `0` = ô vuông |
+| `--td-media-gallery-empty-h` | `8rem` | Chiều cao khung "Chọn ảnh" khi rỗng. Cũng khi rỗng: `--td-media-gallery-empty-prompt-size` (cỡ chữ lời nhắc, mặc định `1em` = kế thừa; `var(--td-text-xs)` với `empty-layout="tile"`) và `--td-media-gallery-empty-icon-size` (cỡ biểu tượng, `1.75rem`; `1.5rem` với `tile`) — chỉ có giá trị dự phòng, không khai báo ở `:root` |
+| `--td-media-gallery-radius` | `var(--td-radius-md)` | 0.130.2: bo góc ô ảnh, phần ảnh và ô Thêm; `0` = ô vuông. Ảnh nằm trong phần ảnh (`overflow: hidden`) nên bị cắt theo đúng góc này, không cần đè `.td-media-gallery__media img`; công thức slot vuông góc cả field + gallery: [media-field › bỏ bo góc](media-field.md#bỏ-bo-góc-khung-và-ô-ảnh-của-gallery) |
 | `--td-media-gallery-tool-size` | `1.75rem` | 0.81: đường kính nút tròn nổi trên ảnh (tay nắm, sao, cắt, mô tả); vùng chạm vẫn ≥ `--td-touch-min` |
 | `--td-media-gallery-tool-bg` | `rgb(0 0 0 / 60%)` | 0.81: nền nút tròn nổi |
 | `--td-media-gallery-tool-fg` | `#fff` | 0.81: màu biểu tượng nút tròn nổi |

@@ -144,6 +144,7 @@ Không in endpoint, quyền hay asset serialize.
 | `crop_mode`, `crop_shape` (0.75.0) | như field: chỉ `pan` / `focal` (0.113.0: `[i][crop]` luôn `null`, `[i][focal]` tự in) / `circle` được in (`crop-mode` / `crop-shape`), giá trị khác im lặng không in; cần `usage` |
 | `cover` | badge "Ảnh bìa" trên ô đầu |
 | `aspect_ratio`, `preview_fit`, `accept_kind` | tỉ lệ ô (mặc định 1:1), `cover`/`contain`, loại nhận (chữ "ảnh" / "video" / "file") |
+| `empty_layout` | chỉ `'tile'` được in (`empty-layout="tile"`: gallery rỗng = một ô vuông, [attribute](../components/media-gallery.md#attribute)); giá trị khác im lặng không in |
 | `id`, `class`, `attrs` | host id (id con suy ra từ nó), class thêm, `attrs` theo allowlist (tên của component + `data-td-*` bị chặn) |
 
 **Fail closed / vượt `max`** (không bao giờ thành "xoá hết"): điều kiện lỗi và các trần cứng ở [trang component](../components/media-gallery.md#bảo-mật) và [security-model §6e](../internal/security-model.md). Riêng PHP:

@@ -276,6 +276,18 @@ describe('php/td.php — td_media_gallery (v0.43.0, contract media-gallery@2; @1
     assert.ok(/<li class="td-media-gallery__add-cell" hidden><button type="button" class="td-media-gallery__add" data-state="filled" aria-haspopup="dialog" hidden>/.test(full.html), full.html);
   });
 
+  test('empty_layout (K-DSU-12): only "tile" is printed as the host attribute; any other value is dropped; attrs cannot set it', () => {
+    const [tile, other, none, viaAttrs] = run([
+      ['a', [], { empty_layout: 'tile' }], ['a', [], { empty_layout: 'strip' }], ['a', []],
+      ['a', [], { attrs: { 'empty-layout': 'tile' } }],
+    ]);
+    assert.equal(hostAttr(tile.html, 'empty-layout'), 'tile');
+    assert.equal(hostAttr(other.html, 'empty-layout'), null);
+    assert.equal(hostAttr(none.html, 'empty-layout'), null);
+    assert.equal(hostAttr(viaAttrs.html, 'empty-layout'), null);
+    assert.equal(tile.warns.length, 0);
+  });
+
   test('disabled: every button, the alt and the hidden inputs disabled (no-JS submits nothing)', () => {
     const { html } = one('d', [{ id: 'm1', src: '/a.jpg' }, { id: 'm2' }], { disabled: true, usage: true, croppable: true });
     assert.equal((html.match(/<button[^>]* disabled>/g) || []).length, 2 * 3 + 1);

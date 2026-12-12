@@ -26,7 +26,7 @@ const HIDDEN_ATTRS = ['type', 'class', 'name', 'value', 'disabled'];
 /** Host attributes an adopted server gallery may carry (owned names + the PHP `attrs` allowlist + aria-* / data-*). */
 const HOST_ATTRS = new Set(['data-td-ssr', 'name', 'label', 'items', 'usage', 'croppable', 'crop-ratio', 'crop-mode', 'crop-shape', 'focal-point', 'cover',
   'aspect-ratio', 'preview-fit', 'accept-kind', 'min', 'max', 'required', 'disabled', 'prompt', 'helper-text', 'error-text',
-  'caption', 'alt-maxlength', 'caption-maxlength']);
+  'caption', 'alt-maxlength', 'caption-maxlength', 'empty-layout']);
 const ROLES = {
   handle: 'td-media-gallery__handle', crop: 'td-media-gallery__crop-btn', remove: 'td-media-gallery__remove',
   edit: 'td-media-gallery__edit', coverBtn: 'td-media-gallery__cover-btn',

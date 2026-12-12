@@ -4,6 +4,8 @@
   "cases": [
     { "id": "empty", "args": ["gallery", [], { "label": "Ảnh sản phẩm" }],
       "expect": { "value": [], "state": "ok", "entries": [["gallery", ""]] } },
+    { "id": "empty-tile", "args": ["gallery_tile", [], { "label": "Ảnh", "empty_layout": "tile" }],
+      "expect": { "value": [], "state": "ok", "entries": [["gallery_tile", ""]] } },
     { "id": "ref", "args": ["images", [
         { "id": "m1", "src": "/test/fixtures/1.svg", "name": "Ảnh 1" },
         { "id": "m2", "src": "/test/fixtures/2.svg", "name": "Ảnh 2" },
