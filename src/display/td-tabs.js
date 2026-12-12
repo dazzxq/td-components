@@ -28,6 +28,15 @@ function countText(count) {
 function countLabelText(label) {
   return typeof label === 'string' ? label.trim() : '';
 }
+/**
+ * K-DSU-9: the style of a count — 'dot' (a small tone-coloured dot, no visible number; the screen-reader text keeps the count)
+ * or '' (the default pill). Anything but the exact string 'dot' is the pill.
+ * @param {unknown} style
+ * @returns {'dot'|''}
+ */
+function countStyleOf(style) {
+  return style === 'dot' ? 'dot' : '';
+}
 /** v0.92.0: inline padding + border of a box (px) from its computed style */
 function edgeOf(cs) {
   return (parseFloat(cs.paddingLeft) || 0) + (parseFloat(cs.paddingRight) || 0)
@@ -73,6 +82,10 @@ const FOCUSABLE = [
  *   v0.145.0: a tab with `countLabel` (and a count) draws the pill as
  *   &lt;span class="td-tabs__count" data-tone&gt;&lt;span class="td-tabs__count-sep"&gt;, &lt;/span&gt;&lt;span aria-hidden="true"&gt;{count}&lt;/span&gt;&lt;span class="td-tabs__count-sr"&gt;{countLabel}&lt;/span&gt;&lt;/span&gt;
  *   — the number stays what is SEEN, the accessible name reads "{label}, {countLabel}" (e.g. "Cắt ảnh, 2 lỗi"). Without it: unchanged.
+ *   K-DSU-9: a tab with `countStyle: 'dot'` (and a count) draws the count as a dot — no number is seen, the accessible name still
+ *   reads "{label}, {countLabel || count}":
+ *   <span class="td-tabs__count" data-tone data-count-style="dot"><span class="td-tabs__count-sep">, </span><span class="td-tabs__count-sr">{countLabel || count}</span></span>
+ *   The attribute is only printed for the dot; the pill markup is unchanged.
  *   v0.36.0: `data-label` feeds `.td-tabs__label::after` (0 px tall, hidden, semibold) — every label is as
  *   wide as its bold rendering, so switching the active (bold) tab never moves text or neighbours.
  *   </div>
@@ -138,12 +151,13 @@ const FOCUSABLE = [
  * @fires tab-click - v0.83.0 (link mode), on a tab link click, BEFORE the native navigation; cancelable (cancelling it calls
  *   preventDefault() on the click), detail: { tabId, href, event }
  *
- * @property {Array<{id: string, label: string, href?: string, icon?: string, panel?: string, count?: number|string, tone?: string, countLabel?: string, disabled?: boolean, disabledReason?: string}>} tabs - Tab
+ * @property {Array<{id: string, label: string, href?: string, icon?: string, panel?: string, count?: number|string, tone?: string, countLabel?: string, countStyle?: string, disabled?: boolean, disabledReason?: string}>} tabs - Tab
  *   definitions. `icon`: registry name; DEPRECATED: any other value is a class list rendered as `<i class aria-hidden>`.
  *   v0.70.0: `count` (a finite number or a string; null / undefined / blank / NaN = no pill; 0 → "0") and `tone`
  *   (neutral | info | success | warning | danger, default neutral) draw a count pill after the label.
  *   v0.145.0: `countLabel` (string, "2 lỗi"; blank / non-string / no count = none) is what a screen reader reads instead of the bare
  *   number; the pill still SHOWS only the count. Link mode: `data-count-label` on the `&lt;a&gt;`.
+ *   K-DSU-9: `countStyle` ('dot'; anything else / no count = the pill) draws the count as a dot. Link mode: `data-count-style` on the `&lt;a&gt;`.
  *   v0.83.0: `href` (kept as written, escaped; refused by safeLinkUrl → no href) switches to link mode.
  *   v0.99.0: `disabled` (`=== true` only) and `disabledReason` (text, ≤ 200 chars, the tab's `title`) lock a tab.
  * @property {Function} onChange - Callback receiving tabId (runs before `tab-change`; a throw is logged with
@@ -231,6 +245,8 @@ export class TdTabs extends TdBaseElement {
           panel: typeof t.panel === 'string' ? t.panel.trim() : '',
           count,
           countLabel: count ? countLabelText(t.countLabel) : '',
+          // K-DSU-9: like the tone, a count style only means something with a count
+          countStyle: count ? countStyleOf(t.countStyle) : '',
           // a tone only means something with a pill: without a count it is dropped (a later setTabCount with no tone starts neutral)
           tone: count && TONES.includes(tone) ? tone : 'neutral',
           href: href && safeLinkUrl(href) ? href : '',
@@ -408,7 +424,7 @@ export class TdTabs extends TdBaseElement {
         const reason = a.getAttribute('data-disabled-reason');
         if (reason != null) tab.disabledReason = reason;
       }
-      for (const [key, attr] of [['icon', 'data-icon'], ['count', 'data-count'], ['tone', 'data-tone'], ['countLabel', 'data-count-label']]) {
+      for (const [key, attr] of [['icon', 'data-icon'], ['count', 'data-count'], ['tone', 'data-tone'], ['countLabel', 'data-count-label'], ['countStyle', 'data-count-style']]) {
         const v = a.getAttribute(attr);
         if (v != null) tab[key] = v;
       }
@@ -441,7 +457,10 @@ export class TdTabs extends TdBaseElement {
   /** v0.70.0 (K9): the count pill of one tab ('' without a count); `tone` was validated against TONES, `count` is escaped. */
   _countMarkup(tab) {
     if (!tab.count) return '';
-    const head = `<span class="td-tabs__count" data-tone="${tab.tone}"><span class="td-tabs__count-sep">, </span>`;
+    const dot = tab.countStyle === 'dot' ? ' data-count-style="dot"' : '';
+    const head = `<span class="td-tabs__count" data-tone="${tab.tone}"${dot}><span class="td-tabs__count-sep">, </span>`;
+    // K-DSU-9: a dot draws no number — the clipped text (countLabel, else the count) is all that is left, for the accessible name
+    if (dot) return `${head}<span class="td-tabs__count-sr">${this.escapeHtml(tab.countLabel || tab.count)}</span></span>`;
     if (!tab.countLabel) return `${head}${this.escapeHtml(tab.count)}</span>`;
     // v0.145.0: the number is seen but not read (aria-hidden); the label is read but not seen (clipped, like the ", ")
     return `${head}<span aria-hidden="true">${this.escapeHtml(tab.count)}</span>`
@@ -461,9 +480,18 @@ export class TdTabs extends TdBaseElement {
       btn.append(pill); // after the label (the last child otherwise)
     }
     pill.setAttribute('data-tone', item.tone);
+    if (item.countStyle === 'dot') pill.setAttribute('data-count-style', 'dot');
+    else pill.removeAttribute('data-count-style');
     const sep = document.createElement('span');
     sep.className = 'td-tabs__count-sep';
     sep.textContent = ', ';
+    if (item.countStyle === 'dot') { // K-DSU-9: no number is drawn; the clipped text keeps the accessible name
+      const sr = document.createElement('span');
+      sr.className = 'td-tabs__count-sr';
+      sr.textContent = item.countLabel || item.count;
+      pill.replaceChildren(sep, sr);
+      return;
+    }
     if (!item.countLabel) {
       pill.replaceChildren(sep, document.createTextNode(item.count));
       return;
@@ -1046,9 +1074,11 @@ export class TdTabs extends TdBaseElement {
    * @param {number|string|null|undefined} count
    * @param {string} [tone] neutral | info | success | warning | danger
    * @param {string} [countLabel] screen-reader text of the count (not displayed)
+   * @param {string} [countStyle] K-DSU-9: 'dot' draws the count as a dot (no number seen; the accessible name keeps it); omitted keeps
+   *   the tab's current style (pill when it had none); any other value ('pill', '') resets to the pill. Clearing the count resets it.
    * @returns {boolean} false when there is no such tab (nothing happens)
    */
-  setTabCount(tabId, count, tone, countLabel) {
+  setTabCount(tabId, count, tone, countLabel, countStyle) {
     const id = tabId == null ? null : String(tabId);
     const item = id == null ? null : this._items.find((t) => t.id === id);
     if (!item) return false;
@@ -1057,7 +1087,9 @@ export class TdTabs extends TdBaseElement {
     if (!item.count) {
       item.tone = 'neutral';
       item.countLabel = '';
+      item.countStyle = '';
     } else {
+      if (countStyle !== undefined) item.countStyle = countStyleOf(countStyle);
       if (tone !== undefined) item.tone = TONES.includes(tone) ? tone : 'neutral';
       if (countLabel !== undefined) item.countLabel = countLabelText(countLabel);
       else if (item.count !== prev) item.countLabel = '';

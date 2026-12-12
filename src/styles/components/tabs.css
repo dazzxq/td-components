@@ -249,6 +249,31 @@
 	.td-tabs__count[data-tone="warning"] { --_td-tabs-count-bg: var(--td-badge-warning-bg); --_td-tabs-count-fg: var(--td-badge-warning-fg); --_td-tabs-count-edge: var(--td-badge-warning-border); }
 	.td-tabs__count[data-tone="danger"] { --_td-tabs-count-bg: var(--td-badge-danger-bg); --_td-tabs-count-fg: var(--td-badge-danger-fg); --_td-tabs-count-edge: var(--td-badge-danger-border); }
 
+	/* K-DSU-9: opt-in `data-count-style="dot"` (tab data `countStyle: 'dot'`): the count is a small solid dot, no number is drawn (the
+	   markup holds only the clipped ", " + the screen-reader text, so the accessible name still reads "Label, 12"). Same private
+	   properties, no new public token: the fill is the tone's solid accent `--td-badge-{tone}-ink` (neutral: `--td-badge-neutral-fg`),
+	   which a site recolours through the badge tokens. It never changes the tab's height (it is shorter than a label line). */
+	.td-tabs__count[data-count-style="dot"],
+	.td-tabs--sm .td-tabs__count[data-count-style="dot"] {
+		--_td-tabs-dot: var(--td-badge-neutral-fg);
+
+		min-inline-size: 0;
+		inline-size: 0.5rem;
+		block-size: 0.5rem;
+		margin-block: 0;
+		padding: 0;
+		font-size: 0;
+		line-height: 0;
+		background-color: var(--_td-tabs-dot);
+		border: 0;
+	}
+
+	.td-tabs__count[data-count-style="dot"][data-tone="info"] { --_td-tabs-dot: var(--td-badge-info-ink); }
+	.td-tabs__count[data-count-style="dot"][data-tone="success"] { --_td-tabs-dot: var(--td-badge-success-ink); }
+	.td-tabs__count[data-count-style="dot"][data-tone="warning"] { --_td-tabs-dot: var(--td-badge-warning-ink); }
+	.td-tabs__count[data-count-style="dot"][data-tone="danger"] { --_td-tabs-dot: var(--td-badge-danger-ink); }
+	.td-tabs__tab[aria-disabled="true"] .td-tabs__count[data-count-style="dot"] { --_td-tabs-dot: var(--td-tabs-fg-disabled); }
+
 	/* the visually hidden ", " that makes the tab's accessible name read "Label, 12" (name from content: clipped, NOT display:none /
 	   aria-hidden, which would drop it from the name) */
 	.td-tabs__count-sep,
@@ -331,6 +356,10 @@
 			border-color: ButtonText; /* the fill is forced away: keep the pill's edge */
 		}
 
+		.td-tabs__count[data-count-style="dot"] {
+			background-color: ButtonText; /* K-DSU-9: a system colour survives forced colors; the dot has no border */
+		}
+
 		.td-tabs {
 			border: 1px solid CanvasText;
 		}
@@ -354,6 +383,10 @@
 
 		.td-tabs__tab[aria-disabled="true"] .td-tabs__count {
 			border-color: GrayText;
+		}
+
+		.td-tabs__tab[aria-disabled="true"] .td-tabs__count[data-count-style="dot"] {
+			background-color: GrayText;
 		}
 	}
 

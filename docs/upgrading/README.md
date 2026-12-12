@@ -225,7 +225,7 @@ chính thư mục kit đã vendor, nên nâng cấp kit là nâng cấp luôn ma
 riêng (ví dụ `src/Ui/markup.php` cũ của 135), chuyển sang adapter của kit theo
 [Chuyển từ adapter riêng của 135](../guides/php-adapter.md#chuyển-từ-adapter-riêng-của-135).
 
-Với component không có helper PHP (menu, table, tabs, pagination, empty-state, trigger lightbox, hovercard…), markup
+Với component không có helper PHP (menu, table, pagination, empty-state, trigger lightbox, hovercard…), markup
 chuẩn được ghi **ngay trong trang tài liệu** của component đó (mục markup / SSR); khi nâng cấp, so markup site in ra
 với trang đó của bản mới và đọc [breaking-changes.md](breaking-changes.md). Các file `test/contracts/*.html` trong repo
 kit chỉ là **fixture test** (không nằm trong gói npm, icon trong đó viết tắt) — xem diff của chúng giữa hai tag để biết

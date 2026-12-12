@@ -247,6 +247,8 @@ namespace TdComponents {
         ];
         /** v0.45.0: td_steps / td_timeline (always the element + the full tree, hydrated in place). */
         public const SSR_STEPS = 'steps@1';
+        /** K-DSU-24: default tablist name of td_tabs (= DEFAULT_NAME of src/display/td-tabs.js). */
+        public const TABS_NAME = 'Các thẻ';
         public const SSR_TIMELINE = 'timeline@1';
         /** v0.45.0: texts of td_steps = TdSteps.labels (src/utils/steps-model.js STEPS_LABELS). */
         public const STEPS_LABELS = [
@@ -5417,6 +5419,180 @@ namespace {
     function td__utf8_prefix(string $s, int $max): string
     {
         return preg_match('/^.{0,' . $max . '}/su', $s, $m) === 1 ? $m[0] : '';
+    }
+
+    // --- K-DSU-24 td_tabs: the server-printed row of <td-tabs> ---------------------------------------------
+
+    /**
+     * K-DSU-24 tabs row — the element `<td-tabs>` + the tablist it builds from `tabs` (class `td-tabs` > `span.td-tabs__indicator`
+     * + one `button.td-tabs__tab[role=tab]` per tab: optional icon, `span.td-tabs__label[data-label]`, optional count
+     * `span.td-tabs__count[data-tone]` with the hidden `, ` separator), so the row has its final height and place before the
+     * module loads (no layout shift; the indicator stays hidden until JS sets `data-state="ready"`). It is the markup of
+     * td-tabs' tablist mode only (no `href` / `panel`: those are JS). td-tabs does NOT read this row: the site still assigns
+     * `el.tabs = [...]` (and listens to `tab-change`), and td-tabs then renders the same row from that data.
+     * $tabs: list of ['id' => string|int, 'label' => text, 'count'? (finite number or non-blank string, as written),
+     * 'tone'? (neutral | info | success | warning | danger), 'count_label'? (screen-reader text of the count), 'count_style'?
+     * ('dot' = a dot, no number seen; anything else = the pill), 'icon'? (registry name; unknown → none), 'disabled'? (=== true),
+     * 'disabled_reason'? (the title)]. Strings are cut (id 100, label 120, count 40, count_label 120, reason 200 code points)
+     * and lose control characters; a tab without an id or a duplicate id is dropped + ONE E_USER_WARNING; at most 50 tabs.
+     * Options: active (id of the selected tab; else the first enabled; none when all are disabled), size (sm | md), layout
+     * (fit | equal), label (tablist name; default "Các thẻ"), activation (auto), id, class, attrs (host: allowlist + aria-* /
+     * data-*; owned names and data-td-* reserved).
+     */
+    function td_tabs(array $tabs, array $o = []): string
+    {
+        $list = td__tabs_items($tabs);
+        $size = ($o['size'] ?? null) === 'sm' ? 'sm' : 'md';
+        $fit = ($o['layout'] ?? null) === 'fit';
+        $label = td__str($o['label'] ?? null);
+        $name = $label !== null && td__js_trim($label) !== '' ? td__js_trim($label) : Td::TABS_NAME;
+        $hostId = td__str($o['id'] ?? null);
+        $selected = null;
+        $want = td__str($o['active'] ?? null);
+        foreach ($list as $t) {
+            if ($want !== null && !$t['disabled'] && $t['id'] === $want) {
+                $selected = $t['id'];
+                break;
+            }
+        }
+        if ($selected === null) {
+            foreach ($list as $t) {
+                if (!$t['disabled']) {
+                    $selected = $t['id'];
+                    break;
+                }
+            }
+        }
+        $taken = [];
+        $html = '<td-tabs' . Td::ownAttrs([
+            'id' => $hostId,
+            'class' => ltrim(Td::classTokens($o['class'] ?? null)) ?: null,
+            'size' => $size === 'sm' ? 'sm' : null,
+            'layout' => $fit ? 'fit' : null,
+            'active-tab' => $selected,
+            'activation' => ($o['activation'] ?? null) === 'auto' ? 'auto' : null,
+            'aria-label' => $name,
+        ], $taken);
+        $extra = is_array($o['attrs'] ?? null) ? $o['attrs'] : [];
+        $taken = td__reserve(['id', 'class', 'size', 'layout', 'active-tab', 'activation', 'aria-label'], $extra, $taken);
+        $html .= Td::attrs($extra, $taken) . '>';
+        // the tablist's name = _applyName(): a non-blank host `aria-labelledby` (from attrs) replaces the aria-label
+        $by = '';
+        foreach ($extra as $k => $v) {
+            // the FIRST entry Td::attrs() prints on the host (null / false / non-scalar are skipped there; `true` is a bare attribute = blank)
+            if (strtolower((string) $k) === 'aria-labelledby' && $v !== null && $v !== false && is_scalar($v)) {
+                $by = $v === true ? '' : td__js_trim((string) $v);
+                break;
+            }
+        }
+        $nameAttr = $by !== '' ? 'aria-labelledby="' . Td::e($by) . '"' : 'aria-label="' . Td::e($name) . '"';
+        $cls = 'td-tabs td-tabs--' . $size . ($fit ? ' td-tabs--fit' : '');
+        if (!$list) {
+            return $html . '<div class="' . $cls . '" data-state="empty"></div></td-tabs>';
+        }
+        $html .= '<div class="' . $cls . '" role="tablist" ' . $nameAttr . '>'
+            . '<span class="td-tabs__indicator" aria-hidden="true"></span>';
+        foreach ($list as $i => $t) {
+            $isSel = $t['id'] === $selected;
+            // no tab selected (all locked): the first tab stays the one Tab stop (= td-tabs)
+            $stop = $isSel || ($selected === null && $i === 0);
+            $html .= '<button type="button" role="tab" class="td-tabs__tab"'
+                . ($hostId !== null ? ' id="' . Td::e($hostId . '-tab-' . $i) . '"' : '')
+                . ' data-tab-id="' . Td::e($t['id']) . '" aria-selected="' . ($isSel ? 'true' : 'false') . '" tabindex="' . ($stop ? '0' : '-1') . '"'
+                . ($t['disabled'] ? ' aria-disabled="true"' . ($t['reason'] !== '' ? ' title="' . Td::e($t['reason']) . '"' : '') : '')
+                . '>'
+                . ($t['icon'] !== '' ? '<span class="td-tabs__icon" data-td-icon="' . Td::e($t['icon']) . '" data-td-icon-size="s" aria-hidden="true">' . Td::icon($t['icon'], 's') . '</span>' : '')
+                . '<span class="td-tabs__label" data-label="' . Td::e($t['label']) . '">' . Td::e($t['label']) . '</span>'
+                . td__tabs_count($t) . '</button>';
+        }
+        return $html . '</div></td-tabs>';
+    }
+
+    /**
+     * @internal td_tabs tabs → [['id','label','icon','count','tone','count_label','count_style','disabled','reason']] (= _assign() of
+     * src/display/td-tabs.js, tablist mode): ≤ 50 tabs, ≤ 200 entries inspected, one E_USER_WARNING per kind.
+     */
+    function td__tabs_items(array $tabs): array
+    {
+        $out = [];
+        $used = [];
+        $dropped = 0;
+        $dup = 0;
+        $capped = false;
+        $seen = 0;
+        foreach ($tabs as $raw) {
+            if (count($out) >= 50 || $seen >= 200) {
+                $capped = true;
+                break;
+            }
+            $seen++;
+            // an id is a string or an int (a float / bool / array id is no id)
+            $id = is_array($raw) && (is_string($raw['id'] ?? null) || is_int($raw['id'] ?? null)) ? td__filter_text($raw['id'], 100) : null;
+            if ($id === null || $id === '') {
+                $dropped++;
+                continue;
+            }
+            if (isset($used['k' . $id])) {
+                $dup++;
+                continue;
+            }
+            $used['k' . $id] = true;
+            $count = td__filter_text($raw['count'] ?? null, 40) ?? '';
+            if (td__js_trim($count) === '') {
+                $count = '';
+            }
+            $tone = $raw['tone'] ?? null;
+            $cl = $count !== '' ? td__tabs_text($raw['count_label'] ?? null, 120) : '';
+            $icon = is_string($raw['icon'] ?? null) ? td__js_trim($raw['icon']) : '';
+            $disabled = ($raw['disabled'] ?? null) === true;
+            $out[] = [
+                'id' => $id,
+                'label' => td__filter_text($raw['label'] ?? null, 120) ?? '',
+                'icon' => $icon !== '' && strlen($icon) <= 64 && Td::icon($icon, 's') !== '' ? $icon : '',
+                'count' => $count,
+                // a tone and a style only mean something with a count (= td-tabs)
+                'tone' => $count !== '' && in_array($tone, ['info', 'success', 'warning', 'danger'], true) ? $tone : 'neutral',
+                'count_label' => $cl,
+                'count_style' => $count !== '' && ($raw['count_style'] ?? null) === 'dot' ? 'dot' : '',
+                'disabled' => $disabled,
+                'reason' => $disabled ? td__tabs_text($raw['disabled_reason'] ?? null, 200) : '',
+            ];
+        }
+        if ($dropped) {
+            trigger_error("td_tabs: $dropped tab(s) dropped — every tab needs an id", E_USER_WARNING);
+        }
+        if ($dup) {
+            trigger_error("td_tabs: $dup tab(s) dropped — duplicate id", E_USER_WARNING);
+        }
+        if ($capped) {
+            trigger_error('td_tabs: too many tabs — at most 50 are printed', E_USER_WARNING);
+        }
+        return $out;
+    }
+
+    /** @internal td_tabs text option (count_label / disabled_reason): a STRING only, trimmed like JavaScript, then cut to $max code points. */
+    function td__tabs_text(mixed $v, int $max): string
+    {
+        return is_string($v) ? td__utf8_prefix(td__js_trim(td__filter_text($v, $max * 2) ?? ''), $max) : '';
+    }
+
+    /** @internal td_tabs count of one tab (= _countMarkup() of src/display/td-tabs.js): '' without a count. */
+    function td__tabs_count(array $t): string
+    {
+        if ($t['count'] === '') {
+            return '';
+        }
+        $dot = $t['count_style'] === 'dot';
+        $html = '<span class="td-tabs__count" data-tone="' . $t['tone'] . '"' . ($dot ? ' data-count-style="dot"' : '')
+            . '><span class="td-tabs__count-sep">, </span>';
+        if ($dot) { // no number is drawn: the clipped text is the accessible name's part
+            return $html . '<span class="td-tabs__count-sr">' . Td::e($t['count_label'] !== '' ? $t['count_label'] : $t['count']) . '</span></span>';
+        }
+        if ($t['count_label'] === '') {
+            return $html . Td::e($t['count']) . '</span>';
+        }
+        return $html . '<span aria-hidden="true">' . Td::e($t['count']) . '</span>'
+            . '<span class="td-tabs__count-sr">' . Td::e($t['count_label']) . '</span></span>';
     }
 
     // --- v0.45.0 td_steps / td_timeline (CHANGELOG v0.45.0) ------------------------------------------------

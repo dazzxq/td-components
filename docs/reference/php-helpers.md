@@ -9,6 +9,7 @@ Tham số, markup và hợp đồng SSR từng helper nằm ở:
 
 - [Nút, ô nhập, dropdown, switch / checkbox](php-helpers-controls.md): `td_button`, `td_link`, `td_field`, `td_dropdown`, `td_toggle`, `td_checkbox`, `helper_text`, `td_hint`.
 - [Icon, badge, alert, hiển thị](php-helpers-display.md): `td_icon`, `td_card`, `td_badge`, `td_alert`, `td_empty`, `td_copy`, `td_masked_value`, `td_filter_chips`, `td_steps`, `td_timeline`, `td_diff`, `td_rating`, `td_carousel`, `td_page_actions`, `td_setting_row` ([Setting row](../components/setting-row.md#php)).
+- [Thẻ (tabs)](../components/tabs.md#php-td_tabs): `td_tabs`.
 - [Ô nhập chuyên biệt](php-helpers-inputs.md): `td_otp_input`, `td_multiselect`, `td_tree_select`, `td_number_input`, `td_scan_input`, `td_color_picker`, `td_icon_picker`, `td_choice_group`.
 - [Media, ngày giờ, ma trận](php-helpers-media-datetime.md): `td_media_field`, `td_media_gallery`, `td_datetime_range`, `td_datetime_picker` / `td_date`, `td_check_matrix`.
 
@@ -39,6 +40,7 @@ Tham số, markup và hợp đồng SSR từng helper nằm ở:
 | `td_scan_input` (0.38.0) | `div.td-scan` + `input.td-scan__input` **native** (`autocomplete="off"`, `enterkeyhint="done"`…) | Không (Enter submit form) | Không |
 | `td_scan_input` — **chế độ element** (0.38.0, tự bật) / **`multiple`** (luôn element) | host `<td-scan-input data-td-ssr="scan-input@1">` + cùng input; `multiple`: + `textarea` nhập tay + danh sách + một **hidden input** mỗi mã | Không (form gửi mã in sẵn + dòng textarea) | **Có** — nạp module `scan-input`: nhận **tại chỗ**, gỡ hidden / textarea, dòng textarea qua `validate` |
 | `td_filter_chips` (0.39.0) | **luôn** host `<td-filter-chips data-td-ssr="filter-chips@1">` chứa sẵn đúng cây component (nhóm, mỗi chip một `li` với nhãn / giá trị / ×, "Xoá tất cả", live region) | Không (× có `href` là **link** chạy ngay; × không link thì vô hình, giữ chỗ) | **Có** — nạp module `filter-chips`: nhận **tại chỗ** |
+| `td_tabs` | host `<td-tabs>` + khối `.td-tabs` đúng như td-tabs dựng (tablist, viên chỉ báo ẩn, mỗi thẻ một `button` với nhãn / icon / số đếm hoặc chấm) | Không (chỉ tạo dáng; thẻ chưa bấm được) | **Không nhận tại chỗ**: site gán `tabs`, td-tabs dựng lại đúng hàng — [tabs.md](../components/tabs.md#php-td_tabs) |
 | `td_steps` (0.45.0) | **luôn** host `<td-steps data-td-ssr="steps@1">` chứa sẵn đúng cây component (mỗi bước một `li` với marker / nhãn / chữ trạng thái / mô tả, dòng tóm tắt) | Không (bước có `href` là **link**; bước bấm được không link in như bước thường) | **Có** — nạp module `steps`: nhận **tại chỗ** |
 | `td_timeline` (0.45.0) | **luôn** host `<td-timeline data-td-ssr="timeline@1" time-zone="…">` chứa sẵn nhóm ngày, mục, `<details>` chi tiết, "Xem thêm" (link) | Không (chi tiết mở bằng `<details>`, "Xem thêm" là link `more_href`) | **Có** — nạp module `timeline`: nhận **tại chỗ** (tính lại chữ nhãn ngày) |
 | `td_datetime_picker` / `td_date` (0.56.0; hợp đồng `@2` từ 0.60.0) | **luôn** host `<td-datetime-picker data-td-ssr="datetime-picker@2">` + **một** `<input type="date\|datetime-local">` **native** (`name`, `min` / `max`, `required`, `disabled`) tạo dáng như trigger + trigger ẩn | Không (ô ngày native chạy ngay) | **Có** — nạp module `datetime-picker`: nhận **tại chỗ**, giữ giá trị đã sửa, gỡ ô native (cùng hộp: không xô lệch) |
@@ -91,6 +93,7 @@ td_diff(array $items, array $o = []): string         // 0.46.0 (luôn element)
 td_diff_snapshots(string|\stdClass|array|null $before, string|\stdClass|array|null $after, array $o = []): string   // 0.46.0
 td_scan_input(string $name, array $o = []): string   // 0.38.0 (multiple: luôn element)
 td_filter_chips(array $items, array $o = []): string        // 0.39.0 (luôn element)
+td_tabs(array $tabs, array $o = []): string                 // hàng thẻ in sẵn của <td-tabs>, xem docs/components/tabs.md#php-td_tabs
 td_datetime_range(string $name, ?string $start = null, ?string $end = null, array $o = []): string   // 0.40.0 (luôn element)
 td_datetime_picker(string $name, ?string $value = null, array $o = []): string   // 0.56.0 (luôn element; mặc định mode datetime)
 td_date(string $name, ?string $value = null, array $o = []): string              // 0.56.0 (= td_datetime_picker, ép mode date)

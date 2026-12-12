@@ -162,7 +162,7 @@ nav.tabs = [
 
 Ở lần render đầu, nếu `tabs` **chưa từng được gán** (kể cả gán trước khi phần tử được định nghĩa), td-tabs đọc các
 `<a href>` con trực tiếp thành thẻ: `id` = `data-tab-id` (thiếu → thứ tự `"0"`, `"1"`…), `label` = chữ của link,
-`href` = attribute nguyên văn, `data-icon`, `data-count`, `data-count-label`, `data-tone`; một `<a aria-current="page">` thành `active-tab` ban
+`href` = attribute nguyên văn, `data-icon`, `data-count`, `data-count-label`, `data-count-style`, `data-tone`; một `<a aria-current="page">` thành `active-tab` ban
 đầu (nếu host chưa có `active-tab`). Rồi render thay thế. Không có JS: các link vẫn bấm được (td.css có một quy tắc nhỏ
 cho `td-tabs:not(:defined) > a`). Gán `tabs` sau đó thì `tabs` thắng.
 
@@ -232,12 +232,12 @@ Click **không** đổi `aria-current` (trang mới / `hashchange` / site làm v
 
 | Thành viên | Kiểu / chữ ký | Mô tả |
 |---|---|---|
-| `tabs` | `Array<{ id, label, href?, icon?, panel?, count?, tone?, countLabel? }>` | Danh sách thẻ. Mục thiếu `id` (hoặc `id` rỗng) bị bỏ qua; `id` được ép sang chuỗi; `label` null → `''`. Gán lại → dựng lại thanh, nếu focus đang trong td-tabs thì focus về thẻ đang chọn. |
+| `tabs` | `Array<{ id, label, href?, icon?, panel?, count?, tone?, countLabel?, countStyle? }>` | Danh sách thẻ. Mục thiếu `id` (hoặc `id` rỗng) bị bỏ qua; `id` được ép sang chuỗi; `label` null → `''`. Gán lại → dựng lại thanh, nếu focus đang trong td-tabs thì focus về thẻ đang chọn. |
 | `onChange` | `(tabId: string) => void` | Callback khi thẻ đổi do người dùng hoặc `setActiveTab`. Không phải function → `null`. |
 | `setActiveTab(tabId)` | `(string \| null) => void` | Chọn thẻ; nếu thật sự đổi thì gọi `onChange` rồi phát `tab-change`. `id` không tồn tại hoặc đang chọn → không làm gì. Chế độ link (0.83.0): thẻ thành thẻ hiện tại **tường minh** (bền qua `popstate` / `hashchange`); `setActiveTab(null)` = `syncFromLocation()`. |
 | `syncFromLocation()` | `() => void` | **0.83.0**, chế độ link: bỏ lựa chọn tường minh và khớp lại thẻ hiện tại từ URL — gọi sau khi SPA tự `pushState`. Im lặng. Chế độ tablist: không làm gì. |
 | `getActiveTab()` | `() => string \| null` | `id` thẻ đang chọn, `null` nếu không có thẻ (chế độ link: `null` khi không thẻ nào là trang hiện tại). |
-| `setTabCount(tabId, count, tone?, countLabel?)` | `(string, number \| string \| null, string?, string?) => boolean` | **0.70.0**: đặt, đổi hoặc xoá viên số đếm của MỘT thẻ **tại chỗ** (không dựng lại thanh) — xem [Số đếm](#số-đếm-count-tone-0700). Trả `false` (không làm gì, không ném lỗi) nếu không có thẻ đó. |
+| `setTabCount(tabId, count, tone?, countLabel?, countStyle?)` | `(string, number \| string \| null, string?, string?, string?) => boolean` | **0.70.0**: đặt, đổi hoặc xoá viên số đếm của MỘT thẻ **tại chỗ** (không dựng lại thanh) — xem [Số đếm](#số-đếm-count-tone-0700). Trả `false` (không làm gì, không ném lỗi) nếu không có thẻ đó. |
 
 Khoá của một mục `tabs`:
 
@@ -250,6 +250,7 @@ Khoá của một mục `tabs`:
 | `panel` | string | `id` của phần tử panel **nằm ngoài** td-tabs (cùng document / shadow root với td-tabs). Bị bỏ qua ở chế độ link. |
 | `count` | number \| string | **0.70.0**: số đếm vẽ thành viên thuốc sau nhãn. Số hữu hạn → chữ số; chuỗi hiển thị **nguyên văn** (không cắt). `null` / `undefined` / `''` / chuỗi trắng / `NaN` / `±Infinity` / kiểu khác → **không vẽ gì**; `0` → "0". |
 | `tone` | `'neutral'` \| `'info'` \| `'success'` \| `'warning'` \| `'danger'` | **0.70.0**: màu viên số đếm, cùng bộ tone của [badge](badge.md). Thiếu hoặc lạ → `neutral`. Không có `count` thì bị bỏ qua. |
+| `countStyle` | `'dot'` | **K-DSU-9**: `'dot'` vẽ số đếm thành chấm (không hiện số, tên truy cập vẫn đọc số / `countLabel`); mọi giá trị khác = viên thuốc. Không có `count` thì bị bỏ. Xem [Số đếm](#số-đếm-count-tone-0700). |
 | `disabled` | boolean | **0.99.0**: `true` (đúng `=== true`) khoá thẻ; mọi giá trị khác (`'true'`, `1`, `'false'`) là thẻ bình thường. Xem [Thẻ bị khoá](#thẻ-bị-khoá-disabled-0990). |
 | `disabledReason` | string | **0.99.0**: lý do khoá, **chữ thuần** (không HTML): cắt khoảng trắng đầu/cuối, tối đa 200 ký tự (phần dư bị cắt), đặt làm `title` (tooltip native) của thẻ. Chỉ dùng khi `disabled` là `true`. |
 
@@ -338,6 +339,23 @@ tabs.setTabCount('done', null);            // chưa biết: xoá viên thuốc (
   - `setTabCount`: tham số thứ 4 độc lập với `tone`. Bỏ trống thì **giữ** chữ cũ khi số không đổi và **bỏ** khi số đổi (chữ đọc không bao giờ mô tả
     một con số cũ); truyền `''` để xoá; xoá `count` thì xoá luôn chữ đọc.
   - Site chịu trách nhiệm ngôn ngữ / số nhiều của chữ này (td-tabs không ghép chuỗi).
+- **Chấm thay cho viên thuốc (`countStyle: 'dot'`)**: có việc cần báo ("có đơn mới") nhưng con số không quan trọng bằng việc nó **có**. Thẻ có `countStyle: 'dot'`
+  thì số đếm vẽ thành **một chấm đặc 8px**, **không hiện chữ số**; tên truy cập vẫn đọc số ("Chờ xử lý, 4") hoặc `countLabel` nếu có ("Chờ xử lý, 4 đơn mới").
+  Mặc định không đổi: không có `countStyle` (hoặc giá trị khác đúng chuỗi `'dot'`) vẫn là viên thuốc như cũ, markup y nguyên.
+
+  ```js
+  tabs.tabs = [{ id: 'new', label: 'Chờ xử lý', count: 4, tone: 'warning', countStyle: 'dot', countLabel: '4 đơn mới' }];
+  tabs.setTabCount('new', 5, undefined, undefined, 'dot'); // tham số thứ 5: 'dot' đặt chấm; bỏ trống giữ kiểu hiện có; 'pill' / '' về viên thuốc
+  ```
+  ```html
+  <a href="/orders?s=new" data-tab-id="new" data-count="4" data-tone="warning" data-count-style="dot">Chờ xử lý</a>  <!-- link mode -->
+  ```
+
+  - **Màu theo `tone`** từ token có sẵn, **không có token mới**: `--td-badge-{info,success,warning,danger}-ink` (màu nhấn đặc của badge), `neutral` dùng `--td-badge-neutral-fg`;
+    thẻ khoá dùng `--td-tabs-fg-disabled`. Site đổi màu chấm bằng chính token của badge (`:root { --td-badge-warning-ink: … }`), không cần CSS đè lên `.td-tabs__count`.
+  - Chấm không làm thẻ cao hơn hay đổi cách đo bề rộng; `countStyle` không có `count` thì bị bỏ (như `tone`). Forced colors: chấm là `ButtonText` (thẻ khoá `GrayText`).
+  - Cách làm: `span.td-tabs__count[data-count-style="dot"]` chỉ chứa dấu phẩy cắt và `span.td-tabs__count-sr` (cắt, như `countLabel`) giữ `countLabel` hoặc số; chuỗi gán bằng `textContent` / escape.
+  - `setTabCount`: kiểu chấm **giữ** khi đổi số (khác `countLabel`); xoá `count` thì quên luôn kiểu.
 - Đổi số làm bề rộng thẻ đổi: td-tabs đo lại **một lần** (gộp theo khung hình, kể cả khi nhiều `setTabCount` liên tiếp) để chế độ cuộn và viên chỉ báo
   đúng. Gọi khi phần tử đang bị gỡ khỏi DOM vẫn được: việc đo được bù khi gắn lại.
 - Không có panel: dải lọc kiểu "lọc một bảng tại chỗ" dùng `td-tabs` không `panel` và tự đồng bộ URL / dữ liệu ở `tab-change`.
@@ -448,6 +466,8 @@ cột hẹp của trang desktop cũng đúng như trên điện thoại.
       <span class="td-tabs__count" data-tone="success"><span class="td-tabs__count-sep">, </span>12</span>
       <!-- 0.145.0, khi có countLabel: số aria-hidden + chữ đọc bị cắt -->
       <span class="td-tabs__count" data-tone="success"><span class="td-tabs__count-sep">, </span><span aria-hidden="true">12</span><span class="td-tabs__count-sr">12 mục</span></span>
+      <!-- K-DSU-9, countStyle 'dot': không có số, chữ đọc (countLabel, thiếu thì số) bị cắt -->
+      <span class="td-tabs__count" data-tone="warning" data-count-style="dot"><span class="td-tabs__count-sep">, </span><span class="td-tabs__count-sr">4 đơn mới</span></span>
     </button>
     …
   </div>
@@ -472,10 +492,50 @@ cột hẹp của trang desktop cũng đúng như trên điện thoại.
 - `data-state="ready"` được đặt sau khi đo xong vị trí viên thuốc; trước đó viên thuốc ẩn (không trượt từ x = 0).
 - Id của nút thẻ: `{id host}-tab-{i}`; host không có id thì được gán `td-tabs-{n}`.
 - Trạng thái chọn: `[aria-selected="true"]` trên `.td-tabs__tab`.
-- Render phía server: in sẵn khối `.td-tabs` ở trên (td.css style được, viên thuốc ẩn tới khi JS đặt
-  `data-state="ready"`; icon bằng `td_icon('upload', 's')` của [adapter PHP](../guides/php-adapter.md) hoặc slot
-  `data-td-icon` — xem [Icons](icons.md#icon-trong-markup-render-sẵn)); khi JS chạy, td-tabs render lại từ `tabs`. Tabs
-  không có helper PHP; fixture `test/contracts/tabs.html` trong repo kit chỉ dùng cho test (không nằm trong gói npm).
+- Render phía server: dùng [`td_tabs()`](#php-td_tabs) của [adapter PHP](../guides/php-adapter.md) (in sẵn host + khối `.td-tabs` ở trên:
+  td.css style được, viên thuốc ẩn tới khi JS đặt `data-state="ready"`; icon là slot `data-td-icon` kèm svg — xem
+  [Icons](icons.md#icon-trong-markup-render-sẵn)); khi JS chạy, td-tabs render lại từ `tabs`. Fixture `test/contracts/tabs.html`
+  trong repo kit chỉ dùng cho test (không nằm trong gói npm).
+
+<a id="php-td_tabs"></a>
+## PHP: `td_tabs()` (K-DSU-24)
+
+Server in sẵn **hàng thẻ** để trang đúng cao, đúng chỗ trước khi JS tới (không xô trang, không chớp), thay cho việc tự viết `.td-tabs*` trong Blade / PHP.
+
+```php
+<?= td_tabs([
+    ['id' => 'new',  'label' => 'Chờ xử lý', 'count' => 4, 'tone' => 'warning', 'count_style' => 'dot', 'count_label' => '4 đơn mới'],
+    ['id' => 'paid', 'label' => 'Đã trả',    'count' => '99+', 'tone' => 'success'],
+    ['id' => 'all',  'label' => 'Tất cả'],
+], ['id' => 'order-tabs', 'active' => 'new', 'size' => 'sm', 'layout' => 'fit', 'label' => 'Lọc theo trạng thái']) ?>
+```
+
+```js
+// td-tabs KHÔNG đọc hàng này: site vẫn gán `tabs` (cùng dữ liệu) rồi td-tabs dựng lại đúng hàng đó
+const el = document.getElementById('order-tabs');
+el.tabs = [/* cùng danh sách, chữ số đếm có thể đến muộn: el.setTabCount(...) */];
+```
+
+- In ra **đúng markup** tablist td-tabs dựng ([Cấu trúc DOM](#cấu-trúc-dom--class)) bọc trong `<td-tabs>`: host có `active-tab`, `aria-label`, (`size="sm"`, `layout="fit"`,
+  `activation="auto"` khi chọn); `id` thẻ `{id host}-tab-{i}` chỉ khi có `id`. Không có thẻ → hàng rỗng `data-state="empty"`.
+- **Chỉ chế độ tablist**: `href` / `panel` là việc của JS (bỏ qua ở đây). Chế độ link in sẵn `<a>` con theo [mục trên](#a-con-do-server-in-sẵn-blade--php).
+- **Thẻ** (`$tabs`): `id` (bắt buộc, chuỗi hoặc số nguyên), `label`, `count` (số hữu hạn hoặc chuỗi không trắng, như `count` của JS; `NAN` / `INF` / bool / mảng → không có), `tone`
+  (`neutral` mặc định | `info` | `success` | `warning` | `danger`), `count_label`, `count_style` (`'dot'`), `icon` (tên registry; lạ → bỏ), `disabled` (đúng `=== true`),
+  `disabled_reason` (thành `title`). Chuỗi bị cắt (id 100, label 120, count 40, count_label 120, lý do 200 ký tự) và bỏ ký tự điều khiển; tối đa 50 thẻ.
+  Thẻ thiếu `id` / trùng `id` bị bỏ + **một** `E_USER_WARNING` mỗi loại.
+- **Thẻ được chọn** (giống td-tabs): `active` nếu tồn tại và không bị khoá, nếu không thì thẻ đầu chưa khoá; tất cả bị khoá → không thẻ nào chọn, thẻ đầu vẫn là điểm dừng Tab.
+- **Escape**: mọi giá trị qua `Td::e()`; `tone` / `size` / `layout` / `count_style` đi qua allowlist; `icon` chỉ nhận tên có trong registry; không bao giờ in HTML thô từ dữ liệu.
+
+| Option | Ý nghĩa |
+|---|---|
+| `active` | `id` thẻ chọn ban đầu (attribute `active-tab`) |
+| `size`, `layout` | `sm` / `fit` (mặc định `md` / `equal`, không in); giá trị khác = mặc định. Hàng in `td-tabs--sm` / `td-tabs--fit` cho khớp |
+| `label` | tên truy cập (mặc định "Các thẻ"), in trên host và tablist |
+| `activation` | `auto` |
+| `id`, `class` | trên host |
+| `attrs` | trên **host** (allowlist + `aria-*` / `data-*`). Giữ chỗ — bị bỏ: `id` `class` `size` `layout` `active-tab` `activation` `aria-label` + mọi `data-td-*`. `aria-labelledby` (không trắng) đặt tên tablist thay cho `aria-label`, như td-tabs |
+
+Bảng chữ ký và dòng "in ra gì": [Helper PHP](../reference/php-helpers.md).
 
 ## Bàn phím & trợ năng
 
