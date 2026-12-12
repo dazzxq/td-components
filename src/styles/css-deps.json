@@ -98,6 +98,12 @@
         "button"
       ]
     },
+    "field-error": {
+      "files": [],
+      "deps": [
+        "field"
+      ]
+    },
     "action-button": {
       "files": [
         "components/action-button.css"

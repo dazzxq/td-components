@@ -7,7 +7,7 @@ Tra cứu các hàm `td_*` của adapter PHP chính thức: chữ ký, bảng "i
 
 Tham số, markup và hợp đồng SSR từng helper nằm ở:
 
-- [Nút, ô nhập, dropdown, switch / checkbox](php-helpers-controls.md): `td_button`, `td_link`, `td_field`, `td_dropdown`, `td_toggle`, `td_checkbox`, `helper_text`, `td_hint`.
+- [Nút, ô nhập, dropdown, switch / checkbox](php-helpers-controls.md): `td_button`, `td_link`, `td_field`, `td_field_label`, `td_dropdown`, `td_toggle`, `td_checkbox`, `helper_text`, `td_hint`.
 - [Icon, badge, alert, hiển thị](php-helpers-display.md): `td_icon`, `td_card`, `td_badge`, `td_alert`, `td_empty`, `td_copy`, `td_masked_value`, `td_filter_chips`, `td_steps`, `td_timeline`, `td_diff`, `td_rating`, `td_carousel`, `td_page_actions`, `td_setting_row` ([Setting row](../components/setting-row.md#php)).
 - [Thẻ (tabs)](../components/tabs.md#php-td_tabs): `td_tabs`.
 - [Ô nhập chuyên biệt](php-helpers-inputs.md): `td_otp_input`, `td_multiselect`, `td_tree_select`, `td_number_input`, `td_scan_input`, `td_color_picker`, `td_icon_picker`, `td_choice_group`.
@@ -93,6 +93,7 @@ td_diff(array $items, array $o = []): string         // 0.46.0 (luôn element)
 td_diff_snapshots(string|\stdClass|array|null $before, string|\stdClass|array|null $after, array $o = []): string   // 0.46.0
 td_scan_input(string $name, array $o = []): string   // 0.38.0 (multiple: luôn element)
 td_filter_chips(array $items, array $o = []): string        // 0.39.0 (luôn element)
+td_field_label(string $label, array $o = []): string        // nhãn .td-field__label đứng riêng (for → label, không → span), xem php-helpers-controls.md#php-helpers-controls-td-field-label
 td_tabs(array $tabs, array $o = []): string                 // hàng thẻ in sẵn của <td-tabs>, xem docs/components/tabs.md#php-td_tabs
 td_datetime_range(string $name, ?string $start = null, ?string $end = null, array $o = []): string   // 0.40.0 (luôn element)
 td_datetime_picker(string $name, ?string $value = null, array $o = []): string   // 0.56.0 (luôn element; mặc định mode datetime)

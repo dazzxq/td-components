@@ -241,6 +241,39 @@ field.errorMessage;           // '' nếu không có
 - Nếu field có `validate-on`, lần kiểm tra kế tiếp sẽ ghi đè lỗi bạn đặt (ví dụ lỗi server bị xoá khi người dùng rời
   ô và giá trị hợp lệ về mặt định dạng).
 
+<a id="input-field-hostless-error"></a>
+### Field in bằng PHP (không có host): `setFieldError` / `setFieldNote` (K-DSU-21)
+
+`td_field()` ở chế độ native in `div.td-field` **không có** `<td-input-field>`, nên không có `setError()`. Đừng tự chèn
+`span.td-field-error` vào `.td-field__footer`: dùng hàm công khai (không cần host, chỉ chạm text):
+
+```js
+import { setFieldError, clearFieldError, setFieldNote } from '@dazzxq/td-components/field-error';
+
+const field = document.querySelector('#email');            // div.td-field, hoặc control / nhãn bên trong nó
+setFieldError(field, 'Email này đã được đăng ký');          // dòng lỗi trong footer, viền / aria như lỗi server in sẵn
+setFieldNote(field, 'Dùng email công ty');                  // ghi chú (bị ẩn khi đang có lỗi, tự hiện lại khi hết lỗi)
+clearFieldError(field);                                     // hoặc setFieldError(field, '')
+```
+
+- `target` là `.td-field`, hoặc **bất kỳ phần tử nào bên trong** nó (control, nhãn, footer). Muốn gắn `aria-invalid` lên
+  đúng một control của field có nhiều control (ví dụ ô số điện thoại = select + input), truyền chính control đó.
+- Trạng thái ghi vào DOM **giống hệt** cái `td_field(..., ['error' => …])` in: `span.td-field-error#{id}-error[data-for]` đầu
+  footer, ghi chú `hidden`, `aria-invalid="true"` + `aria-errormessage` + `aria-describedby` trên control. Thiếu footer / id
+  (markup viết tay) thì hàm tự tạo. `clearFieldError` cũng gỡ được lỗi server đã in sẵn.
+- **Chỉ text**: message / ghi chú đi qua `textContent`; `null` / `undefined` / `''` = xoá. Không có HTML, không `style`.
+- Target là **host của kit** (`<td-input-field>`, `<td-number-input>`…, hoặc phần tử bên trong): hàm gọi đúng
+  `setError()` / `setHelper()` của host (một dòng lỗi duy nhất, như [mục trên](#hiện-lỗi-từ-server-error-contract)).
+  Host kit mà trang **chưa** nạp module (markup server in, `customElements.get()` rỗng): hàm đặt attribute
+  `error-text` / `helper-text`, component đọc khi nâng cấp. Target không phải field → `TypeError`.
+- Như error contract, lỗi này **chỉ là hiển thị + trợ năng**, không chặn submit; cần chặn thì gọi thêm
+  `input.setCustomValidity(msg)`.
+- **Mỗi field một nguồn lỗi**: đừng bật cùng lúc `TdFormValidation` (nó chèn dòng `[data-td-fv]` sau control) và hàm này
+  cho **cùng** một control — hai bên không biết nhau. Hàm này không ghi đè `aria-invalid` / `aria-errormessage` đang trỏ
+  tới một dòng lỗi khác và cũng không gỡ chúng.
+- Mặc định không đổi: không gọi thì markup, CSS, hành vi y nguyên; nhãn riêng cho control tự dựng (nhóm / widget):
+  [`td_field_label()`](../reference/php-helpers-controls.md#php-helpers-controls-td-field-label).
+
 ### Gợi ý runtime, disabled, read-only
 
 ```js
@@ -549,6 +582,7 @@ Input field là tầng nội dung: luôn nền đặc, không bao giờ là kín
 
 - [Forms](../guides/forms.md) — FormData, validation, lỗi server, reset, fieldset disabled
 - [Form validation](form-validation.md) — kiểm tra cả form
+- [Lỗi / ghi chú cho field không có host](#input-field-hostless-error) — `setFieldError` / `setFieldNote` / `clearFieldError`
 - [Theming](../customization/theming.md) — token, viền mềm, override WCAG
 - [Styling](../customization/styling.md)
 - [Base element](base-element.md) — `TdFormElement` và error contract

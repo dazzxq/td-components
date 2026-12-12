@@ -26,7 +26,7 @@ lightbox, hovercard, drawer, repeater, sortable…) có mẫu markup ngay trong 
 |---|---|---|---|---|
 | [Button](button.md) | `<td-button>` | `/button` (+ `/button-busy` cho helper `setButtonBusy` / `runWithButton` / `setButtonLabel`) | không (nhưng `type="submit"` gửi form cha) | Nút bấm: 6 biến thể màu đặc + ghost + plain, loading, icon, `run(asyncFn)` chống bấm đúp |
 | [Action button](action-button.md) | `<td-action-button>` | `/action-button` | không | (0.36.0) Nút thao tác vuông chỉ icon như dcms2 `ActionButtons`: preset (sửa / xem / xoá / gửi…), tooltip = nhãn, tone và cỡ, `registerPreset()`; PHP `td_action_button` |
-| [Input field](input-field.md) | `<td-input-field>` | `/input-field` | có | Ô nhập text/số/email/mật khẩu/textarea, label, ghi chú, lỗi, đếm ký tự, tự giãn |
+| [Input field](input-field.md) | `<td-input-field>` | `/input-field` (+ `/field-error` cho `setFieldError` / `setFieldNote` trên field PHP không host) | có | Ô nhập text/số/email/mật khẩu/textarea, label, ghi chú, lỗi, đếm ký tự, tự giãn |
 | [Checkbox](checkbox.md) | `<td-checkbox>` | `/checkbox` | có | Ô chọn (tròn), trạng thái lỗi |
 | [Toggle](toggle.md) | `<td-toggle>` | `/toggle` | có | Công tắc bật/tắt, `commit()` lạc quan có trạng thái chờ; `tone` (success / warning, không chỉ bằng màu) + `locked` (khoá, vẫn gửi form) từ 0.52.0 |
 | [Slider](slider.md) | `<td-slider>` | `/slider` | có | Thanh kéo chọn giá trị số |

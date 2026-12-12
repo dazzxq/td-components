@@ -76,6 +76,7 @@
     "./button": "./src/form/td-button.js",
     "./action-button": "./src/form/td-action-button.js",
     "./button-busy": "./src/form/button-busy.js",
+    "./field-error": "./src/form/field-error.js",
     "./input-field": "./src/form/td-input-field.js",
     "./slider": "./src/form/td-slider.js",
     "./dropdown": "./src/form/td-dropdown.js",

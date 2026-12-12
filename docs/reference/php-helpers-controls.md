@@ -302,6 +302,28 @@ allowlist như `onclick`, `style`, `form`, `formaction`, control thừa, dấu s
 dùng đang ở trong ô — focus vào control mới (toggle / checkbox: giữ `checked` / `indeterminate`). Không phát event,
 không có giai đoạn "hoãn tới blur" (đã bỏ sau review v0.26, ADR 0012 mục 5).
 
+<a id="php-helpers-controls-td-field-label"></a>
+## td_field_label
+
+Nhãn `.td-field__label` đứng riêng, cho control mà kit không in (control ghép, nhóm ô nhập, widget của site) — đúng markup nhãn
+`td_field()` in, không wrapper, không CSS riêng. Đừng viết tay `class="td-field__label"`.
+
+```php
+<?= td_field_label('Địa chỉ giao hàng', ['id' => 'addr-label', 'required' => true]) ?>
+<div role="group" aria-labelledby="addr-label"><?= td_field('street', '', ['id' => 'street']) ?>…</div>
+
+<?= td_field_label('Số điện thoại', ['for' => 'phone-control']) ?>   <!-- <label class="td-field__label" for="phone-control"> -->
+```
+
+| Option | Ý nghĩa |
+|---|---|
+| `for` | id của control được gắn nhãn (không có khoảng trắng) → `label.td-field__label[for]`. Không có `for` → `span.td-field__label` (nhãn của một **nhóm**: đặt `aria-labelledby` = id của nhãn trên nhóm) |
+| `id` | id của nhãn. `span` luôn có id: giá trị này, không thì `f-label-{n}` sinh theo request |
+| `required` | thêm `span.td-field__required` " *" (`aria-hidden`), như `td_field` |
+| `class` | class phụ (chỉ token hợp lệ; token lạ bị bỏ) |
+
+Chữ nhãn được escape (luôn là text). Lỗi / ghi chú bằng JS cho field không có host: [`setFieldError`](../components/input-field.md#input-field-hostless-error).
+
 <a id="php-helpers-controls-td-dropdown"></a>
 ## td_dropdown
 

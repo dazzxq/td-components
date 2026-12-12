@@ -542,6 +542,13 @@ test('v0.96.0: ./button-busy export (pure module: NOT in sideEffects), setButton
   assert.doesNotMatch(src, /syncButtonState/, 'the internal writer is not exported');
 });
 
+test('ADR 0058: ./field-error export (pure module: NOT in sideEffects), setFieldError / clearFieldError / setFieldNote in the root barrel', async () => {
+  assert.equal(pkg.exports['./field-error'], './src/form/field-error.js');
+  assert.ok(!pkg.sideEffects.includes('./src/form/field-error.js'), 'no customElements.define → no side effect');
+  const src = await readFile(join(ROOT, 'index.js'), 'utf8');
+  assert.match(src, /export \{ setFieldError, clearFieldError, setFieldNote \} from '\.\/src\/form\/field-error\.js';/);
+});
+
 test('v0.111.0: ./thumb-loader export (pure module: NOT in sideEffects) resolves through the package name; barrel names', async () => {
   assert.equal(pkg.exports['./thumb-loader'], './src/utils/thumb-loader.js');
   assert.ok(!pkg.sideEffects.includes('./src/utils/thumb-loader.js'), 'no customElements.define → no side effect');

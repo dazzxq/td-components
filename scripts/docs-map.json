@@ -66,6 +66,7 @@
     "./button": "docs/components/button.md",
     "./action-button": "docs/components/action-button.md",
     "./button-busy": "docs/components/button.md",
+    "./field-error": "docs/components/input-field.md",
     "./input-field": "docs/components/input-field.md",
     "./slider": "docs/components/slider.md",
     "./dropdown": "docs/components/dropdown.md",

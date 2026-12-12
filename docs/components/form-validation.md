@@ -20,6 +20,10 @@ Không cần nó khi form chỉ có vài field và bạn chấp nhận bong bón
 
 Cần `td.css` cho hai class `.td-field-error` (dòng lỗi) và `.td-form-summary` (khung tổng hợp).
 
+Muốn hiện **một** lỗi tự viết trên field `td_field()` không có host (dòng lỗi nằm trong footer của field) → dùng
+[`setFieldError`](input-field.md#input-field-hostless-error), đừng chèn `span.td-field-error` bằng tay. Mỗi field một
+nguồn lỗi: không dùng `setFieldError` và `validate()` / `attach()` cho cùng một control.
+
 ## Ví dụ nhanh
 
 ```html

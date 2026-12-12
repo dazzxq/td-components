@@ -2948,6 +2948,32 @@ namespace {
     }
 
     /**
+     * ADR 0058 (K-DSU-25): the LABEL of a `.td-field` on its own, for a control the kit does not print (a composite control, a
+     * group of inputs, a site widget). The same markup `td_field()` prints for its label — no wrapper, no CSS of its own.
+     * Options: `for` (id of the labelled control; no whitespace → `label.td-field__label[for]`; without it the label is a
+     * `span.td-field__label` for a group — name the group with `aria-labelledby` = the label `id`), `id` (label id; a
+     * `span` always gets one: this id, else a generated `f-label-{n}`), `required` (bool → `span.td-field__required` " *",
+     * aria-hidden, as `td_field`), `class` (extra class tokens). The text is escaped.
+     * @example <?= td_field_label('Địa chỉ giao hàng', ['id' => 'addr-label']) ?> <div role="group" aria-labelledby="addr-label">…</div>
+     */
+    function td_field_label(string $label, array $o = []): string
+    {
+        $ok = static function (mixed $v): ?string {
+            $s = td__str($v);
+            return $s !== null && preg_match('/\s/', $s) !== 1 ? $s : null;
+        };
+        $for = $ok($o['for'] ?? null);
+        $id = $ok($o['id'] ?? null);
+        $class = 'td-field__label' . Td::classTokens($o['class'] ?? null);
+        $star = !empty($o['required']) ? '<span class="td-field__required" aria-hidden="true"> *</span>' : '';
+        if ($for !== null) {
+            return '<label class="' . Td::e($class) . '"' . ($id !== null ? ' id="' . Td::e($id) . '"' : '') . ' for="' . Td::e($for) . '">'
+                . Td::e($label) . $star . '</label>';
+        }
+        return '<span class="' . Td::e($class) . '" id="' . Td::e($id ?? Td::uid('f-label')) . '">' . Td::e($label) . $star . '</span>';
+    }
+
+    /**
      * @internal td_dropdown `searchable` (v0.18.0 F8). Absent / null → auto (> 8 options). false, 0 and the strings
      * 'false' / '0' / 'off' / 'no' / '' (trimmed, case-insensitive) → off. Anything else keeps PHP truthiness.
      */
