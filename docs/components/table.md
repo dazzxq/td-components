@@ -210,6 +210,7 @@ Các attribute `title`, `heading-level`, `zebra`, `max-height`, `selectable`, `r
 | `hideable` | boolean | `true` (`false` cho cột `primary`, cột `actions` và cột cây của [bảng cây](../guides/table-tree.md)) | Cho phép ẩn cột (menu "Cột", `hiddenColumns`). Cần `key` duy nhất khác rỗng. Từ 0.39.0. |
 | `hidden` | boolean | `false` | Ẩn lúc đầu (và khi "Khôi phục mặc định" / `hiddenColumns = null`). Từ 0.39.0. |
 | `stickyMax` | number `(0, 1]` | `0.5` | Chỉ trên cột ghim: phần tối đa của khung cuộn mà cột được chiếm khi vẫn ghim; rộng hơn thì cột cuộn như thường. Từ 0.125.0. |
+| `stickyMinFrame` | number (px, `> 0`) | tắt | Chỉ trên cột ghim: khi khung cuộn **hẹp hơn** giá trị này (đo theo khung thật, không theo viewport) cột không ghim, đi cùng đường bỏ ghim của `stickyMax`. Không đặt = hành vi cũ; giá trị sai → bỏ qua + một cảnh báo. Xem [ghim theo bề rộng khung](../guides/table-layout.md#td-table-sticky-end). |
 | `sticky` | `'end'` | — | Ghim cột vào mép cuối khung cuộn ngang. Chỉ có hiệu lực trên cột **cuối cùng**; `'start'`, giá trị khác hoặc cột không cuối bị bỏ qua + một cảnh báo. Xem [ghim cột cuối](../guides/table-layout.md#td-table-sticky-end). Từ 0.123.0. |
 
 "CSS dimension" = số kèm đơn vị tuỳ chọn trong `px`, `em`, `rem`, `%`, `vh`, `vw`, `ch`, `fr` (ví dụ `120px`, `20%`,

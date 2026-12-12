@@ -110,6 +110,12 @@ table.columns = [
   khung (số trong `(0, 1]`) mà cột được chiếm khi vẫn ghim. Ví dụ `{ key: 'ops', sticky: 'end', stickyMax: 0.35 }` bỏ ghim
   sớm hơn, `stickyMax: 1` gần như luôn ghim (chỉ bỏ khi cột rộng hơn cả khung). Giá trị sai (không phải số, ≤ 0, > 1) → dùng
   0.5 + một cảnh báo.
+- **Chỉ ghim khi khung đủ rộng (`stickyMinFrame`).** `stickyMax` là tỉ lệ nên không diễn đạt được "chỉ ghim khi khung ≥ 720px".
+  Đặt `stickyMinFrame` (px, số `> 0`) trên cột ghim: khung cuộn hẹp hơn giá trị này → cột không ghim (cùng đường bỏ ghim như
+  trên: không nền / đường ngăn / bóng, `scroll-padding` 0, không `data-sticky-covered`); khung `≥` giá trị → ghim như thường.
+  Ví dụ `{ key: 'ops', sticky: 'end', stickyMinFrame: 720 }`. Đo theo khung thật nên bảng đổi khổ (xoay máy, kéo cửa sổ) tự cập
+  nhật. Không đặt = hành vi cũ; giá trị sai (không phải số, ≤ 0, `NaN`, `Infinity`) → bỏ qua + một cảnh báo. Dùng chung với
+  `stickyMax`: bỏ ghim khi bất kỳ điều kiện nào đúng.
 - **Chế độ card không ghim.** Ở dạng card (`layout="cards"` hoặc tự chuyển khi chỗ đặt hẹp) cột cuối chỉ là một trường
   của card; `layout="table"` giữ ghim ở mọi khổ (trừ khi cột rộng hơn nửa khung, như trên).
 - **Không bật thì không đổi gì:** không class, không attribute, không listener mới.

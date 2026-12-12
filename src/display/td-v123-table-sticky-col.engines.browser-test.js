@@ -380,6 +380,48 @@ describe('td-table sticky end — unpinned when wider than half the frame (v0.12
   });
 });
 
+// column stickyMinFrame: the pinned column does not pin while the scroll frame is narrower than N px
+describe('td-table sticky end — stickyMinFrame', () => {
+  const isPinned = (el) => rootOf(el).classList.contains('td-table--sticky-end');
+  const coveredOf = (el) => rootOf(el).hasAttribute('data-sticky-covered');
+  it('frame narrower than stickyMinFrame: not pinned (static, no covered mark, no scroll-padding); default and wide frame: pinned', async () => {
+    await setViewport({ width: 1440, height: 900 });
+    const def = await mk('layout="table"', { width: 600 });
+    expect(isPinned(def)).to.equal(true);
+    expect(coveredOf(def)).to.equal(true);
+    const narrow = await mk('layout="table"', { columns: COLS('end', { stickyMinFrame: 720 }), width: 600 });
+    expect(scrollOf(narrow).clientWidth < 720).to.equal(true);
+    expect(isPinned(narrow)).to.equal(false);
+    expect(coveredOf(narrow)).to.equal(false);
+    expect(getComputedStyle(pinTd(narrow)).position).to.equal('static');
+    expect(getComputedStyle(pinTh(narrow)).position).to.equal('static');
+    expect(parseFloat(getComputedStyle(scrollOf(narrow)).scrollPaddingRight) || 0).to.equal(0);
+    const wide = await mk('layout="table"', { columns: COLS('end', { stickyMinFrame: 720 }), width: 800 });
+    expect(scrollOf(wide).clientWidth >= 720).to.equal(true);
+    expect(isPinned(wide)).to.equal(true);
+    expect(getComputedStyle(pinTd(wide)).position).to.equal('sticky');
+  });
+
+  it('a frame exactly at the threshold pins; one px narrower does not; resizing the frame re-evaluates', async () => {
+    await setViewport({ width: 1440, height: 900 });
+    const el = await mk('layout="table"', { columns: COLS('end', { stickyMinFrame: 700 }), width: 700 });
+    const s = scrollOf(el);
+    const cw = s.clientWidth;
+    const wrap = el.parentElement;
+    wrap.style.width = `${700 + (700 - cw)}px`;
+    await frames(4);
+    expect(s.clientWidth).to.equal(700);
+    expect(isPinned(el)).to.equal(true);
+    wrap.style.width = `${700 + (700 - cw) - 1}px`;
+    await frames(4);
+    expect(s.clientWidth).to.equal(699);
+    expect(isPinned(el)).to.equal(false);
+    wrap.style.width = '900px';
+    await frames(4);
+    expect(isPinned(el)).to.equal(true);
+  });
+});
+
 // v0.125.0: column stickyMax moves the unpin threshold
 describe('td-table sticky end — stickyMax (v0.125.0)', () => {
   const isPinned = (el) => rootOf(el).classList.contains('td-table--sticky-end');

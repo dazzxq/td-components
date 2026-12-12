@@ -111,6 +111,50 @@ describe('td-table sticky: \'end\' (v0.123.0) markup', () => {
   });
 });
 
+describe('td-table column stickyMinFrame', () => {
+  let warns;
+  const origWarn = console.warn;
+  beforeEach(() => { warns = []; console.warn = (...a) => { warns.push(a.join(' ')); }; });
+  afterEach(() => { console.warn = origWarn; });
+  const minOf = (last) => { const { el } = markup(COLS(last)); el._computeSticky(); return el._stickyMinFrame; };
+
+  it('default 0 (off), silent; the stickyMax default is untouched', () => {
+    assert.equal(minOf({ sticky: 'end' }), 0);
+    const { el } = markup(COLS({ sticky: 'end' }));
+    el._computeSticky();
+    assert.equal(el._stickyMax, 0.5);
+    assert.deepEqual(warns, []);
+  });
+
+  it('valid px values are used, no warning', () => {
+    assert.equal(minOf({ sticky: 'end', stickyMinFrame: 720 }), 720);
+    assert.equal(minOf({ sticky: 'end', stickyMinFrame: 0.5 }), 0.5);
+    assert.deepEqual(warns, []);
+  });
+
+  for (const bad of ['720', '720px', 0, -1, NaN, Infinity, null, true]) {
+    it(`invalid ${String(bad)} → off + one warning`, () => {
+      assert.equal(minOf({ sticky: 'end', stickyMinFrame: bad }), 0);
+      assert.equal(warns.length, 1);
+      assert.match(warns[0], /stickyMinFrame/);
+    });
+  }
+
+  it('on a column that is not pinned: ignored, no warning', () => {
+    assert.equal(minOf({ stickyMinFrame: 720 }), 0);
+    assert.equal(minOf({ stickyMinFrame: 'nonsense' }), 0);
+    assert.deepEqual(warns, []);
+  });
+
+  it('markup is byte-identical with and without the option', () => {
+    const a = markup(COLS({ sticky: 'end' }));
+    const b = markup(COLS({ sticky: 'end', stickyMinFrame: 720 }));
+    assert.equal(b.head, a.head);
+    assert.equal(b.skeleton, a.skeleton);
+    assert.equal(b.row, a.row);
+  });
+});
+
 describe('td-table column stickyMax (v0.125.0)', () => {
   let warns;
   const origWarn = console.warn;
