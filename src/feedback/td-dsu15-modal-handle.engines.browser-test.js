@@ -164,6 +164,19 @@ describe('K-DSU-15 setActionState', () => {
     expect(btns(id)[1].disabled).to.equal(false);
   });
 
+  it('external busy while another action or the X holds focus hands focus to the dialog (not <body>)', async () => {
+    const id = await open({ actions: [{ label: 'A', id: 'a' }, { label: 'B', id: 'b' }] });
+    const x = document.getElementById(id).querySelector('.td-modal__close');
+    for (const holder of [btns(id)[1], x]) {
+      holder.focus();
+      expect(document.activeElement, 'precondition').to.equal(holder);
+      expect(TdModal.setActionState(id, 'a', { busy: true })).to.equal(true);
+      expect(holder.disabled).to.equal(true);
+      expect(document.activeElement).to.equal(dialogOf(id));
+      TdModal.setActionState(id, 'a', { busy: false });
+    }
+  });
+
   it('external busy and the onClick thenable hold the button independently: it stays busy until both release', async () => {
     const d = deferred();
     const id = await open({ actions: [{ label: 'A', id: 'a', close: false, onClick: (ctx) => {

@@ -1225,6 +1225,16 @@ export class TdModal {
     const closeWith = (value) => (instance ? TdModal._requestClose(instance, 'action', value) : TdModal.closeById(root.id));
     const setBusy = (busyBtn, busy) => {
       if (instance) instance.busy = busy;
+      if (busy) {
+        // external busy can start while another action / the X holds focus: hand focus to the dialog before it is
+        // natively disabled (else focus drops to <body>, outside the trap)
+        const ae = document.activeElement;
+        const x0 = root.querySelector('.td-modal__close');
+        if (ae && (ae === x0 || buttons.some((b) => b.btn === ae && b.btn !== busyBtn))) {
+          const dlg = root.querySelector('.td-modal__dialog');
+          if (dlg) dlg.focus({ preventScroll: true });
+        }
+      }
       for (const b of buttons) {
         if (b.btn === busyBtn) {
           setButtonBusy(b.btn, busy);
