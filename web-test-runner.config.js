@@ -45,6 +45,8 @@ const POINTER_FILES = ['src/display/td-v031-sortable.engines.browser-test.js', '
   'src/styles/td-v036-solid-colours.engines.browser-test.js',
   // v0.152.0: real :hover on the inline links (--td-inline-link-hover-*)
   'src/styles/td-v152-ovr-tokens.engines.browser-test.js',
+  // v0.154.0: real :hover on a pressed td-action-button (--td-action-btn-on-bg)
+  'src/styles/td-v154-action-button-on.engines.browser-test.js',
   'src/feedback/td-v036-toast-placement.engines.browser-test.js',
   // v0.69.0: real :hover / :active on a plain button (label colour only) — its own browser instances, same reason
   'src/form/td-v069-button-plain.engines.browser-test.js',

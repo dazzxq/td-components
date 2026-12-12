@@ -72,7 +72,8 @@
 		--td-btn-bg-v: var(--td-action-btn-bg, transparent);
 		--td-btn-border-v: var(--td-action-btn-border, transparent);
 		--td-btn-fg-v: var(--td-action-btn-standard-fg);
-		--td-btn-hover-v: var(--td-action-btn-standard-hover-bg);
+		--_td-action-hover: var(--td-action-btn-standard-hover-bg);
+		--td-btn-hover-v: var(--_td-action-hover);
 		--td-btn-pressed-v: var(--td-action-btn-standard-pressed-bg);
 		--_td-btn-lift: var(--td-action-btn-shadow, none);
 		--_td-action-size: var(--td-action-btn-size-md);
@@ -92,7 +93,7 @@
 
 	.td-btn--action.td-btn--action-warning {
 		--td-btn-fg-v: var(--td-action-btn-warning-fg);
-		--td-btn-hover-v: var(--td-action-btn-warning-hover-bg);
+		--_td-action-hover: var(--td-action-btn-warning-hover-bg);
 		--td-btn-pressed-v: var(--td-action-btn-warning-pressed-bg);
 	}
 
@@ -102,8 +103,19 @@
 
 	.td-btn--action.td-btn--action-danger {
 		--td-btn-fg-v: var(--td-action-btn-danger-fg);
-		--td-btn-hover-v: var(--td-action-btn-danger-hover-bg);
+		--_td-action-hover: var(--td-action-btn-danger-hover-bg);
 		--td-btn-pressed-v: var(--td-action-btn-danger-pressed-bg);
+	}
+
+	/* v0.154.0 (K-DSU-3): the toggled look of a toggle button (aria-pressed="true", on the control). Opt-in: with no
+	   --td-action-btn-on-bg / -on-radius set, the "on" button looks exactly like the "off" one (the site owns aria-pressed).
+	   td-toolbar / td-rich-text tools keep their own "on" fill (--td-toolbar-on-bg …: their rules are more specific); the
+	   -on-radius applies to them too. */
+	.td-btn.td-btn--action[aria-pressed="true"] {
+		--td-btn-bg-v: var(--td-action-btn-on-bg, var(--td-action-btn-bg, transparent));
+		--td-btn-hover-v: var(--td-action-btn-on-bg, var(--_td-action-hover));
+
+		border-radius: var(--td-action-btn-on-radius, var(--td-action-btn-radius));
 	}
 
 	.td-btn--action .td-btn__icon .td-icon {

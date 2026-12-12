@@ -206,6 +206,29 @@ Nút nổi trên ảnh (không cần viết lại selector của kit):
 
 Hover và nhấn vẫn đổi nền theo tone (`-hover-bg`, `-pressed-bg`).
 
+### Nút bật / tắt (toggle) — `aria-pressed="true"` (0.154.0)
+
+Nút dùng như công tắc (in đậm, chế độ xem…) tự quản `aria-pressed` (chuyển xuống control như `td-button`). Kit **không** tự
+đảo trạng thái; mặc định nút "bật" trông **giống hệt** nút "tắt" (không đổi gì cho site cũ). Muốn nhìn thấy trạng thái bật,
+đặt hai token (mặc định chưa đặt) trên một phần tử cha:
+
+| Token | Mặc định | Tác dụng |
+|---|---|---|
+| `--td-action-btn-on-bg` | không đặt (= nền lúc nghỉ `--td-action-btn-bg`) | Nền nút `aria-pressed="true"` (mọi tone); giữ nguyên khi hover (nhấn vẫn đổi nền theo tone) |
+| `--td-action-btn-on-radius` | `var(--td-action-btn-radius)` | Bo góc riêng của nút đang bật |
+
+```css
+.fmt-bar { --td-action-btn-on-bg: var(--td-color-hover-strong); --td-action-btn-on-radius: var(--td-radius-sm); }
+```
+
+```html
+<td-action-button action="edit" icon="bold" label="In đậm" aria-pressed="true"></td-action-button>
+```
+
+Trong [`td-toolbar`](toolbar.md) và công cụ của [`td-rich-text`](rich-text.md) nút bật đã có nhìn riêng
+(`--td-toolbar-on-bg`, `--td-rich-text-tool-on-bg`): `--td-action-btn-on-bg` **không** đổi nền của chúng; `--td-action-btn-on-radius` thì có áp
+(mọi nút `aria-pressed="true"` đều bo theo token này).
+
 Icon ≥ 4.7:1 trên trắng **và** trên nền hover của nó (gate `npm run test:contrast`). Warning hover dùng amber-50
 `#fffbeb` thay pastel `#fef3c7` (trên đó `#b45309` chỉ 4.5:1).
 
