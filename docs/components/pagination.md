@@ -137,6 +137,37 @@ focus giữ nguyên) — dùng khi dữ liệu hook đọc đã đổi mà các 
 khi element upgrade. `td-table` dùng chính hook này cho [bảng cây](table.md#13-bảng-cây--dòng-lồng-nhau-tree--từ-0570)
 (hook của bảng là `formatPageInfo`).
 
+### 7. Thanh một hàng — `layout="bar"` (opt-in)
+
+Mặc định cụm nút và dòng "Hiển thị …" **xuống dòng** khi không đủ chỗ (xem [Responsive](#responsive-v0340)). Trong một thanh công cụ
+một hàng (vd. footer cố định của một danh sách), thêm `layout="bar"` — không cần CSS riêng của site:
+
+```html
+<td-pagination layout="bar" total-items="5160" items-per-page="10" current-page="7"></td-pagination>
+```
+
+```js
+pager.layout = 'bar';   // hoặc pager.setAttribute('layout', 'bar'); '' / giá trị khác → bố cục mặc định
+```
+
+| Bề rộng thanh | Hiển thị với `layout="bar"` |
+|---|---|
+| ≥ 720px | Một hàng: dòng "Hiển thị …" ở đầu (một dòng, quá dài thì cắt `…`), cụm nút ở cuối. Cửa sổ số trang như mặc định (≥ 480px: `max-pages` + trang đầu / cuối) |
+| 480 – 719px | Dòng "Hiển thị …" ẩn **khỏi mắt** nhưng vẫn là vùng `aria-live` (trình đọc màn hình vẫn đọc khi đổi trang); chỉ còn cụm nút, một hàng |
+| 360 – 479px | Như trên, dạng **gọn** `‹ 1 … 57 … 200 ›` |
+| < 360px | **Giữ dạng gọn** `‹ 1 … 57 … 200 ›` — không dùng dạng trạng thái "57 / 200" của bố cục mặc định |
+
+- **Không bao giờ xuống dòng**: `nav`, cụm nút và danh sách trang đều `nowrap`. Mọi thanh nên đủ chỗ cho dạng gọn:
+  cần khoảng 5 nút × `--td-pagination-item-size` + hai `…` + khoảng cách ≈ **250px** (nút 2rem) hoặc ≈ **330px** (cỡ chạm 44px).
+  Hẹp hơn nữa thì cụm nút vẫn một hàng và tràn về phía **cuối** dòng (không bao giờ tràn ra mép đầu dòng) — kit không thu nhỏ
+  nút để ghi đè chuẩn [cảm ứng](../guides/touch.md). Giữ `max-pages` nhỏ (≤ 7) trong thanh hẹp; `max-pages` lớn có thể không vừa
+  ở 480 – 719px.
+- Ngoại lệ: `hide-single-page` + chỉ một trang → phần nút bị ẩn nên dòng "Hiển thị …" là nội dung duy nhất, **luôn hiện** (một
+  dòng) ở mọi bề rộng.
+- Chỉ là CSS trên host (`td-pagination[layout="bar"]`): đặt / đổi attribute hoặc property không dựng lại `<nav>`, focus giữ nguyên.
+  Không có `layout` (hoặc giá trị khác `bar`) → bố cục mặc định, không đổi gì. Property `layout` trả `'bar'` hoặc `'default'`.
+- Render phía server: chỉ cần thêm `layout="bar"` lên `<td-pagination>` (kit không có helper PHP cho pagination).
+
 ## Responsive (v0.34.0)
 
 Host `<td-pagination>` là **container** (`container: td-pagination / inline-size`): bố cục đổi theo **bề rộng của chính
@@ -176,6 +207,7 @@ thanh**, không theo viewport — đặt trong cột 360px của trang desktop c
 | `max-pages` | number | `5` | Kích thước cửa sổ số trang liên tiếp, kẹp 1–25. |
 | `aria-label` | string | `Phân trang` | Tên landmark `<nav>`. |
 | `quiet` | boolean | vắng | Dòng thông tin không phải vùng `aria-live` (dùng cho thanh thứ hai của cùng danh sách). |
+| `layout` | `bar` | vắng (bố cục mặc định) | Opt-in: một hàng không xuống dòng; < 720px ẩn dòng thông tin khỏi mắt (vẫn `aria-live`); < 360px giữ dạng số trang gọn. Property `layout` (`'bar'` \| `'default'`). Chỉ CSS, không dựng lại. Xem [7](#7-thanh-một-hàng--layoutbar-opt-in). |
 | `hide-single-page` | boolean | vắng | 0.59.0: tổng số trang ≤ 1 → ẩn phần nút, chỉ còn dòng đếm. Property `hideSinglePage`. Xem [2b](#2b-danh-sách-ngắn--chỉ-một-trang-hide-single-page-0590). |
 
 Số nguyên được đọc bằng `parseInt` (`"20abc"` → 20) và kẹp trong khoảng số nguyên an toàn. Mọi thay đổi attribute
@@ -188,6 +220,7 @@ giữ.
 |---|---|---|
 | `setPage(page)` | `(number) => void` | Chuyển tới trang (kẹp vào `[1, totalPages]`); nếu khác trang hiện tại thì cập nhật `current-page` **và phát `page-change`**. |
 | `getState()` | `() => { totalItems, itemsPerPage, currentPage, totalPages }` | Trạng thái đã kẹp. `totalPages` tối thiểu là 1. |
+| `layout` | `'bar'` \| `'default'` (getter) · gán `'bar'` hoặc giá trị khác | Bố cục một hàng, mục 7. Tương ứng attribute `layout`. |
 | `formatInfo` | `(ctx) => string` \| `null` | Chữ dòng thông tin của thanh này (mục 6); kết quả là text. Từ 0.57.2. |
 | `TdPagination.labels` | static object | Chữ giao diện, site ghi đè được (xem dưới). |
 

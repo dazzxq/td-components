@@ -42,6 +42,9 @@ const format = (tpl, vars = {}) => String(tpl ?? '').replace(/\{(\w+)\}/g, (m, k
  * @attr {boolean} hide-single-page - v0.59.0: with ONE page (total pages ≤ 1) the controls are hidden
  *   (`.td-pagination__controls[hidden]`, `nav.td-pagination--single`); the info line stays (still the live region, shown
  *   at every container width). A focused control that goes → the info line takes the focus (`tabindex="-1"` until blur).
+ * @attr {string} layout - K-OVR-4 opt-in `bar`: a one-row bar that never wraps; below 720px of container width the info
+ *   line is visually hidden (still the live region); below 360px the compact page-number form stays (no "57 / 200"
+ *   status form). Absent / any other value = the default layout. CSS only (never re-renders).
  * @fires page-change - When page changes, detail: { page }
  *
  * Texts: `TdPagination.labels` — `prev`, `next`, `page` (`{n}`), `info` (`{from}`, `{to}`, `{total}`, `{item}`),
@@ -134,6 +137,13 @@ export class TdPagination extends TdBaseElement {
     if (!info) return;
     const text = this._infoText();
     if (info.textContent !== text) info.textContent = text;
+  }
+
+  /** `layout` attribute (`bar` | default) — CSS only, never re-renders (the same pattern as td-table). */
+  get layout() { return this.getAttribute('layout') === 'bar' ? 'bar' : 'default'; }
+  set layout(v) {
+    if (v === 'bar') this.setAttribute('layout', 'bar');
+    else this.removeAttribute('layout');
   }
 
   /** @private v0.59.0 `hide-single-page` and one page: only the info line is shown */

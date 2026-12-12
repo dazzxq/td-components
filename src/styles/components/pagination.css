@@ -9,6 +9,7 @@
  * (justify-content: flex-end only pushes LEFT when an item is wider than its line — now impossible above ~50px).
  * Compact form below 480px of container width: info on its own row, pages reduced to first / current / last (JS marks
  * each <li> with data-rel = current | edge | adjacent | far | ellipsis | gap; `gap` = an ellipsis only this form shows).
+ * v0.152 (K-OVR-4): opt-in `layout="bar"` (host attribute) = one non-wrapping row; see the block before the reduced-motion rule.
  * Status form below 360px: "‹ 57 / 200 ›" (.td-pagination__status, aria-hidden; the info line stays the live region).
  */
 @layer td.tokens {
@@ -260,6 +261,78 @@
 			color: var(--td-color-text);
 			text-align: center;
 			overflow-wrap: anywhere;
+		}
+	}
+
+	/*
+	 * K-OVR-4 `layout="bar"` (opt-in; the default layout above is untouched): a one-row bar that never wraps.
+	 *  - at every width: nav / controls / page list `nowrap`; the info line is one line (ellipsis), at the start, the
+	 *    controls at the end (margin-inline-start: auto, so a container narrower than the controls overflows towards the
+	 *    inline END, never off the inline-start edge);
+	 *  - below 720px of container width: the info line is VISUALLY hidden (same clip recipe as the status form) and stays
+	 *    the aria-live region;
+	 *  - below 360px: the compact page-number form of the 360-479 range stays (‹ 1 … 57 … 200 ›); the "57 / 200" status
+	 *    form is not used. (`hide-single-page` with one page: the controls are hidden, so the info line stays visible.)
+	 * Minimum width that fits the compact form: ~ 5 controls × --td-pagination-item-size + 2 ellipses + gaps
+	 * (≈ 250px with 2rem, ≈ 330px with the 44px touch size).
+	 * Selectors carry the host attribute (higher specificity than the base rules), so no !important and no source order games.
+	 */
+	td-pagination[layout="bar"] .td-pagination {
+		flex-wrap: nowrap;
+		justify-content: flex-start;
+	}
+
+	td-pagination[layout="bar"] .td-pagination__info {
+		flex: 0 1 auto;
+		overflow: hidden;
+		text-overflow: ellipsis;
+		white-space: nowrap;
+	}
+
+	td-pagination[layout="bar"] .td-pagination__controls {
+		flex: 0 0 auto;
+		flex-wrap: nowrap;
+		margin-inline-start: auto;
+		max-inline-size: none;
+	}
+
+	td-pagination[layout="bar"] .td-pagination__pages {
+		flex-wrap: nowrap;
+		display: flex; /* the base status form (< 360px) hides the list; the bar keeps the page numbers */
+	}
+
+	td-pagination[layout="bar"] .td-pagination__status {
+		display: none;
+	}
+
+	@container td-pagination (width < 720px) {
+		td-pagination[layout="bar"] .td-pagination {
+			position: relative;
+		}
+
+		td-pagination[layout="bar"] .td-pagination__info {
+			position: absolute;
+			inset-block-start: 0;
+			inset-inline-start: 0;
+			flex: none;
+			inline-size: 1px;
+			block-size: 1px;
+			padding: 0;
+			margin: 0;
+			overflow: hidden;
+			clip-path: inset(50%);
+			white-space: nowrap;
+			border: 0;
+		}
+
+		/* one page + hide-single-page: the info line is all there is → it stays visible */
+		td-pagination[layout="bar"] .td-pagination--single > .td-pagination__info {
+			position: static;
+			flex: 0 1 auto;
+			inline-size: auto;
+			block-size: auto;
+			overflow: hidden;
+			clip-path: none;
 		}
 	}
 

@@ -61,6 +61,11 @@ const CASES = [
     tag: 'td-pagination', attrs: { 'total-items': '4' }, props: () => ({ hideSinglePage: true }),
     check(el) { expect(el.querySelector('.td-pagination__controls').hidden).to.equal(true); },
   },
+  // K-OVR-4: layout="bar" (CSS-only accessor)
+  {
+    tag: 'td-pagination', attrs: { 'total-items': '23' }, props: () => ({ layout: 'bar' }),
+    check(el) { expect(el.getAttribute('layout')).to.equal('bar'); },
+  },
   {
     tag: 'td-table', props: () => ({ columns: [{ key: 'a', label: 'A' }], data: [{ a: 1 }], hideSinglePage: true }),
     check(el) {
