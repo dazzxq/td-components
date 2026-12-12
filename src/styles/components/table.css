@@ -268,6 +268,20 @@
 		border-bottom: 1px solid var(--td-table-border);
 	}
 
+	/* One-line headers (opt-in, K-DSU-10): `nowrap-header` on the host, or `nowrapHeader: true` on a column.
+	   `nowrapHeader: false` opts one column out (declared later at equal specificity, so it wins). Off → no rule applies. */
+	:where(td-table[nowrap-header]) .td-table__th,
+	:where(td-table[nowrap-header]) .td-table__sort-label,
+	.td-table__th--nowrap,
+	.td-table__th--nowrap .td-table__sort-label {
+		white-space: nowrap;
+	}
+
+	.td-table__th--wrap,
+	.td-table__th--wrap .td-table__sort-label {
+		white-space: normal;
+	}
+
 	.td-table__cell {
 		padding-block: var(--td-table-cell-py);
 		color: var(--td-table-fg);

@@ -66,6 +66,15 @@ const CASES = [
     tag: 'td-pagination', attrs: { 'total-items': '23' }, props: () => ({ layout: 'bar' }),
     check(el) { expect(el.getAttribute('layout')).to.equal('bar'); },
   },
+  // K-DSU-10: nowrap-header (CSS-only accessor)
+  {
+    tag: 'td-table', props: () => ({ columns: [{ key: 'a', label: 'A', nowrapHeader: false }, { key: 'b', label: 'B' }], data: [{ a: 1, b: 2 }], nowrapHeader: true }),
+    check(el) {
+      expect(el.getAttribute('nowrap-header')).to.equal('');
+      expect(el.nowrapHeader).to.equal(true);
+      expect(getComputedStyle(el.querySelector('.td-table__th[data-col="1"]')).whiteSpace).to.equal('nowrap');
+    },
+  },
   {
     tag: 'td-table', props: () => ({ columns: [{ key: 'a', label: 'A' }], data: [{ a: 1 }], hideSinglePage: true }),
     check(el) {

@@ -60,6 +60,16 @@ table.columns = [
   bằng `max-inline-size`: `maxWidth` của cột nếu có, không thì token `--td-table-ellipsis-max` (mặc định `18rem`).
 - `nowrap: true` → giá trị không xuống dòng. **Mặc định bật cho `align: 'right'`** (số tiền không rớt "₫" xuống
   dòng); tắt bằng `nowrap: false`.
+- **Tiêu đề một dòng (K-DSU-10, tuỳ chọn):** `nowrap` ở trên chỉ áp cho ô dữ liệu. Muốn tiêu đề không xuống 2–3 dòng, đặt attribute
+  `nowrap-header` lên `<td-table>` (hoặc `nowrapHeader: true` trên từng cột; `nowrapHeader: false` để một cột vẫn xuống dòng).
+  Không đặt gì thì tiêu đề xuống dòng như trước. Lưu ý: nhãn dài làm cột rộng ra → bảng cuộn ngang trong khung của nó; với
+  `table-layout: fixed` (mọi cột `widthType: 'fixed'`) nhãn dài hơn `width` bị cắt, nên đặt `nowrapHeader: false` hoặc dùng
+  `minWidth` thay vì `width`. Với cột ghim cuối (`sticky: 'end'`), nhãn một dòng dài làm cột rộng hơn `stickyMax` thì cột tự bỏ ghim
+  (đúng như cột rộng bình thường), vẫn cuộn ngang được. Chế độ card: tiêu đề vốn ẩn thị giác, không đổi.
+
+  ```html
+  <td-table nowrap-header></td-table>
+  ```
 
 <a id="td-table-sticky"></a>
 ## 5. Header dính khi cuộn (sticky header)

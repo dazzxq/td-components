@@ -136,6 +136,8 @@ function safeMaxHeight(value) {
  *   sticky (validated with `CSS.supports`; url()/var() rejected)
  * @attr {string} layout - `auto` (default: cards when the host is narrower than `card-below`) | `table` (always a
  *   table with horizontal scroll — pre-0.34 behaviour, no container) | `cards` (always cards). CSS only.
+ * @attr {boolean} nowrap-header - K-DSU-10: every column header stays on one line (`white-space: nowrap`); a wide label widens
+ *   its column and the table scrolls horizontally. A column can opt out with `nowrapHeader: false`. CSS only; absent = unchanged.
  * @attr {string} card-below - `sm` (480) | `md` (720, default) | `lg` (1024): container width under which `auto` shows
  *   cards. CSS only.
  * @attr {string} selectable - v0.37.0 row selection: `multiple` (also empty / unknown values) | `single`; absent /
@@ -147,10 +149,11 @@ function safeMaxHeight(value) {
  *
  * @property {Array<Object>} columns - Column definitions: `{ key, label, sortable?, width?, widthType?:
  *   'fixed'|'flexible', minWidth?, maxWidth?, align?: 'left'|'center'|'right'|'justify', ellipsis?, nowrap?,
- *   card?: 'lead'|'primary'|'secondary'|'meta'|'actions'|false, actions?, render?, sticky?: 'end', stickyMax?: number }`.
+ *   nowrapHeader?: boolean, card?: 'lead'|'primary'|'secondary'|'meta'|'actions'|false, actions?, render?, sticky?: 'end', stickyMax?: number }`.
  *   `width` is applied ONLY with `widthType: 'fixed'` (width = min = max); the default `'flexible'` ignores it and
  *   uses `minWidth`/`maxWidth` (width `auto`). `table-layout: fixed` only when EVERY column is fixed (v0.34.0).
- *   `nowrap` (default true for `align: 'right'`) keeps the value on one line. `card` = role on a card (default:
+ *   `nowrap` (default true for `align: 'right'`) keeps the value on one line. `nowrapHeader` (K-DSU-10) is the same for the HEADER:
+ *   `true` one line (class `td-table__th--nowrap`), `false` wraps even under `nowrap-header` (`td-table__th--wrap`), unset = follow the host. `card` = role on a card (default:
  *   first column primary — or `lead` when another column declares `card: 'primary'` (v0.36.1) —, an `actions` column
  *   actions, others secondary; `false` = not on the card). `lead` = a short identifier (ID, code) before the primary
  *   on the card's first line, muted, no label.
@@ -544,6 +547,10 @@ export class TdTable extends TdBaseElement {
     else this.removeAttribute('layout');
   }
 
+  /** `nowrap-header` attribute (boolean) — CSS only, never re-renders. */
+  get nowrapHeader() { return this.hasAttribute('nowrap-header'); }
+  set nowrapHeader(v) { this.toggleAttribute('nowrap-header', !!v); }
+
   /** `card-below` attribute (`sm` | `md` | `lg`, default `md`) — CSS only, never re-renders. */
   get cardBelow() {
     const v = (this.getAttribute('card-below') || '').trim();
@@ -883,7 +890,7 @@ export class TdTable extends TdBaseElement {
         ? `<button type="button" class="td-table__sort" data-sort-col="${ci}"><span class="td-table__sort-label">${label}</span>`
           + '<span class="td-table__sort-icon" aria-hidden="true"></span></button>'
         : label;
-      return `<th class="td-table__th${c.sortable ? ' td-table__th--sortable' : ''}${pad}${ci === sticky ? STICKY_END_CLS : ''}" role="columnheader" scope="col" data-col="${ci}" data-col-key="${key}"`
+      return `<th class="td-table__th${c.sortable ? ' td-table__th--sortable' : ''}${c.nowrapHeader === true ? ' td-table__th--nowrap' : c.nowrapHeader === false ? ' td-table__th--wrap' : ''}${pad}${ci === sticky ? STICKY_END_CLS : ''}" role="columnheader" scope="col" data-col="${ci}" data-col-key="${key}"`
         + ` data-card="${roles[ci]}"${this._hiddenAttr(ci)}>${inner}</th>`;
     }).join('');
     const titleHtml = title ? `<${h} class="td-table__title" id="${esc(this._titleId)}">${esc(title)}</${h}>` : '';

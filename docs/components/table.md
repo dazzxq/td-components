@@ -130,6 +130,7 @@ Công thức theo việc nằm ở các trang hướng dẫn:
 | `hide-single-page` | boolean | vắng | 0.59.0: một trang → ẩn thanh trên, thanh dưới chỉ còn dòng đếm ([mục 2b](../guides/table-data.md#td-table-single-page)). Property `hideSinglePage`. |
 | `total-rows` | number | — | Server mode, tuỳ chọn: tổng số dòng dữ liệu (bảng cây: gốc + mọi con cháu) → `ctx.totalRows` của `formatPageInfo`; không phân trang theo nó. Client mode bỏ qua. Từ 0.57.2. |
 | `layout` | `auto` \| `table` \| `cards` | `auto` | Dạng hiển thị (xem [Responsive](../guides/table-layout.md#9-responsive-bảng-thành-card-khi-chỗ-đặt-hẹp)). Từ 0.34.0. |
+| `nowrap-header` | boolean | vắng | Mọi tiêu đề cột giữ **một dòng** (`white-space: nowrap`); nhãn dài làm cột rộng ra và bảng cuộn ngang. Cột lẻ tắt bằng `nowrapHeader: false`. Property `nowrapHeader`. Vắng = không đổi gì. Xem [tiêu đề một dòng](../guides/table-layout.md#td-table-ellipsis). |
 | `card-below` | `sm` \| `md` \| `lg` | `md` | Ngưỡng bề rộng bảng (480 / 720 / 1024px) dưới đó `auto` thành card. Từ 0.34.0. |
 | `selectable` | `multiple` \| `single` | vắng (tắt) | Chọn dòng ([mục 10](../guides/table-selection.md#td-table-selection)). Có attribute mà rỗng / giá trị lạ = `multiple`; `none` / `false` / `0` / `off` = tắt. Cần `row-key` / `rowKey`. Từ 0.37.0. |
 | `row-key` | string | — | Tên trường khoá của dòng (hoặc property `rowKey`). Đổi → bỏ hết lựa chọn. Từ 0.37.0. |
@@ -147,7 +148,7 @@ Công thức theo việc nằm ở các trang hướng dẫn:
 
 Các attribute `title`, `heading-level`, `zebra`, `max-height`, `selectable`, `row-key`, `column-menu`, `tree`,
 `children-key`, `parent-key`, `tree-column` khi đổi sẽ dựng lại cấu trúc bảng; `layout` /
-`card-below` chỉ đổi CSS (không render lại); mọi attribute khác cập nhật tại chỗ (focus được giữ).
+`card-below` / `nowrap-header` chỉ đổi CSS (không render lại); mọi attribute khác cập nhật tại chỗ (focus được giữ).
 
 <a id="td-table-properties"></a>
 ## Property & method
@@ -204,6 +205,7 @@ Các attribute `title`, `heading-level`, `zebra`, `max-height`, `selectable`, `r
 | `align` | `'left'` \| `'center'` \| `'right'` \| `'justify'` | — | `text-align` cho cả `th` và `td` của cột. Giá trị khác bị bỏ. |
 | `ellipsis` | boolean | `false` | Một dòng, cắt `…` ở `maxWidth` hoặc `--td-table-ellipsis-max`, toàn văn trong `title`. |
 | `nowrap` | boolean | `true` nếu `align: 'right'`, còn lại `false` | Giá trị không xuống dòng (class `td-table__cell--nowrap`). Từ 0.34.0. |
+| `nowrapHeader` | boolean | không đặt (theo `nowrap-header` của bảng; vắng thì tiêu đề xuống dòng như cũ) | Tiêu đề của cột này: `true` = một dòng (class `td-table__th--nowrap`), `false` = vẫn xuống dòng dù bảng có `nowrap-header` (class `td-table__th--wrap`). Xem [tiêu đề một dòng](../guides/table-layout.md#td-table-ellipsis). |
 | `card` | `'lead'` \| `'primary'` \| `'secondary'` \| `'meta'` \| `'actions'` \| `false` | cột đầu `primary` (hoặc `lead` khi cột khác khai báo `primary` — 0.36.1), cột có `actions` → `actions`, còn lại `secondary` | Vai trò trên card (xem [card khi hẹp](../guides/table-layout.md#td-table-cards)). Từ 0.34.0; `lead` từ 0.36.1. |
 | `actions` | `Array<{ id, label, icon?, variant?, hidden?, disabled? }>` | — | Nút thao tác theo hàng (xem [nút theo hàng](../guides/table-layout.md#td-table-actions)). Từ 0.34.0. |
 | `render` | `(row, rowIdxInPage, ctx?) => Node \| string \| any` | — | Ô tuỳ biến (xem [ô tuỳ biến](../guides/table-layout.md#td-table-render)). Nội dung được **nối sau** nhãn card của ô. 0.57.0, bảng cây: tham số 3 `ctx = { level, parentKey, hasChildren, expanded }` (lúc vẽ dòng đó); ở bảng cây dùng `row`, đừng dựa vào `rowIdxInPage` (vị trí đổi khi mở / đóng nhánh phía trên). |
@@ -387,7 +389,7 @@ Cấu trúc được render **một lần**; dữ liệu, sort, trang, loading v
               <span class="td-check td-check--md" aria-hidden="true">…</span>
               <span class="td-table__select-all-label">Chọn tất cả trên trang</span>
             </button></th>]  <!-- single: th.td-table__th--select > span.td-sr-only "Chọn" -->
-          <th class="td-table__th [td-table__th--sortable]" role="columnheader" scope="col" data-col="0" data-col-key="name"
+          <th class="td-table__th [td-table__th--sortable] [td-table__th--nowrap|td-table__th--wrap]" role="columnheader" scope="col" data-col="0" data-col-key="name"
               data-card="lead|primary|secondary|meta|actions|false" [aria-sort="ascending|descending"] [hidden]>  <!-- hidden: cột ẩn (0.39.0) -->
             <button type="button" class="td-table__sort" data-sort-col="0">
               <span class="td-table__sort-label">Tên</span>

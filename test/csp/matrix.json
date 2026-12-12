@@ -2229,6 +2229,16 @@
       ]
     },
     {
+      "state": "nowrap-header",
+      "setup": "const t=document.createElement('td-table'); t.id='probe'; t.setAttribute('nowrap-header',''); window.__mount.appendChild(t); t.columns=[{key:'name',label:'Tên khách hàng đặt đơn',sortable:true},{key:'age',label:'Tuổi của khách hàng',nowrapHeader:false,sortable:true},{key:'note',label:'Ghi chú'}]; t.data=[{name:'An',age:30,note:'a'},{name:'Bình',age:25,note:'b'}]; ",
+      "selectors": [
+        "th[data-col-key=\"name\"]",
+        "th[data-col-key=\"age\"]",
+        "th[data-col-key=\"age\"] .td-table__sort-label",
+        "th[data-col-key=\"note\"]"
+      ]
+    },
+    {
       "state": "cards",
       "setup": "const t=document.createElement('td-table'); t.id='probe'; t.setAttribute('layout','cards'); window.__mount.appendChild(t); t.columns=[{key:'code',label:'Mã đơn',sortable:true,card:'primary'},{key:'customer',label:'Khách hàng'},{key:'total',label:'Tổng tiền',align:'right'},{key:'status',label:'Trạng thái',card:'meta'},{key:'act',label:'Thao tác',actions:[{id:'edit',label:'Sửa'},{id:'del',label:'Xoá',variant:'danger'}]}]; t.data=[{code:'DH1',customer:'An',total:'1.000 ₫',status:'Chờ'},{code:'DH2',customer:'Bình',total:'2.000 ₫',status:'Đã giao'}];",
       "selectors": [
