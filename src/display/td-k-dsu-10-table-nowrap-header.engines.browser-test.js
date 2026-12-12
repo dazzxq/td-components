@@ -115,6 +115,15 @@ describe('K-DSU-10 td-table nowrap-header', () => {
     const el2 = await mk('layout="table" nowrap-header', cols({ nowrapHeader: false }), 200);
     expect(getComputedStyle(th(el2, 0)).overflowX).to.equal('visible');
     expect(lines(th(el2, 0))).to.be.greaterThan(1);
+    // the pinned column's header is not clipped (its edge shadow is drawn outside the box)
+    const el4 = await mk('layout="table" nowrap-header', [
+      { key: 'a', label: LONG, width: '100px', widthType: 'fixed' },
+      { key: 'b', label: LONG, width: '100px', widthType: 'fixed', sticky: 'end' },
+    ], 150);
+    expect(el4.querySelector('.td-table').classList.contains('td-table--fixed')).to.equal(true);
+    expect(getComputedStyle(th(el4, 0)).overflowX).to.equal('hidden');
+    expect(th(el4, 1).classList.contains('td-table__sticky-end')).to.equal(true);
+    expect(getComputedStyle(th(el4, 1)).overflowX).to.equal('visible');
     const el3 = await mk('layout="table"', cols({}), 200);
     expect(getComputedStyle(th(el3, 0)).overflowX).to.equal('visible');
   });

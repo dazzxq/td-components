@@ -282,13 +282,14 @@
 		white-space: normal;
 	}
 
-	/* table-layout: fixed cannot widen a column: a one-line label longer than its width is clipped, not painted over the next header */
-	:where(td-table[nowrap-header]) .td-table--fixed .td-table__th,
-	.td-table--fixed .td-table__th--nowrap {
+	/* table-layout: fixed cannot widen a column: a one-line label longer than its width is clipped, not painted over the next header
+	   (not the pinned column's header: its ::after edge shadow is drawn outside the box and must stay visible) */
+	:where(td-table[nowrap-header]) .td-table--fixed .td-table__th:not(.td-table__sticky-end),
+	.td-table--fixed .td-table__th--nowrap:not(.td-table__sticky-end) {
 		overflow: hidden;
 	}
 
-	.td-table--fixed .td-table__th--wrap {
+	.td-table--fixed .td-table__th.td-table__th--wrap {
 		overflow: visible;
 	}
 
