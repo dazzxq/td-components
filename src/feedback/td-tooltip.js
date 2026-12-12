@@ -35,7 +35,7 @@ import { pickPole } from '../theme/color.js';
  * trigger; a focusin on that same trigger within TOUCH_FOCUS_MS is the tap's — Chromium / Android focus a tapped
  * <button>); keyboard, programmatic and mouse focus still show it. A tooltip is never required information. Hides on
  * pointerleave of the trigger after a short grace so the pointer can move ONTO the chip (hoverable, WCAG 1.4.13),
- * on focusout, any scroll (capture), resize, window blur, Escape (layer registry: tooltip layer 510, keyboard boundary
+ * on focusout, any scroll (capture), resize, window blur, Escape (layer registry: tooltip layer 10510, keyboard boundary
  * without Tab handling, so Escape over a modal hides only the tooltip) or when the trigger leaves the DOM. No
  * auto-hide timer. td a11y refinements: while the trigger holds KEYBOARD focus (:focus-visible) pointerleave does
  * not hide it and a scroll (e.g. the browser scrolling the focused trigger into view) repositions instead of hiding;

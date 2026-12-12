@@ -101,17 +101,22 @@ Thang xám **không** đổi trong dark; dark đổi các token ngữ nghĩa bê
 |---|---|---|
 | `--td-z-dropdown` | `100` | **Dự trữ**: không component nào dùng (menu của td-dropdown dùng `--td-z-popover`); giữ vì là token public |
 | `--td-z-sticky` | `200` | `<td-scroll-top>` (qua `--td-scroll-top-z`), `<td-selection-bar>` (qua `--td-selection-bar-z`); site cũng có thể dùng cho header dính của mình |
-| `--td-z-overlay` | `300` | **Dự trữ**, dành cho site |
-| `--td-z-lightbox` | `350` | TdLightbox (dưới modal: confirm/menu mở được trên lightbox) |
-| `--td-z-modal` | `400` | TdModal (kể cả bottom sheet < 720px của td-datetime-picker) |
-| `--td-z-popover` | `450` | TdMenu, TdHovercard, menu của td-dropdown, popup gợi ý của td-chip-input, popup của td-tree-select / td-color-picker / td-icon-picker, lịch (calendar), popover của td-datetime-picker (≥ 720px) |
-| `--td-z-loading` | `480` | overlay loading chặn thao tác |
-| `--td-z-toast` | `500` | toast |
-| `--td-z-tooltip` | `510` | tooltip |
+| `--td-z-overlay` | `10300` | **Dự trữ**, dành cho site |
+| `--td-z-lightbox` | `10350` | TdLightbox (dưới modal: confirm/menu mở được trên lightbox) |
+| `--td-z-modal` | `10400` | TdModal (kể cả bottom sheet < 720px của td-datetime-picker) |
+| `--td-z-popover` | `10450` | TdMenu, TdHovercard, menu của td-dropdown, popup gợi ý của td-chip-input, popup của td-tree-select / td-color-picker / td-icon-picker, lịch (calendar), popover của td-datetime-picker (≥ 720px) |
+| `--td-z-loading` | `10480` | overlay loading chặn thao tác |
+| `--td-z-toast` | `10500` | toast |
+| `--td-z-tooltip` | `10510` | tooltip |
 
 Các con số này phản chiếu hằng `LAYERS` trong `src/utils/layers.js` (JS dùng để quyết định lớp nào nhận phím Escape/Tab
 và lớp nào bị `inert`). Đổi token chỉ đổi thứ tự **vẽ**, không đổi thứ tự **bàn phím**. Nếu site có thanh cố định cao
-hơn 400, hãy **dịch cả bộ** `--td-z-*` lên cùng một khoảng (giữ nguyên thứ tự tương đối), đừng đổi riêng một token.
+hơn 10400, hãy **dịch cả bộ** `--td-z-*` lên cùng một khoảng (giữ nguyên thứ tự tương đối), đừng đổi riêng một token.
+
+**0.150.0:** các lớp nổi (`--td-z-overlay` … `--td-z-tooltip`) cộng thêm 10000 (trước đó 300 … 510), thứ tự giữ nguyên, để
+lớp nổi của kit nằm trên header cố định của site (thường 999 / 9999) mà không cần ghi đè. `--td-z-dropdown` (dự trữ) và
+`--td-z-sticky` (nút / thanh trong trang) không đổi. Site đã tự cộng bộ token (ví dụ `bridge.css` +10000 của dcms2) nên
+bỏ phần ghi đè đó: giá trị mặc định của kit giờ đã nằm ở cùng khoảng.
 
 ### Chuyển động
 

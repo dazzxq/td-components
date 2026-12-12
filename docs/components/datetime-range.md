@@ -397,6 +397,8 @@ Hộp thoại (thân TdModal): `div.td-dtr-panel[data-mode][data-side][data-step
 `.td-dtp-panel*`, `.td-dtr-panel__side|sides|legend`, `[data-part="day|month|year"]` trong hộp. Để chọn khoảng: bấm hai `[data-date]`
 rồi `[data-action="confirm"]`; ở `datetime`: ngày → (màn giờ) → … → `[data-action="confirm"]` (ẩn ở màn ngày khi bản nháp không rỗng).
 
+**Class chỉ dùng làm hook JS (0.150.0):** `td-dtr-panel__status`, `td-dtr__trigger--icon`. JS gắn các class này để tìm phần tử; chúng cố ý không có rule trong `td.css` (phần tử được style bằng class khác hoặc không cần style) nên không có trong `td-classes.json`. Xem [Tên class › Hook JS](../guides/class-names.md#class-names-js-hooks).
+
 ## Bảo mật
 
 Nhãn preset, thông báo, giá trị đều là **chữ** (`textContent`), không có đường HTML. Giá trị form là input người dùng —

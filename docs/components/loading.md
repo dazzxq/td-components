@@ -154,7 +154,7 @@ Trong lúc overlay hiện:
 - Mọi đường thoát — `hide()`, hết `maxDuration`, `wrap()` cuối cùng xong — đi qua **một** hàm dọn dẹp duy nhất nên
   inert, khoá cuộn và focus được khôi phục đúng một lần.
 
-Lớp: `--td-z-loading` (480) — trên [modal](modal.md) (400), dưới [toast](toast.md) (500) và [tooltip](tooltip.md) (510).
+Lớp: `--td-z-loading` (10480) — trên [modal](modal.md) (10400), dưới [toast](toast.md) (10500) và [tooltip](tooltip.md) (10510).
 
 ## Tuỳ biến giao diện
 
@@ -165,7 +165,7 @@ Overlay không có token riêng; nó dùng token chung:
 | `--td-glass-scrim` | Màu lớp phủ (không làm mờ nền). |
 | `--td-accent` | Màu spinner trong overlay. |
 | `--td-color-text` | Màu chữ thông báo. |
-| `--td-z-loading` | Z-index (mặc định `480`). |
+| `--td-z-loading` | Z-index (mặc định `10480`). |
 | `--td-glass-*` | Bề mặt của thẻ: nền đặc `--td-glass-solid`, viền `--td-glass-border`, bóng `--td-glass-shadow` (0.20.0, không blur). |
 
 Token của spinner:

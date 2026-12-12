@@ -33,6 +33,7 @@ Mỗi trang có một vai trò ([Diátaxis](https://diataxis.fr)); thông tin n�
 | Biết máy/trình duyệt/site cần gì | [Yêu cầu](getting-started/requirements.md) |
 | Cài vào project (Vite, PHP thuần, WordPress) | [Cài đặt](getting-started/installation.md) |
 | Render markup component từ PHP (SSR) | [Adapter PHP](guides/php-adapter.md) |
+| Dùng kit trên trang public (nhẹ, nhanh, có / không JS) | [Trang public](guides/public-site.md) |
 | Có một trang chạy được trong 5 phút | [Bắt đầu nhanh](getting-started/quick-start.md) |
 | Hiểu kit hoạt động ra sao (attribute, property, event, form, lớp nổi) | [Cách hoạt động](concepts/how-it-works.md) |
 | Hiển thị đúng từ điện thoại tới desktop (breakpoint, container query, vùng chạm) | [Responsive](concepts/responsive.md) |
@@ -95,6 +96,7 @@ Chung:
 - [WordPress & PHP](guides/wordpress-php.md) — tích hợp vào dwp và 135.
 - [Adapter PHP](guides/php-adapter.md) — `php/td.php`: import map, `td.css`, markup render phía server.
 - [Kiểm tra va chạm tên class (`td-classes.json`)](guides/class-names.md) — danh sách class kit định nghĩa, để host tự dò trùng.
+- [Dùng kit trên trang public](guides/public-site.md) — ngân sách hiệu năng, nạp CSS / JS theo phần, khi chưa có JS, CSP, khoá cuộn với thanh cuộn cổ điển, z-index.
 - [Nhúng vào trang lạ (td embed)](guides/embed.md) — đặt một số component vào shadow root trên trang của bên thứ ba (userscript, CMS).
 
 ## Nâng cấp

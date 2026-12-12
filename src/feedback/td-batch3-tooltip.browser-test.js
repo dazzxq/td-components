@@ -325,7 +325,7 @@ describe('batch 3 — td-tooltip interaction (1.4.13)', () => {
       b.focus();
       tdTooltip.show(b);
       expect(tip().hasAttribute('inert')).to.equal(false); // floating lease above the modal
-      expect(getComputedStyle(tip()).zIndex).to.equal('510');
+      expect(getComputedStyle(tip()).zIndex).to.equal('10510');
       await sendKeys({ press: 'Escape' });
       expect(shown()).to.equal(false);
       expect(modalEscapes).to.equal(0);

@@ -521,6 +521,8 @@ Chuẩn chung: [Cảm ứng](../guides/touch.md).
 
 - <a id="chuyển-từ-dwp-lightbox"></a>→ Chuyển sang [Chuyển từ dwp lightbox](../guides/lightbox-from-dwp.md#chuyển-từ-dwp-lightbox).
 
+**Class chỉ dùng làm hook JS (0.150.0):** `td-lightbox__close`. JS gắn các class này để tìm phần tử; chúng cố ý không có rule trong `td.css` (phần tử được style bằng class khác hoặc không cần style) nên không có trong `td-classes.json`. Xem [Tên class › Hook JS](../guides/class-names.md#class-names-js-hooks).
+
 ## Xem thêm
 
 - [Hook & tuỳ chọn theo component](../customization/hooks.md) · [Mở rộng: đăng ký icon](../customization/extending.md)

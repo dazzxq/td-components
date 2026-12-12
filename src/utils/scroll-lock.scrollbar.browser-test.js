@@ -130,15 +130,22 @@ describe('scroll lock keeps the scrollbar gutter (v0.22.1)', () => {
     expect(root.getAttribute('style') || '').to.equal('');
   });
 
-  it('a real modal: the page and the dialog do not shift during open → close', async () => {
+  it('a real modal: the page does not shift during open → close; the dialog is centred in the full viewport', async () => {
     const left = centreLeft();
+    const w = gutter();
     const id = TdModal.show({ title: 'x', body: 'y' });
-    const dlg = document.getElementById(id).querySelector('.td-modal__dialog');
+    const m = document.getElementById(id);
+    const dlg = m.querySelector('.td-modal__dialog');
     expect(centreLeft()).to.equal(left);
+    // v0.150.0 (dcms2 b): padding path (forced ::-webkit-scrollbar) → the modal is full-bleed, not inset by the gap
+    expect(root.style.getPropertyValue('--td-scroll-lock-gap')).to.equal(`${w}px`);
+    expect(m.getBoundingClientRect().right).to.be.closeTo(window.innerWidth, 0.5);
     await wait(400);
-    const dLeft = dlg.getBoundingClientRect().left;
+    const d = dlg.getBoundingClientRect();
+    expect((d.left + d.right) / 2).to.be.closeTo(window.innerWidth / 2, 1);
     TdModal.closeById(id); // lease released at the start of the exit transition
     expect(centreLeft()).to.equal(left);
-    expect(dlg.getBoundingClientRect().left).to.be.closeTo(dLeft, 0.5); // exit transition has not progressed yet
+    // the scrollbar comes back while the dialog fades out (150 ms): it re-centres by half the scrollbar width at most
+    expect(Math.abs(dlg.getBoundingClientRect().left - d.left)).to.be.at.most(w / 2 + 0.5);
   });
 });

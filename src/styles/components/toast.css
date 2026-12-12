@@ -258,6 +258,11 @@
 		position: fixed;
 		inset: 0;
 		z-index: var(--td-z-toast);
+		/* v0.150.0 (dcms2): the scroll lock's padding path removes the classic scrollbar and widens the viewport by
+		   --td-scroll-lock-gap (utils/scroll-lock.js): the root keeps its old inline end, and `contain: layout` makes it the
+		   containing block of its fixed stacks / phone lanes, so visible toasts do not move. Unset / 0 otherwise. */
+		inset-inline-end: var(--td-scroll-lock-gap, 0px);
+		contain: layout;
 		line-height: normal; /* own it: a host reset never sizes the root */
 		pointer-events: none; /* the page stays clickable around the stacks */
 	}

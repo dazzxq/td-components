@@ -206,7 +206,7 @@ Tooltip không phát event nào.
 - Cú chạm không làm tooltip hiện (xem [Cảm ứng](#cảm-ứng)) và vẫn là một cú click bình thường với trigger (nút vẫn chạy hành động).
 - Focus bằng chuột (không phải `:focus-visible`) không giữ tooltip khi con trỏ đã rời trigger.
 
-**Trên các lớp khác:** tooltip ở `--td-z-tooltip` (510), trên cả toast, loading và modal. Tooltip bên trong modal hoạt
+**Trên các lớp khác:** tooltip ở `--td-z-tooltip` (10510), trên cả toast, loading và modal. Tooltip bên trong modal hoạt
 động bình thường (tooltip và dialog đều nền đặc). Escape khi có tooltip trên modal chỉ ẩn
 tooltip, không ảnh hưởng modal.
 

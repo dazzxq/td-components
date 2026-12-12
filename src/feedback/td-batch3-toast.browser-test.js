@@ -79,8 +79,8 @@ describe('batch 3 — td-toast DOM contract', () => {
     expect([...c.querySelectorAll('[style]')].every((n) => n.style.length === 1 && n.style[0] === '--_td-toast-seq')).to.equal(true);
     const cs = getComputedStyle(c);
     expect(cs.position).to.equal('fixed');
-    expect(cs.zIndex).to.equal('500');
-    expect(TdToast.getToastZIndex()).to.equal(500);
+    expect(cs.zIndex).to.equal('10500');
+    expect(TdToast.getToastZIndex()).to.equal(10500);
     expect(getComputedStyle(c.querySelector('.td-toasts')).top).to.equal('80px'); // --td-toast-offset-top 5rem
     await wait(260); // v0.21.0: the toast slides in horizontally — measure after the entry
     const r = toasts()[0].getBoundingClientRect();

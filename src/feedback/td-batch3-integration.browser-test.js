@@ -111,7 +111,7 @@ describe('batch 3 layer integration', () => {
     expect(seen.includes(close)).to.equal(true);
   });
 
-  it('tooltip over a toast: tooltip sits above (z 510 > 500)', async () => {
+  it('tooltip over a toast: tooltip sits above (z 10510 > 10500)', async () => {
     TdToast._showSingle('Đã lưu', 'success', 0);
     await frames();
     const btn = document.createElement('button');
@@ -121,8 +121,8 @@ describe('batch 3 layer integration', () => {
     tdTooltip.show(btn);
     const zt = Number(getComputedStyle(tdTooltip.tooltip).zIndex);
     const zc = Number(getComputedStyle(document.getElementById('td-toast-container')).zIndex);
-    expect(zt).to.equal(510);
-    expect(zc).to.equal(500);
+    expect(zt).to.equal(10510);
+    expect(zc).to.equal(10500);
     same(document.getElementById('td-toast-container').closest('[inert]'), null);
     btn.remove();
   });

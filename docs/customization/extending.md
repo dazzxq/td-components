@@ -469,7 +469,7 @@ Lưu ý:
 Component được thiết kế để lồng nhau: mỗi lớp nổi đăng ký vào **một** registry lớp chung (`utils/layers.js`) nên thứ
 tự bàn phím, `inert` và focus luôn đúng dù bạn mở menu trên lightbox hay dropdown trong modal.
 
-Thứ tự lớp (lightbox 350 < modal 400 < popover 450 < loading 480 < toast 500 < tooltip 510) và token `--td-z-*`:
+Thứ tự lớp (lightbox 10350 < modal 10400 < popover 10450 < loading 10480 < toast 10500 < tooltip 10510) và token `--td-z-*`:
 [Cách hoạt động › Thứ tự lớp](../concepts/how-it-works.md#thứ-tự-lớp).
 
 Lớp cao hơn nhận Escape / Tab trước; modal và loading làm `inert` mọi thứ bên dưới. Bên trong kit cũng tự kết hợp:
@@ -533,7 +533,7 @@ TdLightbox.bind(document, {
 });
 ```
 
-Menu (lớp 450) nằm trên lightbox (350) nên Escape đóng menu trước, lần Escape sau mới đóng lightbox. `ctx` được chụp
+Menu (lớp 10450) nằm trên lightbox (10350) nên Escape đóng menu trước, lần Escape sau mới đóng lightbox. `ctx` được chụp
 lúc bấm: với dữ liệu luôn mới nhất, đọc `ctx.handle.index` khi chọn.
 
 ### Dropdown, chip-input, tooltip, hovercard trong modal

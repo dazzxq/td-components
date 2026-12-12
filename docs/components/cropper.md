@@ -510,6 +510,8 @@ Chuẩn chung: [Cảm ứng](../guides/touch.md).
 - **`shape="circle"` không tròn** → cần `mode="pan"` và tỉ lệ đang áp dụng đúng 1:1 (xem console: cấu hình tĩnh sai có một cảnh báo).
 - **Không phóng to thêm được ở `pan`** → đã chạm trần 8× (một pixel ảnh vẽ tối đa 8 pixel màn hình).
 
+**Class chỉ dùng làm hook JS (0.150.0):** `td-cropper__corner-desc`, `td-cropper__desc`, `td-cropper__focal-clear`, `td-cropper__focal-desc`, `td-cropper__live`, `td-cropper__reset`. JS gắn các class này để tìm phần tử; chúng cố ý không có rule trong `td.css` (phần tử được style bằng class khác hoặc không cần style) nên không có trong `td-classes.json`. Xem [Tên class › Hook JS](../guides/class-names.md#class-names-js-hooks).
+
 ## Xem thêm
 
 - [Media picker › Cắt ảnh](media-picker.md#cắt-ảnh--option-crop-0350) · [Media field › Cắt ảnh](media-field.md#9-cắt-ảnh--croppable-0350)

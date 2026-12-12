@@ -71,9 +71,8 @@
 		top: var(--td-vv-top, 0);
 		bottom: auto;
 		height: var(--td-vv-height, 100%);
-		/* scroll lock's padding fallback (utils/scroll-lock.js): the viewport grew by the hidden scrollbar's width →
-		   keep the centred dialog where it was (0 when scrollbar-gutter held or there was no classic scrollbar) */
-		inset-inline-end: var(--td-scroll-lock-gap, 0px);
+		/* v0.150.0 (dcms2): full-bleed on every scroll-lock path (≤ 0.149: inset-inline-end: var(--td-scroll-lock-gap) left
+		   a strip / shrank the phone sheet on the padding path). On a gutter path the viewport already excludes the gutter. */
 		z-index: var(--td-z-modal);
 		box-sizing: border-box;
 		display: flex;

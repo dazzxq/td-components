@@ -324,7 +324,7 @@ một `await`, như mẫu "cách cũ" ở [mục 6](#6-chặn-đóng-khi-form-ch
 | `--td-drawer-glass-bg` | `var(--td-glass-bg-strong)` (94 %) | 0.96.0: nền panel khi `surface="glass"` (theo theme sáng / tối). Đừng hạ dưới khoảng 85 %. |
 | `--td-drawer-glass-blur` | `var(--td-glass-blur)` (`blur(12px)`) | 0.96.0: độ mờ phía sau panel khi `surface="glass"`. |
 
-Token dùng chung có ảnh hưởng: `--td-z-modal` (`400`, cùng tầng với modal), `--td-glass-scrim` (màu nền phủ, không làm
+Token dùng chung có ảnh hưởng: `--td-z-modal` (`10400`, cùng tầng với modal), `--td-glass-scrim` (màu nền phủ, không làm
 mờ), `--td-glass-solid` / `--td-glass-border` / `--td-glass-shadow-lg` (bề mặt panel), `--td-hairline` (đường kẻ dưới
 header, trên footer).
 

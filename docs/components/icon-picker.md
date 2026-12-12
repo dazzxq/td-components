@@ -365,3 +365,5 @@ popup `[data-state]` / `[data-placement]`, ô lưới `[aria-selected]`.
 - Giá trị form chỉ là tên đã kiểm định dạng; **server luôn gọi `td_icon_value()`**.
 - CSP strict: không `style="…"`, không `<style>`, không `blob:` / `data:`. Bề rộng popup và `max-height` của vùng cuộn
   ghi qua CSSOM. Tải dữ liệu tìm kiếm là `import()` cùng origin (`script-src 'self'` đủ).
+
+**Class chỉ dùng làm hook JS (0.150.0):** `td-icon-picker-panel__cell-text`, `td-icon-picker__native`. JS gắn các class này để tìm phần tử; chúng cố ý không có rule trong `td.css` (phần tử được style bằng class khác hoặc không cần style) nên không có trong `td-classes.json`. Xem [Tên class › Hook JS](../guides/class-names.md#class-names-js-hooks).

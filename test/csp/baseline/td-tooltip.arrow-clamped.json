@@ -31,7 +31,7 @@
       "margin-left": "0px",
       "display": "block",
       "position": "fixed",
-      "z-index": "510",
+      "z-index": "10510",
       "opacity": "1",
       "color": "rgb(255, 255, 255)",
       "background-color": "rgb(24, 24, 27)",

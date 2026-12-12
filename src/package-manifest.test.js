@@ -36,6 +36,31 @@ test('package.json#sideEffects lists every src module that calls customElements.
   for (const f of ['./src/form/td-password-meter.js', './src/feedback/td-scroll-top.js']) assert.ok(definers.includes(f), f);
 });
 
+/** v0.150.0 (dcms2): a sideEffects glob (`*` = one path segment, no `/`) → RegExp over `./`-relative paths. */
+const sideEffectRe = (p) => new RegExp(`^${p.replace(/[.+?^${}()|[\]\\]/g, '\\$&').replace(/\*/g, '[^/]*')}$`);
+
+test('v0.150.0: every ./src sideEffects pattern has its ./dist/src twin (hosts importing dist/ keep the side effects)', () => {
+  const listed = new Set(pkg.sideEffects);
+  const src = pkg.sideEffects.filter((p) => p.startsWith('./src/'));
+  assert.ok(src.length >= 15, `found ${src.length} src patterns`);
+  const missing = src.map((p) => `./dist${p.slice(1)}`).filter((p) => !listed.has(p));
+  assert.deepEqual(missing, [], `missing dist twins: ${missing.join(', ')}`);
+  // and no dist pattern without its src original (a stale twin after a rename)
+  const orphans = pkg.sideEffects.filter((p) => p.startsWith('./dist/src/') && !listed.has(`.${p.slice('./dist'.length)}`));
+  assert.deepEqual(orphans, [], `dist patterns without a src pattern: ${orphans.join(', ')}`);
+});
+
+test('v0.150.0: every file under dist/src/icons/uses matches a sideEffects pattern (0.148.0 regression: lightbox icons tree-shaken)', async () => {
+  const dir = join(ROOT, 'dist', 'src', 'icons', 'uses');
+  const files = (await readdir(dir)).filter((f) => f.endsWith('.js'));
+  assert.ok(files.length > 0, 'dist/src/icons/uses has modules');
+  const res = pkg.sideEffects.map(sideEffectRe);
+  const unmatched = files.map((f) => `./dist/src/icons/uses/${f}`).filter((p) => !res.some((re) => re.test(p)));
+  assert.deepEqual(unmatched, [], `not side-effectful: ${unmatched.join(', ')}`);
+  // the matcher itself: a sibling directory is not covered by the one-segment glob
+  assert.ok(!res.some((re) => re.test('./dist/src/icons/uses/x/y.js')), 'one-segment glob');
+});
+
 test('package.json#exports: v0.17.0 subpaths resolve to the component modules', () => {
   assert.equal(pkg.exports['./password-meter'], './src/form/td-password-meter.js');
   assert.equal(pkg.exports['./scroll-top'], './src/feedback/td-scroll-top.js');

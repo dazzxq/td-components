@@ -325,7 +325,7 @@ Token riêng của modal (đặt trong `:root` hoặc một selector hẹp hơn,
 | `--td-modal-glass-blur` | `var(--td-glass-blur)` (`blur(12px)`) | (0.96.0) Độ mờ phía sau dialog khi `surface: 'glass'`. |
 | `--td-modal-enter-from` | `scale(0.95)` | (0.22.1, trước là `translateY(12px) scale(0.98)`) Tư thế bắt đầu của dialog (desktop). `none` = chỉ mờ dần. Từ 0.102.0 modal toàn màn hình cũng dùng token này (trước đó luôn là `none`); một modal riêng: `motion: 'fade'`. |
 
-Token dùng chung có ảnh hưởng: `--td-z-modal` (`400`), `--td-glass-scrim` (màu lớp phủ nền, không làm mờ),
+Token dùng chung có ảnh hưởng: `--td-z-modal` (`10400`), `--td-glass-scrim` (màu lớp phủ nền, không làm mờ),
 các token bề mặt (`--td-glass-solid`, `--td-glass-border`, `--td-glass-shadow-lg`, `--td-glass-fg`).
 
 Custom property **theo từng modal** — kit ghi bằng CSSOM từ tuỳ chọn JS lên `.td-modal__dialog`; đừng tự đặt trong CSS
@@ -371,13 +371,26 @@ Tương phản cao → nền `--td-color-surface`, viền rõ, không bóng.
   --td-modal-enter-from: none; }` trong CSS của site (ngoài `@layer`, nên thắng ở mọi bề rộng).
 - **`motion: 'fade'` (0.102.0):** modal đó chỉ mờ dần, ở mọi bề rộng (kể cả sheet trên điện thoại).
 - **`prefers-reduced-motion: reduce`:** chỉ mờ dần 120ms (`linear`), không trượt, không scale; khi đóng kit chờ hết lần mờ dần đó (đọc từ computed style) rồi mới gỡ modal.
-- **Trang không bị giật ngang (0.22.1):** khi modal mở, trang bị khoá cuộn (`overflow: hidden` trên `<html>`). Với
-  thanh cuộn kiểu cổ điển (Windows, macOS bật "luôn hiện thanh cuộn") việc này từng làm mất thanh cuộn → cả trang và
-  modal nhảy ngang ~15px giữa animation. Giờ kit giữ chỗ cho thanh cuộn: `scrollbar-gutter: stable` trên `<html>`;
-  nếu trình duyệt không hỗ trợ hoặc không giữ được (ví dụ site tự style `::-webkit-scrollbar`) thì cộng bề rộng thanh
-  cuộn vào `padding-inline-end` của `<html>` và đặt `--td-scroll-lock-gap` (modal dùng nó để giữ nguyên vị trí).
-  Giá trị inline cũ của site trên `<html>` được trả lại y nguyên khi đóng modal cuối cùng.
-- **Dải thanh cuộn được tô màu scrim (0.91.0):** dải giữ chỗ ấy chỉ có nền của `<html>` và lớp phủ `position: fixed`
+- **Trang không bị giật ngang (0.22.1; 0.150.0 đổi mặc định):** khi modal mở, trang bị khoá cuộn (`overflow: hidden`
+  trên `<html>`). Với thanh cuộn kiểu cổ điển (Windows, macOS bật "luôn hiện thanh cuộn") việc này làm mất thanh cuộn →
+  trang rộng thêm ~15px. Kit giữ trang đứng yên theo một trong ba cách, chọn một lần khi overlay đầu tiên mở:
+  - **Mặc định (0.150.0): đệm.** Cộng bề rộng thanh cuộn vào `padding-inline-end` của `<html>` và đặt biến
+    `--td-scroll-lock-gap` (bề rộng đó, px) trên `<html>`. Không giữ rãnh, nên lớp phủ (modal, drawer, lightbox, loading)
+    phủ kín tới mép phải, không còn vệt; modal không thụt theo biến này (0.150.0, trước đó `inset-inline-end:
+    var(--td-scroll-lock-gap)` làm bottom sheet hụt ~15px). Phần tử cố định của kit vẫn hiện trong lúc khoá (toast,
+    [nút lên đầu trang](scroll-top.md)) cộng biến vào mép cuối nên không nhích. Phần tử `position: fixed` neo mép phải của
+    site muốn đứng yên thì làm tương tự: `inset-inline-end: calc(<giá trị> + var(--td-scroll-lock-gap, 0px))`. Khi modal đóng,
+    thanh cuộn hiện lại lúc dialog đang mờ dần (150ms) nên dialog đang đóng dịch tối đa nửa bề rộng thanh cuộn.
+  - **Site có `html { scrollbar-gutter: stable }`:** kit tôn trọng rãnh của site: không đệm, không đặt biến, rãnh vẫn còn
+    (và được tô màu, xem dưới).
+  - **Chọn giữ rãnh (cách mặc định tới 0.149):** đặt token `--td-scroll-lock-strategy: gutter` trên `:root` (CSS của site,
+    đọc một lần khi khoá) → kit đặt `scrollbar-gutter: stable` inline trên `<html>` trong lúc khoá. Rãnh chỉ có nền của
+    `<html>` nên kit tô nó (mục dưới). Giá trị khác hoặc không đặt = mặc định.
+
+  Cách giữ rãnh nào không giữ được (trình duyệt không hỗ trợ `scrollbar-gutter`, hoặc Chromium với `::-webkit-scrollbar`
+  tự style) thì chuyển sang cách đệm. Giá trị inline cũ của site trên `<html>` được trả lại y nguyên khi đóng modal cuối cùng.
+- **Dải thanh cuộn được tô màu scrim (0.91.0; 0.150.0: chỉ khi còn rãnh — site có `scrollbar-gutter: stable` hoặc chọn
+  `--td-scroll-lock-strategy: gutter`; cách đệm không tô vì lớp phủ đã che kín):** dải giữ chỗ ấy chỉ có nền của `<html>` và lớp phủ `position: fixed`
   không che tới, nên trước đây còn một vệt sáng bên phải. Khi có overlay mở (modal, drawer, loading, lightbox), kit tô
   `background-color` inline của `<html>` bằng màu scrim của các overlay đang mở (0.138.2: hoà lần lượt từ dưới lên, trước đó
   chỉ overlay trên cùng) lên màu nền trang (nền `<html>`,
@@ -457,6 +470,8 @@ Inset bằng 0 (máy tính, đa số trình duyệt) → padding y như trước
 
 Kit không đọc markup server-render cho modal — modal luôn do JS dựng. Nếu cần nội dung soạn sẵn ở phía server, đặt nó
 trong `<template>` rồi truyền `template.content.cloneNode(true)` làm `body`.
+
+**Class chỉ dùng làm hook JS (0.150.0):** `td-modal__confirm-status`. JS gắn các class này để tìm phần tử; chúng cố ý không có rule trong `td.css` (phần tử được style bằng class khác hoặc không cần style) nên không có trong `td-classes.json`. Xem [Tên class › Hook JS](../guides/class-names.md#class-names-js-hooks).
 
 ## Bàn phím & trợ năng
 
@@ -547,10 +562,10 @@ Chuẩn chung: [Cảm ứng](../guides/touch.md).
 - **`bodyPadding: 16` (số) bị từ chối** với `console.warn`; viết `'16px'` hoặc `'1rem'`.
 - **Kiểm tra `console.warn` khi `width`/`height` không có tác dụng** — giá trị bị loại vì không hợp lệ hoặc chứa `var()`.
 - **`onShow` không chạy nếu modal bị đóng ngay trong cùng khung hình** mở nó.
-- Z-index: mọi modal dùng chung `--td-z-modal` (400) và xếp theo thứ tự DOM. Nếu site có header cố định với z-index
-  lớn hơn 400, hãy nâng **cả bộ** token `--td-z-*` thay vì dùng `TdModalStackManager.BASE_Z_INDEX`.
-- [Loading](loading.md) (`--td-z-loading` 480) phủ lên trên modal; [toast](toast.md) (500) và [tooltip](tooltip.md)
-  (510) hiện trên cả hai.
+- Z-index: mọi modal dùng chung `--td-z-modal` (10400) và xếp theo thứ tự DOM. Nếu site có header cố định với z-index
+  lớn hơn 10400, hãy nâng **cả bộ** token `--td-z-*` thay vì dùng `TdModalStackManager.BASE_Z_INDEX`.
+- [Loading](loading.md) (`--td-z-loading` 10480) phủ lên trên modal; [toast](toast.md) (10500) và [tooltip](tooltip.md)
+  (10510) hiện trên cả hai.
 - **UI ngoài (wp.media, dialog thư viện khác) mở từ trong modal không bấm được** → chưa khai báo nó là UI ngoài
   ([mục 11](../guides/modal-lifecycle-recipes.md#11-mở-ui-ngoài-chồng-lên-modal-registerexternaloverlay-0960)), hoặc nó nằm lồng sâu (đăng ký khung ngoài cùng
   dưới `<body>`), hoặc `z-index` của nó thấp hơn modal (nâng `z-index` của nó).

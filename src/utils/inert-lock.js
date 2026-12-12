@@ -6,7 +6,7 @@
  * - FLOATING registrations (registerFloating: dropdown menu, tooltip, toast container) never inert anything; they
  *   only exempt their element from LOWER blocking leases (a menu opened inside a modal stays usable).
  * - Leases stack by `layer` (the overlay's z-index token; ties: later lease on top): an element kept by a
- *   HIGHER layer is exempt from LOWER leases, so a loading overlay (480) opened over the lightbox (350) stays
+ *   HIGHER layer is exempt from LOWER leases, so a loading overlay (10480) opened over the lightbox (10350) stays
  *   usable, while the lightbox becomes inert under it — in either opening order.
  * - `inert` is removed only when no lease requires it any more; elements that were inert before (set by the
  *   site) are never touched.

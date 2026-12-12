@@ -55,7 +55,7 @@ registerExternalOverlay((el) => el.querySelector(':scope > .media-modal') !== nu
 ```
 
 - Khung bọc `z-index: auto` được xếp theo `z-index` cao nhất của con trực tiếp (`.media-modal` 160000) → nằm trên modal
-  td (`--td-z-modal` 400) → không `inert`, Tab / Escape thuộc về wp.media, bấm nền không đóng modal td.
+  td (`--td-z-modal` 10400) → không `inert`, Tab / Escape thuộc về wp.media, bấm nền không đóng modal td.
 - Đóng wp.media (nó chỉ ẩn khung, giữ DOM) → modal td lấy lại bàn phím; focus về dialog nếu wp.media không tự trả.
 - Hai lớp nền tối chồng nhau (scrim td + nền wp.media) là cố ý.
 - Cấu trúc DOM trên đo ở WordPress 7.1; dwp xác nhận lại trên bản WP đang chạy. Nếu khác, đăng ký đúng khung ngoài cùng

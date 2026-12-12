@@ -12,6 +12,9 @@ import { setViewport } from '@web/test-runner-commands';
 // v0.91.0 — the reserved scrollbar strip is painted with the topmost overlay scrim composited over the canvas colour
 // (utils/scroll-lock.js holdGutterColor). Chromium, Firefox AND WebKit. NO `::-webkit-scrollbar` here (that forces the
 // padding path): engines with overlay scrollbars (gap 0 on a tall page) only check "background untouched".
+// v0.150.0: the strip is painted ONLY while a gutter is kept. The default lock is the padding path (never paints,
+// scroll-lock.padding.engines.browser-test.js), so this suite opts into the gutter path (--td-scroll-lock-strategy:
+// gutter on <html>) and runs the colour cases only where that gutter holds; the host-gutter cases drop the opt-in.
 
 const link = document.createElement('link');
 link.rel = 'stylesheet';
@@ -94,9 +97,18 @@ if (!(gap() > 0)) {
   if (gap() > 0) forced = true; else f.remove();
 }
 const hasGap = gap() > 0;
+const optIn = () => root.style.setProperty('--td-scroll-lock-strategy', 'gutter');
+optIn();
+// does the opt-in gutter hold here? (a forced ::-webkit-scrollbar makes Chromium ignore it → padding, never painted)
+let gutterHolds = false;
+if (hasGap) {
+  const r = lockScroll();
+  gutterHolds = root.style.getPropertyValue('padding-inline-end') === '';
+  r();
+}
 const engine = /Firefox/.test(navigator.userAgent) ? 'firefox' : /Chrome/.test(navigator.userAgent) ? 'chromium' : 'webkit';
-console.log(`[scroll-lock.gutter] ${engine}: ${hasGap ? `classic scrollbar ${gap()}px${forced ? ' (forced with ::-webkit-scrollbar, padding path)' : ' (real, gutter path)'}` : 'OVERLAY scrollbars (gap 0): colour cases skipped'}`);
-const colour = (title, fn) => it(title, async function () { if (!hasGap) this.skip(); await fn(); });
+console.log(`[scroll-lock.gutter] ${engine}: ${hasGap ? `classic scrollbar ${gap()}px${forced ? ' (forced with ::-webkit-scrollbar)' : ' (real)'}, opt-in gutter ${gutterHolds ? 'holds' : 'falls back to padding: colour cases skipped'}` : 'OVERLAY scrollbars (gap 0): colour cases skipped'}`);
+const colour = (title, fn) => it(title, async function () { if (!hasGap || !gutterHolds) this.skip(); await fn(); });
 
 describe('scroll lock paints the reserved gutter strip (v0.91.0)', () => {
   afterEach(async () => {
@@ -111,6 +123,7 @@ describe('scroll lock paints the reserved gutter strip (v0.91.0)', () => {
     root.removeAttribute('data-td-theme');
     root.style.removeProperty('background-color');
     root.style.removeProperty('scrollbar-gutter');
+    optIn();
     tall.className = 'sg-tall';
     await wait(30);
   });
@@ -171,6 +184,7 @@ describe('scroll lock paints the reserved gutter strip (v0.91.0)', () => {
 
   it('host scrollbar-gutter: stable on a NON-overflowing page still paints', async () => {
     tall.className = '';
+    root.style.removeProperty('--td-scroll-lock-strategy'); // v0.150.0: the host gutter path is the default's
     root.style.setProperty('scrollbar-gutter', 'stable');
     if (!(gap() > 0)) { console.log('[scroll-lock.gutter] scrollbar-gutter: stable reserves nothing here (overlay scrollbars): skipped'); return; }
     addStyle('html{background-color:rgb(250,250,250)}');
@@ -178,7 +192,9 @@ describe('scroll lock paints the reserved gutter strip (v0.91.0)', () => {
     near(bg(), expected(scrimOf(id), 'rgb(250,250,250)'), 'stable gutter, no overflow');
   });
 
-  colour('tall page + host html { scrollbar-gutter: stable } paints', async () => {
+  it('tall page + host html { scrollbar-gutter: stable } paints (default strategy: the host gutter is respected)', async function () {
+    if (!hasGap || !gutterHolds) this.skip();
+    root.style.removeProperty('--td-scroll-lock-strategy');
     root.style.setProperty('scrollbar-gutter', 'stable');
     addStyle('html{background-color:rgb(250,250,250)}');
     const id = TdModal.show({ title: 'x', body: '<p>b</p>' });
@@ -396,20 +412,32 @@ describe('scroll lock paints the reserved gutter strip (v0.91.0)', () => {
     expect(bg()).to.equal('');
   });
 
-  colour('padding fallback path (no scrollbar-gutter support) also paints', async () => {
+  // v0.150.0 (dcms2 c): the padding area is covered by the full-bleed overlays → painting it only doubled the scrim
+  it('padding fallback path (opt-in gutter, no scrollbar-gutter support) does NOT paint', async function () {
+    if (!hasGap) this.skip();
     addStyle('html{background-color:rgb(255,255,255)}');
     const supports = CSS.supports;
     CSS.supports = (...a) => (/^\s*\(?\s*scrollbar-gutter/.test(String(a[0])) ? false : supports.apply(CSS, a));
     try {
-      const id = TdModal.show({ title: 'x', body: '<p>b</p>' });
+      TdModal.show({ title: 'x', body: '<p>b</p>' });
       expect(root.style.paddingInlineEnd).to.not.equal('');
-      near(bg(), expected(scrimOf(id), 'rgb(255,255,255)'), 'padding path');
+      expect(bg(), 'padding path never paints').to.equal('');
       TdModal.closeAll();
       await wait(30);
       expect(bg()).to.equal('');
     } finally {
       CSS.supports = supports;
     }
+  });
+
+  it('default strategy (padding path) does NOT paint', async function () {
+    if (!hasGap) this.skip();
+    root.style.removeProperty('--td-scroll-lock-strategy');
+    addStyle('html{background-color:rgb(255,255,255)}');
+    TdModal.show({ title: 'x', body: '<p>b</p>' });
+    expect(root.style.paddingInlineEnd).to.not.equal('');
+    expect(root.style.getPropertyValue('scrollbar-gutter')).to.equal('');
+    expect(bg()).to.equal('');
   });
 
 });

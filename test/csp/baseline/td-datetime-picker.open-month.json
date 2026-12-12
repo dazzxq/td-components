@@ -33,7 +33,7 @@
       "position": "fixed",
       "right": "994px",
       "bottom": "310px",
-      "z-index": "450",
+      "z-index": "10450",
       "opacity": "1",
       "color": "rgb(28, 28, 30)",
       "background-color": "rgba(255, 255, 255, 0.94)",

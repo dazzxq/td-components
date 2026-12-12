@@ -87,13 +87,13 @@
 		   (kept for sites that already read them) but no component uses them. */
 		--td-z-dropdown: 100; /* reserved */
 		--td-z-sticky: 200;   /* td-scroll-top */
-		--td-z-overlay: 300;  /* reserved */
-		--td-z-lightbox: 350; /* below modal/popover/toast: confirms + menus open ON TOP of the viewer */
-		--td-z-modal: 400;
-		--td-z-popover: 450;
-		--td-z-loading: 480; /* blocking overlay: above modal/popover, below toast */
-		--td-z-toast: 500;
-		--td-z-tooltip: 510; /* mirrors src/utils/layers.js LAYERS */
+		--td-z-overlay: 10300;  /* reserved */
+		--td-z-lightbox: 10350; /* below modal/popover/toast: confirms + menus open ON TOP of the viewer */
+		--td-z-modal: 10400;
+		--td-z-popover: 10450;
+		--td-z-loading: 10480; /* blocking overlay: above modal/popover, below toast */
+		--td-z-toast: 10500;
+		--td-z-tooltip: 10510; /* mirrors src/utils/layers.js LAYERS */
 
 		/* ===== Motion ===== */
 		--td-dur-fast: 120ms;
@@ -6218,6 +6218,11 @@
 		position: fixed;
 		inset: 0;
 		z-index: var(--td-z-toast);
+		/* v0.150.0 (dcms2): the scroll lock's padding path removes the classic scrollbar and widens the viewport by
+		   --td-scroll-lock-gap (utils/scroll-lock.js): the root keeps its old inline end, and `contain: layout` makes it the
+		   containing block of its fixed stacks / phone lanes, so visible toasts do not move. Unset / 0 otherwise. */
+		inset-inline-end: var(--td-scroll-lock-gap, 0px);
+		contain: layout;
 		line-height: normal; /* own it: a host reset never sizes the root */
 		pointer-events: none; /* the page stays clickable around the stacks */
 	}
@@ -6669,9 +6674,8 @@
 		top: var(--td-vv-top, 0);
 		bottom: auto;
 		height: var(--td-vv-height, 100%);
-		/* scroll lock's padding fallback (utils/scroll-lock.js): the viewport grew by the hidden scrollbar's width →
-		   keep the centred dialog where it was (0 when scrollbar-gutter held or there was no classic scrollbar) */
-		inset-inline-end: var(--td-scroll-lock-gap, 0px);
+		/* v0.150.0 (dcms2): full-bleed on every scroll-lock path (≤ 0.149: inset-inline-end: var(--td-scroll-lock-gap) left
+		   a strip / shrank the phone sheet on the padding path). On a gutter path the viewport already excludes the gutter. */
 		z-index: var(--td-z-modal);
 		box-sizing: border-box;
 		display: flex;
@@ -12006,7 +12010,8 @@
 	.td-scroll-top {
 		position: fixed;
 		inset-block-end: calc(var(--td-scroll-top-bottom) + env(safe-area-inset-bottom, 0px));
-		inset-inline-end: calc(var(--td-scroll-top-end) + env(safe-area-inset-right, 0px));
+		/* v0.150.0: + the scroll lock's padding-path gap (0 / unset otherwise) → the button does not move under an overlay */
+		inset-inline-end: calc(var(--td-scroll-top-end) + env(safe-area-inset-right, 0px) + var(--td-scroll-lock-gap, 0px));
 		z-index: var(--td-scroll-top-z);
 		box-sizing: border-box;
 		display: inline-flex;

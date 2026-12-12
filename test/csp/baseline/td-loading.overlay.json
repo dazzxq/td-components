@@ -34,7 +34,7 @@
       "left": "0px",
       "right": "0px",
       "bottom": "0px",
-      "z-index": "480",
+      "z-index": "10480",
       "opacity": "1",
       "color": "rgb(0, 0, 0)",
       "background-color": "rgba(10, 10, 12, 0.45)",

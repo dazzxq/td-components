@@ -165,7 +165,7 @@ Site mới nên dùng `TdToast.configure({ placement: 'bottom-center' })` thay v
 | `TdToast.ensureContainer()` | Tạo vùng chứa nếu chưa có / đã bị gỡ khỏi DOM. Thường không cần gọi tay. |
 | `TdToast.getTheme(type)` | Trả `{ type, icon }` đã chuẩn hoá (loại lạ → `info`). Từ 0.21.0 `icon` chỉ còn để tương thích (toast không vẽ icon). |
 | `TdToast.getToastZIndex()` | **Lỗi thời.** Trả z-index đã tính của vùng chứa (từ token `--td-z-toast`). |
-| `TdToast.TOAST_Z_INDEX_BASE` | **Lỗi thời.** `500`, chỉ còn để tương thích; z-index thật đến từ token `--td-z-toast`. |
+| `TdToast.TOAST_Z_INDEX_BASE` | **Lỗi thời.** `10500`, chỉ còn để tương thích; z-index thật đến từ token `--td-z-toast`. |
 
 ## Hành vi
 
@@ -180,7 +180,10 @@ Site mới nên dùng `TdToast.configure({ placement: 'bottom-center' })` thay v
   "ngay trong cùng dòng code" — đừng truy vấn DOM toast ngay sau khi gọi `show()`.
 - **Trên modal / loading:** vùng toast không bao giờ bị `inert` bởi [modal](modal.md) hay [loading](loading.md); nút
   Đóng của toast nằm trong vòng Tab của modal. Toast giữ nguyên bề mặt của nó khi có modal đang mở.
-- **Lớp:** `--td-z-toast` (500) — trên modal (400) và loading (480), dưới [tooltip](tooltip.md) (510).
+- **Lớp:** `--td-z-toast` (10500) — trên modal (10400) và loading (10480), dưới [tooltip](tooltip.md) (10510).
+- **Khoá cuộn (0.150.0):** khi một overlay khoá cuộn bằng cách đệm (mặc định, thanh cuộn cổ điển) thì khung toast
+  `.td-toast-root` lùi mép cuối theo `--td-scroll-lock-gap` (và có `contain: layout`), nên toast đang hiện không nhích
+  khi thanh cuộn biến mất ([Modal › khoá cuộn](modal.md#tuỳ-biến-giao-diện)).
 
 ### Responsive (0.34.0, 0.36.0)
 
@@ -289,6 +292,8 @@ dùng làm `order` trong lane < 480.
 | `role="status"` + `aria-live="polite"` | Mọi loại trừ `error`. |
 | `role="alert"` + `aria-live="assertive"` | Chỉ `error`. |
 
+**Class chỉ dùng làm hook JS (0.150.0):** `td-toast__type`. JS gắn các class này để tìm phần tử; chúng cố ý không có rule trong `td.css` (phần tử được style bằng class khác hoặc không cần style) nên không có trong `td-classes.json`. Xem [Tên class › Hook JS](../guides/class-names.md#class-names-js-hooks).
+
 ## Bàn phím & trợ năng
 
 - Toast **không lấy focus** khi hiện — người dùng không bị gián đoạn.
@@ -321,7 +326,7 @@ Chuẩn chung: [Cảm ứng](../guides/touch.md).
   được nạp chưa.
 - **Đừng dùng toast cho lỗi bắt buộc xử lý.** Toast có thể biến mất trước khi người dùng đọc; lỗi quan trọng nên dùng
   `TdModal.error` hoặc hiện tại chỗ.
-- **Toast bị header cố định che:** nâng `--td-toast-offset-top` (chồng legacy: `--td-toast-top`), hoặc nếu header có z-index lớn hơn 500 thì nâng cả bộ token
+- **Toast bị header cố định che:** nâng `--td-toast-offset-top` (chồng legacy: `--td-toast-top`), hoặc nếu header có z-index lớn hơn 10500 thì nâng cả bộ token
   `--td-z-*`. `TOAST_Z_INDEX_BASE` không còn tác dụng.
 - Đừng xoá `#td-toast-container` bằng tay; nếu nó bị gỡ, lần gọi sau kit tự tạo lại.
 

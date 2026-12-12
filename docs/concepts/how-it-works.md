@@ -274,7 +274,7 @@ Kit có **một** listener `keydown` duy nhất (capture) cho cả trang; compon
 
 Modal, lightbox và loading khoá cuộn trang bằng cách đặt `overflow: hidden` lên `<html>` (qua CSSOM), có đếm số lượt: mở hai
 modal chồng nhau rồi đóng một cái, trang vẫn khoá; đóng hết mới mở lại. Giá trị `overflow` cũ của `<html>` (nếu site có
-đặt) được trả lại đúng như trước. Khi trang có thanh cuộn chiếm chỗ, kit giữ chỗ thanh cuộn (`scrollbar-gutter: stable`, hoặc cộng vào `padding-inline-end` kèm biến `--td-scroll-lock-gap`) và tô màu dải đó cho khớp lớp nền, nên trang không giật ngang; chi tiết: [Modal › Tuỳ biến giao diện](../components/modal.md#tuỳ-biến-giao-diện). Khoá trên `<html>` chứ không phải `<body>` để không làm hỏng `position: sticky` của
+đặt) được trả lại đúng như trước. Khi trang có thanh cuộn chiếm chỗ, kit cộng bề rộng của nó vào `padding-inline-end` kèm biến `--td-scroll-lock-gap` (mặc định từ 0.150.0; site có `html { scrollbar-gutter: stable }` thì giữ rãnh đó và tô màu cho khớp lớp nền; `--td-scroll-lock-strategy: gutter` chọn lại cách giữ rãnh cũ), nên trang không giật ngang; chi tiết: [Modal › Tuỳ biến giao diện](../components/modal.md#tuỳ-biến-giao-diện). Khoá trên `<html>` chứ không phải `<body>` để không làm hỏng `position: sticky` của
 site.
 
 Chi tiết bàn phím và ARIA: [Hướng dẫn trợ năng](../guides/accessibility.md).

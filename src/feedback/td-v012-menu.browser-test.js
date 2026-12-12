@@ -612,7 +612,7 @@ describe('v0.12 TdMenu — styles', () => {
     const bf = cs.backdropFilter || cs.webkitBackdropFilter;
     expect(bf).to.not.equal('none');
     expect(cs.position).to.equal('fixed');
-    expect(cs.zIndex).to.equal('450');
+    expect(cs.zIndex).to.equal('10450');
     await sendKeys({ press: 'ArrowDown' });
     expect(getComputedStyle(active()).boxShadow).to.match(/inset/);
     TdMenu.close();

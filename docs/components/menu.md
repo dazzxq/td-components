@@ -406,6 +406,8 @@ Về sự kiện: trigger đã `bind()` thì `bindAll()` bỏ qua click/phím c�
 click hai lần. `bindAll()` gắn ARIA cho trigger có sẵn ngay khi gọi, và cho trigger thêm sau khi chúng nhận focus / bị
 rê chuột / được bấm.
 
+**Class chỉ dùng làm hook JS (0.150.0):** `td-menu__back`, `td-menu__item--parent`. JS gắn các class này để tìm phần tử; chúng cố ý không có rule trong `td.css` (phần tử được style bằng class khác hoặc không cần style) nên không có trong `td-classes.json`. Xem [Tên class › Hook JS](../guides/class-names.md#class-names-js-hooks).
+
 ## Bàn phím & trợ năng
 
 | Ở đâu | Phím | Hành vi |
@@ -440,7 +442,7 @@ Menu con (0.118.0). `←` / `→` theo chiều chữ (ở RTL đảo lại):
 - Tên truy cập của mục = label; `hint` là mô tả (`aria-describedby`), không bị đọc lặp.
 - Bấm chuột ra ngoài (`pointerdown`) đóng menu và **cú bấm vẫn có tác dụng** (không bị nuốt).
 - Anchor bị cuộn khuất hoặc bị gỡ khỏi DOM → menu đóng (lý do `'hidden'`). Cuộn **bên trong** menu dài không đóng menu.
-- Menu nằm ở lớp `--td-z-popover` (450): dùng được **trên** `TdModal` và trên lightbox. Menu mở trên modal giữ
+- Menu nằm ở lớp `--td-z-popover` (10450): dùng được **trên** `TdModal` và trên lightbox. Menu mở trên modal giữ
   bề mặt của nó; dialog luôn nền đặc.
 - `prefers-reduced-motion`: fade nhanh tuyến tính. `forced-colors`: viền và focus theo màu hệ thống. Thiết bị cảm ứng:
   mục cao tối thiểu `--td-touch-min` (44px).

@@ -546,6 +546,8 @@ Marker SSR `data-td-ssr="media-gallery@2"`; selector `.td-media-gallery__bar` **
 ảnh có `span.td-media-gallery__file` > `span.td-media-gallery__name`. Hỏng: `span.td-media-gallery__broken` thay cho
 lưới + nút Thêm.
 
+**Class chỉ dùng làm hook JS (0.150.0):** `td-media-gallery__crop`, `td-media-gallery__focal`, `td-media-gallery__sort-help`, `td-media-gallery__sort-status`, `td-media-gallery__status`, `td-media-gallery__value`. JS gắn các class này để tìm phần tử; chúng cố ý không có rule trong `td.css` (phần tử được style bằng class khác hoặc không cần style) nên không có trong `td-classes.json`. Xem [Tên class › Hook JS](../guides/class-names.md#class-names-js-hooks).
+
 ## Bàn phím & trợ năng
 
 - Thứ tự Tab: tay nắm → Gỡ (X) → Đặt bìa → Cắt → Mô tả → alt → chú thích của ô 1 → … → Thêm. Enter trong ô chú thích một dòng submit form

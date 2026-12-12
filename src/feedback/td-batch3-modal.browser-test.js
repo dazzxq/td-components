@@ -273,7 +273,7 @@ describe('batch 3 — td-modal stack + states', () => {
 
   it('z-index = --td-z-modal for all; BASE_Z_INDEX opt-in writes inline z + warns', async () => {
     const a = TdModal.show({ title: 'A' });
-    expect(getComputedStyle(document.getElementById(a)).zIndex).to.equal('400');
+    expect(getComputedStyle(document.getElementById(a)).zIndex).to.equal('10400');
     expect(document.getElementById(a).style.zIndex).to.equal('');
     TdModal.closeAll();
     const warn = console.warn;

@@ -44,7 +44,8 @@
 	.td-scroll-top {
 		position: fixed;
 		inset-block-end: calc(var(--td-scroll-top-bottom) + env(safe-area-inset-bottom, 0px));
-		inset-inline-end: calc(var(--td-scroll-top-end) + env(safe-area-inset-right, 0px));
+		/* v0.150.0: + the scroll lock's padding-path gap (0 / unset otherwise) → the button does not move under an overlay */
+		inset-inline-end: calc(var(--td-scroll-top-end) + env(safe-area-inset-right, 0px) + var(--td-scroll-lock-gap, 0px));
 		z-index: var(--td-scroll-top-z);
 		box-sizing: border-box;
 		display: inline-flex;

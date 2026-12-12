@@ -77,13 +77,13 @@
 		   (kept for sites that already read them) but no component uses them. */
 		--td-z-dropdown: 100; /* reserved */
 		--td-z-sticky: 200;   /* td-scroll-top */
-		--td-z-overlay: 300;  /* reserved */
-		--td-z-lightbox: 350; /* below modal/popover/toast: confirms + menus open ON TOP of the viewer */
-		--td-z-modal: 400;
-		--td-z-popover: 450;
-		--td-z-loading: 480; /* blocking overlay: above modal/popover, below toast */
-		--td-z-toast: 500;
-		--td-z-tooltip: 510; /* mirrors src/utils/layers.js LAYERS */
+		--td-z-overlay: 10300;  /* reserved */
+		--td-z-lightbox: 10350; /* below modal/popover/toast: confirms + menus open ON TOP of the viewer */
+		--td-z-modal: 10400;
+		--td-z-popover: 10450;
+		--td-z-loading: 10480; /* blocking overlay: above modal/popover, below toast */
+		--td-z-toast: 10500;
+		--td-z-tooltip: 10510; /* mirrors src/utils/layers.js LAYERS */
 
 		/* ===== Motion ===== */
 		--td-dur-fast: 120ms;

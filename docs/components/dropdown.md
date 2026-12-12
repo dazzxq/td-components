@@ -389,7 +389,7 @@ Nút trigger dùng chung token field (`field.css`): `--td-field-bg`, `--td-field
 `--td-field-border-hover`, `--td-field-focus`, `--td-field-error`, `--td-field-placeholder`, `--td-field-radius-md`,
 `--td-field-h-md`, `--td-field-bg-disabled`, `--td-field-fg-disabled`, `--td-field-label`, `--td-field-note`. Menu là
 popup nhỏ (`.td-glass-surface--strong`: nền 94 % + `blur(12px)` + viền mảnh + một bóng mềm, 0.20.0) dùng `--td-glass-pad`, `--td-glass-radius`, `--td-glass-radius-inner`, và nằm
-ở lớp `--td-z-popover` (450).
+ở lớp `--td-z-popover` (10450).
 
 ```css
 /* Trong CSS của site, sau td.css */
@@ -511,6 +511,8 @@ Chuẩn chung: [Cảm ứng](../guides/touch.md).
   `image` mà không muốn hiện, map sang object mới không có khoá đó.
 
 <a id="td-dropdown-see-also"></a>
+**Class chỉ dùng làm hook JS (0.150.0):** `td-dropdown__live`, `td-dropdown__value-render`. JS gắn các class này để tìm phần tử; chúng cố ý không có rule trong `td.css` (phần tử được style bằng class khác hoặc không cần style) nên không có trong `td-classes.json`. Xem [Tên class › Hook JS](../guides/class-names.md#class-names-js-hooks).
+
 ## Xem thêm
 
 - [Chip input](chip-input.md) — chọn nhiều, tìm từ server

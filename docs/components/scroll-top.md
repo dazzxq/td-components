@@ -129,8 +129,8 @@ home.
 |---|---|---|
 | `--td-scroll-top-size` | `48px` | Đường kính nút (giữ ≥ `--td-touch-min` 44px) |
 | `--td-scroll-top-bottom` | `1.5rem` | Cách mép dưới (+ safe area) |
-| `--td-scroll-top-end` | `1.5rem` | Cách mép cuối dòng (+ safe area) |
-| `--td-scroll-top-z` | `var(--td-z-sticky)` (200) | Lớp chồng — **dưới** lightbox (350), modal (400), popover (450), toast |
+| `--td-scroll-top-end` | `1.5rem` | Cách mép cuối dòng (+ safe area; 0.150.0: + `--td-scroll-lock-gap` khi một overlay khoá cuộn bằng cách đệm, nên nút không nhích — [Modal › khoá cuộn](modal.md#tuỳ-biến-giao-diện)) |
+| `--td-scroll-top-z` | `var(--td-z-sticky)` (200) | Lớp chồng — **dưới** lightbox (10350), modal (10400), popover (10450), toast |
 | `--td-scroll-top-offset` | `10px` | Quãng trượt khi hiện/ẩn |
 | `--td-scroll-top-bg` | `var(--td-glass-solid)` | 0.62.0: nền nút (đặc) |
 | `--td-scroll-top-fg` | `var(--td-glass-fg)` | 0.62.0: màu icon |
@@ -219,7 +219,7 @@ Chuẩn chung: [Cảm ứng](../guides/touch.md).
 - **Nút không hiện**: trang cuộn trong một khung riêng (`overflow: auto` trên `div`) thay vì cửa sổ — component chỉ
   theo dõi cuộn của `window`.
 - **Nút bị che / che thanh dưới của site**: chỉnh `--td-scroll-top-bottom`; muốn nổi trên lớp khác thì đổi
-  `--td-scroll-top-z`, nhưng đừng vượt `--td-z-lightbox` (350).
+  `--td-scroll-top-z`, nhưng đừng vượt `--td-z-lightbox` (10350).
 - Có `<main>` nhưng không có id: vẫn được focus (bước 2).
 
 ## Xem thêm

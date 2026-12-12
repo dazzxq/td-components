@@ -2292,6 +2292,34 @@
     }
   },
   "lightDeltas": {
+    "--td-z-overlay": {
+      "to": "10300",
+      "why": "owner 2026-12-12 (dcms2, v0.150.0): overlay z-index scale +10000, relative order kept, so kit overlays sit above a host header at 9999 without a site override"
+    },
+    "--td-z-lightbox": {
+      "to": "10350",
+      "why": "owner 2026-12-12 (dcms2, v0.150.0): overlay z-index scale +10000, relative order kept, so kit overlays sit above a host header at 9999 without a site override"
+    },
+    "--td-z-modal": {
+      "to": "10400",
+      "why": "owner 2026-12-12 (dcms2, v0.150.0): overlay z-index scale +10000, relative order kept, so kit overlays sit above a host header at 9999 without a site override"
+    },
+    "--td-z-popover": {
+      "to": "10450",
+      "why": "owner 2026-12-12 (dcms2, v0.150.0): overlay z-index scale +10000, relative order kept, so kit overlays sit above a host header at 9999 without a site override"
+    },
+    "--td-z-loading": {
+      "to": "10480",
+      "why": "owner 2026-12-12 (dcms2, v0.150.0): overlay z-index scale +10000, relative order kept, so kit overlays sit above a host header at 9999 without a site override"
+    },
+    "--td-z-toast": {
+      "to": "10500",
+      "why": "owner 2026-12-12 (dcms2, v0.150.0): overlay z-index scale +10000, relative order kept, so kit overlays sit above a host header at 9999 without a site override"
+    },
+    "--td-z-tooltip": {
+      "to": "10510",
+      "why": "owner 2026-12-12 (dcms2, v0.150.0): overlay z-index scale +10000, relative order kept, so kit overlays sit above a host header at 9999 without a site override"
+    },
     "--td-table-check-border": {
       "to": "rgb(209, 209, 214)",
       "why": "bug fix, v0.37 regression: the td-table row-selection mark painted --td-color-border (#e4e4e7, 1.27:1 on white) via the .td-table * border rule; now the shared checkbox edge like every other tick"
@@ -2370,6 +2398,34 @@
     }
   },
   "darkDeltas": {
+    "--td-z-overlay": {
+      "to": "10300",
+      "why": "owner 2026-12-12 (dcms2, v0.150.0): overlay z-index scale +10000, relative order kept, so kit overlays sit above a host header at 9999 without a site override"
+    },
+    "--td-z-lightbox": {
+      "to": "10350",
+      "why": "owner 2026-12-12 (dcms2, v0.150.0): overlay z-index scale +10000, relative order kept, so kit overlays sit above a host header at 9999 without a site override"
+    },
+    "--td-z-modal": {
+      "to": "10400",
+      "why": "owner 2026-12-12 (dcms2, v0.150.0): overlay z-index scale +10000, relative order kept, so kit overlays sit above a host header at 9999 without a site override"
+    },
+    "--td-z-popover": {
+      "to": "10450",
+      "why": "owner 2026-12-12 (dcms2, v0.150.0): overlay z-index scale +10000, relative order kept, so kit overlays sit above a host header at 9999 without a site override"
+    },
+    "--td-z-loading": {
+      "to": "10480",
+      "why": "owner 2026-12-12 (dcms2, v0.150.0): overlay z-index scale +10000, relative order kept, so kit overlays sit above a host header at 9999 without a site override"
+    },
+    "--td-z-toast": {
+      "to": "10500",
+      "why": "owner 2026-12-12 (dcms2, v0.150.0): overlay z-index scale +10000, relative order kept, so kit overlays sit above a host header at 9999 without a site override"
+    },
+    "--td-z-tooltip": {
+      "to": "10510",
+      "why": "owner 2026-12-12 (dcms2, v0.150.0): overlay z-index scale +10000, relative order kept, so kit overlays sit above a host header at 9999 without a site override"
+    },
     "--td-accent": {
       "to": "rgb(75, 141, 248)",
       "why": "dark --td-accent #3b82f6 → #4b8df8: the accent as text reads ≥ 4.7 on the dark surface (was 4.63) / 4.77 on surface-muted; derived accent tokens follow"

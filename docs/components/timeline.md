@@ -207,3 +207,5 @@ echo td_timeline($events, [
   `<time datetime="ISO">`. Marker `aria-hidden`.
 - Cảm ứng: "Chi tiết" cao ≥ 44px khi con trỏ thô; link trong dòng chữ (tiêu đề / người làm) có hình nhấn, miễn kích thước
   theo ngoại lệ "inline" của WCAG 2.5.8.
+
+**Class chỉ dùng làm hook JS (0.150.0):** `td-timeline__day-label`, `td-timeline__more`, `td-timeline__retry`, `td-timeline__skeleton`, `td-timeline__summary-text`. JS gắn các class này để tìm phần tử; chúng cố ý không có rule trong `td.css` (phần tử được style bằng class khác hoặc không cần style) nên không có trong `td-classes.json`. Xem [Tên class › Hook JS](../guides/class-names.md#class-names-js-hooks).

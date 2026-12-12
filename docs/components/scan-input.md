@@ -254,3 +254,5 @@ xuống dưới ô, dòng danh sách xếp dọc. Cảm ứng: nút loa / "Bỏ"
 Mã quét là **input người dùng**: kit hiển thị bằng `textContent` / `setAttribute` (không bao giờ HTML), thông báo từ
 `validate` cũng là chữ. `validate` chạy trong trình duyệt nên **không phải lớp bảo mật** — server phải chuẩn hoá + kiểm lại
 mọi mã khi lưu (định dạng, Luhn, trùng, quyền). Xem [security model](../internal/security-model.md).
+
+**Class chỉ dùng làm hook JS (0.150.0):** `td-scan__alert`, `td-scan__clear`, `td-scan__hidden`, `td-scan__live`, `td-scan__mute-icon`, `td-scan__remove`, `td-scan__status-text`. JS gắn các class này để tìm phần tử; chúng cố ý không có rule trong `td.css` (phần tử được style bằng class khác hoặc không cần style) nên không có trong `td-classes.json`. Xem [Tên class › Hook JS](../guides/class-names.md#class-names-js-hooks).

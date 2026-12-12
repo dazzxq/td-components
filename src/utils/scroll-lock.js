@@ -5,18 +5,25 @@
  *   while html is `visible` propagates to the viewport anyway, but setting it on body
  *   when html is not `visible` turns body into a scroll container and breaks
  *   `position: sticky` descendants.
- * - Keeps the scrollbar's space (v0.22.1): with a classic scrollbar (Windows, macOS "always show"),
- *   `overflow:hidden` would remove it and the whole page — and every centred fixed overlay — would jump
- *   sideways by its width mid-animation. While locked, `<html>` gets `scrollbar-gutter: stable` (or, where
- *   unsupported or not honoured, the measured scrollbar width added to its `padding-inline-end` plus
- *   `--td-scroll-lock-gap` on `<html>` for fixed overlays, see modal.css). Only when the page had a scrollbar
- *   (`innerWidth - clientWidth > 0`, v0.99.0: or a host `scrollbar-gutter: stable` strip that fixed overlays do not
- *   cover, measured with a fixed probe); overlay scrollbars take no space and need nothing.
+ * - Keeps the page from jumping sideways (v0.22.1; v0.150.0 default changed, owner 2026-12-12): with a classic scrollbar
+ *   (Windows, macOS "always show"), `overflow:hidden` removes it and the page would widen by its width. Three paths, chosen
+ *   once at the first lease, only when the page had a strip (`innerWidth - clientWidth > 0`, v0.99.0: or a host
+ *   `scrollbar-gutter: stable` strip that fixed overlays do not cover, measured with a fixed probe):
+ *     · DEFAULT (padding path): the measured width is added to `<html>`'s `padding-inline-end` and exposed as
+ *       `--td-scroll-lock-gap` on `<html>`. Overlays are full-bleed (nothing is left uncovered); fixed kit elements that
+ *       stay visible across the lock (toasts, td-scroll-top) add the var to their inline-end offset so they do not move.
+ *     · HOST GUTTER: `<html>` already computes `scrollbar-gutter: stable` (site CSS) → that gutter is respected, no padding,
+ *       no gap var; the strip stays, so the gutter colour below applies.
+ *     · OPT-IN GUTTER (≤ 0.149 default): `--td-scroll-lock-strategy: gutter` on `:root` / `<html>` → inline
+ *       `scrollbar-gutter: stable` while locked.
+ *   Both gutter paths are verified after locking (Chromium ignores `scrollbar-gutter` on a root whose scrollbar is a custom
+ *   `::-webkit-scrollbar`; WebKit / old engines may not support it): a gutter that did not hold falls back to padding.
+ *   Overlay scrollbars take no space and need nothing.
  * - Remembers the host's previous inline `overflow` / `scrollbar-gutter` / `padding-inline-end` on `<html>`
  *   (value and priority) and restores exactly those when the last lease is released (never blindly writes `''`).
  * - Ref-counted: every overlay takes its own lease; the page unlocks only when all
  *   leases are released. Releasing a lease twice is a no-op.
- * - v0.91.0 gutter colour: the reserved strip (gutter / padding area) paints only <html>'s background, and fixed
+ * - v0.91.0 gutter colour (v0.150.0: only while a GUTTER is kept, never on the padding path): the reserved strip paints only <html>'s background, and fixed
  *   overlays do not cover it, so a light strip stayed beside a dark scrim. `holdGutterColor(scrimEl)` (one colour
  *   lease per overlay, LIFO) sets an inline `background-color` on <html> = the live scrims (v0.138.2: all, bottom → top) composited over
  *   the canvas colour (html, else body, else white), both normalised to sRGBA through a 1x1 canvas (oklch(),
@@ -32,6 +39,10 @@ let _prevOverflow = null;
 let _prevGutter = null;
 
 const GAP_VAR = '--td-scroll-lock-gap';
+/** v0.150.0: `gutter` = keep the scrollbar gutter (the ≤ 0.149 default); anything else = the padding path. */
+const STRATEGY_VAR = '--td-scroll-lock-strategy';
+/** v0.150.0: true while the lock kept a gutter (host or opt-in) — the only case where the strip is painted. */
+let _gutterKept = false;
 
 /** v0.91.0 — gutter colour state (see the header). */
 let _gap = 0; // stripWidth() measured before the first lease locked (0 = never paint)
@@ -112,7 +123,7 @@ function restoreBg(root) {
 function repaintGutter() {
   if (typeof document === 'undefined') return;
   const root = document.documentElement;
-  if (_count <= 0 || !(_gap > 0) || !_canvas) return;
+  if (_count <= 0 || !(_gap > 0) || !_canvas || !_gutterKept) return;
   let r = _canvas.r;
   let g = _canvas.g;
   let b = _canvas.b;
@@ -199,10 +210,22 @@ function remember(root, props) {
   }));
 }
 
+/** v0.150.0: the host's own (computed) `scrollbar-gutter` on <html> asks for a stable gutter. */
+function hostGutter(root) {
+  try {
+    const cs = getComputedStyle(root);
+    return /\bstable\b/.test(cs.getPropertyValue('scrollbar-gutter') || cs.scrollbarGutter || '');
+  } catch { return false; }
+}
+
+/** v0.150.0: the site opted into the old gutter-keeping lock (`--td-scroll-lock-strategy: gutter`). */
+function wantsGutter(root) {
+  try { return getComputedStyle(root).getPropertyValue(STRATEGY_VAR).trim() === 'gutter'; } catch { return false; }
+}
+
 /**
- * Hide the page scrollbar while keeping its space. Measured before the scrollbar goes away; after locking, the
- * width is verified (Chromium ignores `scrollbar-gutter` on a root whose scrollbar is a custom
- * `::-webkit-scrollbar`), and a gutter that did not hold falls back to padding.
+ * Hide the page scrollbar without moving the page (paths: see the header). Measured before the scrollbar goes away;
+ * a gutter path is verified after locking and falls back to padding when the gutter did not hold.
  * @param {HTMLElement} root
  */
 function hideKeepingGutter(root) {
@@ -212,12 +235,13 @@ function hideKeepingGutter(root) {
     return;
   }
   remember(root, ['scrollbar-gutter', 'padding-inline-end', GAP_VAR]);
-  if (gutterSupported()) {
-    root.style.setProperty('scrollbar-gutter', 'stable');
+  const host = hostGutter(root);
+  if ((host || wantsGutter(root)) && gutterSupported()) {
+    if (!host) root.style.setProperty('scrollbar-gutter', 'stable'); // opt-in; a host gutter is left as the site set it
     root.style.overflow = 'hidden';
     // the gutter held = the strip is still there. v0.99.0: measured like `width` (was `clientWidth <= before`, which on a
     // tall page with a host `scrollbar-gutter: stable` saw the now-empty gutter as gone → needless padding = double gutter)
-    if (stripWidth(root) >= width) return;
+    if (stripWidth(root) >= width) { _gutterKept = true; return; }
     restoreGutter(root, false); // it did not: undo, use padding instead
   } else {
     root.style.overflow = 'hidden';
@@ -225,7 +249,8 @@ function hideKeepingGutter(root) {
   let pad = 0;
   try { pad = parseFloat(getComputedStyle(root).paddingInlineEnd) || 0; } catch { /* 0 */ }
   root.style.setProperty('padding-inline-end', `${pad + width}px`, 'important');
-  // fixed overlays (td-modal) read this to stay centred where they were: the viewport itself grew by `width`
+  // fixed kit elements visible across the lock (toasts, td-scroll-top) add this to their inline-end offset: the viewport
+  // itself grew by `width`. Overlays (modal, drawer, lightbox, loading) stay full-bleed (v0.150.0: modal inset 0).
   root.style.setProperty(GAP_VAR, `${width}px`);
 }
 
@@ -253,6 +278,7 @@ export function lockScroll() {
     _gap = stripWidth(root); // v0.99.0: also an empty host `scrollbar-gutter: stable` strip on a short page
     _prevBg = null;
     _canvas = null;
+    _gutterKept = false;
     if (_gap > 0) {
       _prevBg = { value: root.style.getPropertyValue('background-color'), priority: root.style.getPropertyPriority('background-color') };
       _canvas = colorContext() ? readCanvasColor() : null;
@@ -276,6 +302,7 @@ export function lockScroll() {
       _prevOverflow = null;
       restoreGutter(root);
       restoreBg(root);
+      _gutterKept = false;
       _gap = 0;
       _canvas = null;
       _prevBg = null;

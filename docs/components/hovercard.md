@@ -184,7 +184,7 @@ TdHovercard.bindAll(document.querySelector('#feed')); // hoặc một vùng
 
 ### 5. Hovercard trong modal
 
-Card nằm ở lớp `--td-z-popover` (450), trên `TdModal`, và hợp đồng bàn phím (mục
+Card nằm ở lớp `--td-z-popover` (10450), trên `TdModal`, và hợp đồng bàn phím (mục
 [Bàn phím](#bàn-phím--trợ-năng)) hoạt động cả bên trong focus trap của modal: Tab vào card, Tab ra khỏi phần tử cuối
 thì đi tiếp sau trigger trong modal, Escape chỉ đóng card chứ không đóng modal.
 
@@ -353,6 +353,8 @@ Site render server-side (dwp/135) chỉ cần in **trigger** (`<a>`/`<button>` v
 `data-td-hovercard-template`) và `<template>`; card luôn do JS tạo. Markup trigger: xem ví dụ ở đầu trang và
 [WordPress & PHP › Hovercard](../guides/wordpress-php.md#hovercard-tdhovercardbindallroot) (không có helper PHP; fixture
 `test/contracts/hovercard.html` trong repo kit chỉ dùng cho test, không nằm trong gói npm).
+
+**Class chỉ dùng làm hook JS (0.150.0):** `td-hovercard__text`. JS gắn các class này để tìm phần tử; chúng cố ý không có rule trong `td.css` (phần tử được style bằng class khác hoặc không cần style) nên không có trong `td-classes.json`. Xem [Tên class › Hook JS](../guides/class-names.md#class-names-js-hooks).
 
 ## Bàn phím & trợ năng
 

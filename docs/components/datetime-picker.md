@@ -534,6 +534,8 @@ Trợ năng:
   nổi lên trên modal (không phải modal thứ hai; Esc chỉ đóng popover); dưới 720px sheet xếp chồng như mọi TdModal. Các nút trong
   lịch dùng `.td-btn` của [button](button.md).
 
+**Class chỉ dùng làm hook JS (0.150.0):** `td-cal__live`, `td-dtp-pop__status`, `td-dtp__trigger--icon`, `td-time-step__back`. JS gắn các class này để tìm phần tử; chúng cố ý không có rule trong `td.css` (phần tử được style bằng class khác hoặc không cần style) nên không có trong `td-classes.json`. Xem [Tên class › Hook JS](../guides/class-names.md#class-names-js-hooks).
+
 ## Xem thêm
 
 - [Modal](modal.md) · [Tiện ích: TdDateTime và các hàm parse/format](utilities.md)

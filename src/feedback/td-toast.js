@@ -80,7 +80,7 @@ export class TdToast {
   /** @type {HTMLElement|null} */
   static container = null;
   /** @deprecated z-index is the CSS token --td-z-toast; kept for compatibility only. */
-  static TOAST_Z_INDEX_BASE = 500;
+  static TOAST_Z_INDEX_BASE = 10500; // v0.150.0: the token scale moved +10000
   static MAX_VISIBLE = 5;
   /** @type {HTMLElement[]} */
   static _activeToasts = [];

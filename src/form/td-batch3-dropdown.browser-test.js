@@ -127,7 +127,7 @@ describe('batch 3 — td-dropdown structure', () => {
     el.open();
     const cs = getComputedStyle(el._menuElement);
     expect(cs.position).to.equal('fixed');
-    expect(cs.zIndex).to.equal('450');
+    expect(cs.zIndex).to.equal('10450');
     expect(el._menuElement.classList.contains('td-glass-surface--strong')).to.equal(true);
     expect(cs.borderTopLeftRadius).to.equal('20px');
     expect(el._menuElement.getAttribute('data-placement')).to.equal('bottom');

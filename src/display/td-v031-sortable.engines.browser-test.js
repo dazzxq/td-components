@@ -627,7 +627,7 @@ describe('td-sortable — layers (Escape, modal, loading)', () => {
     await sendKeys({ press: 'Escape' });
     expect(ids(s)).to.deep.equal(['s1', 's2', 's3']);
     expect(!!document.querySelector('.td-modal[data-state="open"]')).to.equal(true);
-    expect(hasActiveAbove(450)).to.equal(false);
+    expect(hasActiveAbove(10450)).to.equal(false);
     // drag inside the modal: Escape cancels, modal open
     const from = center(handle(s, 0));
     await mouseDown(from);

@@ -467,6 +467,8 @@ Kiểu xếp chồng (0.33.0, `prompt-title` / `prompt-text`) và badge (`hint-s
 
 Danh sách được dựng bằng DOM API (`textContent`, `setAttribute`) — không `innerHTML` với tên file.
 
+**Class chỉ dùng làm hook JS (0.150.0):** `td-dropzone__live`. JS gắn các class này để tìm phần tử; chúng cố ý không có rule trong `td.css` (phần tử được style bằng class khác hoặc không cần style) nên không có trong `td-classes.json`. Xem [Tên class › Hook JS](../guides/class-names.md#class-names-js-hooks).
+
 ## Bàn phím & trợ năng
 
 - Tab dừng ở nút **Chọn file** (rồi các nút xoá). Enter / Space trên nút mở hộp chọn. `<label for="id-của-dropzone">`

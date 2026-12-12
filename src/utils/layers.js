@@ -32,13 +32,13 @@ import { THEME_TOKENS, THEME_TOKENS_VERSION } from '../theme/tokens.js';
 
 export const LAYERS = Object.freeze({
   dropdown: 100,
-  overlay: 300,
-  lightbox: 350,
-  modal: 400,
-  popover: 450,
-  loading: 480,
-  toast: 500,
-  tooltip: 510,
+  overlay: 10300,
+  lightbox: 10350,
+  modal: 10400,
+  popover: 10450,
+  loading: 10480,
+  toast: 10500,
+  tooltip: 10510,
 });
 
 /** @type {Array<object>} active registrations, sorted by layer then registration order */
