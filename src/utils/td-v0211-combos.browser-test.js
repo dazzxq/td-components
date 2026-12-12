@@ -671,7 +671,7 @@ describe('v0.21.1 review round 1 — promotion state / focus / capped layers', (
     TdModal.closeById(idA); // the layer the lightbox was promoted over
     await wait(50);
     expect(ov.style.getPropertyValue('z-index'), 'lightbox back to its token z').to.equal('');
-    expect(zOf(ov)).to.equal(350);
+    expect(zOf(ov)).to.equal(10350); // v0.150.0: --td-z-lightbox 350 → 10350
     expect(zOf(rootB) > zOf(ov), 'B still above the lightbox').to.equal(true);
     TdModal.closeById(idB);
     expect(rootB.style.getPropertyValue('z-index'), 'released modal: inline z removed').to.equal('');
