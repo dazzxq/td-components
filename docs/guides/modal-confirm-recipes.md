@@ -128,3 +128,56 @@ TdModal.show({
 
 Dưới 720px nút hiện "Lưu" (một dòng, rộng hơn nút Hủy); tên truy cập và tooltip vẫn là "Lưu thay đổi". Trên cảm ứng tooltip không
 bật khi chạm (quy tắc chung), nên `shortLabel` phải vẫn tự nói được ý của nút.
+
+<a id="3e-tay-cầm-tới-nút-action-getaction-setactionstate-labelledby"></a>
+## 3e. Tay cầm tới nút action (`getAction`, `setActionState`, `labelledBy`)
+
+Cần đổi trạng thái nút "Lưu" từ code bên ngoài (form validate xong mới mở nút, đang gửi thì khoá, đổi chữ)? Đặt `id` cho
+action rồi dùng `TdModal.setActionState()` — không query `.td-modal__footer button`, không gán `button.disabled` /
+`aria-busy` tay (kit ghi đè sau mỗi vòng bận).
+
+```js
+const id = TdModal.show({
+  title: 'Chỉnh sửa hồ sơ',
+  body: form,
+  actions: [
+    { label: 'Hủy' },
+    { id: 'save', label: 'Lưu', variant: 'primary', disabled: true, close: false },
+  ],
+});
+
+form.addEventListener('input', () => TdModal.setActionState(id, 'save', { disabled: !form.checkValidity() }));
+
+async function submit() {
+  TdModal.setActionState(id, 'save', { busy: true, label: 'Đang lưu…' }); // nút bận, nút khác + X khoá, Escape không đóng
+  try {
+    await api.save(new FormData(form));
+    TdModal.closeById(id);
+  } catch {
+    TdModal.setActionState(id, 'save', { busy: false, label: 'Lưu' });
+  }
+}
+
+TdModal.getAction(id, 'save')?.focus(); // nút đã dựng, nếu cần focus / đo
+```
+
+- `ref` là `id` của action hoặc chỉ số trong mảng `actions` bạn truyền (cùng quy ước với `setActionDisabled`).
+- `disabled` là trạng thái **gốc** (giống `setActionDisabled`); `busy` dùng cùng cơ chế khoá với `onClick` trả Promise.
+  `busy: true` khi một action khác đang bận bị từ chối (trả `false`).
+- Không nhả được vòng bận do `onClick` đang chờ Promise: nó tự kết thúc. Muốn tự điều khiển busy thì đừng trả Promise
+  từ `onClick`.
+- Có `shortLabel`: `label` mới là nhãn đầy đủ (tên truy cập + tooltip dưới 720px), nhãn ngắn giữ nguyên.
+- Mọi hàm trả `false` / `null` (không throw) khi modal đã đóng hoặc không có `actions`.
+
+**Tên của dialog là một tiêu đề trong body (`labelledBy`).** Mặc định dialog được đặt tên bằng `title`. Khi nội dung có tiêu đề
+riêng đúng hơn, cho nó một `id` và truyền `labelledBy` (thay cho việc sửa `aria-label` / `aria-labelledby` bằng tay):
+
+```js
+TdModal.show({
+  title: 'Soạn bài',               // vẫn hiện ở header
+  body: '<h3 id="post-heading">Bài: Cách chọn laptop</h3>…',
+  labelledBy: 'post-heading',       // dialog.aria-labelledby = "post-heading", không còn aria-label
+});
+```
+
+`id` phải thuộc phần tử trong `body` (không phải tiêu đề dựng sẵn); không có → `console.warn` và giữ tên mặc định.

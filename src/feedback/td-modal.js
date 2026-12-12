@@ -191,13 +191,15 @@ export class TdModal {
    * @param {string|Node} [options.body=''] - Body: a Node (preferred) or an HTML string. **The string form is a
    *   TRUSTED-HTML hatch** (`innerHTML`): developer markup only, never user input.
    * @param {HTMLElement[]|HTMLElement|null} [options.footer=null] - Footer element(s), appended as is.
-   * @param {Array<{label: string, variant?: string, value?: *, close?: boolean, disabled?: boolean,
+   * @param {Array<{label: string, id?: string, variant?: string, value?: *, close?: boolean, disabled?: boolean,
    *   onClick?: (ctx: {id: string, value: *, button: HTMLButtonElement}) => (boolean|void|PromiseLike<*>)}>}
    *   [options.actions] - Footer buttons (`.td-btn`; wins over `footer`). `onClick` returning a thenable keeps
    *   the dialog open with that button busy (`aria-busy`) and the other actions + X disabled; resolved `false`,
    *   sync `false`, `close:false` or a rejection keep it open; otherwise it closes and `onClose(value)` gets the
    *   action's `value`. `disabled` is the button's BASE state: a busy cycle restores it when it ends; change it at
    *   runtime with `TdModal.setActionDisabled(id, index, disabled)` (never by assigning `ctx.button.disabled`).
+   *   Opt-in (K-DSU-15): `id` (non-empty string, unique per dialog) names the action for `TdModal.getAction(modalId, ref)`
+   *   (the rendered button) and `TdModal.setActionState(modalId, ref, { busy, disabled, label })`; `ref` is that id or the index.
    *   Opt-in (K-OVR-2): `shortLabel` (string) — under 720 px (kit md) the button shows it, nowrap; the full `label` stays the
    *   accessible name (`aria-label`) and becomes a td-tooltip. `grow` (boolean) — under 720 px the button takes the free
    *   width of the footer row (`flex-grow: 1`). Neither set → unchanged.
@@ -218,6 +220,9 @@ export class TdModal {
    * @param {'default'|'fade'} [options.motion='default'] - v0.102.0: `'fade'` = this dialog only fades in / out (no
    *   scale, no sheet slide; class `td-modal--fade`). Any other value = the default motion, `fullViewport` included.
    * @param {boolean} [options.showHeader=true] - Without a header the title becomes the dialog's `aria-label`.
+   * @param {string} [options.labelledBy] - K-DSU-15: id of an element INSIDE the body that names the dialog: sets
+   *   `aria-labelledby` to it and drops `aria-label` (replaces the title as the accessible name). An id that is not in the
+   *   body → console.warn and the default naming stays. Not set → unchanged.
    * @param {boolean} [options.showFooter=true]
    * @param {Function|null} [options.onClose=null] - Called once on every close path, after focus is restored.
    * @param {(root: HTMLElement, payload: *) => void} [options.onShow] - Called once after the open state is set
@@ -480,10 +485,69 @@ export class TdModal {
    *   `footer`, Promise dialogs), or an index that is not an integer naming a rendered button. Never throws.
    */
   static setActionDisabled(modalId, index, disabled) {
+    if (!Number.isInteger(index)) return false;
+    const found = TdModal._findAction(modalId, index);
+    if (!found) return false;
+    TdModal._applyActionDisabled(found.inst, found.entry, disabled);
+    return true;
+  }
+
+  /**
+   * K-DSU-15: the rendered footer button of an `actions` entry of an open `show()` dialog — a handle for focus,
+   * measuring or a tooltip, so callers never query `.td-modal__footer button`. Change its state with
+   * `TdModal.setActionState()`, never by assigning `button.disabled` / `aria-busy` yourself.
+   * @param {string} modalId id returned by `show()`
+   * @param {string|number} ref `actions[].id` (string) or the position in the ORIGINAL `actions` array (integer)
+   * @returns {HTMLButtonElement|null} null for an unknown / closed modal, a dialog without `actions` or an unknown ref
+   */
+  static getAction(modalId, ref) {
+    const found = TdModal._findAction(modalId, ref);
+    return found ? found.entry.btn : null;
+  }
+
+  /**
+   * K-DSU-15: change the state of one `actions` button of an open `show()` dialog. Only the keys present are applied.
+   * - `disabled` (boolean): the BASE disabled state, exactly `TdModal.setActionDisabled()`.
+   * - `label` (string): the button text (text only). With a `shortLabel` it is the new full label; the short one stays.
+   * - `busy` (boolean): true → the button is busy (`aria-busy`, spinner) and the other actions + X are disabled, Escape /
+   *   scrim / X do not close — the same lock as an `onClick` that returns a thenable; false → release. Only a busy set
+   *   here is released here: a busy cycle owned by the action's own pending `onClick` ends by itself.
+   * @param {string} modalId id returned by `show()`
+   * @param {string|number} ref `actions[].id` (string) or the original index (integer)
+   * @param {{ busy?: boolean, disabled?: boolean, label?: string }} state
+   * @returns {boolean} true when applied; false for an unknown / closed modal, no `actions`, an unknown ref, a non-object
+   *   `state`, or `busy: true` while another action's busy cycle is running (the other keys are still applied). Never throws.
+   */
+  static setActionState(modalId, ref, state) {
+    const found = TdModal._findAction(modalId, ref);
+    if (!found || !state || typeof state !== 'object') return false;
+    const { inst, entry } = found;
+    if ('disabled' in state && state.disabled !== undefined) TdModal._applyActionDisabled(inst, entry, state.disabled);
+    if ('label' in state && state.label != null) TdModal._applyActionLabel(entry, String(state.label));
+    if ('busy' in state && state.busy !== undefined) {
+      if (state.busy) {
+        if (inst.busy) return !!entry.externalBusy; // another busy cycle (or already busy here) — never stack
+        entry.externalBusy = true;
+        entry.setBusy(true);
+      } else if (entry.externalBusy) {
+        entry.externalBusy = false;
+        entry.setBusy(false);
+      }
+    }
+    return true;
+  }
+
+  /** @private action entry by id (string) or original index (integer) of an open dialog with `actions` */
+  static _findAction(modalId, ref) {
     const inst = TdModalStackManager.stack.find((m) => m.id === modalId);
-    if (!inst || inst.closed || !Array.isArray(inst.actionEntries) || !Number.isInteger(index)) return false;
-    const entry = inst.actionEntries[index];
-    if (!entry) return false;
+    if (!inst || inst.closed || !Array.isArray(inst.actionEntries)) return null;
+    const entry = typeof ref === 'string' ? inst.actionIds && inst.actionIds.get(ref)
+      : Number.isInteger(ref) ? inst.actionEntries[ref] : null;
+    return entry ? { inst, entry } : null;
+  }
+
+  /** @private base disabled state of one action (see setActionDisabled) */
+  static _applyActionDisabled(inst, entry, disabled) {
     entry.disabled = !!disabled;
     // the busy button keeps its state until its cycle ends; the others are disabled by the cycle and read
     // entry.disabled when it ends (setBusy) — only an idle dialog applies at once
@@ -491,7 +555,21 @@ export class TdModal {
       if (entry.disabled && document.activeElement === entry.btn) inst.dialog.focus({ preventScroll: true });
       entry.btn.disabled = entry.disabled;
     }
-    return true;
+  }
+
+  /** @private text of one action; a shortLabel entry keeps showing the short text below the md breakpoint */
+  static _applyActionLabel(entry, label) {
+    const short = entry.short;
+    if (short) {
+      short.label = label;
+      if (entry.btn.hasAttribute('data-td-short')) {
+        entry.btn.setAttribute('aria-label', label);
+        entry.btn.setAttribute('data-tooltip', label);
+        return;
+      }
+    }
+    const text = entry.btn.querySelector('.td-btn__label');
+    if (text) text.textContent = label;
   }
 
   /** Close the top modal. */
@@ -1095,6 +1173,15 @@ export class TdModal {
     if (typeof body === 'string') bodyEl.innerHTML = body; // TRUSTED hatch (documented)
     else if (body && typeof body === 'object' && typeof body.nodeType === 'number') bodyEl.appendChild(body);
 
+    // K-DSU-15: a heading INSIDE the body names the dialog (resolved after the body is in place)
+    if (typeof options.labelledBy === 'string' && options.labelledBy) {
+      const target = Array.from(bodyEl.querySelectorAll('[id]')).find((n) => n.id === options.labelledBy);
+      if (target) {
+        dialog.setAttribute('aria-labelledby', target.id);
+        dialog.removeAttribute('aria-label');
+      } else console.warn(`TdModal: labelledBy "${options.labelledBy}" is not an element of the body — default name kept`);
+    }
+
     footerEl.replaceChildren();
     if (showFooter && Array.isArray(actions) && actions.length) {
       TdModal._renderActions(footerEl, actions, instance, root);
@@ -1134,6 +1221,8 @@ export class TdModal {
     // v0.95.0 (K7): entries by ORIGINAL index (sparse) for TdModal.setActionDisabled(); entry.disabled = base state
     const byIndex = [];
     if (instance) instance.actionEntries = byIndex;
+    const byId = new Map(); // K-DSU-15: actions[].id → entry
+    if (instance) instance.actionIds = byId;
     // v0.44.0 (QĐ 14): a closing action goes through the guard too (it is the user asking to close)
     const closeWith = (value) => (instance ? TdModal._requestClose(instance, 'action', value) : TdModal.closeById(root.id));
     const setBusy = (busyBtn, busy) => {
@@ -1160,10 +1249,15 @@ export class TdModal {
     actions.forEach((a, index) => {
       if (!a || typeof a !== 'object') return;
       const btn = makeButton(a.label, typeof a.variant === 'string' ? a.variant : 'secondary');
-      const entry = { btn, disabled: !!a.disabled };
+      const entry = { btn, disabled: !!a.disabled, short: null, externalBusy: false, setBusy: (busy) => setBusy(btn, busy) };
+      if (typeof a.id === 'string' && a.id) {
+        if (byId.has(a.id)) console.warn(`TdModal: duplicate action id "${a.id}" ignored (the first one wins)`);
+        else byId.set(a.id, entry);
+      }
       if (a.grow === true) btn.setAttribute('data-td-grow', '');
       if (typeof a.shortLabel === 'string' && a.shortLabel.trim() && a.label != null && a.shortLabel !== String(a.label)) {
-        shorts.push({ btn, label: String(a.label), short: a.shortLabel });
+        entry.short = { btn, label: String(a.label), short: a.shortLabel };
+        shorts.push(entry.short);
       }
       btn.disabled = entry.disabled;
       buttons.push(entry);

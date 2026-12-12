@@ -118,14 +118,7 @@ const deleted = await TdModal.confirm({
 
 → Chuyển sang [Modal: xác nhận nhiều dòng, gõ để xác nhận, khoá nút](../guides/modal-confirm-recipes.md).
 
-<a id="4-footer-tự-dựng-đóng-bằng-code"></a>
-<a id="5-khởi-tạo-nội-dung-sau-khi-modal-đã-hiện-onshow"></a>
-<a id="6-chồng-modal"></a>
-<a id="7-đóng-tất-cả-ví-dụ-khi-đăng-xuất--đổi-route"></a>
-<a id="8-chặn-đóng-khi-có-thay-đổi-chưa-lưu-beforeclose-0440"></a>
-<a id="9-bấm-nền-để-đóng-backdropcloses-0780"></a>
-<a id="10-nền-kính-mờ-surface-glass-0960"></a>
-<a id="11-mở-ui-ngoài-chồng-lên-modal-registerexternaloverlay-0960"></a>
+<a id="4-footer-tự-dựng-đóng-bằng-code"></a><a id="5-khởi-tạo-nội-dung-sau-khi-modal-đã-hiện-onshow"></a><a id="6-chồng-modal"></a><a id="7-đóng-tất-cả-ví-dụ-khi-đăng-xuất--đổi-route"></a><a id="8-chặn-đóng-khi-có-thay-đổi-chưa-lưu-beforeclose-0440"></a><a id="9-bấm-nền-để-đóng-backdropcloses-0780"></a><a id="10-nền-kính-mờ-surface-glass-0960"></a><a id="11-mở-ui-ngoài-chồng-lên-modal-registerexternaloverlay-0960"></a>
 
 → Chuyển sang [Modal: footer tự dựng, chồng modal, chặn đóng, nền kính, UI ngoài](../guides/modal-lifecycle-recipes.md).
 
@@ -145,6 +138,8 @@ const deleted = await TdModal.confirm({
 | `TdModal.closeAll()` | `void` | Đóng mọi modal, trên cùng trước. |
 | `TdModal.requestClose(id, value?)` | `Promise<boolean>` | 0.44.0: xin đóng **qua** `beforeClose` (reason `'request'`). `true` = đã đóng; `false` = guard từ chối, action đang bận hoặc id không tồn tại. `close` / `closeById` / `closeAll` **không** qua guard. |
 | `TdModal.setActionDisabled(id, index, disabled)` | `boolean` | 0.95.0: đổi trạng thái `disabled` **gốc** của nút `actions[index]` lúc modal đang mở; bền qua vòng bận của action khác. `false` = id không có / đã đóng / không có `actions` / `index` sai. Xem [3c](../guides/modal-confirm-recipes.md#3c-khoá-nút-cho-tới-khi-dữ-liệu-sẵn-sàng-setactiondisabled-0950). |
+| `TdModal.getAction(id, ref)` | `HTMLButtonElement \| null` | K-DSU-15: nút footer đã dựng của một action — `ref` là `actions[].id` (chuỗi) hoặc chỉ số trong mảng `actions` gốc (số nguyên). `null` = id modal không có / đã đóng / không có `actions` / `ref` sai. Dùng để lấy focus, đo, gắn tooltip; **đừng** query `.td-modal__footer button`. Xem [3e](../guides/modal-confirm-recipes.md#3e-tay-cầm-tới-nút-action-getaction-setactionstate-labelledby). |
+| `TdModal.setActionState(id, ref, { busy?, disabled?, label? })` | `boolean` | K-DSU-15: đổi trạng thái một nút `actions` lúc modal đang mở; chỉ áp các khoá có mặt. `disabled` = trạng thái **gốc** (đúng như `setActionDisabled`); `label` = chữ của nút (text; có `shortLabel` thì là nhãn đầy đủ, nhãn ngắn giữ nguyên); `busy: true` = nút bận (`aria-busy` + spinner), action khác + nút X `disabled`, Escape / nền / X không đóng (cùng khoá như `onClick` trả Promise), `busy: false` = nhả. Chỉ nhả được cái bận do chính `setActionState` đặt; vòng bận của `onClick` đang chờ Promise tự kết thúc. `false` = id/ref không có, modal đã đóng, `state` không phải object, hoặc `busy: true` khi action khác đang bận (các khoá còn lại vẫn áp). |
 | `TdModal.labels` | `object` | Nhãn mặc định, sửa được: `{ close: 'Đóng', confirm: 'Xác nhận', cancel: 'Hủy', ok: 'OK', confirmTitle: 'Xác nhận', confirmMessage: 'Bạn có chắc chắn?', successTitle: 'Thành công', errorTitle: 'Lỗi', infoTitle: 'Thông tin', typeToConfirmLabel: 'Gõ {phrase} để xác nhận', typeToConfirmMismatch: 'Chưa khớp — hãy gõ đúng {phrase}', typeToConfirmMatched: 'Đã khớp, có thể xác nhận' }` (`*Title` / `confirmMessage` từ 0.16.0, ba khoá `typeToConfirm*` từ 0.44.0). |
 
 Không có `TdModal.loading()` — đã bỏ, dùng [`TdLoading`](loading.md).
@@ -194,6 +189,7 @@ window.addEventListener('beforeunload', (e) => {
 | `escapeCloses` | `boolean` | `false` | Cho phép phím Escape đóng modal (trừ khi đang có action bận). Chỉ bật cho hộp thoại mà đóng không mất dữ liệu (ví dụ bộ chọn ngày). Xem [Vì sao không đóng khi click nền / Escape](../concepts/modal-closing.md#vì-sao-không-đóng-khi-click-nền-hoặc-escape). |
 | `backdropCloses` | `boolean` | `false` | 0.78.0: bấm vào nền mờ đóng modal. Chỉ tính cú bấm **bắt đầu và kết thúc trên nền** (bôi chữ trong dialog rồi kéo ra nền không đóng), chỉ modal trên cùng, không đóng khi đang có action bận, đi qua `beforeClose` (`reason: 'backdrop'`). Không áp dụng cho hộp thoại Promise (`confirm` / `success` / `error` / `info`). Cùng luật với `escapeCloses`: chỉ bật cho hộp thoại mà đóng không mất dữ liệu. |
 | `showHeader` | `boolean` | `true` | `false` → ẩn header (cả nút X); `title` trở thành `aria-label` của dialog. |
+| `labelledBy` | `string` | — | K-DSU-15: `id` của một phần tử **nằm trong `body`** làm tên của dialog: `aria-labelledby` trỏ tới nó, `aria-label` bị bỏ. `id` không có trong body (kể cả tiêu đề dựng sẵn hay phần tử ngoài trang) → `console.warn`, giữ tên mặc định. Không đặt → không đổi. |
 | `showFooter` | `boolean` | `true` | `false` → không render `footer`/`actions`. Footer cũng tự ẩn khi rỗng. |
 | `onClose` | `(value) => void` | `null` | Gọi **đúng một lần** cho mọi đường đóng (X, action, `close`/`closeById`/`closeAll`, Escape khi `escapeCloses`), **sau khi** focus đã được trả về. `value` = `value` của action đã bấm, còn lại là `undefined`. Lỗi bị bắt và `console.error`. |
 | `onShow` | `(root, payload) => void` | — | Gọi một lần sau khi modal ở trạng thái `open` (khung hình thứ hai). Không gọi nếu modal đã bị đóng trước đó. Lỗi bị bắt và `console.warn`, modal vẫn mở bình thường. `root` là phần tử `.td-modal`. |
@@ -215,6 +211,7 @@ window.addEventListener('beforeunload', (e) => {
   variant?: 'primary' | 'secondary' | 'danger' | 'success' | 'warning' | 'info',  // mặc định / lạ → 'secondary'
   value?: any,                   // truyền cho onClose(value) khi action làm modal đóng
   close?: boolean,               // false → bấm không đóng modal (mặc định đóng)
+  id?: string,                   // K-DSU-15: tên gọi của action cho TdModal.getAction() / setActionState() (duy nhất trong dialog; trùng → bỏ cái sau + console.warn)
   disabled?: boolean,            // trạng thái disabled gốc lúc mở; đổi lúc chạy bằng TdModal.setActionDisabled() (0.95.0)
   shortLabel?: string,           // nhãn ngắn khi viewport < 720px; nhãn đầy đủ = tên truy cập + tooltip (xem bên dưới)
   grow?: boolean,                // true → dưới 720px nút chiếm phần bề rộng còn trống của hàng nút ở footer
