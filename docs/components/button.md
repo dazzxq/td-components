@@ -88,6 +88,8 @@ bằng padding của nó (cỡ `sm` ≈ 14,6px; mặc định ≈ 21px) vì hộ
 - Phản hồi hover và nhấn chỉ là màu chữ, dùng lại token của ghost (`--td-btn-ghost-fg`, `--td-btn-ghost-hover-fg`,
   `--td-btn-ghost-hover-fg-fallback`): không có token mới, theme sáng / tối và palette generator giữ nguyên. Vòng focus bàn phím
   như mọi nút. Disabled: vẫn trong suốt, chữ xám. Ba cỡ `sm` / `md` / `lg` vẫn quyết định cỡ chữ và chiều cao.
+- **Không có token padding ngang** (không có `--td-btn-padding-x`; khai báo `--td-btn-padding-x: 0` trên site không có tác dụng). Muốn nút dạng
+  link không padding thì dùng `variant="plain"`; các variant còn lại giữ padding cố định theo cỡ (`sm` 0.85rem, `md` 1.25rem, `lg` 1.6rem).
 - `color` / `text-color` **bị bỏ qua** với `plain` (nó sẽ thành một khối đặc không padding).
 - Chế độ forced-colors / tương phản cao: nút `plain` không có khung viền, như một liên kết (chữ + icon, vòng focus vẫn hiện).
 - **Đừng đặt `plain` trong `.td-alert__actions` hay `.td-empty-state__actions`**: ở container hẹp các hộp đó kéo nút ra 100% bề rộng và
