@@ -148,3 +148,63 @@
 		margin-inline-start: 0;
 	}
 }
+
+/* v0.155.0 (K-DSU-11) — APPEND-ONLY block: `fit` (element) / `.td-checkbox--fit` (native): a LABEL-LESS checkbox whose
+   mark fills and is centred in a box the SITE sized (a round selection badge on a photo tile): the host / label take the
+   site box (100 % × 100 %, mark 100 %), no 24 px layout minimum. The ACTIVATION TARGET is not waived (WCAG 2.5.8, ADR 0019): a
+   transparent ::before on the label (a click on it is a click on the label) keeps ≥ 24 px, ≥ --td-touch-min on coarse
+   pointers, centred on the box. A checkbox without `fit` matches nothing here. */
+@layer td.component {
+	td-checkbox[fit] {
+		display: block;
+		inline-size: 100%;
+		block-size: 100%;
+	}
+
+	td-checkbox[fit] > .td-checkbox,
+	.td-checkbox--fit {
+		inline-size: 100%;
+		block-size: 100%;
+		min-inline-size: 0;
+		min-block-size: 0;
+		justify-content: center;
+		gap: 0;
+	}
+
+	td-checkbox[fit] .td-checkbox__mark,
+	.td-checkbox.td-checkbox--fit .td-checkbox__mark {
+		--_td-check-size: 100%;
+	}
+
+	/* the ✓ stays 70 % of the mark (percentages of a shrink-to-fit icon span would collapse) */
+	td-checkbox[fit] .td-checkbox__icon,
+	.td-checkbox.td-checkbox--fit .td-checkbox__icon {
+		inline-size: 70%;
+		block-size: 70%;
+	}
+
+	td-checkbox[fit] .td-checkbox__svg,
+	.td-checkbox.td-checkbox--fit .td-checkbox__svg {
+		inline-size: 100%;
+		block-size: 100%;
+	}
+
+	td-checkbox[fit] > .td-checkbox::before,
+	.td-checkbox--fit::before {
+		content: "";
+		position: absolute;
+		top: 50%;
+		left: 50%;
+		inline-size: max(100%, 24px);
+		block-size: max(100%, 24px);
+		transform: translate(-50%, -50%);
+	}
+
+	@media (pointer: coarse) {
+		td-checkbox[fit] > .td-checkbox::before,
+		.td-checkbox--fit::before {
+			inline-size: max(100%, var(--td-touch-min));
+			block-size: max(100%, var(--td-touch-min));
+		}
+	}
+}

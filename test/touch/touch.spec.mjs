@@ -1195,7 +1195,30 @@ async function chromiumSemantics(browser) {
         expect(st.changes.length === 1 && st.checked === !info.before, `${host}: label tap ${JSON.stringify(st)} (was ${info.before})`);
       }
     });
-    // v0.60.0 the calendar bottom sheet (< 720: this lane is 390 wide)
+    // v0.155.0 (K-DSU-11) td-checkbox[fit]: visual box = the site's 20 px, the activation target is NOT waived (≥ --td-touch-min)
+    await it(tag, 'checkbox fit: 20 px visual box keeps a ≥ 44 px activation target, a tap 10 px outside the box toggles once', async () => {
+      await load(page);
+      const info = await page.evaluate(() => {
+        const w = document.createElement('div');
+        w.style.cssText = 'position:relative;margin:80px 100px;inline-size:20px;block-size:20px';
+        w.innerHTML = '<td-checkbox fit id="rsp-fit" aria-label="Chọn"></td-checkbox>';
+        document.body.append(w);
+        w.scrollIntoView({ block: 'center' });
+        const el = w.firstElementChild;
+        window.__fit = [];
+        el.addEventListener('change', (e) => window.__fit.push(e.detail.checked));
+        const cs = getComputedStyle(el.querySelector('.td-checkbox'), '::before');
+        const m = el.querySelector('.td-checkbox__mark').getBoundingClientRect();
+        const b = w.getBoundingClientRect();
+        return { before: parseFloat(cs.width), beforeH: parseFloat(cs.height), mark: m.width, x: b.left - 10, y: b.top + b.height / 2 };
+      });
+      expect(info.before >= 43.5 && info.beforeH >= 43.5 && Math.abs(info.mark - 20) <= 0.6, `fit: ::before ${info.before}×${info.beforeH}, mark ${info.mark}`);
+      await page.touchscreen.tap(Math.round(info.x), Math.round(info.y));
+      await frames(page, 2);
+      const st = await page.evaluate(() => ({ changes: window.__fit, checked: document.getElementById('rsp-fit').checked }));
+      expect(st.changes.length === 1 && st.checked === true, `fit: tap outside the 20 px box ${JSON.stringify(st)}`);
+    });
+
     await it(tag, 'calendar sheet: day cells ≥ 44 × 44, ‹ › press without zoom, a day tap commits ONE change and closes, focus back on the trigger', async () => {
       await load(page);
       await page.evaluate(() => {

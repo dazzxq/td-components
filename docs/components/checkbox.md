@@ -12,7 +12,7 @@ radio native.
 | Import | `import '@dazzxq/td-components/checkbox';` (class: `import { TdCheckbox } from '@dazzxq/td-components';`) |
 | Loại | Custom element |
 | Form-associated | có |
-| Từ phiên bản | 0.1.0 (form-associated từ 0.2.0, token-native + một event `change` từ 0.7.0, tròn từ 0.14.0, hydrate SSR tại chỗ từ 0.26.0, `indeterminate` + phần hình dùng chung `.td-check` từ 0.36.0, `label-position` từ 0.59.1) |
+| Từ phiên bản | 0.1.0 (form-associated từ 0.2.0, token-native + một event `change` từ 0.7.0, tròn từ 0.14.0, hydrate SSR tại chỗ từ 0.26.0, `indeterminate` + phần hình dùng chung `.td-check` từ 0.36.0, `label-position` từ 0.59.1, `fit` từ 0.155.0) |
 
 Cần `td.css` trên trang (xem [Cài đặt](../getting-started/installation.md)).
 
@@ -140,6 +140,27 @@ Vòng đời:
 `color` đổi màu nền khi được chọn cho riêng phần tử đó. Giá trị đi qua `safeColor`; không hợp lệ thì dùng màu mặc định
 (`--td-checkbox-color`, tức màu accent).
 
+### Ô tick lấp đầy hộp của site: `fit` (0.155.0)
+
+Site tự vẽ một hộp (ví dụ huy hiệu tròn chọn ảnh trên thẻ ảnh) và muốn dấu tick **lấp đầy và nằm giữa** hộp đó: thêm `fit`
+vào checkbox **không nhãn** và đặt kích thước ở hộp bọc.
+
+```html
+<div class="photo__check"><!-- site: inline-size / block-size: 1.25rem; border-radius: 50% -->
+  <td-checkbox fit aria-label="Chọn ảnh"></td-checkbox>
+</div>
+```
+
+- Host, `<label>` và ô tick đều lấy **100 % × 100 %** của hộp bọc (hộp bọc cần chiều rộng + chiều cao xác định, vuông); dấu
+  tick vẫn là 70 % của ô. Không còn `min-width` 24 px của layout, nên ô không tràn hộp nhỏ hơn 24 px.
+- **Vùng bấm không bị bỏ** (WCAG 2.5.8, [ADR 0019](../internal/decisions/0019-touch-standard.md)): một vùng trong suốt trên `<label>` giữ
+  ≥ 24 px (≥ `--td-touch-min` trên cảm ứng), căn giữa hộp; bấm vào đó vẫn là bấm checkbox. Vùng này có thể tràn ra ngoài hộp
+  nhỏ — site đừng đặt control khác sát hộp.
+- Chỉ dành cho checkbox **không nhãn** (cần `aria-label`); có `label` thì không hỗ trợ.
+- Không `fit`: không đổi gì. Viền 1.5 px của ô nằm trong hộp; huy hiệu có nền riêng thì đặt `--td-checkbox-border: transparent`.
+- Markup native / PHP: thêm class `td-checkbox--fit` vào `<label class="td-checkbox …">`.
+- Chỉ CSS (không property, không render lại): bật / tắt `fit` lúc chạy có hiệu lực ngay.
+
 ### Checkbox vuông
 
 Mặc định tròn (từ 0.14.0). Muốn vuông, đổi token bo góc:
@@ -199,6 +220,7 @@ Hiện lỗi = viền ô màu lỗi + `aria-invalid="true"` + `aria-errormessage
 | `color` | string (màu CSS) | `--td-checkbox-color` | Màu nền khi được chọn, riêng phần tử này. |
 | `indeterminate` | boolean | không | 0.36.0: trạng thái lưng chừng (vạch ngang, "mixed"). Người dùng bấm thì tự gỡ. Không gửi trong form. |
 | `error-text` | string | — | Dòng lỗi (error contract). |
+| `fit` | boolean | không | **0.155.0** Ô tick (checkbox không nhãn) lấp đầy và nằm giữa hộp do site đặt kích thước; vùng bấm vẫn ≥ 24 px / `--td-touch-min`. Chỉ CSS. Xem [Ô tick lấp đầy hộp](#ô-tick-lấp-đầy-hộp-của-site-fit-01550). |
 | `label-position` | `start` \| `end` | `end` | **0.59.1** `start`: nhãn đứng **trước** ô tick (chỉ CSS, DOM không đổi; RTL tự đảo). Khác → `end`. Property `labelPosition`. |
 | `id` | string | tự sinh `td-td-checkbox-{n}` | Tự gán nếu thiếu, để `<label for>` và id lỗi hoạt động. |
 | `helper-text` | string | — | **0.54.0** Gợi ý dưới control (chữ, 1–2 câu): ẩn và rời khỏi mô tả khi có lỗi. Nội dung giàu (link, `<code>`): `<td-hint>` con — xem [Hint](hint.md). Property `helperText`, `setHelper(msg)`, `helperMessage`. Checkbox / toggle: dưới chữ nhãn (không nhãn: dưới control). |
@@ -280,6 +302,7 @@ Checkbox là control tầng nội dung: đặc, không bao giờ là kính. Xem 
 | `.td-checkbox` + `.td-checkbox--{sm\|md\|lg}` | Block (là `<label>` bao ngoài) và size. |
 | `.td-checkbox__input` | Input native, ẩn bằng kỹ thuật visually-hidden (vẫn focus được). |
 | `.td-checkbox__mark` | Ô hiển thị. |
+| `.td-checkbox--fit` | 0.155.0: tương đương attribute `fit` cho markup native (label-less). |
 | `.td-checkbox__icon` / `.td-checkbox__svg` | Dấu tích (icon registry `check`). |
 | `.td-checkbox__label` | Nhãn (chỉ có khi có `label`). |
 | `.td-checkbox__input:checked` / `:indeterminate` / `:disabled` / `:focus-visible` / `[aria-invalid="true"]` | Trạng thái; CSS style `.td-checkbox__mark` phía sau bằng combinator `~`. |

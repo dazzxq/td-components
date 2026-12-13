@@ -362,7 +362,8 @@ token chung); `--td-dropdown-option-active-line` hết tác dụng.
 | `--td-switch-thumb-tone` | `var(--td-color-on-status)` | (theo hợp đồng: núm tối) | Núm trên rãnh có tone (0.52.0) |
 
 Ngoài ra `--td-checkbox-radius` (mặc định `50%`, checkbox tròn) nằm trong `checkbox.css`, xem
-[checkbox.md](../components/checkbox.md).
+[checkbox.md](../components/checkbox.md). Ô tick lấp đầy hộp do site đặt kích thước dùng **attribute** `fit` (0.155.0, không có token mới): xem
+[checkbox.md › fit](../components/checkbox.md#ô-tick-lấp-đầy-hộp-của-site-fit-01550).
 
 Từ 0.36.0 ba token `--td-checkbox-color` / `-border` / `-radius` vẽ **mọi ô tick** của kit (ô tick chung `.td-check`:
 media grid / picker, tree chọn nhiều, multiselect, mục checkbox của menu) — xem
