@@ -7,6 +7,24 @@ All notable changes to **td-components** are documented here.
 ### Docs
 - Docs: tổ chức lại docs (AGENTS.md, docs-standard.md, lớp QA, roadmap Now/Next/Later, dọn plans).
 
+## 0.155.0
+
+dsuite: hook công khai thay override kit (đợt P3).
+
+### Added
+- **`td-choice-group`: `columns="N"` + `--td-choice-face-white-space` (K-DSU-8, K-DSU-5).** `variant="segmented"` nhận attribute `columns` (số nguyên 2–12; property `el.columns`; PHP `'columns' => N`): các ô xếp thành lưới N cột bằng nhau, tự xuống hàng, không còn một hàng cuộn ngang. Thuần CSS (selector attribute, CSP strict, chạy cả trước khi JS tải), nhãn dài tự ngắt trong ô, bàn phím vẫn theo thứ tự DOM + một điểm dừng Tab, cảm ứng: cột ≥ 44 px (container quá hẹp thì lưới cuộn bên trong, trang không tràn). Token mới `--td-choice-seg-grid-radius` (bo rãnh khi dùng `columns`). Token `--td-choice-face-white-space` (mặc định `inherit` = không đổi) cho mặt ô button / swatch / tiles một dòng (`nowrap`). Không đổi mặc định: không có `columns` / token thì bố cục và markup PHP giống từng byte.
+- **`td-checkbox`: attribute `fit` (K-DSU-11).** Class `.td-checkbox--fit` cho markup native. Dành cho checkbox không nhãn nằm trong hộp do site đặt kích thước (ví dụ huy hiệu chọn ảnh): ô tick lấp đầy và nằm giữa hộp, bỏ `min-width/min-height` 24px của layout nhưng vẫn giữ vùng bấm ≥ 24px (≥ `--td-touch-min` trên cảm ứng) bằng một vùng trong suốt trên `<label>`. Mặc định không đổi; chỉ CSS, không có token hay property mới.
+- **Token `--td-field-inline-size` (K-DSU-7).** Bề rộng cố định cho một `td-input-field` / `td-number-input` / gốc `.td-field` của `td_field` và `td_number_input` native (độ dài hoặc %, kẹp ở 100 % phần tử cha). Site đặt token lên chính field thay cho việc viết `inline-size` đè CSS kit. Chưa đặt token: bề rộng y hệt cũ (host `auto`, gốc native `100%`, stepper `--td-number-stepper-w`). Token không kế thừa (`@property`, `inherits: false`); `full-width` / `td-field--full` thắng token; `td-number-input[stepper]`: token thay `--td-number-stepper-w`. Không đổi markup, PHP hay API.
+
+### Docs
+- **`td-button` (K-DSU-14).** Kit không có token padding ngang cho nút (`--td-btn-padding-x` không tồn tại, khai báo trên site không có tác dụng); nút dạng link không padding dùng `variant="plain"` (0.69.0). Thêm test khoá: token không bao giờ được khai báo hay đọc trong CSS ship, padding mặc định theo cỡ không đổi, `plain` đặt `padding-inline: 0` sau `sm` / `lg`.
+
+### Notes
+- K-DSU-2 không cần đổi kit: `button.css` cố ý không có transform / scale (ADR 0011); dsuite bỏ luật riêng `catalog.css:1602`.
+- K-DSU-14 không cần token mới: `--td-btn-padding-x` chưa từng tồn tại, dùng `variant="plain"`.
+- `td_checkbox` (PHP) chưa có option `fit`: dùng class `td-checkbox--fit`.
+- Phím mũi tên của `td-choice-group` `columns` đi theo thứ tự DOM, không theo hàng của lưới 2 chiều.
+
 ## 0.154.1
 
 dcms2: dải trống phía trên header lớp phủ trên Safari iOS 26.

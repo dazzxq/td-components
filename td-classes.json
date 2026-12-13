@@ -125,6 +125,7 @@
     "td-check__icon",
     "td-check__svg",
     "td-checkbox",
+    "td-checkbox--fit",
     "td-checkbox--label-start",
     "td-checkbox--lg",
     "td-checkbox--md",

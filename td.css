@@ -769,6 +769,13 @@
  * label), `.td-field--always-float`, `.td-field--ph-label`; the raised / resting state is pure CSS (`:placeholder-shown`,
  * `:focus`, `:autofill`), identical before and after the upgrade.
  */
+/* K-DSU-7: the opt-in fixed inline size of ONE field (set on the host / the native `.td-field` root itself); not inherited, so a
+   token set on a wrapper never resizes the fields nested inside it (the inner `.td-field` of a host, a dropdown trigger, …) */
+@property --td-field-inline-size {
+	syntax: '*';
+	inherits: false;
+}
+
 @layer td.tokens {
 	:root {
 		--td-field-radius-sm: 10px;
@@ -881,6 +888,13 @@
 		min-inline-size: 0;
 	}
 
+	/* K-DSU-7: opt-in `--td-field-inline-size` (length / %, capped at the parent). Token unset => the var() is invalid at computed-value
+	   time => inline-size is `auto` (a host has no inline-size of its own) / `100%` for the native root (= its `width: 100%`): no change.
+	   `full-width` wins (its fill is the point of that attribute), so these rules skip it. */
+	td-input-field:not([full-width]) {
+		inline-size: min(var(--td-field-inline-size), 100%);
+	}
+
 	/* v0.25.0 safety net (ADR 0012): hand-written host before define → reserve one field height (no fake styling) */
 	td-input-field:not(:defined):not([data-td-ssr]) {
 		display: block;
@@ -914,6 +928,13 @@
 		font-size: var(--td-text-sm);
 		line-height: var(--td-leading-normal);
 		color: var(--td-field-fg);
+	}
+
+	/* K-DSU-7 (native root of td_field / td_number_input; see the host rule above). Specificity (0,1,0) on purpose, placed after the base
+	   `.td-field { width: 100% }` so it wins that by order only: any (0,2,0) layout rule that sizes a .td-field-carrying element
+	   (`.td-setting-row__control > .td-number`, …) still wins, in every bundle / split-file order. Token unset => 100% = the base width. */
+	.td-field:where(:not(.td-field--full)) {
+		inline-size: min(var(--td-field-inline-size, 100%), 100%);
 	}
 
 	.td-field--sm {
@@ -3019,6 +3040,66 @@
 	/* the label sits on the start edge → the hint / error starts there too (no box-width indent) */
 	td-checkbox[label-position="start"]:has(> .td-checkbox .td-checkbox__label) > :is(.td-field__note, td-hint, .td-field-error) {
 		margin-inline-start: 0;
+	}
+}
+
+/* v0.155.0 (K-DSU-11) — APPEND-ONLY block: `fit` (element) / `.td-checkbox--fit` (native): a LABEL-LESS checkbox whose
+   mark fills and is centred in a box the SITE sized (a round selection badge on a photo tile): the host / label take the
+   site box (100 % × 100 %, mark 100 %), no 24 px layout minimum. The ACTIVATION TARGET is not waived (WCAG 2.5.8, ADR 0019): a
+   transparent ::before on the label (a click on it is a click on the label) keeps ≥ 24 px, ≥ --td-touch-min on coarse
+   pointers, centred on the box. A checkbox without `fit` matches nothing here. */
+@layer td.component {
+	td-checkbox[fit] {
+		display: block;
+		inline-size: 100%;
+		block-size: 100%;
+	}
+
+	td-checkbox[fit] > .td-checkbox,
+	.td-checkbox--fit {
+		inline-size: 100%;
+		block-size: 100%;
+		min-inline-size: 0;
+		min-block-size: 0;
+		justify-content: center;
+		gap: 0;
+	}
+
+	td-checkbox[fit] .td-checkbox__mark,
+	.td-checkbox.td-checkbox--fit .td-checkbox__mark {
+		--_td-check-size: 100%;
+	}
+
+	/* the ✓ stays 70 % of the mark (percentages of a shrink-to-fit icon span would collapse) */
+	td-checkbox[fit] .td-checkbox__icon,
+	.td-checkbox.td-checkbox--fit .td-checkbox__icon {
+		inline-size: 70%;
+		block-size: 70%;
+	}
+
+	td-checkbox[fit] .td-checkbox__svg,
+	.td-checkbox.td-checkbox--fit .td-checkbox__svg {
+		inline-size: 100%;
+		block-size: 100%;
+	}
+
+	td-checkbox[fit] > .td-checkbox::before,
+	.td-checkbox--fit::before {
+		content: "";
+		position: absolute;
+		top: 50%;
+		left: 50%;
+		inline-size: max(100%, 24px);
+		block-size: max(100%, 24px);
+		transform: translate(-50%, -50%);
+	}
+
+	@media (pointer: coarse) {
+		td-checkbox[fit] > .td-checkbox::before,
+		.td-checkbox--fit::before {
+			inline-size: max(100%, var(--td-touch-min));
+			block-size: max(100%, var(--td-touch-min));
+		}
 	}
 }
 
@@ -16421,6 +16502,11 @@
 		min-inline-size: 0; /* shrink in grid / flex tracks (ADR 0014 §5, v0.34.0) */
 	}
 
+	/* K-DSU-7: opt-in `--td-field-inline-size` (see field.css); unset => inline-size auto, as before. Before the `[stepper]` rule below, which reads the token itself */
+	td-number-input:not([full-width]) {
+		inline-size: min(var(--td-field-inline-size), 100%);
+	}
+
 	/* K-DSU-13: opt-in `full-width` — the host fills its flex row / grid cell (display:block + min-inline-size:0 are already the default); no attribute = no rule matches */
 	td-number-input[full-width] {
 		flex: 1 1 auto;
@@ -16487,6 +16573,11 @@
 	td-number-input[stepper] {
 		inline-size: var(--td-number-stepper-w);
 		max-inline-size: 100%;
+	}
+
+	/* K-DSU-7: the token replaces the 9rem default; with `full-width` the stepper keeps its own width (as before the token) */
+	td-number-input[stepper]:not([full-width]) {
+		inline-size: var(--td-field-inline-size, var(--td-number-stepper-w));
 	}
 
 	.td-number--stepper .td-number__box {
@@ -26037,6 +26128,7 @@
 		min-width: 0;
 		max-width: 100%;
 		color: var(--td-control-fg);
+		white-space: var(--td-choice-face-white-space, inherit); /* opt-in: nowrap for one-line faces (inherit = unchanged) */
 		outline: 2px solid transparent; /* visible in forced colours */
 		outline-offset: 2px;
 		transition:
@@ -26486,6 +26578,11 @@
 
 	/* the inline read restores the INLINE geometry explicitly — the rail may be measured while data-layout="stacked"
 	   (same specificity as the stacked rule, later in the file: this one wins) */
+	/* --td-choice-face-white-space is for button / swatch / tiles faces only: a segmented face keeps its own (level / columns) rules */
+	.td-choice--segmented .td-choice__face {
+		white-space: inherit;
+	}
+
 	.td-choice--segmented .td-choice__options[data-measuring="inline"] .td-choice__face {
 		--_td-seg-icon: var(--td-choice-seg-icon);
 
@@ -26601,6 +26698,119 @@
 		}
 	}
 
+	/* columns="N" (2–12, segmented): the segments lay out as an N-column wrapping grid instead of the one-row rail — DOM
+	   order is kept (native radio group: the arrows still walk the segments in order, Tab = one stop). Host ATTRIBUTE
+	   selectors (a bounded set, no inline style): they hold before the upgrade and from PHP-printed markup. Equal tracks;
+	   a label wraps inside its cell (no data-layout in this mode: the component measures nothing). A value outside 2–12
+	   matches none of this = the default rail. */
+	td-choice-group:is([columns="2"], [columns="3"], [columns="4"], [columns="5"], [columns="6"], [columns="7"], [columns="8"], [columns="9"], [columns="10"], [columns="11"], [columns="12"]) > .td-choice--segmented > .td-choice__options {
+		display: grid;
+		grid-auto-flow: row;
+		align-self: stretch;
+		width: 100%;
+		overflow-x: auto; /* tracks never go below 24px (mouse) / --td-touch-min (coarse): a narrower box scrolls INSIDE the grid */
+		overscroll-behavior-x: contain;
+		border-radius: var(--td-choice-seg-grid-radius, var(--td-radius-lg));
+	}
+
+	td-choice-group[columns="2"] > .td-choice--segmented > .td-choice__options {
+		grid-template-columns: repeat(2, minmax(24px, 1fr));
+	}
+
+	td-choice-group[columns="3"] > .td-choice--segmented > .td-choice__options {
+		grid-template-columns: repeat(3, minmax(24px, 1fr));
+	}
+
+	td-choice-group[columns="4"] > .td-choice--segmented > .td-choice__options {
+		grid-template-columns: repeat(4, minmax(24px, 1fr));
+	}
+
+	td-choice-group[columns="5"] > .td-choice--segmented > .td-choice__options {
+		grid-template-columns: repeat(5, minmax(24px, 1fr));
+	}
+
+	td-choice-group[columns="6"] > .td-choice--segmented > .td-choice__options {
+		grid-template-columns: repeat(6, minmax(24px, 1fr));
+	}
+
+	td-choice-group[columns="7"] > .td-choice--segmented > .td-choice__options {
+		grid-template-columns: repeat(7, minmax(24px, 1fr));
+	}
+
+	td-choice-group[columns="8"] > .td-choice--segmented > .td-choice__options {
+		grid-template-columns: repeat(8, minmax(24px, 1fr));
+	}
+
+	td-choice-group[columns="9"] > .td-choice--segmented > .td-choice__options {
+		grid-template-columns: repeat(9, minmax(24px, 1fr));
+	}
+
+	td-choice-group[columns="10"] > .td-choice--segmented > .td-choice__options {
+		grid-template-columns: repeat(10, minmax(24px, 1fr));
+	}
+
+	td-choice-group[columns="11"] > .td-choice--segmented > .td-choice__options {
+		grid-template-columns: repeat(11, minmax(24px, 1fr));
+	}
+
+	td-choice-group[columns="12"] > .td-choice--segmented > .td-choice__options {
+		grid-template-columns: repeat(12, minmax(24px, 1fr));
+	}
+
+	/* a long unbreakable label breaks inside its cell instead of widening the grid (the text + its bold-width twin) */
+	td-choice-group:is([columns="2"], [columns="3"], [columns="4"], [columns="5"], [columns="6"], [columns="7"], [columns="8"], [columns="9"], [columns="10"], [columns="11"], [columns="12"]) > .td-choice--segmented .td-choice__text:not(.td-sr-only),
+	td-choice-group:is([columns="2"], [columns="3"], [columns="4"], [columns="5"], [columns="6"], [columns="7"], [columns="8"], [columns="9"], [columns="10"], [columns="11"], [columns="12"]) > .td-choice--segmented .td-choice__text:not(.td-sr-only)::after {
+		overflow-wrap: anywhere;
+	}
+
+	/* touch: a segment keeps the touch minimum (the face rule above) — tracks never go below it, so a container narrower than
+	   N touch tracks scrolls INSIDE the grid (the page never overflows, as in the default rail); the mouse minimum is 24px (above) */
+	@media (pointer: coarse) {
+		td-choice-group[columns="2"] > .td-choice--segmented > .td-choice__options {
+			grid-template-columns: repeat(2, minmax(var(--td-touch-min), 1fr));
+		}
+
+		td-choice-group[columns="3"] > .td-choice--segmented > .td-choice__options {
+			grid-template-columns: repeat(3, minmax(var(--td-touch-min), 1fr));
+		}
+
+		td-choice-group[columns="4"] > .td-choice--segmented > .td-choice__options {
+			grid-template-columns: repeat(4, minmax(var(--td-touch-min), 1fr));
+		}
+
+		td-choice-group[columns="5"] > .td-choice--segmented > .td-choice__options {
+			grid-template-columns: repeat(5, minmax(var(--td-touch-min), 1fr));
+		}
+
+		td-choice-group[columns="6"] > .td-choice--segmented > .td-choice__options {
+			grid-template-columns: repeat(6, minmax(var(--td-touch-min), 1fr));
+		}
+
+		td-choice-group[columns="7"] > .td-choice--segmented > .td-choice__options {
+			grid-template-columns: repeat(7, minmax(var(--td-touch-min), 1fr));
+		}
+
+		td-choice-group[columns="8"] > .td-choice--segmented > .td-choice__options {
+			grid-template-columns: repeat(8, minmax(var(--td-touch-min), 1fr));
+		}
+
+		td-choice-group[columns="9"] > .td-choice--segmented > .td-choice__options {
+			grid-template-columns: repeat(9, minmax(var(--td-touch-min), 1fr));
+		}
+
+		td-choice-group[columns="10"] > .td-choice--segmented > .td-choice__options {
+			grid-template-columns: repeat(10, minmax(var(--td-touch-min), 1fr));
+		}
+
+		td-choice-group[columns="11"] > .td-choice--segmented > .td-choice__options {
+			grid-template-columns: repeat(11, minmax(var(--td-touch-min), 1fr));
+		}
+
+		td-choice-group[columns="12"] > .td-choice--segmented > .td-choice__options {
+			grid-template-columns: repeat(12, minmax(var(--td-touch-min), 1fr));
+		}
+	}
+
 	@media (forced-colors: active) {
 		.td-choice--segmented .td-choice__options {
 			outline: 1px solid ButtonText;
@@ -26616,7 +26826,7 @@
 	   scrolls inside the self-contained rail — labels are never clipped. Without JS (scripting: none) labels may wrap
 	   inside their segment, the icon stays beside them: never mixed either. */
 	@media (scripting: enabled) {
-		td-choice-group[variant="segmented"]:not(:defined) .td-choice__face {
+		td-choice-group[variant="segmented"]:not(:defined, [columns]) .td-choice__face {
 			white-space: nowrap;
 		}
 	}
