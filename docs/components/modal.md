@@ -184,7 +184,7 @@ window.addEventListener('beforeunload', (e) => {
 | `size` | `string` | `'md'` | `xs` (20rem), `sm` (24rem), `md` (32rem), `lg` (42rem), `xl` (48rem), `2xl` (56rem), `3xl` (64rem), `4xl` (72rem), `5xl` (80rem), `full` (100%). Giá trị lạ → `md`. |
 | `width` | `string` | `null` | Chiều rộng tuỳ ý (giá trị CSS `width` hợp lệ, ví dụ `'700px'`, `'min(90vw, 50rem)'`). Không nhận `url()`, `var()`, `;{}`, dài quá 200 ký tự. Sai → bỏ qua + `console.warn`. Vẫn bị chặn bởi bề rộng màn hình. |
 | `height` | `string` | `null` | Chiều cao tuỳ ý, cùng luật như `width`. |
-| `fullViewport` | `boolean` | `false` | Dialog phủ kín màn hình, không bo góc, không thành bottom sheet trên điện thoại. `width`/`height` bị bỏ qua. Body mặc định không padding và `overflow: hidden`. Từ 0.33.0 có **safe area** (tai thỏ / thanh home): header / footer **cộng thêm** `env(safe-area-inset-*)` vào padding gốc, body chỉ nhận inset hai bên (khi không đặt `bodyPadding`); xem ghi chú dưới bảng class. |
+| `fullViewport` | `boolean` | `false` | Dialog phủ kín màn hình, không bo góc, không thành bottom sheet trên điện thoại. `width`/`height` bị bỏ qua. Body mặc định không padding và `overflow: hidden`. Từ 0.33.0 có **safe area** (tai thỏ / thanh home): header / footer **cộng thêm** `env(safe-area-inset-*)` vào padding gốc (cạnh trên của header qua token [`--td-safe-area-inset-block-start`](../reference/tokens.md#safe-area-inset-block-start), mặc định `env(safe-area-inset-top, 0px)`, từ 0.154.1), body chỉ nhận inset hai bên (khi không đặt `bodyPadding`); xem ghi chú dưới bảng class. |
 | `closable` | `boolean` | `true` | Hiện nút X. `false` chỉ **ẩn nút X** — người dùng phải chọn một nút footer. |
 | `escapeCloses` | `boolean` | `false` | Cho phép phím Escape đóng modal (trừ khi đang có action bận). Chỉ bật cho hộp thoại mà đóng không mất dữ liệu (ví dụ bộ chọn ngày). Xem [Vì sao không đóng khi click nền / Escape](../concepts/modal-closing.md#vì-sao-không-đóng-khi-click-nền-hoặc-escape). |
 | `backdropCloses` | `boolean` | `false` | 0.78.0: bấm vào nền mờ đóng modal. Chỉ tính cú bấm **bắt đầu và kết thúc trên nền** (bôi chữ trong dialog rồi kéo ra nền không đóng), chỉ modal trên cùng, không đóng khi đang có action bận, đi qua `beforeClose` (`reason: 'backdrop'`). Không áp dụng cho hộp thoại Promise (`confirm` / `success` / `error` / `info`). Cùng luật với `escapeCloses`: chỉ bật cho hộp thoại mà đóng không mất dữ liệu. |
@@ -475,12 +475,12 @@ chỉ kéo); `fullViewport` thì không, vẫn phủ kín. Khi modal mở, trang
 kẻ dưới** (viền trong suốt) → cao ≤ 56px; footer `padding-block: 0.5rem` → ≤ 64px. Modal thường (không `fullViewport`):
 nút footer **một hàng** (không xuống dòng), **dồn về cuối** như trên màn rộng (0.114.1; 0.36.0–0.114.0 chia đều bề rộng
 `flex: 1 1 0`, nhưng nút ghost không có nền và viên nút không giãn theo nên trông lệch). Với
-`fullViewport` safe area vẫn cộng vào: header `calc(0.375rem + env(safe-area-inset-top))`, footer `calc(0.5rem +
+`fullViewport` safe area vẫn cộng vào: header `calc(0.375rem + var(--td-safe-area-inset-block-start))`, footer `calc(0.5rem +
 env(safe-area-inset-bottom))`. Từ 720px trở lên không đổi.
 
 **Safe area của `fullViewport` (0.33.0).** Trên máy có tai thỏ / thanh home (cần `<meta name="viewport"
 content="…, viewport-fit=cover">` thì inset mới khác 0), `.td-modal--viewport` **cộng** inset vào padding gốc chứ không
-thay: header `padding-top: calc(var(--td-space-sm) + env(safe-area-inset-top, 0px))`, footer `padding-bottom` tương tự
+thay: header `padding-top: calc(var(--td-space-sm) + var(--td-safe-area-inset-block-start))` (token mặc định `env(safe-area-inset-top, 0px)`, từ 0.154.1; trang không có `viewport-fit=cover` có thể đặt `0px`, xem [Token](../reference/tokens.md#safe-area-inset-block-start)), footer `padding-bottom` tương tự
 với inset dưới, header / footer hai bên `calc(var(--td-modal-pad-x) + env(safe-area-inset-left|right, 0px))`. Body chỉ
 nhận inset trái / phải (không cộng `--td-modal-pad-x`), và chỉ khi không đặt `bodyPadding` (`bodyPadding` vẫn thắng).
 Inset bằng 0 (máy tính, đa số trình duyệt) → padding y như trước.

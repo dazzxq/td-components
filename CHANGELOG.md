@@ -7,6 +7,13 @@ All notable changes to **td-components** are documented here.
 ### Docs
 - Docs: tổ chức lại docs (AGENTS.md, docs-standard.md, lớp QA, roadmap Now/Next/Later, dọn plans).
 
+## 0.154.1
+
+dcms2: dải trống phía trên header lớp phủ trên Safari iOS 26.
+
+### Added
+- **Token `--td-safe-area-inset-block-start`** (mặc định `env(safe-area-inset-top, 0px)`): vùng an toàn phía trên mà lớp phủ của kit cộng thêm. Áp cho header modal `fullViewport`, header cropper toàn màn hình, header drawer, toast neo trên, popover lịch và thanh lightbox. Mặc định giống hệt bản trước. Trang không khai báo `viewport-fit=cover` mà vẫn bị Safari iOS 26 báo inset trên khi thanh công cụ thu nhỏ (header có dải trống) đặt `:root { --td-safe-area-inset-block-start: 0px; }`. Inset đáy và hai bên không đổi. Xem [Token](docs/reference/tokens.md#safe-area-inset-block-start).
+
 ## 0.154.0
 
 dsuite: hook công khai thay override kit (đợt P2) + dsuite-platform K-OVR-1b.

@@ -36,6 +36,11 @@
 		/* v0.152: host token — a site bar fixed at the top (e.g. height of a sticky alert strip): the full-viewport layers
 		   (modal, drawer, lightbox, loading, toast root) start below it. 0px = unchanged. */
 		--td-overlay-inset-block-start: 0px;
+		/* v0.154.1: host token — the top safe-area inset every kit overlay adds (modal / drawer header, toast, calendar
+		   sheet, lightbox bar, cropper). Default = env(safe-area-inset-top). A page WITHOUT viewport-fit=cover sets it to
+		   0px when the browser still reports a top inset (iOS 26 Safari, minimized toolbar) and the overlay header gets an
+		   empty band. Top only; bottom / side insets keep env(). */
+		--td-safe-area-inset-block-start: env(safe-area-inset-top, 0px);
 		--td-gap: 24px;
 
 		/* ===== Type ===== */
@@ -4895,10 +4900,10 @@
 		}
 	}
 
-	/* Safe areas (notch / home indicator). env() = 0 without viewport-fit=cover. */
+	/* Safe areas (notch / home indicator). env() = 0 without viewport-fit=cover; top via --td-safe-area-inset-block-start (v0.154.1). */
 	@supports (padding: max(0px)) {
 		:root {
-			--td-lb-bar-top: max(14px, env(safe-area-inset-top));
+			--td-lb-bar-top: max(14px, var(--td-safe-area-inset-block-start));
 			--td-lb-bar-side: max(14px, env(safe-area-inset-right));
 		}
 	}
@@ -4907,7 +4912,7 @@
 	@media (max-height: 500px) {
 		:root {
 			--td-lb-bar-pad: 3px;
-			--td-lb-bar-top: max(6px, env(safe-area-inset-top, 0px));
+			--td-lb-bar-top: max(6px, var(--td-safe-area-inset-block-start));
 			--td-lb-bar-side: max(8px, env(safe-area-inset-right, 0px));
 		}
 	}
@@ -6364,7 +6369,7 @@
 	   - inline: the anchored side adds its inset (a site `auto` → calc(auto + …) invalid → auto, same mechanism). A
 	     centred stack (start 50%, shift −50%) moves by half the start inset at most; max-width leaves room for both. */
 	.td-toasts {
-		top: max(var(--td-toast-top), calc(env(safe-area-inset-top, 0px) + 8px));
+		top: max(var(--td-toast-top), calc(var(--td-safe-area-inset-block-start) + 8px));
 		bottom: max(var(--td-toast-bottom), calc(env(safe-area-inset-bottom, 0px) + 8px));
 		inset-inline-start: calc(var(--td-toast-inline-start) + env(safe-area-inset-left, 0px));
 		inset-inline-end: calc(var(--td-toast-inline-end) + env(safe-area-inset-right, 0px));
@@ -6407,7 +6412,7 @@
 
 	/* block edge: the offset token, never closer than the safe-area inset + 8px (as v0.34) */
 	.td-toasts[data-placement^="top-"] {
-		top: max(var(--td-toast-offset-top), calc(env(safe-area-inset-top, 0px) + 8px));
+		top: max(var(--td-toast-offset-top), calc(var(--td-safe-area-inset-block-start) + 8px));
 		--_td-toast-from: translateY(calc(-1 * var(--td-toast-enter-shift)));
 	}
 
@@ -6488,7 +6493,7 @@
 		}
 
 		.td-toast-lane[data-edge="top"] {
-			top: max(var(--td-toast-offset-top), calc(env(safe-area-inset-top, 0px) + 8px));
+			top: max(var(--td-toast-offset-top), calc(var(--td-safe-area-inset-block-start) + 8px));
 			flex-direction: column-reverse;
 		}
 
@@ -7117,7 +7122,7 @@
 	   when the inset is 0. The body gets only the side insets, as the fallback of --td-modal-body-pad (an explicit
 	   bodyPadding still wins); its children space themselves. */
 	.td-modal--viewport .td-modal__header {
-		padding-top: calc(var(--td-space-sm) + env(safe-area-inset-top, 0px));
+		padding-top: calc(var(--td-space-sm) + var(--td-safe-area-inset-block-start));
 	}
 
 	.td-modal--viewport .td-modal__footer {
@@ -7194,7 +7199,7 @@
 		}
 
 		.td-modal--viewport .td-modal__header {
-			padding-top: calc(0.375rem + env(safe-area-inset-top, 0px));
+			padding-top: calc(0.375rem + var(--td-safe-area-inset-block-start));
 		}
 
 		.td-modal__footer {
@@ -10080,8 +10085,8 @@
 		/* a static backstop for the first frame (the JS sets the exact max-height from the visual viewport): the viewport
 		   minus the margins and the safe-area insets (a notch / home bar in landscape) */
 		max-inline-size: calc(100vw - 16px - env(safe-area-inset-left, 0px) - env(safe-area-inset-right, 0px));
-		max-block-size: calc(100vh - 16px - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px));
-		max-block-size: calc(100dvh - 16px - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px));
+		max-block-size: calc(100vh - 16px - var(--td-safe-area-inset-block-start) - env(safe-area-inset-bottom, 0px));
+		max-block-size: calc(100dvh - 16px - var(--td-safe-area-inset-block-start) - env(safe-area-inset-bottom, 0px));
 		padding: var(--td-cal-pad);
 		font-family: var(--td-font-sans);
 		font-size: var(--td-text-sm);
@@ -10170,7 +10175,7 @@
 		left: 0;
 		width: 0;
 		height: 0;
-		padding: env(safe-area-inset-top, 0px) env(safe-area-inset-right, 0px) env(safe-area-inset-bottom, 0px) env(safe-area-inset-left, 0px);
+		padding: var(--td-safe-area-inset-block-start) env(safe-area-inset-right, 0px) env(safe-area-inset-bottom, 0px) env(safe-area-inset-left, 0px);
 		margin: 0;
 		pointer-events: none;
 		visibility: hidden;
@@ -15234,7 +15239,7 @@
 
 	/* Safe areas: the panel touches the top, bottom and one side of the screen (notch / home indicator). */
 	.td-drawer__header {
-		padding-top: max(var(--td-space-sm), env(safe-area-inset-top, 0px));
+		padding-top: max(var(--td-space-sm), var(--td-safe-area-inset-block-start));
 	}
 
 	.td-drawer-root--end .td-drawer__panel {
@@ -20986,7 +20991,7 @@
 		}
 
 		.td-modal.td-crop-dialog .td-modal__header {
-			padding-top: calc(var(--td-space-sm) + env(safe-area-inset-top, 0px));
+			padding-top: calc(var(--td-space-sm) + var(--td-safe-area-inset-block-start));
 		}
 
 		.td-modal.td-crop-dialog .td-modal__footer {
@@ -21005,7 +21010,7 @@
 	@media (max-height: 500px) {
 		.td-modal.td-crop-dialog .td-modal__header {
 			min-height: 0;
-			padding-top: calc(var(--td-space-2xs) + env(safe-area-inset-top, 0px));
+			padding-top: calc(var(--td-space-2xs) + var(--td-safe-area-inset-block-start));
 			padding-bottom: var(--td-space-2xs);
 		}
 

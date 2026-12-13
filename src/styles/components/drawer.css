@@ -231,7 +231,7 @@
 
 	/* Safe areas: the panel touches the top, bottom and one side of the screen (notch / home indicator). */
 	.td-drawer__header {
-		padding-top: max(var(--td-space-sm), env(safe-area-inset-top, 0px));
+		padding-top: max(var(--td-space-sm), var(--td-safe-area-inset-block-start));
 	}
 
 	.td-drawer-root--end .td-drawer__panel {

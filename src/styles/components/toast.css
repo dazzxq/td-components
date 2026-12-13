@@ -240,7 +240,7 @@
 	   - inline: the anchored side adds its inset (a site `auto` → calc(auto + …) invalid → auto, same mechanism). A
 	     centred stack (start 50%, shift −50%) moves by half the start inset at most; max-width leaves room for both. */
 	.td-toasts {
-		top: max(var(--td-toast-top), calc(env(safe-area-inset-top, 0px) + 8px));
+		top: max(var(--td-toast-top), calc(var(--td-safe-area-inset-block-start) + 8px));
 		bottom: max(var(--td-toast-bottom), calc(env(safe-area-inset-bottom, 0px) + 8px));
 		inset-inline-start: calc(var(--td-toast-inline-start) + env(safe-area-inset-left, 0px));
 		inset-inline-end: calc(var(--td-toast-inline-end) + env(safe-area-inset-right, 0px));
@@ -283,7 +283,7 @@
 
 	/* block edge: the offset token, never closer than the safe-area inset + 8px (as v0.34) */
 	.td-toasts[data-placement^="top-"] {
-		top: max(var(--td-toast-offset-top), calc(env(safe-area-inset-top, 0px) + 8px));
+		top: max(var(--td-toast-offset-top), calc(var(--td-safe-area-inset-block-start) + 8px));
 		--_td-toast-from: translateY(calc(-1 * var(--td-toast-enter-shift)));
 	}
 
@@ -364,7 +364,7 @@
 		}
 
 		.td-toast-lane[data-edge="top"] {
-			top: max(var(--td-toast-offset-top), calc(env(safe-area-inset-top, 0px) + 8px));
+			top: max(var(--td-toast-offset-top), calc(var(--td-safe-area-inset-block-start) + 8px));
 			flex-direction: column-reverse;
 		}
 

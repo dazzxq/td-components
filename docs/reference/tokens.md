@@ -20,9 +20,13 @@ Giá trị mặc định lấy từ `src/styles/tokens.css` (light). Cột "Dark
 | `--td-gutter` | `16px` | Lề hai bên: site dùng cho bố cục; toast (lề + bề rộng tối đa) và loading (bề rộng tối đa) cũng đọc token này |
 | `--td-gap` | `24px` | Khoảng cách khối (dành cho site) |
 | [`--td-overlay-inset-block-start`](#overlay-inset-block-start) | `0px` | Chừa chỗ cho thanh cố định ở đầu trang: lớp phủ toàn viewport của kit bắt đầu dưới đó |
+| [`--td-safe-area-inset-block-start`](#safe-area-inset-block-start) | `env(safe-area-inset-top, 0px)` | Vùng an toàn phía trên mà lớp phủ của kit cộng thêm (tai thỏ); trang không dùng `viewport-fit=cover` có thể đặt `0px` |
 
 <a id="overlay-inset-block-start"></a>
 **`--td-overlay-inset-block-start` (0.152.0):** site có thanh `position: fixed`/`sticky` ở đầu `<body>` (dải cảnh báo, banner) đặt token này bằng chiều cao thanh, ví dụ `:root { --td-overlay-inset-block-start: var(--ds-critical-h); }`. Modal, drawer (kể cả nền mờ), lightbox, loading overlay và gốc toast (toast neo trên) bắt đầu dưới thanh và thấp đi tương ứng; mọi chiều cao tối đa theo viewport trừ cùng giá trị. Mặc định `0px`: không đổi gì. Không đụng dropdown / menu / popover / tooltip (neo theo phần tử), nút lên đầu trang và toast neo đáy. Chỉ chiều dọc, tính từ mép trên viewport; thanh phải cố định trong viewport, thanh cuộn đi thì không dùng token này.
+
+<a id="safe-area-inset-block-start"></a>
+**`--td-safe-area-inset-block-start` (0.154.1):** khoảng vùng an toàn phía trên (tai thỏ, thanh trạng thái) mà mọi lớp phủ của kit cộng thêm: header của modal `fullViewport` và cropper toàn màn hình, header drawer, toast neo trên, popover lịch (datetime picker) và thanh công cụ lightbox. Mặc định `env(safe-area-inset-top, 0px)`, tức giống hệt bản trước. Trang **không** khai báo `viewport-fit=cover` thì nội dung vốn đã nằm trong vùng an toàn, nhưng Safari iOS 26 vẫn báo inset trên khác 0 khi thanh công cụ thu nhỏ, nên header lớp phủ có một dải trống. Trang như vậy đặt `:root { --td-safe-area-inset-block-start: 0px; }`. Trang có `viewport-fit=cover` giữ mặc định. Chỉ áp cho cạnh trên; inset đáy và hai bên vẫn dùng `env()`.
 
 ### Chữ
 

@@ -26,6 +26,11 @@
 		/* v0.152: host token — a site bar fixed at the top (e.g. height of a sticky alert strip): the full-viewport layers
 		   (modal, drawer, lightbox, loading, toast root) start below it. 0px = unchanged. */
 		--td-overlay-inset-block-start: 0px;
+		/* v0.154.1: host token — the top safe-area inset every kit overlay adds (modal / drawer header, toast, calendar
+		   sheet, lightbox bar, cropper). Default = env(safe-area-inset-top). A page WITHOUT viewport-fit=cover sets it to
+		   0px when the browser still reports a top inset (iOS 26 Safari, minimized toolbar) and the overlay header gets an
+		   empty band. Top only; bottom / side insets keep env(). */
+		--td-safe-area-inset-block-start: env(safe-area-inset-top, 0px);
 		--td-gap: 24px;
 
 		/* ===== Type ===== */

@@ -78,7 +78,7 @@ khi bàn phím ảo đang mở (`visualViewport`).
 | Datetime picker | — | — | — | bánh xe 3 dòng |
 
 Mọi lớp phủ chạm mép màn hình cộng `env(safe-area-inset-*)` (tai thỏ, thanh home — cần
-`<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">` để giá trị khác 0).
+`<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">` để giá trị khác 0). Cạnh trên đọc qua token `--td-safe-area-inset-block-start` (mặc định `env(safe-area-inset-top, 0px)`); trang không dùng `viewport-fit=cover` có thể đặt `0px` khi trình duyệt vẫn báo inset trên ([Token](../reference/tokens.md#safe-area-inset-block-start)).
 
 ## Kiểm tra tự động
 

@@ -92,6 +92,8 @@ Site có thanh dính ở đầu `<body>` (dải cảnh báo, banner) cần lớp
 theo viewport giảm tương ứng. Mặc định `0px`. Dropdown / menu / popover neo theo phần tử nên không cần. Chi tiết:
 [Token](../reference/tokens.md#overlay-inset-block-start).
 
+Trang không khai báo `viewport-fit=cover` trong `<meta name="viewport">` mà thấy header modal / drawer có dải trống phía trên trên Safari iOS 26 (trình duyệt vẫn báo inset trên khi thanh công cụ thu nhỏ): đặt `:root { --td-safe-area-inset-block-start: 0px; }`. Trang có `viewport-fit=cover` giữ mặc định. Chi tiết: [Token](../reference/tokens.md#safe-area-inset-block-start).
+
 <a id="public-site-z-index"></a>
 ## Z-index
 

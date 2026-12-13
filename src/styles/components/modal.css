@@ -349,7 +349,7 @@
 	   when the inset is 0. The body gets only the side insets, as the fallback of --td-modal-body-pad (an explicit
 	   bodyPadding still wins); its children space themselves. */
 	.td-modal--viewport .td-modal__header {
-		padding-top: calc(var(--td-space-sm) + env(safe-area-inset-top, 0px));
+		padding-top: calc(var(--td-space-sm) + var(--td-safe-area-inset-block-start));
 	}
 
 	.td-modal--viewport .td-modal__footer {
@@ -426,7 +426,7 @@
 		}
 
 		.td-modal--viewport .td-modal__header {
-			padding-top: calc(0.375rem + env(safe-area-inset-top, 0px));
+			padding-top: calc(0.375rem + var(--td-safe-area-inset-block-start));
 		}
 
 		.td-modal__footer {

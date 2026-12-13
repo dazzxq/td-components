@@ -52,8 +52,8 @@
 		/* a static backstop for the first frame (the JS sets the exact max-height from the visual viewport): the viewport
 		   minus the margins and the safe-area insets (a notch / home bar in landscape) */
 		max-inline-size: calc(100vw - 16px - env(safe-area-inset-left, 0px) - env(safe-area-inset-right, 0px));
-		max-block-size: calc(100vh - 16px - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px));
-		max-block-size: calc(100dvh - 16px - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px));
+		max-block-size: calc(100vh - 16px - var(--td-safe-area-inset-block-start) - env(safe-area-inset-bottom, 0px));
+		max-block-size: calc(100dvh - 16px - var(--td-safe-area-inset-block-start) - env(safe-area-inset-bottom, 0px));
 		padding: var(--td-cal-pad);
 		font-family: var(--td-font-sans);
 		font-size: var(--td-text-sm);
@@ -142,7 +142,7 @@
 		left: 0;
 		width: 0;
 		height: 0;
-		padding: env(safe-area-inset-top, 0px) env(safe-area-inset-right, 0px) env(safe-area-inset-bottom, 0px) env(safe-area-inset-left, 0px);
+		padding: var(--td-safe-area-inset-block-start) env(safe-area-inset-right, 0px) env(safe-area-inset-bottom, 0px) env(safe-area-inset-left, 0px);
 		margin: 0;
 		pointer-events: none;
 		visibility: hidden;

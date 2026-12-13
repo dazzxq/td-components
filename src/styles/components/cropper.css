@@ -574,7 +574,7 @@
 		}
 
 		.td-modal.td-crop-dialog .td-modal__header {
-			padding-top: calc(var(--td-space-sm) + env(safe-area-inset-top, 0px));
+			padding-top: calc(var(--td-space-sm) + var(--td-safe-area-inset-block-start));
 		}
 
 		.td-modal.td-crop-dialog .td-modal__footer {
@@ -593,7 +593,7 @@
 	@media (max-height: 500px) {
 		.td-modal.td-crop-dialog .td-modal__header {
 			min-height: 0;
-			padding-top: calc(var(--td-space-2xs) + env(safe-area-inset-top, 0px));
+			padding-top: calc(var(--td-space-2xs) + var(--td-safe-area-inset-block-start));
 			padding-bottom: var(--td-space-2xs);
 		}
 
