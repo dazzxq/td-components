@@ -375,6 +375,7 @@ media grid / picker, tree chọn nhiều, multiselect, mục checkbox của menu
 | Token | Mặc định | Dùng cho |
 |---|---|---|
 | `--td-field-error` | `var(--td-color-error)` | Màu dòng lỗi `.td-field-error` của mọi control (hợp đồng lỗi) |
+| [`--td-field-inline-size`](../components/input-field.md#bề-rộng-cố-định---td-field-inline-size-01550) | không khai báo (`auto`; gốc `.td-field` native `100%`; stepper `--td-number-stepper-w`) | 0.155.0: bề rộng cố định của một `td-input-field` / `td-number-input` / `.td-field`; đặt trên chính field, không kế thừa |
 
 ### Icon
 

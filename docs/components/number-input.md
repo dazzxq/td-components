@@ -338,6 +338,7 @@ readonly) — nhìn y hệt input field. Thêm:
 | `--td-number-step-size` | `2.5rem` | 0.49.0: bề rộng nút − / + (≥ 44px trên cảm ứng) |
 | `--td-number-step-fg` | `var(--td-control-fg)` | 0.49.0: icon − / + (≥ 3.2:1; `aria-disabled` dùng màu disabled của nút, ≥ 2.2:1) |
 | `--td-number-stepper-w` | `9rem` | 0.49.0: bề rộng host ở chế độ `stepper` |
+| `--td-field-inline-size` | không khai báo → `auto` (`stepper`: `--td-number-stepper-w`) | 0.155.0: bề rộng cố định của host (độ dài / %, kẹp 100 % cha; không kế thừa; `full-width` thắng; `stepper`: thay `--td-number-stepper-w`). Xem [Bề rộng cố định](input-field.md#bề-rộng-cố-định---td-field-inline-size-01550) |
 
 Số căn **trái** (như mọi ô nhập — không đổi thói quen gõ), chữ số dạng bảng (`tabular-nums`).
 

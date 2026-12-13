@@ -353,10 +353,19 @@ Field nằm trong hàng flex (ô tìm kiếm + nút, thanh bộ lọc) mặc đ�
 - **Một tên cho mọi field**: boolean `full-width` (cùng tên với `<td-button full-width>`), trên `td-input-field`, `td-number-input`, `td-dropdown`, `td-datetime-picker`, `td-datetime-range`, `td-chip-input`, `td-tree-select`, `td-color-picker`, `td-scan-input`, `td-icon-picker`, `td-slider`, `td-rich-text`, `td-otp-input`, `td-dropzone`, `td-check-matrix`.
 - **Tác dụng**: `flex: 1 1 auto` + `justify-self: stretch` — trong hàng flex host giãn vào chỗ anh em để lại (anh em `flex: none` giữ nguyên bề rộng); trong grid có `justify-items: start` host phủ hết ô. `display: block` và `min-inline-size: 0` (co được trong track) vốn đã là mặc định nên không đổi.
 - **Mặc định không đổi**: không có attribute thì không rule nào khớp. Chỉ CSS (không render lại, đổi tại chỗ được, có tác dụng cả trước khi JS nạp vì SSR in sẵn attribute trên host).
-- **Không phải bề rộng cố định**: muốn field rộng đúng 16rem, đặt class của site lên host (`inline-size` / `flex-basis`). `full-width` chỉ nói "lấp hàng".
+- **Không phải bề rộng cố định**: muốn field rộng đúng 16rem, đặt token [`--td-field-inline-size`](#bề-rộng-cố-định---td-field-inline-size-01550) lên host. `full-width` chỉ nói "lấp hàng".
 - **Từ PHP**: option `full_width` (truthy) → host `full-width` ở `td_field`, `td_number_input`, `td_dropdown`, `td_multiselect`, `td_tree_select`, `td_datetime_picker` / `td_date`, `td_datetime_range`, `td_scan_input`, `td_color_picker`, `td_icon_picker`, `td_otp_input`, `td_dropzone`, `td_check_matrix` (chế độ element). Không truyền / falsy → markup y hệt cũ; `attrs` không đặt được attribute này. Bản native không có host (`td_field` / `td_number_input` không element): class `td-field--full` lên gốc `.td-field` (cùng tác dụng); `td_multiselect` / `td_scan_input` / `td_color_picker` / `td_otp_input` native là `<div>` không phải host của kit nên bỏ qua option.
 - **Không áp dụng** cho: `td-button` (đã có `full-width` riêng, nghĩa khác: nút rộng 100%), `td-choice-group` (có `stretch` cho thanh segmented), `td-media-field` (bề rộng theo `--td-media-field-w`), `td-checkbox` / `td-toggle` / `td-hint` / `td-action-button`.
 - Hàng flex xếp **cột** với `align-items` khác `stretch`: đặt `align-self: stretch` (hoặc `align-items: stretch`) cho host, `full-width` chỉ lo trục chính.
+
+<a id="bề-rộng-cố-định---td-field-inline-size-01550"></a>
+### Bề rộng cố định — `--td-field-inline-size` (0.155.0)
+
+Ô số lượng, mã… chỉ cần vài rem: đặt token lên **chính field** (host `td-input-field` / `td-number-input`, hoặc gốc `.td-field` của `td_field` / `td_number_input` native), không cần `inline-size` đè CSS kit. Ví dụ `.site-qty { --td-field-inline-size: 7rem; }` rồi `<td-number-input class="site-qty">` hoặc `td_number_input('qty', 1, ['class' => 'site-qty'])`.
+
+- **Giá trị**: độ dài / phần trăm (`7rem`, `50%`), kẹp ở 100 % cha (không tràn màn hẹp); từ khoá (`auto`) = chưa đặt. Chưa đặt: bề rộng y hệt trước (host `auto`, gốc native `100%`, stepper `--td-number-stepper-w`).
+- **Không kế thừa** (`@property`, `inherits: false`): đặt lên khung bao **không** thu field bên trong. `full-width` / `td-field--full` thắng token. `td-number-input[stepper]`: token thay `--td-number-stepper-w`.
+- **PHP element mode**: `class` nằm trên wrapper `.td-field` bên trong, nên nhắm host `#{id}-host { --td-field-inline-size: 7rem }`.
 
 ## Attribute
 
@@ -463,6 +472,7 @@ cũng được cập nhật (thay đổi bằng code không bị tính là ngư�
 | `--td-field-error` | `var(--td-color-error)` | Màu lỗi (viền, chữ lỗi, dấu `*`, bộ đếm khi đạt giới hạn). Dùng chung cho mọi control. |
 | `--td-field-radius-sm` / `-md` / `-lg` | `10px` / `12px` / `14px` | Bo góc theo size. |
 | `--td-field-h-sm` / `-md` / `-lg` | `32px` / `40px` / `48px` | Chiều cao theo size. |
+| `--td-field-inline-size` | không khai báo → `auto` (gốc `.td-field` native: `100%`) | Bề rộng cố định của **một** field (độ dài / %, kẹp ở 100 % cha; không kế thừa; `full-width` thắng). Đặt trên host / gốc `.td-field`: [Bề rộng cố định](#bề-rộng-cố-định---td-field-inline-size-01550). 0.155.0. |
 | `--td-field-autoresize-max` | khoảng 16 dòng | Chiều cao tối đa khi `autoresize` (không khai báo sẵn, đặt khi cần). |
 | `--td-field-affix-fg` | `var(--td-color-text-muted)` | Màu chữ / icon tiền tố / hậu tố (≥ 4.7:1 trên nền ô thường / focus / read-only / disabled — gate). Dùng chung với number-input (`--td-number-affix-fg` mặc định theo nó). 0.55.0. |
 | `--td-field-affix-gap` | `var(--td-space-2xs)` | Khoảng giữa affix và giá trị trong hộp. 0.55.0. |

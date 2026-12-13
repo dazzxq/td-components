@@ -12,6 +12,13 @@
  * label), `.td-field--always-float`, `.td-field--ph-label`; the raised / resting state is pure CSS (`:placeholder-shown`,
  * `:focus`, `:autofill`), identical before and after the upgrade.
  */
+/* K-DSU-7: the opt-in fixed inline size of ONE field (set on the host / the native `.td-field` root itself); not inherited, so a
+   token set on a wrapper never resizes the fields nested inside it (the inner `.td-field` of a host, a dropdown trigger, …) */
+@property --td-field-inline-size {
+	syntax: '*';
+	inherits: false;
+}
+
 @layer td.tokens {
 	:root {
 		--td-field-radius-sm: 10px;
@@ -109,6 +116,17 @@
 		flex: 1 1 auto;
 		justify-self: stretch;
 		min-inline-size: 0;
+	}
+
+	/* K-DSU-7: opt-in `--td-field-inline-size` (length / %, capped at the parent). Token unset => the var() is invalid at computed-value
+	   time => inline-size is `auto` (a host has no inline-size of its own) / `100%` for the native root (= its `width: 100%`): no change.
+	   `full-width` wins (its fill is the point of that attribute), so these rules skip it. */
+	td-input-field:not([full-width]) {
+		inline-size: min(var(--td-field-inline-size), 100%);
+	}
+
+	.td-field:not(.td-field--full) {
+		inline-size: min(var(--td-field-inline-size, 100%), 100%);
 	}
 
 	/* v0.25.0 safety net (ADR 0012): hand-written host before define → reserve one field height (no fake styling) */

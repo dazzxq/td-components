@@ -18,7 +18,7 @@ for (const [file, tag] of Object.entries(FILES)) {
     const css = readFileSync(new URL(`./components/${file}`, import.meta.url), 'utf8').replace(/\/\*[\s\S]*?\*\//g, '');
     const component = css.slice(css.indexOf('@layer td.component'));
     assert.ok(component.length > 20 && css.indexOf('@layer td.component') > -1);
-    const rules = [...component.matchAll(/([^{}]+)\{([^{}]*)\}/g)].filter((m) => m[1].includes('full-width') || m[1].includes('td-field--full'));
+    const rules = [...component.matchAll(/([^{}]+)\{([^{}]*)\}/g)].filter((m) => { const s = m[1].replace(/:not\((\[full-width\]|\.td-field--full)\)/g, ''); return s.includes('full-width') || s.includes('td-field--full'); }); // K-DSU-7: a `:not([full-width])` exclusion is not the opt-in rule
     assert.equal(rules.length, 1, 'exactly one rule');
     const [, sel, body] = rules[0];
     const parts = sel.split(',').map((s) => s.trim());
