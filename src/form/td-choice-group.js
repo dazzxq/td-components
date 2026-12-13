@@ -98,6 +98,8 @@ let _groupCounter = 0;
  * @attr {string} size - sm | md (default) | lg — segmented only (v0.52.0)
  * @attr {boolean} icon-only - segmented only (v0.52.0): labels become visually hidden names
  * @attr {boolean} stretch - segmented only (v0.53.1): the rail fills its container
+ * @attr {string} columns - segmented only: integer 2–12 → the segments lay out as an N-column wrapping grid (no one-row rail,
+ *   no horizontal scroll at normal widths); anything else = the default rail. Pure CSS (attribute selectors), works pre-upgrade
  * @attr {boolean} required / disabled
  * @attr {string} helper-text / error-text / aria-label
  * @property {Function|null} onChange - v0.122.0: called with the picked value right BEFORE the user `input` /
@@ -116,7 +118,7 @@ export class TdChoiceGroup extends TdFormElement {
   };
 
   static get observedAttributes() {
-    return [...super.observedAttributes, 'value', 'label', 'variant', 'size', 'icon-only', 'stretch', 'error-text',
+    return [...super.observedAttributes, 'value', 'label', 'variant', 'size', 'icon-only', 'stretch', 'columns', 'error-text',
       'aria-label'];
   }
 
@@ -169,6 +171,20 @@ export class TdChoiceGroup extends TdFormElement {
   _size() {
     const v = this.getAttribute('size');
     return SIZES.includes(v) ? v : 'md';
+  }
+
+  /** @private the `columns` grid width: an integer 2–12 on a segmented group, else 0 (= the default rail) */
+  _columns() {
+    if (this._variant() !== 'segmented') return 0;
+    const v = this.getAttribute('columns');
+    return v !== null && /^(?:[2-9]|1[0-2])$/.test(v) ? Number(v) : 0;
+  }
+
+  /** mirrors `columns` ('' = the default one-row rail). CSS only (attribute selectors) + a new layout decision. */
+  get columns() { return this.getAttribute('columns') ?? ''; }
+  set columns(v) {
+    if (v == null || v === false || String(v) === '') this.removeAttribute('columns');
+    else this.setAttribute('columns', String(v));
   }
 
   /** @private v0.52.0: the label of option `o` is visually hidden (icon-only segment with an icon) */
@@ -286,7 +302,7 @@ export class TdChoiceGroup extends TdFormElement {
         t?.focus({ preventScroll: true });
         return;
       }
-      if (!g.hasAttribute('data-overflow') || !r.classList?.contains('td-choice__input')) return;
+      if (!(g.hasAttribute('data-overflow') || this._columns()) || !r.classList?.contains('td-choice__input')) return;
       const face = r.parentElement?.querySelector(':scope > .td-choice__face');
       if (face) this._revealFace(face);
     });
@@ -359,6 +375,16 @@ export class TdChoiceGroup extends TdFormElement {
       g.removeAttribute('data-overflow');
       return;
     }
+    // `columns` grid: no measured levels, no data-layout / data-overflow. The grid may scroll INSIDE itself when N touch-size
+    // tracks do not fit (coarse pointer), and a scrollable element can enter the Tab order (Firefox): tabindex -1 keeps the
+    // radios the single Tab stop (a click on the rail is sent on to a radio, see focusin); focus scrolls natively
+    if (this._columns()) {
+      g.removeAttribute('data-layout');
+      g.removeAttribute('data-overflow');
+      g.setAttribute('tabindex', '-1');
+      return;
+    }
+    if (g.getAttribute('tabindex') === '-1' && !g.hasAttribute('data-overflow')) g.removeAttribute('tabindex');
     // the room = the host CONTENT box (fractional: the border-box rect minus borders and padding)
     const hcs = getComputedStyle(this);
     const avail = this.getBoundingClientRect().width - (parseFloat(hcs.borderLeftWidth) || 0) - (parseFloat(hcs.borderRightWidth) || 0)
@@ -455,6 +481,7 @@ export class TdChoiceGroup extends TdFormElement {
     }
     switch (name) {
       case 'stretch': // v0.53.1: CSS + a new decision (not structural)
+      case 'columns': // grid mode on / off: CSS + a new decision
         this._layoutSegments();
         return;
       case 'error-text':

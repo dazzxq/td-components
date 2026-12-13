@@ -51,7 +51,7 @@
   "src/form/td-check-matrix.js": {"icons": [], "notIcons": ["check", "circle", "close", "columns", "grid", "mouse", "restore", "table", "type"]},
   "src/form/td-checkbox.js": {"icons": ["check"], "notIcons": ["type"]},
   "src/form/td-chip-input.js": {"icons": ["close", "plus"], "notIcons": ["circle", "error", "key-option", "layers", "list", "search", "type"]},
-  "src/form/td-choice-group.js": {"icons": [], "notIcons": ["circle", "image", "key-option", "pointer", "type"]},
+  "src/form/td-choice-group.js": {"icons": [], "notIcons": ["circle", "columns", "image", "key-option", "pointer", "type"]},
   "src/form/td-color-picker.js": {"icons": ["close", "pipette"], "notIcons": ["file", "layers", "mouse", "type"]},
   "src/form/td-cropper.js": {"icons": ["zoom-out", "zoom-in", "crosshair", "rotate-ccw"], "notIcons": ["circle", "close", "crop", "error", "keyboard", "move", "pointer", "type"]},
   "src/form/td-datetime-picker.js": {"icons": ["calendar", "close"], "notIcons": ["layers", "type"]},

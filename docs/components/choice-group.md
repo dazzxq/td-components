@@ -252,6 +252,19 @@ minRail = Σ minᵢ + khung,   minᵢ = max(44 px khi cảm ứng / 0 khi chuộ
   đo. **Site tự sửa token hình học / font bằng CSS lúc chạy mà bề rộng host không đổi → gọi `el.relayout()`.**
 - Token kích thước ô (0.53.1): `--td-choice-seg-gap`, `--td-choice-seg-px`, `--td-choice-seg-font`, `--td-choice-seg-icon`,
   `--td-choice-seg-icon-gap` ([bảng token](#tuỳ-biến-giao-diện)). `sm` gọn hơn 0.52 (padding 6 px, icon 16 px, khe 4 px).
+- **Lưới nhiều cột — `columns="N"` (0.155.0):** thanh nhiều lựa chọn (bộ 12 icon, ô chọn mẫu) không xếp một hàng / không cuộn
+  ngang mà thành **lưới N cột, tự xuống hàng**. `columns` là số nguyên **2–12** (khác → bỏ qua, giữ thanh một hàng); property
+  `el.columns`; PHP `'columns' => 6`. Chỉ `segmented`.
+  - Rãnh lấp hết bề rộng host, N cột **bằng nhau**, nhãn tự xuống dòng trong ô; không đo `ResizeObserver` và không có `data-layout`.
+    Bo rãnh theo `--td-choice-seg-grid-radius` (mặc định `--td-radius-lg`; viên thuốc từng ô vẫn tròn).
+  - Thuần CSS (selector attribute `td-choice-group[columns="N"]`, CSP strict — không inline style) nên chạy cả trước khi JS tải
+    và với markup PHP in sẵn.
+  - Bàn phím không đổi: một điểm dừng Tab; ← ↑ / → ↓ đi **theo thứ tự DOM** (không nhảy theo hàng lưới), vòng ở hai đầu.
+  - Cảm ứng: mỗi cột rộng ≥ `--td-touch-min` (44 px); container hẹp hơn N cột cảm ứng thì **lưới cuộn ngang bên trong nó**
+    (trang không bao giờ tràn), rãnh khi đó `tabindex="-1"` để radio vẫn là điểm dừng Tab duy nhất.
+  ```html
+  <td-choice-group name="icon" label="Biểu tượng" variant="segmented" icon-only columns="6" value="i0"></td-choice-group>
+  ```
 - **Caption:** dùng `label="Giao diện"` (nhãn field nhìn thấy, cũng là tên của nhóm) thay `aria-label` khi muốn có chữ phía
   trên thanh — ví dụ sidebar. Trong menu tài khoản dùng `label` của **mục menu** (đừng đặt cả hai).
 
@@ -324,6 +337,7 @@ gửi form.
 | `size` | `sm` \| `md` \| `lg` | `md` | 0.52.0, chỉ `segmented`: chiều cao ô (32 / 40 / 48px; cảm ứng ≥ 44). |
 | `icon-only` | boolean | — | 0.52.0, chỉ `segmented`: nhãn ẩn trực quan (vẫn là tên truy cập). |
 | `stretch` | boolean | — | 0.53.1, chỉ `segmented`: thanh lấp cột chứa nó ([Bố cục ở chỗ hẹp](#bố-cục-ở-chỗ-hẹp-0531)). |
+| `columns` | số nguyên `2`–`12` | — | 0.155.0, chỉ `segmented`: các ô thành lưới N cột tự xuống hàng thay vì một hàng cuộn ngang (xem [mục 7](#7-thanh-chọn-segmented-0520)). Ngoài 2–12 / không phải số nguyên → bỏ qua. |
 | `required` / `disabled` | boolean | — | [Mục 3](#3-required); `disabled` khoá cả nhóm (cả `<fieldset disabled>` tổ tiên). |
 | `helper-text` / `error-text` | string | — | Ghi chú / lỗi dưới nhóm (error contract). 0.54.0: có lỗi thì ghi chú ẩn; nội dung giàu: `<td-hint>` con — [Hint](hint.md). |
 | `aria-label` | string | — | Tên khi không có `label`. |
@@ -341,6 +355,7 @@ gửi form.
 | `focus()` | | Focus điểm dừng Tab của nhóm. |
 | `relayout()` | `void` | 0.53.1, `segmented`: đo lại và chọn lại bậc bố cục ngay — cho thay đổi kit không tự thấy (site sửa token hình học / font bằng CSS mà bề rộng host giữ nguyên). |
 | `stretch` | `boolean` | 0.53.1: phản chiếu attribute `stretch`. |
+| `columns` | `string` | 0.155.0: phản chiếu attribute `columns` (`''` = không có; gán `''` / `null` gỡ attribute). Chỉ CSS + chọn lại bố cục, không dựng lại. |
 | `TdChoiceGroup.messages` | static | `valueMissing` "Vui lòng chọn một mục", `unavailable` "Hết hàng". |
 
 ## Event
@@ -374,6 +389,7 @@ gửi form.
 | `--td-choice-hint-fg` | `var(--td-color-text-muted)` | Dòng phụ / ghi chú / chữ gạch (≥ 4.7:1) |
 | `--td-choice-swatch-size` | `2rem` | Cỡ ô màu |
 | `--td-choice-swatch-edge` | `var(--td-color-border-strong)` | Vành trong của ô màu |
+| `--td-choice-face-white-space` | `inherit` (không đổi) | 0.155.0: `white-space` của mặt ô (`button` / `swatch` / `tiles`; `segmented` tự quản lý một dòng theo bậc bố cục). Đặt `nowrap` cho tên mẫu dài không bao giờ xuống dòng: `td-choice-group { --td-choice-face-white-space: nowrap; }` (token set trên host hoặc tổ tiên, không cần selector `.td-choice__face`) |
 | `--td-choice-seg-bg` | `var(--td-color-hover)` | 0.52.0 segmented: rãnh |
 | `--td-choice-seg-pill` | `var(--td-control-bg)` | 0.52.0: viên thuốc ô đang chọn |
 | `--td-choice-seg-ring` | `var(--td-color-text-muted)` | 0.52.0: vòng 1px quanh viên (≥ 3:1 với rãnh và viên — mực muted được bộ sinh palette giữ ≥ 4.7 trên rãnh hover và mọi bề mặt) |
@@ -381,6 +397,7 @@ gửi form.
 | `--td-choice-seg-h` | `2.5rem` (sm `2rem`, lg `3rem`) | 0.52.0: chiều cao ô (cảm ứng ≥ 44px) |
 | `--td-choice-seg-pad` / `--td-choice-seg-radius` | `3px` / `var(--td-radius-full)` | 0.52.0: đệm rãnh / bo. Viền focus của ô nằm trong đệm (`outline-offset = đệm − 2px`) để rãnh cuộn không cắt nó |
 | `--td-choice-seg-gap` | `2px` | 0.53.1: khe giữa các ô |
+| `--td-choice-seg-grid-radius` | `var(--td-radius-lg)` | 0.155.0: bo của rãnh khi dùng `columns` (rãnh nhiều hàng không nên bo viên thuốc) |
 | `--td-choice-seg-px` | `0.875rem` (sm `0.375rem`, lg `1.125rem`; `icon-only` `0.625rem`) | 0.53.1: padding ngang ô |
 | `--td-choice-seg-font` | `var(--td-text-sm)` (sm `text-xs`, lg `text-base`) | 0.53.1: cỡ chữ nhãn |
 | `--td-choice-seg-icon` | `1.25rem` (sm `1rem`) | 0.53.1: cỡ icon (ở `stacked` tự thu nhỏ cho vừa chiều cao ô) |
@@ -457,7 +474,7 @@ tất cả). Không khớp → vẽ lại an toàn ngay, giữ lựa chọn + fo
 | Phím | Tác dụng |
 |---|---|
 | Tab / Shift+Tab | Vào / ra nhóm — **một** điểm dừng (lựa chọn đang chọn; chưa chọn: lựa chọn đầu tiên chọn được) |
-| ← ↑ / → ↓ | Sang lựa chọn chọn được kế tiếp **và chọn nó**; vòng lại ở hai đầu; bỏ qua `disabled`, **vào** `unavailable` |
+| ← ↑ / → ↓ | Sang lựa chọn chọn được kế tiếp **và chọn nó**; vòng lại ở hai đầu; bỏ qua `disabled`, **vào** `unavailable`. Ở lưới `columns` vẫn theo **thứ tự DOM** (↑ ↓ không nhảy theo hàng) |
 | Space | Chọn lựa chọn đang focus |
 
 - Bàn phím và "n trên N" là **của trình duyệt** (radio native), kit chỉ tự vòng ở hai đầu (WebKit không vòng). Safari macOS:
@@ -478,7 +495,7 @@ tất cả). Không khớp → vẽ lại an toàn ngay, giữ lựa chọn + fo
 
 ## Cảm ứng
 
-- Mỗi lựa chọn ≥ 44 × 44 trên cảm ứng (swatch: vùng chạm 44 quanh ô 32, không chồng nhau; segmented: mọi `size`); chuột ≥ 24.
+- Mỗi lựa chọn ≥ 44 × 44 trên cảm ứng (swatch: vùng chạm 44 quanh ô 32, không chồng nhau; segmented: mọi `size`; lưới `columns`: cột ≥ 44, hẹp hơn thì lưới cuộn bên trong); chuột ≥ 24.
 - Hình nhấn chỉ đổi màu (`--td-color-pressed`); hover chỉ với chuột. Cuộn trang bắt đầu trên nhóm vẫn cuộn.
 
 Chuẩn chung: [Cảm ứng](../guides/touch.md).

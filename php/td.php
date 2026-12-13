@@ -10002,6 +10002,8 @@ namespace {
      * /^[a-z][a-z0-9-]{0,63}$/ and known to Td::icon(); otherwise ignored + counted); segmented shows no swatch / image and
      * the hint only as a description (never <td-tabs>: a tablist is navigation, this is a form value). v0.53.1 segmented:
      * `stretch` (bool) → host attribute `stretch` (the rail fills its container; the rest of the markup is unchanged).
+     * `columns` (int 2–12, segmented only; ignored otherwise or out of range) → host attribute `columns` (the segments lay out
+     * as an N-column wrapping grid instead of the one-row rail; the inner markup is unchanged).
      */
     function td_choice_group(string $name, array $options, string|int|null $value = null, array $o = []): string
     {
@@ -10111,6 +10113,10 @@ namespace {
         $segSize = $segmented && in_array($o['size'] ?? null, ['sm', 'md', 'lg'], true) ? $o['size'] : 'md';
         $iconOnly = $segmented && !empty($o['icon_only']);
         $stretch = $segmented && !empty($o['stretch']); // v0.53.1: the rail fills its container (host attribute only)
+        // `columns`: an int 2–12 (or its canonical decimal string) → host attribute only; anything else is ignored
+        $colsRaw = $o['columns'] ?? null;
+        $columns = $segmented && (is_int($colsRaw) || (is_string($colsRaw) && preg_match('/^(?:[2-9]|1[0-2])$/D', $colsRaw) === 1))
+            && (int) $colsRaw >= 2 && (int) $colsRaw <= 12 ? (string) (int) $colsRaw : null;
         $sel = $value === null ? '' : (string) $value;
         $current = null;
         foreach ($list as $it) {
@@ -10226,6 +10232,7 @@ namespace {
             'size' => $segmented && $segSize !== 'md' ? $segSize : null,
             'icon-only' => $iconOnly,
             'stretch' => $stretch,
+            'columns' => $columns,
             'required' => $required,
             'disabled' => $disabled,
             'helper-text' => $hint,

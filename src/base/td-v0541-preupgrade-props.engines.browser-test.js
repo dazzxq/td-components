@@ -387,6 +387,15 @@ const CASES = [
     props: () => ({ options: [{ value: 'a', label: 'A' }, { value: 'b', label: 'B' }], value: 'b' }),
   },
   {
+    // td-choice-group columns (segmented grid): mirrors the attribute, assigned before the upgrade
+    tag: 'td-choice-group', attrs: { label: 'Cột', variant: 'segmented' },
+    props: () => ({ options: [{ value: 'a', label: 'A' }, { value: 'b', label: 'B' }], columns: '2' }),
+    check(el) {
+      expect(el.getAttribute('columns')).to.equal('2');
+      expect(Object.prototype.hasOwnProperty.call(el, 'columns')).to.equal(false);
+    },
+  },
+  {
     tag: 'td-cropper', props: () => ({ presets: [{ label: 'Vuông', ratio: 1 }], crop: { normalized: { x: 0, y: 0, width: 0.5, height: 0.5 } },
       focalPoint: { x: 0.4, y: 0.6 }, focalOptional: true }),
     skip: ['crop'], // the getter needs a loaded image

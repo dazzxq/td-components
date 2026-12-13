@@ -955,6 +955,49 @@ async function chromiumSemantics(browser) {
       const unchecked = '#rsp-choice .td-choice__option[data-td-value="512"] .td-choice__face';
       expect(rest.split(' | ')[1] === 'none' && (await bgOf(page, unchecked)).split(' | ')[1] === 'none', 'a pressed / hover layer stuck after the tap');
     });
+    // segmented columns="N": on a coarse pointer a narrow container scrolls INSIDE the grid (tracks ≥ 44 px), the radios stay
+    // the single Tab stop (the rail is tabindex -1), the focused cell is revealed, the page does not move sideways
+    await it(tag, 'choice columns="6" in a narrow box: tracks ≥ 44 px, the grid scrolls inside, tabindex -1, a tap selects, no page overflow', async () => {
+      await load(page);
+      const st = await page.evaluate(async () => {
+        const w = document.createElement('div');
+        w.style.cssText = 'inline-size:200px';
+        const c = document.createElement('td-choice-group');
+        c.id = 'rsp-cols'; c.setAttribute('name', 'cols'); c.setAttribute('aria-label', 'Biểu tượng'); c.setAttribute('variant', 'segmented'); c.setAttribute('columns', '6');
+        w.append(c);
+        document.querySelector('#rsp-choice').before(w);
+        c.options = Array.from({ length: 12 }, (_, i) => ({ value: 'v' + i, label: 'Mục dài ' + (i + 1) }));
+        await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
+        c.scrollIntoView({ block: 'center' });
+        const rail = c.querySelector('.td-choice__options');
+        return { coarse: matchMedia('(pointer: coarse)').matches, tab: rail.getAttribute('tabindex'), layout: rail.hasAttribute('data-layout'),
+          tracks: getComputedStyle(rail).gridTemplateColumns.split(' ').length,
+          sizes: [...c.querySelectorAll('.td-choice__face')].map((f) => { const r = f.getBoundingClientRect(); return [r.width, r.height]; }),
+          scrolls: rail.scrollWidth > rail.clientWidth, sx: window.scrollX, over: document.documentElement.scrollWidth > window.innerWidth };
+      });
+      expect(st.coarse && st.tab === '-1' && !st.layout && st.tracks === 6 && st.scrolls && !st.over && st.sx === 0, `grid ${JSON.stringify({ ...st, sizes: undefined })}`);
+      expect(st.sizes.every(([w, h]) => w >= 43.5 && h >= 43.5), `cells ${JSON.stringify(st.sizes)}`);
+      const sel = '#rsp-cols .td-choice__option[data-td-value="v1"]';
+      const pt = await centre(page, sel);
+      await page.touchscreen.tap(pt.x, pt.y);
+      await page.waitForFunction(() => document.querySelector('#rsp-cols').value === 'v1', null, { timeout: 3000 }).catch(() => {});
+      const after = await page.evaluate(() => ({ value: document.querySelector('#rsp-cols').value, sx: window.scrollX }));
+      // keyboard: focus the checked radio, walk to an off-screen cell — it is revealed inside the grid's visible box
+      const kb = await page.evaluate(async () => {
+        const c = document.querySelector('#rsp-cols');
+        c.querySelector('input.td-choice__input:checked').focus();
+        return { tab: c.querySelector('.td-choice__options').getAttribute('tabindex') };
+      });
+      for (let i = 0; i < 9; i++) await page.keyboard.press('ArrowRight');
+      const vis = await page.evaluate(() => {
+        const c = document.querySelector('#rsp-cols');
+        const rail = c.querySelector('.td-choice__options').getBoundingClientRect();
+        const f = document.activeElement.parentElement.querySelector('.td-choice__face').getBoundingClientRect();
+        return { value: document.activeElement.value, inside: f.left >= rail.left - 0.5 && f.right <= rail.right + 0.5, sx: window.scrollX };
+      });
+      expect(kb.tab === '-1' && vis.value === 'v10' && vis.inside && vis.sx === 0, `keyboard ${JSON.stringify({ kb, vis })}`);
+      expect(after.value === 'v1' && after.sx === 0, `tap ${JSON.stringify(after)}`);
+    });
     // v0.87.0: variant="tiles" shares the option press / hover-gate rules (mounted for this case only)
     await it(tag, 'choice tile: pressed while the finger is down, a tap selects (one change), hover not sticky', async () => {
       await load(page);

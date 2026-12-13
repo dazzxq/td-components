@@ -156,6 +156,21 @@ export const SegmentedNarrow = {
   },
 };
 
+/** `columns="N"` (2–12): the segments lay out as an N-column wrapping grid; `--td-choice-face-white-space: nowrap` keeps one-line faces. */
+export const SegmentedColumns = {
+  render: () => `<div class="sb-stack">
+    <td-choice-group id="cg-cols-6" label="Biểu tượng" variant="segmented" icon-only columns="6" value="i0"></td-choice-group>
+    <td-choice-group id="cg-cols-3" label="Chế độ xem" variant="segmented" columns="3" value="list"></td-choice-group>
+  </div>`,
+  play: ({ canvasElement }) => {
+    const icons = ['menu', 'image', 'search', 'calendar', 'columns', 'sun', 'moon', 'menu', 'image', 'search', 'calendar', 'columns'];
+    canvasElement.querySelector('#cg-cols-6').options = icons.map((icon, i) => ({ value: 'i' + i, label: 'Biểu tượng ' + (i + 1), icon }));
+    canvasElement.querySelector('#cg-cols-3').options = [{ value: 'list', label: 'Danh sách', icon: 'menu' },
+      { value: 'grid', label: 'Lưới', icon: 'image' }, { value: 'cols', label: 'So sánh', icon: 'columns' },
+      { value: 'map', label: 'Bản đồ', icon: 'search' }, { value: 'cal', label: 'Lịch', icon: 'calendar' }];
+  },
+};
+
 /** v0.87.0: variant="tiles" — square tiles (icon above the label), radio keyboard like every variant. */
 export const Tiles = {
   name: 'Ô icon lớn (tiles)',
