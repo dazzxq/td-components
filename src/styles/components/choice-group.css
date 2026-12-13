@@ -567,6 +567,11 @@
 
 	/* the inline read restores the INLINE geometry explicitly — the rail may be measured while data-layout="stacked"
 	   (same specificity as the stacked rule, later in the file: this one wins) */
+	/* --td-choice-face-white-space is for button / swatch / tiles faces only: a segmented face keeps its own (level / columns) rules */
+	.td-choice--segmented .td-choice__face {
+		white-space: inherit;
+	}
+
 	.td-choice--segmented .td-choice__options[data-measuring="inline"] .td-choice__face {
 		--_td-seg-icon: var(--td-choice-seg-icon);
 
@@ -692,52 +697,53 @@
 		grid-auto-flow: row;
 		align-self: stretch;
 		width: 100%;
-		overflow: visible;
+		overflow-x: auto; /* tracks never go below 24px (mouse) / --td-touch-min (coarse): a narrower box scrolls INSIDE the grid */
+		overscroll-behavior-x: contain;
 		border-radius: var(--td-choice-seg-grid-radius, var(--td-radius-lg));
 	}
 
 	td-choice-group[columns="2"] > .td-choice--segmented > .td-choice__options {
-		grid-template-columns: repeat(2, minmax(0, 1fr));
+		grid-template-columns: repeat(2, minmax(24px, 1fr));
 	}
 
 	td-choice-group[columns="3"] > .td-choice--segmented > .td-choice__options {
-		grid-template-columns: repeat(3, minmax(0, 1fr));
+		grid-template-columns: repeat(3, minmax(24px, 1fr));
 	}
 
 	td-choice-group[columns="4"] > .td-choice--segmented > .td-choice__options {
-		grid-template-columns: repeat(4, minmax(0, 1fr));
+		grid-template-columns: repeat(4, minmax(24px, 1fr));
 	}
 
 	td-choice-group[columns="5"] > .td-choice--segmented > .td-choice__options {
-		grid-template-columns: repeat(5, minmax(0, 1fr));
+		grid-template-columns: repeat(5, minmax(24px, 1fr));
 	}
 
 	td-choice-group[columns="6"] > .td-choice--segmented > .td-choice__options {
-		grid-template-columns: repeat(6, minmax(0, 1fr));
+		grid-template-columns: repeat(6, minmax(24px, 1fr));
 	}
 
 	td-choice-group[columns="7"] > .td-choice--segmented > .td-choice__options {
-		grid-template-columns: repeat(7, minmax(0, 1fr));
+		grid-template-columns: repeat(7, minmax(24px, 1fr));
 	}
 
 	td-choice-group[columns="8"] > .td-choice--segmented > .td-choice__options {
-		grid-template-columns: repeat(8, minmax(0, 1fr));
+		grid-template-columns: repeat(8, minmax(24px, 1fr));
 	}
 
 	td-choice-group[columns="9"] > .td-choice--segmented > .td-choice__options {
-		grid-template-columns: repeat(9, minmax(0, 1fr));
+		grid-template-columns: repeat(9, minmax(24px, 1fr));
 	}
 
 	td-choice-group[columns="10"] > .td-choice--segmented > .td-choice__options {
-		grid-template-columns: repeat(10, minmax(0, 1fr));
+		grid-template-columns: repeat(10, minmax(24px, 1fr));
 	}
 
 	td-choice-group[columns="11"] > .td-choice--segmented > .td-choice__options {
-		grid-template-columns: repeat(11, minmax(0, 1fr));
+		grid-template-columns: repeat(11, minmax(24px, 1fr));
 	}
 
 	td-choice-group[columns="12"] > .td-choice--segmented > .td-choice__options {
-		grid-template-columns: repeat(12, minmax(0, 1fr));
+		grid-template-columns: repeat(12, minmax(24px, 1fr));
 	}
 
 	/* a long unbreakable label breaks inside its cell instead of widening the grid (the text + its bold-width twin) */
@@ -747,7 +753,7 @@
 	}
 
 	/* touch: a segment keeps the touch minimum (the face rule above) — tracks never go below it, so a container narrower than
-	   N touch tracks scrolls INSIDE the grid (the page never overflows, as in the default rail) */
+	   N touch tracks scrolls INSIDE the grid (the page never overflows, as in the default rail); the mouse minimum is 24px (above) */
 	@media (pointer: coarse) {
 		td-choice-group[columns="2"] > .td-choice--segmented > .td-choice__options {
 			grid-template-columns: repeat(2, minmax(var(--td-touch-min), 1fr));
@@ -791,11 +797,6 @@
 
 		td-choice-group[columns="12"] > .td-choice--segmented > .td-choice__options {
 			grid-template-columns: repeat(12, minmax(var(--td-touch-min), 1fr));
-		}
-
-		td-choice-group:is([columns="2"], [columns="3"], [columns="4"], [columns="5"], [columns="6"], [columns="7"], [columns="8"], [columns="9"], [columns="10"], [columns="11"], [columns="12"]) > .td-choice--segmented > .td-choice__options {
-			overflow-x: auto;
-			overscroll-behavior-x: contain;
 		}
 	}
 

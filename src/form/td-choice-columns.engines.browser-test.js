@@ -59,6 +59,26 @@ describe('td-choice-group --td-choice-face-white-space', () => {
   });
 });
 
+describe('td-choice-group segmented: token scope + mouse minimum', () => {
+  it('the face white-space token does not reach a segmented face (columns grid keeps wrapping)', async () => {
+    const el = group('name="a" aria-label="A" variant="segmented" columns="3" value="v0"', MANY.slice(0, 3), 300);
+    await wait(50);
+    const face = el.querySelector('.td-choice__face');
+    el.parentElement.style.setProperty('--td-choice-face-white-space', 'nowrap');
+    expect(cs(face).whiteSpace).to.equal('normal');
+  });
+
+  it('12 columns in a narrow box: tracks stay >= 24px and the grid scrolls inside itself', async () => {
+    const el = group('name="a" aria-label="A" variant="segmented" columns="12" value="v0"', MANY, 200);
+    await wait(50);
+    const widths = cs(rail(el)).gridTemplateColumns.split(' ').map(parseFloat);
+    expect(widths.length).to.equal(12);
+    expect(widths.every((w) => w >= 23.99)).to.equal(true);
+    expect(rail(el).scrollWidth > rail(el).clientWidth).to.equal(true);
+    expect(document.documentElement.scrollWidth <= document.documentElement.clientWidth).to.equal(true);
+  });
+});
+
 describe('td-choice-group segmented columns="N"', () => {
   it('default = unchanged: the one-row rail (inline grid, column flow, data-layout)', async () => {
     const el = group('name="a" aria-label="A" variant="segmented" value="v0"', MANY.slice(0, 3), 600);

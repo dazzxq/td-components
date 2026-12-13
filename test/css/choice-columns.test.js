@@ -12,9 +12,13 @@ test('face white-space token falls back to inherit (default unchanged)', () => {
   assert.match(css, /white-space: var\(--td-choice-face-white-space, inherit\)/);
 });
 
+test('the face white-space token is not applied to segmented faces (they keep their own level / columns rules)', () => {
+  assert.match(css, /\.td-choice--segmented \.td-choice__face \{\s*white-space: inherit;\s*\}/);
+});
+
 test('one fine-pointer and one coarse-pointer track rule per N = 2…12; nothing for 1 or 13', () => {
   for (let n = 2; n <= 12; n++) {
-    assert.ok(css.includes(`grid-template-columns: repeat(${n}, minmax(0, 1fr));`), `fine ${n}`);
+    assert.ok(css.includes(`grid-template-columns: repeat(${n}, minmax(24px, 1fr));`), `fine ${n}`);
     assert.ok(css.includes(`grid-template-columns: repeat(${n}, minmax(var(--td-touch-min), 1fr));`), `coarse ${n}`);
     assert.ok(css.includes(`td-choice-group[columns="${n}"] > .td-choice--segmented > .td-choice__options`), `selector ${n}`);
   }

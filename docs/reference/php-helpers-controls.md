@@ -181,7 +181,7 @@ xem [Hợp đồng SSR `button@1`](../components/button.md#hợp-đồng-ssr-but
 | `spellcheck` | `true` / `false` |
 | `autofocus` | `true` → attribute `autofocus` |
 | `id` | id của wrapper; control = `{id}-control`, nhãn `{id}-label`, ghi chú `{id}-note`, lỗi `{id}-error` |
-| `class` | class thêm trên wrapper `.td-field` (native: nơi site đặt `--td-field-inline-size`, xem [Bề rộng cố định](../components/input-field.md#bề-rộng-cố-định---td-field-inline-size-01550); element mode: nhắm host `#{id}-host`) |
+| `class` | class thêm: native trên gốc `.td-field`, element mode trên host (cả hai là nơi site đặt `--td-field-inline-size`, xem [Bề rộng cố định](../components/input-field.md#bề-rộng-cố-định---td-field-inline-size-01550)) |
 | `full_width` | 0.153.0: truthy → element mode: host `<td-input-field full-width>`; native: class `td-field--full` trên gốc `.td-field`. Chỉ CSS: field lấp hết hàng flex / ô grid ([Field vừa hàng](../components/input-field.md#field-vừa-hàng-full-width-01530)). Không truyền → markup y hệt cũ; `wrap_attrs` không đặt được attribute này |
 | `attrs` | attribute thêm trên **control** |
 | `wrap_attrs` | 0.145.0: mảng attribute thêm trên **wrapper** (native: `div.td-field`; element mode: host `<td-input-field>`) để site móc hook (`data-*`, `aria-*`) mà không cần thêm một `div`. Cùng danh sách tên cho phép và cách escape như `attrs` (không `on*`, `style`, tên URL); `id` / `class` (dùng option), `data-td-*` và — element mode — mọi tên component đọc từ host (`type`, `value`, `label`, `error-text`, `field-id`, `aria-label`…) bị bỏ. Không phải mảng → bỏ qua. Không dùng → markup giống từng byte |
