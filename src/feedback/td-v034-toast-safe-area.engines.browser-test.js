@@ -138,7 +138,8 @@ describe('v0.34.0 TdToast — horizontal safe area at every width (rule text)', 
     expect(/safe-area-inset-right/.test(end), `inset-inline-end: ${end}`).to.equal(true);
     const top = decl(rules, 'top').join(' | ');
     const bottom = decl(rules, 'bottom').join(' | ');
-    expect(/max\(/.test(top) && /safe-area-inset-top/.test(top), `top: ${top}`).to.equal(true);
+    // v0.154.1: the top inset reads the host token --td-safe-area-inset-block-start (default env(safe-area-inset-top, 0px))
+    expect(/max\(/.test(top) && /--td-safe-area-inset-block-start/.test(top), `top: ${top}`).to.equal(true);
     expect(/max\(/.test(bottom) && /safe-area-inset-bottom/.test(bottom), `bottom: ${bottom}`).to.equal(true);
   });
 });
