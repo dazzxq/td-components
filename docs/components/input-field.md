@@ -363,8 +363,8 @@ Field nằm trong hàng flex (ô tìm kiếm + nút, thanh bộ lọc) mặc đ�
 
 Ô số lượng, mã… chỉ cần vài rem: đặt token lên **chính field** (host `td-input-field` / `td-number-input`, hoặc gốc `.td-field` của `td_field` / `td_number_input` native), không cần `inline-size` đè CSS kit. Ví dụ `.site-qty { --td-field-inline-size: 7rem; }` rồi `<td-number-input class="site-qty">` hoặc `td_number_input('qty', 1, ['class' => 'site-qty'])`.
 
-- **Giá trị**: độ dài / phần trăm (`7rem`, `50%`), kẹp ở 100 % cha (không tràn màn hẹp); từ khoá (`auto`) = chưa đặt. Chưa đặt: bề rộng y hệt trước (host `auto`, gốc native `100%`, stepper `--td-number-stepper-w`).
-- **Không kế thừa** (`@property`, `inherits: false`): đặt lên khung bao **không** thu field bên trong. `full-width` / `td-field--full` thắng token. `td-number-input[stepper]`: token thay `--td-number-stepper-w`.
+- **Giá trị**: độ dài / phần trăm (`7rem`, `50%`), kẹp ở 100 % cha (không tràn màn hẹp); từ khoá (`auto`) không hợp lệ (field về `auto`), muốn bỏ token đặt `initial`. Chưa đặt: bề rộng y hệt trước (host `auto`, gốc native `100%`, stepper `--td-number-stepper-w`).
+- **Không kế thừa** (`@property`, `inherits: false`): đặt lên khung bao **không** thu field bên trong. `full-width` / `td-field--full` thắng token (stepper + `full-width` giữ 9rem như cũ). `td-number-input[stepper]`: token thay `--td-number-stepper-w`.
 - **PHP element mode**: `class` nằm trên wrapper `.td-field` bên trong, nên nhắm host `#{id}-host { --td-field-inline-size: 7rem }`.
 
 ## Attribute

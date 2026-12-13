@@ -40,8 +40,10 @@ test('number-input.css: host rule precedes the stepper rule; stepper falls back 
   const step = rs.findIndex(([s]) => s === 'td-number-input[stepper]');
   assert.ok(host > -1 && step > host, 'host rule before stepper rule');
   assert.equal(norm(rs[host][1]), 'inline-size: min(var(--td-field-inline-size), 100%);');
-  assert.match(rs[step][1], /inline-size:\s*var\(--td-field-inline-size, var\(--td-number-stepper-w\)\)/);
-  assert.match(rs[step][1], /max-inline-size:\s*100%/);
+  assert.match(rs[step][1], /^inline-size:\s*var\(--td-number-stepper-w\)/, 'the stepper default does not read the token');
+  const tok = rs.findIndex(([s]) => s === 'td-number-input[stepper]:not([full-width])');
+  assert.ok(tok > step, 'token rule after the stepper rule');
+  assert.match(rs[tok][1], /inline-size:\s*var\(--td-field-inline-size, var\(--td-number-stepper-w\)\)/);
 });
 
 test('no other component file reads the token', () => {

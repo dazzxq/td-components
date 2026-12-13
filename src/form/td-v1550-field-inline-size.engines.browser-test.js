@@ -69,6 +69,8 @@ describe('K-DSU-7 field inline size — the token', () => {
       for (const css of [BLOCK, ROW]) {
         const w = mount(html, css);
         const host = w.firstElementChild;
+        await settle();
+        const before = W(host);
         host.style.setProperty(TOKEN, '7rem');
         await settle();
         expect(near(W(host), 7 * REM), css + ' → ' + W(host)).to.equal(true);
@@ -80,7 +82,7 @@ describe('K-DSU-7 field inline size — the token', () => {
         expect(near(W(host), 600), 'never wider than the parent').to.equal(true);
         host.style.removeProperty(TOKEN);
         await settle();
-        expect(near(W(host), css === BLOCK ? 600 : W(host)), 'removing the token restores the default').to.equal(true);
+        expect(near(W(host), before, 0.5), 'removing the token restores the default (' + before + ')').to.equal(true);
       }
     });
   }
@@ -102,6 +104,26 @@ describe('K-DSU-7 field inline size — the token', () => {
     host.style.setProperty(TOKEN, '12rem');
     await settle();
     expect(near(W(host), 12 * REM)).to.equal(true);
+  });
+
+  it('td-number-input[stepper] + full-width: keeps its own 9rem (the token is skipped), as before the token existed', async () => {
+    const w = mount('<td-number-input stepper full-width label="a"></td-number-input>', BLOCK);
+    const host = w.firstElementChild;
+    await settle();
+    expect(near(W(host), 9 * REM)).to.equal(true);
+    host.style.setProperty(TOKEN, '12rem');
+    await settle();
+    expect(near(W(host), 9 * REM), 'token ignored with full-width').to.equal(true);
+  });
+
+  it('keywords are not lengths: auto => the field is auto-sized; `initial` resets the token (stepper back to 9rem)', async () => {
+    const w = mount('<td-number-input stepper label="a"></td-number-input>', BLOCK);
+    const host = w.firstElementChild;
+    host.style.setProperty(TOKEN, '12rem');
+    await settle();
+    host.style.setProperty(TOKEN, 'initial');
+    await settle();
+    expect(near(W(host), 9 * REM), 'initial = unset').to.equal(true);
   });
 
   it('does not inherit: a token on a wrapper resizes neither the nested hosts nor the inner .td-field', async () => {

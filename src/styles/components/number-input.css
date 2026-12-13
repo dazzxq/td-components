@@ -99,8 +99,13 @@
 	 * buttons keep their place but are hidden: no layout shift, no dead control.
 	 */
 	td-number-input[stepper] {
-		inline-size: var(--td-field-inline-size, var(--td-number-stepper-w)); /* K-DSU-7: the token replaces the 9rem default */
+		inline-size: var(--td-number-stepper-w);
 		max-inline-size: 100%;
+	}
+
+	/* K-DSU-7: the token replaces the 9rem default; with `full-width` the stepper keeps its own width (as before the token) */
+	td-number-input[stepper]:not([full-width]) {
+		inline-size: var(--td-field-inline-size, var(--td-number-stepper-w));
 	}
 
 	.td-number--stepper .td-number__box {
