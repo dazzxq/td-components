@@ -23,7 +23,7 @@ test('field.css: host + native root rules use the token, skip full-width, keep t
   const css = read('field.css');
   const comp = css.slice(css.indexOf('@layer td.component'));
   const hit = rules(comp).filter(([, b]) => b.includes('--td-field-inline-size'));
-  assert.deepEqual(hit.map(([s]) => s).sort(), ['.td-field:not(.td-field--full)', 'td-input-field:not([full-width])']);
+  assert.deepEqual(hit.map(([s]) => s).sort(), ['.td-field:where(:not(.td-field--full))', 'td-input-field:not([full-width])']);
   for (const [s, b] of hit) {
     assert.equal(b.split(';').filter(Boolean).length, 1, s + ' declares one property');
     if (s.startsWith('td-input-field')) assert.equal(norm(b), 'inline-size: min(var(--td-field-inline-size), 100%);'.replace(/;$/, ';'));

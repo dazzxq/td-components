@@ -125,10 +125,6 @@
 		inline-size: min(var(--td-field-inline-size), 100%);
 	}
 
-	.td-field:not(.td-field--full) {
-		inline-size: min(var(--td-field-inline-size, 100%), 100%);
-	}
-
 	/* v0.25.0 safety net (ADR 0012): hand-written host before define → reserve one field height (no fake styling) */
 	td-input-field:not(:defined):not([data-td-ssr]) {
 		display: block;
@@ -162,6 +158,13 @@
 		font-size: var(--td-text-sm);
 		line-height: var(--td-leading-normal);
 		color: var(--td-field-fg);
+	}
+
+	/* K-DSU-7 (native root of td_field / td_number_input; see the host rule above). Specificity (0,1,0) on purpose, placed after the base
+	   `.td-field { width: 100% }` so it wins that by order only: any (0,2,0) layout rule that sizes a .td-field-carrying element
+	   (`.td-setting-row__control > .td-number`, …) still wins, in every bundle / split-file order. Token unset => 100% = the base width. */
+	.td-field:where(:not(.td-field--full)) {
+		inline-size: min(var(--td-field-inline-size, 100%), 100%);
 	}
 
 	.td-field--sm {
