@@ -278,9 +278,62 @@ khung ảnh. Không có JS, không có custom element — chỉ cần `td.css`. 
 | `.td-skeleton--lines-2` / `--lines-3` | Thêm vào `--text`: 2 / 3 dòng. Từ 2 dòng trở lên, **dòng cuối rộng 60 %** (giống đoạn văn thật). Cần số dòng khác thì đặt `--td-skeleton-lines` (số nguyên) bằng CSS hoặc CSSOM. |
 | `.td-skeleton--circle` | Đĩa tròn (avatar), đường kính `--td-skeleton-size` (mặc định `2.5rem`); không co trong flex. |
 | `.td-skeleton--rect` | Khung media theo tỉ lệ `--td-skeleton-ratio` (mặc định `16 / 9`), rộng 100%. |
+| `.td-skeleton--w-25` / `--w-50` / `--w-75` | 0.156.0: thanh / dòng ngắn hơn, rộng 25 / 50 / 75 % của cha. Đi kèm khối trơn hoặc `--text` (không cần CSS của site, không `style="…"`). |
+| `.td-skeleton--field` | 0.156.0: ô nhập giả — cao `--td-skeleton-field-h` (`40px`), bo `--td-skeleton-field-radius` (`12px`): đúng khung `td-input-field` cỡ md. |
 
-Độ rộng: khối và dòng chữ chiếm 100% chiều ngang của cha; muốn ngắn hơn, đặt `width` bằng class của site (ví dụ
-`.card-title-skel { width: 40%; }`) — không dùng `style="…"`.
+Gọi tên theo hình: **line** = `.td-skeleton--text` (hoặc khối trơn `.td-skeleton` cho thanh mảnh), **block** = `.td-skeleton`
+trơn / `--rect`, **circle** = `--circle`, **form field** = `--field`, **card** = ghép `--rect` + `--text` (công thức dưới).
+Độ rộng mặc định vẫn là 100% của cha; muốn ngắn hơn dùng `--w-*`, hoặc (cần độ rộng khác 25 / 50 / 75) bọc trong một
+phần tử đã có chiều rộng — không dùng `style="…"`. Màu và vệt sáng theo `--td-color-skeleton` / `--td-color-sheen` nên
+tự đổi theo theme sáng / tối; `prefers-reduced-motion` tắt vệt sáng.
+
+### Công thức
+
+Quy ước chung: vùng đang tải mang `aria-busy="true"`, mỗi khối skeleton `aria-hidden="true"`, kèm **một** dòng chữ trạng thái
+cho trình đọc màn hình (`role="status"` + `.td-sr-only`) thay cho chữ "Đang tải cấu hình…". Khi dữ liệu về: thay nội dung
+và gỡ `aria-busy`.
+
+**Form cài đặt** (nhãn + ô nhập):
+
+```html
+<form aria-busy="true">
+  <p class="td-sr-only" role="status">Đang tải cấu hình…</p>
+  <div class="settings-field">
+    <span class="td-skeleton td-skeleton--w-25" aria-hidden="true"></span>      <!-- nhãn -->
+    <span class="td-skeleton td-skeleton--field" aria-hidden="true"></span>     <!-- ô nhập -->
+  </div>
+  <div class="settings-field">
+    <span class="td-skeleton td-skeleton--w-50" aria-hidden="true"></span>
+    <span class="td-skeleton td-skeleton--field" aria-hidden="true"></span>
+  </div>
+</form>
+```
+
+Khoảng cách giữa nhãn và ô là việc của layout site (`display: grid; gap`), như với form thật.
+
+**Card** (ảnh + tiêu đề + mô tả):
+
+```html
+<article class="card" aria-busy="true">
+  <p class="td-sr-only" role="status">Đang tải…</p>
+  <span class="td-skeleton td-skeleton--rect" aria-hidden="true"></span>
+  <span class="td-skeleton td-skeleton--w-75" aria-hidden="true"></span>
+  <span class="td-skeleton td-skeleton--text td-skeleton--lines-2" aria-hidden="true"></span>
+</article>
+```
+
+**Khối hàng bảng** (danh sách / bảng tự dựng; với [td-table](table.md) dùng `loading` có sẵn):
+
+```html
+<div class="rows" aria-busy="true">
+  <p class="td-sr-only" role="status">Đang tải danh sách…</p>
+  <div class="row" aria-hidden="true">                       <!-- lặp N lần; .row = flex + gap của site -->
+    <span class="td-skeleton td-skeleton--circle"></span>
+    <span class="td-skeleton td-skeleton--text"></span>
+    <span class="td-skeleton td-skeleton--w-25"></span>
+  </div>
+</div>
+```
 
 ```css
 /* CSS của site — không bọc trong @layer để thắng td.tokens */

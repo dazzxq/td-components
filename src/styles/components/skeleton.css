@@ -6,6 +6,10 @@
  *     .td-skeleton--lines-2 | --lines-3 more lines (sets --td-skeleton-lines; any integer works through CSSOM / CSS)
  *   .td-skeleton--circle                avatar disc, size --td-skeleton-size (default 2.5rem)
  *   .td-skeleton--rect                  media box, aspect ratio --td-skeleton-ratio (default 16 / 9)
+ *   .td-skeleton--w-25 | --w-50 | --w-75  v0.156.0: a shorter bar / line (25 / 50 / 75 % of the parent) — no site CSS, no
+ *                                       inline style; combine with the base or --text
+ *   .td-skeleton--field                 v0.156.0: a form-control box (height --td-skeleton-field-h = 40px, radius
+ *                                       --td-skeleton-field-radius = 12px: the td-input-field md box)
  * Shimmer: a light band (--td-skeleton-shine) sweeping over --td-skeleton-bg every --td-skeleton-dur; reduced motion →
  * static; forced colours → GrayText. The markup carries `aria-hidden="true"` (decorative) and the region being loaded
  * `aria-busy="true"` — the site's job (docs).
@@ -19,6 +23,8 @@
 		--td-skeleton-gap: 0.5rem;
 		--td-skeleton-size: 2.5rem;
 		--td-skeleton-ratio: 16 / 9;
+		--td-skeleton-field-h: 40px; /* v0.156.0: --field box = the td-input-field md box (--td-field-h-md, a fixed 40px) */
+		--td-skeleton-field-radius: 12px; /* = --td-field-radius-md; own tokens keep the per-component CSS closure empty */
 	}
 
 	/* v0.42.0 (QĐ15, ADR 0020): colour / shadow tokens re-resolve in every theme scope */
@@ -87,6 +93,16 @@
 	.td-skeleton--rect {
 		height: auto;
 		aspect-ratio: var(--td-skeleton-ratio);
+	}
+
+	/* v0.156.0 (dcms2): additive width + form-control shapes. Nothing above changes; sites need no override CSS. */
+	.td-skeleton--w-25 { width: 25%; }
+	.td-skeleton--w-50 { width: 50%; }
+	.td-skeleton--w-75 { width: 75%; }
+
+	.td-skeleton--field {
+		height: var(--td-skeleton-field-h);
+		border-radius: var(--td-skeleton-field-radius);
 	}
 
 	@keyframes td-skeleton-shimmer {

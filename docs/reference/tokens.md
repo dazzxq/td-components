@@ -390,7 +390,7 @@ media grid / picker, tree chọn nhiều, multiselect, mục checkbox của menu
 
 Từ 0.27.0, khai báo trong `skeleton.css`. Dùng cho class `.td-skeleton` ([Loading › Skeleton](../components/loading.md#skeleton-khối-giữ-chỗ-thuần-css))
 và hàng đang tải của td-table (`--td-table-skeleton` / `--td-table-sheen` trỏ vào hai token màu đầu). Dark không đổi
-token nào ở đây: màu tự theo `--td-color-skeleton` / `--td-color-sheen`.
+token nào ở đây: màu tự theo `--td-color-skeleton` / `--td-color-sheen`. 
 
 | Token | Mặc định | Dùng cho |
 |---|---|---|
@@ -403,6 +403,8 @@ token nào ở đây: màu tự theo `--td-color-skeleton` / `--td-color-sheen`.
 | `--td-skeleton-gap` | `0.5rem` | Khoảng cách giữa các dòng |
 | `--td-skeleton-size` | `2.5rem` | Đường kính `--circle` |
 | `--td-skeleton-ratio` | `16 / 9` | Tỉ lệ khung `--rect` |
+| `--td-skeleton-field-h` | `40px` | 0.156.0: chiều cao `--field` (ô nhập giả, = `td-input-field` md 40px) |
+| `--td-skeleton-field-radius` | `12px` | 0.156.0: bo góc `--field` (= `--td-field-radius-md`) |
 | `--td-skeleton-lines` | `1` | Số dòng `--text`; đặt trên **phần tử** (`.td-skeleton` đặt lại giá trị này, `--lines-2` / `--lines-3` = `2` / `3`), ghi đè ở `:root` không có tác dụng |
 
 ### Bề mặt nổi (`--td-glass-*`)

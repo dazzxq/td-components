@@ -1510,6 +1510,8 @@
     "@color-scheme": "dark"
   },
   "added": {
+    "--td-skeleton-field-h": { "light": "40px", "dark": "40px", "why": "v0.156.0 .td-skeleton--field: chiều cao ô nhập giả (= --td-field-h-md)" },
+    "--td-skeleton-field-radius": { "light": "12px", "dark": "12px", "why": "v0.156.0 .td-skeleton--field: bo góc ô nhập giả (= --td-field-radius-md)" },
     "--td-safe-area-inset-block-start": { "light": "0px", "dark": "0px", "why": "v0.154.1 token host: inset an toàn phía trên của lớp phủ; mặc định env(safe-area-inset-top, 0px) (0 trên máy tính); trang không viewport-fit=cover đặt 0px (iOS 26)" },
     "--td-overlay-inset-block-start": { "light": "0px", "dark": "0px", "why": "v0.152 token host: lớp phủ toàn viewport bắt đầu dưới thanh cố định đầu trang (dsuite Critical Bar); 0px = không đổi" },
     "--td-setting-row-control-w": { "light": "18rem", "dark": "18rem", "why": "v0.145.0 .td-setting-row (ADR 0053): bề rộng control rộng cạnh nhãn" },

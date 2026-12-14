@@ -126,7 +126,8 @@ Kích thước theo **ô chứa**, không theo viewport (card không có `@media
 <div class="td-skeleton td-skeleton--rect"></div>   <!-- với --td-skeleton-ratio: var(--td-card-ratio) -->
 ```
 
-Đặt `--td-skeleton-ratio: var(--td-card-ratio)` trong CSS của site để ô chờ cùng tỉ lệ với card.
+Đặt `--td-skeleton-ratio: var(--td-card-ratio)` trong CSS của site để ô chờ cùng tỉ lệ với card. Công thức card / form / hàng
+đầy đủ (kèm `--w-*`, `--field`): [Loading › Skeleton › Công thức](loading.md#công-thức).
 
 ## PHP `td_card()`
 

@@ -4764,6 +4764,17 @@
         ".td-skeleton--circle",
         ".td-skeleton--rect"
       ]
+    },
+    {
+      "state": "sizes",
+      "markup": "<div><span class=\"td-skeleton td-skeleton--w-25\" aria-hidden=\"true\"></span><span class=\"td-skeleton td-skeleton--w-50\" aria-hidden=\"true\"></span><span class=\"td-skeleton td-skeleton--w-75\" aria-hidden=\"true\"></span><span class=\"td-skeleton td-skeleton--field\" aria-hidden=\"true\"></span></div>",
+      "selectors": [
+        ".td-skeleton--w-25",
+        ".td-skeleton--w-50",
+        ".td-skeleton--w-75",
+        ".td-skeleton--field"
+      ],
+      "selectorNote": "v0.156.0: additive width + form-control modifiers; the existing states are unchanged"
     }
   ],
   "td-tree": [
