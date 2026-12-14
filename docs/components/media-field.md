@@ -401,6 +401,7 @@ X / cắt là nút tròn nằm trong góc khung). Khung ảnh không bao giờ r
 | `adapter` | `MediaPickerAdapter \| null` | Adapter riêng cho field |
 | `pickerOptions` | `Partial<OpenMediaPickerOptions>` | Option riêng khi mở picker (trừ `selection`) |
 | `thumbLoader` | `undefined \| false \| object` | 0.112: ảnh xem trước đi qua [thumb loader](thumb-loader.md) (ngân sách WAF chung của host ảnh, thử lại, không hiện icon ảnh vỡ). Mặc định bật; `false` → như 0.111; object → cấu hình broker (`configureThumbBudget`, vd `{ budgetKey: 'cdn', wafBudget: { limit: 2000 } }`). Gán được trước khi định nghĩa element; đổi khi đang chạy thì áp ngay |
+| `focus(options?)` | `(FocusOptions?) => void` | Focus **nút mở** (`.td-media-field__open`), như `<label for>` bên ngoài; field `disabled` thì không focus được. Dùng khi form cần đưa focus về field (vd. lỗi `required`). Có sẵn từ trước, không cần code riêng |
 | `setError(msg)` / `clearError()` / `errorMessage` | | Hợp đồng lỗi |
 | `form`, `validity`, `validationMessage`, `willValidate`, `checkValidity()`, `reportValidity()` | | Như control native |
 | `TdMediaField.labels` | static | Nhãn (dưới) |

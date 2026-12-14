@@ -64,7 +64,7 @@ Dòng **con** phụ thuộc một công tắc cha: cha tắt thì dòng con vẫ
   `input[type=number]`, `input[type=checkbox]`. Mọi thứ khác = rộng. Bọc control trong thêm một thẻ thì mất nhận diện: dùng modifier bên dưới.
   Trình duyệt không có `:has()` (Chrome 102–104) luôn xếp chồng ở màn hẹp (mặc định an toàn).
 - Modifier để host ép tay: `.td-setting-row--stack` (control luôn ở hàng riêng, full width), `.td-setting-row--inline` (control luôn cạnh nhãn, tối đa 60% bề rộng).
-  `.td-setting-row--child`: dòng con, thụt vào `--td-setting-row-indent`, không có đường kẻ phía trên.
+  `.td-setting-row--child`: dòng con, thụt vào `--td-setting-row-indent`, không có đường kẻ phía trên. Con của con: [nhiều cấp thụt](#nhiều-cấp-thụt).
 - Giữa hai hàng liền nhau có một đường kẻ mảnh (`--td-setting-row-divider`); không nền, không bóng ([Minimal surfaces](../internal/design/liquid-glass.md)).
 
 ### Dòng con phụ thuộc công tắc cha
@@ -106,7 +106,7 @@ td_setting_row(string $label, string|TdTrustedHtml $control, array $o = []): str
 | `hint_id` | id của gợi ý (mặc định `{id}-hint` khi hàng có `id`); site tự nối `aria-describedby` vào control |
 | `for` | id của control **native** → nhãn là `<label for>` (chạm nhãn bật / focus control; vùng chạm lớn hơn) |
 | `id`, `class`, `attrs` | id / class thêm / attribute thêm; `class`, `id`, `aria-disabled`, `data-td-*` trong `attrs` bị bỏ |
-| `child` | `true` → `.td-setting-row--child` |
+| `child` | `true` → `.td-setting-row--child` (cấp 1). Số nguyên `2`..: cấp đó (kẹp tối đa `6`), thêm `data-td-level="N"` ([nhiều cấp thụt](#nhiều-cấp-thụt)); `1` và giá trị truthy khác như `true`, không thêm attribute |
 | `layout` | `'stack'` / `'inline'` → modifier tương ứng; giá trị khác = tự nhận |
 | `depends` | id công tắc cha → `data-td-depends` |
 | `depends_on` | (mặc định `true`) trạng thái ban đầu của cha. `false` → hàng in sẵn `aria-disabled="true"` và fieldset khoá có `disabled`: **khoá được cả khi không có JS**. Binder mở fieldset đó khi cha bật. Có `depends` hợp lệ thì ô control **luôn** là `<fieldset class="td-setting-row__control" data-td-row-lock>` với legend kit đứng đầu (disabled chỉ khi `depends_on` false); không `depends` thì vẫn là `div`. Cần `depends` hợp lệ |
@@ -114,13 +114,45 @@ td_setting_row(string $label, string|TdTrustedHtml $control, array $o = []): str
 id-like option (`id`, `for`, `depends`, `hint_id`) có khoảng trắng hoặc rỗng bị bỏ. Control **element mode** (`td_toggle` có `element`) có `id` ở host; control
 native có `id` ở input: `for` chỉ dùng được với control native.
 
+### Nhiều cấp thụt
+
+Dòng con của dòng con (0.158.0): thêm `data-td-level="N"` cạnh `.td-setting-row--child`; thụt = `--td-setting-row-indent × N`. Không đặt thì như cũ (một cấp, không đổi
+gì cho site hiện tại). Kit định nghĩa sẵn `N` = 2..6; `data-td-level` không có tác dụng nếu hàng thiếu `--child`.
+
+```html
+<div class="td-setting-row td-setting-row--child" data-td-depends="draft">…</div>
+<div class="td-setting-row td-setting-row--child" data-td-level="2" data-td-depends="keep">…</div>
+```
+
+```php
+<?= td_setting_row('Số bản nháp giữ lại', $control, ['child' => 1, 'depends' => 'draft']) ?>
+<?= td_setting_row('Thư mục lưu', $control2, ['child' => 2, 'depends' => 'keep']) ?>   // child: 2 → data-td-level="2"
+```
+
+Sâu hơn 6, hoặc site muốn tự tính cấp: đặt chính token trên hàng bằng CSSOM (không dùng `style=""`, hợp CSP):
+`row.style.setProperty('--td-setting-row-level', '7')`. Token nhận mọi số không đơn vị, không giới hạn. Tránh đặt `--td-setting-row-level` trên
+phần tử cha của nhiều hàng (token kế thừa, mọi hàng `--child` bên trong sẽ lấy cấp đó).
+
+### Hàng đứng sau một khối không phải hàng (ví dụ lưới)
+
+`.td-setting-row` chỉ vẽ đường kẻ giữa **hai hàng liền nhau**. Hàng đứng sau một khối khác (lưới, bảng, form con…) không có đường kẻ phía trên; kit **không**
+có modifier cho việc này. Site vẽ bằng chính token của kit trên wrapper của mình, không ghi đè CSS của kit:
+
+```css
+/* của site: đường kẻ dùng đúng màu theme của kit, đổi token thì đổi theo */
+.my-settings__grid + .td-setting-row {
+  border-block-start: 1px solid var(--td-setting-row-divider);
+}
+```
+
 ## Token CSS
 
 | Token | Mặc định | Vai trò |
 |---|---|---|
 | `--td-setting-row-pad-y` | `--td-space-sm` | đệm trên / dưới |
 | `--td-setting-row-gap` | `--td-space-md` | khoảng giữa text và control |
-| `--td-setting-row-indent` | `--td-space-lg` | thụt của `--child` |
+| `--td-setting-row-indent` | `--td-space-lg` | thụt của `--child` (mỗi cấp) |
+| `--td-setting-row-level` | không khai báo (dự phòng `1`) | 0.158.0: số **không đơn vị**, bội số của thụt: `padding-inline-start = indent × level`. Thường đặt bằng `data-td-level`; cấp sâu hơn 6 hoặc luật của site thì đặt chính token (CSSOM) |
 | `--td-setting-row-control-w` | `18rem` | bề rộng control rộng cạnh nhãn |
 | `--td-setting-row-narrow-w` | `8rem` | bề rộng ô số cạnh nhãn |
 | `--td-setting-row-label-fg` | `--td-color-text` | màu nhãn |

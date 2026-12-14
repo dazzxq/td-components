@@ -412,6 +412,13 @@ describe('td-media-field — form value', () => {
     expect(document.activeElement === openBtn(el)).to.equal(true);
   });
 
+  it('field.focus() → focus on the open button (K-DCMS-15)', () => {
+    const { el } = mk({ name: 'hero' });
+    el.focus();
+    expect(document.activeElement === openBtn(el)).to.equal(true);
+    expect(document.activeElement.classList.contains('td-media-field__open')).to.equal(true);
+  });
+
   it('alt edits → FormData + host input / change; the native events of the alt input do not leak', () => {
     const { el, form } = mk({ name: 'hero', usage: true, value: 'm1' });
     const c = counter(el);

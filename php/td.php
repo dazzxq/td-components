@@ -2901,7 +2901,7 @@ namespace {
      * Options: hint (string TEXT | TdTrustedHtml), hint_id (default `{id}-hint` when the row has an id), for (id of a
      * NATIVE control → the label is `<label for>`, tapping it focuses / toggles the control), id, class, attrs
      * (allowlisted; `class` / `id` / `aria-disabled` / data-td-* are reserved and dropped), child (bool: indented
-     * dependent row), layout ('stack' | 'inline': force the narrow-screen placement; anything else = auto by control type),
+     * dependent row; an int >= 2 = that nesting level, clamped to 6 → `data-td-level`; true / 1 = level 1, no attribute), layout ('stack' | 'inline': force the narrow-screen placement; anything else = auto by control type),
      * depends (id of the parent toggle → `data-td-depends`; the JS binder `bindSettingRows` keeps the row in sync),
      * depends_on (bool, default true = the parent is ON; false → the row prints locked WITHOUT JS: `aria-disabled="true"`
      * + the fieldset disabled). With a valid `depends` the control cell is ALWAYS `<fieldset class="td-setting-row__control"
@@ -2922,6 +2922,8 @@ namespace {
         $depends = $idOk($o['depends'] ?? null);
         $locked = $depends !== null && array_key_exists('depends_on', $o) && !$o['depends_on'];
         $layout = in_array($o['layout'] ?? null, ['stack', 'inline'], true) ? $o['layout'] : null;
+        // `child`: true = one level; an int >= 2 = that nesting level (clamped to 6) -> data-td-level
+        $level = is_int($o['child'] ?? null) && $o['child'] >= 2 ? min($o['child'], 6) : null;
         $class = 'td-setting-row' . (!empty($o['child']) ? ' td-setting-row--child' : '')
             . ($layout !== null ? ' td-setting-row--' . $layout : '') . Td::classTokens($o['class'] ?? null);
 
@@ -2947,6 +2949,7 @@ namespace {
             'class' => $class,
             'id' => $id,
             'data-td-depends' => $depends,
+            'data-td-level' => $level !== null ? (string) $level : null,
             'aria-disabled' => $locked ? 'true' : null,
         ], $taken);
         $extra = is_array($o['attrs'] ?? null) ? $o['attrs'] : [];

@@ -2,7 +2,7 @@
  * .td-setting-row (v0.145.0, ADR 0053) — CSS-only settings row for a settings page: label + hint on the inline-start side, the
  * control on the inline-end side, centred on the block axis. No custom element, no JS needed for the layout (php: td_setting_row).
  * Tree: .td-setting-row > .td-setting-row__text (> __label, __hint) + .td-setting-row__control (the site's control).
- * Modifiers: --child (indented dependent row), --stack (control always on its own full-width row), --inline (control
+ * Modifiers: --child (indented dependent row; deeper levels: data-td-level="2".."6" or --td-setting-row-level), --stack (control always on its own full-width row), --inline (control
  * always beside the label, even narrow). [aria-disabled="true"] = a dependent row whose parent toggle is off (binder:
  * src/utils/setting-row.js; or printed by td_setting_row): the label / hint dim by COLOUR (never element opacity, as button.css);
  * the controls carry their own disabled look.
@@ -51,9 +51,17 @@
 		border-block-start: 1px solid var(--td-setting-row-divider);
 	}
 
+	/* v0.158.0: multi-level indent. The level is --td-setting-row-level (unitless, default 1 via the fallback, so a plain --child is unchanged);
+	   data-td-level="2".."6" sets it without a style attribute; a deeper level (or a site rule) sets the token itself through CSSOM */
 	.td-setting-row--child {
-		padding-inline-start: var(--td-setting-row-indent);
+		padding-inline-start: calc(var(--td-setting-row-indent) * var(--td-setting-row-level, 1));
 	}
+
+	.td-setting-row[data-td-level="2"] { --td-setting-row-level: 2; }
+	.td-setting-row[data-td-level="3"] { --td-setting-row-level: 3; }
+	.td-setting-row[data-td-level="4"] { --td-setting-row-level: 4; }
+	.td-setting-row[data-td-level="5"] { --td-setting-row-level: 5; }
+	.td-setting-row[data-td-level="6"] { --td-setting-row-level: 6; }
 
 	.td-setting-row__text {
 		display: grid;

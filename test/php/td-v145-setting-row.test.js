@@ -76,6 +76,19 @@ describe('php/td.php — td_setting_row (v0.145.0)', opts, () => {
     assert.match(row('L', 'x', { child: 0 }), /^<div class="td-setting-row">/);
   });
 
+  test('child level (K-DCMS-08): int >= 2 → data-td-level (clamped to 6); true / 1 / non-int = level 1, byte-identical, no attribute', () => {
+    const base = row('L', 'x', { child: true });
+    assert.match(base, /^<div class="td-setting-row td-setting-row--child">/);
+    for (const child of [1, '1', '3', 2.5, 'yes']) assert.equal(row('L', 'x', { child }), base, JSON.stringify(child));
+    assert.equal(row('L', 'x', { child: 2 }), base.replace('--child">', '--child" data-td-level="2">'));
+    assert.match(row('L', 'x', { child: 3, id: 'r', depends: 'p' }), /^<div class="td-setting-row td-setting-row--child" id="r" data-td-depends="p" data-td-level="3">/);
+    assert.match(row('L', 'x', { child: 99 }), / data-td-level="6">/);
+    for (const child of [0, false, null]) assert.doesNotMatch(row('L', 'x', { child }), /data-td-level|--child/);
+    assert.equal(row('L', 'x', { child: -3 }), base); // truthy as before: level 1
+    // data-td-* stays reserved: attrs cannot forge a level
+    assert.doesNotMatch(row('L', 'x', { attrs: { 'data-td-level': '4' } }), /data-td-level/);
+  });
+
   test('depends → ALWAYS the control cell as the lock fieldset (kit legend first); depends_on:false adds aria-disabled + fieldset[disabled]; no valid depends → plain div cell', () => {
     const LEG = '<legend class="td-setting-row__lock-legend" hidden></legend>';
     const locked = row('L', '<i>c</i>', { depends: 'p', depends_on: false }, { control: true });

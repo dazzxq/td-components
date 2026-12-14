@@ -133,6 +133,44 @@ describe('v0.145.0 .td-setting-row layout', () => {
   });
 });
 
+describe('K-DCMS-08 .td-setting-row child level', () => {
+  const indentOf = (r) => rect(r.querySelector('.td-setting-row__text')).left - rect(r.parentElement.firstElementChild.querySelector('.td-setting-row__text')).left;
+
+  it('default unchanged: a plain --child (and level 1 via the token) is exactly one --td-setting-row-indent; no style attribute needed', async () => {
+    const wrap = mount(row('A', CONTROLS.toggle.html) + row('B', CONTROLS.toggle.html, 'td-setting-row--child'));
+    await wait(30);
+    const [a, b] = wrap.querySelectorAll('.td-setting-row');
+    const probe = document.createElement('div');
+    probe.style.setProperty('padding-inline-start', 'var(--td-setting-row-indent)');
+    wrap.appendChild(probe);
+    const one = getComputedStyle(probe).paddingInlineStart;
+    expect(getComputedStyle(b).paddingInlineStart).to.equal(one);
+    expect(getComputedStyle(a).paddingInlineStart).to.equal('0px');
+    expect(getComputedStyle(b).getPropertyValue('--td-setting-row-level').trim(), 'the token is not declared by default').to.equal('');
+    expect(b.hasAttribute('style')).to.equal(false);
+  });
+
+  it('data-td-level 2..6 multiplies the indent; a deeper level comes from the token set through CSSOM', async () => {
+    const wrap = mount(row('A', CONTROLS.toggle.html)
+      + [1, 2, 3, 4, 5, 6].map((n) => row('L' + n, CONTROLS.toggle.html, 'td-setting-row--child', n > 1 ? `data-td-level="${n}"` : '')).join('')
+      + row('L7', CONTROLS.toggle.html, 'td-setting-row--child', 'id="l7"'));
+    const l7 = wrap.querySelector('#l7');
+    l7.style.setProperty('--td-setting-row-level', '7');
+    await wait(30);
+    const rows = [...wrap.querySelectorAll('.td-setting-row')];
+    const unit = indentOf(rows[1]);
+    expect(unit).to.be.at.least(20);
+    for (let n = 2; n <= 7; n++) expect(near(indentOf(rows[n]), unit * n, 1.5), 'level ' + n + ': ' + indentOf(rows[n]) + ' vs ' + unit * n).to.equal(true);
+    expect(getComputedStyle(rows[2]).borderTopWidth, 'child rows still have no divider').to.equal('0px');
+  });
+
+  it('data-td-level without --child does nothing (the indent belongs to --child)', async () => {
+    const wrap = mount(row('A', CONTROLS.toggle.html) + row('B', CONTROLS.toggle.html, '', 'data-td-level="3"'));
+    await wait(30);
+    expect(getComputedStyle(wrap.querySelectorAll('.td-setting-row')[1]).paddingInlineStart).to.equal('0px');
+  });
+});
+
 describe('v0.145.0 .td-setting-row theme', () => {
   it('dark: label / hint / divider colours follow the theme; a locked row dims by colour (no element opacity)', async () => {
     const light = mount(row('A', CONTROLS.toggle.html) + row('B', CONTROLS.toggle.html), 900);
