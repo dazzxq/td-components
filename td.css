@@ -8357,6 +8357,7 @@
 	}
 
 	.td-table {
+		position: relative; /* a containing block: absolutely positioned content (.td-sr-only…) is clipped by the frame, never widens the page */
 		box-sizing: border-box;
 		overflow: hidden;
 		font-family: var(--td-font-sans);
@@ -8528,6 +8529,11 @@
 
 	.td-table__cell {
 		padding-block: var(--td-table-cell-py);
+		/* v0.157.0 (K-OVR-C2): opt-in wrapping of long unbroken text. overflow-wrap inherits, so the cell and everything inside it that
+		   does not set its own value follows the token (anywhere also lowers the min-content size, so a long id / URL stops widening the
+		   column). Unset = revert-layer = this declaration drops out, so the cascade result is exactly what it was before the token
+		   existed (inherited value, or a site rule in a lower layer). */
+		overflow-wrap: var(--td-table-cell-overflow-wrap, revert-layer);
 		color: var(--td-table-fg);
 		vertical-align: middle;
 		border-bottom: 1px solid var(--td-table-row-border);

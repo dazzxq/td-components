@@ -7,6 +7,16 @@ All notable changes to **td-components** are documented here.
 ### Docs
 - Docs: tổ chức lại docs (AGENTS.md, docs-standard.md, lớp QA, roadmap Now/Next/Later, dọn plans).
 
+## 0.157.0
+
+dsuite-platform: sửa lỗi + hook công khai thay bản vá page.css của site.
+
+### Sửa lỗi / Fixed
+- **td-table: nội dung ẩn `.td-sr-only` nằm gọn trong khung bảng (K-OVR-C1)** — `.td-table` giờ là `position: relative` (containing block), nên các span ẩn (nhãn nút, `role=status`…) ở cột bên phải không còn thoát khỏi khung `overflow` và làm cả trang cuộn ngang khi bảng rộng nằm trong trang hẹp. Giao diện mặc định không đổi (không offset, không `z-index`, không tạo stacking context). Trang host có thể xoá patch `td-table { position: relative }`.
+
+### Added
+- **td-table: `--td-table-cell-overflow-wrap` (K-OVR-C2, opt-in).** Chữ dài liền không dấu cách (mã đơn, URL) trong ô dữ liệu làm cột rộng ra và bảng cuộn ngang. Đặt `--td-table-cell-overflow-wrap: anywhere` (trên `:root` hoặc từng bảng) để ô và mọi phần tử con không tự đặt `overflow-wrap` xuống dòng thay vì đẩy cột. Không đặt token = không đổi gì (khai báo tự rút khỏi cascade bằng `revert-layer`, rule của site ở layer thấp hơn vẫn thắng như cũ). `td-button` giữ `break-word` riêng, dạng card giữ `anywhere`, ô tiêu đề không bị đổi. Site không cần override CSS của kit nữa. Docs: table.md#td-table-cell-wrap + tokens.md.
+
 ## 0.156.0
 
 dcms2: sửa lỗi + hook công khai thay bản vá của site.
