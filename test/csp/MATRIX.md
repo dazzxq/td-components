@@ -39,6 +39,7 @@ produce byte-identical baselines.
 |---|---|---|
 | td-tabs.default, td-tabs.size-sm | `left`, `width` ONLY | indicator left/width are RAF-measured from active-button geometry in `_updateIndicator()`. `opacity` is KEPT (deterministically set to 1 after the construct's initial `opacity:0`) so the oracle catches an invisible-indicator regression. `transform` is also kept (deterministic `none`). |
 | td-table.loading | `width` | skeleton bar widths use `Math.random()` (`td-table.js:234`) |
+| td-table.selection | `bottom` | the visually hidden `.td-table__select-all-label` is absolutely positioned against `.td-table` (K-OVR-C1), so its `bottom` follows the table height, which depends on the platform's text metrics (macOS vs Linux) |
 | td-loading.overlay | `transform`, `stroke-dashoffset` | captured under `prefers-reduced-motion: reduce` (overlay HAS a reduced-motion rule pinning dasharray to `90,150`); rotate transform + dashoffset still tick — Task 1 asserts liveness separately |
 | td-loading.inline-* | `transform`, `stroke-dashoffset`, `stroke-dasharray` | the inline spinner has **no** reduced-motion rule; arc transform + dashoffset + dasharray all animate live |
 
