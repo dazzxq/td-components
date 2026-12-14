@@ -124,6 +124,7 @@
 	}
 
 	.td-table {
+		position: relative; /* a containing block: absolutely positioned content (.td-sr-only…) is clipped by the frame, never widens the page */
 		box-sizing: border-box;
 		overflow: hidden;
 		font-family: var(--td-font-sans);

@@ -564,6 +564,10 @@ Chuẩn chung: [Cảm ứng](../guides/touch.md).
   là control bị khoá. Chỉ khoá việc chọn: `rowSelectable = () => false`.
 - **Chọn dòng ≠ ma trận tick** (0.47.0): bảng chọn **dòng** (≤ 1 control mỗi dòng, ô là nội dung tự do). Tick theo
   **hàng × cột** (quyền × vai trò) là [`<td-check-matrix>`](check-matrix.md) — lưới APG một tab stop, FormData theo cột.
+- **Không cần `td-table { position: relative }` ở trang host** (0.157.0): `.td-table` là containing block của mọi nội dung ẩn bằng `.td-sr-only`
+  (`position: absolute`: nhãn "Chọn tất cả", vùng `role=status` ở chân bảng…), nên khung `overflow` cắt chúng và bảng rộng trong trang hẹp
+  chỉ cuộn bên trong khung, không làm cả trang cuộn ngang. Giao diện mặc định không đổi (hộp `relative` không offset, không `z-index`, không tạo
+  stacking context). Nếu trang host từng vá bằng `td-table { position: relative }`, có thể xoá.
 - `title` hiện tooltip trình duyệt khi hover lên cả bảng (hành vi của attribute HTML toàn cục). Nếu không muốn,
   dùng `aria-label` và tự viết heading ngoài bảng.
 
