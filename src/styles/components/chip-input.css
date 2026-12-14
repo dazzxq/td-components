@@ -22,6 +22,7 @@
 		--td-chip-radius: var(--td-radius-full);
 		--td-chip-h: 28px;
 		--td-chip-gap: 6px;
+		--td-chip-pad-start: 10px; /* K-DCMS-12: inline-start padding of a chip (a site with avatar chips sets 3px) */
 		--td-chip-remove-size: 22px;
 		--td-chip-input-min-w: 8rem;
 		--td-chip-swatch-size: 0.75rem; /* v0.82.0: option colour dot (chip + row) */
@@ -141,7 +142,7 @@
 		min-width: 0;
 		max-width: 100%;
 		min-height: var(--td-chip-h);
-		padding: 0 3px 0 10px;
+		padding: 0 3px 0 var(--td-chip-pad-start);
 		color: var(--td-chip-fg);
 		cursor: default;
 		background: var(--td-chip-bg);

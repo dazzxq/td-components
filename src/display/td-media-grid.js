@@ -58,6 +58,7 @@ const INERT_CHILD = 'template, script, [hidden], .td-sr-only';
  * @attr {string} label - Accessible name of the list (aria-label).
  * @attr {number} max - Optional cap (integer ≥ 1) on user selection; past it → `select-limit`.
  * @attr {string} select-mode - `tick`: opener click always activates; select via tick / Space / Ctrl·Cmd+click / Shift.
+ * @attr {boolean} no-tick - K-DCMS-02: hides the per-tile tick (kit or site `[data-td-media-tick]`) in pure CSS, for single-pick UIs; keyboard (Space) unchanged. No property.
  * @attr {boolean} disabled - No selecting / flipping by the user (activate still works; the selection is kept).
  * @attr {string} selection-group - v0.95.0: name of a selection group (grids of one page section selected together).
  * Item attribute `data-td-media-pending` (v0.93.0, set by td-media-picker on cards still uploading): a Shift range skips

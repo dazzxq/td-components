@@ -131,7 +131,7 @@
 		inset-inline-start: var(--td-media-grid-tick-inset);
 		z-index: 2;
 		box-sizing: border-box;
-		display: grid;
+		display: var(--_td-mg-tick-display, grid);
 		place-items: center;
 		width: var(--td-media-grid-tick-size);
 		height: var(--td-media-grid-tick-size);
@@ -277,6 +277,18 @@
 		.td-media-grid__item[data-selected] .td-media-grid__tick--mark:hover > .td-check {
 			border-color: var(--td-checkbox-color);
 		}
+	}
+
+	/* K-DCMS-02: opt-in `no-tick` — no per-tile tick (kit or site-supplied) for single-pick UIs where the click on the tile
+	   selects. CSS only: the keys (Space / Shift + Space / Enter) are handled on the opener, never the tick (tabindex="-1"),
+	   so the keyboard is unchanged; same approach as .td-media-picker[data-mode="single"]. The tick's display reads an
+	   inherited private property that EVERY td-media-grid resets, so the nearest grid decides (nested grids keep their own). */
+	td-media-grid {
+		--_td-mg-tick-display: grid;
+	}
+
+	td-media-grid[no-tick] {
+		--_td-mg-tick-display: none;
 	}
 
 	/* --- layout="justified" ---

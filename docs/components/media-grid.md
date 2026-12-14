@@ -103,6 +103,18 @@ Tóm tắt phím tắt chọn (đã test bằng chuột + phím thật trên Chr
 Không có attribute (mặc định) thì giữ đúng hành vi bảng trên. Góc của tick đổi bằng token
 `--td-media-grid-tick-inline: start | end` (picker đặt `end` = góc trên-phải).
 
+**`no-tick`** (boolean) — chọn một ảnh (single-pick), không cần ô tick trên từng ô: attribute ẩn tick (tick của kit
+`.td-media-grid__tick` lẫn tick do site in `[data-td-media-tick]`) bằng CSS thuần (`display: none`, cùng cách
+`td-media-picker` ẩn tick ở chế độ `single`). **Chỉ ẩn nút**: cách bấm / phím không đổi — Space, Shift + Space, Enter vẫn
+chạy trên phần tử mở (tick vốn `tabindex="-1"`, không phải đích của phím). Không có property, không có JS; không đặt thì
+tick như cũ. Muốn "bấm ảnh = chọn ảnh đó" thì nghe `activate` (hoặc `select-change`) và tự đặt state ở host; grid
+không có API "ô hiện tại".
+
+```html
+<td-media-grid label="Chọn ảnh bìa" select-mode="tick" no-tick>…</td-media-grid>
+<!-- bấm ảnh → activate → host chọn ảnh đó; Space trên ảnh vẫn lật chọn; không có vòng tick trên ô -->
+```
+
 ### 3. Mở ảnh: `activate`
 
 ```js
@@ -323,6 +335,7 @@ wrapper khác trong cùng task), đổi `data-id`, hay lưới tự rời / vào
 | `label` | string | — | Tên của danh sách (thành `aria-label` của host). Đổi tại chỗ. |
 | `max` | số nguyên ≥ 1 | — (không giới hạn) | Số ô tối đa người dùng chọn được. Giá trị khác → không giới hạn. |
 | `disabled` | boolean | — | Người dùng không chọn / lật được (tick bị `disabled`); `activate` vẫn chạy; lựa chọn hiện có giữ nguyên (Esc cũng không bỏ). |
+| `no-tick` | boolean | — | Ẩn tick từng ô bằng CSS (single-pick); Space / bấm không đổi. Không có property (§2). |
 | `select-mode` | `tick` | — | 0.33.0. Bấm ảnh luôn `activate`; chọn qua tick / Space / Ctrl·Cmd + bấm / Shift (§2). |
 | `layout` | `justified` | — | 0.33.0. Lưới justified (§9). Đổi tại chỗ, xếp lại trong frame kế tiếp. |
 | `selection-group` | string | — | 0.95.0. Tên nhóm chọn chung với các lưới cùng tên (§11). Đổi tại chỗ. Property `selectionGroup`. |

@@ -337,6 +337,7 @@ Tất cả chữ là **văn bản thuần**.
 | `--td-chip-radius` | `var(--td-radius-full)` | Bo góc chip (viên thuốc) |
 | `--td-chip-h` | `28px` | Chiều cao chip và ô nhập |
 | `--td-chip-gap` | `6px` | Khoảng cách giữa các chip |
+| `--td-chip-pad-start` | `10px` | Đệm đầu (inline-start) của chip; đệm cuối giữ `3px` (nút xoá). Chip bắt đầu bằng avatar (qua `renderChip`) đặt `3px` để vòng tròn sát mép như nút xoá sát mép bên kia |
 | `--td-chip-remove-size` | `22px` | Kích thước nút xoá |
 | `--td-chip-remove-hover` | `var(--td-color-hover-strong)` (dark: `rgb(255 255 255 / 13%)`, trước 0.42.1: 16 %) | Nền nút xoá khi hover; nhấn = lớp này hai lần (dark: chữ 4.88:1) |
 | `--td-chip-input-min-w` | `8rem` | Độ rộng tối thiểu ô nhập trước khi xuống dòng |
@@ -356,6 +357,13 @@ Khung dùng token field (`--td-field-bg`, `--td-field-border`, `--td-field-borde
   --td-chip-bg: #e0ecff;
   --td-chip-radius: 6px;
 }
+```
+
+Chip bắt đầu bằng avatar (qua [`renderChip`](#8-tuỳ-biến-nội-dung-option--chip-renderoption-renderchip)): đặt token trên host, không cần
+CSS đè lên `.td-chip-input__chip`:
+
+```css
+td-chip-input { --td-chip-pad-start: 3px; }   /* mặc định 10px */
 ```
 
 Popup nằm ở `<body>`: nhắm riêng bằng id `#{host}-menu`.

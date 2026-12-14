@@ -1510,6 +1510,7 @@
     "@color-scheme": "dark"
   },
   "added": {
+    "--td-chip-pad-start": { "light": "10px", "dark": "10px", "why": "K-DCMS-12 td-chip-input: inline-start padding of a chip (default = the old 10px; avatar chips set 3px)" },
     "--td-skeleton-field-h": { "light": "40px", "dark": "40px", "why": "v0.156.0 .td-skeleton--field: chiều cao ô nhập giả (= --td-field-h-md)" },
     "--td-skeleton-field-radius": { "light": "12px", "dark": "12px", "why": "v0.156.0 .td-skeleton--field: bo góc ô nhập giả (= --td-field-radius-md)" },
     "--td-safe-area-inset-block-start": { "light": "0px", "dark": "0px", "why": "v0.154.1 token host: inset an toàn phía trên của lớp phủ; mặc định env(safe-area-inset-top, 0px) (0 trên máy tính); trang không viewport-fit=cover đặt 0px (iOS 26)" },
