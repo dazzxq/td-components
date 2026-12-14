@@ -2838,6 +2838,10 @@ namespace {
      * v0.59.1: `label_position` ('start' | 'end', default 'end') — 'start' puts the label BEFORE the box (CSS only, same
      * markup order): the modifier class `td-checkbox--label-start` on the label here, the host attribute
      * `label-position="start"` in element mode. Any other value = 'end' (nothing printed, no warning).
+     * v0.156.0: `fit` (bool, default false) — a LABEL-LESS box that fills and centres in the site's own frame (CSS only, see
+     * docs/components/checkbox.md): the host attribute `fit` in element mode, the modifier class `td-checkbox--fit` on the
+     * label here. Falsy / absent = nothing printed (byte-identical to v0.155.0). Not enforced for a labelled checkbox
+     * (documented as unsupported, like the CSS); `attrs` cannot add a second `fit` while the option is on.
      */
     function td_checkbox(string $name, bool $checked = false, string $label = '', array $o = []): string
     {
@@ -2849,6 +2853,7 @@ namespace {
         $input = td__check_input('td-checkbox__input', $name, $checked, $o, false);
         $taken = [];
         $start = ($o['label_position'] ?? null) === 'start' ? ' td-checkbox--label-start' : '';
+        $start .= !empty($o['fit']) ? ' td-checkbox--fit' : ''; // v0.156.0: the CSS hook of `fit` (label-less box that fills the site's frame)
         return '<label' . Td::ownAttrs(['class' => 'td-checkbox td-checkbox--' . $size . $start . Td::classTokens($o['class'] ?? null)], $taken)
             . Td::attrs(is_array($o['attrs'] ?? null) ? $o['attrs'] : [], $taken) . '>' . $input
             . '<span class="td-checkbox__mark" aria-hidden="true"><span class="td-checkbox__icon">'
@@ -6828,6 +6833,8 @@ namespace {
             'size' => $size,
             // v0.59.1: the CSS hook of the label side (exactly 'start'; anything else = the default, nothing printed)
             'label-position' => ($o['label_position'] ?? null) === 'start' ? 'start' : null,
+            // v0.156.0 (td_checkbox only): boolean `fit` — the CSS hook of the label-less box that fills the site's frame
+            'fit' => !$toggle && !empty($o['fit']),
             'aria-label' => $aria,
             'tone' => $tone,
             'status-text' => $statusText,
@@ -6843,8 +6850,7 @@ namespace {
         $hostTaken = td__reserve(['id', 'class', 'name', 'value', 'checked', 'required', 'disabled', 'label', 'size', 'aria-label',
             'color', 'controlled', 'error-text', 'tone', 'status-text', 'locked', 'locked-reason', 'on-text', 'off-text', 'helper-text',
             'label-position'],
-            $hostExtra, $hostTaken);
-        return $html . Td::attrs($hostExtra, $hostTaken) . '>' . $inner . '</' . ($toggle ? 'td-toggle' : 'td-checkbox') . '>';
+            $hostExtra, $hostTaken);        return $html . Td::attrs($hostExtra, $hostTaken) . '>' . $inner . '</' . ($toggle ? 'td-toggle' : 'td-checkbox') . '>';
     }
 
     /** @internal Shared `<input type=checkbox>` of td_toggle / td_checkbox. */

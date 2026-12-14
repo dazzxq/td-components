@@ -437,6 +437,7 @@ native** cộng hai thứ:
 | `class`, `attrs` | trên `<label>` bao ngoài |
 | `input_attrs` | attribute thêm trên `<input>` |
 | `label_position` | **0.59.1** `'start'` \| `'end'` (mặc định `'end'`): `'start'` = nhãn đứng **trước** control — [chi tiết](#nhãn-đứng-trước-label_position-0591) |
+| `fit` | **0.156.0**, chỉ `td_checkbox` (`td_toggle` bỏ qua): `true` → checkbox **không nhãn** (cần `aria_label`) lấp đầy và nằm giữa hộp site đặt kích thước ([CSS từ 0.155.0](../components/checkbox.md#ô-tick-lấp-đầy-hộp-của-site-fit-01550)): `<div class="photo__check"><?= td_checkbox('pick[]', false, '', ['fit' => true, 'aria_label' => 'Chọn ảnh']) ?></div>`. Native in class `td-checkbox--fit` trên `<label>` (sau size / `--label-start`, trước `class` của caller); element in attribute `fit` trên host (không đặt được qua `attrs`). Vắng / falsy → markup giống hệt bản cũ |
 
 `$name = ''` → không có `name` (checkbox chỉ dùng cho JS, như ô chọn khung của 135).
 
@@ -467,6 +468,9 @@ khi `td.css` nạp xong — trước cả khi module tới, không xê dịch l�
 |---|---|---|
 | native (mặc định) | class modifier trên `<label>`, ngay sau class size | `<label class="td-switch td-switch--md td-switch--label-start">` / `td-checkbox--label-start` |
 | element | attribute trên host (cũng là attribute của component) | `<td-toggle data-td-ssr="toggle@1" … size="md" label-position="start">` |
+
+
+
 
 - Chỉ đúng chuỗi `'start'` mới có tác dụng. `'end'`, giá trị khác, sai hoa thường, không phải chuỗi → mặc định: **không in
   gì thêm**, không warning, output giống từng byte bản 0.59.0.

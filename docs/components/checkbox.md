@@ -158,7 +158,8 @@ vào checkbox **không nhãn** và đặt kích thước ở hộp bọc.
   nhỏ — site đừng đặt control khác sát hộp.
 - Chỉ dành cho checkbox **không nhãn** (cần `aria-label`); có `label` thì không hỗ trợ.
 - Không `fit`: không đổi gì. Viền 1.5 px của ô nằm trong hộp; huy hiệu có nền riêng thì đặt `--td-checkbox-border: transparent`.
-- Markup native / PHP: thêm class `td-checkbox--fit` vào `<label class="td-checkbox …">`.
+- Markup native: thêm class `td-checkbox--fit` vào `<label class="td-checkbox …">`.
+- PHP: `td_checkbox('pick[]', false, '', ['fit' => true, 'aria_label' => '…'])` (**0.156.0**) in class đó (native) hoặc attribute `fit` trên host (element); không truyền → markup không đổi. Xem [Helper PHP](../reference/php-helpers-controls.md#td_toggle-và-td_checkbox).
 - Chỉ CSS (không property, không render lại): bật / tắt `fit` lúc chạy có hiệu lực ngay.
 
 ### Checkbox vuông
@@ -302,7 +303,7 @@ Checkbox là control tầng nội dung: đặc, không bao giờ là kính. Xem 
 | `.td-checkbox` + `.td-checkbox--{sm\|md\|lg}` | Block (là `<label>` bao ngoài) và size. |
 | `.td-checkbox__input` | Input native, ẩn bằng kỹ thuật visually-hidden (vẫn focus được). |
 | `.td-checkbox__mark` | Ô hiển thị. |
-| `.td-checkbox--fit` | 0.155.0: tương đương attribute `fit` cho markup native (label-less). |
+| `.td-checkbox--fit` | 0.155.0: tương đương attribute `fit` cho markup native (label-less); PHP: `td_checkbox(…, ['fit' => true])` từ 0.156.0. |
 | `.td-checkbox__icon` / `.td-checkbox__svg` | Dấu tích (icon registry `check`). |
 | `.td-checkbox__label` | Nhãn (chỉ có khi có `label`). |
 | `.td-checkbox__input:checked` / `:indeterminate` / `:disabled` / `:focus-visible` / `[aria-invalid="true"]` | Trạng thái; CSS style `.td-checkbox__mark` phía sau bằng combinator `~`. |
