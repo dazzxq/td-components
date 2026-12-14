@@ -110,5 +110,7 @@ test('compat file: covers the controls measured on wp-admin 7.1 (CHANGELOG v0.96
 test('package ships compat/ as source (exports + files), outside dist and td.css', () => {
   assert.equal(pkg.exports['./compat/td-wp-admin.css'], './compat/td-wp-admin.css');
   assert.ok(pkg.files.includes('compat'), 'files includes compat');
-  assert.doesNotMatch(tdCss, /revert-layer/, 'not bundled into td.css');
+  // compat rules are the only ones with a selector compound repeated three times (:is(.td-x):is(.td-x):is(.td-x)); `revert-layer` alone is
+  // not a marker any more (v0.157.0: --td-table-cell-overflow-wrap falls back to it inside the layered table rule)
+  assert.doesNotMatch(tdCss, /(:is\(\.td-[\w-]+\)){3}/, 'not bundled into td.css');
 });
