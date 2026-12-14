@@ -341,6 +341,7 @@ const ok = tdIcon('success', { class: 'my-icon--ok' }); // thêm class của sit
 | `size` | `s` \| `m` \| `l` \| số nguyên | `m` | Chuỗi toàn chữ số (`"24"`) được hiểu là px. |
 | `label` | string | — | Có → icon mang nghĩa (`role="img"`). |
 | `variant` | `outline` \| `filled` | `outline` | Kiểu nét hoặc tô đặc; giá trị khác = nét. Xem [mục tô đặc](#icon-tô-đặc-01040). |
+| `spin` | boolean | tắt | 0.158.0: icon xoay liên tục (xem [Icon xoay](#icon-xoay-01580)). Không vẽ lại icon khi bật / tắt. |
 
 Đổi attribute → vẽ lại. Nếu server đã render sẵn `svg.td-icon[data-icon]` đúng tên bên trong thẻ, lần gắn
 đầu tiên **giữ nguyên** SVG đó (không vẽ trùng). `<td-icon>` có `display: inline-flex; line-height: 0`, không ảnh hưởng bố
@@ -509,10 +510,27 @@ hoặc tải lỗi → render lại như mọi markup không khớp. Trong lúc 
 | `--td-icon-m` | `1.25rem` | Cỡ `m` (mặc định) |
 | `--td-icon-l` | `1.5rem` | Cỡ `l` |
 | `--td-icon-stroke` | `2` | Độ dày nét (CSS `stroke-width` trên `.td-icon`, thắng attribute `stroke-width="2"`) |
+| `--td-icon-spin-duration` | `1s` | 0.158.0: thời gian một vòng quay của icon `spin` / `.td-icon--spin` |
 
 ```css
 :root { --td-icon-stroke: 1.5; }        /* nét mảnh hơn cho toàn site */
 .toolbar .td-icon { --td-icon-stroke: 2.5; }
+```
+
+### Icon xoay (0.158.0)
+
+Tắt mặc định. Bật bằng attribute boolean `spin` trên `<td-icon>` hoặc class `.td-icon--spin` trên `svg.td-icon` (SSR, hoặc
+`data-td-icon-class="td-icon--spin"` / `tdIcon(name, { class: 'td-icon--spin' })`). Thuần CSS: bật / tắt `spin` lúc chạy có
+tác dụng ngay, không vẽ lại. Đổi tốc độ bằng `--td-icon-spin-duration`. Với `prefers-reduced-motion: reduce` icon **đứng yên**
+(không có animation) — nếu trạng thái "đang xử lý" cần được báo, đặt thêm chữ / `aria-busy` / `label`, đừng chỉ dựa vào chuyển động.
+
+```html
+<td-icon name="rotate-cw" spin></td-icon>                       <!-- công thức: nút "đang lưu" -->
+<td-icon class="fast-spin" name="rotate-cw" spin></td-icon>      <!-- .fast-spin { --td-icon-spin-duration: .6s } -->
+```
+
+```js
+saving ? icon.setAttribute('spin', '') : icon.removeAttribute('spin');   // hoặc icon.toggleAttribute('spin', saving)
 ```
 
 Class: `.td-icon` (khối), `.td-icon--s|m|l`; thuộc tính nhận diện `data-icon="tên"` (icon vẽ từ định nghĩa rời là

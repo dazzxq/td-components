@@ -2298,6 +2298,11 @@
       "light": "3px",
       "dark": "3px",
       "why": "v0.97.0 td-scroll-top reading-progress ring stroke width (progress-target)"
+    },
+    "--td-icon-spin-duration": {
+      "light": "1s",
+      "dark": "1s",
+      "why": "v0.158.0 K-DCMS-11 td-icon spin (opt-in): one rotation period of <td-icon spin> / .td-icon--spin"
     }
   },
   "lightDeltas": {

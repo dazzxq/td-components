@@ -5,6 +5,7 @@
 		/* ===== Icons (src/icons) ===== */
 		--td-icon-l: 1.5rem;
 		--td-icon-stroke: 2;
+		--td-icon-spin-duration: 1s;
 	}
 }
 
@@ -20,6 +21,19 @@
 	.td-icon--s { width: var(--td-icon-s); height: var(--td-icon-s); }
 	.td-icon--m { width: var(--td-icon-m); height: var(--td-icon-m); }
 	.td-icon--l { width: var(--td-icon-l); height: var(--td-icon-l); }
+
+	/* v0.158.0: opt-in continuous rotation — `<td-icon spin>` (CSS-only, the svg child), or `.td-icon--spin` on any svg.td-icon
+	   (SSR / fillIconSlots data-td-icon-class). Off by default; no animation under prefers-reduced-motion: reduce. */
+	@media (prefers-reduced-motion: no-preference) {
+		.td-icon--spin,
+		td-icon[spin] > .td-icon {
+			animation: td-icon-spin var(--td-icon-spin-duration, 1s) linear infinite;
+		}
+	}
+
+	@keyframes td-icon-spin {
+		to { transform: rotate(360deg); }
+	}
 
 	/* The <td-icon> façade is layout-neutral. */
 	td-icon {

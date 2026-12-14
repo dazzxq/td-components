@@ -272,7 +272,17 @@ Tên khác `sort-change` của [table](table.md) (sắp cột). Không có event
 
 ## Tuỳ biến giao diện
 
-Không có token mới (theming không đổi). Bố cục danh sách / lưới là CSS của app (host `display: block; position:
+Kích thước tay nắm là hai token **tuỳ chọn** (0.158.0; không khai báo ở `:root`, fallback = `2rem` nên mặc định không đổi):
+`--td-sortable-handle-w` và `--td-sortable-handle-h`. Đặt trên host `td-sortable` / `td-repeater` hoặc tổ tiên (kế thừa xuống tay
+nắm; ô giữ chỗ `[data-td-sort-handle]` rỗng giữ cùng hộp trước khi JS chạy). Trên cảm ứng (`pointer: coarse`) hộp là
+`max(--td-touch-min, token)` — sàn 44px luôn giữ, token chỉ làm tay nắm **rộng hơn** sàn. Không có token màu (theming không đổi).
+
+```css
+/* công thức: tay nắm hẹp 20 x 32 px trong dòng danh sách (không cần ghi đè .td-sortable__handle) */
+.related-list { --td-sortable-handle-w: 1.25rem; --td-sortable-handle-h: 2rem; }
+```
+
+Bố cục danh sách / lưới là CSS của app (host `display: block; position:
 relative`). Kit vẽ: tay nắm ghost (màu chữ phụ, hover nền `--td-color-hover-strong`, `aria-disabled` màu disabled), mục đang
 kéo nền đặc `--td-color-surface` + một shadow `--td-glass-shadow` (không phóng to — Minimal surfaces), mục đang nhấc viền
 `outline` 2px `--td-accent`, khung đích nét đứt `--td-control-border-strong`. Các mục dịch chỗ có `transition: transform

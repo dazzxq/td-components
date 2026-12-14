@@ -385,6 +385,13 @@ media grid / picker, tree chọn nhiều, multiselect, mục checkbox của menu
 | `--td-icon-m` | `1.25rem` |
 | `--td-icon-l` | `1.5rem` |
 | `--td-icon-stroke` | `2` |
+| [`--td-icon-spin-duration`](../components/icons.md#icon-xoay-01580) | `1s` (0.158.0: một vòng quay của `<td-icon spin>` / `.td-icon--spin`) |
+
+### Sortable
+
+| Token | Mặc định | Dùng cho |
+|---|---|---|
+| [`--td-sortable-handle-w`, `--td-sortable-handle-h`](../components/sortable.md#tuỳ-biến-giao-diện) | không khai báo (fallback `2rem`) | 0.158.0: hộp tay nắm kéo; trên cảm ứng `max(--td-touch-min, token)` |
 
 ### Skeleton
 

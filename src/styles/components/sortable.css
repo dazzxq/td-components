@@ -6,7 +6,9 @@
  * State (set by JS, never visual classes): host [data-td-dragging]; item [data-td-sort-state="dragging|lifted"];
  * handle [aria-disabled="true"]. Positions come from CSSOM only (custom properties --_td-sort-x / --_td-sort-y on the
  * items, left / top / width / height on the placeholder) — no style attribute in the markup, no injected <style>.
- * No new public token (theming unchanged).
+ * Public tokens (v0.158.0, opt-in, not declared on :root — the fallback is the old 2rem): --td-sortable-handle-w /
+ * --td-sortable-handle-h size the handle box (set them on the host or an ancestor; they inherit). On touch the box is
+ * max(--td-touch-min, token), so the 44px floor stays. No colour token (theming unchanged).
  */
 @layer td.component {
 	td-sortable {
@@ -115,8 +117,8 @@
 		flex: 0 0 auto;
 		align-items: center;
 		justify-content: center;
-		width: 2rem;
-		height: 2rem;
+		width: var(--td-sortable-handle-w, 2rem);
+		height: var(--td-sortable-handle-h, 2rem);
 		padding: 0;
 		margin: 0;
 		font: inherit;
@@ -195,8 +197,8 @@
 	[data-td-sort-handle]:empty:not(button) {
 		display: inline-flex;
 		flex: 0 0 auto;
-		min-width: 2rem;
-		min-height: 2rem;
+		min-width: var(--td-sortable-handle-w, 2rem);
+		min-height: var(--td-sortable-handle-h, 2rem);
 		vertical-align: middle;
 	}
 
@@ -211,13 +213,13 @@
 		.td-sortable__handle,
 		td-sortable button[data-td-sort-handle],
 		td-repeater button[data-td-sort-handle] {
-			width: var(--td-touch-min);
-			height: var(--td-touch-min);
+			width: max(var(--td-touch-min), var(--td-sortable-handle-w, 0px));
+			height: max(var(--td-touch-min), var(--td-sortable-handle-h, 0px));
 		}
 
 		[data-td-sort-handle]:empty:not(button) {
-			min-width: var(--td-touch-min);
-			min-height: var(--td-touch-min);
+			min-width: max(var(--td-touch-min), var(--td-sortable-handle-w, 0px));
+			min-height: max(var(--td-touch-min), var(--td-sortable-handle-h, 0px));
 		}
 	}
 
