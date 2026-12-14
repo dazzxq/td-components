@@ -731,6 +731,7 @@
 		/* ===== Icons (src/icons) ===== */
 		--td-icon-l: 1.5rem;
 		--td-icon-stroke: 2;
+		--td-icon-spin-duration: 1s;
 	}
 }
 
@@ -746,6 +747,19 @@
 	.td-icon--s { width: var(--td-icon-s); height: var(--td-icon-s); }
 	.td-icon--m { width: var(--td-icon-m); height: var(--td-icon-m); }
 	.td-icon--l { width: var(--td-icon-l); height: var(--td-icon-l); }
+
+	/* v0.158.0: opt-in continuous rotation — `<td-icon spin>` (CSS-only, the svg child), or `.td-icon--spin` on any svg.td-icon
+	   (SSR / fillIconSlots data-td-icon-class). Off by default; no animation under prefers-reduced-motion: reduce. */
+	@media (prefers-reduced-motion: no-preference) {
+		.td-icon--spin,
+		td-icon[spin] > .td-icon {
+			animation: td-icon-spin var(--td-icon-spin-duration, 1s) linear infinite;
+		}
+	}
+
+	@keyframes td-icon-spin {
+		to { transform: rotate(360deg); }
+	}
 
 	/* The <td-icon> façade is layout-neutral. */
 	td-icon {
@@ -11350,6 +11364,7 @@
 		--td-chip-radius: var(--td-radius-full);
 		--td-chip-h: 28px;
 		--td-chip-gap: 6px;
+		--td-chip-pad-start: 10px; /* K-DCMS-12: inline-start padding of a chip (a site with avatar chips sets 3px) */
 		--td-chip-remove-size: 22px;
 		--td-chip-input-min-w: 8rem;
 		--td-chip-swatch-size: 0.75rem; /* v0.82.0: option colour dot (chip + row) */
@@ -11474,7 +11489,7 @@
 		min-width: 0;
 		max-width: 100%;
 		min-height: var(--td-chip-h);
-		padding: 0 3px 0 10px;
+		padding: 0 3px 0 var(--td-chip-pad-start);
 		color: var(--td-chip-fg);
 		cursor: default;
 		background: var(--td-chip-bg);
@@ -14330,7 +14345,7 @@
 		inset-inline-start: var(--td-media-grid-tick-inset);
 		z-index: 2;
 		box-sizing: border-box;
-		display: grid;
+		display: var(--_td-mg-tick-display, grid);
 		place-items: center;
 		width: var(--td-media-grid-tick-size);
 		height: var(--td-media-grid-tick-size);
@@ -14486,6 +14501,18 @@
 		.td-media-grid__item[data-selected] .td-media-grid__tick--mark:hover > .td-check {
 			border-color: var(--td-checkbox-color);
 		}
+	}
+
+	/* K-DCMS-02: opt-in `no-tick` — no per-tile tick (kit or site-supplied) for single-pick UIs where the click on the tile
+	   selects. CSS only: the keys (Space / Shift + Space / Enter) are handled on the opener, never the tick (tabindex="-1"),
+	   so the keyboard is unchanged; same approach as .td-media-picker[data-mode="single"]. The tick's display reads an
+	   inherited private property that EVERY td-media-grid resets, so the nearest grid decides (nested grids keep their own). */
+	td-media-grid {
+		--_td-mg-tick-display: grid;
+	}
+
+	td-media-grid[no-tick] {
+		--_td-mg-tick-display: none;
 	}
 
 	/* --- layout="justified" ---
@@ -16944,7 +16971,9 @@
  * State (set by JS, never visual classes): host [data-td-dragging]; item [data-td-sort-state="dragging|lifted"];
  * handle [aria-disabled="true"]. Positions come from CSSOM only (custom properties --_td-sort-x / --_td-sort-y on the
  * items, left / top / width / height on the placeholder) — no style attribute in the markup, no injected <style>.
- * No new public token (theming unchanged).
+ * Public tokens (v0.158.0, opt-in, not declared on :root — the fallback is the old 2rem): --td-sortable-handle-w /
+ * --td-sortable-handle-h size the handle box (set them on the host or an ancestor; they inherit). On touch the box is
+ * max(--td-touch-min, token), so the 44px floor stays. No colour token (theming unchanged).
  */
 @layer td.component {
 	td-sortable {
@@ -17053,8 +17082,8 @@
 		flex: 0 0 auto;
 		align-items: center;
 		justify-content: center;
-		width: 2rem;
-		height: 2rem;
+		width: var(--td-sortable-handle-w, 2rem);
+		height: var(--td-sortable-handle-h, 2rem);
 		padding: 0;
 		margin: 0;
 		font: inherit;
@@ -17133,8 +17162,8 @@
 	[data-td-sort-handle]:empty:not(button) {
 		display: inline-flex;
 		flex: 0 0 auto;
-		min-width: 2rem;
-		min-height: 2rem;
+		min-width: var(--td-sortable-handle-w, 2rem);
+		min-height: var(--td-sortable-handle-h, 2rem);
 		vertical-align: middle;
 	}
 
@@ -17149,13 +17178,13 @@
 		.td-sortable__handle,
 		td-sortable button[data-td-sort-handle],
 		td-repeater button[data-td-sort-handle] {
-			width: var(--td-touch-min);
-			height: var(--td-touch-min);
+			width: max(var(--td-touch-min), var(--td-sortable-handle-w, 0px));
+			height: max(var(--td-touch-min), var(--td-sortable-handle-h, 0px));
 		}
 
 		[data-td-sort-handle]:empty:not(button) {
-			min-width: var(--td-touch-min);
-			min-height: var(--td-touch-min);
+			min-width: max(var(--td-touch-min), var(--td-sortable-handle-w, 0px));
+			min-height: max(var(--td-touch-min), var(--td-sortable-handle-h, 0px));
 		}
 	}
 
@@ -27795,7 +27824,7 @@
  * .td-setting-row (v0.145.0, ADR 0053) — CSS-only settings row for a settings page: label + hint on the inline-start side, the
  * control on the inline-end side, centred on the block axis. No custom element, no JS needed for the layout (php: td_setting_row).
  * Tree: .td-setting-row > .td-setting-row__text (> __label, __hint) + .td-setting-row__control (the site's control).
- * Modifiers: --child (indented dependent row), --stack (control always on its own full-width row), --inline (control
+ * Modifiers: --child (indented dependent row; deeper levels: data-td-level="2".."6" or --td-setting-row-level), --stack (control always on its own full-width row), --inline (control
  * always beside the label, even narrow). [aria-disabled="true"] = a dependent row whose parent toggle is off (binder:
  * src/utils/setting-row.js; or printed by td_setting_row): the label / hint dim by COLOUR (never element opacity, as button.css);
  * the controls carry their own disabled look.
@@ -27844,9 +27873,17 @@
 		border-block-start: 1px solid var(--td-setting-row-divider);
 	}
 
+	/* v0.158.0: multi-level indent. The level is --td-setting-row-level (unitless, default 1 via the fallback, so a plain --child is unchanged);
+	   data-td-level="2".."6" sets it without a style attribute; a deeper level (or a site rule) sets the token itself through CSSOM */
 	.td-setting-row--child {
-		padding-inline-start: var(--td-setting-row-indent);
+		padding-inline-start: calc(var(--td-setting-row-indent) * var(--td-setting-row-level, 1));
 	}
+
+	.td-setting-row[data-td-level="2"] { --td-setting-row-level: 2; }
+	.td-setting-row[data-td-level="3"] { --td-setting-row-level: 3; }
+	.td-setting-row[data-td-level="4"] { --td-setting-row-level: 4; }
+	.td-setting-row[data-td-level="5"] { --td-setting-row-level: 5; }
+	.td-setting-row[data-td-level="6"] { --td-setting-row-level: 6; }
 
 	.td-setting-row__text {
 		display: grid;

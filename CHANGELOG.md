@@ -7,6 +7,21 @@ All notable changes to **td-components** are documented here.
 ### Docs
 - Docs: tổ chức lại docs (AGENTS.md, docs-standard.md, lớp QA, roadmap Now/Next/Later, dọn plans).
 
+## 0.158.0
+
+dcms2: hook công khai (opt-in) thay bản vá của site (K-DCMS).
+
+### Added
+- **td-media-grid: `no-tick` (K-DCMS-02).** Attribute boolean (CSS thuần, không có property): ẩn tick từng ô (tick của kit lẫn `[data-td-media-tick]` do site in) cho UI chọn một ảnh; Space / Shift + Space / Enter không đổi; grid lồng bên trong giữ tick riêng (grid gần nhất quyết định). Không đặt attribute thì không đổi gì.
+- **td-input-field: `counter="off"` (K-DCMS-03).** Giữ nguyên giới hạn `max-length` (`maxlength` native, cắt theo từ, `tooLong`) nhưng không vẽ bộ đếm `.td-field__counter`, bỏ id bộ đếm khỏi `aria-describedby`, và chân ô tự ẩn khi không còn gợi ý / lỗi, nên ô không bị đẩy cao hơn. Vắng hoặc giá trị khác `off` = như cũ. Đổi lúc chạy được (vẽ lại tại chỗ, giữ giá trị). Từ PHP: `td_field` chế độ element nhận `'counter' => 'off'` (đúng chuỗi `off`). Site không còn cần luật CSS ẩn `.td-field__counter` / `.td-field__footer`.
+- **td-sortable / td-repeater[sortable]: `--td-sortable-handle-w` và `--td-sortable-handle-h` (K-DCMS-06).** Đổi kích thước hộp tay nắm kéo (không khai báo ở `:root`, fallback `2rem` nên mặc định y hệt trước). Trên cảm ứng (`pointer: coarse`) hộp là `max(--td-touch-min, token)`, sàn 44px luôn giữ. Ô giữ chỗ `[data-td-sort-handle]` rỗng theo cùng token.
+- **td-icon: `spin` (K-DCMS-11).** Attribute boolean (và class `.td-icon--spin` cho SSR / `data-td-icon-class`) cho icon xoay liên tục; thuần CSS, bật/tắt lúc chạy không vẽ lại. Token `--td-icon-spin-duration` (mặc định `1s`), `@keyframes td-icon-spin`. Không animation khi `prefers-reduced-motion: reduce`. Mặc định tắt.
+- **td-setting-row: nhiều cấp thụt cho dòng con (K-DCMS-08).** Token `--td-setting-row-level` (số không đơn vị, dự phòng 1: `.td-setting-row--child` thụt `--td-setting-row-indent × level`, mặc định không đổi). `data-td-level="2".."6"` đặt cấp bằng CSS thuần (không `style=""`); sâu hơn thì đặt token bằng CSSOM. PHP `td_setting_row(['child' => N])` nhận số nguyên ≥ 2 → `data-td-level="N"` (kẹp tối đa 6); `true` / `1` như cũ. Docs: công thức đường kẻ cho hàng đứng sau một khối không phải hàng (lưới) bằng `--td-setting-row-divider` trên wrapper của site, không thêm modifier.
+- **td-chip-input: `--td-chip-pad-start` (K-DCMS-12).** Đệm đầu của chip (mặc định `10px`, giữ đúng `padding: 0 3px 0 10px` như cũ), vd chip bắt đầu bằng avatar đặt `td-chip-input { --td-chip-pad-start: 3px }`.
+
+### Docs
+- **td-media-field: `focus()` (K-DCMS-15).** Ghi tài liệu `focus()` (focus nút mở, có sẵn từ trước) và khoá bằng test trình duyệt.
+
 ## 0.157.0
 
 dsuite-platform: sửa lỗi + hook công khai thay bản vá page.css của site.
