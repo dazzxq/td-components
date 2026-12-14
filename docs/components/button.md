@@ -458,10 +458,10 @@ site dùng `-tint` thì kiểm lại `--td-btn-{v}-fg` cho hợp nền của mì
 | `.td-btn--custom` | Đang dùng `color` tuỳ chỉnh (nền đặc từ `--td-btn-bg` / `--td-btn-fg` trên host). |
 | `.td-btn__icon` | Ô icon (SVG registry, hoặc `<i>` class cũ). Với `icon-position="right"` nằm sau label. |
 | `.td-btn__label` | Chữ. Không có với nút chỉ có icon. |
-| `.td-btn__spinner` | Spinner (dùng chung block `.td-spinner`), `hidden` khi không loading. |
+| `.td-btn__spinner` | Spinner (dùng chung block `.td-spinner`), `hidden` khi không loading. Nút `[aria-busy="true"]` luôn hiện spinner, kể cả khi spinner còn `hidden` (0.156.0). |
 | `:disabled` | Trạng thái disabled (`<button>`). |
 | `[aria-disabled="true"]` không kèm `aria-busy` | Trạng thái disabled của link `<a class="td-btn">` (0.17.0). |
-| `[aria-busy="true"]` | Trạng thái loading. |
+| `[aria-busy="true"]` | Trạng thái loading: chữ / icon mờ, spinner hiện (0.156.0: hiện cả khi spinner còn `hidden`). |
 | `:focus-visible` | Vòng focus `--td-focus-ring`. |
 
 Biến CSS trên host do JS đặt (CSSOM) khi có `color`: `--td-btn-bg`, `--td-btn-fg`, `--td-btn-hover`.

@@ -354,3 +354,43 @@ describe('setButtonLabel — plain button.td-btn and an SSR-hydrated <td-button>
     expect(host.querySelector(':scope > .td-btn') === control, 'same control node').to.equal(true);
   });
 });
+
+// v0.156.0 (dcms2): a busy button always shows its spinner — even when a site prints aria-busy="true" itself and the spinner
+// keeps its `hidden` attribute (no setButtonBusy). Idle buttons are unchanged (spinner stays display:none).
+describe('v0.156.0 aria-busy alone shows the spinner (hidden attribute no longer hides it)', () => {
+  const VARIANTS = ['primary', 'secondary', 'success', 'danger', 'warning', 'info', 'ghost', 'plain'];
+  afterEach(() => { document.documentElement.removeAttribute('data-td-theme'); });
+  for (const theme of ['light', 'dark']) {
+    for (const v of VARIANTS) {
+      it(`${theme} / ${v}: server-printed aria-busy + hidden spinner → spinner visible, size kept, colour = button text`, async () => {
+        if (theme === 'dark') document.documentElement.setAttribute('data-td-theme', 'dark');
+        const b = mount(`<button type="button" class="td-btn td-btn--${v} td-btn--md"><span class="td-btn__label">Lưu</span>${SPINNER}</button>`).querySelector('button');
+        await raf();
+        const spinner = b.querySelector('.td-btn__spinner');
+        const label = b.querySelector('.td-btn__label');
+        // default unchanged: idle → spinner not rendered, label opaque
+        expect(spinner.hidden).to.equal(true);
+        expect(getComputedStyle(spinner).display, 'idle spinner hidden').to.equal('none');
+        expect(getComputedStyle(label).opacity).to.equal('1');
+        const idle = box(b);
+        b.setAttribute('aria-busy', 'true'); // the site's own flag: NOT through setButtonBusy, [hidden] stays
+        await raf();
+        expect(spinner.hidden, 'hidden attribute untouched').to.equal(true);
+        expect(getComputedStyle(spinner).display, 'busy spinner shown').to.equal('flex');
+        expect(getComputedStyle(label).opacity).to.equal('0');
+        const sr = spinner.querySelector('.td-spinner__svg').getBoundingClientRect();
+        expect(sr.width > 8 && sr.height > 8, 'spinner svg has a real size').to.equal(true);
+        const bb = b.getBoundingClientRect();
+        expect(sr.left >= bb.left && sr.right <= bb.right, 'spinner inside the button').to.equal(true);
+        expect(box(b), 'size unchanged').to.deep.equal(idle);
+        expect(getComputedStyle(spinner).color, 'spinner uses the button text colour').to.equal(getComputedStyle(b).color);
+        const arc = getComputedStyle(spinner.querySelector('.td-spinner__arc'));
+        expect(arc.stroke, 'arc is painted').to.not.equal('none');
+        b.removeAttribute('aria-busy');
+        await raf();
+        expect(getComputedStyle(spinner).display, 'idle again → hidden').to.equal('none');
+        expect(getComputedStyle(label).opacity).to.equal('1');
+      });
+    }
+  }
+});

@@ -405,7 +405,10 @@
 		--td-spinner-size: 1.1em;
 	}
 
-	.td-btn__spinner:not([hidden]) {
+	/* v0.156.0: a busy button always shows its spinner — a site / server that prints aria-busy="true" itself (no
+	   setButtonBusy) keeps the `hidden` attribute, which would leave the faded label and an empty button. */
+	.td-btn__spinner:not([hidden]),
+	.td-btn[aria-busy="true"] > .td-btn__spinner {
 		display: flex;
 		align-items: center;
 		justify-content: center;

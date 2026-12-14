@@ -79,6 +79,9 @@ Hợp đồng bận (giống hệt `loading`):
   Chữ trần (`<button class="td-btn">Lưu</button>`) được gói một lần vào `<span class="td-btn__label">` để mờ đi dưới
   spinner — code của bạn đọc `button.firstChild.nodeValue` sẽ thấy khác; muốn nguyên vẹn thì in sẵn `.td-btn__label` như
   `td_button()`.
+- Cách hỗ trợ là `setButtonBusy()` / `runWithButton()` / `loading`. Từ 0.156.0 chỉ cần `aria-busy="true"` trên `.td-btn`
+  (site tự đặt, hoặc server in sẵn) là `.td-btn__spinner` **có sẵn** (như `td_button()` in) hiện ra, kể cả khi nó còn
+  `hidden`. Markup viết tay không có spinner thì CSS không tạo được: dùng `setButtonBusy()` (tự dựng spinner). Chặn click, `aria-disabled` và focus thì vẫn chỉ do `setButtonBusy()` lo.
 - Link `a.td-btn`: `href` được gỡ tạm (đặt `tabindex` **trước** khi gỡ `href`, thêm `role="link"`), hết bận thì trả lại
   đúng `href` / `tabindex` / `role` / `aria-disabled` đã có (khôi phục `href` **trước** khi gỡ `tabindex`). Link vốn không
   dùng được (không `href`, hoặc `aria-disabled="true"` của bạn) giữ `tabindex="-1"` trong lúc bận.
