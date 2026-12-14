@@ -7,6 +7,21 @@ All notable changes to **td-components** are documented here.
 ### Docs
 - Docs: tổ chức lại docs (AGENTS.md, docs-standard.md, lớp QA, roadmap Now/Next/Later, dọn plans).
 
+## 0.156.0
+
+dcms2: sửa lỗi + hook công khai thay bản vá của site.
+
+### Fixed
+- **fix(button): nút `.td-btn` đang bận luôn hiện spinner.** Trước đây chữ mờ đi khi `aria-busy="true"` nhưng spinner chỉ hiện khi bỏ `hidden` (chỉ `setButtonBusy()` / `td-button` / `run()` làm việc đó), nên site tự đặt `aria-busy` (hoặc server in sẵn) thì nút trống trơn, cả sáng lẫn tối. Nay `.td-btn[aria-busy="true"] > .td-btn__spinner` luôn `display:flex`, thắng `[hidden]`; nút không bận không đổi, kích thước giữ nguyên, màu spinner theo màu chữ của từng variant. Cách hỗ trợ vẫn là `setButtonBusy()` / `runWithButton()` / `loading`; markup viết tay không có sẵn `.td-btn__spinner` thì vẫn cần `setButtonBusy()` (tự dựng spinner). Không token / thuộc tính mới.
+
+### Added
+- **Skeleton: độ rộng + ô nhập giả.** `.td-skeleton` thêm modifier `--w-25` / `--w-50` / `--w-75` (thanh / dòng ngắn hơn, không cần CSS của site, không `style="…"`) và `--field` (ô nhập giả cao `--td-skeleton-field-h` = `40px`, bo `--td-skeleton-field-radius` = `12px`, khớp `td-input-field` md). Hai token mới, chỉ dùng cho `--field`. Docs `loading.md` có công thức form cài đặt / card / khối hàng bảng kèm `aria-busy` + trạng thái ẩn; CSP matrix thêm state `td-skeleton.sizes`. Mặc định không đổi: các class và token cũ giữ nguyên.
+- **`td-empty-state`: token `--td-empty-state-inset` cho thân thẻ không đệm.** Mặc định `0px` (không đổi gì ở nơi khác), là padding của host `<td-empty-state>` (`box-sizing: border-box`): đặt một lần lên thân flush (`--td-empty-state-inset: var(--td-space-md)`) thì khung nét đứt lùi vào đúng độ đệm, không tràn và không dính viền thẻ. Token kế thừa; ô rỗng của `td-table` tự đặt lại về `0px` nên không bị lùi hai lần. Site bỏ được đoạn CSS đè ở `page.css`. Xem [empty-state.md](docs/components/empty-state.md#trong-thân-không-đệm-01560).
+- **`td_checkbox` có option `fit`.** `td_checkbox('pick[]', false, '', ['fit' => true, 'aria_label' => '…'])` in hook của `fit` (CSS từ 0.155.0): chế độ native thêm class `td-checkbox--fit` vào `<label class="td-checkbox …">`, chế độ element thêm attribute `fit` vào host `<td-checkbox>`. Không truyền hoặc giá trị falsy: markup giống hệt bản cũ. `td_toggle` bỏ qua option. Chỉ dành cho checkbox không nhãn.
+
+### Notes
+- dcms2 mục 3 (ô số chỉ nhận chữ số) và mục 5 (field media) đã có sẵn, không đổi kit: dùng `td-number-input` / `td_number_input` và `td-media-field`.
+
 ## 0.155.0
 
 dsuite: hook công khai thay override kit (đợt P3).
@@ -22,7 +37,7 @@ dsuite: hook công khai thay override kit (đợt P3).
 ### Notes
 - K-DSU-2 không cần đổi kit: `button.css` cố ý không có transform / scale (ADR 0011); dsuite bỏ luật riêng `catalog.css:1602`.
 - K-DSU-14 không cần token mới: `--td-btn-padding-x` chưa từng tồn tại, dùng `variant="plain"`.
-- `td_checkbox` (PHP) chưa có option `fit`: dùng class `td-checkbox--fit`.
+- `td_checkbox` (PHP) chưa có option `fit`: dùng class `td-checkbox--fit` (option PHP có từ 0.156.0).
 - Phím mũi tên của `td-choice-group` `columns` đi theo thứ tự DOM, không theo hàng của lưới 2 chiều.
 
 ## 0.154.1
