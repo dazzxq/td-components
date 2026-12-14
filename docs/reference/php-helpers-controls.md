@@ -274,6 +274,7 @@ Không có id trùng trong trang (có test).
 | `placeholder`, `disabled`, `readonly` | cùng tên | cùng tên | component tự đặt lại như bình thường |
 | `required` | `required` | `required` + `aria-required` | `required` gỡ (host báo `valueMissing`), `aria-required` giữ |
 | `max_length` / `maxlength` | `max-length` | `maxlength` + **bộ đếm** `.td-field__counter` (`n/max ký tự`, `data-state="limit"` khi đủ) | giữ (component cũng in) |
+| `counter => 'off'` (0.158.0, đúng chuỗi `off`; cần `max_length`) | `counter="off"` | `maxlength` giữ, **không** in bộ đếm / id bộ đếm trong `aria-describedby`; `.td-field__footer` `hidden` khi không có gợi ý / lỗi | giữ (component cũng không vẽ bộ đếm) |
 | `minlength`, `pattern` | cùng tên | cùng tên (validate native) | gỡ (host tự kiểm `tooShort` / `patternMismatch`) |
 | `min` / `max` / `step` | cùng tên | cùng tên | giữ đúng tập component vẫn đặt: `date` → `min` `max`; `month` / `datetime-local` / `time` → `min` `max` `step`; type khác → gỡ (host tự kiểm range / step) |
 | `rows` (textarea) | `rows` (luôn in, mặc định `3` của PHP) | `rows` | giữ |

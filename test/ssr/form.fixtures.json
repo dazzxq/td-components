@@ -94,7 +94,10 @@
 
     { "id": "g-field", "fn": "td_field", "args": ["g1", "toàn cục", { "label": "Toàn cục" }], "global": true },
     { "id": "g-toggle", "fn": "td_toggle", "args": ["g2", true, "Toàn cục", {}], "global": true },
-    { "id": "g-checkbox", "fn": "td_checkbox", "args": ["g3", false, "Toàn cục", {}], "global": true }
+    { "id": "g-checkbox", "fn": "td_checkbox", "args": ["g3", false, "Toàn cục", {}], "global": true },
+    { "id": "f-counter-off", "fn": "td_field", "args": ["code3", "abc", { "id": "cf-off", "label": "Mã không đếm", "max_length": 10, "counter": "off" }] },
+    { "id": "f-counter-off-hint", "fn": "td_field", "args": ["code4", "abc", { "id": "cf-off-hint", "label": "Mã không đếm có gợi ý", "max_length": 10, "counter": "off", "hint": "Gợi ý vẫn hiện" }] },
+    { "id": "f-counter-other", "fn": "td_field", "args": ["code5", "abc", { "id": "cf-other", "label": "Mã counter khác off", "max_length": 10, "counter": "on" }] }
   ],
   "modes": [
     { "global": false, "call": "absent", "element": false },

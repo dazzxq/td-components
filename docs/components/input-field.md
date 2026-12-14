@@ -126,7 +126,7 @@ kế lấy từ ô nhập "label_mode floating" của dwp.
 <td-input-field type="textarea" label="Tóm tắt" max-length="50" limit-type="word"></td-input-field>
 ```
 
-- Có `max-length` thì hiện bộ đếm `n/max ký tự` (hoặc `n/max từ`) ở góc phải dưới ô.
+- Có `max-length` thì hiện bộ đếm `n/max ký tự` (hoặc `n/max từ`) ở góc phải dưới ô. **0.158.0**: `counter="off"` giữ giới hạn nhưng không vẽ bộ đếm, chân ô tự ẩn khi trống (thay luật CSS ẩn `.td-field__counter` của site; đổi lúc chạy được; chi tiết ở bảng thuộc tính).
 - `limit-type="char"` (mặc định): control có `maxlength` native, trình duyệt chặn gõ quá.
 - `limit-type="word"`: đếm theo từ (tách bằng khoảng trắng). Gõ hoặc dán vượt số từ thì phần thừa bị cắt, con trỏ giữ
   đúng vị trí sau phần chữ còn lại.
@@ -385,6 +385,7 @@ Field nằm trong hàng flex (ô tìm kiếm + nút, thanh bộ lọc) mặc đ�
 | `readonly` | boolean | không | Chỉ đọc (vẫn focus được, vẫn gửi trong form). |
 | `max-length` | number | — | Giới hạn ký tự/từ, hiện bộ đếm. Phải là số nguyên dương, khác thì bỏ qua. |
 | `limit-type` | string | `char` | `char` \| `word`. |
+| `counter` | string | — | **0.158.0** `off` = giữ giới hạn `max-length` nhưng không vẽ bộ đếm (bỏ khỏi `aria-describedby`, chân ô ẩn khi trống). Vắng / giá trị khác = bộ đếm hiện như cũ. Đổi tại chỗ được. Từ PHP: `counter => 'off'`. |
 | `minlength` | number | — | Số ký tự tối thiểu → `tooShort` (chỉ sau khi người dùng sửa). Không áp cho `number` / `date` / `month` / `datetime-local` / `time`. 0.16.0. |
 | `pattern` | string | — | Biểu thức chính quy cho **cả** giá trị → `patternMismatch` (luật của trình duyệt; pattern sai cú pháp thì bỏ qua). Chỉ `text`/`search`/`tel`/`url`/`email`/`password`. 0.16.0. **Pattern do dev viết là code tin cậy**: tránh lượng từ lồng nhau kiểu `(a+)+` — như `<input pattern>` gốc, regex tệ + chuỗi dài do người dùng nhập có thể làm treo trang (ReDoS). Đặt thêm `max-length` cho ô có pattern. |
 | `min` / `max` | string | — | Khoảng giá trị cho `number`, `date`, `month`, `datetime-local`, `time` (cùng định dạng với giá trị: `YYYY-MM-DD`, `YYYY-MM`, `YYYY-MM-DDTHH:mm`, `HH:mm`). |

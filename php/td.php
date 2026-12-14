@@ -2129,6 +2129,8 @@ namespace {
      * size sm|md|lg, placeholder, hint (helper text), error, required, disabled, readonly, max_length, minlength,
      * pattern, min, max, step, rows, autocomplete, inputmode, enterkeyhint, autocapitalize, spellcheck, autofocus,
      * id (wrapper id; control = {id}-control), class (wrapper), attrs (control).
+     * Element mode: `counter => 'off'` (exact string) keeps max_length but prints no counter (host attribute `counter="off"`, no
+     * counter id in aria-describedby, the footer stays hidden when empty); any other value = today.
      * v0.145.0: wrap_attrs (array, dcms2 K6) → the WRAPPER (native: `div.td-field`; element mode: the `<td-input-field>` host): the same
      * positive name allowlist + escaping as `attrs`; `id` / `class` (use the options), `data-td-*` and — element mode — every name
      * the component reads from the host are dropped. Without it the markup is byte-identical.
@@ -6624,6 +6626,8 @@ namespace {
         }
         $hints = Td::inputHints($hintSrc);
         $max = Td::intOpt($o['max_length'] ?? $o['maxlength'] ?? null, 1);
+        // `counter => 'off'` (exact string): the limit stays, no counter div / description id, the footer hides (like counter="off")
+        $counter = $max !== null && ($o['counter'] ?? null) !== 'off';
         $minlength = Td::intOpt($o['minlength'] ?? null, 1);
         $placeholder = isset($o['placeholder']) && is_scalar($o['placeholder']) && (string) $o['placeholder'] !== '' ? (string) $o['placeholder'] : null;
         $range = [];
@@ -6640,7 +6644,7 @@ namespace {
         $float = td__field_float($o, $type, $aff, $label, $placeholder); // v0.58.0
         // component-owned description ids, in the component's order: [unit], helper note, counter, error
         $desc = trim(($aff !== null && $aff['unit'] !== null ? "$hostId-unit " : '') . ($hint !== null && $error === null ? "$hostId-note " : '')
-            . ($max !== null ? "$hostId-counter " : '') . ($error !== null ? "$hostId-error" : ''));
+            . ($counter ? "$hostId-counter " : '') . ($error !== null ? "$hostId-error" : ''));
         $ctl = [
             'type' => $textarea ? null : $type,
             'class' => 'td-field__control',
@@ -6678,7 +6682,7 @@ namespace {
             : '';
         $footer = $error !== null ? '<span class="td-field-error" id="' . $hid . '-error" data-for="' . $hid . '">' . Td::e($error) . '</span>' : '';
         $footer .= '<div class="td-field__note" id="' . $hid . '-note"' . ($hint === null || $error !== null ? ' hidden' : '') . '>' . Td::e($hint ?? '') . '</div>';
-        if ($max !== null) {
+        if ($counter) {
             $count = td__js_length($value, $textarea);
             // same text as the component's counter (TdInputField.messages.unitChar = 'ký tự'); data-state at the limit
             $footer .= '<div class="td-field__counter" id="' . $hid . '-counter"' . ($count >= (int) $max ? ' data-state="limit"' : '')
@@ -6686,7 +6690,7 @@ namespace {
         }
         $inner = '<div class="td-field td-field--' . $size . ($textarea ? ' td-field--textarea' : '') . ($aff !== null ? ' td-field--affix' : '')
             . ($float['class'] ?? '') . '">' . ($float !== null ? $control . $labelHtml : $labelHtml . $control) // v0.58.0
-            . '<div class="td-field__footer"' . ($hint === null && $error === null && $max === null ? ' hidden' : '') . '>' . $footer . '</div></div>';
+            . '<div class="td-field__footer"' . ($hint === null && $error === null && !$counter ? ' hidden' : '') . '>' . $footer . '</div></div>';
         $host = [
             'data-td-ssr' => Td::SSR_FIELD,
             'id' => $hostId,
@@ -6705,6 +6709,7 @@ namespace {
             'readonly' => !empty($o['readonly']),
             'revealable' => !empty($o['revealable']), // v0.115.0
             'max-length' => $max,
+            'counter' => $max !== null && !$counter ? 'off' : null,
             'minlength' => $minlength,
             'full-width' => !empty($o['full_width']), // K-DSU-13: the host fills its flex row / grid cell (CSS only)
         ] + $range + [
@@ -6715,7 +6720,7 @@ namespace {
         $hostHtml = Td::ownAttrs($host, $hostTaken);
         // v0.145.0 (K6): `wrap_attrs` → the host; every name the component reads from it (and data-td-*) is reserved
         $hostHtml .= td__part_attrs($o['wrap_attrs'] ?? null, ['id', 'class', 'type', 'size', 'value', 'name', 'placeholder', 'required',
-            'disabled', 'readonly', 'max-length', 'limit-type', 'min', 'max', 'step', 'label', 'error-text', 'helper-text', 'field-id',
+            'disabled', 'readonly', 'max-length', 'limit-type', 'counter', 'min', 'max', 'step', 'label', 'error-text', 'helper-text', 'field-id',
             'rows', 'validate-on', 'aria-label', 'aria-labelledby', 'autoresize', 'minlength', 'pattern', 'label-mode', 'revealable',
             'prefix', 'suffix', 'prefix-icon', 'suffix-icon', 'unit-label', 'autocomplete', 'inputmode', 'enterkeyhint',
             'autocapitalize', 'spellcheck', 'autofocus', 'full-width'], $hostTaken);

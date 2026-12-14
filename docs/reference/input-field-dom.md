@@ -34,7 +34,7 @@ Hợp đồng DOM, class ổn định và hợp đồng SSR `input-field@1` củ
 | `.td-field__footer` | Hàng dưới ô; `hidden` khi không có gì để hiện. |
 | `.td-field-error` | Dòng lỗi (dùng chung mọi control), `id="{host-id}-error"`. |
 | `.td-field__note` | Gợi ý, `id="{host-id}-note"`, `hidden` khi rỗng. |
-| `.td-field__counter` + `[data-state="limit"]` | Bộ đếm, `id="{host-id}-counter"`. |
+| `.td-field__counter` + `[data-state="limit"]` | Bộ đếm, `id="{host-id}-counter"`. Không có khi host đặt `counter="off"` (0.158.0). |
 | `.td-field--affix` > `.td-field__box` (0.55.0) | Có affix: hộp mang dáng ô (viền, nền, focus ring qua `:focus-within`, read-only / disabled / lỗi đọc từ control bằng `:has()`), control bên trong trong suốt, không viền. |
 | `.td-field__affix.td-field__affix--{prefix\|suffix}` (0.55.0) | Chữ / icon trang trí, `aria-hidden="true"`; `hidden` khi bên đó có slot. Icon: `span.td-field__affix-icon[data-td-icon]` > `svg.td-field__affix-svg`. |
 | `.td-field__affix--slot` (0.55.0) | Vỏ chứa phần tử `[slot]` của trang (không `aria-hidden`). |

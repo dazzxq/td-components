@@ -172,6 +172,8 @@ function checkField(c, r) {
   if (error) exp.set('error-text', esc(error));
   for (const b of ['required', 'disabled', 'readonly']) if (o[b]) exp.set(b, true);
   if (max) exp.set('max-length', max);
+  const counterOn = !!max && o.counter !== 'off';
+  if (max && !counterOn) exp.set('counter', 'off');
   if (intOpt(o.minlength)) exp.set('minlength', intOpt(o.minlength));
   for (const k of ['pattern', 'min', 'max', 'step']) if (str(o[k])) exp.set(k, esc(o[k]));
   if (ta) exp.set('rows', intOpt(o.rows) ?? '3');
@@ -191,7 +193,7 @@ function checkField(c, r) {
   assert.equal(!!taAttrs, ta, `${c.id}: control tag`);
   if (ta) assert.equal(taText, `\n${esc(value)}`, `${c.id}: textarea text`);
   // v0.54.0 (QĐ 3): the note leaves the description while an error shows
-  const desc = [hint && !error && `${hid}-note`, max && `${hid}-counter`, error && `${hid}-error`].filter(Boolean).join(' ');
+  const desc = [hint && !error && `${hid}-note`, counterOn && `${hid}-counter`, error && `${hid}-error`].filter(Boolean).join(' ');
   const ctl = {
     ...(ta ? {} : { type }), class: 'td-field__control', id: esc(cid),
     ...(name !== '' ? { name: esc(name) } : {}),
@@ -209,8 +211,8 @@ function checkField(c, r) {
   };
   assert.deepEqual(Object.fromEntries(attrsOf(ta ? taAttrs : inAttrs)), ctl, `${c.id}: control attributes`);
   const count = max ? jsLength(value, ta) : 0;
-  const counter = max ? `<div class="td-field__counter" id="${esc(hid)}-counter"${count >= Number(max) ? ' data-state="limit"' : ''}>${count}/${max} ký tự</div>` : '';
-  assert.equal(footer, `<div class="td-field__footer"${!hint && !error && !max ? ' hidden' : ''}>`
+  const counter = counterOn ? `<div class="td-field__counter" id="${esc(hid)}-counter"${count >= Number(max) ? ' data-state="limit"' : ''}>${count}/${max} ký tự</div>` : '';
+  assert.equal(footer, `<div class="td-field__footer"${!hint && !error && !counterOn ? ' hidden' : ''}>`
     + (error ? `<span class="td-field-error" id="${esc(hid)}-error" data-for="${esc(hid)}">${esc(error)}</span>` : '')
     + `<div class="td-field__note" id="${esc(hid)}-note"${hint && !error ? '' : ' hidden'}>${hint ? esc(hint) : ''}</div>${counter}</div>`,
   `${c.id}: footer`);
@@ -361,6 +363,20 @@ describe('php/td.php — SSR element mode for td_field / td_toggle / td_checkbox
     assert.ok(astral.includes('>3/9 ký tự</div>'), astral);
   });
 
+  test('counter => off: exact string only (anything else, even injection-shaped, keeps the counter); never echoed', () => {
+    const [off, on, evil, nomax] = runPhp([
+      { fn: 'td_field', args: ['b', 'ab', { max_length: 5, counter: 'off', element: true }] },
+      { fn: 'td_field', args: ['b', 'ab', { max_length: 5, element: true }] },
+      { fn: 'td_field', args: ['b', 'ab', { max_length: 5, counter: 'off" onfocus="x', element: true }] },
+      { fn: 'td_field', args: ['b', 'ab', { counter: 'off', element: true }] },
+    ], { baseUrl: BASE }).map((r) => r.out);
+    assert.ok(off.includes(' counter="off"') && !off.includes('td-field__counter') && !off.includes('-counter') && off.includes('maxlength="5"'), off);
+    assert.ok(off.includes('class="td-field__footer" hidden'), off);
+    assert.ok(on.includes('td-field__counter') && !on.includes(' counter='), on);
+    assert.ok(evil.includes('td-field__counter') && !evil.includes('onfocus') && !evil.includes(' counter='), evil);
+    assert.ok(!nomax.includes(' counter=') && !nomax.includes('td-field__counter'), nomax);
+  });
+
   test('test/ssr/fixtures/form.html (browser fixture) is up to date', () => {
     assert.equal(readFileSync(FORM_FIXTURE_FILE, 'utf8'), renderFormFixture(), 'stale fixture: run `node test/ssr/build-form-fixture.mjs`');
   });
@@ -370,7 +386,7 @@ test('form fixture covers every projection-table option of the 3 helpers', opts,
   const used = { td_field: new Set(), td_toggle: new Set(), td_checkbox: new Set() };
   for (const c of [...FORM_FIXTURES.cases, ...FORM_FIXTURES.modeCases]) for (const k of Object.keys(c.args.at(-1))) used[c.fn].add(k);
   for (const k of ['label', 'type', 'size', 'placeholder', 'hint', 'error', 'required', 'disabled', 'readonly', 'max_length', 'maxlength',
-    'minlength', 'pattern', 'min', 'max', 'step', 'rows', 'autocomplete', 'inputmode', 'id', 'class', 'attrs']) {
+    'minlength', 'pattern', 'min', 'max', 'step', 'rows', 'autocomplete', 'inputmode', 'id', 'class', 'attrs', 'counter']) {
     assert.ok(used.td_field.has(k), `td_field fixture misses ${k}`);
   }
   for (const fn of ['td_toggle', 'td_checkbox']) {

@@ -116,6 +116,7 @@ const SSR_ONLY = ['name', 'autofocus'];
  * @attr {string} pattern - Regular expression the whole value must match (`patternMismatch`; types text, search,
  *   tel, url, email, password — like native), v0.16.0
  * @attr {string} limit-type - char|word (default: char)
+ * @attr {string} counter - `off` hides the `n/max` counter of `max-length` (the limit itself stays); absent / other = shown
  * @attr {string} min - Minimum (number/date/month/datetime-local/time — same format as the value)
  * @attr {string} max - Maximum (number/date/month/datetime-local/time)
  * @attr {string} step - Step (number/month/datetime-local/time — native units: months, seconds; `step="1"` allows
@@ -159,7 +160,7 @@ export class TdInputField extends TdFormElement {
     return [
       ...super.observedAttributes,
       'type', 'size', 'value', 'placeholder', 'readonly',
-      'max-length', 'limit-type', 'min', 'max', 'step',
+      'max-length', 'limit-type', 'counter', 'min', 'max', 'step',
       'label', 'error-text',
       'field-id', 'rows', 'validate-on', 'aria-label', 'autoresize', 'minlength', 'pattern',
       ...TdInputField._nativeAttrs, ...TdInputField._affixAttrs, 'label-mode', 'revealable',
@@ -246,7 +247,7 @@ export class TdInputField extends TdFormElement {
   static _affixTypes = ['text', 'search', 'email', 'url', 'tel', 'password', 'number'];
 
   /** @private Attributes that change the DOM structure → full re-render. Everything else updates in place. */
-  static _structural = new Set(['type', 'size', 'label', 'max-length', 'limit-type', 'rows', 'field-id', 'autoresize',
+  static _structural = new Set(['type', 'size', 'label', 'max-length', 'limit-type', 'counter', 'rows', 'field-id', 'autoresize',
     ...TdInputField._affixAttrs, 'label-mode', 'revealable']);
 
   /** @private Known public types. */
@@ -436,7 +437,7 @@ export class TdInputField extends TdFormElement {
     }
 
     let counter = '';
-    if (maxLength) {
+    if (maxLength && this._counterShown()) {
       counter = `<div class="td-field__counter" id="${esc(this.id)}-counter">${this._counterText(value)}</div>`;
     }
 
@@ -1358,6 +1359,14 @@ export class TdInputField extends TdFormElement {
       return text.trim().split(/\s+/).filter((w) => w.length > 0).length;
     }
     return text.length;
+  }
+
+  /**
+   * @private `counter="off"` keeps the limit (maxlength / word truncation / tooLong) but renders no
+   * counter; any other value (or none) = the counter shows while `max-length` is set.
+   */
+  _counterShown() {
+    return this.getAttribute('counter') !== 'off';
   }
 
   /** @private @returns {string} "n/max unit" */
