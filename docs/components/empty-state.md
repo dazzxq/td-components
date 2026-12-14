@@ -126,6 +126,24 @@ khác (co được, `min-inline-size: 0`). Khung **co theo nội dung** (`width:
 khung co nhỏ hơn: đặt token nhỏ hơn, `0px` = hành vi cũ. Đặt `margin-inline` lên host thì 100% + margin sẽ tràn — thêm
 `inline-size: auto` cho host đó.
 
+## Trong thân không đệm (0.156.0)
+
+Site có thẻ / khối riêng với thân **không đệm** (`padding: 0`, để bảng chạm mép) mà đôi khi đặt `<td-empty-state>` thẳng vào đó
+(danh sách tự vẽ thay cho bảng): khung nét đứt dính mép và chồng lên viền thẻ. Đặt token `--td-empty-state-inset` lên thân đó
+bằng đúng độ đệm bạn muốn; cả khối lùi vào, không cần `margin` hay `inline-size: auto` trên host. Mặc định `0px` nên chỗ khác không đổi.
+
+```css
+.my-card__body--flush { --td-empty-state-inset: var(--td-space-md); }
+
+@media (min-width: 720px) {
+  .my-card__body--flush { --td-empty-state-inset: var(--td-space-lg); }
+}
+```
+
+Token **kế thừa** nên một khai báo trên thân phủ mọi `<td-empty-state>` bên trong. Ô rỗng của [`td-table`](table.md) tự đệm
+(`.td-table__empty`) nên luôn đặt lại về `0px`: `td-table` đặt trong thân đó không bị lùi hai lần. Đặt token lên thân (cha), lên `:root` hoặc lên chính host đều được. Inset là padding của host (`box-sizing: border-box`): host vẫn rộng
+đúng bằng cha, container query 480px đo phần bên trong inset.
+
 ## Attribute
 
 | Attribute | Kiểu | Mặc định | Mô tả |
@@ -158,6 +176,7 @@ Không có method công khai riêng; không phát event riêng (nghe `onClick` c
 | `--td-empty-state-border` | `var(--td-color-border-strong)` | Viền nét đứt |
 | `--td-empty-state-icon` | `var(--td-color-text-subtle)` | Màu icon |
 | `--td-empty-state-intrinsic-w` | `16rem` | Bề ngang host báo cho khung co theo nội dung (0.124.0, xem [Responsive](#responsive-0340)); `0px` = hành vi cũ |
+| `--td-empty-state-inset` | `0px` | Lùi cả khối khỏi mép host (0.156.0, xem [Trong thân không đệm](#trong-thân-không-đệm-01560)); mặc định không lùi |
 
 Hai biến `--td-empty-state-pad` (mặc định `22px`) và `--td-empty-state-gap` (`10px`) của cỡ md khai báo trên `:root`
 (từ 0.16.0), nên `:root { --td-empty-state-pad: 32px; }` có tác dụng. Cỡ `sm` / `lg` và `compact` đặt lại chúng trên

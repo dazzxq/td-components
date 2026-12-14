@@ -1531,6 +1531,7 @@
     "--td-toolbar-on-bg": { "light": "rgba(0, 0, 0, 0.08)", "dark": "rgba(255, 255, 255, 0.1)", "why": "v0.133.0 td-toolbar: fill of a pressed toggle .td-btn--action (= --td-color-hover-strong)" },
     "--td-toolbar-on-fg": { "light": "rgb(28, 28, 30)", "dark": "rgb(245, 245, 247)", "why": "v0.133.0 td-toolbar: icon of a pressed toggle (= --td-color-text)" },
     "--td-media-gallery-radius": { "light": "8px", "dark": "8px", "why": "v0.130.2 td-media-gallery: corner radius of a tile and of the Add tile; 0 = square tiles (aetv-garagesale; CHANGELOG v0.130.2)" },
+    "--td-empty-state-inset": { "light": "0px", "dark": "0px", "why": "v0.156.0 td-empty-state: inset of the block from the host edge for flush card bodies (dcms2; CHANGELOG v0.156.0)" },
     "--td-empty-state-intrinsic-w": { "light": "16rem", "dark": "16rem", "why": "v0.124.0 td-empty-state: intrinsic width reported to a shrink-to-fit parent (dsuite K-EMPTY-1; CHANGELOG v0.124.0)" },
     "--td-table-sticky-col-bg": { "light": "rgb(255, 255, 255)", "dark": "rgb(28, 28, 30)", "why": "v0.123.0 td-table pinned last column (sticky: 'end'): opaque body-cell fill (= --td-table-bg; CHANGELOG v0.123.0)" },
     "--td-lb-stack-image-min": { "light": "40dvh", "dark": "40dvh", "why": "v0.114.0 td-lightbox sheet: 'stack': minimum image height left when the sheet is open (CHANGELOG v0.114.0)" },

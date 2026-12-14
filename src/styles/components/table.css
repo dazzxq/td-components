@@ -1068,6 +1068,7 @@
 	 * the (harmless) sticky inset remains.
 	 */
 	.td-table__empty > td-empty-state {
+		--td-empty-state-inset: 0px; /* v0.156.0: the cell already pads; a body-level inset token must not pad it twice */
 		position: sticky;
 		inset-inline-start: var(--td-space-lg);
 		max-inline-size: calc(100cqi - 2 * var(--td-space-lg));
