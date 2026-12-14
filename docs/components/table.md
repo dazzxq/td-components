@@ -316,6 +316,7 @@ Token (khai báo trong `@layer td.tokens`, override bằng CSS không layer củ
 | `--td-table-zebra` | `rgb(0 0 0 / 2%)` (dark: `rgb(255 255 255 / 3%)`) | Nền hàng chẵn khi zebra |
 | `--td-table-cell-px` | `1.5rem` | Padding ngang ô |
 | `--td-table-cell-py` | `1rem` | Padding dọc ô dữ liệu |
+| `--td-table-cell-overflow-wrap` | không khai báo (ô giữ `overflow-wrap` thừa hưởng, thường `normal`) | Opt-in (0.157.0): kiểu ngắt chữ liền không dấu cách trong ô dữ liệu và mọi phần tử con không tự đặt `overflow-wrap`. Đặt `anywhere` để mã / URL dài không làm cột rộng ra. Xem [công thức](#td-table-cell-wrap) |
 | `--td-table-head-py` | `0.75rem` | Padding dọc ô tiêu đề |
 | `--td-table-skeleton` | `var(--td-skeleton-bg)` | Màu thanh skeleton |
 | `--td-table-sheen` | `var(--td-skeleton-shine)` | Vệt sáng shimmer |
@@ -355,6 +356,22 @@ của site khớp nhau; ghi đè `--td-table-skeleton` / `--td-table-sheen` vẫ
 }
 #orders { --td-table-zebra: transparent; } /* chỉ bảng này */
 ```
+
+<a id="td-table-cell-wrap"></a>
+**Chữ dài liền không dấu cách làm cột rộng ra (0.157.0, opt-in).** Một mã đơn / URL dài trong ô đặt min-content của cột, nên cột (và cả bảng, rồi khung cuộn ngang) rộng theo. Đặt `--td-table-cell-overflow-wrap: anywhere` — `anywhere` cũng hạ min-content, nên chuỗi dài xuống dòng thay vì đẩy cột:
+
+```css
+/* mọi bảng của site */
+:root { --td-table-cell-overflow-wrap: anywhere; }
+/* hoặc chỉ một bảng */
+#orders { --td-table-cell-overflow-wrap: anywhere; }
+```
+
+- Không đặt token = không đổi gì: khai báo của kit tự rút khỏi cascade (`revert-layer`), ô vẫn dùng `overflow-wrap` thừa hưởng hoặc rule của site ở layer thấp hơn (kể cả khi trang đặt `overflow-wrap` trên `body`).
+- Áp lên ô dữ liệu `td.td-table__cell` và mọi phần tử con **không tự đặt** `overflow-wrap` (`span`, `a`, `code`, nội dung `render`…). Ô tiêu đề không bị đổi.
+- Thành phần kit tự đặt giá trị riêng thì giữ giá trị đó: ví dụ nút `td-button` luôn là `break-word` (để hàng nút flex không co min-content). Muốn đổi, đổi ở chính thành phần.
+- Dạng card (`layout="cards"`) vốn đã `overflow-wrap: anywhere` cho mọi ô; rule của card thắng token nên không đổi.
+- Không dùng cho ô `ellipsis` / `nowrap` (chúng không xuống dòng).
 
 Bảng hẹp tự thành card (xem [Responsive](../guides/table-layout.md#9-responsive-bảng-thành-card-khi-chỗ-đặt-hẹp)) — không cần CSS ẩn
 cột theo viewport như trước. Muốn bỏ một cột khỏi card thì đặt `card: false` trong `ColumnDef`. Vẫn nhắm được từng
