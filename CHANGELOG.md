@@ -7,6 +7,17 @@ All notable changes to **td-components** are documented here.
 ### Docs
 - Docs: tổ chức lại docs (AGENTS.md, docs-standard.md, lớp QA, roadmap Now/Next/Later, dọn plans).
 
+## 0.159.0
+
+dcms2: sửa xem trước video của media picker + hook opt-in (K-DCMS-07/10).
+
+### Added
+- **td-timeline: mục hiện tại `current` (K-DCMS-07).** Item nhận `current: true` → `li` có `aria-current="true"`, thân mục được tô nền nhạt (`--td-timeline-current-bg`, mặc định 8% `--td-accent` trên `--td-color-surface`, dự phòng `--td-color-hover`) kèm cạnh 2px ở đầu dòng (`--td-timeline-current-border`, mặc định `--td-accent`); chế độ tương phản cao bỏ nền và dùng cạnh `Highlight`. Chỉ mục `current` đầu tiên (theo thứ tự đưa vào) được giữ, mục sau về `false` + một cảnh báo; `append()` / "Xem thêm" không thay được mục hiện tại đang có. PHP `td_timeline` in cùng markup (`'current' => true`), hydrate đọc `aria-current`. Không đặt `current` thì không đổi gì.
+- **td-drawer: `--td-drawer-edge-gap` (K-DCMS-10).** Dải trang chừa lại cạnh panel dưới 720px, mặc định `3rem` (không đổi), kẹp tối thiểu `0px`, đặt được trên `:root`, host hoặc `.td-drawer-root` (giá trị trên host được chép sang root lúc mở như `--td-drawer-w`). Muốn toàn màn hình trên điện thoại: `--td-drawer-edge-gap: 0px; --td-drawer-w: 100%`. Docs drawer bỏ câu "không có chế độ toàn màn hình".
+
+### Sửa lỗi / Fixed
+- **media-picker: xem video trong cột chi tiết + Copy link copy file video (dcms2).** Hợp đồng adapter có thêm trường tuỳ chọn `urls.video` (URL file video, chỉ dùng cho `kind: 'video'`, qua cùng cổng `safeMediaUrl` như `urls.preview`; URL bị từ chối thì bỏ trường và quay về poster `<img>`). Có `urls.video` → khung xem trước ở cột chi tiết là `<video controls preload="metadata" playsinline poster="…">` (vừa khung như ảnh, không `style`), thay cho poster `<img>` và icon góc; đổi mục / đóng / gỡ picker thì video `pause()` + bỏ `src` + `load()` để nhả media. Nút Copy link của video copy `urls.video` (không có thì `urls.preview` như trước). Adapter chưa trả `urls.video`, ảnh và file: không đổi. Docs: `media-picker.md`, `media-picker-adapter.md`, `media-picker-selection-actions.md`, `security-model-media-picker.md`; CSP matrix thêm state `td-media-picker.video-detail`.
+
 ## 0.158.0
 
 dcms2: hook công khai (opt-in) thay bản vá của site (K-DCMS).

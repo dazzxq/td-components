@@ -15155,7 +15155,7 @@
  * State (set by JS, never visual classes): root [data-state="opening|open|closing"] · footer [hidden].
  * The root is a <body> child: a site sizes it with `--td-drawer-w` (on :root, on the host — copied to the root on open —
  * or on `.td-drawer-root`), or picks a size class. ADR 0014: xs (< 480 px) full screen; sm (480–719) leaves a 3rem strip of
- * the page visible; safe areas on every edge that touches the screen.
+ * the page visible (--td-drawer-edge-gap, default 3rem; 0px = no strip); safe areas on every edge that touches the screen.
  * Motion: the panel slides in from its edge (logical: `end` = right in LTR, left in RTL — the root carries `dir`),
  * --td-drawer-enter-dur / --td-drawer-exit-dur; the scrim fades. Reduced motion → opacity only, --td-dur-fast.
  * No JS: an undefined <td-drawer> shows its content in place (no hiding — docs: put it at the end / in <details>).
@@ -15172,8 +15172,7 @@
 		--td-drawer-exit-dur: 200ms;
 		--td-drawer-ease: cubic-bezier(0.32, 0.72, 0, 1);
 		--td-drawer-exit-ease: cubic-bezier(0.4, 0, 0.2, 1);
-		--td-drawer-glass-blur: var(--td-glass-blur);             /* v0.96.0 glass opt-in (blur) */
-	}
+		--td-drawer-glass-blur: var(--td-glass-blur);             /* v0.96.0 glass opt-in (blur) */	}
 
 	/* v0.96.0 opt-in frosted panel (<td-drawer surface="glass"> → .td-drawer-root--glass); solid stays the default.
 	   Theme scopes re-resolve the fill (ADR 0020). */
@@ -15391,15 +15390,17 @@
 		padding-inline-start: env(safe-area-inset-left, 0px);
 	}
 
-	/* < 720: keep a strip of the page visible so it reads as a drawer, not a page. */
+	/* < 720: keep a strip of the page visible so it reads as a drawer, not a page. The strip is --td-drawer-edge-gap
+	   (default 3rem, clamped at 0px; a site / host / root value). Full width: --td-drawer-edge-gap: 0px + --td-drawer-w: 100%. */
 	@media (max-width: 719.98px) {
 		.td-drawer__panel {
-			width: min(var(--td-drawer-w, var(--_td-drawer-size)), calc(100% - 3rem));
+			width: min(var(--td-drawer-w, var(--_td-drawer-size)), calc(100% - max(var(--td-drawer-edge-gap, 3rem), 0px)));
 		}
 	}
 
-	/* v0.36.0 (mobile UX audit): no full screen below 480 any more — the < 720 strip of page (3rem) stays
-	   visible on phones too, so the drawer reads as a drawer and the backdrop edge is reachable. */
+	/* v0.36.0 (mobile UX audit): no full screen below 480 any more — the < 720 strip of page (3rem by default) stays
+	   visible on phones too, so the drawer reads as a drawer and the backdrop edge is reachable. A site opts out with
+	   --td-drawer-edge-gap: 0px (+ --td-drawer-w: 100%); the default is unchanged. */
 
 	@media (pointer: coarse) {
 		.td-drawer__close {
@@ -18335,7 +18336,8 @@
 		color: var(--td-color-text-muted);
 	}
 
-	.td-media-picker__preview img {
+	.td-media-picker__preview img,
+	.td-media-picker__preview video {
 		display: block;
 		width: 100%;
 		max-width: none; /* never the host reset's max-width (Tailwind preflight) */
@@ -18666,7 +18668,8 @@
 			max-block-size: 40vh;
 		}
 
-		.td-media-picker__preview img {
+		.td-media-picker__preview img,
+		.td-media-picker__preview video {
 			height: auto;
 			max-block-size: 40vh;
 		}
@@ -23250,6 +23253,17 @@
 		--td-timeline-marker-border: var(--td-color-border);
 		--td-timeline-connector: var(--td-color-border);
 		--td-timeline-day-fg: var(--td-color-text-label);
+		/* item.current (aria-current="true"): body tint + a 2px inline-start edge (the edge is the non-colour cue) */
+		--td-timeline-current-bg: var(--td-color-hover);
+		--td-timeline-current-border: var(--td-accent);
+	}
+
+	/* `color-mix()` with var() does not fall back when unsupported, so the accent tint is declared only where supported;
+	   elsewhere the neutral hover fill above stays. */
+	@supports (color: color-mix(in srgb, red 50%, blue)) {
+		:root, [data-td-theme] {
+			--td-timeline-current-bg: color-mix(in srgb, var(--td-accent) 8%, var(--td-color-surface));
+		}
 	}
 }
 
@@ -23378,6 +23392,16 @@
 	.td-timeline__body {
 		min-inline-size: 0;
 		padding-block-start: 4px; /* first line centred on the 28px marker */
+	}
+
+	/* item.current → li[aria-current="true"]: tinted body + fixed 2px inline-start edge; text colour untouched */
+	.td-timeline__item[aria-current="true"] > .td-timeline__body {
+		padding-block-end: 4px;
+		padding-inline: var(--td-space-sm);
+		background: var(--td-timeline-current-bg);
+		border-inline-start: 2px solid var(--td-timeline-current-border);
+		border-start-end-radius: var(--td-radius-sm);
+		border-end-end-radius: var(--td-radius-sm);
 	}
 
 	.td-timeline__head {
@@ -23594,6 +23618,11 @@
 	}
 
 	@media (forced-colors: active) {
+		.td-timeline__item[aria-current="true"] > .td-timeline__body {
+			background: transparent;
+			border-inline-start-color: Highlight;
+		}
+
 		.td-timeline__marker {
 			border-color: CanvasText;
 		}
