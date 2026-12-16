@@ -6,6 +6,7 @@ import { safeMediaUrl } from '../utils/media-url.js';
 import { normalizeOptions, sameValueList, CHOICE_LIMITS } from '../utils/choice-options.js';
 import { fillIconSlots, hasIcon } from '../icons/icon-runtime.js';
 import { decideLayout, minWidth } from '../utils/segmented-layout.js';
+import { tdTooltip } from '../feedback/td-tooltip.js'; // self-initialising: `tooltips` shows the option label as a tooltip
 
 const VARIANTS = ['button', 'swatch', 'segmented', 'tiles']; // v0.87.0: tiles
 /** v0.52.0: segment sizes (segmented only) */
@@ -31,7 +32,7 @@ const SSR_BUDGET = (() => {
   // review r4: a NULL-prototype table — an attribute named constructor / __proto__ / toString never reads Object.prototype
   const attrCap = Object.freeze(Object.assign(Object.create(null), {
     value: 2 * L.value, 'data-td-value': 2 * L.value, fill: 2 * L.swatch, src: 2 * L.image, name: 2 * L.name, class: 2 * L.class,
-    label: 2 * L.groupLabel, 'aria-label': 2 * L.groupLabel, 'data-label': 2 * L.label, 'data-td-icon': 2 * L.icon, 'helper-text': 2 * L.helper, 'error-text': 2 * L.error,
+    label: 2 * L.groupLabel, 'aria-label': 2 * L.groupLabel, 'data-label': 2 * L.label, 'data-tooltip': 2 * L.label, 'data-td-icon': 2 * L.icon, 'helper-text': 2 * L.helper, 'error-text': 2 * L.error,
     id: ref, for: ref, 'data-for': ref, 'aria-labelledby': ref, 'aria-describedby': ref, 'aria-errormessage': ref,
   }));
   return Object.freeze({ nodes: 24 * L.options + 64, depth: 8, attrs: 16, siblings: 2 * L.options + 2, text: 2 * Math.max(L.helper, L.error) + 64,
@@ -98,6 +99,8 @@ let _groupCounter = 0;
  * @attr {string} size - sm | md (default) | lg — segmented only (v0.52.0)
  * @attr {boolean} icon-only - segmented only (v0.52.0): labels become visually hidden names
  * @attr {boolean} stretch - segmented only (v0.53.1): the rail fills its container
+ * @attr {boolean} tooltips - segmented + icon-only only: each option with a valid icon shows its `label` as a kit tooltip
+ *   (`data-tooltip` on the option's `<label>`: mouse hover + keyboard focus, Escape, never on touch). Opt-in; absent = no tooltip
  * @attr {string} columns - segmented only: integer 2–12 → the segments lay out as an N-column wrapping grid (no one-row rail,
  *   no horizontal scroll at normal widths); anything else = the default rail. Pure CSS (attribute selectors), works pre-upgrade
  * @attr {boolean} required / disabled
@@ -119,15 +122,15 @@ export class TdChoiceGroup extends TdFormElement {
 
   static get observedAttributes() {
     return [...super.observedAttributes, 'value', 'label', 'variant', 'size', 'icon-only', 'stretch', 'columns', 'error-text',
-      'aria-label'];
+      'aria-label', 'tooltips'];
   }
 
   static get errorContract() { return true; }
 
-  static get booleanAttributes() { return [...super.booleanAttributes, 'icon-only', 'stretch']; }
+  static get booleanAttributes() { return [...super.booleanAttributes, 'icon-only', 'stretch', 'tooltips']; }
 
   /** @private attributes that change the DOM structure → re-render (value / focus kept) */
-  static _structural = new Set(['label', 'variant', 'size', 'icon-only']);
+  static _structural = new Set(['label', 'variant', 'size', 'icon-only', 'tooltips']);
 
   constructor() {
     super();
@@ -190,6 +193,9 @@ export class TdChoiceGroup extends TdFormElement {
   /** @private v0.52.0: the label of option `o` is visually hidden (icon-only segment with an icon) */
   _iconOnly(o) { return this._variant() === 'segmented' && this.hasAttribute('icon-only') && !!o.icon; }
 
+  /** @private `tooltips`: the label of option `o` is its tooltip (segmented + icon-only + a valid icon — the visible label is hidden) */
+  _tooltipOf(o) { return this.hasAttribute('tooltips') && this._iconOnly(o) ? o.label : ''; }
+
   /** @private options that can be selected (not `disabled`; `unavailable` counts) */
   _hasEnabled() { return this._options.some((o) => !o.disabled); }
 
@@ -227,7 +233,7 @@ export class TdChoiceGroup extends TdFormElement {
   _optionHTML(o) {
     const esc = (v) => this.escapeHtml(v);
     const oid = `${esc(this.id)}-o${o.index}`;
-    return `<label class="td-choice__option" data-td-value="${esc(o.value)}"${o.unavailable ? ' data-unavailable' : ''}${o.disabled ? ' data-disabled' : ''}>`
+    return `<label class="td-choice__option" data-td-value="${esc(o.value)}"${this._tooltipOf(o) ? ` data-tooltip="${esc(o.label)}"` : ''}${o.unavailable ? ' data-unavailable' : ''}${o.disabled ? ' data-disabled' : ''}>`
       + `<input type="radio" class="td-choice__input" id="${oid}" value="${esc(o.value)}" name="${this._groupName}" form="" autocomplete="off"`
       + ` aria-labelledby="${oid}-l"${this._describedBy(o) ? ` aria-describedby="${esc(this._describedBy(o))}"` : ''}${o.disabled ? ' disabled' : ''}>`
       + `<span class="td-choice__face">${this._faceHTML(o)}</span>`
@@ -796,6 +802,9 @@ export class TdChoiceGroup extends TdFormElement {
     this._options.forEach((o, i) => {
       const r = rs[i];
       const opt = r.parentElement;
+      const tip = this._tooltipOf(o);
+      if (tip) opt.setAttribute('data-tooltip', tip);
+      else opt.removeAttribute('data-tooltip');
       opt.toggleAttribute('data-unavailable', o.unavailable);
       opt.toggleAttribute('data-disabled', o.disabled);
       const desc = this._describedBy(o);

@@ -296,4 +296,17 @@ describe('td-choice-group SSR — v0.52.0 segmented', () => {
     expect(texts.map((t) => t.classList.contains('td-sr-only'))).to.deep.equal([true, true, false, false]);
     expect(texts.map((t) => t.textContent)).to.deep.equal(['Tự động', 'Sáng', 'Không icon', 'Khác']);
   });
+
+  it('tooltips (K-DCMS-13): the server data-tooltip is adopted in place (same radio nodes), only on options with a valid icon', () => {
+    const h = hostOf('c-seg-tip');
+    expect(h.hasAttribute('tooltips')).to.equal(true);
+    const labels = [...h.querySelectorAll('label.td-choice__option')];
+    expect(labels.map((l) => l.getAttribute('data-tooltip'))).to.deep.equal(['Tự động', 'Sáng "nền" <b>', null]);
+    expect(radiosOf('c-seg-tip').every((r, i) => r === nodes0['c-seg-tip'][i])).to.equal(true); // adopted, not re-rendered
+    // the radio's name / description are not touched by the tooltip
+    expect(radiosOf('c-seg-tip').every((r) => !(r.getAttribute('aria-describedby') || '').includes('td-tooltip'))).to.equal(true);
+    // c-seg-icon (icon_only, no `tooltips`) prints none
+    expect(hostOf('c-seg-icon').querySelector('[data-tooltip]')).to.equal(null);
+    expect(hostOf('c-seg-icon').hasAttribute('tooltips')).to.equal(false);
+  });
 });

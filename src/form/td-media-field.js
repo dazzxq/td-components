@@ -137,6 +137,10 @@ const fill = (t, params) => String(t ?? '').replace(/\{(\w+)\}/g, (m, k) => (k i
  * @attr {boolean} required @attr {boolean} disabled
  * @fires input - detail: { value, selection } (also on each alt keystroke)
  * @fires change - detail: { value, selection } (alt: on blur after an edit)
+ * @fires before-picker-open - K-DCMS-15, cancelable (bubbles, composed), detail: frozen { value, selection } — fired once when
+ *   the user opens the picker (after the disabled / already-open guards, before the adapter lookup); `preventDefault()`
+ *   → the kit opens nothing (no warning, no busy state) and the host runs its own picker, then
+ *   `field.setSelection(result, { emit: true })`
  */
 export class TdMediaField extends TdFormElement {
   /** v0.32.0: adopts php/td.php td_media_field() markup in place (contract media-field@2). */
@@ -310,11 +314,30 @@ export class TdMediaField extends TdFormElement {
   }
 
   /**
-   * Set the selection from code (silent): a SelectedMedia (or a one-item array), or null / [] to clear.
+   * Set the selection from code: a SelectedMedia (or a one-item array), or null / [] to clear. Silent by default.
+   * K-DCMS-15: `{ emit: true }` applies it like an outcome of the kit's picker: the same comparison (the same asset id
+   * only refreshes the preview, no event; a crop / focal change on a croppable field does emit) and `input` then
+   * `change` (detail `{ value, selection }`); a clear emits only when the field had a value. Pair it with a cancelled
+   * `before-picker-open` to run a host picker.
    * @param {object|object[]|null} sel
+   * @param {{ emit?: boolean }} [options]
    */
-  setSelection(sel) {
+  setSelection(sel, { emit = false } = {}) {
     const s = Array.isArray(sel) ? sel[0] : sel;
+    if (emit === true) {
+      if (s && typeof s === 'object' && typeof s.assetId === 'string' && s.assetId) {
+        this._onOutcome({ status: 'selected', selection: [s] }, null, this._prov());
+        return;
+      }
+      const had = !!this._value;
+      this._valueSet = true;
+      this._applyLive({ id: '', src: '', previewAlt: '', kind: this._kinds()[0], alt: '', cropRaw: null, focalRaw: null, asset: null });
+      if (had) {
+        this._emit('input');
+        this._emit('change');
+      }
+      return;
+    }
     if (!s || typeof s !== 'object' || typeof s.assetId !== 'string' || !s.assetId) {
       this._valueSet = true;
       this._applyLive({ id: '', src: '', previewAlt: '', kind: this._kinds()[0], alt: '', cropRaw: null, focalRaw: null, asset: null });
@@ -1081,6 +1104,9 @@ export class TdMediaField extends TdFormElement {
   /** @private decision 26: one picker at a time, result applied only while the field is still on the page */
   _openPicker(trigger) {
     if (this._picking || this._effectiveDisabled) return;
+    // K-DCMS-15: the host may take over (cancel → its own picker → setSelection(result, { emit: true })): nothing below
+    // runs (no adapter lookup / warning, no busy lock, no TdMediaPicker.open) when it calls preventDefault()
+    if (!this._beforePickerOpen()) return;
     const adapter = this._resolveAdapter();
     if (!adapter) {
       this._warnOnce('adapter', 'td-media-field: no media adapter (field.adapter, field.pickerOptions.adapter or '
@@ -1150,6 +1176,20 @@ export class TdMediaField extends TdFormElement {
       // review SEC-2: never the raw error object (it may carry adapter data); the name only
       console.warn(`td-media-field: the media picker failed (${err && typeof err.name === 'string' ? err.name : 'error'})`);
     });
+  }
+
+  /**
+   * @private K-DCMS-15: fire the cancelable `before-picker-open` (sync, bubbles, composed) with a frozen
+   * `{ value, selection }` snapshot. @returns {boolean} false when a listener cancelled it
+   */
+  _beforePickerOpen() {
+    const selection = this.selection.map((s) => Object.freeze({ ...s, usage: Object.freeze({ ...s.usage }) }));
+    const ev = new CustomEvent('before-picker-open', {
+      bubbles: true, composed: true, cancelable: true,
+      detail: Object.freeze({ value: this._value, selection: Object.freeze(selection) }),
+    });
+    this.dispatchEvent(ev);
+    return !ev.defaultPrevented;
   }
 
   /**

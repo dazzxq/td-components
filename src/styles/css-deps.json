@@ -694,7 +694,8 @@
       "deps": [
         "field",
         "hint",
-        "icon"
+        "icon",
+        "tooltip"
       ]
     },
     "rating": {

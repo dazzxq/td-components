@@ -213,6 +213,17 @@ Giới hạn không JS: dòng "lựa chọn hiện tại" của swatch là chữ
   `segmented`.
 - `hint` không hiện trong ô (vẫn là mô tả cho trình đọc màn hình); `swatch` / `image` bị bỏ qua (cảnh báo). `disabled` /
   `unavailable` / `required` / form / reset / SSR như mọi variant. `icon-only` + `unavailable`: vạch chéo qua icon.
+- **Chú giải bằng tooltip — `tooltips`** (opt-in, chỉ `segmented` + `icon-only`): mỗi ô có icon hợp lệ hiện **nhãn** của nó thành
+  tooltip kit ([Tooltip](tooltip.md)): rê chuột / focus bàn phím thì hiện, Escape tắt, **không bao giờ mở bằng chạm**. Chữ
+  tooltip là chính `label` (văn bản thuần, không có trường option mới); ô không có icon hợp lệ vẫn hiện nhãn nên không có
+  tooltip. Tooltip gắn vào `<label>` của ô, **không** gắn vào radio: tên truy cập của radio giữ nguyên và trình đọc màn
+  hình không đọc trùng. Không bật `tooltips` thì markup y hệt trước đây. Trên cảm ứng tooltip không thay được nhãn: icon
+  mơ hồ thì để hiện nhãn (bỏ `icon-only`).
+  ```html
+  <td-choice-group name="view" aria-label="Dạng xem" variant="segmented" icon-only tooltips value="grid"></td-choice-group>
+  ```
+  PHP: `'icon_only' => true, 'tooltips' => true` (in thuộc tính `tooltips` + `data-tooltip` trên từng `<label>` ô có icon; ngoài
+  segmented + `icon_only` thì bỏ qua, markup không đổi).
 - Muốn rãnh **lấp hết cột** (sidebar, menu): attribute `stretch` (0.53.1; PHP `'stretch' => true`) — xem
   [Bố cục ở chỗ hẹp](#bố-cục-ở-chỗ-hẹp-0531).
 - **Vì sao không phải [`td-tabs`](tabs.md):** tabs là `role="tablist"` — **điều hướng** giữa các vùng nội dung trên trang
@@ -337,6 +348,7 @@ gửi form.
 | `size` | `sm` \| `md` \| `lg` | `md` | 0.52.0, chỉ `segmented`: chiều cao ô (32 / 40 / 48px; cảm ứng ≥ 44). |
 | `icon-only` | boolean | — | 0.52.0, chỉ `segmented`: nhãn ẩn trực quan (vẫn là tên truy cập). |
 | `stretch` | boolean | — | 0.53.1, chỉ `segmented`: thanh lấp cột chứa nó ([Bố cục ở chỗ hẹp](#bố-cục-ở-chỗ-hẹp-0531)). |
+| `tooltips` | boolean | — | Chỉ `segmented` + `icon-only`: ô có icon hợp lệ hiện nhãn thành tooltip kit (hover / focus, Escape, không chạm). Mặc định tắt ([mục 7](#7-thanh-chọn-segmented-0520)). |
 | `columns` | số nguyên `2`–`12` | — | 0.155.0, chỉ `segmented`: các ô thành lưới N cột tự xuống hàng thay vì một hàng cuộn ngang (xem [mục 7](#7-thanh-chọn-segmented-0520)). Ngoài 2–12 / không phải số nguyên → bỏ qua. |
 | `required` / `disabled` | boolean | — | [Mục 3](#3-required); `disabled` khoá cả nhóm (cả `<fieldset disabled>` tổ tiên). |
 | `helper-text` / `error-text` | string | — | Ghi chú / lỗi dưới nhóm (error contract). 0.54.0: có lỗi thì ghi chú ẩn; nội dung giàu: `<td-hint>` con — [Hint](hint.md). |
@@ -355,6 +367,7 @@ gửi form.
 | `focus()` | | Focus điểm dừng Tab của nhóm. |
 | `relayout()` | `void` | 0.53.1, `segmented`: đo lại và chọn lại bậc bố cục ngay — cho thay đổi kit không tự thấy (site sửa token hình học / font bằng CSS mà bề rộng host giữ nguyên). |
 | `stretch` | `boolean` | 0.53.1: phản chiếu attribute `stretch`. |
+| `tooltips` | `boolean` | Phản chiếu attribute `tooltips`; đổi khi đang chạy thì dựng lại (giá trị + focus giữ nguyên). |
 | `columns` | `string` | 0.155.0: phản chiếu attribute `columns` (`''` = không có; gán `''` / `null` gỡ attribute). Chỉ CSS + chọn lại bố cục, không dựng lại. |
 | `TdChoiceGroup.messages` | static | `valueMissing` "Vui lòng chọn một mục", `unavailable` "Hết hàng". |
 

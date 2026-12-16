@@ -10054,6 +10054,8 @@ namespace {
      * `stretch` (bool) → host attribute `stretch` (the rail fills its container; the rest of the markup is unchanged).
      * `columns` (int 2–12, segmented only; ignored otherwise or out of range) → host attribute `columns` (the segments lay out
      * as an N-column wrapping grid instead of the one-row rail; the inner markup is unchanged).
+     * `tooltips` (bool, opt-in; segmented + `icon_only` only, else ignored) → host attribute `tooltips` + `data-tooltip="{label}"` on the
+     * `<label>` of each option with a valid icon (the kit tooltip shows the label; the radio's name / description are unchanged).
      */
     function td_choice_group(string $name, array $options, string|int|null $value = null, array $o = []): string
     {
@@ -10163,6 +10165,8 @@ namespace {
         $segSize = $segmented && in_array($o['size'] ?? null, ['sm', 'md', 'lg'], true) ? $o['size'] : 'md';
         $iconOnly = $segmented && !empty($o['icon_only']);
         $stretch = $segmented && !empty($o['stretch']); // v0.53.1: the rail fills its container (host attribute only)
+        // `tooltips` (opt-in, segmented + icon_only only): host attribute + `data-tooltip` (= the label) on each option label with a valid icon
+        $tooltips = $iconOnly && !empty($o['tooltips']);
         // `columns`: an int 2–12 (or its canonical decimal string) → host attribute only; anything else is ignored
         $colsRaw = $o['columns'] ?? null;
         $columns = $segmented && (is_int($colsRaw) || (is_string($colsRaw) && preg_match('/^(?:[2-9]|1[0-2])$/D', $colsRaw) === 1))
@@ -10249,6 +10253,7 @@ namespace {
                     . '>' . Td::e($noteOf($it)) . '</span>' : '');
             $rt = [];
             $html .= '<label class="td-choice__option" data-td-value="' . Td::e($it['value']) . '"'
+                . ($tooltips && $segmented && $it['icon'] !== '' ? ' data-tooltip="' . Td::e($it['label']) . '"' : '')
                 . ($it['unavailable'] ? ' data-unavailable' : '') . ($it['disabled'] ? ' data-disabled' : '') . '>'
                 . '<input' . Td::ownAttrs([
                     'type' => 'radio',
@@ -10282,6 +10287,7 @@ namespace {
             'size' => $segmented && $segSize !== 'md' ? $segSize : null,
             'icon-only' => $iconOnly,
             'stretch' => $stretch,
+            'tooltips' => $tooltips,
             'columns' => $columns,
             'required' => $required,
             'disabled' => $disabled,

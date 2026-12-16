@@ -415,6 +415,15 @@ const CASES = [
     },
   },
   {
+    // td-choice-group tooltips (K-DCMS-13): a boolean attribute property assigned before the upgrade
+    tag: 'td-choice-group', attrs: { label: 'Tip', variant: 'segmented', 'icon-only': '' },
+    props: () => ({ options: [{ value: 'a', label: 'A', icon: 'sun' }, { value: 'b', label: 'B', icon: 'moon' }], tooltips: true }),
+    check(el) {
+      expect(el.hasAttribute('tooltips')).to.equal(true);
+      expect(el.tooltips).to.equal(true);
+    },
+  },
+  {
     tag: 'td-cropper', props: () => ({ presets: [{ label: 'Vuông', ratio: 1 }], crop: { normalized: { x: 0, y: 0, width: 0.5, height: 0.5 } },
       focalPoint: { x: 0.4, y: 0.6 }, focalOptional: true }),
     skip: ['crop'], // the getter needs a loaded image

@@ -230,7 +230,22 @@ cả ô bằng `--td-media-field-w` (nhãn và lỗi bị ép vào cùng bề r�
   trước)" (console chỉ nhận `td-media-field get failed (<code>)`, không lỗi gốc). Trang SSR có sẵn `preview-src` / `preview-alt` **không bao giờ** gọi adapter lúc
   tải.
 - Cần gán đủ id + ảnh + alt + crop cùng lúc (ví dụ app tự mở picker) → `setSelection(selectedMedia)` (im lặng); `null`
-  hoặc `[]` → xoá hết.
+  hoặc `[]` → xoá hết. `setSelection(selectedMedia, { emit: true })` áp như kết quả của picker kit: cùng cách so sánh
+  (đúng ảnh cũ → chỉ làm mới xem trước, không event) và phát `input` rồi `change`; xoá (`null` / `[]`) chỉ phát khi field
+  đang có giá trị.
+- **Picker của riêng site — `before-picker-open`** (cancelable): khi người dùng bấm khung, field phát event này **một lần**
+  (sau khi đã qua kiểm `disabled` / đang mở, trước khi tìm adapter). Listener gọi `preventDefault()` → kit **không** tìm
+  adapter, không cảnh báo, không khoá bận, không mở `TdMediaPicker`: site mở picker của mình rồi trả kết quả bằng
+  `setSelection(result, { emit: true })`; huỷ picker của site thì không làm gì. Không huỷ event → hành vi y hệt trước đây.
+  Picker modal của site chịu trách nhiệm về hộp thoại (tên truy cập, giam focus, Escape, trả focus về nút mở).
+  ```js
+  field.addEventListener('before-picker-open', (e) => {
+    e.preventDefault();
+    openMyPicker({ current: e.detail.value }).then((result) => {
+      if (result) field.setSelection(result, { emit: true }); // SelectedMedia
+    });
+  });
+  ```
 - Không có adapter nào (không `field.adapter`, không `pickerOptions.adapter`, không `configureDefaults`) → bấm khung chỉ
   cảnh báo console một lần, không mở.
 
@@ -397,7 +412,7 @@ X / cắt là nút tròn nằm trong góc khung). Khung ảnh không bao giờ r
 |---|---|---|
 | `value` | `string` | `assetId` hiện tại (`''` = rỗng). Gán bằng code: không event, xoá preview + crop, giữ alt, `get` lười |
 | `selection` | `[] \| [{ assetId, asset: MediaAsset \| null, usage: { altText, crop: { normalized: { x, y, width, height } } \| null, focalPoint: { x, y } \| null } }]` (chỉ đọc) | `asset = null` khi chỉ có dữ liệu SSR / khôi phục / `.value =` chưa `get` xong. `focalPoint` là giá trị thật khi có `focal-point` (0.34 luôn `null`) |
-| `setSelection(selected \| null)` | `(SelectedMedia \| SelectedMedia[] \| null) => void` | Gán id + ảnh (`asset.urls.preview`) + alt (`usage.altText`, không có → `defaultAltText`) + crop (`usage.crop.normalized`) + focal (`usage.focalPoint`, 0.35) bằng code, im lặng, không làm tròn. `null` / `[]` / thiếu `assetId` → xoá hết |
+| `setSelection(selected \| null, { emit }?)` | `(SelectedMedia \| SelectedMedia[] \| null, { emit?: boolean }) => void` | Gán id + ảnh (`asset.urls.preview`) + alt (`usage.altText`, không có → `defaultAltText`) + crop (`usage.crop.normalized`) + focal (`usage.focalPoint`, 0.35) bằng code, im lặng, không làm tròn. `null` / `[]` / thiếu `assetId` → xoá hết. `{ emit: true }`: áp như kết quả của picker kit (cùng so sánh, phát `input` rồi `change`; xoá chỉ phát khi đang có giá trị). Mặc định `emit: false` = im lặng |
 | `adapter` | `MediaPickerAdapter \| null` | Adapter riêng cho field |
 | `pickerOptions` | `Partial<OpenMediaPickerOptions>` | Option riêng khi mở picker (trừ `selection`) |
 | `thumbLoader` | `undefined \| false \| object` | 0.112: ảnh xem trước đi qua [thumb loader](thumb-loader.md) (ngân sách WAF chung của host ảnh, thử lại, không hiện icon ảnh vỡ). Mặc định bật; `false` → như 0.111; object → cấu hình broker (`configureThumbBudget`, vd `{ budgetKey: 'cdn', wafBudget: { limit: 2000 } }`). Gán được trước khi định nghĩa element; đổi khi đang chạy thì áp ngay |
@@ -412,8 +427,9 @@ X / cắt là nút tròn nằm trong góc khung). Khung ảnh không bao giờ r
 |---|---|---|
 | `input` | `{ value, selection }` | Người dùng chọn ảnh khác, gỡ, gõ alt, hoặc (0.35) đổi crop / focal bằng hộp cắt / bước cắt |
 | `change` | `{ value, selection }` | Ngay sau `input` khi chọn / gỡ / áp crop; khi rời ô alt đã đổi |
+| `before-picker-open` | `{ value, selection }` (đông cứng) | Người dùng bấm khung để mở picker. **Cancelable**, `bubbles` + `composed`, đồng bộ, một lần mỗi lần mở (không phát khi field `disabled` hoặc picker đang mở). `preventDefault()` → kit không mở gì ([mục 4](#4-chọn-đổi-gỡ)) |
 
-Gán `value` / `setSelection()` / `form.reset()` / chọn lại đúng ảnh cũ (không `croppable`, hoặc crop / focal y hệt) không
+Gán `value` / `setSelection()` (không `emit`) / `form.reset()` / chọn lại đúng ảnh cũ (không `croppable`, hoặc crop / focal y hệt) không
 phát event.
 
 ## Nhãn — `TdMediaField.labels`
