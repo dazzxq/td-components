@@ -72,7 +72,7 @@ function cellText(td) {
   let text = '';
   for (const n of td.childNodes) {
     if (n.nodeType === 1 && (n.classList.contains('td-table__cell-label') || n.classList.contains('td-table__tree-toggle')
-      || n.classList.contains('td-table__tree-spacer'))) continue;
+      || n.classList.contains('td-table__tree-spacer') || n.classList.contains('td-table__tree-guides'))) continue;
     text += n.textContent;
   }
   return Array.from(text.replace(/\s+/g, ' ').trim()).slice(0, ROW_LABEL_MAX).join('').trim();
@@ -117,6 +117,8 @@ function safeMaxHeight(value) {
  * @attr {number} per-page - Items per page (default 10)
  * @attr {string} active-color - Pagination current-page colour (safeColor; default: td-pagination's token)
  * @attr {string} zebra - Striped rows, default ON; off only with `zebra="false"|"0"|"off"`
+ * @attr {boolean} tree-lines - K-DCMS-01, opt-in, with `tree` in table layout only: decorative connector lines between a
+ *   parent and its rows (aria-hidden spans in the tree cell; colour `--td-table-tree-line`, 1px). Absent = no extra DOM.
  * @attr {boolean} loading - Loading state: `aria-busy`, status text, deterministic skeleton rows, paginations hidden
  * @attr {number} loading-rows - Number of skeleton rows (default 5)
  * @attr {string} title - Table title (a heading that names the table). Also the global HTML attribute → browsers show
@@ -282,12 +284,12 @@ export class TdTable extends TdBaseElement {
     return ['per-page', 'active-color', 'zebra', 'loading', 'loading-rows', 'title', 'heading-level', 'aria-label',
       'empty-title', 'empty-text', 'server-mode', 'total-items', 'max-height',
       'selectable', 'row-key', 'max-selected', 'name', 'disabled', 'controlled', 'column-menu', 'min-visible',
-      'tree', 'children-key', 'parent-key', 'tree-column', 'max-depth', 'total-rows', 'hide-single-page'];
+      'tree', 'children-key', 'parent-key', 'tree-column', 'max-depth', 'total-rows', 'hide-single-page', 'tree-lines'];
   }
 
   // `zebra` is tri-state (default ON), so it is NOT a boolean attribute — see the `zebra` accessor.
   static get booleanAttributes() {
-    return ['loading', 'server-mode', 'disabled', 'controlled', 'column-menu', 'tree', 'hide-single-page'];
+    return ['loading', 'server-mode', 'disabled', 'controlled', 'column-menu', 'tree', 'hide-single-page', 'tree-lines'];
   }
 
   constructor() {
@@ -373,6 +375,7 @@ export class TdTable extends TdBaseElement {
     this._canDrop = null;
     /** tr → { node, status, level, key, enabled, label } (rows of the current body). */
     this._trInfo = new WeakMap();
+    this._guideSig = new WeakMap(); // K-DCMS-01: tr → signature of its connector spans
     /** node → its data row tr; node → its status row tr. */
     this._nodeTr = new WeakMap();
     this._statusTr = new WeakMap();
@@ -838,6 +841,7 @@ export class TdTable extends TdBaseElement {
       return;
     }
     if (name === 'name') { this._syncForm(); return; }
+    if (name === 'tree-lines') { this._treeGuides(); return; } // K-DCMS-01: add / remove the connector spans in place
     if (name === 'max-selected') return; // read at the next user action
     if (name === 'min-visible') { if (this._root) this._applyHidden(); return; }
     if (name === 'disabled') { this._paintSelection(); return; }
@@ -2413,6 +2417,68 @@ export class TdTable extends TdBaseElement {
     this._bindRows(trs, data.map((e) => e.node.row), 0, data, true);
     this._treeLabels(trs, 0, true);
     this._treeArrays(trs);
+    this._treeGuides();
+  }
+
+  /**
+   * @private K-DCMS-01 `tree-lines`: decorative connector lines. One `span.td-table__tree-guides[aria-hidden]` leads the
+   * tree cell (or the status cell) of every row, holding one `span.td-table__tree-guide` per ancestor column: `--rail`
+   * (an ancestor still has a later sibling), `--tee` / `--elbow` (this row's own connector, not last / last child), none
+   * = empty column. The geometry is CSS (td-table.css); JS only decides which columns carry what. No attribute → every
+   * guide is removed and nothing is added (the markup equals the default). Runs after every full render and every
+   * `_treeSync`; rows whose signature is unchanged and still hold their span are left alone.
+   */
+  _treeGuides() {
+    if (!this._tbody) return;
+    const on = this.hasAttribute('tree-lines') && this._treeOn();
+    const trs = [...this._tbody.children].filter((tr) => this._trInfo.has(tr));
+    if (!on) {
+      for (const tr of trs) {
+        tr.querySelector(':scope > td > .td-table__tree-guides')?.remove();
+        this._guideSig.delete(tr);
+      }
+      return;
+    }
+    // is this row the last of its siblings? (walk backwards: a later row of the same level, before a shallower one)
+    const last = new Array(trs.length);
+    const seen = [];
+    for (let i = trs.length - 1; i >= 0; i--) {
+      const lv = this._trInfo.get(trs[i]).level;
+      last[i] = !seen[lv];
+      seen.length = lv;
+      seen[lv] = true;
+    }
+    const lastAt = [];
+    trs.forEach((tr, i) => {
+      const info = this._trInfo.get(tr);
+      const lv = info.level;
+      const kinds = [];
+      for (let c = 0; c < lv - 2; c++) kinds.push(lastAt[c + 2] ? '' : 'rail');
+      if (lv >= 2) kinds.push(last[i] ? 'elbow' : 'tee');
+      lastAt[lv] = last[i];
+      const leaf = !!info.status || !this._tree.expandable(info.node);
+      const cell = tr.querySelector(info.status ? ':scope > .td-table__tree-status' : ':scope > .td-table__cell--tree');
+      if (!cell) return;
+      const had = cell.querySelector(':scope > .td-table__tree-guides');
+      if (!kinds.length && leaf) {
+        if (had) had.remove();
+        this._guideSig.delete(tr);
+        return;
+      }
+      const sig = kinds.join(',') + (leaf ? '|leaf' : '');
+      if (had && this._guideSig.get(tr) === sig) return;
+      const box = document.createElement('span');
+      box.className = 'td-table__tree-guides' + (leaf ? ' td-table__tree-guides--leaf' : '');
+      box.setAttribute('aria-hidden', 'true');
+      for (const k of kinds) {
+        const s = document.createElement('span');
+        s.className = 'td-table__tree-guide' + (k ? ` td-table__tree-guide--${k}` : '');
+        box.appendChild(s);
+      }
+      if (had) had.replaceWith(box);
+      else cell.prepend(box);
+      this._guideSig.set(tr, sig);
+    });
   }
 
   /**
@@ -2583,6 +2649,7 @@ export class TdTable extends TdBaseElement {
       }
     }
     this._treeArrays(want.filter((tr) => !this._trInfo.get(tr).status));
+    this._treeGuides();
     this._paintSelection();
     // v0.57.2: the info text counts the rows on the page → both modes (client: same root total, new row count)
     this._infoRows = rows.length;

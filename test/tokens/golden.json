@@ -2213,6 +2213,11 @@
       "dark": "1.25rem",
       "why": "v0.57.0 tree table: indent per tree level (table mode)"
     },
+    "--td-table-tree-line": {
+      "light": "rgb(212, 212, 216)",
+      "dark": "rgb(69, 69, 75)",
+      "why": "K-DCMS-01 tree-lines: colour of the connector lines (= --td-table-tree-guide; decorative, 1px, CanvasText in forced colours)"
+    },
     "--td-table-tree-toggle-size": {
       "light": "1.5rem",
       "dark": "1.5rem",

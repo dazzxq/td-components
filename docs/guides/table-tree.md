@@ -156,7 +156,31 @@ nút + thụt lề nằm ngoài phần bị cắt.
 **Card (màn hẹp).** Mỗi dòng một card; card con thụt `0.75rem` mỗi cấp, **tối đa 3 cấp** (`--td-table-tree-card-levels`
 — 320px không tràn), có vạch dẫn ở mép đầu; nút mở / đóng đứng đầu dòng primary. Dòng "Đang tải…" / lỗi là một card gọn.
 
-**Đổi cha / thứ tự bằng code — `moveRow(key, parentKey, index)`** (im lặng, không event; kéo thả: bản sau).
+<a id="td-table-tree-lines"></a>
+
+**Đường nối cây — `tree-lines` (từ 0.159.0).** Mặc định bảng cây chỉ thụt lề + nút mở / đóng. Thêm `tree-lines` để vẽ
+đường nối cha – con (├ └ │) trong ô cây, thay cho CSS tự vẽ của site:
+
+```html
+<td-table tree tree-lines row-key="id" title="Danh mục"></td-table>
+```
+
+```css
+/* tuỳ chọn: đổi màu đường nối (mặc định = --td-table-tree-guide); bề rộng cố định 1px */
+.categories { --td-table-tree-line: var(--td-color-border-strong); }
+```
+
+- Chỉ **dạng bảng** của bảng cây. Dạng card (`layout="cards"` hoặc màn hẹp) giữ vạch dẫn riêng của card và bỏ qua `tree-lines`;
+  không có `tree` thì `tree-lines` không làm gì.
+- **Trang trí:** các `span` đường nối là `aria-hidden`, không nhận chuột, không đổi tên dòng / ô, không đổi bảng cây
+  accessibility (cấp vẫn ở `aria-level`). Ở `forced-colors` đường nối là `CanvasText`. Đường nối đảo theo hướng chữ (RTL) vì dùng thuộc tính logic.
+- Hình học theo token có sẵn: cột của cấp *n* nằm giữa nút mở / đóng của cấp đó (`--td-table-tree-indent`,
+  `--td-table-tree-toggle-size`; 44px với con trỏ thô). Không có token độ dày thứ hai.
+- Đổi lúc chạy được (`el.treeLines = true`); mở / đóng, tải con chậm, `moveRow`, sort đều giữ đường nối đúng (kể cả dòng "Đang tải…").
+- Mặc định (vắng attribute): không có thêm phần tử nào trong DOM, CSS không đổi.
+- DOM (chỉ khi có attribute): `span.td-table__tree-guides[aria-hidden="true"]` là con đầu của ô cây (và của ô "Đang tải…" / lỗi), chứa mỗi cấp tổ tiên một `span.td-table__tree-guide` (modifier `--rail` / `--tee` / `--elbow`; cột trống = không modifier), `--leaf` trên khung cho dòng lá. Dạng card ẩn khung (`display: none`).
+
+**Đổi cha / thứ tự bằng code — `moveRow(key, parentKey, index)`** (im lặng, không event; kit **không** có kéo thả: `tree-lines` chỉ vẽ đường nối, không có `reorderable`, tay kéo hay event `move`).
 
 ```js
 cats.setAttribute('max-depth', '3'); // số cấp tối đa sau khi chuyển (mặc định 16)
@@ -175,6 +199,7 @@ cats.moveRow(3, 4, Number.MAX_SAFE_INTEGER); // vào cuối "Quần" (con của 
   vào một nhánh đóng → focus về cha mới). Đang sort theo cột thì thứ tự hiển thị vẫn theo sort.
 - **Server mode:** số gốc hiệu lực = `total-items` ± các lần chuyển gốc ↔ con, dùng cho số trang + `aria-setsize`, tới khi
   bạn gửi lại sự thật (`setState({ data, totalItems })` / `data` / `total-items`). Bảng không tự cắt lại / đổi trang.
+- **Host tự làm kéo thả** thì: (1) gọi `canDrop` để hỏi được thả không, và `moveRow(key, parentKey, index)` để đổi (bảng giữ ARIA, focus, lựa chọn đúng); (2) **giữ action "Chuyển vào…" bên dưới** làm lối thay thế bằng một con trỏ, không kéo (WCAG 2.5.7 Dragging Movements; bàn phím: 2.1.1) — kéo chỉ là đường tắt, không được là cách duy nhất; (3) tay kéo / vạch thả / trạng thái đang kéo do host vẽ bằng class của host + token `--*` (không `style="…"`, CSP), không đè class `.td-table__*`.
 - **Công thức "Chuyển vào…"** (lối thay thế kéo thả, một con trỏ — WCAG 2.5.7): action `move` mở modal có
   [`td-tree-select`](../components/tree-select.md) chọn cha mới → `cats.moveRow(row.id, parentId, Number.MAX_SAFE_INTEGER)` → lưu lên
   server (lỗi thì `moveRow` ngược lại về vị trí cũ, lấy từ `getTree()` trước khi chuyển).

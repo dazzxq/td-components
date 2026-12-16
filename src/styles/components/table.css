@@ -98,6 +98,8 @@
 		--td-table-check-border: var(--td-checkbox-border);
 		/* v0.57.0: guide line on the inline-start edge of a child card (decorative — the level is in aria-level) */
 		--td-table-tree-guide: var(--td-color-border-strong);
+		/* K-DCMS-01 (tree-lines): connector lines of a tree table (decorative, 1px); forced colours: CanvasText */
+		--td-table-tree-line: var(--td-table-tree-guide);
 	}
 
 	@supports (color: color-mix(in srgb, red 50%, blue)) {
@@ -656,6 +658,84 @@
 		transition-duration: 0s;
 	}
 
+	/*
+	 * K-DCMS-01 `tree-lines` (opt-in, tree + table layout): connector lines. td-table.js adds ONE aria-hidden
+	 * span.td-table__tree-guides to the tree cell of each row (none without the attribute, so the default markup and CSS
+	 * effect are unchanged): a flex row of one span.td-table__tree-guide per ancestor column, each exactly one indent wide, so
+	 * column j starts where the level-j toggle slot starts (= --td-table-cell-px + j * --td-table-tree-indent, the row's own
+	 * indent origin) and its line sits at the toggle centre (T / 2). T = the toggle slot width (44px on coarse pointers).
+	 * Modifiers: --rail (an ancestor has later siblings), --tee (own connector, not last child), --elbow (own connector,
+	 * last child). An open parent draws a stub below its own toggle that meets its first child's connector. All offsets are
+	 * logical (RTL mirrors). Cards: hidden (the card block below).
+	 */
+	:where(td-table[tree-lines]) {
+		--_td-tree-t: max(var(--td-table-tree-toggle-size), 24px);
+	}
+
+	/* containing block of the guides: every tree cell except a PINNED one (position: sticky is a containing block too; the
+	   cell keeps .td-table__sticky-end when the pin is dropped on a narrow frame, only the root modifier goes) */
+	:where(td-table[tree-lines]) .td-table--tree:not(.td-table--sticky-end) .td-table__cell--tree,
+	:where(td-table[tree-lines]) .td-table--tree.td-table--sticky-end .td-table__cell--tree:not(.td-table__sticky-end),
+	:where(td-table[tree-lines]) .td-table--tree .td-table__tree-status {
+		position: relative;
+	}
+
+	.td-table__tree-guides {
+		position: absolute;
+		inset-block: 0 -1px; /* over the row's hairline: the rails read as one line from row to row */
+		inset-inline-start: var(--td-table-cell-px);
+		display: flex;
+		pointer-events: none;
+	}
+
+	.td-table__tree-guide {
+		position: relative;
+		flex: none;
+		inline-size: var(--td-table-tree-indent);
+	}
+
+	.td-table__tree-guide--rail::before,
+	.td-table__tree-guide--tee::before,
+	.td-table__tree-guide--elbow::before,
+	.td-table__tree-guide--tee::after,
+	.td-table__tree-guide--elbow::after,
+	.td-table__row[aria-expanded="true"] > .td-table__cell--tree > .td-table__tree-guides::after {
+		content: "";
+		position: absolute;
+		border: 0 solid var(--td-table-tree-line);
+	}
+
+	.td-table__tree-guide--rail::before,
+	.td-table__tree-guide--tee::before,
+	.td-table__tree-guide--elbow::before {
+		inset-block: 0;
+		inset-inline-start: calc(var(--_td-tree-t) / 2 - 0.5px);
+		border-inline-start-width: 1px;
+	}
+
+	.td-table__tree-guide--elbow::before {
+		inset-block-end: 50%;
+	}
+
+	/* the arm reaches the child's toggle icon (16px wide, centred in the slot); a leaf has no icon: it reaches the slot's end */
+	.td-table__tree-guide--tee::after,
+	.td-table__tree-guide--elbow::after {
+		inset-block-start: calc(50% - 0.5px);
+		inset-inline-start: calc(var(--_td-tree-t) / 2 - 0.5px);
+		inline-size: calc(var(--td-table-tree-indent) - 8px);
+		border-block-start-width: 1px;
+	}
+
+	.td-table__tree-guides--leaf > :is(.td-table__tree-guide--tee, .td-table__tree-guide--elbow)::after {
+		inline-size: calc(var(--td-table-tree-indent) + var(--_td-tree-t) / 2 - 2px);
+	}
+
+	.td-table__row[aria-expanded="true"] > .td-table__cell--tree > .td-table__tree-guides::after {
+		inset-block: calc(50% + 8px) 0;
+		inset-inline-start: calc(var(--td-table-tree-level, 0) * var(--td-table-tree-indent) + var(--_td-tree-t) / 2 - 0.5px);
+		border-inline-start-width: 1px;
+	}
+
 	/* Status row of a lazy branch (QĐ 13): a real treegrid row; muted text, the retry button after it */
 	.td-table__tree-status {
 		color: var(--td-table-label-fg);
@@ -1052,6 +1132,11 @@
 		margin-inline-start: calc(-1 * var(--td-space-2xs));
 		vertical-align: text-bottom;
 	}
+
+	/* K-DCMS-01: the connector lines are for the table layout only (a card has its own guide above) */
+	:where(td-table[layout="cards"]) .td-table__tree-guides {
+		display: none;
+	}
 	/* @td-variants-end */
 
 	/* Empty state: no card inside the card */
@@ -1124,6 +1209,7 @@
 			--_td-table-lead-size: var(--td-text-sm);
 			--_td-table-action-size: var(--td-touch-min);
 			--_td-table-action-gap: var(--td-space-xs);
+			--_td-tree-t: var(--td-touch-min); /* K-DCMS-01: the tree toggle slot is 44px wide (guides centre on it) */
 		}
 
 		/* v0.37.0: a real 44 × 44 selection control (padding — the cell has room, no ::before) */
@@ -1204,6 +1290,16 @@
 
 		.td-table__tree-toggle {
 			color: ButtonText;
+		}
+
+		/* K-DCMS-01: the connector lines keep a visible, system colour */
+		.td-table__tree-guide--rail::before,
+		.td-table__tree-guide--tee::before,
+		.td-table__tree-guide--elbow::before,
+		.td-table__tree-guide--tee::after,
+		.td-table__tree-guide--elbow::after,
+		.td-table__row[aria-expanded="true"] > .td-table__cell--tree > .td-table__tree-guides::after {
+			border-color: CanvasText;
 		}
 
 		.td-table--tree .td-table__body > .td-table__row:focus-visible {
