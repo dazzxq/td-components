@@ -144,7 +144,7 @@ Công thức theo việc nằm ở các trang hướng dẫn:
 | `children-key` | string | `children` | Trường mảng con (dữ liệu lồng). Từ 0.57.0. |
 | `parent-key` | string | — | Dữ liệu phẳng: tên trường khoá cha (có thì bỏ qua `children-key`). Từ 0.57.0. |
 | `tree-column` | string | cột `primary` | `key` của cột chứa thụt lề + nút mở / đóng. Từ 0.57.0. |
-| `tree-lines` | boolean | vắng | Chỉ với `tree` ở dạng bảng: vẽ **đường nối** cha – con (trang trí) trong ô cây; màu `--td-table-tree-line`, rộng cố định 1px. Dạng card bỏ qua. Công thức: [Đường nối cây](../guides/table-tree.md#td-table-tree-lines). Từ 0.159.0. |
+| `tree-lines` | boolean | vắng | Chỉ với `tree` ở dạng bảng: vẽ **đường nối** cha – con (trang trí) trong ô cây; màu `--td-table-tree-line`, rộng cố định 1px. Dạng card bỏ qua. Công thức: [Đường nối cây](../guides/table-tree.md#td-table-tree-lines). Từ 0.160.0. |
 | `max-depth` | number | `16` | Số cấp tối đa mà `moveRow` được tạo ra (không cắt dữ liệu bạn đưa). Từ 0.57.0. |
 
 Các attribute `title`, `heading-level`, `zebra`, `max-height`, `selectable`, `row-key`, `column-menu`, `tree`,
@@ -339,7 +339,7 @@ Token (khai báo trong `@layer td.tokens`, override bằng CSS không layer củ
 | `--td-table-tree-toggle-size` | `1.5rem` | Nút mở / đóng + khoảng trống của dòng lá (44px với con trỏ thô) (0.57.0) |
 | `--td-table-tree-card-indent` | `0.75rem` | Thụt mỗi cấp của card con (0.57.0) |
 | `--td-table-tree-card-levels` | `3` | Card sâu hơn số cấp này không thụt thêm (0.57.0) |
-| `--td-table-tree-guide` / `--td-table-tree-line` | `var(--td-color-border-strong)` / `var(--td-table-tree-guide)` | Vạch dẫn ở mép đầu card con (0.57.0) / màu đường nối của `tree-lines` — cố định 1px, `forced-colors`: `CanvasText` (0.159.0). Cả hai trang trí (cấp nằm ở `aria-level`) |
+| `--td-table-tree-guide` / `--td-table-tree-line` | `var(--td-color-border-strong)` / `var(--td-table-tree-guide)` | Vạch dẫn ở mép đầu card con (0.57.0) / màu đường nối của `tree-lines` — cố định 1px, `forced-colors`: `CanvasText` (0.160.0). Cả hai trang trí (cấp nằm ở `aria-level`) |
 
 Từ 0.27.0, hàng skeleton của bảng dùng chung token với class [`.td-skeleton`](loading.md#skeleton-khối-giữ-chỗ-thuần-css):
 `--td-table-skeleton` / `--td-table-sheen` mặc định trỏ vào `--td-skeleton-bg` / `--td-skeleton-shine`, còn bo góc và chu

@@ -2,7 +2,7 @@
 
 Trạng thái: Accepted 2026-12-17. Owner uỷ quyền; `/codex-think-about` (Claude + Codex) đồng thuận hình dạng API (yêu cầu dcms2 K-DCMS-04).
 Amends: [0019](0019-touch-standard.md), [0051](0051-chip-input-density-compact.md)
-Liên quan: [Button](../../components/button.md#mật-độ-nút-theo-từng-instance-density-01590) · [Action button](../../components/action-button.md#cảm-ứng) ·
+Liên quan: [Button](../../components/button.md#mật-độ-nút-theo-từng-instance-density-01600) · [Action button](../../components/action-button.md#cảm-ứng) ·
 [Cảm ứng](../../guides/touch.md) · [td_button](../../reference/php-helpers-controls.md#td_button-và-td_link)
 
 ## Bối cảnh
@@ -44,5 +44,5 @@ phải bằng chiều cao ô nhập cạnh nó. Ngoại lệ nay trải trên nh
 
 - Mặc định không đổi: site không đặt attribute vẫn đủ 44 px (cổng: test CSS khoá luật coarse mặc định, `npm run test:touch`, `npm run test:csp`).
 - Site bật `compact` nhận đánh đổi vùng chạm nhỏ hơn 44 px; chuẩn hiển thị khuyến nghị vẫn là Apple 44 pt / Material 48 dp. `compact` không phải mặc định mới.
-- Test: src/styles/td-v1590-button-density.test.js (khoá CSS + mặc định), src/form/td-button.test.js (property), src/form/td-v1590-button-density.engines.browser-test.js
+- Test: src/styles/td-v1600-button-density.test.js (khoá CSS + mặc định), src/form/td-button.test.js (property), src/form/td-v1600-button-density.engines.browser-test.js
   (cascade ba engine), ca "button density" của test/touch/touch.spec.mjs (cảm ứng thật), test/php/td-ssr-button-density.test.js.

@@ -2155,7 +2155,7 @@ async function chipDensity(tag, page) {
  * `density="compact"` on the HOST keeps the desktop heights / squares (32 / 40 / 48 and 32 / 36 / 40; hit region ≥ 24 × 24),
  * `density="field"` = max(--td-field-h-*, 44px) (44 / 44 / 48, squares for the action button), an ancestor attribute changes
  * nothing; a tap on a compact button fires its click once. The 3-engine cascade version:
- * src/form/td-v1590-button-density.engines.browser-test.js.
+ * src/form/td-v1600-button-density.engines.browser-test.js.
  */
 async function buttonDensity(tag, page) {
   await it(tag, 'button density: default 44px, compact = desktop metrics (≥ 24 × 24), field = max(field, 44px), ancestor ignored; a tap clicks once', async () => {

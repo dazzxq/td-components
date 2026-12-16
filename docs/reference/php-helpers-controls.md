@@ -27,7 +27,7 @@ Tham số, markup, chế độ element và hợp đồng SSR của `td_button`, 
 | `disabled` | `true` → `disabled` native (link: xem dưới) | — |
 | `loading` | spinner hiện + `aria-busy="true"` `aria-disabled="true"` **và** `disabled` native (không có JS nên phải chặn submit lần hai bằng native) | — |
 | `full_width` | `td-btn--full` | — |
-| `density` | 0.159.0, **chỉ element mode**: `compact` \| `field` → attribute `density` trên host `<td-button>` ([Button](../components/button.md#mật-độ-nút-theo-từng-instance-density-01590), ADR 0059). Giá trị khác (kể cả `COMPACT`, `true`) và chế độ native: không in gì. `attrs` không đặt được `density` lên control | — |
+| `density` | 0.160.0, **chỉ element mode**: `compact` \| `field` → attribute `density` trên host `<td-button>` ([Button](../components/button.md#mật-độ-nút-theo-từng-instance-density-01600), ADR 0059). Giá trị khác (kể cả `COMPACT`, `true`) và chế độ native: không in gì. `attrs` không đặt được `density` lên control | — |
 | `aria_label` | tên truy cập (bắt buộc với nút chỉ có icon) | — |
 | `tooltip` | `data-tooltip` (tooltip tự khởi tạo khi site import `@dazzxq/td-components/tooltip`) | — |
 | `href` | có key này → in `<a class="td-btn …">` thay `<button>` | — |

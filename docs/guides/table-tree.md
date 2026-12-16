@@ -158,7 +158,7 @@ nút + thụt lề nằm ngoài phần bị cắt.
 
 <a id="td-table-tree-lines"></a>
 
-**Đường nối cây — `tree-lines` (từ 0.159.0).** Mặc định bảng cây chỉ thụt lề + nút mở / đóng. Thêm `tree-lines` để vẽ
+**Đường nối cây — `tree-lines` (từ 0.160.0).** Mặc định bảng cây chỉ thụt lề + nút mở / đóng. Thêm `tree-lines` để vẽ
 đường nối cha – con (├ └ │) trong ô cây, thay cho CSS tự vẽ của site:
 
 ```html

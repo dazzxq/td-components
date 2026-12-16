@@ -135,7 +135,7 @@ export class TdButton extends TdBaseElement {
   static get booleanAttributes() { return ['loading', 'disabled', 'full-width']; }
 
   /**
-   * v0.159.0 (ADR 0059, amends ADR 0019 / 0051): mirrors `density` — `'compact'`, `'field'` or `''` (absent / any other
+   * v0.160.0 (ADR 0059, amends ADR 0019 / 0051): mirrors `density` — `'compact'`, `'field'` or `''` (absent / any other
    * value = the default: 44px on a coarse pointer). CSS only on the HOST (`td-button[density] > .td-btn`): no re-render,
    * not observed; inherited by td-action-button.
    * @returns {'' | 'compact' | 'field'}

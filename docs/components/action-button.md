@@ -101,7 +101,7 @@ trong preset — xác nhận là việc của app (`TdModal.confirm`), như `del
 | `icon` | string | icon preset | Ghi đè icon (tên registry / alias). Tên lạ → dùng icon preset (không có preset → không render) **+ một cảnh báo** (0.59.0, [dưới](#icon-lạ--cảnh-báo-0590)). Giá / tag: `price`, `tag` ([Icons](icons.md)). |
 | `tone` | `standard` \| `warning` \| `danger` | tone preset | Giá trị khác → tone preset (`standard` nếu không có). |
 | `size` | `sm` \| `md` \| `lg` | `md` | 32 / 36 / 40 px vuông; icon 16 / 18 / 20. |
-| `density` | `compact` \| `field` | | 0.159.0: mật độ trên con trỏ thô ([dưới](#cảm-ứng), ADR 0059). Giá trị khác = mặc định (44 × 44). Property `density`. |
+| `density` | `compact` \| `field` | | 0.160.0: mật độ trên con trỏ thô ([dưới](#cảm-ứng), ADR 0059). Giá trị khác = mặc định (44 × 44). Property `density`. |
 | `disabled`, `loading` | boolean | | Như `td-button` (disabled native → **không có tooltip**: trình duyệt không phát sự kiện chuột trên nút disabled). |
 | `href`, `target`, `download` | string | | Chế độ link (`<a>`), cùng allowlist URL với `td-button`. |
 | `type`, `name`, `value` | | | Như `td-button`. |
@@ -238,7 +238,7 @@ Icon ≥ 4.7:1 trên trắng **và** trên nền hover của nó (gate `npm run 
 - Hover chỉ áp trên con trỏ mịn (chuột / trackpad); trên điện thoại không có màu hover sau khi chạm. Hình nhấn: `--td-action-btn-{standard,warning,danger}-pressed-bg` (warning: icon đậm thêm `--td-action-btn-warning-pressed-fg`).
 - **Nút chỉ có icon không có nhãn nhìn thấy trên cảm ứng** (tooltip không bật khi chạm). Trên điện thoại, dùng nút có chữ hoặc gom thao tác vào menu "Thêm"; tên cho trình đọc màn hình vẫn đúng.
 
-- **Mật độ theo từng instance** (`density` trên chính `<td-action-button>`, 0.159.0, [ADR 0059](../internal/decisions/0059-button-density.md)): mặc định vẫn
+- **Mật độ theo từng instance** (`density` trên chính `<td-action-button>`, 0.160.0, [ADR 0059](../internal/decisions/0059-button-density.md)): mặc định vẫn
   44 × 44. `density="compact"`: trên con trỏ thô nút giữ hình vuông desktop (`--td-action-btn-size-sm` / `-md` / `-lg` =
   32 / 36 / 40 px, kẹp để token của site không đưa xuống dưới 32 px; vùng chạm ≥ 24 × 24 px theo WCAG 2.5.8). `density="field"`: cạnh vuông =
   `--td-field-h-sm` / `-md` / `-lg` (32 / 40 / 48 px) để nút ngang hàng ô nhập; trên cảm ứng `max(--td-field-h-*, 44px)` =

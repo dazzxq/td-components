@@ -1,7 +1,7 @@
 // ADR 0059 — `density` on td-button / td-action-button. Static checks of the CSS source (a coarse pointer cannot be emulated in
 // the node runner): (1) the DEFAULT coarse rules are byte-for-byte what ADR 0019 shipped, (2) every new rule is keyed on the
 // HOST attribute (no ancestor / global selector can turn it on), (3) the compact / field rules carry the agreed numbers and
-// the 24 × 24 floor. The rendered geometry is measured in src/form/td-v1590-button-density.engines.browser-test.js and on a
+// the 24 × 24 floor. The rendered geometry is measured in src/form/td-v1600-button-density.engines.browser-test.js and on a
 // real coarse pointer in test/touch/touch.spec.mjs ("button density").
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
