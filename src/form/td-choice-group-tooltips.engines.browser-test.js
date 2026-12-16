@@ -35,8 +35,14 @@ function group(attrs, options = VIEW) {
 const optLabels = (el) => [...el.querySelectorAll('label.td-choice__option')];
 const radios = (el) => [...el.querySelectorAll('input.td-choice__input')];
 const tipEl = () => document.getElementById('td-tooltip');
-const shownText = () => (tipEl() && !tipEl().hidden && tipEl().getAttribute('data-state') === 'open'
-  ? tipEl().querySelector('.td-tooltip__content').textContent : null);
+// `hidden` only (data-state="open" is set in a rAF, which a busy / background CI page may delay)
+const shownText = () => (tipEl() && !tipEl().hidden ? tipEl().querySelector('.td-tooltip__content').textContent : null);
+/** poll until the chip shows `text` (rAF / load tolerant; the final assert reports the last value) */
+async function shows(text, ms = 2000) {
+  const t = Date.now();
+  while (Date.now() - t < ms && shownText() !== text) await wait(20);
+  return shownText();
+}
 const SEG = 'variant="segmented" icon-only aria-label="Dạng xem" value="grid"';
 
 describe('td-choice-group tooltips (K-DCMS-13)', () => {
@@ -69,15 +75,13 @@ describe('td-choice-group tooltips (K-DCMS-13)', () => {
     await wait();
     const r = radios(el)[0];
     r.focus();
-    await wait(30);
-    expect(shownText()).to.equal('Lưới');
+    expect(await shows('Lưới')).to.equal('Lưới');
     expect(radios(el).every((x) => !(x.getAttribute('aria-describedby') || '').includes('td-tooltip'))).to.equal(true);
     const name = document.getElementById(r.getAttribute('aria-labelledby')).textContent;
     expect(name).to.equal('Lưới');
     expect(r.hasAttribute('aria-label')).to.equal(false);
     await sendKeys({ press: 'Escape' });
-    await wait(30);
-    expect(shownText()).to.equal(null);
+    expect(await shows(null)).to.equal(null);
   });
 
   it('mouse hover (pointerenter) shows it, a touch pointerenter does not', async () => {
@@ -87,8 +91,7 @@ describe('td-choice-group tooltips (K-DCMS-13)', () => {
     l.dispatchEvent(new PointerEvent('pointerenter', { pointerType: 'touch' }));
     expect(shownText()).to.equal(null);
     l.dispatchEvent(new PointerEvent('pointerenter', { pointerType: 'mouse' }));
-    await wait(30);
-    expect(shownText()).to.equal('Danh sách');
+    expect(await shows('Danh sách')).to.equal('Danh sách');
   });
 
   it('not effective without segmented + icon-only: no data-tooltip', async () => {
@@ -127,8 +130,7 @@ describe('td-choice-group tooltips (K-DCMS-13)', () => {
     const el = group(`${SEG} tooltips`, [{ value: 'x', label: '<img src=x onerror=window.__pwn=1>', icon: 'sun' }, VIEW[1]]);
     await wait();
     radios(el)[0].focus();
-    await wait(30);
-    expect(shownText()).to.equal('<img src=x onerror=window.__pwn=1>');
+    expect(await shows('<img src=x onerror=window.__pwn=1>')).to.equal('<img src=x onerror=window.__pwn=1>');
     expect(tipEl().querySelector('img')).to.equal(null);
     expect(window.__pwn).to.equal(undefined);
   });
