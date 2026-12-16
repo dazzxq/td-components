@@ -5362,6 +5362,24 @@
       "selectorNote": "v0.33: full viewport (.td-modal--viewport), kit toolbar, cards (viewing border, 3:2 thumb, name / meta), inline detail (preview 1:1, label, always-open form, facts, Tải về / Copy / Xoá / Lưu); grid CSSOM sizing on opener + img"
     },
     {
+      "state": "video-detail",
+      "setup": "const { createMockAdapter, assetFields } = await import('/test/fixtures/media-adapter.js'); const w = (ms) => new Promise((r) => setTimeout(r, ms)); const R = () => document.querySelector('body > .td-media-picker'); const ad = createMockAdapter({ count: 12 }); ad.db.get('m4').urls = { thumbnail: '/test/fixtures/1.svg', preview: '/test/fixtures/2.svg', video: '/test/fixtures/no-such-clip.mp4' }; TdMediaPicker.open({ autoSelectFirst: false, adapter: ad, assetFields: assetFields(), capabilities: { copyLink: true }, selection: { mode: 'single', kinds: ['video'] } }); await w(300); R().querySelector('[data-id=\"m4\"] [data-td-media-open]').click(); await w(300);",
+      "selectors": [
+        ".td-media-picker__detail",
+        ".td-media-picker__preview",
+        ".td-media-picker__preview video",
+        ".td-media-picker__copy"
+      ],
+      "portal": [
+        ".td-media-picker__detail",
+        ".td-media-picker__preview",
+        ".td-media-picker__preview video",
+        ".td-media-picker__copy"
+      ],
+      "settle": 200,
+      "selectorNote": "v0.159.0: detail of a video with urls.video — the preview box holds a <video controls> (fills the box like the poster img); no style attribute"
+    },
+    {
       "state": "multiple",
       "setup": "const { createMockAdapter, assetFields } = await import('/test/fixtures/media-adapter.js'); const w = (ms) => new Promise((r) => setTimeout(r, ms)); const R = () => document.querySelector('body > .td-media-picker'); const U = () => document.querySelector('body > .td-media-picker-upload'); TdMediaPicker.open({ autoSelectFirst: false, adapter: createMockAdapter({ count: 40 }), selection: { mode: 'multiple', maxItems: 5 } }); await w(300); for (const id of ['m40', 'm38', 'm37']) R().querySelector(`[data-id=\"${id}\"] .td-media-grid__tick`).click(); await w(200); R().querySelector('[data-id=\"m36\"] [data-td-media-open]').click(); await w(300);",
       "selectors": [

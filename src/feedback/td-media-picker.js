@@ -3117,9 +3117,12 @@ export class TdMediaPicker extends HTMLElement {
     // unless the same picture is shown again (then the element and its state are kept: no reload, no flash)
     const pl = s.thumbsDetail || null;
     const prevImg = pl ? this._thumbPrev(box) : null;
-    const nextSrc = asset && asset.kind !== 'file' ? (asset.urls.preview || asset.urls.thumbnail || '') : '';
+    // v0.159: a video with a playable file renders a <video> (no poster <img>, so no thumb-loader image)
+    const videoSrc = asset && asset.kind === 'video' ? (asset.urls.video || '') : '';
+    const nextSrc = asset && asset.kind !== 'file' && !videoSrc ? (asset.urls.preview || asset.urls.thumbnail || '') : '';
     const keepImg = prevImg && nextSrc && prevImg.getAttribute(THUMB_ATTR.src) === nextSrc ? prevImg : null;
     if (prevImg && !keepImg) pl.release(prevImg);
+    this._releaseVideo(box); // v0.159: the previous video stops + frees its media before the repaint
     box.replaceChildren();
     box.toggleAttribute('data-loading', !!loading && !!asset);
     // review ISSUE-4 (CHANGELOG v0.111.0): 720–1023 the detail column collapses while nothing is viewed (root flag; no :has())
@@ -3142,13 +3145,26 @@ export class TdMediaPicker extends HTMLElement {
       return;
     }
     box.setAttribute('data-state', 'ready');
-    // 1. square preview, contain (video: poster only, never a player)
+    // 1. square preview, contain (video: a player when the adapter gave `urls.video`, else the poster only)
     const fig = document.createElement('div');
     fig.className = 'td-media-picker__preview';
     fig.setAttribute('data-kind', asset.kind);
     const src = asset.urls.preview || asset.urls.thumbnail;
     let previewImg = null;
-    if (src && asset.kind !== 'file') {
+    if (videoSrc) {
+      // site data → properties / attributes only (never innerHTML); `videoSrc` / `poster` already went through safeMediaUrl
+      const v = document.createElement('video');
+      v.className = 'td-media-picker__video';
+      v.controls = true;
+      v.playsInline = true;
+      v.setAttribute('playsinline', ''); // Firefox does not reflect the property into the attribute
+      v.setAttribute('preload', 'metadata');
+      v.setAttribute('referrerpolicy', 'no-referrer');
+      if (src) v.setAttribute('poster', src);
+      v.setAttribute('aria-label', asset.name || asset.id);
+      v.src = videoSrc;
+      fig.appendChild(v);
+    } else if (src && asset.kind !== 'file') {
       if (pl) {
         previewImg = this._thumbImg(fig, src, pl, keepImg, asset.defaultAltText || '');
         fig.appendChild(previewImg);
@@ -3174,7 +3190,7 @@ export class TdMediaPicker extends HTMLElement {
       wrap.append(ic, fn);
       fig.appendChild(wrap);
     }
-    if (asset.kind === 'video') {
+    if (asset.kind === 'video' && !videoSrc) { // with a player the native controls own the corner
       const b = document.createElement('span');
       b.className = 'td-media-picker__kind';
       b.setAttribute('aria-hidden', 'true');
@@ -3270,7 +3286,7 @@ export class TdMediaPicker extends HTMLElement {
       });
       actions.appendChild(dlb);
     }
-    const copyUrl = canDo('copyLink', s.adapter, s.caps, asset) ? this._absoluteUrl(asset.urls.preview) : '';
+    const copyUrl = canDo('copyLink', s.adapter, s.caps, asset) ? this._absoluteUrl(asset.urls.video || asset.urls.preview) : '';
     if (copyUrl) {
       const cp = /** @type {any} */ (document.createElement('td-copy'));
       cp.className = 'td-media-picker__copy';
@@ -3311,6 +3327,17 @@ export class TdMediaPicker extends HTMLElement {
     add('td-skeleton td-skeleton--text');
     add('td-skeleton td-skeleton--text td-skeleton--lines-3');
     return wrap;
+  }
+
+  /**
+   * @private v0.159: stop + free every <video> under `box` (pause, drop the src, load() = abort the fetch / decoder)
+   * @param {Element|null|undefined} box
+   */
+  _releaseVideo(box) {
+    if (!box) return;
+    for (const v of box.querySelectorAll('video')) {
+      try { v.pause(); v.removeAttribute('src'); v.load(); } catch { /* ignore */ }
+    }
   }
 
   /** @private an http(s) URL made absolute (copy link), '' when unsafe */
@@ -4127,6 +4154,7 @@ export class TdMediaPicker extends HTMLElement {
         s.deleteConfirmId = null;
         try { TdModal.closeById(did); } catch { /* ignore */ }
       }
+      this._releaseVideo(s.els && s.els.detail); // v0.159: close / disconnect stop the detail video
       s.cache.clear();
       const handle = s.handle;
       const jsOwned = !!this._jsOwned;

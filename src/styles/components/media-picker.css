@@ -871,7 +871,8 @@
 		color: var(--td-color-text-muted);
 	}
 
-	.td-media-picker__preview img {
+	.td-media-picker__preview img,
+	.td-media-picker__preview video {
 		display: block;
 		width: 100%;
 		max-width: none; /* never the host reset's max-width (Tailwind preflight) */
@@ -1202,7 +1203,8 @@
 			max-block-size: 40vh;
 		}
 
-		.td-media-picker__preview img {
+		.td-media-picker__preview img,
+		.td-media-picker__preview video {
 			height: auto;
 			max-block-size: 40vh;
 		}

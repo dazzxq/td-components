@@ -117,7 +117,7 @@ Nút "Tải về" hiện khi `canDo('downloadOriginal')` (mặc định **false*
 ## Copy link
 
 Bật bằng `capabilities.copyLink: true` (mặc định **false**). Nút là [`<td-copy size="sm">`](../components/copy.md) "Copy link", giá trị là
-`asset.urls.preview` sau `safeMediaUrl`, ở dạng **tuyệt đối**.
+`asset.urls.preview` sau `safeMediaUrl`, ở dạng **tuyệt đối**. Với video có `urls.video` (0.159) thì copy **file video** đó thay vì poster.
 
 - Đây là link **hiển thị**, **không phải danh tính** — form vẫn lưu `assetId`. Site muốn copy bản gốc công khai (như dcms2)
   thì map `urls.preview` sang URL đó trong adapter.

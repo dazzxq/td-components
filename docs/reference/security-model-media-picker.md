@@ -77,8 +77,9 @@ v0.33.0 quyết định 22-27, 31):
   `URL.createObjectURL` → `<a download>` cùng origin → `revokeObjectURL` ở macrotask kế tiếp, thu hồi luôn URL còn sót khi
   đóng picker; **blob chỉ được tải về, không bao giờ mở trong tab / `window.open`** (blob `text/html` mở ra sẽ chạy dưới
   origin của site). `filename` làm sạch: ≤ 200 ký tự, bỏ `/ \ :` và ký tự điều khiển, rỗng → `asset.name`.
-- **Copy link (`copyLink`, mặc định `false`)**: giá trị là `urls.preview` sau `safeMediaUrl`, dạng tuyệt đối; URL không
-  an toàn → không có nút. Đây là link **hiển thị, không phải danh tính** (danh tính vẫn là `assetId`); site dùng URL ký có
+- **Copy link (`copyLink`, mặc định `false`)**: giá trị là `urls.preview` sau `safeMediaUrl`, dạng tuyệt đối (video có `urls.video` thì `urls.video`); URL không
+  an toàn → không có nút. `urls.video` đi qua cùng cổng `safeMediaUrl` (không `blob:`, `data:`, `javascript:`), chỉ gán bằng thuộc tính của `<video>`
+  (không `innerHTML`, không `style`); URL bị từ chối → bỏ khoá, quay về poster. Đây là link **hiển thị, không phải danh tính** (danh tính vẫn là `assetId`); site dùng URL ký có
   hạn thì đừng bật.
 - **Latest-wins + abort** thêm slot: trang, `delete` theo asset, `download`, `uploadFromUrl`; đóng picker hoặc dialog lồng
   thì abort tất cả. `td-media-grid` đặt kích thước ảnh / biến justified bằng CSSOM `style.setProperty` (không `style="…"`),

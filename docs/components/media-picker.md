@@ -73,7 +73,11 @@ Mỗi mục là một item [`td-media-grid`](media-grid.md) (`select-mode="tick"
 ```
 
 - Ngày định dạng bằng `Intl` theo `locale` (`vi` → `DD/MM/YYYY HH:mm` như dcms2).
-- Video: thumb là poster + icon video ở góc. File: icon loại file cỡ lớn. `processing` / `failed`: lớp phủ trạng thái, không
+- Video: thumb là poster + icon video ở góc. Cột chi tiết: mặc định chỉ poster; adapter trả thêm `urls.video` (URL file video, cùng
+  cổng URL với `urls.preview`) → khung xem trước là `<video controls preload="metadata" playsinline poster="…">` (vừa khung như ảnh,
+  không `style="…"`), bỏ icon góc. Đổi mục / đóng / gỡ picker thì video `pause()` + bỏ `src` + `load()` để nhả media. Copy link của
+  video cũng copy `urls.video` (không có → `urls.preview` như trước). Công thức:
+  `urls: { thumbnail: d.poster_thumb, preview: d.poster, video: d.file_url }` (chỉ `kind: 'video'`; ảnh / file bỏ qua). File: icon loại file cỡ lớn. `processing` / `failed`: lớp phủ trạng thái, không
   chọn được.
 - Cột lưới tối thiểu 200px (220px ≥ 1280px, 170px ở 720–1023px — cột chi tiết hẹp lại `clamp(15rem, 38vw, 400px)` để lưới giữ hai cột trên iPad dọc / máy gập mở, 150px < 720px).
 - Màn hình thấp (≤ 500px — điện thoại xoay ngang): toolbar / header / footer gọn hơn, vẫn thấy ít nhất một hàng card.

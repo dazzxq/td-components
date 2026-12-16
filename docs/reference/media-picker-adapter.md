@@ -39,7 +39,9 @@ interface MediaAsset {
   width?: number; height?: number;
   createdAt?: string;                     // ISO, hiển thị theo locale
   uploadedByLabel?: string;
-  urls: { thumbnail: string; preview: string };   // CHỈ để hiển thị (và copy link); video: poster
+  urls: { thumbnail: string; preview: string; video?: string };   // CHỈ để hiển thị (và copy link); video: poster
+                                                  // 0.159: `video` (tuỳ chọn, chỉ kind 'video') = FILE video: chi tiết phát <video controls>,
+                                                  // Copy link copy nó; thiếu → poster + copy `preview` như cũ
                                                   // 0.35: bật crop ⇒ preview PHẢI là ảnh nguyên, không cắt sẵn (bất kỳ cỡ)
   defaultAltText?: string;
   metadata: Record<string, unknown>;      // giá trị đầu của form assetFields (theo key)

@@ -66,7 +66,9 @@ import { clampFocal, normalizeFocalPreviews } from './crop-geometry.js';
  * @property {number} [height]
  * @property {string} [createdAt]
  * @property {string} [uploadedByLabel]
- * @property {{ thumbnail: string, preview: string }} urls adapter-provided, display only — NEVER identity
+ * @property {{ thumbnail: string, preview: string, video?: string }} urls adapter-provided, display only — NEVER identity.
+ *   v0.159.0: optional `video` (kind 'video' only) = the playable FILE (`preview` stays the poster): the detail plays it and Copy link
+ *   copies it; absent → today's poster-only behaviour
  * @property {string} [defaultAltText]
  * @property {Record<string, unknown>} metadata
  * @property {Array<{ key: string, label: string, tone?: 'neutral'|'info'|'success'|'warning'|'danger' }>} [badges]
@@ -326,6 +328,10 @@ export function normalizeAsset(raw, { safeUrl, metadataKeys = null }) {
       urls: { thumbnail: safeUrl(urls.thumbnail), preview: safeUrl(urls.preview) },
       metadata: pickMetadata(o.metadata, metadataKeys),
     };
+    if (o.kind === 'video') { // v0.159.0: the playable file; the key exists only when it passed the URL gate
+      const video = safeUrl(urls.video);
+      if (video) a.urls.video = video;
+    }
     if (typeof o.version === 'string' || (typeof o.version === 'number' && Number.isFinite(o.version))) a.version = o.version;
     const w = finitePos(o.width);
     const h = finitePos(o.height);
