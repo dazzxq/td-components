@@ -117,6 +117,11 @@
 	td-button[size="sm"]:not(:defined):not([data-td-ssr]) { min-height: 2rem; }
 	td-button[size="lg"]:not(:defined):not([data-td-ssr]) { min-height: 3rem; }
 
+	/* ADR 0059 density="field": the reserved height follows the field height (the control is hand-written, not yet upgraded) */
+	td-button[density="field"]:not([size="sm"], [size="lg"]):not(:defined):not([data-td-ssr]) { min-height: var(--td-field-h-md, 2.5rem); }
+	td-button[density="field"][size="sm"]:not(:defined):not([data-td-ssr]) { min-height: var(--td-field-h-sm, 2rem); }
+	td-button[density="field"][size="lg"]:not(:defined):not([data-td-ssr]) { min-height: var(--td-field-h-lg, 3rem); }
+
 	.td-btn[hidden] {
 		display: none;
 	}
@@ -423,6 +428,37 @@
 		.td-btn { min-height: var(--td-touch-min); border-radius: var(--td-radius-full); }
 		/* v0.36.0: interactive labels ≥ 14px on touch screens */
 		.td-btn--sm { font-size: var(--td-text-sm); }
+	}
+
+	/*
+	 * ADR 0059 (amends ADR 0019 / 0051): a per-instance density on the HOST (`<td-button density>`; an ancestor attribute,
+	 * a class or a token on :root does nothing). Default (no attribute / any other value) = the 44px touch rule above.
+	 *  - field: the height follows the field height tokens (32 / 40 / 48px) on every pointer; on touch it keeps the
+	 *    44px floor (44 / 44 / 48px). Height only.
+	 *  - compact (touch only): the desktop heights (32 / 40 / 48px), the desktop radius and the desktop small label size;
+	 *    never below the 32px scale, and the hit region is at least 24 × 24px (WCAG 2.5.8).
+	 */
+	td-button[density="field"] > .td-btn { min-height: var(--td-field-h-md, 2.5rem); }
+	td-button[density="field"] > .td-btn--sm { min-height: var(--td-field-h-sm, 2rem); }
+	td-button[density="field"] > .td-btn--lg { min-height: var(--td-field-h-lg, 3rem); }
+
+	@media (pointer: coarse) {
+		td-button[density="field"] > .td-btn { min-height: max(var(--td-field-h-md, 2.5rem), var(--td-touch-min)); }
+		td-button[density="field"] > .td-btn--sm { min-height: max(var(--td-field-h-sm, 2rem), var(--td-touch-min)); }
+		td-button[density="field"] > .td-btn--lg { min-height: max(var(--td-field-h-lg, 3rem), var(--td-touch-min)); }
+
+		td-button[density="field"]:not([size="sm"], [size="lg"]):not(:defined):not([data-td-ssr]) { min-height: max(var(--td-field-h-md, 2.5rem), var(--td-touch-min)); }
+		td-button[density="field"][size="sm"]:not(:defined):not([data-td-ssr]) { min-height: max(var(--td-field-h-sm, 2rem), var(--td-touch-min)); }
+		td-button[density="field"][size="lg"]:not(:defined):not([data-td-ssr]) { min-height: max(var(--td-field-h-lg, 3rem), var(--td-touch-min)); }
+
+		td-button[density="compact"] > .td-btn {
+			min-height: 2.5rem;
+			min-inline-size: 24px;
+			border-radius: var(--td-btn-radius);
+		}
+
+		td-button[density="compact"] > .td-btn--sm { min-height: 2rem; font-size: var(--td-text-xs); }
+		td-button[density="compact"] > .td-btn--lg { min-height: 3rem; }
 	}
 
 	@media (prefers-reduced-motion: reduce) {

@@ -67,6 +67,22 @@
 		block-size: var(--td-action-btn-size-lg);
 	}
 
+	/* ADR 0059 density="field": the reserved square follows the field height */
+	td-action-button[density="field"]:not([size="sm"], [size="lg"]):not(:defined):not([data-td-ssr]) {
+		inline-size: var(--td-field-h-md, 2.5rem);
+		block-size: var(--td-field-h-md, 2.5rem);
+	}
+
+	td-action-button[density="field"][size="sm"]:not(:defined):not([data-td-ssr]) {
+		inline-size: var(--td-field-h-sm, 2rem);
+		block-size: var(--td-field-h-sm, 2rem);
+	}
+
+	td-action-button[density="field"][size="lg"]:not(:defined):not([data-td-ssr]) {
+		inline-size: var(--td-field-h-lg, 3rem);
+		block-size: var(--td-field-h-lg, 3rem);
+	}
+
 	.td-btn.td-btn--action {
 		/* v0.152.0 (K-OVR-6): resting surface hooks, for a button floating over an image (defaults = the flat ghost) */
 		--td-btn-bg-v: var(--td-action-btn-bg, transparent);
@@ -138,6 +154,16 @@
 		align-items: center;
 	}
 
+	/*
+	 * ADR 0059 (amends ADR 0019 / 0051): a per-instance density on the HOST (`<td-action-button density>`). Default = the
+	 * 44 × 44 touch square below. field: the square is the field height (32 / 40 / 48px), 44 / 44 / 48px on touch.
+	 * compact (touch only): the desktop squares (--td-action-btn-size-sm|md|lg = 32 / 36 / 40px), clamped so a site token
+	 * can never take them below the 32px scale (hit region ≥ 24 × 24, WCAG 2.5.8).
+	 */
+	td-action-button[density="field"] > .td-btn.td-btn--action { --_td-action-size: var(--td-field-h-md, 2.5rem); }
+	td-action-button[density="field"] > .td-btn.td-btn--action.td-btn--action-sm { --_td-action-size: var(--td-field-h-sm, 2rem); }
+	td-action-button[density="field"] > .td-btn.td-btn--action.td-btn--action-lg { --_td-action-size: var(--td-field-h-lg, 3rem); }
+
 	@media (pointer: coarse) {
 		.td-btn.td-btn--action {
 			--_td-action-size: var(--td-touch-min);
@@ -146,5 +172,28 @@
 		}
 
 		.td-action-group { gap: 8px; }
+
+		td-action-button[density="field"]:not([size="sm"], [size="lg"]):not(:defined):not([data-td-ssr]) {
+			inline-size: max(var(--td-field-h-md, 2.5rem), var(--td-touch-min));
+			block-size: max(var(--td-field-h-md, 2.5rem), var(--td-touch-min));
+		}
+
+		td-action-button[density="field"][size="sm"]:not(:defined):not([data-td-ssr]) {
+			inline-size: max(var(--td-field-h-sm, 2rem), var(--td-touch-min));
+			block-size: max(var(--td-field-h-sm, 2rem), var(--td-touch-min));
+		}
+
+		td-action-button[density="field"][size="lg"]:not(:defined):not([data-td-ssr]) {
+			inline-size: max(var(--td-field-h-lg, 3rem), var(--td-touch-min));
+			block-size: max(var(--td-field-h-lg, 3rem), var(--td-touch-min));
+		}
+
+		td-action-button[density="field"] > .td-btn.td-btn--action { --_td-action-size: max(var(--td-field-h-md, 2.5rem), var(--td-touch-min)); }
+		td-action-button[density="field"] > .td-btn.td-btn--action.td-btn--action-sm { --_td-action-size: max(var(--td-field-h-sm, 2rem), var(--td-touch-min)); }
+		td-action-button[density="field"] > .td-btn.td-btn--action.td-btn--action-lg { --_td-action-size: max(var(--td-field-h-lg, 3rem), var(--td-touch-min)); }
+
+		td-action-button[density="compact"] > .td-btn.td-btn--action { --_td-action-size: max(var(--td-action-btn-size-md), 2rem); }
+		td-action-button[density="compact"] > .td-btn.td-btn--action.td-btn--action-sm { --_td-action-size: max(var(--td-action-btn-size-sm), 2rem); }
+		td-action-button[density="compact"] > .td-btn.td-btn--action.td-btn--action-lg { --_td-action-size: max(var(--td-action-btn-size-lg), 2rem); }
 	}
 }

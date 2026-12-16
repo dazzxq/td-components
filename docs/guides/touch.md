@@ -46,6 +46,10 @@ chữ vẫn ≥ 16 px, option vẫn 44 px) — ngoại lệ opt-in **từng ph�
 ([ADR 0051](../internal/decisions/0051-chip-input-density-compact.md), [chip input](../components/chip-input.md#cảm-ứng)).
 Không có cách bật cho cả trang.
 
+**Nút gọn / bằng ô nhập** (0.159.0): `<td-button density="compact|field">` và `<td-action-button density="compact|field">` — `compact` giữ số đo desktop trên con trỏ thô
+(vùng chạm ≥ 24 × 24), `field` cao bằng ô nhập (44 / 44 / 48 px trên cảm ứng). Opt-in từng phần tử, mặc định vẫn 44 px
+([ADR 0059](../internal/decisions/0059-button-density.md), [button](../components/button.md#mật-độ-nút-theo-từng-instance-density-01590)).
+
 **Hover trên máy lai** (laptop cảm ứng có chuột, iPad + trackpad): kit chủ đích bỏ hover khi con trỏ chính là cảm ứng. Site
 cần hover ở đó thì tự thêm luật ở layer của site.
 

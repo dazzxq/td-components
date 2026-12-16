@@ -259,6 +259,7 @@ trang hay bị cắt `…` — nhãn hành động bị cắt có thể đổi n
 |---|---|---|---|
 | `variant` | string | `primary` | `primary` \| `secondary` \| `success` \| `danger` \| `info` \| `warning` \| `ghost` (0.17.0) \| `plain` (0.69.0). Giá trị khác → `primary`. |
 | `size` | string | `md` | `sm` \| `md` \| `lg` (cao tối thiểu 32 / 40 / 48 px; trên màn cảm ứng tối thiểu 44 px và bo tròn dạng viên thuốc). Giá trị khác → `md`. |
+| `density` | string | — | `compact` \| `field` (0.159.0): mật độ trên con trỏ thô, xem [Mật độ nút](#mật-độ-nút-theo-từng-instance-density-01590) (ADR 0059). Giá trị khác = mặc định (44 px). Chỉ CSS. |
 | `label` | string | chữ trong thẻ | Chữ trên nút. Ưu tiên hơn nội dung thẻ. Đổi `label` cập nhật tại chỗ (không mất focus). |
 | `icon` | string | — | Tên icon registry hoặc alias (ví dụ `download`, `external-link` — 0.18.0). **Deprecated:** giá trị không có trong registry được hiểu là danh sách class (ví dụ `fas fa-edit`) và render `<i>`; một từ kebab-case không có trong registry → `console.warn` một lần (0.18.0). |
 | `icon-position` | string | `left` | `left` \| `right`. Chỉ `right` có tác dụng; giá trị khác coi như `left`. |
@@ -283,7 +284,7 @@ trang hay bị cắt `…` — nhãn hành động bị cắt có thể đổi n
 
 Mỗi attribute ở trên đều có property tương ứng (tên camelCase) phản chiếu attribute: `variant`, `size`, `label`,
 `icon`, `iconPosition`, `loading`, `disabled`, `fullWidth`, `color`, `textColor`, `type`, `ariaLabel`, `href`,
-`target`, `download`, `name`, `value` (0.18.0). Property kiểu
+`target`, `download`, `name`, `value` (0.18.0), `density` (0.159.0, `''` \| `'compact'` \| `'field'`). Property kiểu
 boolean trả về `true/false`; property chuỗi trả về `''` khi không có attribute. Gán property = đặt attribute.
 
 > Gán property trước khi phần tử gắn vào trang (vừa `createElement`, chưa append — hoặc trước khi module được import)
@@ -525,6 +526,31 @@ Xem [Trợ năng](../guides/accessibility.md).
 - `href` theo danh sách trắng giao thức (xem [Nút dạng link](#nút-dạng-link-href)), chuẩn hoá như trình duyệt trước
   khi kiểm (bỏ ký tự điều khiển/khoảng trắng hai đầu, tab/xuống dòng ở giữa: `" java\tscript:"` vẫn bị chặn).
   `target` theo danh sách trắng, `_blank` luôn có `rel="noopener noreferrer"`; tên file `download` được lọc.
+
+### Mật độ nút theo từng instance (`density`, 0.159.0)
+
+Mặc định nút cao ≥ 44 px trên con trỏ thô. Màn hình soạn thảo / admin dùng như desktop (iPad, điện thoại ngang) có thể đặt
+`density` **trên chính `<td-button>`** (ancestor, class hay token ở `:root` không có tác dụng) — ngoại lệ opt-in theo
+[ADR 0059](../internal/decisions/0059-button-density.md) (bổ sung [0019](../internal/decisions/0019-touch-standard.md) và
+[0051](../internal/decisions/0051-chip-input-density-compact.md)). Giá trị khác = mặc định.
+
+| `density` | Chuột / con trỏ mịn | Con trỏ thô (cảm ứng) |
+|---|---|---|
+| (vắng, mặc định) | 32 / 40 / 48 px | 44 px (không đổi) |
+| `compact` | không đổi | 32 / 40 / 48 px (số đo desktop), bo như desktop, `sm` chữ `--td-text-xs`; vùng chạm luôn ≥ 24 × 24 px (WCAG 2.5.8) |
+| `field` | `--td-field-h-sm` / `-md` / `-lg` (32 / 40 / 48 px) | `max(--td-field-h-*, 44px)` = 44 / 44 / 48 px; chỉ đổi chiều cao |
+
+Công thức — thanh công cụ dày trên iPad giữ nút như desktop, nút ngang hàng ô nhập cùng chiều cao:
+
+```html
+<td-button size="sm" density="compact">Lưu nháp</td-button>
+<td-input-field label="Từ khoá"></td-input-field>
+<td-button density="field" icon="filter">Lọc nâng cao</td-button>
+```
+
+`compact` là đánh đổi chủ ý (vùng chạm nhỏ hơn 44 px) cho giao diện dày đặc, không phải mặc định khuyến nghị. PHP: `td_button(…,
+['element' => true, 'density' => 'compact'])` in cùng attribute lên host (chế độ native không có host nên không áp dụng).
+Property `density` đọc ra `''` | `'compact'` | `'field'`.
 
 ## Cảm ứng
 

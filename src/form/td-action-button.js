@@ -122,6 +122,8 @@ export function canonAction(action) {
  * @attr {string} icon - Overrides the preset icon (icon registry name / alias)
  * @attr {string} tone - standard | warning | danger (overrides the preset tone; other values → preset / standard)
  * @attr {string} size - sm | md | lg = 32 / 36 / 40 px square (default md; 44 × 44 under `pointer: coarse`)
+ * @attr {string} density - ADR 0059: `compact` | `field` | absent (default). CSS only, on the host (property inherited from td-button): `compact` keeps
+ *   the desktop square on a coarse pointer (32 / 36 / 40px); `field` = `--td-field-h-sm|md|lg` squares (44 / 44 / 48px on touch). Other values = default.
  * @attr {boolean} disabled
  * @attr {boolean} loading
  * @attr {string} href - Link mode (same URL allowlist as td-button)

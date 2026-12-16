@@ -49,6 +49,7 @@ globalThis.window = {
 };
 
 const { TdButton } = await import('./td-button.js');
+const { TdActionButton } = await import('./td-action-button.js');
 
 /** Render a td-button with the given attributes and return the HTML string. */
 function renderWith(attrs = {}) {
@@ -138,4 +139,51 @@ describe('TdButton variant (v0.69.0 plain)', () => {
       assert.deepEqual(cls(renderWith({ variant: v })), ['td-btn', `td-btn--${v}`, 'td-btn--md'], v);
     }
   });
+});
+
+describe('density property (ADR 0059): td-button and td-action-button', () => {
+  for (const [name, Ctor] of [['td-button', TdButton], ['td-action-button', TdActionButton]]) {
+    it(`${name}: absent = '' ; compact / field are reflected; anything else reads as ''`, () => {
+      const el = new Ctor();
+      assert.equal(el.density, '');
+      for (const v of ['compact', 'field']) {
+        el.setAttribute('density', v);
+        assert.equal(el.density, v);
+      }
+      for (const v of ['COMPACT', 'Field', 'comfortable', ' compact', 'compact ', 'true', '0', 'compact field']) {
+        el.setAttribute('density', v);
+        assert.equal(el.density, '', JSON.stringify(v));
+      }
+      el.removeAttribute('density');
+      assert.equal(el.density, '');
+    });
+
+    it(`${name}: assigning the property sets / clears the attribute (invalid values still read as '')`, () => {
+      const el = new Ctor();
+      el.density = 'compact';
+      assert.equal(el.getAttribute('density'), 'compact');
+      assert.equal(el.density, 'compact');
+      el.density = 'field';
+      assert.equal(el.density, 'field');
+      el.density = 'nope';
+      assert.equal(el.density, '');
+      el.density = 'compact';
+      for (const empty of ['', null, undefined, false]) {
+        el.density = 'field';
+        el.density = empty;
+        assert.equal(el.hasAttribute('density'), false, String(empty));
+        assert.equal(el.density, '');
+      }
+    });
+
+    it(`${name}: density is CSS only — not observed, the rendered classes do not change`, () => {
+      assert.ok(!Ctor.observedAttributes.includes('density'));
+      const plain = new Ctor();
+      plain.setAttribute('action', 'edit');
+      const dense = new Ctor();
+      dense.setAttribute('action', 'edit');
+      dense.setAttribute('density', 'field');
+      assert.equal(dense.render(), plain.render());
+    });
+  }
 });

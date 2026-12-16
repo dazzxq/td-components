@@ -92,6 +92,8 @@ export function safeButtonHref(href) {
  * @element td-button
  * @attr {string} variant - primary | secondary | success | danger | info | warning | ghost | plain (default: primary)
  * @attr {string} size - sm | md | lg (default: md)
+ * @attr {string} density - ADR 0059: `compact` | `field` | absent (default). CSS only, on the host: `compact` keeps the desktop height on a
+ *   coarse pointer (32 / 40 / 48px, no 44px lift); `field` makes the height `--td-field-h-sm|md|lg` (44 / 44 / 48px on touch). Other values = default.
  * @attr {string} icon - Icon registry name or alias (e.g. "download", "external-link"). DEPRECATED: any other value is
  *   treated as a legacy class list (e.g. Font Awesome "fas fa-edit") rendered as `<i aria-hidden="true">`. A single
  *   kebab-case token that is not in the registry (after aliases) warns once per name (v0.18.0) — probably a typo — and
@@ -131,6 +133,21 @@ export class TdButton extends TdBaseElement {
   }
 
   static get booleanAttributes() { return ['loading', 'disabled', 'full-width']; }
+
+  /**
+   * v0.159.0 (ADR 0059, amends ADR 0019 / 0051): mirrors `density` — `'compact'`, `'field'` or `''` (absent / any other
+   * value = the default: 44px on a coarse pointer). CSS only on the HOST (`td-button[density] > .td-btn`): no re-render,
+   * not observed; inherited by td-action-button.
+   * @returns {'' | 'compact' | 'field'}
+   */
+  get density() {
+    const v = this.getAttribute('density');
+    return v === 'compact' || v === 'field' ? v : '';
+  }
+  set density(v) {
+    if (v == null || v === false || String(v) === '') this.removeAttribute('density');
+    else this.setAttribute('density', String(v));
+  }
 
   /**
    * Parse a colour to RGBA. In a browser, any CSS colour is resolved through a temporary probe

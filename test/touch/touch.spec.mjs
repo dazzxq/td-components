@@ -34,6 +34,8 @@
  * v0.88.0: a td-rich-text toolbar button — hover not sticky after a tap, pressed while the finger is down.
  * v0.141.0: td-chip-input density="compact" (ADR 0051) — default 44px vs compact desktop metrics, remove 24 × 24, a tap
  *   removes one chip (Chromium and WebKit iPhone).
+ * ADR 0059: td-button / td-action-button density="compact|field" — default 44px, compact desktop metrics (≥ 24 × 24), field max(field, 44px), a tap
+ *   clicks once (Chromium and WebKit iPhone).
  * v0.141.0: createSortable on an app table — a touch drag on the row's app button moves the row + its error row (one
  *   onOrderChange), a vertical swipe on the row body scrolls the page.
  * Firefox is not in this lane (no reliable touch emulation). Synthetic pointer events only test state machines.
@@ -517,6 +519,7 @@ async function chromiumSemantics(browser) {
   try {
     await controlMatrix(tag, page, cdpInput(page, cdp));
     await chipDensity(tag, page); // v0.141.0
+    await buttonDensity(tag, page); // ADR 0059
 
     // v0.79.0: td-media-field corner tools on a real coarse pointer
     const mfTools = async () => {
@@ -2145,6 +2148,53 @@ async function chipDensity(tag, page) {
   });
 }
 
+/* ------------------------------------------------------------------ button density (ADR 0059) */
+
+/**
+ * ADR 0059: on a REAL coarse pointer the default td-button / td-action-button keep the 44px touch rule (ADR 0019 unchanged),
+ * `density="compact"` on the HOST keeps the desktop heights / squares (32 / 40 / 48 and 32 / 36 / 40; hit region ≥ 24 × 24),
+ * `density="field"` = max(--td-field-h-*, 44px) (44 / 44 / 48, squares for the action button), an ancestor attribute changes
+ * nothing; a tap on a compact button fires its click once. The 3-engine cascade version:
+ * src/form/td-v1590-button-density.engines.browser-test.js.
+ */
+async function buttonDensity(tag, page) {
+  await it(tag, 'button density: default 44px, compact = desktop metrics (≥ 24 × 24), field = max(field, 44px), ancestor ignored; a tap clicks once', async () => {
+    await load(page);
+    await page.evaluate(() => {
+      const host = document.getElementById('touch-extra');
+      const sizes = ['sm', 'md', 'lg'];
+      const row = (id, attrs, wrap = '') => `<div id="${id}" ${wrap}>` + sizes.map((s) => `<td-button size="${s}" ${attrs}>Lưu</td-button>`).join('')
+        + sizes.map((s) => `<td-action-button size="${s}" action="edit" ${attrs}></td-action-button>`).join('') + '</div>';
+      host.insertAdjacentHTML('beforeend', `<div id="t-bd-wrap">${row('t-bd-default', '')}${row('t-bd-compact', 'density="compact"')}${row('t-bd-field', 'density="field"')}`
+        + `${row('t-bd-anc', '', 'density="compact"')}</div>`);
+      window.__bd = { clicks: 0 };
+      document.querySelector('#t-bd-compact td-button[size="md"]').addEventListener('click', () => { window.__bd.clicks += 1; });
+    });
+    await page.waitForFunction(() => document.querySelectorAll('#t-bd-wrap .td-btn').length === 24);
+    await frames(page, 2);
+    const m = await page.evaluate(() => {
+      const one = (id) => {
+        const ctl = [...document.querySelectorAll(`#${id} .td-btn`)].map((c) => { const r = c.getBoundingClientRect(); return [r.width, r.height]; });
+        return { btn: ctl.slice(0, 3).map((x) => x[1]), act: ctl.slice(3).map((x) => x) };
+      };
+      return { coarse: matchMedia('(pointer: coarse)').matches, def: one('t-bd-default'), cmp: one('t-bd-compact'), fld: one('t-bd-field'), anc: one('t-bd-anc') };
+    });
+    const near = (a, b) => Math.abs(a - b) <= 0.5;
+    const s = JSON.stringify(m);
+    expect(m.coarse, `not a coarse pointer: ${s}`);
+    expect(m.def.btn.every((h) => near(h, 44)) && m.def.act.every(([w, h]) => near(w, 44) && near(h, 44)), `default ${s}`);
+    expect(m.cmp.btn.every((h, i) => near(h, [32, 40, 48][i])) && m.cmp.act.every(([w, h], i) => near(w, [32, 36, 40][i]) && near(h, [32, 36, 40][i])), `compact ${s}`);
+    expect(m.cmp.btn.every((h) => h >= 32) && m.cmp.act.every(([w, h]) => w >= 24 && h >= 24), `compact hit region ${s}`);
+    expect(m.fld.btn.every((h, i) => near(h, [44, 44, 48][i])) && m.fld.act.every(([w, h], i) => near(w, [44, 44, 48][i]) && near(h, [44, 44, 48][i])), `field ${s}`);
+    expect(JSON.stringify(m.anc) === JSON.stringify(m.def), `ancestor attribute turned it on ${s}`);
+    // a real tap on the compact (40px) button clicks once
+    const p = await centre(page, '#t-bd-compact td-button[size="md"] .td-btn');
+    await page.touchscreen.tap(p.x, p.y);
+    await frames(page, 2);
+    expect(await page.evaluate(() => window.__bd.clicks) === 1, 'one click on tap');
+  });
+}
+
 /* ------------------------------------------------------------------ (c) WebKit iPhone smoke */
 
 async function webkitSmoke(browser) {
@@ -2358,6 +2408,7 @@ async function webkitSmoke(browser) {
     });
 
     await chipDensity(tag, page); // v0.141.0
+    await buttonDensity(tag, page); // ADR 0059
     await controlMatrix(tag, page, syntheticInput(page));
     if (errors.length) failures.push(`${tag}: page errors — ${errors.slice(0, 3).join(' | ')}`);
   } finally {

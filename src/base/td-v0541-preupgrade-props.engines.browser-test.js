@@ -368,6 +368,25 @@ const CASES = [
     },
   },
   {
+    // ADR 0059: density of td-button / td-action-button (mirrors the attribute, CSS only), assigned before the upgrade
+    tag: 'td-button', attrs: { label: 'Lọc' },
+    props: () => ({ density: 'field' }),
+    check(el) {
+      expect(el.getAttribute('density')).to.equal('field');
+      expect(el.density).to.equal('field');
+      expect(Object.prototype.hasOwnProperty.call(el, 'density')).to.equal(false);
+    },
+  },
+  {
+    tag: 'td-action-button', attrs: { action: 'edit' },
+    props: () => ({ density: 'compact' }),
+    check(el) {
+      expect(el.getAttribute('density')).to.equal('compact');
+      expect(el.density).to.equal('compact');
+      expect(Object.prototype.hasOwnProperty.call(el, 'density')).to.equal(false);
+    },
+  },
+  {
     // v0.141.0 (ADR 0051): density (mirrors the attribute, CSS only), assigned before the upgrade
     tag: 'td-chip-input', attrs: { 'aria-label': 'Gọn' },
     props: () => ({ density: 'compact' }),

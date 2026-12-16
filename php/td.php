@@ -1630,6 +1630,16 @@ namespace {
     }
 
     /**
+     * @internal v0.159.0 (ADR 0059): the `density` option of td_button / td_action_button (element mode) — exactly
+     * `'compact'` or `'field'`, anything else (case variants, true, 1, null, arrays) = no attribute (the default).
+     */
+    function td__button_density(array $o): ?string
+    {
+        $d = $o['density'] ?? null;
+        return $d === 'compact' || $d === 'field' ? $d : null;
+    }
+
+    /**
      * Standalone native button (`button.td-btn…`), or `a.td-btn…` when `href` is given (E3 link contract).
      * Options: variant primary|secondary|success|danger|info|warning|ghost|plain (default secondary — 135 compatible; `plain` v0.69.0:
      * a text action inside a line of text, no horizontal padding),
@@ -1639,6 +1649,8 @@ namespace {
      * data-td-ssr="button@1">` host + the exact control <td-button> renders (works without JS; hydrated in place by
      * `@dazzxq/td-components/button` — no flash). id / class then go on the host; see the projection table in
      * docs/guides/php-adapter.md.
+     * v0.159.0 (ADR 0059): `density` => 'compact' | 'field' (element mode only: it is the host attribute; any other value,
+     * and native mode, print nothing).
      */
     function td_button(string $label, array $o = []): string
     {
@@ -1757,6 +1769,7 @@ namespace {
                     $taken[$l] = true;
                 }
             }
+            $taken['density'] = true; // ADR 0059: the host owns it (the `density` option), `attrs` cannot put it on the control
             foreach (array_keys($attrs) as $k) {
                 $l = strtolower((string) $k);
                 if ($isLink && in_array($l, ['tabindex', 'role'], true) && $attrs[$k] === null) {
@@ -1803,6 +1816,7 @@ namespace {
             'data-td-ssr' => Td::SSR_BUTTON,
             'variant' => $variant,
             'size' => $size,
+            'density' => td__button_density($o), // v0.159.0 (ADR 0059): host attribute only (CSS hook), never on the control
             'full-width' => !empty($o['full_width']),
             'icon' => $iconName,
             'icon-position' => $iconName !== null && $right ? 'right' : null,
@@ -2005,6 +2019,7 @@ namespace {
      * → '' + one E_USER_WARNING. A site preset registered only in JS must pass icon + label here (or be registered
      * with Td::registerActionPresets() too — v0.56.0). v0.59.0: an `icon` the registry does not know → one
      * E_USER_WARNING naming it (sanitised like the action) — the preset icon is used, or '' without one.
+     * v0.159.0 (ADR 0059): `density` => 'compact' | 'field' (element mode: the host attribute; anything else / native mode: nothing).
      */
     function td_action_button(string $action, array $o = []): string
     {
@@ -2074,6 +2089,9 @@ namespace {
         $owned = ['class', 'type', 'id', 'name', 'value', 'disabled', 'aria-busy', 'aria-disabled', 'aria-label', 'data-tooltip',
             'href', 'target', 'rel', 'download', 'role', 'tabindex'];
         if ($element) {
+            $owned[] = 'density';
+        }
+        if ($element) {
             // forwarded ARIA goes through the component whitelist (host + control identical before / after hydrate)
             foreach ($extra as $k => $v) {
                 if (in_array(strtolower((string) $k), $forwarded, true)) {
@@ -2111,6 +2129,7 @@ namespace {
             'icon' => $ownIcon !== '' ? $ownIcon : null,
             'tone' => $ownTone,
             'size' => $ownSize,
+            'density' => td__button_density($o), // v0.159.0 (ADR 0059): host attribute only (CSS hook)
         ];
         if ($isLink) {
             $hostAttrs += ['href' => $href, 'target' => $target];

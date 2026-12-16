@@ -25,7 +25,7 @@ và cách đổi quyết định: [docs-standard.md](../docs-standard.md#adr).
 | [0016](0016-toast-placement.md) | Toast: 6 vị trí logic, một portal root, giữ token neo cũ như "stack legacy" | Accepted 2026-10-05 |
 | [0017](0017-shared-check-mark.md) | Ô tick chung: một phần hình `.td-check` = hình của `td-checkbox` cho mọi "tick để chọn" | Accepted 2026-10-05 |
 | [0018](0018-table-row-selection.md) | `td-table` chọn dòng: bảng tĩnh + một checkbox mỗi dòng, danh tính theo khoá, form-associated opt-in | Accepted 2026-10-05 |
-| [0019](0019-touch-standard.md) | Chuẩn hành vi cảm ứng toàn kit | Accepted 2026-10-05 (amended by 0051) |
+| [0019](0019-touch-standard.md) | Chuẩn hành vi cảm ứng toàn kit | Accepted 2026-10-05 (amended by 0051, 0059) |
 | [0020](0020-theme-scope-portal.md) | Theme theo vùng + cầu portal | Accepted 2026-10-05 |
 | [0021](0021-media-gallery-form-shape.md) | Gallery ảnh: element riêng, hai dạng FormData, fail closed không bao giờ "xoá hết" | Accepted 2026-10-05 (phụ lục 2026-10-06) |
 | [0022](0022-check-matrix-grid-form-shape.md) | `td-check-matrix`: `role=grid` + checkbox native, FormData đủ tập nhóm theo cột + marker + sentinel `_v` | Accepted 2026-10-06 |
@@ -65,3 +65,4 @@ và cách đổi quyết định: [docs-standard.md](../docs-standard.md#adr).
 | [0056](0056-scroll-lock-padding-default.md) | Khoá cuộn mặc định bằng cách đệm (host giữ rãnh thì tôn trọng, cách giữ rãnh cũ là opt-in); z-index lớp nổi +10000 | Accepted 2026-12-12 |
 | [0057](0057-button-label-helper.md) | `setButtonLabel`: đổi chữ nút `.td-btn` bằng hàm công khai, chỉ text (Amends 0043) | Accepted 2026-12-13 |
 | [0058](0058-field-error-helper.md) | `setFieldError` / `setFieldNote` cho field không host + `td_field_label()` (dùng lại error contract, chỉ text) | Accepted 2026-12-13 |
+| [0059](0059-button-density.md) | `density` (`compact` / `field`) của `td-button` / `td-action-button`: số đo desktop hoặc cao bằng ô nhập trên con trỏ thô, opt-in từng instance (Amends 0019, 0051) | Accepted 2026-12-17 |

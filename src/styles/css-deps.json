@@ -977,6 +977,9 @@
     ]
   },
   "tokensOk": {
+    "--td-field-h-sm": "button.css / action-button.css read the field heights only for density=\"field\" (fallback = the desktop size) — the token comes with field.css",
+    "--td-field-h-md": "button.css / action-button.css read the field heights only for density=\"field\" (fallback = the desktop size) — the token comes with field.css",
+    "--td-field-h-lg": "button.css / action-button.css read the field heights only for density=\"field\" (fallback = the desktop size) — the token comes with field.css",
     "--td-number-affix-fg": "field.css styles the affix of .td-number (td-number-input) — the token comes with number-input.css",
     "--td-number-affix-gap": "field.css styles the affix of .td-number (td-number-input) — the token comes with number-input.css",
     "--td-checkbox-box": "check.css sizes .td-checkbox__mark (td-checkbox) — the token comes with checkbox.css",
