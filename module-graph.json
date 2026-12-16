@@ -507,6 +507,7 @@
     "src/form/td-choice-group.js": [
       "src/base/td-base-element.js",
       "src/base/td-form-element.js",
+      "src/feedback/td-tooltip.js",
       "src/icons/icon-runtime.js",
       "src/utils/choice-options.js",
       "src/utils/css-safe.js",

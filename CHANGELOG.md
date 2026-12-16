@@ -7,6 +7,16 @@ All notable changes to **td-components** are documented here.
 ### Docs
 - Docs: tổ chức lại docs (AGENTS.md, docs-standard.md, lớp QA, roadmap Now/Next/Later, dọn plans).
 
+## 0.160.0
+
+dcms2: hook opt-in K-DCMS-01/04/13/15 (quyết định chuẩn hoá theo WCAG 2.2 / APG, ADR 0059).
+
+### Added
+- **td-table: `tree-lines` (K-DCMS-01).** Opt-in, chỉ với `tree` ở dạng bảng: vẽ đường nối cha – con (│ ├ └ và nhánh dưới nút mở) trong ô cây, thay CSS tự vẽ của site. Màu theo token mới `--td-table-tree-line` (mặc định `var(--td-table-tree-guide)`), bề rộng cố định 1px; trang trí (`aria-hidden`, không nhận chuột), đảo theo RTL, `CanvasText` ở `forced-colors`, dạng card bỏ qua. Kit không có kéo thả: guide `table-tree` ghi rõ host tự làm kéo thả phải gọi `canDrop`/`moveRow` và giữ action "Chuyển vào…" làm lối thay thế một con trỏ (WCAG 2.5.7). Mặc định không đổi: không có attribute thì không có thêm phần tử DOM nào.
+- **`td-button` / `td-action-button`: `density="compact" | "field"` (K-DCMS-04, ADR 0059).** Opt-in từng instance, đặt trên chính host (ancestor / token ở `:root` không bật được), property `density`; giá trị khác = mặc định, mặc định không đổi (44 px trên con trỏ thô). `compact` (chỉ có tác dụng trên cảm ứng): giữ số đo desktop — `td-button` cao 32 / 40 / 48 px (bo desktop, chữ `sm` `--td-text-xs`, bề ngang ≥ 24 px), `td-action-button` vuông 32 / 36 / 40 px (kẹp không dưới 32 px); vùng chạm luôn ≥ 24 × 24 (WCAG 2.5.8). `field`: cao / vuông = `--td-field-h-sm|md|lg` trên mọi con trỏ, trên cảm ứng `max(…, 44px)` = 44 / 44 / 48 px; `td-button` chỉ đổi chiều cao. Host viết tay `density="field"` giữ chỗ đúng cỡ trước khi nâng cấp. PHP: `td_button` / `td_action_button` / `td_link` option `density` (element mode, chỉ `compact` | `field`). Thay các luật `@media (pointer: coarse)` đè `--_td-action-size` / `min-height` ở frame.css và posts.css của dcms2. ADR 0059 (bổ sung 0019, 0051).
+- **td-choice-group: `tooltips` (K-DCMS-13).** Thuộc tính boolean (mặc định tắt) cho `variant="segmented"` + `icon-only`: ô có icon hợp lệ hiện nhãn thành tooltip kit (rê chuột / focus bàn phím, Escape tắt, không mở bằng chạm); tooltip gắn vào `<label>` của ô nên tên truy cập của radio giữ nguyên, trình đọc màn hình không đọc trùng. PHP `td_choice_group` thêm option `'tooltips' => true` (in `tooltips` + `data-tooltip` từng ô, hydrate tại chỗ). Không bật thì markup y hệt. Module choice-group tự nạp runtime tooltip.
+- **td-media-field: event `before-picker-open` + `setSelection(selection, { emit })` (K-DCMS-15).** Event cancelable (`bubbles` + `composed`, `detail` đông cứng `{ value, selection }`), phát một lần khi người dùng mở picker, trước khi tìm adapter; `preventDefault()` → kit không tìm adapter / không cảnh báo / không khoá bận / không mở picker, site tự mở picker của mình. `emit: true` áp như kết quả picker kit (cùng so sánh, phát `input` rồi `change`; xoá chỉ phát khi đang có giá trị); mặc định vẫn im lặng.
+
 ## 0.159.0
 
 dcms2: sửa xem trước video của media picker + hook opt-in (K-DCMS-07/10).

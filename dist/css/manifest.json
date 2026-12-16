@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "version": "0.159.0",
+  "version": "0.160.0",
   "order": [
     "base.css",
     "components/glass.css",
@@ -180,9 +180,11 @@
     ],
     "choice-group": [
       "base.css",
+      "components/glass.css",
       "components/icon.css",
       "components/field.css",
       "components/hint.css",
+      "components/tooltip.css",
       "components/choice-group.css"
     ],
     "color-panel": [
