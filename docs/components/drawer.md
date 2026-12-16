@@ -118,7 +118,7 @@ trang tự gỡ host khi drawer còn mở, `closed` vẫn resolve. Xem bảng tu
   `direction` của host lúc mở (root nhận `dir` tương ứng).
 - `size`: `sm` (20rem) · `md` (28rem, mặc định) · `lg` (36rem) · `xl` (48rem). Muốn độ rộng tuỳ ý, đặt
   `--td-drawer-w` (thắng `size`, xem [Tuỳ biến giao diện](#tuỳ-biến-giao-diện)).
-- Theo breakpoint kit ([responsive](../concepts/responsive.md)): màn hình **< 720px** panel rộng tối đa `100% − 3rem` bất kể `size` (luôn chừa một dải trang phía sau, kể cả điện thoại hẹp, không có chế độ toàn màn hình). Header / footer / cạnh panel cộng `env(safe-area-inset-*)` (tai thỏ, thanh home).
+- Theo breakpoint kit ([responsive](../concepts/responsive.md)): màn hình **< 720px** panel rộng tối đa `100% − var(--td-drawer-edge-gap)` bất kể `size`; mặc định `--td-drawer-edge-gap: 3rem` nên luôn chừa một dải trang phía sau, kể cả điện thoại hẹp. Site muốn drawer **toàn màn hình trên điện thoại** (ví dụ bộ lọc) opt-in bằng công thức ở [Tuỳ biến giao diện](#tuỳ-biến-giao-diện). Header / footer / cạnh panel cộng `env(safe-area-inset-*)` (tai thỏ, thanh home).
 
 ### 5. Không cho đóng bằng Escape / bấm nền
 
@@ -310,6 +310,7 @@ một `await`, như mẫu "cách cũ" ở [mục 6](#6-chặn-đóng-khi-form-ch
 | Token | Mặc định | Tác dụng |
 |---|---|---|
 | `--td-drawer-w` | (không đặt) | Độ rộng tuỳ ý, thắng `size`. Vẫn bị kẹp ở 100% màn hình. |
+| `--td-drawer-edge-gap` | (không đặt → `3rem`) | Chỉ áp ở viewport **< 720px**: dải trang chừa lại cạnh panel (panel rộng tối đa `100% − gap`). Giá trị âm tính như `0px`; cần là độ dài có đơn vị (`0px`, không phải `0`). Đặt ở `:root`, host hoặc `.td-drawer-root`; giá trị trên host được chép sang root lúc mở như `--td-drawer-w`. Không đổi safe area, modal, đóng, focus. |
 | `--td-drawer-w-sm` | `20rem` | Độ rộng `size="sm"` |
 | `--td-drawer-w-md` | `28rem` | Độ rộng `size="md"` (mặc định) |
 | `--td-drawer-w-lg` | `36rem` | Độ rộng `size="lg"` |
@@ -328,7 +329,7 @@ Token dùng chung có ảnh hưởng: `--td-z-modal` (`10400`, cùng tầng vớ
 mờ), `--td-glass-solid` / `--td-glass-border` / `--td-glass-shadow-lg` (bề mặt panel), `--td-hairline` (đường kẻ dưới
 header, trên footer).
 
-`--td-drawer-w` đặt được ở ba chỗ: trên `:root` (mọi drawer), trên **host** `<td-drawer>` (một drawer — giá trị được
+`--td-drawer-w` và `--td-drawer-edge-gap` đặt được ở ba chỗ: trên `:root` (mọi drawer), trên **host** `<td-drawer>` (một drawer — giá trị được
 chép sang root lúc mở, vì root nằm dưới `<body>` chứ không nằm trong host), hoặc nhắm thẳng `.td-drawer-root`.
 
 ```css
@@ -336,6 +337,17 @@ chép sang root lúc mở, vì root nằm dưới `<body>` chứ không nằm tr
 :root { --td-drawer-pad-x: 1rem; }
 #order-detail { --td-drawer-w: 42rem; }    /* chỉ drawer này */
 ```
+
+<a id="toan-man-hinh-tren-dien-thoai"></a>
+**Toàn màn hình trên điện thoại (opt-in):** `--td-drawer-edge-gap: 0px` chỉ bỏ yêu cầu chừa dải trang; để panel thật sự phủ hết chiều ngang thì đặt cả `--td-drawer-w: 100%`. Hai token tách nhau vì `size` / `--td-drawer-w` quyết định độ rộng, còn gap chỉ là mức chặn dưới 720px.
+
+```css
+@media (max-width: 719.98px) {
+  #bo-loc { --td-drawer-edge-gap: 0px; --td-drawer-w: 100%; }   /* chỉ điện thoại / máy tính bảng dọc: phủ hết */
+}
+```
+
+Lưu ý: `--td-drawer-w: 100%` áp ở **mọi** độ rộng (từ 720px trở lên panel cũng rộng bằng cả viền nhìn), nên bọc trong media query như trên nếu chỉ muốn full trên màn hình hẹp; `--td-drawer-edge-gap` thì tự chỉ có tác dụng dưới 720px. Scrim, tai thỏ (`env(safe-area-inset-*)`), `Escape` và focus giữ nguyên; khi panel phủ hết, người dùng đóng bằng nút × hoặc `Escape`, không còn dải nền để bấm.
 
 ```js
 // Per-instance bằng CSSOM (an toàn với CSP) — trước khi mở
@@ -434,7 +446,7 @@ Chuẩn chung: [Cảm ứng](../guides/touch.md).
   phần tử, hoặc lên `document`.
 - **CSS nhắm theo cha** (`#filters .x`, `.sidebar td-drawer input`) không áp dụng khi mở, vì node đã ra dưới `<body>`.
   Viết CSS nhắm class của chính phần tử, hoặc `.td-drawer-root …`. Token đặt trên tổ tiên của host cũng không tới panel
-  (trừ `--td-drawer-w`, được chép riêng).
+  (trừ `--td-drawer-w` và `--td-drawer-edge-gap`, được chép riêng).
 - **Gỡ host khi đang mở**: drawer đóng ngay (không hiệu ứng), node về lại host, attribute `open` được giữ → gắn host lại
   vào trang thì mở lại. Với host do `TdDrawer.open()` tạo, `close` vẫn phát và `closed` vẫn resolve.
 - **`close` phát muộn** (sau hiệu ứng ~200ms). Cần biết "người dùng vừa bấm đóng" ngay lập tức thì nghe `before-close`.

@@ -405,6 +405,12 @@ export class TdDrawer extends HTMLElement {
     try {
       const w = getComputedStyle(this).getPropertyValue('--td-drawer-w').trim();
       if (w) root.style.setProperty('--td-drawer-w', w);
+      // Same route for the edge gap, but only when the host's value differs from what the root inherits from <body>: a plain
+      // `.td-drawer-root { --td-drawer-edge-gap: … }` stylesheet rule must not be shadowed by an inline copy of the default.
+      const gap = getComputedStyle(this).getPropertyValue('--td-drawer-edge-gap').trim();
+      if (gap && gap !== getComputedStyle(document.body).getPropertyValue('--td-drawer-edge-gap').trim()) {
+        root.style.setProperty('--td-drawer-edge-gap', gap);
+      }
     } catch { /* ignore */ }
 
     // Name (title → h2 + aria-labelledby; label → aria-label; host aria-labelledby; else warn + default label).

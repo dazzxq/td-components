@@ -48,6 +48,7 @@ tải lười). Danh sách dài → "**Xem thêm**" (callback, hoặc link khi k
 | `tone` | `neutral` \| `success` \| `warning` \| `danger` \| `info` | `neutral` | Màu marker — **trang trí** (§4). |
 | `details` | string \| `true` | — | Nội dung mở rộng: chữ (≤ 5 000, **giữ xuống dòng**) hoặc `true` = tải lười (§5). |
 | `expanded` | boolean | `false` | Mở sẵn chi tiết. |
+| `current` | boolean | `false` | Đánh dấu mục đang xem (§4a). Chỉ mục `current: true` **đầu tiên** (theo thứ tự đưa vào) được giữ; mục sau về `false` + một cảnh báo. |
 | `id` | string \| number | vị trí từ 1 | Danh tính (≤ 200): cache chi tiết lười, chống trùng khi "Xem thêm". Trùng → hậu tố `-2`. |
 
 - Mọi chuỗi là **chữ** (`textContent`): không markdown, không `**bold**`, không tự nhận diện link. Nội dung giàu (bảng,
@@ -99,6 +100,24 @@ Lỗi cũ của dcms2 (đừng lặp lại): nhóm theo `timeIso.split('T')[0]` 
   lạ → chấm tròn + một cảnh báo mỗi tên (chữ cảnh báo cố định, không lặp lại tên).
 - `tone` tô marker (cặp màu của [alert](alert.md)). Marker là `aria-hidden`: icon / tông là **trang trí bổ sung** — thông
   tin (lỗi, huỷ, thành công) phải nằm trong `title`.
+
+### 4a. Mục hiện tại (`current`)
+
+`current: true` đặt `aria-current="true"` lên `li.td-timeline__item` (đọc ra "mục hiện tại") và tô thân mục: nền nhạt
+(`--td-timeline-current-bg`) cộng một cạnh **2px** ở đầu dòng (`--td-timeline-current-border`). Cạnh là dấu hiệu hình
+dạng nên mục vẫn nhận ra được khi không phân biệt màu (WCAG 1.4.1, 1.4.11). Màu chữ không đổi. Không đặt `current` → giao
+diện và markup y như trước.
+
+```js
+el.items = events.map((e) => ({ id: e.id, time: e.at, title: e.label, current: e.id === viewedId }));
+```
+
+- Chỉ **một** mục hiện tại. Có nhiều `current: true` trong cùng một lần gán → giữ mục đầu tiên theo thứ tự đưa vào (trước
+  khi kit sắp xếp), mục sau về `false`, một cảnh báo. `append()` / "Xem thêm" **không** thay được mục hiện tại đang có;
+  chưa có mục nào thì mục `current` đầu tiên của trang được nhận.
+- Chế độ tương phản cao (`forced-colors`): bỏ nền, cạnh dùng `Highlight` (2px).
+- Chỉ dạng boolean (`aria-current="true"`); không nhận `step` / `time` / `page`.
+- Đổi màu: `#lich-su { --td-timeline-current-bg: …; --td-timeline-current-border: …; }` (không cần ghi đè selector của kit).
 
 ### 5. Nội dung mở rộng
 
@@ -169,6 +188,7 @@ detailsLoading, detailsError, retry, more, moreError, loaded }`. Đổi trước
 
 `--td-timeline-marker` (28px), `--td-timeline-line` (2px), `--td-timeline-gap`; màu (theo theme):
 `--td-timeline-marker-{bg,fg,border}`, `--td-timeline-connector`, `--td-timeline-day-fg`. Tông dùng `--td-alert-*`.
+Mục hiện tại (§4a): `--td-timeline-current-bg` (mặc định `color-mix(in srgb, var(--td-accent) 8%, var(--td-color-surface))`, trình duyệt không có `color-mix()` thì `var(--td-color-hover)`) và `--td-timeline-current-border` (mặc định `var(--td-accent)`).
 Xem [theming](../customization/theming.md). 0.152.0: link `a.td-timeline__title` / `a.td-timeline__actor` đọc `--td-inline-link-decoration` / `-hover-decoration` / `-hover-fg` / `-focus-fg` / `-transition` (bỏ gạch chân, đổi màu hover và focus bàn phím, hiệu ứng chuyển; mặc định không đổi), xem [Link trong dòng chữ](../customization/styling.md#link-trong-dòng-chữ). Host là container `td-timeline / inline-size`: < 480px giờ xuống dưới tiêu đề.
 
 ## PHP — `td_timeline()`
@@ -187,6 +207,7 @@ echo td_timeline($events, [
   `E_USER_WARNING` + múi giờ mặc định của PHP. Markup **luôn in** `time-zone` = múi giờ hiệu lực ⇒ server và trình duyệt
   nhóm cùng một ngày.
 - `more_href`: chỉ nhận URL **tương đối** (PHP không biết origin; URL có scheme hoặc bắt đầu `//` bị bỏ), khác JS (`more-href` nhận cả URL tuyệt đối cùng origin).
+- `current` (bool): in `aria-current="true"` cho mục đầu tiên có `current => true`; mục sau bị bỏ + một `E_USER_WARNING` (cùng luật JS, §4a).
 - Tuỳ chọn khác: `order`, `group`, `heading_level`, `empty_text`, `now` (test), `id`, `class`, `attrs`. `details: true`
   (lười) chỉ có ở JS — PHP bỏ qua.
 - **Luôn** in phần tử `<td-timeline data-td-ssr="timeline@1">` + đúng cây component; nạp
@@ -204,7 +225,7 @@ echo td_timeline($events, [
 
 - Tên của cả timeline do app đặt (`aria-labelledby` trên host, hoặc tiêu đề trang); không `role=feed`.
 - `div.td-timeline__day` > `h3` (nhãn ngày trong `<time datetime="yyyy-mm-dd">`) + `ol[role=list]`; giờ trong
-  `<time datetime="ISO">`. Marker `aria-hidden`.
+  `<time datetime="ISO">`. Marker `aria-hidden`. Mục hiện tại: `aria-current="true"` trên `li` (§4a).
 - Cảm ứng: "Chi tiết" cao ≥ 44px khi con trỏ thô; link trong dòng chữ (tiêu đề / người làm) có hình nhấn, miễn kích thước
   theo ngoại lệ "inline" của WCAG 2.5.8.
 

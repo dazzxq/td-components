@@ -5880,7 +5880,8 @@ namespace {
      * $items: list of ['time' => DateTimeInterface | int / float epoch (< 1e12 = seconds) | ISO 8601 string WITH `Z` /
      * offset (1–9 fraction digits, truncated to ms), 'title' => …, 'href'?, 'actor'? (string | ['name', 'href'?]), 'meta'?,
      * 'icon'? (registry name; a site icon unknown here → an empty slot JS fills), 'tone'? (neutral | success | warning |
-     * danger | info), 'details'? (text, line breaks kept), 'expanded'?, 'id'?] — same normalisation as
+     * danger | info), 'details'? (text, line breaks kept), 'expanded'?, 'current'? (true → `aria-current="true"` on the li; only
+     * the first one is kept + one E_USER_WARNING), 'id'?] — same normalisation as
      * src/utils/timeline-model.js. A time that is not an instant (zone-less `2026-10-05 14:00`) is never guessed: the item
      * goes to "Không rõ thời gian" + one E_USER_WARNING. `details: true` (lazy) is JS only — ignored here.
      * Options: time_zone (IANA name of DateTimeZone::listIdentifiers() or UTC; invalid → one E_USER_WARNING; default and
@@ -5968,7 +5969,7 @@ namespace {
             $head .= '<time class="td-timeline__time" datetime="' . td__timeline_iso($it['time']) . '">'
                 . td__timeline_time_text($it['time'], $zone, $group) . '</time>';
         }
-        $html = '<li class="td-timeline__item" data-id="' . Td::e($it['id']) . '" data-tone="' . $it['tone'] . '">'
+        $html = '<li class="td-timeline__item" data-id="' . Td::e($it['id']) . '" data-tone="' . $it['tone'] . '"' . ($it['current'] ? ' aria-current="true"' : '') . '>'
             . '<span class="td-timeline__marker" aria-hidden="true">' . $marker . '</span>'
             . '<div class="td-timeline__body"><p class="td-timeline__head">' . $head . '</p>';
         if ($it['meta'] !== null) {
@@ -6146,6 +6147,8 @@ namespace {
         $untimed = 0;
         $capped = false;
         $seen = 0;
+        $currentSeen = false;
+        $currentDup = 0;
         foreach ($items as $raw) {
             if (count($out) >= 1000 || $seen >= 4000) {
                 $capped = true;
@@ -6190,7 +6193,18 @@ namespace {
             $details = ($raw['details'] ?? null) === null || ($raw['details'] ?? null) === true ? null : td__timeline_multiline($raw['details'], 5000);
             $icon = $raw['icon'] ?? null;
             $tone = $raw['tone'] ?? null;
+            // only the FIRST current: true (input order) is honoured (= normalizeItems)
+            $current = false;
+            if (($raw['current'] ?? null) === true) {
+                if ($currentSeen) {
+                    $currentDup++;
+                } else {
+                    $currentSeen = true;
+                    $current = true;
+                }
+            }
             $out[] = [
+                'current' => $current,
                 'id' => $id, 'time' => $time, 'title' => $title,
                 'tone' => in_array($tone, ['neutral', 'success', 'warning', 'danger', 'info'], true) ? $tone : 'neutral',
                 'expanded' => ($raw['expanded'] ?? null) === true,
@@ -6206,6 +6220,9 @@ namespace {
         }
         if ($capped) {
             trigger_error('td_timeline: too many items — at most 1000 are printed', E_USER_WARNING);
+        }
+        if ($currentDup) {
+            trigger_error('td_timeline: several items have current: true — only the first one is kept', E_USER_WARNING);
         }
         if ($renamed) {
             trigger_error('td_timeline: duplicate item id — renamed with a -2, -3 … suffix', E_USER_WARNING);

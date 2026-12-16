@@ -25,6 +25,17 @@
 		--td-timeline-marker-border: var(--td-color-border);
 		--td-timeline-connector: var(--td-color-border);
 		--td-timeline-day-fg: var(--td-color-text-label);
+		/* item.current (aria-current="true"): body tint + a 2px inline-start edge (the edge is the non-colour cue) */
+		--td-timeline-current-bg: var(--td-color-hover);
+		--td-timeline-current-border: var(--td-accent);
+	}
+
+	/* `color-mix()` with var() does not fall back when unsupported, so the accent tint is declared only where supported;
+	   elsewhere the neutral hover fill above stays. */
+	@supports (color: color-mix(in srgb, red 50%, blue)) {
+		:root, [data-td-theme] {
+			--td-timeline-current-bg: color-mix(in srgb, var(--td-accent) 8%, var(--td-color-surface));
+		}
 	}
 }
 
@@ -153,6 +164,16 @@
 	.td-timeline__body {
 		min-inline-size: 0;
 		padding-block-start: 4px; /* first line centred on the 28px marker */
+	}
+
+	/* item.current → li[aria-current="true"]: tinted body + fixed 2px inline-start edge; text colour untouched */
+	.td-timeline__item[aria-current="true"] > .td-timeline__body {
+		padding-block-end: 4px;
+		padding-inline: var(--td-space-sm);
+		background: var(--td-timeline-current-bg);
+		border-inline-start: 2px solid var(--td-timeline-current-border);
+		border-start-end-radius: var(--td-radius-sm);
+		border-end-end-radius: var(--td-radius-sm);
 	}
 
 	.td-timeline__head {
@@ -364,6 +385,11 @@
 	}
 
 	@media (forced-colors: active) {
+		.td-timeline__item[aria-current="true"] > .td-timeline__body {
+			background: transparent;
+			border-inline-start-color: Highlight;
+		}
+
 		.td-timeline__marker {
 			border-color: CanvasText;
 		}

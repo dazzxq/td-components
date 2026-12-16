@@ -142,3 +142,25 @@ describe('timeline-model — "Xem thêm" (QĐ T10, review R1-2)', () => {
     assert.equal(g.isCurrent(a), false);
   });
 });
+
+describe('timeline-model — item.current (first one wins)', () => {
+  test('default: no current anywhere, currentDup 0, no `current` key', () => {
+    const r = normalizeItems([{ id: 'a', title: 'A' }, { id: 'b', title: 'B', current: false }]);
+    assert.equal(r.currentDup, 0);
+    assert.equal(r.items.some((i) => 'current' in i), false);
+  });
+  test('only the first current: true (input order) is kept; later ones normalise to false + counted; non-booleans ignored', () => {
+    const r = normalizeItems([{ id: 'a', title: 'A' }, { id: 'b', title: 'B', current: true }, { id: 'c', title: 'C', current: true },
+      { id: 'd', title: 'D', current: 'true' }, { id: 'e', title: 'E', current: 1 }]);
+    assert.deepEqual(r.items.filter((i) => i.current).map((i) => i.id), ['b']);
+    assert.equal(r.currentDup, 1);
+  });
+  test('append: opts.hasCurrent keeps the existing one (a page cannot displace it); without it the page may set one', () => {
+    const page = [{ id: 'n', title: 'N', current: true }];
+    const kept = normalizeItems(page, { hasCurrent: true });
+    assert.equal(kept.items[0].current, undefined);
+    assert.equal(kept.currentDup, 1);
+    const fresh = normalizeItems(page);
+    assert.equal(fresh.items[0].current, true);
+  });
+});

@@ -64,6 +64,15 @@
       "expect": { "tz": "Asia/Ho_Chi_Minh", "groups": [["2026-10-05", "Hôm nay", ["a"]]], "warns": 0, "browserNow": "2026-10-06T03:00:00Z", "browserLabel": "Hôm qua" }
     },
     {
+      "id": "t-current",
+      "args": [[
+        { "id": "a", "time": "2026-10-05T01:00:00Z", "title": "A" },
+        { "id": "b", "time": "2026-10-05T02:00:00Z", "title": "B", "current": true, "tone": "info" },
+        { "id": "c", "time": "2026-10-05T02:30:00Z", "title": "C", "current": true }
+      ], { "time_zone": "UTC", "now": "2026-10-05T03:00:00Z" }],
+      "expect": { "tz": "UTC", "groups": [["2026-10-05", "Hôm nay", ["c", "b", "a"]]], "warns": 1 }
+    },
+    {
       "id": "t-empty",
       "args": [[], { "time_zone": "Asia/Ho_Chi_Minh", "empty_text": "Đơn này chưa có lịch sử", "has_more": true }],
       "expect": { "tz": "Asia/Ho_Chi_Minh", "groups": [], "warns": 0, "empty": "Đơn này chưa có lịch sử" }

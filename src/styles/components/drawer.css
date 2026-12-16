@@ -6,7 +6,7 @@
  * State (set by JS, never visual classes): root [data-state="opening|open|closing"] · footer [hidden].
  * The root is a <body> child: a site sizes it with `--td-drawer-w` (on :root, on the host — copied to the root on open —
  * or on `.td-drawer-root`), or picks a size class. ADR 0014: xs (< 480 px) full screen; sm (480–719) leaves a 3rem strip of
- * the page visible; safe areas on every edge that touches the screen.
+ * the page visible (--td-drawer-edge-gap, default 3rem; 0px = no strip); safe areas on every edge that touches the screen.
  * Motion: the panel slides in from its edge (logical: `end` = right in LTR, left in RTL — the root carries `dir`),
  * --td-drawer-enter-dur / --td-drawer-exit-dur; the scrim fades. Reduced motion → opacity only, --td-dur-fast.
  * No JS: an undefined <td-drawer> shows its content in place (no hiding — docs: put it at the end / in <details>).
@@ -23,8 +23,7 @@
 		--td-drawer-exit-dur: 200ms;
 		--td-drawer-ease: cubic-bezier(0.32, 0.72, 0, 1);
 		--td-drawer-exit-ease: cubic-bezier(0.4, 0, 0.2, 1);
-		--td-drawer-glass-blur: var(--td-glass-blur);             /* v0.96.0 glass opt-in (blur) */
-	}
+		--td-drawer-glass-blur: var(--td-glass-blur);             /* v0.96.0 glass opt-in (blur) */	}
 
 	/* v0.96.0 opt-in frosted panel (<td-drawer surface="glass"> → .td-drawer-root--glass); solid stays the default.
 	   Theme scopes re-resolve the fill (ADR 0020). */
@@ -242,15 +241,17 @@
 		padding-inline-start: env(safe-area-inset-left, 0px);
 	}
 
-	/* < 720: keep a strip of the page visible so it reads as a drawer, not a page. */
+	/* < 720: keep a strip of the page visible so it reads as a drawer, not a page. The strip is --td-drawer-edge-gap
+	   (default 3rem, clamped at 0px; a site / host / root value). Full width: --td-drawer-edge-gap: 0px + --td-drawer-w: 100%. */
 	@media (max-width: 719.98px) {
 		.td-drawer__panel {
-			width: min(var(--td-drawer-w, var(--_td-drawer-size)), calc(100% - 3rem));
+			width: min(var(--td-drawer-w, var(--_td-drawer-size)), calc(100% - max(var(--td-drawer-edge-gap, 3rem), 0px)));
 		}
 	}
 
-	/* v0.36.0 (mobile UX audit): no full screen below 480 any more — the < 720 strip of page (3rem) stays
-	   visible on phones too, so the drawer reads as a drawer and the backdrop edge is reachable. */
+	/* v0.36.0 (mobile UX audit): no full screen below 480 any more — the < 720 strip of page (3rem by default) stays
+	   visible on phones too, so the drawer reads as a drawer and the backdrop edge is reachable. A site opts out with
+	   --td-drawer-edge-gap: 0px (+ --td-drawer-w: 100%); the default is unchanged. */
 
 	@media (pointer: coarse) {
 		.td-drawer__close {

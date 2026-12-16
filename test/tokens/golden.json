@@ -2295,6 +2295,8 @@
     "--td-modal-glass-blur": {"light": "blur(12px)", "dark": "blur(12px)", "why": "v0.96.0 td-modal surface=\"glass\" (opt-in): dialog backdrop blur; = --td-glass-blur"},
     "--td-drawer-glass-bg": {"light": "rgba(255, 255, 255, 0.94)", "dark": "rgba(28, 28, 30, 0.94)", "why": "v0.96.0 td-drawer surface=\"glass\" (opt-in): frosted panel fill; = --td-glass-bg-strong"},
     "--td-drawer-glass-blur": {"light": "blur(12px)", "dark": "blur(12px)", "why": "v0.96.0 td-drawer surface=\"glass\" (opt-in): panel backdrop blur; = --td-glass-blur"},
+    "--td-timeline-current-bg": {"light": "rgb(238, 243, 253)", "dark": "rgb(32, 37, 47)", "why": "K-DCMS-07 td-timeline item.current: 8% accent over --td-color-surface tint of the item body (opt-in via current: true)"},
+    "--td-timeline-current-border": {"light": "rgb(37, 99, 235)", "dark": "rgb(75, 141, 248)", "why": "K-DCMS-07 td-timeline item.current: 2px inline-start edge = --td-accent"},
     "--td-scroll-top-progress-width": {
       "light": "3px",
       "dark": "3px",

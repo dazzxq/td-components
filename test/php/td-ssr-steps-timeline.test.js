@@ -166,10 +166,10 @@ function timelineOf(html) {
   const gre = /<div class="td-timeline__day" data-day="([^"]*)">(?:<h(\d) class="td-timeline__day-title"><(time|span) class="td-timeline__day-label"(?: datetime="([^"]*)")?>([^<]*)<\/(?:time|span)><\/h\d>)?<ol class="td-timeline__list" role="list">(.*?)<\/ol><\/div>/gs;
   let g;
   while ((g = gre.exec(html))) {
-    const items = [...g[6].matchAll(/<li class="td-timeline__item" data-id="([^"]*)" data-tone="([a-z]+)">.*?<\/li>/gs)].map((m) => {
+    const items = [...g[6].matchAll(/<li class="td-timeline__item" data-id="([^"]*)" data-tone="([a-z]+)"( aria-current="true")?>.*?<\/li>/gs)].map((m) => {
       const li = m[0];
       const t = /<time class="td-timeline__time" datetime="([^"]*)">([^<]*)<\/time>/.exec(li);
-      return { id: unesc(m[1]), tone: m[2], time: t ? t[1] : null, text: t ? t[2] : null };
+      return { id: unesc(m[1]), tone: m[2], current: !!m[3], time: t ? t[1] : null, text: t ? t[2] : null };
     });
     groups.push({ key: g[1], level: g[2] ? Number(g[2]) : null, labelTag: g[3] || null, datetime: g[4] ?? null, label: g[5] != null ? unesc(g[5]) : null, items });
   }
@@ -238,6 +238,26 @@ describe('php/td.php — td_timeline (v0.45.0, contract timeline@1)', opts, () =
     assert.deepEqual(details, order.filter((j) => typeof j.details === 'string').map((j) => j.details));
     assert.ok(out.includes('<a class="td-timeline__actor" href="?u=1">B</a>'));
     assert.ok(out.includes(' open><summary'));
+  });
+
+  test('current: true → aria-current="true" on the FIRST current item only (input order) + one warning; default prints none', () => {
+    const items = [
+      { id: 'a', time: '2026-10-05T01:00:00Z', title: 'A' },
+      { id: 'b', time: '2026-10-05T02:00:00Z', title: 'B', current: true },
+      { id: 'c', time: '2026-10-05T03:00:00Z', title: 'C', current: true },
+      { id: 'd', time: '2026-10-05T04:00:00Z', title: 'D', current: 'true' },
+    ];
+    const outs = run('td_timeline', [[items, { time_zone: 'UTC', now: '2026-10-05T05:00:00Z' }], [items.slice(0, 1), { time_zone: 'UTC' }]]);
+    const cur = timelineOf(outs[0].out).flatMap((g) => g.items).filter((i) => i.current).map((i) => i.id);
+    assert.deepEqual(cur, ['b']);
+    assert.equal(outs[0].warns.length, 1, outs[0].warns.join(' | '));
+    assert.match(outs[0].warns[0], /several items have current: true/);
+    assert.ok(!outs[1].out.includes('aria-current'), 'default: no aria-current');
+    assert.equal(outs[1].warns.length, 0);
+    // parity with the JS model
+    const js = normalizeItems(items);
+    assert.deepEqual(js.items.filter((i) => i.current).map((i) => i.id), cur);
+    assert.equal(js.currentDup, 1);
   });
 
   test('HREF_CASES (PHP column): title / actor / more links are relative only', () => {

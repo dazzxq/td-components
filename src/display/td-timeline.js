@@ -70,7 +70,7 @@ function spinner() {
  * Markup (= PHP `td_timeline()`, SSR contract `timeline@1`, hydrated IN PLACE):
  * `div.td-timeline` > per group `div.td-timeline__day[data-day]` (`yyyy-mm-dd` | `all` (group="none", no heading) |
  * `unknown`, always last) > `h{n}.td-timeline__day-title` > `time.td-timeline__day-label[datetime]` (unknown:
- * `span.td-timeline__day-label`) + `ol.td-timeline__list[role=list]` > `li.td-timeline__item[data-id][data-tone]` >
+ * `span.td-timeline__day-label`) + `ol.td-timeline__list[role=list]` > `li.td-timeline__item[data-id][data-tone]` (+ `aria-current="true"` on `current: true`) >
  * `span.td-timeline__marker[aria-hidden]` (+ `span.td-timeline__icon[data-td-icon]`) + `div.td-timeline__body` >
  * `p.td-timeline__head` (`span|a.td-timeline__title` + `span|a.td-timeline__actor` + `time.td-timeline__time[datetime]`)
  * + `p.td-timeline__meta` + `details.td-timeline__details` (`summary.td-timeline__summary` + `div.td-timeline__detail`).
@@ -86,7 +86,8 @@ function spinner() {
  * @attr {string} more-href - URL of the next page (works without JS; with `loadMore` the click loads in place)
  * @attr {boolean} loading - initial load: skeleton rows while there is no item, `aria-busy` on the host
  * @attr {string} empty-text - text when there is no item (default "Chưa có hoạt động nào")
- * @property {Array<object>} items - `{ id?, time, title, href?, actor?, meta?, icon?, tone?, details?, expanded? }`;
+ * @property {Array<object>} items - `{ id?, time, title, href?, actor?, meta?, icon?, tone?, details?, expanded?, current? }`
+ *   (`current: true` → `aria-current="true"` on the li + the --td-timeline-current-* tint; only the FIRST one is kept, one warning);
  *   read back normalised (copies, `time` as ISO UTC or null)
  * @property {(opts: {signal: AbortSignal, last: object|null}) => Promise<{items: object[], hasMore?: boolean}>} loadMore
  * @property {(item: object, opts: {signal: AbortSignal}) => Node|string|Promise<Node|string>} renderDetails - lazy
@@ -236,6 +237,7 @@ export class TdTimeline extends TdBaseElement {
   _reportNormalise(r) {
     if (r.dropped) this._warnOnce('td-timeline: an item was dropped — every item needs a non-empty text `title`.');
     if (r.capped) this._warnOnce(`td-timeline: too many items in one assignment — at most ${MAX_ITEMS} are kept.`);
+    if (r.currentDup) this._warnOnce('td-timeline: several items have `current: true` — only the first one is kept.');
     if (r.renamed) this._warnOnce('td-timeline: duplicate item id — renamed with a -2, -3 … suffix.');
     if (r.untimed) {
       console.warn(`td-timeline: ${r.untimed} item(s) without a valid instant — shown under "Không rõ thời gian". `
@@ -369,6 +371,7 @@ export class TdTimeline extends TdBaseElement {
 
   _itemEl(it, L, ssr, marks, tz) {
     const li = el('li', 'td-timeline__item', { 'data-id': it.id, 'data-tone': it.tone });
+    if (it.current === true) li.setAttribute('aria-current', 'true');
     const marker = el('span', 'td-timeline__marker', { 'aria-hidden': 'true' });
     if (it.icon) {
       const slot = el('span', 'td-timeline__icon', { 'data-td-icon': it.icon });
@@ -559,7 +562,7 @@ export class TdTimeline extends TdBaseElement {
 
   /** @private Normalise + merge a page; insert only the new nodes (existing ones keep their identity). */
   _appendItems(raw) {
-    const r = normalizeItems(raw, { start: this._items.length });
+    const r = normalizeItems(raw, { start: this._items.length, hasCurrent: this._items.some((i) => i.current === true) });
     this._reportNormalise(r);
     const wasEmpty = !this._items.length;
     let { list, added } = mergeAppend(this._items, r.items, this._order());
@@ -856,7 +859,7 @@ export class TdTimeline extends TdBaseElement {
     if (norm.dropped || norm.renamed || norm.capped || norm.items.length !== raw.length) return null;
     const same = norm.items.every((n, i) => {
       const r = raw[i];
-      return n.id === r.id && n.title === r.title && n.tone === r.tone && n.expanded === r.expanded && n.href === r.href
+      return n.id === r.id && n.title === r.title && n.tone === r.tone && n.expanded === r.expanded && n.href === r.href && (n.current === true) === (r.current === true)
         && n.meta === r.meta && n.icon === r.icon && n.details === r.details
         && n.actor?.name === r.actor?.name && n.actor?.href === r.actor?.href
         && (r.time === null ? n.time === null : n.time !== null && isoOf(n.time) === r.time);
@@ -871,6 +874,10 @@ export class TdTimeline extends TdBaseElement {
     const title = head?.querySelector(':scope > .td-timeline__title');
     if (!title || leafText(title) === null) return null;
     const it = { id: li.getAttribute('data-id') ?? '', tone: li.getAttribute('data-tone') ?? '', title: title.textContent, time: null, expanded: false };
+    if (li.hasAttribute('aria-current')) {
+      if (li.getAttribute('aria-current') !== 'true') return null; // only the boolean form exists
+      it.current = true;
+    }
     const linkOf = (n) => {
       const h = n.getAttribute('href') || '';
       return h && cleanHref(h) === h ? h : null;

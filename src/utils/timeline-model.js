@@ -6,7 +6,7 @@
  * Internal module (no package subpath). php/td.php `td__timeline_instant()` / `td__timeline_items()` /
  * `td__timeline_day_label()` implement the same rules.
  *
- * Item (normalised): `{ id, time, title, tone, expanded }` (+ `href`, `actor: { name, href? }`, `meta`, `icon`,
+ * Item (normalised): `{ id, time, title, tone, expanded }` (+ `current: true` (first one only), `href`, `actor: { name, href? }`, `meta`, `icon`,
  * `details` (text | true = lazy) when present). `time` = epoch ms, or null (unknown time → the last group).
  * @module utils/timeline-model
  */
@@ -108,7 +108,7 @@ export function cleanMultiline(v, max) {
  * @param {unknown} list
  * @param {{ baseURI?: string, origin?: string, start?: number }} [opts] cleanHref options (tests); `start` = how many
  *   items already exist (default ids of an appended page continue the count)
- * @returns {{ items: object[], dropped: number, renamed: number, capped: boolean, untimed: number }}
+ * @returns {{ items: object[], dropped: number, renamed: number, capped: boolean, untimed: number, currentDup: number }}
  */
 export function normalizeItems(list, opts = {}) {
   const items = [];
@@ -116,6 +116,9 @@ export function normalizeItems(list, opts = {}) {
   let renamed = 0;
   let untimed = 0;
   let capped = false;
+  let currentDup = 0;
+  // only the FIRST `current: true` (input order) is honoured; `opts.hasCurrent` = the list already has one (append)
+  let currentSeen = opts.hasCurrent === true;
   const used = new Set();
   const next = new Map();
   const start = Number.isInteger(opts.start) && opts.start > 0 ? opts.start : 0;
@@ -142,6 +145,10 @@ export function normalizeItems(list, opts = {}) {
     const time = parseInstant(raw.time);
     if (time === null) untimed++;
     const it = { id, time, title, tone: TONES.includes(raw.tone) ? raw.tone : 'neutral', expanded: raw.expanded === true };
+    if (raw.current === true) {
+      if (currentSeen) currentDup++;
+      else { currentSeen = true; it.current = true; }
+    }
     if (raw.href != null) {
       const href = cleanHref(raw.href, opts);
       if (href) it.href = href;
@@ -170,7 +177,7 @@ export function normalizeItems(list, opts = {}) {
     }
     items.push(it);
   }
-  return { items, dropped, renamed, capped, untimed };
+  return { items, dropped, renamed, capped, untimed, currentDup };
 }
 
 /**
