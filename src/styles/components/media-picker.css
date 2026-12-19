@@ -420,6 +420,7 @@
 	.td-media-picker__current-thumb img {
 		display: block;
 		width: 100%;
+		max-width: none; /* the same under a host reset (img { max-width: 100% }): the kit never relies on it */
 		height: 100%;
 		object-fit: contain;
 	}
