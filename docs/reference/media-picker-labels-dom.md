@@ -42,7 +42,7 @@ hàm `(params) => string`; hàm ném lỗi / trả không phải chuỗi → dù
 | `limit` · `loadingInitial` | "Tối đa {max} mục" · "Đang tải lựa chọn…" |
 | `selected` · `selectedMax` · `clearSelection` | "Đã chọn {n}" · "Đã chọn {n}/{max}" · "Bỏ chọn tất cả" (nhãn cũ, footer không dùng từ 0.36.0) |
 | `selectedChip` · `selectedChipMax` · `clearSelectionChip` (0.36) | "{n} đã chọn" · "{n}/{max} đã chọn" · "Bỏ chọn tất cả ({label})" (chip footer chế độ nhiều: nhãn hiển thị + tên truy cập) |
-| `selectedSingle` · `clearSelectedSingle` (0.138) | "Đang chọn: {name}" · "Bỏ chọn {name}" (chip footer chế độ một ảnh, chỉ khi asset đang chọn không có trong lưới; nhãn hiển thị + tên truy cập; tên cắt 40 ký tự + "…") |
+| `selectedSingle` · `clearSelectedSingle` (0.138) | "Đang chọn: {name}" · "Bỏ chọn {name}" (dải "Đang chọn" phía trên lưới ở chế độ một ảnh từ 0.160.1, trước đó chip footer; chỉ khi asset đang chọn không có trong lưới; chữ hiển thị + tên truy cập của nút ×; tên cắt 40 ký tự + "…") |
 | `selectFirst` · `notReady` | "Hãy chọn ít nhất một mục." · "Mục này chưa sẵn sàng để chọn." |
 | `sizeTooSmall` · `sizeTooSmallWidth` · `sizeTooSmallHeight` · `sizeUnknown` | 0.117.0 ([`selection.minSize`](../guides/media-picker-crop-and-gates.md#kích-thước-tối-thiểu--selectionminsize-01170)): "Ảnh phải có kích thước tối thiểu {w} × {h} px" · "Ảnh phải có chiều rộng tối thiểu {w} px" · "Ảnh phải có chiều cao tối thiểu {h} px" · "Không xác định được kích thước ảnh để kiểm tra kích thước tối thiểu" |
 | `applyRejected` · `applyFailed` | 0.117.0 ([`beforeApply`](../guides/media-picker-crop-and-gates.md#cổng-trước-khi-chèn--beforeapply-01170)): "Không thể chèn mục đã chọn" · "Không kiểm tra được, thử lại sau" |
@@ -124,6 +124,11 @@ TdMediaPicker.open({ selection: { mode: 'single' }, messages: { limit: ({ max })
       </div>
       <div class="td-media-picker__content">
         <section class="td-media-picker__results" aria-busy><h3 class="td-media-picker__results-heading td-sr-only">
+          <!-- 0.160.1, CHỈ picker một ảnh khi lựa chọn không có thẻ trong lưới (tạo lúc cần, nằm ngay sau heading, trước lưới): -->
+          <div class="td-media-picker__current" role="group" aria-labelledby="…-cur" data-selected data-id="…">
+            span.td-media-picker__current-thumb[aria-hidden] (img alt="" | icon) · span.td-media-picker__current-text#…-cur "Đang chọn: {tên}" ·
+            td-button.td-media-picker__current-clear (icon close, aria-label "Bỏ chọn {tên}")
+          </div>
           <!-- 0.66.0, CHỈ phiên có bộ sưu tập (adapter.collections hoặc initialCollection): hai khối sau nằm trước lưới -->
           <nav class="td-media-picker__crumbs" aria-label="Vị trí" hidden>     <!-- chỉ hiện khi đang trong bộ sưu tập -->
             td-button.td-media-picker__crumb-all ("Tất cả") · span.td-media-picker__crumb-sep[aria-hidden] "/" ·

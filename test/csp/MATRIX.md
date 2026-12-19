@@ -184,6 +184,9 @@ Also v0.106.0: `td-media-picker.columns-fixed` (`columns: 'fixed'`, 24 cards: th
 `--td-media-picker-cols`); the grid `height` is excluded because it follows the card text (font metrics differ between
 mac and Linux CI).
 
+Also v0.160.1: `td-media-picker.current-strip` (single picker, `initialIds` off the first page: the "Đang chọn" strip above the grid —
+`.td-media-picker__current` + thumb / text / ×; no card selected or viewed; empty detail).
+
 ### td-page-actions (v0.96.0, new component — module `/src/display/td-page-actions.js`)
 States: `default` (720px row: 2 secondaries, one `data-td-in-menu` action that lives only in "…", the primary last),
 `narrow` (parent < 480px: only the primary + "…", the secondaries carry `data-td-overflow`), `mirror` (the "…" menu open:

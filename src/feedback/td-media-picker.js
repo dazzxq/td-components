@@ -708,6 +708,7 @@ export class TdMediaPicker extends HTMLElement {
       initial: null,
       facets: new Map(),
       detailId: null,
+      detailAuto: false,
       edit: null,
       blocked: null,
       upload: null,
@@ -820,6 +821,8 @@ export class TdMediaPicker extends HTMLElement {
           for (const a of assets) s.cache.putAsset(a);
           this._syncGrid();
           this._renderSelection();
+          // v0.160.1: the first page may have auto-previewed a tile before the initial asset arrived; it is not the selection
+          this._dropAutoPreviewOffGrid();
         },
         onSettle: () => { if (this._s === s) this._renderSelection(); },
         warn: (...a) => console.warn(...a),
@@ -969,6 +972,96 @@ export class TdMediaPicker extends HTMLElement {
     this._bindDrop();
     this._renderDetail();
     return root;
+  }
+
+  /**
+   * @private v0.160.1: the "Đang chọn" strip of a SINGLE picker — a pinned entry ABOVE the grid (first in the results section, so first in
+   * focus order) for the selected asset that has no card in the grid shown (an `initialIds` item another filter / owner / page left out,
+   * or a pick a search dropped). Not a grid item: the result list itself stays the adapter's page. Hidden otherwise; DOM APIs only.
+   */
+  _buildCurrent() {
+    const s = this._s;
+    const e = s.els;
+    const box = document.createElement('div');
+    box.className = 'td-media-picker__current';
+    box.setAttribute('role', 'group');
+    box.setAttribute('data-selected', '');
+    box.hidden = true;
+    const thumb = document.createElement('span');
+    thumb.className = 'td-media-picker__current-thumb';
+    thumb.setAttribute('aria-hidden', 'true');
+    const text = document.createElement('span');
+    text.className = 'td-media-picker__current-text';
+    text.id = `${s.id}-cur`;
+    box.setAttribute('aria-labelledby', text.id);
+    const clear = makeButton('', { variant: 'ghost', size: 'sm', icon: 'close', cls: 'td-media-picker__current-clear' });
+    clear.addEventListener('click', () => {
+      if (!usable(clear)) return;
+      this._userChange(() => s.model.clear());
+      this._focus(this._searchInput() || e.heading);
+    });
+    box.append(thumb, text, clear);
+    e.results.insertBefore(box, e.heading.nextSibling);
+    Object.assign(e, { current: box, currentThumb: thumb, currentText: text, currentClear: clear });
+    s.currentKey = '';
+  }
+
+  /** @private v0.160.1: show / hide the strip for `asset` (null = hide); the thumbnail is rebuilt only when the picture changes */
+  _renderCurrent(asset) {
+    const s = this._s;
+    const e = s.els;
+    if (!asset && !e.current) return;
+    if (!e.current) this._buildCurrent(); // built on first use: a session that never needs it keeps the exact earlier DOM
+    if (!asset) {
+      if (!e.current.hidden) {
+        e.current.hidden = true;
+        e.currentThumb.replaceChildren();
+        e.current.removeAttribute('data-id');
+        s.currentKey = '';
+      }
+      return;
+    }
+    const full = String(asset.name || asset.id);
+    const chars = Array.from(full);
+    const name = chars.length > EMPTY_KEYWORD_MAX ? `${chars.slice(0, EMPTY_KEYWORD_MAX).join('')}…` : full;
+    const text = this._t('selectedSingle', { name });
+    if (e.currentText.textContent !== text) e.currentText.textContent = text;
+    e.currentText.title = full;
+    const label = this._t('clearSelectedSingle', { name });
+    if (e.currentClear.getAttribute('aria-label') !== label) e.currentClear.setAttribute('aria-label', label);
+    e.current.setAttribute('data-id', asset.id);
+    const src = asset.kind !== 'file' ? (asset.urls.thumbnail || asset.urls.preview) : '';
+    const key = `${asset.id}|${asset.kind}|${src}`;
+    if (s.currentKey !== key) {
+      s.currentKey = key;
+      e.currentThumb.replaceChildren();
+      const icon = () => {
+        const ic = document.createElement('span');
+        ic.className = 'td-media-picker__thumb-icon';
+        const svg = tdIcon(KIND_ICON[asset.kind] || 'file', { size: 'l' });
+        if (svg) ic.appendChild(svg);
+        e.currentThumb.replaceChildren(ic);
+      };
+      if (src) {
+        const img = document.createElement('img');
+        img.alt = '';
+        img.decoding = 'async';
+        img.addEventListener('error', () => { if (s.currentKey === key) icon(); }, { once: true });
+        img.src = src;
+        e.currentThumb.appendChild(img);
+      } else {
+        icon();
+      }
+    }
+    e.current.hidden = false;
+  }
+
+  /** @private v0.160.1: single mode — the one selected asset when it has no card in the grid shown, else null */
+  _offGridSelected() {
+    const s = this._s;
+    if (s.mode !== 'single' || s.model.size !== 1) return null;
+    const a = s.model.assets[0];
+    return a && !this._inGrid(a.id) ? a : null;
   }
 
   /**
@@ -1988,6 +2081,25 @@ export class TdMediaPicker extends HTMLElement {
   }
 
   /**
+   * @private v0.160.1: a single picker whose selection is NOT in the grid shows no automatic preview (a tile there would read as the
+   * current one): an auto preview already on screen is dropped. A tile the user opened (`detailAuto` false) and a dirty form stay.
+   * @returns {boolean} the selection is off-grid
+   */
+  _dropAutoPreviewOffGrid() {
+    const s = this._s;
+    if (!this._offGridSelected()) return false;
+    if (s.detailAuto && s.detailId && !this._editBusy()) {
+      s.req.detail.abort();
+      s.detailId = null;
+      s.detailAuto = false;
+      s.blocked = null;
+      this._markViewing();
+      this._renderDetail();
+    }
+    return true;
+  }
+
+  /**
    * @private v0.36.0 (ADR 0013 note; review ISSUE-2): ≥ 720 the detail panel always PREVIEWS something after
    * every list load — the asset already viewed when it is still in the results, else the first SELECTED asset that is in
    * the results, else the first result; an empty result clears the panel (empty state). The selection is never touched
@@ -1997,7 +2109,11 @@ export class TdMediaPicker extends HTMLElement {
    */
   _autoPreview(page) {
     const s = this._s;
-    if (this._isNarrow() || this._editBusy()) return;
+    if (this._editBusy()) return;
+    // v0.160.1: a single picker whose selection is NOT in the grid shows no auto preview — a grid tile there would read as the current one
+    // (also when the viewport got narrow after a desktop auto preview: that one is dropped too)
+    const off = this._dropAutoPreviewOffGrid();
+    if (this._isNarrow()) return;
     if (!page.items.length) {
       if (s.detailId) {
         s.req.detail.abort();
@@ -2008,6 +2124,7 @@ export class TdMediaPicker extends HTMLElement {
       }
       return;
     }
+    if (off) return;
     if (s.detailId && s.items.has(s.detailId)) return;
     const selected = s.model.ids.find((id) => s.items.has(id));
     this._showDetail(selected || page.items[0].id, { gated: false, auto: true });
@@ -2996,17 +3113,10 @@ export class TdMediaPicker extends HTMLElement {
       e.clear.setAttribute('data-count', String(n));
       e.clear.hidden = n === 0;
     } else {
-      // v0.138.0: single mode names the selection only when the grid does not show it (a search / filter / page left it out)
-      const a = n === 1 ? s.model.assets[0] : null;
-      const off = !!a && !this._inGrid(a.id);
-      if (off) {
-        const chars = Array.from(String(a.name || a.id));
-        const name = chars.length > EMPTY_KEYWORD_MAX ? `${chars.slice(0, EMPTY_KEYWORD_MAX).join('')}…` : chars.join('');
-        const text = this._t('selectedSingle', { name });
-        if (e.clear.getAttribute('label') !== text) e.clear.setAttribute('label', text);
-        e.clear.setAttribute('aria-label', this._t('clearSelectedSingle', { name }));
-      }
-      e.clear.hidden = !off;
+      // v0.138.0: single mode names the selection only when the grid does not show it (a search / filter / page left it out);
+      // v0.160.1: as the "Đang chọn" strip above the grid (thumbnail + ×) instead of the footer chip
+      this._renderCurrent(this._offGridSelected());
+      e.clear.hidden = true;
     }
     e.loadingNote.hidden = !(s.initial && s.initial.pending);
   }
@@ -3033,6 +3143,7 @@ export class TdMediaPicker extends HTMLElement {
     const s = this._s;
     if (s.detailId === id && s.root.querySelector('.td-media-picker__detail[data-state="ready"]')) {
       if (auto) return;
+      s.detailAuto = false;
       this._setView('detail');
       if (this._isNarrow()) this._focusDetailHeading();
       return;
@@ -3043,6 +3154,7 @@ export class TdMediaPicker extends HTMLElement {
     }
     this._dropEdit();
     s.detailId = id;
+    s.detailAuto = auto; // v0.160.1: an auto preview (not a user open) is dropped when the selection turns out to be off-grid
     s.blocked = null;
     this._markViewing();
     if (!auto) this._setView('detail'); // an auto preview (QĐ 69) never opens the < 720 pane

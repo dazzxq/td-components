@@ -158,8 +158,13 @@ afterEach(async () => {
 
 const host = () => document.querySelector('td-media-picker');
 const sheet = () => [...document.body.querySelectorAll(':scope > .td-media-picker-filters')].find((r) => r.getAttribute('data-state') === 'open') || null;
+// the footer count chip (multiple); v0.160.1: a single picker names an off-grid selection in the strip above the grid
 const chipShown = () => !!chip() && !chip().hidden;
 const chipName = () => chip()?.getAttribute('label') || '';
+const cur = () => q('.td-media-picker__current');
+const curShown = () => !!cur() && !cur().hidden;
+const curName = () => cur()?.textContent.trim() || '';
+const curClear = () => q('.td-media-picker__current-clear');
 const emptyBtns = () => [...(q('.td-media-picker__empty')?.querySelectorAll('.td-empty-state__actions button') || [])];
 const cropRoot = () => [...document.body.querySelectorAll(':scope > .td-crop-dialog')].find((r) => r.getAttribute('data-state') !== 'closing') || null;
 const failNetwork = (call) => call.reject(Object.assign(new Error('SQLSTATE secret'), { code: 'network' }));
@@ -182,7 +187,7 @@ describe('v0.138.0 single picker — the autoSelectFirst pick follows filter cha
     await until(() => ticked() === 'm19', 3000, 'm19 (first result) selected');
     expect(item('m19').hasAttribute('data-selected'), 'card ticked').to.equal(true);
     expect(disabled(), 'Chèn enabled').to.equal(false);
-    expect(chipShown(), 'the selection is in the grid: no chip').to.equal(false);
+    expect(curShown(), 'the selection is in the grid: no chip').to.equal(false);
     await until(() => log.some((l) => /Đã chọn sẵn: anh-19\.jpg/.test(l)), 3000, 'announcement names the new pick');
     expect(events.length, 'no selection-change').to.equal(0);
     confirmBtn().click();
@@ -197,11 +202,11 @@ describe('v0.138.0 single picker — the autoSelectFirst pick follows filter cha
     await until(() => ids().join() === 'm7', 3000, 'only m7');
     expect(ticked(), 'm7 is not selectable').to.equal('');
     expect(disabled(), 'Chèn disabled').to.equal(true);
-    expect(chipShown(), 'no selection → no chip').to.equal(false);
+    expect(curShown(), 'no selection → no chip').to.equal(false);
     await searchSettled(ad, 'khong-co-gi-ca');
     await until(() => ids().length === 0, 3000, 'empty result');
     expect(disabled(), 'Chèn disabled (empty)').to.equal(true);
-    expect(chipShown()).to.equal(false);
+    expect(curShown()).to.equal(false);
     await searchSettled(ad, '');
     await until(() => ticked() === 'm60', 3000, 'the provisional state survived: m60 selected again');
     expect(disabled()).to.equal(false);
@@ -218,7 +223,7 @@ describe('v0.138.0 single picker — the autoSelectFirst pick follows filter cha
     await pageSettled(ad);
     await until(() => ticked() === 'm59', 3000, 'm59 (first odd id) selected');
     expect(disabled()).to.equal(false);
-    expect(chipShown()).to.equal(false);
+    expect(curShown()).to.equal(false);
     expect(events.length).to.equal(0);
   });
 
@@ -234,7 +239,7 @@ describe('v0.138.0 single picker — the autoSelectFirst pick follows filter cha
     await until(() => inColl() && lastList(ad).collectionId === 'c1', 3000, 'inside c1');
     await pageSettled(ad);
     await until(() => ticked() === 'm57', 3000, 'm57 (first of c1) selected');
-    expect(chipShown()).to.equal(false);
+    expect(curShown()).to.equal(false);
     press(backBtn());
     await until(() => !inColl() && lastList(ad).collectionId === null, 3000, 'back at the top level');
     await pageSettled(ad);
@@ -310,7 +315,7 @@ describe('v0.138.0 single picker — the autoSelectFirst pick follows filter cha
     ad.calls.list[2].resolve();
     await until(() => ticked() === 'm19', 3000, 'm19 selected by the retry');
     expect(disabled()).to.equal(false);
-    expect(chipShown()).to.equal(false);
+    expect(curShown()).to.equal(false);
     expect(events.length, 'no selection-change').to.equal(0);
   });
 
@@ -330,21 +335,21 @@ describe('v0.138.0 single picker — the autoSelectFirst pick follows filter cha
   });
 });
 
-describe('v0.138.0 single picker — the footer chip "Đang chọn" (cases 4, 5, 7, 8)', () => {
-  it('4a. the user picks B, a search drops B → B stays selected, the chip names it, "Chèn" returns B', async () => {
+describe('v0.138.0 single picker — the "Đang chọn" strip (v0.160.1; was the footer chip) (cases 4, 5, 7, 8)', () => {
+  it('4a. the user picks B, a search drops B → B stays selected, the strip names it, "Chèn" returns B', async () => {
     const events = selEvents();
     const { ad, promise } = await open({ selection: { mode: 'single' } });
     await until(() => ticked() === 'm60', 3000, 'm60 auto-selected');
-    expect(chipShown(), 'in the grid: no chip').to.equal(false);
+    expect(curShown(), 'in the grid: no chip').to.equal(false);
     click(opener('m58'));
     await until(() => ticked() === 'm58', 3000, 'm58 picked by the user');
     expect(events.length, 'the user pick is an event').to.equal(1);
     await searchSettled(ad, 'anh-1');
     await until(() => ids().length && ids().every((id) => assetName(id).includes('anh-1')), 3000, 'filtered grid');
     expect(ticked(), 'm58 is not in the grid').to.equal('');
-    await until(chipShown, 3000, 'chip shown');
-    expect(chipName()).to.equal('Đang chọn: anh-58.jpg');
-    expect(chip().getAttribute('aria-label')).to.equal('Bỏ chọn anh-58.jpg');
+    await until(curShown, 3000, 'chip shown');
+    expect(curName()).to.equal('Đang chọn: anh-58.jpg');
+    expect(curClear().getAttribute('aria-label')).to.equal('Bỏ chọn anh-58.jpg');
     expect(disabled(), 'Chèn enabled').to.equal(false);
     expect(events.length, 'a user pick ends the provisional state: no re-pick').to.equal(1);
     confirmBtn().click();
@@ -358,11 +363,11 @@ describe('v0.138.0 single picker — the footer chip "Đang chọn" (cases 4, 5,
     click(opener('m58'));
     await until(() => ticked() === 'm58', 3000, 'm58 picked');
     await searchSettled(ad, 'anh-1');
-    await until(chipShown, 3000, 'chip shown');
+    await until(curShown, 3000, 'chip shown');
     events.length = 0;
-    press(chip());
+    press(curClear());
     await until(() => disabled(), 3000, 'Chèn disabled');
-    expect(chipShown(), 'chip hidden').to.equal(false);
+    expect(curShown(), 'chip hidden').to.equal(false);
     expect(events.length).to.equal(1);
     expect(events[0].removedIds).to.deep.equal(['m58']);
     expect(events[0].selection.length).to.equal(0);
@@ -372,17 +377,17 @@ describe('v0.138.0 single picker — the footer chip "Đang chọn" (cases 4, 5,
   it('5. the auto-selected asset is on page 1: page 2 shows the chip, page 1 hides it', async () => {
     const { ad } = await open({ selection: { mode: 'single' }, pageSize: 20 });
     await until(() => ticked() === 'm60', 3000, 'm60 auto-selected');
-    expect(chipShown()).to.equal(false);
+    expect(curShown()).to.equal(false);
     nextBtn().click();
     await until(() => ids()[0] === 'm40', 3000, 'page 2');
     await pageSettled(ad);
     expect(ticked(), 'm60 is not on page 2').to.equal('');
-    await until(chipShown, 3000, 'chip on page 2');
-    expect(chipName()).to.equal('Đang chọn: anh-60.jpg');
+    await until(curShown, 3000, 'chip on page 2');
+    expect(curName()).to.equal('Đang chọn: anh-60.jpg');
     expect(disabled()).to.equal(false);
     prevBtn().click();
     await until(() => ids()[0] === 'm60', 3000, 'page 1 back');
-    await until(() => !chipShown(), 3000, 'chip hidden on page 1');
+    await until(() => !curShown(), 3000, 'chip hidden on page 1');
     expect(ticked()).to.equal('m60');
   });
 
@@ -403,8 +408,8 @@ describe('v0.138.0 single picker — the footer chip "Đang chọn" (cases 4, 5,
   it('8. initialIds that are not in the first page → the chip names the asset at once, no auto-select', async () => {
     const events = selEvents();
     await open({ selection: { mode: 'single', initialIds: ['m5'] }, pageSize: 20 });
-    await until(chipShown, 3000, 'chip shown');
-    expect(chipName()).to.equal('Đang chọn: anh-5.jpg');
+    await until(curShown, 3000, 'chip shown');
+    expect(curName()).to.equal('Đang chọn: anh-5.jpg');
     expect(ticked(), 'nothing in the grid is ticked').to.equal('');
     expect(disabled(), 'Chèn enabled').to.equal(false);
     expect(events.length).to.equal(0);

@@ -62,13 +62,16 @@ về mặc định theo chế độ; một lớp dưới đã `false` thì `null
 | Kết hợp | Mở bằng [`initialCollection`](media-picker-collections.md#bộ-sưu-tập-0660) thì "danh sách đầu" là của bộ sưu tập đó |
 
 <a id="media-picker-single-chip"></a>
-### Chip "Đang chọn" ở chế độ một ảnh (0.138.0)
+### Dải "Đang chọn" ở chế độ một ảnh (0.138.0, dải phía trên lưới từ 0.160.1)
 
 Trước 0.138.0, chọn một ảnh rồi tìm / sang trang làm ảnh đó rời lưới nhưng "Chèn" vẫn bật và chèn đúng ảnh không còn thấy (lỗi dsuite 04/12).
-Giờ khi asset đang chọn **không có thẻ trong lưới đang hiện** (kể cả `initialIds` không có trong kết quả), footer hiện chip
-**"Đang chọn: {tên} ×"** (`labels.selectedSingle`, tên truy cập "Bỏ chọn {tên}" = `labels.clearSelectedSingle`; tên = `asset.name` hoặc id, cắt 40 ký tự + "…").
-Bấm chip = người dùng bỏ chọn (có `selection-change`), "Chèn" tắt, focus về ô tìm. Lựa chọn nằm trong lưới thì chip ẩn (khung xanh lá đã đủ).
-Dùng lại class `.td-media-picker__clear` của chip chế độ nhiều ([Footer](../concepts/media-picker-layout.md#media-picker-footer)).
+0.138.0 thêm chip ở footer; 0.160.1 (lỗi dcms2: `td-media-field` mở picker với `initialIds` là ảnh của người khác / bị bộ lọc loại / ở trang sau, lưới lại xem trước một thẻ khác như thể đó là ảnh hiện tại) chuyển nó thành **dải phía trên lưới**.
+Khi asset đang chọn **không có thẻ trong lưới đang hiện** (kể cả `initialIds` không có trong kết quả), phần kết quả hiện, trước lưới, một dải
+`.td-media-picker__current` (`role="group"`, có `data-selected`, viền xanh như thẻ đang chọn): thumbnail (ảnh trang trí `alt=""`; asset `file`, không có URL hoặc ảnh lỗi → icon), chữ
+**"Đang chọn: {tên}"** (`labels.selectedSingle`; tên = `asset.name` hoặc id, cắt 40 ký tự + "…") và nút × (`.td-media-picker__current-clear`, 44px, tên truy cập "Bỏ chọn {tên}" = `labels.clearSelectedSingle`).
+Dải đứng trước lưới trong thứ tự focus; asset **không** bị chèn vào danh sách kết quả. Dữ liệu là asset mà `adapter.get(id)` đã trả cho `initialIds` (field chỉ truyền id), nên không đổi hợp đồng adapter.
+Bấm × = người dùng bỏ chọn (có `selection-change`), "Chèn" tắt, focus về ô tìm. Chọn một thẻ trong lưới thì thay lựa chọn và dải ẩn. Lựa chọn nằm trong lưới thì không có dải (khung xanh lá đã đủ; xem trước như cũ).
+Chừng nào lựa chọn nằm ngoài lưới, picker một ảnh **không tự xem trước** thẻ đầu tiên (để không thẻ nào giống "ảnh hiện tại"); xem trước tự động nào đã hiện trước khi `get` của `initialIds` xong cũng bị bỏ. Thẻ người dùng chủ động mở thì giữ nguyên. Footer của chế độ một ảnh không còn chip; chế độ nhiều không đổi (chip đếm).
 
 <a id="media-picker-delete"></a>
 ## Xoá

@@ -5438,6 +5438,42 @@
       "selectorNote": "v0.33: multiple mode — 3 checked cards (checked border, faded thumb, tick top-right), one viewed-only card (viewing border), cursor pager (page info + ‹ ›), footer selection bar, detail of the viewed card"
     },
     {
+      "state": "current-strip",
+      "setup": "const { createMockAdapter, assetFields } = await import('/test/fixtures/media-adapter.js'); const w = (ms) => new Promise((r) => setTimeout(r, ms)); TdMediaPicker.open({ adapter: createMockAdapter({ count: 60 }), pageSize: 20, selection: { mode: 'single', initialIds: ['m5'], kinds: ['image'] } }); await w(500);",
+      "selectors": [
+        ".td-media-picker",
+        ".td-media-picker__dialog",
+        ".td-media-picker__results",
+        ".td-media-picker__current",
+        ".td-media-picker__current-thumb",
+        ".td-media-picker__current-thumb img",
+        ".td-media-picker__current-text",
+        ".td-media-picker__current-clear",
+        ".td-media-picker__grid",
+        ".td-media-picker__selbar",
+        ".td-media-picker__footer",
+        ".td-media-picker__confirm",
+        ".td-media-picker__detail"
+      ],
+      "portal": [
+        ".td-media-picker",
+        ".td-media-picker__dialog",
+        ".td-media-picker__results",
+        ".td-media-picker__current",
+        ".td-media-picker__current-thumb",
+        ".td-media-picker__current-thumb img",
+        ".td-media-picker__current-text",
+        ".td-media-picker__current-clear",
+        ".td-media-picker__grid",
+        ".td-media-picker__selbar",
+        ".td-media-picker__footer",
+        ".td-media-picker__confirm",
+        ".td-media-picker__detail"
+      ],
+      "settle": 600,
+      "selectorNote": "v0.160.1: single picker, initialIds m5 is not on the first page — the \"Đang chọn\" strip above the grid (selected border, 4.5rem thumbnail, name, 44px ×), no card selected / viewed, empty detail"
+    },
+    {
       "state": "pages",
       "setup": "const { createMockAdapter, assetFields } = await import('/test/fixtures/media-adapter.js'); const w = (ms) => new Promise((r) => setTimeout(r, ms)); const R = () => document.querySelector('body > .td-media-picker'); const U = () => document.querySelector('body > .td-media-picker-upload'); TdMediaPicker.open({ autoSelectFirst: false, adapter: createMockAdapter({ count: 40, pagination: 'pages' }), pagination: 'pages', selection: { mode: 'multiple' } }); await w(400);",
       "selectors": [
