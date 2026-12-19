@@ -7,6 +7,13 @@ All notable changes to **td-components** are documented here.
 ### Docs
 - Docs: tổ chức lại docs (AGENTS.md, docs-standard.md, lớp QA, roadmap Now/Next/Later, dọn plans).
 
+## 0.160.1
+
+dcms2: sửa media picker một ảnh khi `initialIds` không nằm trong lưới đang hiện.
+
+### Sửa lỗi / Fixed
+- **media-picker (một ảnh): ảnh đang chọn không có trong lưới giờ hiện ở dải "Đang chọn" phía trên lưới (dcms2).** `td-media-field` mở picker với `initialIds = [value]`; khi asset đó không có trong lưới (ảnh của người khác lúc bật "Của tôi", bị bộ lọc loại, hoặc ở trang sau) thì không thẻ nào được đánh dấu đã chọn, picker tự xem trước một thẻ KHÁC như thể đó là ảnh hiện tại, còn "Chèn" lại trả ảnh cũ nên người dùng tưởng nút chèn hỏng. Giờ asset đó hiện ở dải `.td-media-picker__current` ngay trước lưới (thumbnail, viền chọn, "Đang chọn: {tên}", nút × 44px có tên truy cập "Bỏ chọn {tên}"; đứng trước lưới trong thứ tự focus; không chèn vào danh sách kết quả), picker không tự xem trước thẻ nào trong lúc lựa chọn nằm ngoài lưới (xem trước tự động đã hiện trước khi `get` của `initialIds` xong cũng bị bỏ), bấm × thì "Chèn" tắt, chọn một thẻ thì thay lựa chọn. Dải này thay chip "Đang chọn" ở footer của 0.138.0 (chế độ một ảnh); `initialIds` nằm trong lưới và chế độ nhiều không đổi. Dữ liệu là asset mà `adapter.get(id)` đã trả, hợp đồng adapter không đổi.
+
 ## 0.160.0
 
 dcms2: hook opt-in K-DCMS-01/04/13/15 (quyết định chuẩn hoá theo WCAG 2.2 / APG, ADR 0059).

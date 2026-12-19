@@ -62,7 +62,9 @@ về mặc định theo chế độ; một lớp dưới đã `false` thì `null
 | Kết hợp | Mở bằng [`initialCollection`](media-picker-collections.md#bộ-sưu-tập-0660) thì "danh sách đầu" là của bộ sưu tập đó |
 
 <a id="media-picker-single-chip"></a>
-### Dải "Đang chọn" ở chế độ một ảnh (0.138.0, dải phía trên lưới từ 0.160.1)
+### Chip "Đang chọn" ở chế độ một ảnh (0.138.0)
+
+*Từ 0.160.1 chip này là một dải phía trên lưới (tiêu đề giữ nguyên để anchor đã công bố không đổi).*
 
 Trước 0.138.0, chọn một ảnh rồi tìm / sang trang làm ảnh đó rời lưới nhưng "Chèn" vẫn bật và chèn đúng ảnh không còn thấy (lỗi dsuite 04/12).
 0.138.0 thêm chip ở footer; 0.160.1 (lỗi dcms2: `td-media-field` mở picker với `initialIds` là ảnh của người khác / bị bộ lọc loại / ở trang sau, lưới lại xem trước một thẻ khác như thể đó là ảnh hiện tại) chuyển nó thành **dải phía trên lưới**.
