@@ -1768,3 +1768,36 @@ describe('resolveOptions focalPreviews (v0.146.0)', () => {
     assert.deepEqual(resolveOptions({ adapter: adapter(), focalPreviews: PREV }).focalPreviews, PREV);
   });
 });
+
+describe('v0.161.0 runCreateDerivative (createDerivative result checks + provenance)', async () => {
+  const { runCreateDerivative, normalizeAsset: na } = await import('./media-picker-core.js');
+  const normalize = (r) => na(r, { safeUrl: safeMediaUrl });
+  const ok = (extra = {}) => ({ id: 'n1', kind: 'image', status: 'ready', urls: { preview: 'https://cdn.example/n1.jpg' }, width: 800, height: 600, ...extra });
+  const call = (res, sourceAssetId = 'm1', ctrl = new AbortController()) => runCreateDerivative(
+    { createDerivative: async () => { if (res instanceof Error) throw res; return res; } },
+    { sourceAssetId, edits: {}, signal: ctrl.signal }, { normalize, error: 'GENERIC', invalid: (w) => reasons.push(w) });
+  const reasons = [];
+  it('a new integer-size image → ok; an adapter derivedFromAssetId string is kept, a bad one dropped', async () => {
+    const a = await call(ok({ derivedFromAssetId: 'm1' }));
+    assert.equal(a.ok, true);
+    assert.equal(a.asset.derivedFromAssetId, 'm1');
+    const b = await call(ok({ derivedFromAssetId: 7 }));
+    assert.equal(b.ok, true);
+    assert.equal('derivedFromAssetId' in b.asset, false);
+    const c = await call(ok({ derivedFromAssetId: 'x'.repeat(513) }));
+    assert.equal('derivedFromAssetId' in c.asset, false);
+  });
+  it('same id / not image / fractional size / garbage → GENERIC + reason; userMessage only on throw; abort silent', async () => {
+    reasons.length = 0;
+    assert.deepEqual(await call(ok({ id: 'm1' })), { ok: false, message: 'GENERIC' });
+    assert.deepEqual(await call(ok({ kind: 'video' })), { ok: false, message: 'GENERIC' });
+    assert.deepEqual(await call(ok({ width: 10.5 })), { ok: false, message: 'GENERIC' });
+    assert.deepEqual(await call('nope'), { ok: false, message: 'GENERIC' });
+    assert.deepEqual(reasons, ['same-id', 'not-image', 'size', 'invalid']);
+    assert.deepEqual(await call(Object.assign(new Error('raw'), { userMessage: '  Bận  ' })), { ok: false, message: 'Bận' });
+    assert.deepEqual(await call(new Error('raw secret')), { ok: false, message: 'GENERIC' });
+    const ctrl = new AbortController();
+    ctrl.abort();
+    assert.deepEqual(await call(ok(), 'm1', ctrl), { ok: false, aborted: true });
+  });
+});

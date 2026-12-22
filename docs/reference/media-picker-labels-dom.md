@@ -204,7 +204,7 @@ TdMediaPicker.open({ selection: { mode: 'single' }, messages: { limit: ({ max })
 <div class="td-modal td-modal--lg td-crop-dialog td-crop-dialog--nested td-image-edit" data-tool="crop|orient|adjust" [data-compare]>
   … .td-crop-dialog__body.td-image-edit__body
     > .td-image-edit__bar > .td-image-edit__tools[role=group] > button.td-image-edit__tool[data-tool][aria-pressed] ×3
-                          · td-button.td-image-edit__compare[aria-pressed] ("Ảnh gốc": tắt xem trước điều chỉnh)
+                          · button.td-btn.td-image-edit__compare[aria-pressed] ("Ảnh gốc": tắt xem trước điều chỉnh)
     · td-cropper.td-crop-dialog__cropper.td-image-edit__cropper   (sân khấu của cả ba công cụ; chỉ "Cắt" sửa khung)
     · .td-image-edit__panel[data-panel=orient] > .td-image-edit__rotate-left · __rotate-right · __flip-h · __flip-v[aria-pressed]
     · .td-image-edit__panel[data-panel=adjust] > .td-image-edit__adjust[data-key] (label · td-slider.td-image-edit__slider ·

@@ -140,7 +140,8 @@ interface ImageEdits {
 
 **`createDerivative` (0.161).** Kết quả phải là asset **mới**: `kind: 'image'`, `width` / `height` là số nguyên dương và
 `id !== sourceAssetId`. Sai một điều → kit coi như lỗi (hiện `labels.editError`, một cảnh báo console, không đổi lưới / lựa
-chọn). `id` đã có trong lưới → cập nhật thẻ đó, không thêm bản trùng. Ảnh gốc không bao giờ bị ghi đè. Xem trước trong
+chọn). `id` đã có trong lưới → cập nhật thẻ đó, không thêm bản trùng. `derivedFromAssetId` (chuỗi, tuỳ chọn) trên kết quả được giữ
+trong asset; `usage.derivedFromAssetId` của lựa chọn do kit tự đặt, không phụ thuộc nó. Ảnh gốc không bao giờ bị ghi đè. Xem trước trong
 trình soạn chỉ là CSS (ADR 0015: kit không tạo pixel) — kết quả thật luôn là ảnh server trả về. Hướng dẫn đủ:
 [Sửa ảnh](../guides/media-picker-image-edit.md), quyết định: [ADR 0060](../internal/decisions/0060-media-picker-image-edit.md).
 

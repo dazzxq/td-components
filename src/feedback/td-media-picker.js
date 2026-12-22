@@ -3531,7 +3531,7 @@ export class TdMediaPicker extends HTMLElement {
         naturalHeight: known ? asset.height : undefined,
         ratio: s.opts.selection.aspectRatio || null,
         startWithRatio: startWithRatio === true,
-        ...(s.minSize ? { minSize: s.minSize, minSizeMessage: this._sizeText('small') } : {}),
+        ...(s.minSize ? { minSize: s.minSize, minSizeMessage: this._sizeText('small'), minSizeUnknownMessage: this._sizeText('unknown') } : {}),
         labels,
         onSave: (edits, { signal }) => runCreateDerivative(s.adapter, {
           sourceAssetId: asset.id, edits, signal, ...(s.context !== undefined ? { context: s.context } : {}),

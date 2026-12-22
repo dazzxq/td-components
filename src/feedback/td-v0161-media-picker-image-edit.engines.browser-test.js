@@ -307,6 +307,29 @@ describe('v0.161.0 editor: rotate, failure, abort, min size, dirty', () => {
     expect(d.calls.length).to.equal(0);
   });
 
+  it('selection.minSize + a source without a known size: save stays disabled ("sizeUnknown", fail closed); compare is locked while busy', async () => {
+    const ad = createMockAdapter({ count: 12 });
+    delete ad.db.get('m2').width;
+    await openReady({ selection: { mode: 'single', minSize: { width: 100 } } }, { adapter: ad });
+    await view('m2');
+    await openEditor();
+    click(tool('orient'));
+    q('.td-image-edit__rotate-right', edRoot()).click();
+    await until(() => edMsg() && !edMsg().hidden && edMsg().textContent === L.sizeUnknown, 2000, 'unknown message');
+    expect(edSave().disabled).to.equal(true);
+    await closeAll();
+    await openReady({}, { adapter: ad });
+    await view('m1');
+    await openEditor();
+    click(tool('orient'));
+    q('.td-image-edit__rotate-right', edRoot()).click();
+    edSave().click();
+    await until(() => edSave().getAttribute('aria-busy') === 'true', 2000, 'busy');
+    const cmp = q('.td-image-edit__compare', edRoot());
+    expect(cmp.disabled).to.equal(true);
+    cmp.click();
+    expect(edRoot().hasAttribute('data-compare')).to.equal(false);  });
+
   it('dirty: Cancel asks (keep → stays; discard → closes); a dirty metadata form asks before the editor opens', async () => {
     const { assetFields } = await import('../../test/fixtures/media-adapter.js');
     await openReady({ assetFields: assetFields() });

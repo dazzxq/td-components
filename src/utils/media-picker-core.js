@@ -1314,6 +1314,11 @@ export async function runCreateDerivative(adapter, payload, text) {
     try { if (text.invalid) text.invalid(problem); } catch { /* ignore */ }
     return { ok: false, message: text.error };
   }
+  // review R1 #3 (plan decision 4): a provenance id the adapter sends is kept as asset data (optional; the kit's own
+  // usage.derivedFromAssetId does not depend on it). Only a non-empty id string ≤ 512 chars; anything else is dropped.
+  let from;
+  try { from = isObj(raw) ? /** @type {any} */ (raw).derivedFromAssetId : undefined; } catch { from = undefined; }
+  if (typeof from === 'string' && from !== '' && from.length <= 512) /** @type {any} */ (asset).derivedFromAssetId = from;
   return { ok: true, asset: /** @type {MediaAsset} */ (asset) };
 }
 

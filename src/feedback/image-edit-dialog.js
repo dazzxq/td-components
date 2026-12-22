@@ -101,6 +101,7 @@ const sizeAttr = (v) => (fin(v) && v >= 1 && v <= 100000 && Number.isInteger(v) 
  * @param {boolean} [o.startWithRatio] open with that preset selected ("Cắt thành {ratio}")
  * @param {{ width?: number, height?: number }|null} [o.minSize] output below it ⇒ save disabled + `minSizeMessage`
  * @param {string} [o.minSizeMessage]
+ * @param {string} [o.minSizeUnknownMessage] with `minSize` and no known source size: save stays disabled with this text
  * @param {Partial<typeof IMAGE_EDIT_LABELS>} [o.labels]
  * @param {(edits: import('../utils/image-edit-geometry.js').ImageEdits, ctx: { signal: AbortSignal }) =>
  *   Promise<{ ok: true, asset: object } | { ok: false, aborted?: boolean, message?: string }>} o.onSave
@@ -293,9 +294,10 @@ export function openImageEditDialog(o) {
   };
   const dirty = () => ready && JSON.stringify(edits()) !== initial;
   const meetsMin = (e) => {
-    if (!minSize || !known) return true;
+    if (!minSize) return true;
+    if (!known) return false; // review R1 #2: fail closed — an unknown source size cannot prove the output is big enough
     const out = editOutputSize(Number(nw), Number(nh), e);
-    if (!out) return true;
+    if (!out) return false;
     if (minSize.width !== undefined && !(out.width >= minSize.width)) return false;
     if (minSize.height !== undefined && !(out.height >= minSize.height)) return false;
     return true;
@@ -306,7 +308,8 @@ export function openImageEditDialog(o) {
     const e = edits();
     const small = ready && !meetsMin(e);
     saveBtn.disabled = !ready || small || isNeutralEdits(e);
-    say(small ? (typeof opts.minSizeMessage === 'string' ? opts.minSizeMessage : '') : '');
+    const why = known ? opts.minSizeMessage : opts.minSizeUnknownMessage;
+    say(small ? (typeof why === 'string' ? why : '') : '');
   };
 
   // --- tools ---
@@ -347,6 +350,7 @@ export function openImageEditDialog(o) {
     setTool(/** @type {any} */ (b.getAttribute('data-tool')));
   });
   compareBtn.addEventListener('click', () => {
+    if (busy) return;
     state.compare = !state.compare;
     root.toggleAttribute('data-compare', state.compare);
     compareBtn.setAttribute('aria-pressed', state.compare ? 'true' : 'false');
@@ -426,6 +430,7 @@ export function openImageEditDialog(o) {
     busy = on;
     setButtonBusy(saveBtn, on);
     for (const b of [...toolBtns, rotL, rotR, flipHBtn, flipVBtn]) b.disabled = on;
+    compareBtn.disabled = on;
     for (const k of ADJUST) adj[k].slider.toggleAttribute('disabled', on);
     if (on) dialog.setAttribute('aria-busy', 'true');
     else dialog.removeAttribute('aria-busy');
