@@ -130,6 +130,8 @@ const fill = (t, params) => String(t ?? '').replace(/\{(\w+)\}/g, (m, k) => (k i
  * @attr {string} crop-ratio-label - v0.119.0: the dialog title suffix of a locked ratio ("Cắt ảnh · {label}")
  * @attr {string} crop-output - v0.119.0: `metadata` (default) | `new-asset` — the site cuts the crop through
  *   `adapter.createCropDerivative()` and the value becomes the derived asset (no adapter / method, or focal mode → one warning, metadata)
+ * @attr {string} required-ratio - v0.161.0: the ratio the server requires (`W/H` | `W:H` | number in [0.01, 100]) → the picker's
+ *   `selection.aspectRatio` hint (warning + "Cắt thành {ratio}" with "Sửa ảnh"); never blocks; invalid → ignored + one warning
  * @attr {boolean} hide-label - v0.79.0: the label is visually hidden (still the accessible name)
  * @attr {boolean} hide-hints - v0.79.0: hides the empty prompt and the ratio text
  * @attr {boolean} hide-alt - v0.79.2 (usage): hides the alt editor only (CSS); name[alt] / usage.altText still carry the alt
@@ -175,7 +177,7 @@ export class TdMediaField extends TdFormElement {
     return [...super.observedAttributes, 'value', 'label', 'aspect-ratio', 'preview-fit', 'accept-kind', 'usage',
       'preview-src', 'preview-alt', 'kind', 'alt', 'crop', 'prompt', 'error-text',
       'croppable', 'crop-ratio', 'crop-mode', 'crop-shape', 'focal-point', 'focal', 'preview-shape',
-      'focal-optional', 'crop-presets', 'crop-ratio-label', 'crop-output', 'focal-previews'];
+      'focal-optional', 'crop-presets', 'crop-ratio-label', 'crop-output', 'focal-previews', 'required-ratio'];
   }
 
   static get booleanAttributes() { return [...super.booleanAttributes, 'usage', 'croppable', 'focal-point', 'focal-optional']; }
@@ -223,7 +225,7 @@ export class TdMediaField extends TdFormElement {
     const reconnect = this._initialized;
     if (!this._initialized) {
       // properties assigned before define live in own data properties that shadow the accessors below
-      for (const p of ['adapter', 'pickerOptions', 'thumbLoader']) {
+      for (const p of ['adapter', 'pickerOptions', 'thumbLoader', 'requiredRatio']) {
         if (Object.prototype.hasOwnProperty.call(this, p)) {
           const v = this[p];
           delete this[p];
@@ -274,6 +276,31 @@ export class TdMediaField extends TdFormElement {
   set adapter(a) {
     this._adapterProp = a ?? null;
     this._sourceChanged();
+  }
+
+  /**
+   * v0.161.0 (ADR 0060): the ratio the SERVER requires (attribute `required-ratio`: `W/H`, `W:H` or one number, ratio in
+   * [0.01, 100]) → the picker's `selection.aspectRatio` hint (a mismatching image shows a warning + "Cắt thành {ratio}";
+   * nothing is blocked). Distinct from `aspect-ratio` (the frame) — that one is never forwarded. Invalid / out of range →
+   * null + one console.warn per field. Set a number / string (→ the attribute) or null (removes it).
+   * @type {number|null}
+   */
+  get requiredRatio() { return this._requiredRatio(); }
+
+  set requiredRatio(v) {
+    if (v === null || v === undefined || v === '') this.removeAttribute('required-ratio');
+    else this.setAttribute('required-ratio', String(v));
+  }
+
+  /** @private v0.161.0: `required-ratio` parsed (null when absent / invalid — one warning) */
+  _requiredRatio() {
+    const raw = this.getAttribute('required-ratio');
+    if (raw === null || raw.trim() === '') return null;
+    const a = parseAspectRatio(raw);
+    const r = a ? a.w / a.h : null;
+    if (r !== null && cropRatioInRange(r)) return r;
+    this._warnOnce('required-ratio', 'td-media-field: required-ratio must be W/H, W:H or a number with a ratio in [0.01, 100] — ignored.');
+    return null;
   }
 
   /** @returns {object|null} options merged over TdMediaPicker defaults when the picker opens */
@@ -1080,6 +1107,7 @@ export class TdMediaField extends TdFormElement {
       case 'focal-previews': // v0.144.0
       case 'crop-ratio-label':
       case 'crop-output':
+      case 'required-ratio': // v0.161.0
         return; // read when the picker / crop dialog opens
       case 'preview-fit':
         return; // CSS only
@@ -1116,7 +1144,8 @@ export class TdMediaField extends TdFormElement {
     const opts = {
       ...(isAdapter(this._adapterProp) ? { adapter: this._adapterProp } : {}),
       ...(this._pickerOptions || {}),
-      selection: { mode: 'single', initialIds: this._value ? [this._value] : [], kinds: this._kinds() },
+      selection: { mode: 'single', initialIds: this._value ? [this._value] : [], kinds: this._kinds(),
+        ...(this._requiredRatio() ? { aspectRatio: this._requiredRatio() } : {}) }, // v0.161.0: required-ratio only
       // v0.35 decision 28 (review R2 #7): ALWAYS the highest priority — a site's pickerOptions.crop / configureDefaults
       // ({ crop }) never opens the crop step for a field that is not croppable
       crop: !this._croppable() ? { enabled: false }

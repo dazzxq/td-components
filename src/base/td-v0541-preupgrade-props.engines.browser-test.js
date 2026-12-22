@@ -432,7 +432,8 @@ const CASES = [
   { tag: 'td-dropzone', attrs: { label: 'Tệp' }, props: () => ({ upload: fn(), imageResize: { maxBytes: 500000 } }) },
   {
     tag: 'td-media-field', attrs: { label: 'Ảnh' },
-    props: () => ({ adapter: { get: async () => null }, pickerOptions: { title: 'Chọn ảnh' }, value: 'img-1', thumbLoader: false }),
+    props: () => ({ adapter: { get: async () => null }, pickerOptions: { title: 'Chọn ảnh' }, value: 'img-1', thumbLoader: false,
+      requiredRatio: 1 }), // v0.161.0
   },
   {
     tag: 'td-media-gallery', attrs: { label: 'Bộ ảnh' },

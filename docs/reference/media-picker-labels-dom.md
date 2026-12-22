@@ -18,6 +18,12 @@ hàm `(params) => string`; hàm ném lỗi / trả không phải chuỗi → dù
 | `cropTitle` · `cropBack` · `cropConfirm` · `cropUnavailable` (0.35) | "Cắt ảnh" · "Quay lại" · "Chèn" · "Không mở được ảnh để cắt." (nhãn bên trong vùng cắt: [`TdCropper.labels`](../components/cropper.md#nhãn--tdcropperlabels)) |
 | `focalTitle` (0.113) | "Chọn điểm trọng tâm" — tiêu đề bước với `crop.mode: 'focal'` |
 | `cropDerivativeBusy` · `cropDerivativeError` (0.119) | "Đang tạo ảnh đã cắt…" · "Không tạo được ảnh đã cắt. Thử lại." — bước cắt với `crop.output: 'new-asset'` |
+| `editImage` · `editSave` · `editCancel` · `editTools` (0.161) | "Sửa ảnh" · "Lưu thành ảnh mới" · "Huỷ" · "Công cụ sửa ảnh" — trình sửa ảnh ([Sửa ảnh](../guides/media-picker-image-edit.md)) |
+| `editCrop` · `editOrient` · `editAdjust` (0.161) | "Cắt" · "Xoay/Lật" · "Điều chỉnh" — ba công cụ |
+| `rotateLeft` · `rotateRight` · `flipH` · `flipV` (0.161) | "Xoay trái 90°" · "Xoay phải 90°" · "Lật ngang" · "Lật dọc" |
+| `brightness` · `contrast` · `saturation` · `reset` · `resetAll` (0.161) | "Độ sáng" · "Tương phản" · "Độ bão hoà" · "Đặt lại" · "Đặt lại tất cả" |
+| `compare` · `busy` · `created` · `editError` (0.161) | "Ảnh gốc" · "Đang tạo ảnh mới…" · "Đã tạo ảnh mới" · "Không tạo được ảnh mới. Thử lại." |
+| `ratioMismatch` · `ratioUnknown` · `cropToRatio` (0.161) | "Ảnh chưa đúng tỉ lệ {ratio}" · "Chưa kiểm được tỉ lệ" · "Cắt thành {ratio}" — `selection.aspectRatio` |
 | `search` · `searchPlaceholder` | "Tìm media" (nhãn ẩn) · "Tìm kiếm media…" |
 | `upload` · `results` · `grid` | "Tải lên" · "Kết quả" · "Media" |
 | `filters` · `filtersActive` · `filtersTitle` (0.36) | "Bộ lọc" · "Bộ lọc, {n} đang áp dụng" · "Bộ lọc" |
@@ -162,8 +168,11 @@ TdMediaPicker.open({ selection: { mode: 'single' }, messages: { limit: ({ max })
         </section>
         <aside class="td-media-picker__detail" data-state="empty|ready" aria-label="Chi tiết">
           .td-media-picker__back · .td-media-picker__preview · .td-media-picker__label + .td-media-picker__detail-name ·
+          [div.td-media-picker__ratio-note[data-state=mismatch|unknown] > p.td-media-picker__ratio-text +
+           td-button.td-media-picker__crop-to-ratio]   <!-- 0.161.0: chỉ với selection.aspectRatio, ảnh lệch / thiếu kích thước -->
           .td-media-picker__form · .td-media-picker__facts · .td-media-picker__detail-actions
-          (.td-media-picker__download · td-copy.td-media-picker__copy · .td-media-picker__delete · .td-media-picker__save) ·
+          (.td-media-picker__download · td-copy.td-media-picker__copy · .td-media-picker__edit-image (0.161) · .td-media-picker__delete ·
+           .td-media-picker__save) ·
           td-alert.td-media-picker__blocked > ul.td-media-picker__usages
         </aside>
       </div>
@@ -189,6 +198,18 @@ TdMediaPicker.open({ selection: { mode: 'single' }, messages: { limit: ({ max })
       | .td-media-picker-upload__url-row > .td-media-picker-upload__url, rồi .td-media-picker-upload__url-actions
         > __submit · __abort (nút nằm DƯỚI ô URL, như dcms2), rồi __progress)
   · __footer
+</div>
+
+<!-- 0.161.0: trình sửa ảnh ("Sửa ảnh" / "Cắt thành {ratio}"), lồng trên picker; vỏ của hộp cắt -->
+<div class="td-modal td-modal--lg td-crop-dialog td-crop-dialog--nested td-image-edit" data-tool="crop|orient|adjust" [data-compare]>
+  … .td-crop-dialog__body.td-image-edit__body
+    > .td-image-edit__bar > .td-image-edit__tools[role=group] > button.td-image-edit__tool[data-tool][aria-pressed] ×3
+                          · td-button.td-image-edit__compare[aria-pressed] ("Ảnh gốc": tắt xem trước điều chỉnh)
+    · td-cropper.td-crop-dialog__cropper.td-image-edit__cropper   (sân khấu của cả ba công cụ; chỉ "Cắt" sửa khung)
+    · .td-image-edit__panel[data-panel=orient] > .td-image-edit__rotate-left · __rotate-right · __flip-h · __flip-v[aria-pressed]
+    · .td-image-edit__panel[data-panel=adjust] > .td-image-edit__adjust[data-key] (label · td-slider.td-image-edit__slider ·
+      .td-image-edit__reset) ×3 · .td-image-edit__reset-all
+  · .td-crop-dialog__footer > .td-crop-dialog__message · .td-crop-dialog__cancel · .td-crop-dialog__confirm.td-image-edit__save
 </div>
 ```
 

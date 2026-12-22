@@ -81,6 +81,7 @@ interface MediaCapabilities {
   uploadFromUrl: boolean;                        // 0.33: suy ra !!adapter.uploadFromUrl
   copyLink: boolean;                             // 0.33: mặc định false
   collections: boolean;                          // 0.66: suy ra !!adapter.collections (cờ của PHIÊN, không đọc từ asset.capabilities)
+  editImage: boolean;                            // 0.161: suy ra !!adapter.createDerivative — nút "Sửa ảnh" (per-asset false thu hẹp)
 }
 
 // 0.66 — thẻ bộ sưu tập (album) do adapter.collections() trả về
@@ -123,8 +124,25 @@ interface MediaPickerAdapter {
   download?(id: string, o: { rendition: 'original'; context?: unknown; signal: AbortSignal }): Promise<DownloadResult>;
   createCropDerivative?(o: { sourceAssetId: string; crop: { normalized: { x: number; y: number; width: number; height: number } };
     focalPoint: { x: number; y: number } | null; signal: AbortSignal }): Promise<MediaAsset>;   // 0.119 — crop.output 'new-asset'
+  createDerivative?(o: { sourceAssetId: string; edits: ImageEdits; signal: AbortSignal; context?: unknown })
+    : Promise<MediaAsset>;                                                     // 0.161 — "Sửa ảnh" (ADR 0060)
+}
+
+// 0.161 — công thức sửa ảnh; SERVER làm ra ảnh mới theo đúng thứ tự: rotate → flip → crop → adjustments
+interface ImageEdits {
+  v: 1;
+  rotate: 0 | 90 | 180 | 270;                          // tuyệt đối, theo chiều kim đồng hồ
+  flip: { horizontal: boolean; vertical: boolean };    // sau khi xoay
+  crop: { normalized: { x: number; y: number; width: number; height: number } } | null;  // trên ảnh ĐÃ xoay + lật; null = cả ảnh
+  adjustments: { brightness: number; contrast: number; saturation: number };              // hệ số 0–2, 1 = giữ nguyên
 }
 ```
+
+**`createDerivative` (0.161).** Kết quả phải là asset **mới**: `kind: 'image'`, `width` / `height` là số nguyên dương và
+`id !== sourceAssetId`. Sai một điều → kit coi như lỗi (hiện `labels.editError`, một cảnh báo console, không đổi lưới / lựa
+chọn). `id` đã có trong lưới → cập nhật thẻ đó, không thêm bản trùng. Ảnh gốc không bao giờ bị ghi đè. Xem trước trong
+trình soạn chỉ là CSS (ADR 0015: kit không tạo pixel) — kết quả thật luôn là ảnh server trả về. Hướng dẫn đủ:
+[Sửa ảnh](../guides/media-picker-image-edit.md), quyết định: [ADR 0060](../internal/decisions/0060-media-picker-image-edit.md).
 
 **`urls.preview` khi bật crop (0.35.0).** Bước cắt hiển thị `urls.preview` và tính toạ độ trên chính ảnh đó, nên khi
 picker mở với `crop.enabled` ảnh preview **phải là toàn bộ ảnh gốc, không cắt sẵn** (bất kỳ cỡ — bản 1600px là đủ;
@@ -170,6 +188,7 @@ xoá cache facet; đóng picker xoá hết. Không localStorage, không cache li
 | `delete` | Bấm "Xoá" trong hộp xác nhận (chạy trong lúc hộp còn mở, nút busy) | Đóng picker |
 | `download` | Bấm "Tải về" | Bấm lại / mục khác; đóng picker |
 | `createCropDerivative` (0.119) | `crop.output: 'new-asset'`: bấm "Chèn" của bước cắt (mỗi lần thử lại là một lời gọi mới) | Escape / × / "Quay lại" của bước cắt; đóng picker |
+| `createDerivative` (0.161) | Bấm "Lưu thành ảnh mới" trong trình sửa ảnh (mỗi lần thử lại là một lời gọi mới; `context` của phiên kèm theo) | "Huỷ" / Escape của trình sửa (sau khi đồng ý bỏ thay đổi); đóng picker |
 
 `initialIds` áp **một lần**, theo thứ tự gốc, khi lời gọi cuối cùng xong; id nào lỗi bị bỏ (cảnh báo). Trong lúc chờ,
 footer hiện "Đang tải lựa chọn…" nhưng vẫn chọn / xác nhận được; xác nhận trước khi xong → kết quả theo lựa chọn hiện tại.

@@ -9,6 +9,8 @@ import { fileURLToPath } from 'node:url';
 const SRC = fileURLToPath(new URL('..', import.meta.url));
 const EXCLUDED = {
   'feedback/crop-dialog.js': 'no text control (preset buttons + the crop box): the keyboard never opens over it',
+  // v0.161.0
+  'feedback/image-edit-dialog.js': 'no text control (tool buttons, sliders, the crop box): the keyboard never opens over it',
 };
 
 async function files(dir, out = []) {
@@ -35,6 +37,6 @@ test('openDialogLayer callers pass `viewport` (or are excluded with a reason)', 
       else assert.ok(hasViewport, `${rel}: openDialogLayer without viewport`);
     }
   }
-  assert.deepEqual([...new Set(seen)].sort(), ['feedback/crop-dialog.js', 'feedback/media-picker-filters.js', 'feedback/media-picker-upload.js',
+  assert.deepEqual([...new Set(seen)].sort(), ['feedback/crop-dialog.js', 'feedback/image-edit-dialog.js', 'feedback/media-picker-filters.js', 'feedback/media-picker-upload.js',
     'feedback/td-drawer.js', 'feedback/td-media-picker.js', 'feedback/td-modal.js']);
 });

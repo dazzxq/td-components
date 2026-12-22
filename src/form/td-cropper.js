@@ -88,6 +88,7 @@ import {
   fitLargest, panFrame, panFit, panBy, panPinch, panZoom, panRatio, panMinWidth, panZoomToT, panTToWidth,
 } from '../utils/crop-geometry.js';
 import { openCropDialog } from '../feedback/crop-dialog.js';
+import { normOrientation, orientedSize, sourceRatio, deltaToSource } from '../utils/image-edit-geometry.js';
 import './td-slider.js'; // v0.73.0: the zoom slider of pan mode (created only there)
 
 /** @typedef {import('../utils/crop-geometry.js').CropValue} CropValue */
@@ -97,6 +98,8 @@ const OBSERVED = ['src', 'alt', 'natural-width', 'natural-height', 'aspect-ratio
   'mode', 'shape', 'focal-optional'];
 const VARS = ['--_tdc-img-x', '--_tdc-img-y', '--_tdc-img-w', '--_tdc-img-h', '--_tdc-box-x', '--_tdc-box-y',
   '--_tdc-box-w', '--_tdc-box-h', '--_tdc-focal-x', '--_tdc-focal-y'];
+/** v0.161.0 (INTERNAL orientation hook, see `_setOrientation`): CSSOM of the oriented stage, set only while it is in force */
+const ORIENT_VARS = ['--_tdc-rot', '--_tdc-flip-x', '--_tdc-flip-y'];
 /** Corner handles in Tab order (decision 15): top-left → top-right → bottom-right → bottom-left. */
 const CORNERS = ['nw', 'ne', 'se', 'sw'];
 const EDGES = ['n', 'e', 's', 'w'];
@@ -292,6 +295,8 @@ export class TdCropper extends TdBaseElement {
     /** @type {((e: KeyboardEvent) => void)|null} */
     this._onEsc = null;
     this._uid = ++uid;
+    /** @type {{ rotate: 0|90|180|270, flipH: boolean, flipV: boolean }|null} v0.161.0 INTERNAL orientation (null = none) */
+    this._orient = null;
   }
 
   // --- life cycle ---
@@ -695,14 +700,58 @@ export class TdCropper extends TdBaseElement {
     return i < 0 ? 0 : i;
   }
 
-  /** @private the ratio in force: the `aspect-ratio` lock, else the selected preset's (null = free; pan: 1) */
+  /**
+   * @private the ratio in force: the `aspect-ratio` lock, else the selected preset's (null = free; pan: 1). v0.161.0: in
+   * SOURCE space — under the internal orientation at 90 / 270 the shown ratio is inverted (`sourceRatio`).
+   */
   _ratio() {
     if (this._focalMode()) return null; // v0.113.0: no box ⇒ no ratio (`aspect-ratio` / presets ignored)
-    if (this._lock) return this._lock;
+    const o = this._orientOn();
+    if (this._lock) return o ? sourceRatio(this._lock, o.rotate) : this._lock;
     const pan = this._pan();
     const p = this._choices(pan)[this._presetIdx];
-    if (p && p.ratio) return p.ratio;
+    if (p && p.ratio) return o ? sourceRatio(p.ratio, o.rotate) : p.ratio;
     return pan ? 1 : null;
+  }
+
+  /**
+   * @private v0.161.0: the internal orientation in force — box mode only (pan / focal ignore it), else null.
+   * @returns {{ rotate: 0|90|180|270, flipH: boolean, flipV: boolean }|null}
+   */
+  _orientOn() {
+    return this._orient && !this._pan() && !this._focalMode() ? this._orient : null;
+  }
+
+  /**
+   * INTERNAL (v0.161.0, the media picker's image editor — not public API, not documented): show the image rotated
+   * clockwise by `rotate` (0 | 90 | 180 | 270) and then mirrored (`flipH` / `flipV`), box mode only. The crop stays in
+   * SOURCE space (`crop`, events, `natural-*` and the ratio check unchanged); the ratio presets / `aspect-ratio` are read
+   * as SHOWN ratios (inverted in source space at 90 / 270, a ratio in force is applied again around the box centre);
+   * pointer deltas, wheel / pinch anchors and arrow keys go through the inverse transform. One CSS transform on
+   * `.td-cropper__area` (CSSOM `--_tdc-rot` / `--_tdc-flip-x` / `--_tdc-flip-y`, host `data-orient`). `null` / no
+   * rotation and no flip = the element without the hook, byte for byte. Silent (no event).
+   * @param {{ rotate?: number, flipH?: boolean, flipV?: boolean }|null} o
+   */
+  _setOrientation(o) {
+    const n = normOrientation(o);
+    const next = n.rotate || n.flipH || n.flipV ? n : null;
+    const cur = this._orient;
+    if (!next && !cur) return;
+    if (next && cur && next.rotate === cur.rotate && next.flipH === cur.flipH && next.flipV === cur.flipV) return;
+    if (this._g) this._finish(false);
+    const was = this._ratio();
+    this._orient = next;
+    if (!this._ready() || this._pan() || this._focalMode()) return;
+    const r = this._ratio();
+    if (r && r !== was) this._rect = applyPreset(/** @type {Rect} */ (this._rect), r, this._W, this._H);
+    this._measure();
+    this._syncDesc();
+  }
+
+  /** @private v0.161.0: a screen vector (display px) → model px direction under the orientation (identity without it) */
+  _toSrc(dx, dy) {
+    const o = this._orientOn();
+    return o ? deltaToSource(dx, dy, o) : { x: dx, y: dy };
   }
 
   /**
@@ -756,6 +805,11 @@ export class TdCropper extends TdBaseElement {
   _clientToModel(cx, cy) {
     const r = this._els.area.getBoundingClientRect();
     const s = this._fit && this._fit.scale ? this._fit.scale : 1;
+    const o = this._orientOn();
+    if (o) { // v0.161.0: the area is rotated / mirrored around its centre (its bounding box = the shown image)
+      const d = deltaToSource(cx - (r.left + r.width / 2), cy - (r.top + r.height / 2), o);
+      return { x: this._W / 2 + d.x / s, y: this._H / 2 + d.y / s };
+    }
     return { x: (cx - r.left) / s, y: (cy - r.top) / s };
   }
 
@@ -771,7 +825,17 @@ export class TdCropper extends TdBaseElement {
     const bw = st.clientWidth - pl - (parseFloat(cs.paddingRight) || 0);
     const bh = st.clientHeight - pt - (parseFloat(cs.paddingBottom) || 0);
     this._box = { pl, pt, bw, bh };
-    if (!this._pan()) {
+    const o = this._orientOn();
+    if (o) {
+      // v0.161.0: fit the SHOWN (oriented) image; the source-sized area is centred on it and turned by CSS
+      const os = orientedSize(this._W, this._H, o.rotate);
+      const f = containFit(os.w, os.h, bw, bh);
+      if (f.scale) {
+        const w = this._W * f.scale;
+        const h = this._H * f.scale;
+        this._fit = { scale: f.scale, x: f.x + pl + f.w / 2 - w / 2, y: f.y + pt + f.h / 2 - h / 2, w, h };
+      } else this._fit = null;
+    } else if (!this._pan()) {
       const f = containFit(this._W, this._H, bw, bh);
       this._fit = f.scale ? { scale: f.scale, x: f.x + pl, y: f.y + pt, w: f.w, h: f.h } : null;
     }
@@ -803,6 +867,7 @@ export class TdCropper extends TdBaseElement {
     set('--_tdc-img-y', f.y);
     set('--_tdc-img-w', f.w);
     set('--_tdc-img-h', f.h);
+    this._renderOrient();
     const d = modelToDisplay(/** @type {Rect} */ (this._rect), f.scale);
     set('--_tdc-box-x', d.x);
     set('--_tdc-box-y', d.y);
@@ -820,11 +885,31 @@ export class TdCropper extends TdBaseElement {
     }
   }
 
+  /** @private v0.161.0: the orientation CSSOM + host `data-orient` (absent without the hook: the pre-0.161 DOM) */
+  _renderOrient() {
+    const o = this._orientOn();
+    if (!o) {
+      if (this.hasAttribute('data-orient')) {
+        for (const v of ORIENT_VARS) this.style.removeProperty(v);
+        this.removeAttribute('data-orient');
+      }
+      return;
+    }
+    this.style.setProperty('--_tdc-rot', `${o.rotate}deg`);
+    this.style.setProperty('--_tdc-flip-x', o.flipH ? '-1' : '1');
+    this.style.setProperty('--_tdc-flip-y', o.flipV ? '-1' : '1');
+    if (!this.hasAttribute('data-orient')) this.setAttribute('data-orient', '');
+  }
+
   /** @private */
   _clearVars() {
     if (!this.style) return;
     for (const v of VARS) this.style.removeProperty(v);
     this.removeAttribute('data-small-box');
+    if (this.hasAttribute('data-orient')) {
+      for (const v of ORIENT_VARS) this.style.removeProperty(v);
+      this.removeAttribute('data-orient');
+    }
   }
 
   // --- UI sync ---
@@ -1209,7 +1294,7 @@ export class TdCropper extends TdBaseElement {
     this._syncLocked();
     if (!this._ready()) return;
     const r = list[i].ratio;
-    this._reratio(r, was);
+    this._reratio(this._ratio(), was); // v0.161.0: the ratio in force (source space; = `r` without the orientation hook)
     this._renderVars();
     this._syncDesc();
     if (!user) return;
@@ -1298,7 +1383,10 @@ export class TdCropper extends TdBaseElement {
     const dir = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }[e.key];
     if (!dir) return;
     const t = /** @type {Element} */ (e.target);
-    const [ux, uy] = dir;
+    // v0.161.0: physical arrows follow the SHOWN image under the internal orientation (identity without it)
+    const sd = this._toSrc(dir[0], dir[1]);
+    const ux = sd.x;
+    const uy = sd.y;
     const big = e.shiftKey;
     const r = /** @type {Rect} */ (this._rect);
     if (t === focal) {
@@ -1529,8 +1617,9 @@ export class TdCropper extends TdBaseElement {
         g.moved = true;
         if (g.kind === 'move' || g.kind === 'resize' || g.kind === 'pan') this.setAttribute('data-dragging', '');
       }
-      const dx = dxp / s;
-      const dy = dyp / s;
+      const sd = this._toSrc(dxp, dyp); // v0.161.0: through the inverse orientation (identity without it)
+      const dx = sd.x / s;
+      const dy = sd.y / s;
       if (g.kind === 'pan') next = panBy(g.rect0, dxp, dyp, s, W, H);
       else if (g.kind === 'move') next = moveBy(g.rect0, dx, dy, W, H);
       else if (g.kind === 'resize') next = resizeFrom(g.handle, g.rect0, { dx, dy }, { ratio: this._ratio(), W, H });

@@ -101,14 +101,16 @@ import {
   normalizeFields, normalizeError, canDo, buildListRequest, requestKey, LatestRequest, SelectionModel, InitialLoad,
   Debouncer, SessionCache, formatLabel, PageState, defaultTitle, normalizeDeleteResult, normalizeDownloadResult,
   normalizeCollections, autoPageSize, PAGE_SIZE_DEFAULT, minSizeReason, runBeforeApply, shortFileSize, relativeTime,
-  cropDerivativePayload, runCropDerivative, swapAssets, resolveBadgesHook, resolveFactsHook,
+  cropDerivativePayload, runCropDerivative, swapAssets, resolveBadgesHook, resolveFactsHook, runCreateDerivative,
 } from '../utils/media-picker-core.js';
 import { createFacetControl, FieldForm, FIELD_LABELS } from './media-picker-fields.js';
 import { openUploadDialog, UPLOAD_LABELS } from './media-picker-upload.js';
 import { createGridDrop } from './media-picker-drop.js';
 import { pageUploadSlots, uploadStats, cancelAllUploads } from './media-picker-uploads.js';
 import { openFilterSheet, FILTER_LABELS } from './media-picker-filters.js';
-import { openCropDialog } from './crop-dialog.js';
+import { openCropDialog, ratioLabel } from './crop-dialog.js';
+import { openImageEditDialog, IMAGE_EDIT_LABELS } from './image-edit-dialog.js';
+import { editableKind, ratioOff } from '../utils/image-edit-geometry.js';
 import { normalizeImageResizePolicy } from '../utils/image-resize.js';
 import { createThumbLoader, configureThumbBudget, CLS as THUMB_CLS, ATTR as THUMB_ATTR } from '../utils/thumb-loader.js';
 import '../display/td-media-grid.js';
@@ -273,6 +275,13 @@ export class TdMediaPicker extends HTMLElement {
     /** v0.119.0 (QĐ4): `crop.output: 'new-asset'` — the crop step's status while the site cuts the image / its failure */
     cropDerivativeBusy: 'Đang tạo ảnh đã cắt…',
     cropDerivativeError: 'Không tạo được ảnh đã cắt. Thử lại.',
+    /** v0.161.0 (ADR 0060): "Sửa ảnh" — the image editor (image-edit-dialog.js) and the `selection.aspectRatio` hint */
+    ...IMAGE_EDIT_LABELS,
+    created: 'Đã tạo ảnh mới',
+    editError: 'Không tạo được ảnh mới. Thử lại.',
+    ratioMismatch: 'Ảnh chưa đúng tỉ lệ {ratio}',
+    ratioUnknown: 'Chưa kiểm được tỉ lệ',
+    cropToRatio: 'Cắt thành {ratio}',
     search: 'Tìm media',
     searchPlaceholder: 'Tìm kiếm media…',
     upload: 'Tải lên',
@@ -731,6 +740,10 @@ export class TdMediaPicker extends HTMLElement {
       confirm: null,
       /** @type {{ ctrl: AbortController }|null} the open crop step (v0.35 decisions 24-25) */
       crop: null,
+      /** @type {{ ctrl: AbortController, sourceId: string }|null} v0.161.0: the open image editor ("Sửa ảnh") */
+      editor: null,
+      /** @type {Map<string, string>} v0.161.0 (R1-3): asset made by the editor in this open → its source asset id */
+      derivedFrom: new Map(),
       /** v0.117.0 (QĐ3): `selection.minSize` (`{ width?, height? }`) or null */
       minSize: opts.selection.minSize || null,
       /** @type {{ ctrl: AbortController }|null} v0.117.0 (QĐ4): the `beforeApply` call running on "Chèn" (no crop step) */
@@ -3076,7 +3089,7 @@ export class TdMediaPicker extends HTMLElement {
     const removedIds = before.filter((id) => !after.includes(id));
     this._syncGrid();
     this._renderSelection();
-    this._emit('selection-change', { selection: buildOutcome(s.model).selection, addedIds, removedIds });
+    this._emit('selection-change', { selection: buildOutcome(s.model, this._provenance()).selection, addedIds, removedIds });
   }
 
   /** @private mirror the model into the grid (silent) + the grid cap */
@@ -3327,6 +3340,8 @@ export class TdMediaPicker extends HTMLElement {
     box.appendChild(group);
     const badges = this._assetBadges(asset, 'detail');
     if (badges.length) box.appendChild(this._badges(badges));
+    const ratioNote = this._ratioNote(asset); // v0.161.0: `selection.aspectRatio` hint (images only)
+    if (ratioNote) box.appendChild(ratioNote);
     // 3. metadata form — always open when editable, readonly text otherwise (decision 18)
     const editable = canDo('editMetadata', s.adapter, s.caps, asset);
     let saveBtn = null;
@@ -3407,6 +3422,12 @@ export class TdMediaPicker extends HTMLElement {
       cp.setAttribute('value', copyUrl);
       actions.appendChild(cp);
     }
+    if (this._canEdit(asset)) {
+      // v0.161.0 (ADR 0060): "Sửa ảnh" — icon-only like its neighbours (the label is the accessible name + tooltip)
+      const eb = actionButton('edit', t('editImage'), 'td-media-picker__edit-image');
+      eb.addEventListener('click', () => { if (usable(eb)) this._openEditor(asset.id, false); });
+      actions.appendChild(eb);
+    }
     if (canDo('delete', s.adapter, s.caps, asset) && typeof s.adapter.delete === 'function') {
       const del = actionButton('delete', t('delete'), 'td-media-picker__delete'); // tone danger (preset)
       del.addEventListener('click', () => { if (usable(del)) this._confirmDelete(asset); });
@@ -3421,6 +3442,169 @@ export class TdMediaPicker extends HTMLElement {
     }
     if (s.blocked && s.blocked.id === asset.id) box.appendChild(this._blockedAlert(s.blocked.result));
     this._syncSave();
+  }
+
+  /**
+   * @private v0.161.0 (decision 5): "Sửa ảnh" offered for this asset — the adapter has `createDerivative`, the session /
+   * asset `editImage` flags allow it, a ready image that is not SVG / GIF, with a safe whole-image preview URL
+   */
+  _canEdit(asset) {
+    const s = this._s;
+    return !!asset && asset.status === 'ready' && editableKind(asset) && canDo('editImage', s.adapter, s.caps, asset)
+      && typeof s.adapter.createDerivative === 'function' && !!safeMediaUrl(asset.urls && asset.urls.preview);
+  }
+
+  /**
+   * @private v0.161.0 (decision 9): the `selection.aspectRatio` note of an image in the detail — known size off by more
+   * than 1 % → "Ảnh chưa đúng tỉ lệ {ratio}" + "Cắt thành {ratio}" (when "Sửa ảnh" is offered); unknown size → "Chưa kiểm
+   * được tỉ lệ"; matching / not an image / no ratio → null. Non-blocking: selection and "Chèn" are unchanged.
+   * @returns {HTMLElement|null}
+   */
+  _ratioNote(asset) {
+    const s = this._s;
+    const r = s.opts.selection.aspectRatio;
+    if (!r || asset.kind !== 'image') return null;
+    const off = ratioOff(asset.width, asset.height, r);
+    if (off === false) return null;
+    const label = ratioLabel(r);
+    const note = document.createElement('div');
+    note.className = 'td-media-picker__ratio-note';
+    note.setAttribute('data-state', off ? 'mismatch' : 'unknown');
+    const text = document.createElement('p');
+    text.className = 'td-media-picker__ratio-text';
+    text.textContent = off ? this._t('ratioMismatch', { ratio: label }) : this._t('ratioUnknown');
+    note.appendChild(text);
+    if (off && this._canEdit(asset)) {
+      const b = makeButton(this._t('cropToRatio', { ratio: label }), { size: 'sm', icon: 'crop', cls: 'td-media-picker__crop-to-ratio' });
+      b.addEventListener('click', () => { if (usable(b)) this._openEditor(asset.id, true); });
+      note.appendChild(b);
+    }
+    return note;
+  }
+
+  /** @private v0.161.0 (R1-3): usage drafts carrying `derivedFromAssetId` for the selected assets "Sửa ảnh" made */
+  _provenance() {
+    const s = this._s;
+    if (!s || !s.derivedFrom.size) return undefined;
+    const m = new Map();
+    for (const id of s.model.ids) if (s.derivedFrom.has(id)) m.set(id, { derivedFromAssetId: s.derivedFrom.get(id) });
+    return m;
+  }
+
+  /**
+   * @private v0.161.0 (decisions 6-8, ADR 0060): open the image editor (image-edit-dialog.js, nested) on the asset in the
+   * detail. A dirty metadata form is resolved first (the picker's discard confirmation). Its source is `urls.preview`
+   * (the WHOLE image, as the crop step) through `safeMediaUrl`; "Lưu thành ảnh mới" runs `adapter.createDerivative`
+   * inside the editor (busy, abortable, failure keeps it open with the user message only); a valid NEW image comes
+   * back to `_onDerived`. `startWithRatio`: "Cắt thành {ratio}" (the caller's ratio preset selected).
+   * @param {string} id @param {boolean} startWithRatio
+   */
+  async _openEditor(id, startWithRatio) {
+    const s = this._s;
+    if (!this._live(s) || s.editor || s.crop || s.gate || s.confirm) return;
+    if (this._editBusy()) { // decision 8: the dirty metadata form first
+      if (!(await this._confirmDiscard())) return;
+      if (!this._live(s) || s.editor || s.crop || s.gate) return;
+      this._dropEdit();
+      this._renderDetail();
+    }
+    const asset = s.cache.getAsset(id);
+    if (!asset || !this._canEdit(asset)) return;
+    const src = /** @type {string} */ (safeMediaUrl(asset.urls.preview));
+    const dim = (v) => (Number.isInteger(v) && v >= 1 && v <= 100000 ? v : undefined);
+    const known = dim(asset.width) !== undefined && dim(asset.height) !== undefined;
+    const ctrl = new AbortController();
+    const step = { ctrl, sourceId: asset.id };
+    s.editor = step;
+    const labels = {};
+    for (const k of Object.keys(IMAGE_EDIT_LABELS)) labels[k] = this._t(k);
+    const normalize = (raw) => normalizeAsset(raw, { safeUrl: safeMediaUrl, metadataKeys: s.metaKeys });
+    const opener = /** @type {HTMLElement|null} */ (s.els.detail.querySelector(startWithRatio
+      ? '.td-media-picker__crop-to-ratio button' : '.td-media-picker__edit-image button'));
+    let pending;
+    try {
+      pending = Promise.resolve(openImageEditDialog({
+        themeRoot: s.root,
+        src,
+        alt: asset.defaultAltText || asset.name || '',
+        naturalWidth: known ? asset.width : undefined,
+        naturalHeight: known ? asset.height : undefined,
+        ratio: s.opts.selection.aspectRatio || null,
+        startWithRatio: startWithRatio === true,
+        ...(s.minSize ? { minSize: s.minSize, minSizeMessage: this._sizeText('small') } : {}),
+        labels,
+        onSave: (edits, { signal }) => runCreateDerivative(s.adapter, {
+          sourceAssetId: asset.id, edits, signal, ...(s.context !== undefined ? { context: s.context } : {}),
+        }, {
+          normalize,
+          error: this._t('editError'),
+          invalid: (why) => warnOnce(`edit-${why}`, `td-media-picker: adapter.createDerivative() must resolve a NEW image asset with integer width / height (${why}) — rejected.`),
+        }),
+        confirmDiscard: () => this._confirmDiscard(),
+        signal: ctrl.signal,
+        opener,
+      }));
+    } catch (err) {
+      pending = Promise.reject(err);
+    }
+    pending.then((res) => {
+      if (!this._live(s) || s.editor !== step) return;
+      s.editor = null;
+      if (res && res.status === 'created') this._onDerived(asset, /** @type {any} */ (res.asset));
+    }, () => {
+      if (!this._live(s) || s.editor !== step) return;
+      s.editor = null;
+      warnOnce('edit-dialog', 'td-media-picker: the image editor could not open.');
+    });
+  }
+
+  /**
+   * @private v0.161.0 (decision 7 + R1-2 / R1-3): a NEW image from "Sửa ảnh" — cached, its card first in the grid (an
+   * id already shown is repainted in place: no duplicate), provenance recorded; selection: single → the new image (it
+   * replaces the source); multiple → it replaces the source only when the source was selected (never appended); the
+   * detail shows it; "Đã tạo ảnh mới" (live region + toast).
+   * @param {import('../utils/media-picker-core.js').MediaAsset} source @param {import('../utils/media-picker-core.js').MediaAsset} asset
+   */
+  _onDerived(source, asset) {
+    const s = this._s;
+    s.cache.putAsset(asset);
+    s.cache.invalidateLists();
+    s.derivedFrom.set(asset.id, source.id);
+    const existing = s.items.get(asset.id);
+    if (existing) this._paintItem(existing, asset);
+    else {
+      const el = this._itemEl(asset);
+      s.items.set(asset.id, el);
+      const grid = s.els.grid;
+      const first = [...s.items.values()].find((e) => e !== el && e.parentNode === grid) || null;
+      grid.insertBefore(el, first);
+      if (grid.hidden) this._showResults();
+      this._thumbScan();
+    }
+    if (s.model.has(asset.id)) s.model.update(asset);
+    if (!this._selectable(asset)) {
+      if (s.mode === 'single' || s.model.has(source.id)) this._announce(this._lockText(asset));
+    } else if (s.mode === 'single') {
+      this._userChange(() => s.model.replace(asset));
+    } else if (s.model.has(source.id)) {
+      this._userChange(() => s.model.replaceAt(source.id, asset));
+    }
+    this._syncGrid();
+    this._renderSelection();
+    // the detail shows the new image (the result is a fresh snapshot: no extra get)
+    this._dropEdit();
+    s.req.detail.abort();
+    s.detailId = asset.id;
+    s.detailAuto = false;
+    s.blocked = null;
+    this._markViewing();
+    this._setView('detail');
+    this._renderDetail();
+    if (this._isNarrow()) this._focusDetailHeading();
+    else this._focus(/** @type {HTMLElement|null} */ (s.els.detail.querySelector('.td-media-picker__detail-name')));
+    const msg = this._t('created');
+    this._announce(msg);
+    try { TdToast.success(msg, this._toastOptions()); } catch { /* ignore */ }
   }
 
   /** @private skeleton of the panel (dcms2 layout): square preview, name, two fields, facts */
@@ -3902,7 +4086,7 @@ export class TdMediaPicker extends HTMLElement {
   async _requestFinish(kind, reason) {
     const s = this._s;
     // s.crop: the crop step is open over the picker — its own Quay lại / Chèn decide (no double finish, decision 24)
-    if (!s || this._settled || s.confirm || s.crop) return;
+    if (!s || this._settled || s.confirm || s.crop || s.editor) return; // v0.161.0: the image editor decides too
     if (s.gate && kind === 'confirm') return; // v0.117.0 (QĐ4): one `beforeApply` call at a time (a cancel still closes)
     if (kind === 'confirm' && s.model.size === 0) {
       this._announce(this._t('selectFirst'));
@@ -3927,7 +4111,7 @@ export class TdMediaPicker extends HTMLElement {
       this._openCrop(cropAsset);
       return;
     }
-    const outcome = kind === 'confirm' ? buildOutcome(s.model) : cancelledOutcome(/** @type {any} */ (reason));
+    const outcome = kind === 'confirm' ? buildOutcome(s.model, this._provenance()) : cancelledOutcome(/** @type {any} */ (reason));
     if (kind === 'confirm' && typeof s.opts.beforeApply === 'function') {
       this._gateConfirm(outcome);
       return;
@@ -4090,7 +4274,9 @@ export class TdMediaPicker extends HTMLElement {
     const step = { ctrl };
     s.crop = step;
     // v0.113.0 (QĐ3 / QĐ4b): the focal mode never yields a crop, whatever the dialog returns
-    const usageOf = (res) => ({ crop: focal ? null : res.crop || null, focalPoint: cfg.allowFocalPoint ? (res.focalPoint || null) : null });
+    const usageOf = (res) => ({ crop: focal ? null : res.crop || null, focalPoint: cfg.allowFocalPoint ? (res.focalPoint || null) : null,
+      // v0.161.0 (R1-3): an asset "Sửa ảnh" made in this open keeps its provenance (absent otherwise: the v0.160 usage)
+      ...(s.derivedFrom.has(asset.id) ? { derivedFromAssetId: s.derivedFrom.get(asset.id) } : {}) });
     // v0.119.0 (QĐ1): the stored crop / focal belong to the single preselected asset of this open only
     const pre = s.opts.selection.initialIds;
     const own = pre.length === 1 && pre[0] === asset.id;
@@ -4251,6 +4437,7 @@ export class TdMediaPicker extends HTMLElement {
       s.uploadSlots = null;
       if (s.filterSheet) { try { s.filterSheet.destroy(); } catch { /* ignore */ } s.filterSheet = null; }
       if (s.crop) { const c = s.crop; s.crop = null; c.ctrl.abort(); } // v0.35 decision 25: the crop step closes too
+      if (s.editor) { const ed = s.editor; s.editor = null; ed.ctrl.abort(); } // v0.161.0: so does the image editor
       if (s.gate) { const g = s.gate; s.gate = null; g.ctrl.abort(); } // v0.117.0 (QĐ4): a running beforeApply is aborted
       if (s.edit) { try { s.edit.form.destroy(); } catch { /* ignore */ } s.edit = null; }
       for (const c of s.facets.values()) { try { c.destroy(); } catch { /* ignore */ } }

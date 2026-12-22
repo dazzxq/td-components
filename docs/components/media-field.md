@@ -311,6 +311,12 @@ tiết: [Adapter PHP › td_media_field](../guides/php-adapter.md#td_media_field
 Cắt ảnh từ PHP (0.35.0): `croppable`, `crop_ratio`, `focal_point`, `focal` — xem [mục 9](#9-cắt-ảnh--croppable-0350).
 
 Tuỳ chọn PHP `hide_label` / `hide_hints` / `hide_alt` (bool) in attribute `hide-label` / `hide-hints` / `hide-alt` ([mục 10](#10-ẩn-nhãn-và-gợi-ý--hide-label-hide-hints-0790)).
+
+Tuỳ chọn PHP `required_ratio` (0.161.0) in `required-ratio`. Favicon (server chỉ nhận ảnh vuông; ảnh 3:2 → "Cắt thành 1:1" trong picker):
+
+```php
+<?= td_media_field('favicon', $site->favicon_id, ['label' => 'Favicon', 'aspect_ratio' => '1', 'required_ratio' => '1', 'usage' => true]) ?>
+```
 HTML cũ còn cache với marker `media-field@1` (cây có `__actions` / `__replace`) bị cổng SSR từ chối → field **render lại an toàn** (giữ value / alt đang gõ / focus).
 
 PHP in nhãn **tiếng Việt mặc định** (`Td::MEDIA_FIELD_LABELS`). Site đổi `TdMediaField.labels` (ví dụ tiếng Anh) → chữ
@@ -399,6 +405,7 @@ X / cắt là nút tròn nằm trong góc khung). Khung ảnh không bao giờ r
 | `crop-ratio-label` | string | tỉ lệ ("14:1") | 0.119.0: hậu tố tiêu đề hộp cắt khi khoá tỉ lệ |
 | `crop-output` | `metadata` \| `new-asset` | `metadata` | 0.119.0: `new-asset` = site cắt thành ảnh mới (`adapter.createCropDerivative`) |
 | `crop-always` | boolean | vắng | 0.129.0: luôn mở bước cắt, kể cả khi ảnh đã đúng tỉ lệ khoá |
+| `required-ratio` | `W/H` \| `W:H` \| số (tỉ lệ 0.01–100) | vắng | 0.161.0: tỉ lệ server **cần** (vd. favicon `1`) → `selection.aspectRatio` của picker: ảnh lệch hiện cảnh báo + "Cắt thành {ratio}" (trình [Sửa ảnh](../guides/media-picker-image-edit.md), cần `adapter.createDerivative`); **không** chặn chọn. Độc lập với `aspect-ratio` (khung, không chuyển cho picker). Sai / ngoài khoảng → bỏ qua + một cảnh báo. PHP: `required_ratio` |
 | `prompt` | string | theo `accept-kind` | Chữ trong khung rỗng. 0.79.1: chỉ hiện khi đặt attribute (không rỗng); không đặt thì khung rỗng chỉ có icon như dcms2 (span vẫn có trong DOM, `display: none`) |
 | `helper-text` / `error-text` | string | — | Ghi chú / lỗi. 0.54.0: có lỗi thì ghi chú ẩn (và rời khỏi mô tả); đổi `helper-text` không render lại; `setHelper()` / `helperMessage`; nội dung giàu: `<td-hint>` con — [Hint](hint.md) |
 | `hide-label` | boolean | — | 0.79.0: nhãn ẩn khỏi mắt, vẫn là tên trợ năng ([mục 10](#10-ẩn-nhãn-và-gợi-ý--hide-label-hide-hints-0790)) |
@@ -415,6 +422,7 @@ X / cắt là nút tròn nằm trong góc khung). Khung ảnh không bao giờ r
 | `setSelection(selected \| null, { emit }?)` | `(SelectedMedia \| SelectedMedia[] \| null, { emit?: boolean }) => void` | Gán id + ảnh (`asset.urls.preview`) + alt (`usage.altText`, không có → `defaultAltText`) + crop (`usage.crop.normalized`) + focal (`usage.focalPoint`, 0.35) bằng code, im lặng, không làm tròn. `null` / `[]` / thiếu `assetId` → xoá hết. `{ emit: true }`: áp như kết quả của picker kit (cùng so sánh, phát `input` rồi `change`; xoá chỉ phát khi đang có giá trị). Mặc định `emit: false` = im lặng |
 | `adapter` | `MediaPickerAdapter \| null` | Adapter riêng cho field |
 | `pickerOptions` | `Partial<OpenMediaPickerOptions>` | Option riêng khi mở picker (trừ `selection`) |
+| `requiredRatio` | `number \| null` | 0.161.0: đọc = attribute `required-ratio` đã parse (`null` khi vắng / sai); gán số / chuỗi → attribute, `null` → gỡ. Gán được trước khi định nghĩa element |
 | `thumbLoader` | `undefined \| false \| object` | 0.112: ảnh xem trước đi qua [thumb loader](thumb-loader.md) (ngân sách WAF chung của host ảnh, thử lại, không hiện icon ảnh vỡ). Mặc định bật; `false` → như 0.111; object → cấu hình broker (`configureThumbBudget`, vd `{ budgetKey: 'cdn', wafBudget: { limit: 2000 } }`). Gán được trước khi định nghĩa element; đổi khi đang chạy thì áp ngay |
 | `focus(options?)` | `(FocusOptions?) => void` | Focus **nút mở** (`.td-media-field__open`), như `<label for>` bên ngoài; field `disabled` thì không focus được. Dùng khi form cần đưa focus về field (vd. lỗi `required`). Có sẵn từ trước, không cần code riêng |
 | `setError(msg)` / `clearError()` / `errorMessage` | | Hợp đồng lỗi |

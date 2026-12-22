@@ -3875,6 +3875,9 @@ namespace {
      * crop printing is unchanged (byte-identical to v0.34 without these options). v0.79.0: hide_label / hide_hints (bool)
      * print the host attributes `hide-label` / `hide-hints` (CSS only: label visually hidden / prompt + ratio hidden).
      * v0.79.2: hide_alt (bool) prints `hide-alt` (CSS only: the usage alt editor hidden; its input still submits name[alt]).
+     * v0.161.0: required_ratio (`W/H`, `W:H` or one number, ratio in [0.01, 100]; invalid → dropped + one E_USER_WARNING)
+     * prints `required-ratio` — the ratio the server requires, passed to the picker as the `selection.aspectRatio` hint
+     * (independent of aspect_ratio, the frame).
      * Never prints adapter endpoints, permissions or serialized assets.
      */
     function td_media_field(string $name, mixed $assetId = null, array $o = []): string
@@ -3904,6 +3907,18 @@ namespace {
         $ratio = $ratioRaw !== null && $ratioRaw !== '' ? td__media_ratio($ratioRaw) : null;
         if ($ratio === null && $ratioRaw !== null && $ratioRaw !== '') {
             trigger_error('td_media_field: aspect_ratio is not W/H, W:H or a positive number (≤ 10000, ≤ 4 decimals) — ignored', E_USER_WARNING);
+        }
+        // v0.161.0 (ADR 0060): required_ratio → `required-ratio` (the picker's selection.aspectRatio hint; never the frame)
+        $rrRaw = isset($o['required_ratio']) && is_scalar($o['required_ratio']) && !is_bool($o['required_ratio']) ? (string) $o['required_ratio'] : null;
+        $requiredRatio = null;
+        if ($rrRaw !== null && $rrRaw !== '') {
+            $rr = td__media_ratio($rrRaw);
+            $rq = $rr !== null ? (float) $rr['w'] / (float) $rr['h'] : 0.0;
+            if ($rr !== null && $rq >= 0.01 && $rq <= 100) {
+                $requiredRatio = $rrRaw;
+            } else {
+                trigger_error('td_media_field: required_ratio must be W/H, W:H or a number with a ratio in [0.01, 100] — ignored', E_USER_WARNING);
+            }
         }
         $fit = in_array($o['preview_fit'] ?? null, ['cover', 'contain'], true) ? $o['preview_fit'] : null;
         $previewShape = td__media_crop_word($o['preview_shape'] ?? null, 'ratio');
@@ -4000,6 +4015,7 @@ namespace {
             'hide-label' => $hideLabel,
             'hide-hints' => $hideHints,
             'hide-alt' => $hideAlt,
+            'required-ratio' => $requiredRatio,
             'prompt' => $prompt,
             'helper-text' => $help,
             'error-text' => $error,
@@ -4007,7 +4023,8 @@ namespace {
         $extra = is_array($o['attrs'] ?? null) ? $o['attrs'] : [];
         $taken = td__reserve(['id', 'class', 'name', 'label', 'aspect-ratio', 'preview-fit', 'preview-shape', 'accept-kind', 'usage', 'required',
             'disabled', 'value', 'preview-src', 'preview-alt', 'kind', 'alt', 'crop', 'prompt', 'helper-text', 'error-text',
-            'croppable', 'crop-ratio', 'crop-mode', 'crop-shape', 'focal-point', 'focal', 'hide-label', 'hide-hints', 'hide-alt'], $extra, $taken);
+            'croppable', 'crop-ratio', 'crop-mode', 'crop-shape', 'focal-point', 'focal', 'hide-label', 'hide-hints', 'hide-alt',
+            'required-ratio'], $extra, $taken);
         return $html . Td::attrs($extra, $taken) . '>'
             . '<span class="td-media-field__label" id="' . $hid . '-label">' . Td::e($label)
             . ($required ? '<span class="td-field__required" aria-hidden="true"> *</span>' : '') . '</span>'

@@ -21,6 +21,7 @@
 
 // v0.113.0: the one import of this core — a pure, DOM-free geometry helper (focal point clamp + quantise)
 import { clampFocal, normalizeFocalPreviews } from './crop-geometry.js';
+import { derivativeProblem } from './image-edit-geometry.js';
 
 /** @typedef {string|number|boolean|null} Scalar */
 /** @typedef {Scalar|Scalar[]} FilterValue */
@@ -51,6 +52,8 @@ import { clampFocal, normalizeFocalPreviews } from './crop-geometry.js';
  * @property {boolean} copyLink v0.33: default false (no method needed; copies the DISPLAY url `urls.preview`, decision 27)
  * @property {boolean} [collections] v0.66.0 (K8): inferred `typeof adapter.collections === 'function'` (session-level
  *   only — never read from a per-asset `capabilities`)
+ * @property {boolean} editImage v0.161.0 (ADR 0060): "Sửa ảnh" — inferred `typeof adapter.createDerivative === 'function'`;
+ *   `false` turns it off; a per-asset `false` narrows it (images only, never SVG / GIF — `editableKind`)
  */
 
 /**
@@ -159,6 +162,11 @@ import { clampFocal, normalizeFocalPreviews } from './crop-geometry.js';
  *   focalPoint: { x: number, y: number } | null, signal: AbortSignal }) => Promise<MediaAsset>} [createCropDerivative]
  *   v0.119.0 (QĐ4): `crop.output: 'new-asset'` — the SITE cuts the crop server-side and returns the new asset (normalised
  *   like a list asset); a whole-image box arrives as `{ x: 0, y: 0, width: 1, height: 1 }`. Not a capability flag.
+ * @property {(o: { sourceAssetId: string, edits: import('./image-edit-geometry.js').ImageEdits, signal: AbortSignal,
+ *   context?: unknown }) => Promise<MediaAsset>} [createDerivative] v0.161.0 (ADR 0060): the picker's "Sửa ảnh" — the SITE
+ *   makes a NEW image from the source with the normalised recipe (`edits`: rotate → flip → crop in the oriented image →
+ *   adjustments) and returns it; the result must be a new (`id !== sourceAssetId`) `kind: 'image'` asset with positive
+ *   integer `width` / `height` (`runCreateDerivative`). Turns the `editImage` capability on. Separate from `createCropDerivative`.
  * @property {(request: MediaCollectionsRequest) => Promise<{ items: CollectionCard[], truncated?: boolean }>} [collections]
  *   v0.66.0 (K8): the collection cards matching `query` / `filters` (≤ 20, `normalizeCollections`); the method's
  *   presence turns the `collections` capability on. `upload` / `uploadFromUrl` / `facets` then also get `collectionId`.
@@ -172,7 +180,7 @@ import { clampFocal, normalizeFocalPreviews } from './crop-geometry.js';
  *   pixels?: { x: number, y: number, width: number, height: number }, aspectRatio?: number } | null} [crop]
  * @property {{ x: number, y: number } | null} [focalPoint]
  * @property {string} [derivedFromAssetId] v0.119.0 (QĐ4): with `crop.output: 'new-asset'` only — the asset this server-made
- *   crop derivative was cut from (absent for 'metadata')
+ *   crop derivative was cut from (absent for 'metadata'); v0.161.0: also for an asset made by "Sửa ảnh" in this open (its source)
  */
 /** @typedef {{ assetId: string, asset: MediaAsset, usage: UsageDraft }} SelectedMedia */
 /**
@@ -187,7 +195,9 @@ import { clampFocal, normalizeFocalPreviews } from './crop-geometry.js';
  * @property {FieldDescriptor[]} [assetFields]
  * @property {FieldDescriptor[]} [uploadFields]
  * @property {{ mode: 'single'|'multiple', maxItems?: number, initialIds?: string[],
- *   kinds?: Array<'image'|'video'|'file'>, minSize?: { width?: number, height?: number } }} selection
+ *   kinds?: Array<'image'|'video'|'file'>, minSize?: { width?: number, height?: number }, aspectRatio?: number }} selection
+ *   v0.161.0: `aspectRatio` (number in [0.01, 100], open() only; else a TypeError) — a non-blocking hint: an image whose
+ *   known size misses it by more than 1 % shows a warning + "Cắt thành {ratio}" in the detail (no forced crop step)
  * @property {{ enabled?: boolean, aspectRatio?: number, allowFocalPoint?: boolean, mode?: 'box'|'pan'|'focal',
  *   shape?: 'rect'|'circle', focalPoint?: { x: number, y: number },
  *   initial?: { normalized: { x: number, y: number, width: number, height: number } } | { x: number, y: number, width: number, height: number } | null,
@@ -248,9 +258,9 @@ export const ERROR_CODES = Object.freeze(['validation', 'unauthorized', 'forbidd
   'network', 'server']);
 export const CONTROLS = Object.freeze(['text', 'textarea', 'url', 'select', 'multiselect', 'date', 'readonly']);
 export const FACET_TYPES = Object.freeze(['single', 'multiple', 'toggle']);
-const CAP_KEYS = ['search', 'upload', 'editMetadata', 'delete', 'downloadOriginal', 'uploadFromUrl', 'copyLink'];
+const CAP_KEYS = ['search', 'upload', 'editMetadata', 'delete', 'downloadOriginal', 'uploadFromUrl', 'copyLink', 'editImage'];
 const CAP_METHOD = { upload: 'upload', editMetadata: 'update', delete: 'delete', downloadOriginal: 'download',
-  uploadFromUrl: 'uploadFromUrl', collections: 'collections' };
+  uploadFromUrl: 'uploadFromUrl', collections: 'collections', editImage: 'createDerivative' };
 // v0.66.0 (K8): `collections` is a session capability only — kept out of CAP_KEYS so a per-asset `capabilities` stays
 // exactly as before
 const SESSION_CAP_KEYS = [...CAP_KEYS, 'collections'];
@@ -757,7 +767,7 @@ export function resolveCapabilities(adapter, caps) {
   const c = isObj(caps) ? caps : {};
   const has = (m) => !!adapter && typeof adapter[m] === 'function';
   const inferred = { search: true, upload: has('upload'), editMetadata: has('update'), delete: false, downloadOriginal: false,
-    uploadFromUrl: has('uploadFromUrl'), copyLink: false, collections: has('collections') };
+    uploadFromUrl: has('uploadFromUrl'), copyLink: false, collections: has('collections'), editImage: has('createDerivative') };
   const out = /** @type {MediaCapabilities} */ ({});
   for (const k of SESSION_CAP_KEYS) {
     const flag = typeof c[k] === 'boolean' ? c[k] : inferred[k];
@@ -1003,6 +1013,7 @@ export function resolveOptions(defaults, ...layers) {
   }
   const kinds = Array.isArray(sel.kinds) ? [...new Set(sel.kinds.filter((k) => KINDS.includes(k)))] : [];
   const minSize = parseMinSize(sel.minSize);
+  const aspectRatio = parseSelectionRatio(sel.aspectRatio); // v0.161.0
   const ps = Number(merged.pageSize);
   // v0.110.0: `'auto'` is kept as is (the picker measures it once per reset, capped by `maxPageSize`)
   const pageSize = merged.pageSize === 'auto' ? 'auto'
@@ -1088,6 +1099,7 @@ export function resolveOptions(defaults, ...layers) {
     selection: {
       mode, maxItems, initialIds: maxItems ? ids.slice(0, maxItems) : ids, kinds: kinds.length ? kinds : null,
       ...(minSize ? { minSize } : {}),
+      ...(aspectRatio ? { aspectRatio } : {}),
     },
     // v0.117.0 (QĐ4): a function or absent (anything else is ignored, like an absent hook)
     beforeApply: typeof merged.beforeApply === 'function' ? merged.beforeApply : undefined,
@@ -1258,6 +1270,52 @@ export function swapAssets(assets, sourceId, derived) {
 }
 
 export const MIN_SIZE_MAX = 100000;
+
+/**
+ * v0.161.0: `selection.aspectRatio` → the number, or null when absent / null; anything else (not a finite number in
+ * [0.01, 100]) → a TypeError (a programming error, thrown by `open()` like `minSize`).
+ * @param {unknown} v @returns {number|null}
+ */
+export function parseSelectionRatio(v) {
+  if (v === undefined || v === null) return null;
+  if (typeof v !== 'number' || !Number.isFinite(v) || v < CROP_RATIO_MIN || v > CROP_RATIO_MAX) {
+    throw new TypeError('TdMediaPicker: selection.aspectRatio must be a number in [0.01, 100]');
+  }
+  return v;
+}
+
+/**
+ * v0.161.0 (ADR 0060): call `adapter.createDerivative({ sourceAssetId, edits, signal, context })` and classify how it
+ * settled — `{ ok: true, asset }` (normalised like a list asset by `text.normalize`, then checked: a NEW image with
+ * positive integer width / height — `derivativeProblem`), `{ ok: false, aborted: true }` (the signal aborted / an
+ * AbortError: silent) or `{ ok: false, message }` (a rejection → its `userMessage` when it is a non-empty string, cut to
+ * 200, else `text.error`; an invalid result → `text.error` + `text.invalid(reason)`). Raw host `message` text is never shown.
+ * @param {MediaPickerAdapter} adapter
+ * @param {{ sourceAssetId: string, edits: object, signal: AbortSignal, context?: unknown }} payload
+ * @param {{ normalize: (raw: unknown) => MediaAsset|null, error: string, invalid?: (reason: string) => void }} text
+ * @returns {Promise<{ ok: true, asset: MediaAsset } | { ok: false, aborted?: true, message?: string }>}
+ */
+export async function runCreateDerivative(adapter, payload, text) {
+  const signal = payload.signal;
+  let raw;
+  try {
+    raw = await /** @type {any} */ (adapter).createDerivative(payload);
+  } catch (e) {
+    if (signal.aborted || (isObj(e) && /** @type {any} */ (e).name === 'AbortError')) return { ok: false, aborted: true };
+    let m = '';
+    try { m = isObj(e) && typeof /** @type {any} */ (e).userMessage === 'string' ? cut(/** @type {any} */ (e).userMessage.trim()) : ''; } catch { /* ignore */ }
+    return { ok: false, message: m || text.error };
+  }
+  if (signal.aborted) return { ok: false, aborted: true };
+  let asset = null;
+  try { asset = text.normalize(raw); } catch { asset = null; }
+  const problem = derivativeProblem(asset, payload.sourceAssetId);
+  if (problem) {
+    try { if (text.invalid) text.invalid(problem); } catch { /* ignore */ }
+    return { ok: false, message: text.error };
+  }
+  return { ok: true, asset: /** @type {MediaAsset} */ (asset) };
+}
 
 /**
  * v0.117.0 (QĐ3): `selection.minSize` → `{ width?, height? }` (a fresh object, only the given axes) or null when absent /
@@ -1575,6 +1633,17 @@ export class SelectionModel {
   swap(sourceId, asset) {
     if (!asset || !this._map.has(sourceId)) return;
     this._map = new Map(swapAssets(this.assets, sourceId, asset).map((a) => [a.id, a]));
+  }
+
+  /**
+   * v0.161.0: a USER swap — the selected `sourceId` becomes `asset` at the same position (as `swap`) and the revision
+   * changes (a `selection-change`). @param {string} sourceId @param {MediaAsset} asset @returns {boolean} changed
+   */
+  replaceAt(sourceId, asset) {
+    if (!asset || !this._map.has(sourceId) || sourceId === asset.id) return false;
+    this.swap(sourceId, asset);
+    this._bump();
+    return true;
   }
 
   /** Swap the snapshot of a selected asset (no revision change). @param {MediaAsset} asset */

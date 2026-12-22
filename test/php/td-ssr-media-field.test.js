@@ -480,3 +480,31 @@ describe('php/td.php — td_media_field (v0.32.0, contract media-field@2)', opts
     assert.equal(out[5].warns, 0);
   });
 });
+
+describe('php/td.php — td_media_field required_ratio (v0.161.0, ADR 0060)', opts, () => {
+  test('valid → required-ratio printed as given; invalid / out of range → dropped + ONE warning; owned in attrs', () => {
+    const r = run([
+      ['fav', 'a1', { required_ratio: '1' }],
+      ['fav', 'a1', { required_ratio: 1.91 }],
+      ['fav', null, { required_ratio: '16:9' }],
+      ['fav', null, { required_ratio: '200' }],
+      ['fav', null, { required_ratio: 'x"><script>' }],
+      ['fav', null, { required_ratio: '' }],
+      ['fav', null, { attrs: { 'required-ratio': '2' } }],
+    ]);
+    assert.equal(hostAttr(r[0].html, 'required-ratio'), '1');
+    assert.equal(r[0].warns, 0);
+    assert.equal(hostAttr(r[1].html, 'required-ratio'), '1.91');
+    assert.equal(hostAttr(r[2].html, 'required-ratio'), '16:9');
+    assert.equal(hostAttr(r[3].html, 'required-ratio'), null);
+    assert.equal(r[3].warns, 1);
+    assert.equal(hostAttr(r[4].html, 'required-ratio'), null);
+    assert.equal(r[4].warns, 1);
+    assert.ok(!r[4].html.includes('<script>'));
+    assert.equal(hostAttr(r[5].html, 'required-ratio'), null);
+    assert.equal(r[5].warns, 0);
+    assert.equal(hostAttr(r[6].html, 'required-ratio'), null, 'an owned name: attrs cannot print it');
+    // the frame attribute is untouched
+    assert.equal(hostAttr(r[0].html, 'aspect-ratio'), null);
+  });
+});

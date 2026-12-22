@@ -187,6 +187,10 @@ mac and Linux CI).
 Also v0.160.1: `td-media-picker.current-strip` (single picker, `initialIds` off the first page: the "Đang chọn" strip above the grid —
 `.td-media-picker__current` + thumb / text / ×; no card selected or viewed; empty detail).
 
+Also v0.161.0: `td-media-picker.ratio-hint` (`selection.aspectRatio: 1` on a 3:2 image: the detail note `.td-media-picker__ratio-note`
++ "Cắt thành 1:1" + the "Sửa ảnh" action) / `image-edit` (the image editor `.td-image-edit` nested over the picker, adjust tool,
+brightness +30: the CSSOM `filter` preview on `.td-cropper__img`, tool bar, panel, footer).
+
 ### td-page-actions (v0.96.0, new component — module `/src/display/td-page-actions.js`)
 States: `default` (720px row: 2 secondaries, one `data-td-in-menu` action that lives only in "…", the primary last),
 `narrow` (parent < 480px: only the primary + "…", the secondaries carry `data-td-overflow`), `mirror` (the "…" menu open:

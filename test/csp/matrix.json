@@ -5910,6 +5910,64 @@
       "selectorNote": "v0.35: crop step (nested td-crop-dialog over the picker), locked 1.91:1, focal tool; footer Quay lại / Chèn"
     },
     {
+      "state": "ratio-hint",
+      "setup": "const { createMockAdapter } = await import('/test/fixtures/media-adapter.js'); const w = (ms) => new Promise((r) => setTimeout(r, ms)); const R = () => document.querySelector('body > .td-media-picker'); const ad = createMockAdapter({ count: 12 }); ad.createDerivative = () => new Promise(() => {}); TdMediaPicker.open({ autoSelectFirst: false, adapter: ad, selection: { mode: 'single', kinds: ['image'], aspectRatio: 1 } }); await w(300); R().querySelector('[data-id=\"m12\"] [data-td-media-open]').click(); await w(500);",
+      "selectors": [
+        ".td-media-picker__ratio-note",
+        ".td-media-picker__ratio-text",
+        ".td-media-picker__crop-to-ratio",
+        ".td-media-picker__edit-image"
+      ],
+      "portal": [
+        ".td-media-picker__ratio-note",
+        ".td-media-picker__ratio-text",
+        ".td-media-picker__crop-to-ratio",
+        ".td-media-picker__edit-image"
+      ],
+      "settle": 600,
+      "selectorNote": "v0.161.0: selection.aspectRatio 1 on a 3:2 image — the detail warning note + \"Cắt thành 1:1\" + the \"Sửa ảnh\" action"
+    },
+    {
+      "state": "image-edit",
+      "setup": "const { createMockAdapter } = await import('/test/fixtures/media-adapter.js'); const w = (ms) => new Promise((r) => setTimeout(r, ms)); const R = () => document.querySelector('body > .td-media-picker'); const ad = createMockAdapter({ count: 12 }); ad.createDerivative = () => new Promise(() => {}); TdMediaPicker.open({ autoSelectFirst: false, adapter: ad, selection: { mode: 'single', kinds: ['image'], aspectRatio: 1 } }); await w(300); R().querySelector('[data-id=\"m12\"] [data-td-media-open]').click(); await w(500); R().querySelector('.td-media-picker__edit-image button').click(); await w(800); const E = () => document.querySelector('body > .td-image-edit'); E().querySelector('.td-image-edit__tool[data-tool=\"adjust\"]').click(); await w(100); const s = E().querySelector('.td-image-edit__adjust[data-key=\"brightness\"] td-slider'); s.value = 30; s.dispatchEvent(new CustomEvent('change', { detail: { value: 30 }, bubbles: true })); await w(300);",
+      "selectors": [
+        ".td-image-edit",
+        ".td-image-edit .td-crop-dialog__dialog",
+        ".td-image-edit .td-crop-dialog__body",
+        ".td-image-edit__bar",
+        ".td-image-edit__tools",
+        ".td-image-edit__tool",
+        ".td-image-edit__tool[aria-pressed=\"true\"]",
+        ".td-image-edit__compare",
+        ".td-image-edit .td-cropper__img",
+        ".td-image-edit__panel:not([hidden])",
+        ".td-image-edit__adjust",
+        ".td-image-edit__adjust-label",
+        ".td-image-edit__slider",
+        ".td-image-edit__save",
+        ".td-image-edit .td-crop-dialog__footer"
+      ],
+      "portal": [
+        ".td-image-edit",
+        ".td-image-edit .td-crop-dialog__dialog",
+        ".td-image-edit .td-crop-dialog__body",
+        ".td-image-edit__bar",
+        ".td-image-edit__tools",
+        ".td-image-edit__tool",
+        ".td-image-edit__tool[aria-pressed=\"true\"]",
+        ".td-image-edit__compare",
+        ".td-image-edit .td-cropper__img",
+        ".td-image-edit__panel:not([hidden])",
+        ".td-image-edit__adjust",
+        ".td-image-edit__adjust-label",
+        ".td-image-edit__slider",
+        ".td-image-edit__save",
+        ".td-image-edit .td-crop-dialog__footer"
+      ],
+      "settle": 600,
+      "selectorNote": "v0.161.0: the image editor (nested over the picker), adjust tool with brightness +30 (the CSSOM filter preview); tool bar, panels, footer"
+    },
+    {
       "state": "collections",
       "setup": "const { createMockAdapter, assetFields } = await import('/test/fixtures/media-adapter.js'); const w = (ms) => new Promise((r) => setTimeout(r, ms)); const R = () => document.querySelector('body > .td-media-picker'); const ad = createMockAdapter({ count: 12, collections: true }); TdMediaPicker.open({ autoSelectFirst: false, adapter: ad, initialQuery: 'anh' }); await w(600);",
       "selectors": [

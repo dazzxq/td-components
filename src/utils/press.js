@@ -62,6 +62,7 @@ export const PRESS_TARGETS = Object.freeze([
   '.td-icon-picker-panel__retry',
   '.td-icon-picker__clear',
   '.td-icon-picker__trigger',
+  '.td-image-edit__tool',
   '.td-lightbox__back',
   '.td-lightbox__btn',
   '.td-lightbox__error-btn',

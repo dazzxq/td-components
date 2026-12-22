@@ -59,6 +59,9 @@ function warnRatioOnce() {
 let current = null;
 let seq = 0;
 
+/** v0.161.0 (INTERNAL): is a crop dialog open? (the image editor refuses to open over one) */
+export const cropDialogOpen = () => !!current;
+
 const fin = (v) => typeof v === 'number' && Number.isFinite(v);
 /** natural size option → attribute string (integer 1–100000) or null */
 const sizeAttr = (v) => (fin(v) && v >= 1 && v <= 100000 && Number.isInteger(v) ? String(v) : null);

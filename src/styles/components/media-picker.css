@@ -1033,6 +1033,31 @@
 		margin-inline-start: auto;
 	}
 
+	/* v0.161.0: `selection.aspectRatio` hint in the detail — a minimal note (warning edge), never blocking */
+	.td-media-picker__ratio-note {
+		display: flex;
+		flex-wrap: wrap;
+		gap: var(--td-space-xs);
+		align-items: center;
+		padding: var(--td-space-xs) var(--td-space-sm);
+		font-size: var(--td-text-sm);
+		color: var(--td-color-text);
+		background: var(--td-color-surface-muted);
+		border-inline-start: 3px solid var(--td-color-warning);
+		border-radius: var(--td-radius-sm);
+	}
+
+	.td-media-picker__ratio-note[data-state="unknown"] {
+		color: var(--td-color-text-muted);
+		border-inline-start-color: var(--td-color-border);
+	}
+
+	.td-media-picker__ratio-text {
+		flex: 1 1 10rem;
+		min-width: 0;
+		margin: 0;
+	}
+
 	.td-media-picker__notice {
 		display: flex;
 		flex-direction: column;

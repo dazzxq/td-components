@@ -620,6 +620,166 @@
 		}
 	}
 
+	/* ===== v0.161.0 image editor (src/feedback/image-edit-dialog.js): the crop dialog shell + a tool bar + panels ===== */
+	.td-crop-dialog__body.td-image-edit__body {
+		overflow-y: auto; /* the adjust panel under a short stage: the body scrolls instead of clipping the sliders */
+	}
+
+	.td-image-edit__bar {
+		display: flex;
+		flex: 0 0 auto;
+		flex-wrap: wrap;
+		gap: var(--td-space-xs);
+		align-items: center;
+		margin-block-end: var(--td-space-xs);
+	}
+
+	.td-image-edit__tools {
+		display: flex;
+		flex-wrap: wrap;
+		gap: var(--td-space-2xs);
+	}
+
+	.td-image-edit__tool {
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		min-height: 2rem;
+		padding: 0 0.875rem;
+		margin: 0;
+		font-family: inherit;
+		font-size: var(--td-text-sm);
+		font-weight: var(--td-fw-semibold);
+		line-height: 1.25;
+		color: var(--td-control-fg);
+		white-space: nowrap;
+		cursor: pointer;
+		background: var(--td-control-bg);
+		border: 1px solid var(--td-control-border);
+		border-radius: var(--td-radius-full);
+		transition: background-color var(--td-dur-fast) var(--td-ease), color var(--td-dur-fast) var(--td-ease);
+		-webkit-tap-highlight-color: transparent;
+		appearance: none;
+	}
+
+	@media (hover: hover) and (pointer: fine) {
+		.td-image-edit__tool:hover:not(:disabled, [aria-pressed="true"]) {
+			background: var(--td-color-hover-strong);
+		}
+	}
+
+	.td-image-edit__tool:is(:active, [data-td-pressed]):not(:disabled, [aria-pressed="true"]) {
+		background-color: var(--td-color-pressed);
+		transition-duration: 0s;
+	}
+
+	.td-image-edit__tool[aria-pressed="true"] {
+		color: var(--td-btn-primary-fg);
+		background: var(--td-btn-primary-bg);
+		border-color: var(--td-btn-primary-bg);
+	}
+
+	.td-image-edit__tool:focus-visible {
+		outline: 2px solid transparent;
+		outline-offset: 2px;
+		box-shadow: var(--td-focus-ring);
+	}
+
+	.td-image-edit__tool:disabled {
+		cursor: not-allowed;
+		color: var(--td-btn-disabled-fg);
+		background: var(--td-btn-disabled-bg);
+		border-color: var(--td-btn-disabled-border);
+	}
+
+	.td-image-edit__compare {
+		margin-inline-start: auto;
+	}
+
+	/* "Ảnh gốc" while on wears the info variant (as the cropper's focal tool) */
+	.td-btn.td-image-edit__compare[aria-pressed="true"],
+	.td-btn.td-image-edit__flip-h[aria-pressed="true"],
+	.td-btn.td-image-edit__flip-v[aria-pressed="true"] {
+		--_td-btn-tint: var(--td-btn-info-tint);
+		--td-btn-bg-v: var(--td-btn-info-tint, var(--td-btn-info-bg));
+		--td-btn-fg-v: var(--td-btn-info-fg);
+		--td-btn-border-v: var(--_td-btn-tint, var(--td-btn-info-border));
+		--_td-btn-variant-hover: var(--td-btn-info-hover);
+		--_td-btn-variant-pressed: var(--td-btn-info-pressed);
+		--td-btn-hover-v: var(--_td-btn-tint-hover, var(--_td-btn-variant-hover));
+		--td-btn-pressed-v: var(--_td-btn-tint-pressed, var(--_td-btn-variant-pressed));
+	}
+
+	/* the crop tool alone edits the box: the cropper's own toolbar (ratios, zoom, reset) shows only there */
+	.td-image-edit:not([data-tool="crop"]) .td-cropper__toolbar {
+		display: none;
+	}
+
+	.td-image-edit__panel {
+		display: flex;
+		flex: 0 0 auto;
+		flex-wrap: wrap;
+		gap: var(--td-space-xs);
+		align-items: center;
+		margin-block-start: var(--td-space-sm);
+	}
+
+	.td-image-edit__panel[hidden] {
+		display: none;
+	}
+
+	.td-image-edit__icon-v {
+		transform: rotate(90deg); /* "Lật dọc": the horizontal flip icon turned a quarter */
+	}
+
+	.td-image-edit__adjust {
+		display: grid;
+		flex: 1 1 100%;
+		grid-template-columns: minmax(6rem, auto) minmax(0, 1fr) auto;
+		gap: var(--td-space-xs);
+		align-items: center;
+	}
+
+	.td-image-edit__adjust-label {
+		font-size: var(--td-text-sm);
+		color: var(--td-color-text);
+	}
+
+	td-slider.td-image-edit__slider {
+		min-inline-size: 0;
+	}
+
+	/* the adjustments preview (visual guidance only — the server makes the image): CSSOM custom properties on the root */
+	.td-image-edit .td-cropper__img {
+		filter: brightness(var(--_tdie-brightness, 1)) contrast(var(--_tdie-contrast, 1)) saturate(var(--_tdie-saturate, 1));
+	}
+
+	.td-image-edit[data-compare] .td-cropper__img {
+		filter: none;
+	}
+
+	@media (pointer: coarse) {
+		.td-image-edit__tool {
+			min-height: var(--td-touch-min);
+			min-inline-size: var(--td-touch-min);
+		}
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		.td-image-edit__tool {
+			transition: none;
+		}
+	}
+
+	@media (forced-colors: active) {
+		.td-image-edit__tool[aria-pressed="true"] {
+			forced-color-adjust: none;
+			color: HighlightText;
+			background: Highlight;
+			border-color: Highlight;
+		}
+	}
+
 	/* v0.36.2 pressed state (ADR 0019): touch :active / [data-td-pressed] (src/utils/press.js) — colour only, no motion,
 	   applied at once; forced colours: a Highlight outline */
 	.td-cropper__ratio {
@@ -698,5 +858,16 @@
 	/* a press anywhere on the stage puts the point there — only when it can (loading / error / disabled: default) */
 	td-cropper[data-mode="focal"][data-state="ready"]:not([disabled]) .td-cropper__stage {
 		cursor: crosshair;
+	}
+}
+
+/* ===== v0.161.0 INTERNAL orientation hook (td-cropper `_setOrientation`, the media picker's image editor): the source-sized
+   area is turned clockwise, then mirrored, around its centre — host [data-orient] + CSSOM, set by JS only, so no older rule
+   changes ===== */
+@layer td.component {
+	td-cropper[data-orient] .td-cropper__area {
+		transform: translate(var(--_tdc-img-x, 0px), var(--_tdc-img-y, 0px)) scale(var(--_tdc-flip-x, 1), var(--_tdc-flip-y, 1))
+			rotate(var(--_tdc-rot, 0deg));
+		transform-origin: 50% 50%;
 	}
 }

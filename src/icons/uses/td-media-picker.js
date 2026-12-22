@@ -4,6 +4,7 @@ import { installCoreIcons } from '../icon-runtime.js';
 import i_back from '../core/back.js';
 import i_check from '../core/check.js';
 import i_close from '../core/close.js';
+import i_crop from '../core/crop.js';
 import i_file from '../core/file.js';
 import i_filter from '../core/filter.js';
 import i_image from '../core/image.js';
@@ -14,4 +15,4 @@ import i_search from '../core/search.js';
 import i_upload from '../core/upload.js';
 import i_video from '../core/video.js';
 
-installCoreIcons({ "back": i_back, "check": i_check, "close": i_close, "file": i_file, "filter": i_filter, "image": i_image, "layers": i_layers, "next": i_next, "prev": i_prev, "search": i_search, "upload": i_upload, "video": i_video });
+installCoreIcons({ "back": i_back, "check": i_check, "close": i_close, "crop": i_crop, "file": i_file, "filter": i_filter, "image": i_image, "layers": i_layers, "next": i_next, "prev": i_prev, "search": i_search, "upload": i_upload, "video": i_video });

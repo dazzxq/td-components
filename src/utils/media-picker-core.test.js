@@ -200,11 +200,11 @@ describe('capabilities (decisions 2, 5)', () => {
   it('missing caps → inferred from methods', () => {
     assert.deepEqual(resolveCapabilities(adapter(), undefined),
       { search: true, upload: false, editMetadata: false, delete: false, downloadOriginal: false, uploadFromUrl: false, copyLink: false,
-        collections: false });
+        editImage: false, collections: false });
     const full = adapter({ upload: async () => {}, update: async () => {}, delete: async () => {} });
     assert.deepEqual(resolveCapabilities(full, null),
       { search: true, upload: true, editMetadata: true, delete: false, downloadOriginal: false, uploadFromUrl: false, copyLink: false,
-        collections: false });
+        editImage: false, collections: false });
   });
 
   it('v0.66.0 (K8): collections = the adapter has a collections() function; a flag only narrows', () => {

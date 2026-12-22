@@ -156,6 +156,7 @@ const outcome = await TdMediaPicker.open({
 | `selection.maxItems` | số ≥ 1 | không giới hạn (đơn = 1) | Đếm **toàn cục**, kể cả mục đã chọn ở trang / lần tìm khác |
 | `selection.initialIds` | `string[]` | `[]` | Đã chọn sẵn khi mở (gọi `get`) |
 | `selection.kinds` | `('image'\|'video'\|'file')[]` | mọi loại | Chuyển vào `MediaListRequest.kinds`; kit ẩn mục sai loại; quyết định tiêu đề mặc định |
+| `selection.aspectRatio` | số 0.01–100 \| vắng | — | 0.161.0: tỉ lệ (rộng / cao) mà site cần. Ảnh lệch > 1 % → ghi chú trong chi tiết + nút "Cắt thành {ratio}" (mở trình sửa ảnh với tỉ lệ đó); **không** chặn chọn. Ảnh thiếu kích thước → "Chưa kiểm được tỉ lệ". Sai → `TypeError` lúc `open()`. **Không** lấy từ defaults — [Sửa ảnh](../guides/media-picker-image-edit.md) |
 | `selection.minSize` | `{ width?: number, height?: number }` \| `null` | — | 0.117.0: ảnh nhỏ hơn (hoặc thiếu kích thước cần kiểm) vẫn hiện nhưng **không chọn được**. Mỗi trục là số nguyên 1–100000, cần ít nhất một trục; trục chỉ được bỏ khi vắng / `undefined` (`width: null` là sai); sai → `TypeError` lúc `open()`. Chỉ áp cho `kind === 'image'`. **Không** lấy từ defaults — [Kích thước tối thiểu](../guides/media-picker-crop-and-gates.md#kích-thước-tối-thiểu--selectionminsize-01170) |
 | `initialQuery` / `initialFilters` | `string` / `Record<string, FilterValue>` | `''` / `{}` | |
 | `context` | `unknown` | — | Chuyển nguyên vào mọi lời gọi adapter |
@@ -201,7 +202,8 @@ interface SelectedMedia {
     altText: string;              // = asset.defaultAltText ?? ''
     crop: CropValue | null;       // 0.35: chỉ từ bước cắt; null = không cắt / toàn ảnh / không bật crop
     focalPoint: { x: number; y: number } | null;   // 0.35: chỉ khi crop.allowFocalPoint
-    derivedFromAssetId?: string;  // 0.119: chỉ khi crop.output 'new-asset' — id ảnh nguồn (assetId = ảnh đã cắt)
+    derivedFromAssetId?: string;  // 0.119: chỉ khi crop.output 'new-asset' — id ảnh nguồn (assetId = ảnh đã cắt);
+                                  // 0.161: cả ảnh tạo bằng "Sửa ảnh" trong phiên này
   };
 }
 
@@ -277,6 +279,7 @@ per-asset không tắt**:
 | `delete` | **`false`** | `delete` | Nút "Xoá" |
 | `downloadOriginal` | **`false`** | `download` | Nút "Tải về" |
 | `copyLink` | **`false`** | — | Nút "Copy link" |
+| `editImage` (0.161) | `!!adapter.createDerivative` | `createDerivative` | Nút "Sửa ảnh" trong chi tiết (chỉ ảnh sẵn sàng có `urls.preview` an toàn; không cho SVG / GIF). Per-asset `false` ẩn riêng ảnh đó — [Sửa ảnh](../guides/media-picker-image-edit.md) |
 | `collections` (0.66) | `!!adapter.collections` | `collections` | Dải bộ sưu tập + gửi `collectionId`. `capabilities.collections: false` **do site đặt rõ** tắt dù có method, và thắng cả `initialCollection`. Giá trị `false` chỉ vì adapter thiếu method thì **không** chặn `initialCollection`. Cờ của **phiên**: `asset.capabilities.collections` bị bỏ qua |
 
 `asset.capabilities` chỉ **thu hẹp** (đặt `true` không mở được thứ top-level đã tắt). Ẩn nút **không phải** phân quyền:
