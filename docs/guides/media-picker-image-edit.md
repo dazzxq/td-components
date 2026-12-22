@@ -143,7 +143,10 @@ Kiểm trên sharp 0.35 / libvips 8.18: hình học khớp từng pixel; điều
 ```js
 import sharp from 'sharp';
 
-const LIMIT = { limitInputPixels: 50_000_000 };
+const MAX_BYTES = 25 * 1024 * 1024;                 // file nguồn tối đa (kiểm TRƯỚC khi giải mã)
+const LIMIT = { limitInputPixels: 50_000_000 };      // pixel đầu vào tối đa (ảnh ra không lớn hơn: chỉ xoay / lật / cắt)
+const FORMATS = new Set(['jpeg', 'png', 'webp']);    // định dạng ra do SERVER chọn, không lấy từ request
+sharp.concurrency(1);                                // + hàng đợi có giới hạn và timeout ở tầng ứng dụng
 const sat = (s) => [
   [0.213 + 0.787 * s, 0.715 - 0.715 * s, 0.072 - 0.072 * s],
   [0.213 - 0.213 * s, 0.715 + 0.285 * s, 0.072 - 0.072 * s],
@@ -156,6 +159,8 @@ const settle = async (img) => {
 };
 
 export async function render(input, e, { format }) {
+  if (!FORMATS.has(format)) throw new Error('unsupported output format');
+  if (input.length > MAX_BYTES) throw new Error('too large');
   const meta = await sharp(input, LIMIT).metadata();
   if (!['jpeg', 'png', 'webp'].includes(meta.format) || (meta.pages ?? 1) > 1) throw new Error('unsupported');
 
@@ -208,8 +213,18 @@ function td_sat_matrix(float $s): array {
 
 /** @param string $format 'JPEG' | 'PNG' | 'WEBP' */
 function td_render_derivative(string $blob, array $e, string $format): string {
+    if (!in_array($format, ['JPEG', 'PNG', 'WEBP'], true)) {         // định dạng ra do SERVER chọn, không lấy từ request
+        throw new RuntimeException('unsupported output format');
+    }
+    if (strlen($blob) > 25 * 1024 * 1024) {                          // file nguồn tối đa, kiểm TRƯỚC khi giải mã
+        throw new RuntimeException('too large');
+    }
     $im = new Imagick();
-    $im->setResourceLimit(Imagick::RESOURCETYPE_AREA, 50_000_000);   // cùng với memory / time limit
+    $im->setResourceLimit(Imagick::RESOURCETYPE_AREA, 50_000_000);   // pixel đầu vào tối đa
+    $im->setResourceLimit(Imagick::RESOURCETYPE_MEMORY, 256 * 1024 * 1024);
+    $im->setResourceLimit(Imagick::RESOURCETYPE_DISK, 1024 * 1024 * 1024);
+    $im->setResourceLimit(Imagick::RESOURCETYPE_TIME, 20);           // giây
+    $im->setResourceLimit(Imagick::RESOURCETYPE_THREAD, 1);
     $im->readImageBlob($blob);
     if ($im->getNumberImages() > 1 || !in_array($im->getImageFormat(), ['JPEG', 'PNG', 'WEBP'], true)) {
         throw new RuntimeException('unsupported');                   // ảnh động / định dạng lạ
@@ -265,7 +280,7 @@ GD không có phép bão hoà theo ma trận trên. Bản dựng bằng GD sẽ 
 
 - **Quyền**: người gọi được xem *và* sửa / tạo asset từ `sourceAssetId`; trả cùng một lỗi cho "không có" và "không được phép" để không lộ asset riêng tư. CSRF / 2FA như các endpoint ghi khác.
 - **Chỉ nhận ảnh raster tĩnh**: từ chối SVG, GIF / WebP / APNG nhiều khung, định dạng lạ. Kiểm bằng magic byte / metadata của thư viện ảnh, không tin phần mở rộng hay mime từ client.
-- **Giới hạn**: số pixel đầu vào và đầu ra, bộ nhớ, thời gian, kích thước file, số lần gọi / người / phút — cùng checklist với [Biến thể ảnh đã cắt](media-renditions.md) và [Giới hạn khi upload ảnh](image-upload-limits.md).
+- **Giới hạn**: số pixel đầu vào và đầu ra, bộ nhớ, thời gian, kích thước file, số lần gọi / người / phút, số job chạy đồng thời (hàng đợi có giới hạn). Hai công thức ở trên chỉ minh hoạ phần giới hạn trong thư viện ảnh (byte, pixel, bộ nhớ / đĩa / thời gian của Imagick, `sharp.concurrency`); rate limit, timeout của request và hàng đợi là việc của endpoint. Định dạng ra luôn do server chọn từ danh sách cho phép — cùng checklist với [Biến thể ảnh đã cắt](media-renditions.md) và [Giới hạn khi upload ảnh](image-upload-limits.md).
 - **Validate `edits`** nghiêm ở trên; không bao giờ nối giá trị của `edits` vào lệnh shell hay đường dẫn.
 - **Chuẩn hoá EXIF trước, bỏ metadata sau** (GPS, bản xem trước nhúng): file ra không mang metadata của nguồn trừ khi site chủ ý giữ.
 - **Asset mới = bản ghi mới**: id mới, cùng chủ sở hữu / album theo chính sách site, ghi `derivedFromAssetId`. Dedup SHA-256 nếu site có: kết quả trùng file đã có có thể trả asset cũ — kit vẫn chấp nhận (id khác `sourceAssetId`).
