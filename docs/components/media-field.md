@@ -317,6 +317,7 @@ Tuỳ chọn PHP `required_ratio` (0.161.0) in `required-ratio`. Favicon (server
 ```php
 <?= td_media_field('favicon', $site->favicon_id, ['label' => 'Favicon', 'aspect_ratio' => '1', 'required_ratio' => '1', 'usage' => true]) ?>
 ```
+
 HTML cũ còn cache với marker `media-field@1` (cây có `__actions` / `__replace`) bị cổng SSR từ chối → field **render lại an toàn** (giữ value / alt đang gõ / focus).
 
 PHP in nhãn **tiếng Việt mặc định** (`Td::MEDIA_FIELD_LABELS`). Site đổi `TdMediaField.labels` (ví dụ tiếng Anh) → chữ

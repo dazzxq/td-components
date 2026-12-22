@@ -80,7 +80,7 @@ Thứ tự **chuẩn** (server làm đúng thứ tự này):
 <a id="mpie-result"></a>
 ## Kết quả server phải trả
 
-`createDerivative` trả một `MediaAsset` (cùng hình dạng như `list` / `get`), và kit **từ chối kết quả** (lỗi "invalid result", không đổi gì trong picker) nếu:
+`createDerivative` trả một `MediaAsset` (cùng hình dạng như `list` / `get`), và kit **từ chối kết quả** (coi như lỗi: hiện nhãn `editError`, một cảnh báo console, không đổi gì trong picker) nếu:
 
 - `kind` không phải `'image'`, hoặc `width` / `height` không phải số nguyên dương;
 - `id` **trùng** `sourceAssetId` (kết quả luôn là asset mới; ảnh gốc không bị ghi đè).

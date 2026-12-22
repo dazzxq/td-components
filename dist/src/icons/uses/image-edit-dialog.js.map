@@ -1,0 +1,6 @@
+{
+  "version": 3,
+  "sources": ["../../../../src/icons/uses/image-edit-dialog.js"],
+  "mappings": "AAEA,OAAS,oBAAAA,MAAwB,qBACjC,OAAOC,MAAa,mBACpB,OAAOC,MAAW,iBAClB,OAAOC,MAAuB,6BAC9B,OAAOC,MAAkB,wBACzB,OAAOC,MAAiB,uBAExBL,EAAiB,CAAE,MAASC,EAAS,IAAOC,EAAO,kBAAmBC,EAAmB,aAAcC,EAAc,YAAaC,CAAY,CAAC",
+  "names": ["installCoreIcons", "i_close", "i_eye", "i_move_horizontal", "i_rotate_ccw", "i_rotate_cw"]
+}

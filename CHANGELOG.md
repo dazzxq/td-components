@@ -7,6 +7,18 @@ All notable changes to **td-components** are documented here.
 ### Docs
 - Docs: tổ chức lại docs (AGENTS.md, docs-standard.md, lớp QA, roadmap Now/Next/Later, dọn plans).
 
+## 0.161.0
+
+Owner (dcms2, ô favicon): sửa ảnh ngay trong media picker trước khi chèn + gợi ý tỉ lệ bắt buộc.
+
+### Added
+- **media-picker: "Sửa ảnh" trước "Chèn" (ADR 0060).** Nút "Sửa ảnh" ở chi tiết ảnh mở hộp thoại lồng (vỏ của hộp cắt, full-sheet dưới 720px) với ba công cụ: **Cắt** (tỉ lệ của chỗ dùng đứng đầu nếu có, rồi Tự do, 1:1, 4:3, 3:2, 16:9), **Xoay/Lật** (xoay 90° trái / phải, lật ngang / dọc) và **Điều chỉnh** (Độ sáng, Tương phản, Độ bão hoà −100…+100, đặt lại từng thanh / tất cả, giữ "Ảnh gốc" để so sánh). "Lưu thành ảnh mới" gọi method adapter **tuỳ chọn** `createDerivative({ sourceAssetId, edits, signal, context })` với công thức `ImageEditsV1` (`rotate` tuyệt đối, `flip`, `crop` chuẩn hoá trên ảnh đã xoay + lật, `adjustments` là hệ số [0, 2], trung tính 1); server tạo pixel và trả về **asset mới** (`id` khác ảnh nguồn, `kind: 'image'`, `width` / `height` nguyên dương, sai → lỗi, không đổi gì), asset mới vào đầu lưới và được chọn thay ảnh nguồn; `usage.derivedFromAssetId` = id ảnh nguồn. Ảnh gốc không bao giờ bị ghi đè. Kit không tạo pixel (ADR 0015 giữ nguyên): xem trước chỉ là CSS `transform` + `filter` qua CSSOM, CSP strict. Capability `editImage` (suy ra từ method, `capabilities.editImage: false` tắt; per-asset chỉ thu hẹp); ẩn cho video / file / SVG / GIF. `<td-cropper>` công khai không đổi.
+- **media-picker: `selection.aspectRatio` + td-media-field `required-ratio` / `requiredRatio`.** Tỉ lệ server cần (số 0.01–100, sai → `TypeError` lúc `open()`, không lấy từ defaults): ảnh lệch quá 1 % hiện "Ảnh chưa đúng tỉ lệ 1:1" + nút "Cắt thành 1:1" mở thẳng trình sửa ảnh với tỉ lệ đó; ảnh thiếu kích thước → "Chưa kiểm được tỉ lệ". Chỉ là gợi ý, **không** chặn chọn và không ép bước cắt sau "Chèn". td-media-field: thuộc tính riêng `required-ratio` (độc lập với `aspect-ratio` của khung; sai → bỏ qua + một cảnh báo); PHP `td_media_field` option `required_ratio`.
+- Docs: [ADR 0060](docs/internal/decisions/0060-media-picker-image-edit.md), hướng dẫn [Sửa ảnh trước khi chèn + công thức server](docs/guides/media-picker-image-edit.md) (thứ tự thao tác, công thức Filter Effects, sharp / Imagick, GD không tương đương, việc server phải làm) + fixture `test/fixtures/image-edits-v1.json` cho test phía server.
+
+### Không đổi
+- Bước cắt sau "Chèn" (`crop`) và `createCropDerivative` (`crop.output: 'new-asset'`) giữ nguyên hành vi; hai method không thay thế nhau. Adapter không có `createDerivative` → không có nút, picker như cũ.
+
 ## 0.160.2
 
 dcms2: sửa khung rỗng của td-media-field hiện skeleton nhấp nháy mãi sau khi gỡ ảnh.

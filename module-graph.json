@@ -283,6 +283,20 @@
       "src/utils/scroll-lock.js",
       "src/utils/transition.js"
     ],
+    "src/feedback/image-edit-dialog.js": [
+      "src/feedback/crop-dialog.js",
+      "src/feedback/dialog-layer.js",
+      "src/form/button-busy.js",
+      "src/form/td-cropper.js",
+      "src/form/td-slider.js",
+      "src/icons/icon-runtime.js",
+      "src/icons/uses/image-edit-dialog.js",
+      "src/utils/breakpoints-internal.js",
+      "src/utils/crop-geometry.js",
+      "src/utils/image-edit-geometry.js",
+      "src/utils/layers.js",
+      "src/utils/media-field-model.js"
+    ],
     "src/feedback/media-picker-batch.js": [],
     "src/feedback/media-picker-drop.js": [
       "src/feedback/media-picker-batch.js",
@@ -377,6 +391,7 @@
       "src/display/td-pagination.js",
       "src/feedback/crop-dialog.js",
       "src/feedback/dialog-layer.js",
+      "src/feedback/image-edit-dialog.js",
       "src/feedback/media-picker-drop.js",
       "src/feedback/media-picker-fields.js",
       "src/feedback/media-picker-filters.js",
@@ -393,6 +408,7 @@
       "src/icons/uses/td-media-picker.js",
       "src/utils/breakpoints.js",
       "src/utils/dom-utils.js",
+      "src/utils/image-edit-geometry.js",
       "src/utils/image-resize.js",
       "src/utils/keyboard-viewport.js",
       "src/utils/layers.js",
@@ -538,6 +554,7 @@
       "src/icons/icon-runtime.js",
       "src/icons/uses/td-cropper.js",
       "src/utils/crop-geometry.js",
+      "src/utils/image-edit-geometry.js",
       "src/utils/media-field-model.js",
       "src/utils/media-url.js"
     ],
@@ -1009,6 +1026,14 @@
       "src/icons/core/close.js",
       "src/icons/icon-runtime.js"
     ],
+    "src/icons/uses/image-edit-dialog.js": [
+      "src/icons/core/close.js",
+      "src/icons/core/eye.js",
+      "src/icons/core/move-horizontal.js",
+      "src/icons/core/rotate-ccw.js",
+      "src/icons/core/rotate-cw.js",
+      "src/icons/icon-runtime.js"
+    ],
     "src/icons/uses/media-picker-drop.js": [
       "src/icons/core/close.js",
       "src/icons/core/error.js",
@@ -1177,6 +1202,7 @@
       "src/icons/core/back.js",
       "src/icons/core/check.js",
       "src/icons/core/close.js",
+      "src/icons/core/crop.js",
       "src/icons/core/file.js",
       "src/icons/core/filter.js",
       "src/icons/core/image.js",
@@ -1392,6 +1418,7 @@
       "src/icons/icon-search-schema.js"
     ],
     "src/utils/image-bytes.js": [],
+    "src/utils/image-edit-geometry.js": [],
     "src/utils/image-metadata.js": [
       "src/utils/image-bytes.js"
     ],
@@ -1418,7 +1445,8 @@
       "src/utils/media-url.js"
     ],
     "src/utils/media-picker-core.js": [
-      "src/utils/crop-geometry.js"
+      "src/utils/crop-geometry.js",
+      "src/utils/image-edit-geometry.js"
     ],
     "src/utils/media-selection-group.js": [
       "src/utils/layers.js"
