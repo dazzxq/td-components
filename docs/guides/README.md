@@ -33,6 +33,7 @@ Mục lục các how-to (làm xong một việc cụ thể). Một dòng mỗi t
 - [Media picker: cắt ảnh, kích thước tối thiểu, cổng trước khi chèn](media-picker-crop-and-gates.md)
 - [Media picker: chuyển từ dcms2 sang td](media-picker-from-dcms2.md)
 - [Media picker: phân trang (cursor, số trang, tải thêm)](media-picker-pagination.md)
+- [Media picker: sửa ảnh trước khi chèn (cắt, xoay, chỉnh màu) + công thức server](media-picker-image-edit.md)
 - [Media picker: chọn đơn / nhiều, xoá, tải về, copy link](media-picker-selection-actions.md)
 - [Media picker: tải lên (file, URL, thả file, hàng loạt)](media-picker-upload.md)
 - [Biến thể ảnh đã cắt: site phải làm gì](media-renditions.md)

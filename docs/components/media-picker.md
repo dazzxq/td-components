@@ -508,6 +508,7 @@ Các mục dưới đây đã chuyển khỏi trang tra cứu này (mỗi sự t
 
 - [Media field](media-field.md) · [Cropper](cropper.md) · [Media grid](media-grid.md) · [Dropzone](dropzone.md) · [Modal](modal.md) ·
   [Pagination](pagination.md) · [Copy](copy.md) · [Giới hạn khi upload ảnh](../guides/image-upload-limits.md)
+- [Sửa ảnh trước khi chèn + công thức server](../guides/media-picker-image-edit.md)
 - [Hook › TdMediaPicker](../customization/hooks.md#tdmediapicker) · [CSP](../guides/csp.md) · [Bảo mật](../guides/security.md)
 - [ADR 0013](../internal/decisions/0013-media-picker-boundary.md) (kèm "Bổ sung v0.33", "Bổ sung v0.35", "Bổ sung v0.66") ·
   [security-model › Media picker](../internal/security-model.md#6-media-picker--media-field)

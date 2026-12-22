@@ -66,3 +66,4 @@ và cách đổi quyết định: [docs-standard.md](../docs-standard.md#adr).
 | [0057](0057-button-label-helper.md) | `setButtonLabel`: đổi chữ nút `.td-btn` bằng hàm công khai, chỉ text (Amends 0043) | Accepted 2026-12-13 |
 | [0058](0058-field-error-helper.md) | `setFieldError` / `setFieldNote` cho field không host + `td_field_label()` (dùng lại error contract, chỉ text) | Accepted 2026-12-13 |
 | [0059](0059-button-density.md) | `density` (`compact` / `field`) của `td-button` / `td-action-button`: số đo desktop hoặc cao bằng ô nhập trên con trỏ thô, opt-in từng instance (Amends 0019, 0051) | Accepted 2026-12-17 |
+| [0060](0060-media-picker-image-edit.md) | Media picker "Sửa ảnh": chỉnh ảnh trong picker trước khi chèn, kết quả là ảnh mới do server tạo từ công thức `ImageEditsV1` (Amends 0013) | Accepted 2026-12-23 |

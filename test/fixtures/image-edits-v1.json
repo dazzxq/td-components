@@ -1,0 +1,908 @@
+{
+  "$comment": "Contract fixtures for ImageEditsV1 (docs/guides/media-picker-image-edit.md). Expected pixel values come from the Filter Effects Module Level 1 formulas: order brightness, contrast, saturate; each step clamped to [0,1]; rounded once at the end with Math.round(v * 255). src/utils/image-edits-v1-fixtures.test.js recomputes every value with an independent reference implementation. Server implementations (sharp, Imagick) should reproduce these within +/-1 per channel.",
+  "schema": "ImageEditsV1",
+  "version": 1,
+  "rounding": {
+    "clamp": "each step to [0,1]",
+    "round": "once at the end, Math.round(v * 255), half up",
+    "tolerance": "servers: +/-1 per channel"
+  },
+  "cases": [
+    {
+      "name": "neutral is identity",
+      "edits": {
+        "v": 1,
+        "rotate": 0,
+        "flip": {
+          "horizontal": false,
+          "vertical": false
+        },
+        "crop": null,
+        "adjustments": {
+          "brightness": 1,
+          "contrast": 1,
+          "saturation": 1
+        }
+      },
+      "pixels": [
+        {
+          "input": [
+            0,
+            0,
+            0
+          ],
+          "expected": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "input": [
+            255,
+            255,
+            255
+          ],
+          "expected": [
+            255,
+            255,
+            255
+          ]
+        },
+        {
+          "input": [
+            200,
+            100,
+            50
+          ],
+          "expected": [
+            200,
+            100,
+            50
+          ]
+        },
+        {
+          "input": [
+            17,
+            130,
+            243
+          ],
+          "expected": [
+            17,
+            130,
+            243
+          ]
+        }
+      ]
+    },
+    {
+      "name": "brightness 1.5 clamps highlights",
+      "edits": {
+        "v": 1,
+        "rotate": 0,
+        "flip": {
+          "horizontal": false,
+          "vertical": false
+        },
+        "crop": null,
+        "adjustments": {
+          "brightness": 1.5,
+          "contrast": 1,
+          "saturation": 1
+        }
+      },
+      "pixels": [
+        {
+          "input": [
+            100,
+            100,
+            100
+          ],
+          "expected": [
+            150,
+            150,
+            150
+          ]
+        },
+        {
+          "input": [
+            200,
+            100,
+            50
+          ],
+          "expected": [
+            255,
+            150,
+            75
+          ]
+        },
+        {
+          "input": [
+            10,
+            20,
+            30
+          ],
+          "expected": [
+            15,
+            30,
+            45
+          ]
+        }
+      ]
+    },
+    {
+      "name": "brightness 0.5 halves",
+      "edits": {
+        "v": 1,
+        "rotate": 0,
+        "flip": {
+          "horizontal": false,
+          "vertical": false
+        },
+        "crop": null,
+        "adjustments": {
+          "brightness": 0.5,
+          "contrast": 1,
+          "saturation": 1
+        }
+      },
+      "pixels": [
+        {
+          "input": [
+            200,
+            100,
+            50
+          ],
+          "expected": [
+            100,
+            50,
+            25
+          ]
+        },
+        {
+          "input": [
+            255,
+            255,
+            255
+          ],
+          "expected": [
+            128,
+            128,
+            128
+          ]
+        }
+      ]
+    },
+    {
+      "name": "brightness 0 is black",
+      "edits": {
+        "v": 1,
+        "rotate": 0,
+        "flip": {
+          "horizontal": false,
+          "vertical": false
+        },
+        "crop": null,
+        "adjustments": {
+          "brightness": 0,
+          "contrast": 1,
+          "saturation": 1
+        }
+      },
+      "pixels": [
+        {
+          "input": [
+            200,
+            100,
+            50
+          ],
+          "expected": [
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "name": "contrast 1.5 pivots on mid-grey",
+      "edits": {
+        "v": 1,
+        "rotate": 0,
+        "flip": {
+          "horizontal": false,
+          "vertical": false
+        },
+        "crop": null,
+        "adjustments": {
+          "brightness": 1,
+          "contrast": 1.5,
+          "saturation": 1
+        }
+      },
+      "pixels": [
+        {
+          "input": [
+            128,
+            128,
+            128
+          ],
+          "expected": [
+            128,
+            128,
+            128
+          ]
+        },
+        {
+          "input": [
+            200,
+            100,
+            50
+          ],
+          "expected": [
+            236,
+            86,
+            11
+          ]
+        },
+        {
+          "input": [
+            40,
+            60,
+            80
+          ],
+          "expected": [
+            0,
+            26,
+            56
+          ]
+        }
+      ]
+    },
+    {
+      "name": "contrast 0.5 compresses toward mid-grey",
+      "edits": {
+        "v": 1,
+        "rotate": 0,
+        "flip": {
+          "horizontal": false,
+          "vertical": false
+        },
+        "crop": null,
+        "adjustments": {
+          "brightness": 1,
+          "contrast": 0.5,
+          "saturation": 1
+        }
+      },
+      "pixels": [
+        {
+          "input": [
+            0,
+            0,
+            0
+          ],
+          "expected": [
+            64,
+            64,
+            64
+          ]
+        },
+        {
+          "input": [
+            255,
+            255,
+            255
+          ],
+          "expected": [
+            191,
+            191,
+            191
+          ]
+        },
+        {
+          "input": [
+            200,
+            100,
+            50
+          ],
+          "expected": [
+            164,
+            114,
+            89
+          ]
+        }
+      ]
+    },
+    {
+      "name": "contrast 0 is flat mid-grey (127.5 rounds up to 128)",
+      "edits": {
+        "v": 1,
+        "rotate": 0,
+        "flip": {
+          "horizontal": false,
+          "vertical": false
+        },
+        "crop": null,
+        "adjustments": {
+          "brightness": 1,
+          "contrast": 0,
+          "saturation": 1
+        }
+      },
+      "pixels": [
+        {
+          "input": [
+            0,
+            0,
+            0
+          ],
+          "expected": [
+            128,
+            128,
+            128
+          ]
+        },
+        {
+          "input": [
+            255,
+            255,
+            255
+          ],
+          "expected": [
+            128,
+            128,
+            128
+          ]
+        },
+        {
+          "input": [
+            200,
+            100,
+            50
+          ],
+          "expected": [
+            128,
+            128,
+            128
+          ]
+        }
+      ]
+    },
+    {
+      "name": "saturation 0 is luma grey",
+      "edits": {
+        "v": 1,
+        "rotate": 0,
+        "flip": {
+          "horizontal": false,
+          "vertical": false
+        },
+        "crop": null,
+        "adjustments": {
+          "brightness": 1,
+          "contrast": 1,
+          "saturation": 0
+        }
+      },
+      "pixels": [
+        {
+          "input": [
+            200,
+            100,
+            50
+          ],
+          "expected": [
+            118,
+            118,
+            118
+          ]
+        },
+        {
+          "input": [
+            255,
+            0,
+            0
+          ],
+          "expected": [
+            54,
+            54,
+            54
+          ]
+        },
+        {
+          "input": [
+            0,
+            0,
+            255
+          ],
+          "expected": [
+            18,
+            18,
+            18
+          ]
+        }
+      ]
+    },
+    {
+      "name": "saturation 2 boosts chroma",
+      "edits": {
+        "v": 1,
+        "rotate": 0,
+        "flip": {
+          "horizontal": false,
+          "vertical": false
+        },
+        "crop": null,
+        "adjustments": {
+          "brightness": 1,
+          "contrast": 1,
+          "saturation": 2
+        }
+      },
+      "pixels": [
+        {
+          "input": [
+            200,
+            100,
+            50
+          ],
+          "expected": [
+            255,
+            82,
+            0
+          ]
+        },
+        {
+          "input": [
+            120,
+            130,
+            140
+          ],
+          "expected": [
+            111,
+            131,
+            151
+          ]
+        },
+        {
+          "input": [
+            255,
+            0,
+            0
+          ],
+          "expected": [
+            255,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "name": "saturation 0.5 halves chroma",
+      "edits": {
+        "v": 1,
+        "rotate": 0,
+        "flip": {
+          "horizontal": false,
+          "vertical": false
+        },
+        "crop": null,
+        "adjustments": {
+          "brightness": 1,
+          "contrast": 1,
+          "saturation": 0.5
+        }
+      },
+      "pixels": [
+        {
+          "input": [
+            200,
+            100,
+            50
+          ],
+          "expected": [
+            159,
+            109,
+            84
+          ]
+        },
+        {
+          "input": [
+            0,
+            255,
+            0
+          ],
+          "expected": [
+            91,
+            219,
+            91
+          ]
+        }
+      ]
+    },
+    {
+      "name": "order brightness then contrast then saturate",
+      "edits": {
+        "v": 1,
+        "rotate": 0,
+        "flip": {
+          "horizontal": false,
+          "vertical": false
+        },
+        "crop": null,
+        "adjustments": {
+          "brightness": 1.2,
+          "contrast": 1.3,
+          "saturation": 1.5
+        }
+      },
+      "pixels": [
+        {
+          "input": [
+            200,
+            100,
+            50
+          ],
+          "expected": [
+            255,
+            106,
+            0
+          ]
+        },
+        {
+          "input": [
+            90,
+            120,
+            200
+          ],
+          "expected": [
+            80,
+            150,
+            255
+          ]
+        },
+        {
+          "input": [
+            10,
+            10,
+            10
+          ],
+          "expected": [
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "name": "clamp between steps matters (brightness 2 then contrast 0.5)",
+      "edits": {
+        "v": 1,
+        "rotate": 0,
+        "flip": {
+          "horizontal": false,
+          "vertical": false
+        },
+        "crop": null,
+        "adjustments": {
+          "brightness": 2,
+          "contrast": 0.5,
+          "saturation": 1
+        }
+      },
+      "pixels": [
+        {
+          "input": [
+            200,
+            100,
+            50
+          ],
+          "expected": [
+            191,
+            164,
+            114
+          ]
+        },
+        {
+          "input": [
+            60,
+            60,
+            60
+          ],
+          "expected": [
+            124,
+            124,
+            124
+          ]
+        }
+      ]
+    },
+    {
+      "name": "clamp between steps matters (contrast 2 then saturate 0)",
+      "edits": {
+        "v": 1,
+        "rotate": 0,
+        "flip": {
+          "horizontal": false,
+          "vertical": false
+        },
+        "crop": null,
+        "adjustments": {
+          "brightness": 1,
+          "contrast": 2,
+          "saturation": 0
+        }
+      },
+      "pixels": [
+        {
+          "input": [
+            200,
+            100,
+            50
+          ],
+          "expected": [
+            106,
+            106,
+            106
+          ]
+        },
+        {
+          "input": [
+            60,
+            150,
+            90
+          ],
+          "expected": [
+            127,
+            127,
+            127
+          ]
+        }
+      ]
+    }
+  ],
+  "schemaOnly": [
+    {
+      "name": "rotate 90 + flip horizontal + crop in oriented space",
+      "edits": {
+        "v": 1,
+        "rotate": 90,
+        "flip": {
+          "horizontal": true,
+          "vertical": false
+        },
+        "crop": {
+          "normalized": {
+            "x": 0.25,
+            "y": 0,
+            "width": 0.5,
+            "height": 1
+          }
+        },
+        "adjustments": {
+          "brightness": 1,
+          "contrast": 1,
+          "saturation": 1
+        }
+      }
+    },
+    {
+      "name": "whole image 270 + both flips",
+      "edits": {
+        "v": 1,
+        "rotate": 270,
+        "flip": {
+          "horizontal": true,
+          "vertical": true
+        },
+        "crop": null,
+        "adjustments": {
+          "brightness": 1.1,
+          "contrast": 0.9,
+          "saturation": 1.2
+        }
+      }
+    }
+  ],
+  "invalid": [
+    {
+      "name": "v is not 1",
+      "edits": {
+        "v": 2,
+        "rotate": 0,
+        "flip": {
+          "horizontal": false,
+          "vertical": false
+        },
+        "crop": null,
+        "adjustments": {
+          "brightness": 1,
+          "contrast": 1,
+          "saturation": 1
+        }
+      }
+    },
+    {
+      "name": "rotate 45",
+      "edits": {
+        "v": 1,
+        "rotate": 45,
+        "flip": {
+          "horizontal": false,
+          "vertical": false
+        },
+        "crop": null,
+        "adjustments": {
+          "brightness": 1,
+          "contrast": 1,
+          "saturation": 1
+        }
+      }
+    },
+    {
+      "name": "rotate -90 (must be absolute clockwise 0|90|180|270)",
+      "edits": {
+        "v": 1,
+        "rotate": -90,
+        "flip": {
+          "horizontal": false,
+          "vertical": false
+        },
+        "crop": null,
+        "adjustments": {
+          "brightness": 1,
+          "contrast": 1,
+          "saturation": 1
+        }
+      }
+    },
+    {
+      "name": "flip missing a key",
+      "edits": {
+        "v": 1,
+        "rotate": 0,
+        "flip": {
+          "horizontal": true
+        },
+        "crop": null,
+        "adjustments": {
+          "brightness": 1,
+          "contrast": 1,
+          "saturation": 1
+        }
+      }
+    },
+    {
+      "name": "crop outside the image",
+      "edits": {
+        "v": 1,
+        "rotate": 0,
+        "flip": {
+          "horizontal": false,
+          "vertical": false
+        },
+        "crop": {
+          "normalized": {
+            "x": 0.6,
+            "y": 0,
+            "width": 0.6,
+            "height": 1
+          }
+        },
+        "adjustments": {
+          "brightness": 1,
+          "contrast": 1,
+          "saturation": 1
+        }
+      }
+    },
+    {
+      "name": "crop zero width",
+      "edits": {
+        "v": 1,
+        "rotate": 0,
+        "flip": {
+          "horizontal": false,
+          "vertical": false
+        },
+        "crop": {
+          "normalized": {
+            "x": 0,
+            "y": 0,
+            "width": 0,
+            "height": 1
+          }
+        },
+        "adjustments": {
+          "brightness": 1,
+          "contrast": 1,
+          "saturation": 1
+        }
+      }
+    },
+    {
+      "name": "brightness above 2",
+      "edits": {
+        "v": 1,
+        "rotate": 0,
+        "flip": {
+          "horizontal": false,
+          "vertical": false
+        },
+        "crop": null,
+        "adjustments": {
+          "brightness": 2.1,
+          "contrast": 1,
+          "saturation": 1
+        }
+      }
+    },
+    {
+      "name": "saturation negative",
+      "edits": {
+        "v": 1,
+        "rotate": 0,
+        "flip": {
+          "horizontal": false,
+          "vertical": false
+        },
+        "crop": null,
+        "adjustments": {
+          "brightness": 1,
+          "contrast": 1,
+          "saturation": -0.1
+        }
+      }
+    },
+    {
+      "name": "contrast is a string",
+      "edits": {
+        "v": 1,
+        "rotate": 0,
+        "flip": {
+          "horizontal": false,
+          "vertical": false
+        },
+        "crop": null,
+        "adjustments": {
+          "brightness": 1,
+          "contrast": "1",
+          "saturation": 1
+        }
+      }
+    },
+    {
+      "name": "unknown top-level key",
+      "edits": {
+        "v": 1,
+        "rotate": 0,
+        "flip": {
+          "horizontal": false,
+          "vertical": false
+        },
+        "crop": null,
+        "adjustments": {
+          "brightness": 1,
+          "contrast": 1,
+          "saturation": 1
+        },
+        "exposure": 1
+      }
+    },
+    {
+      "name": "missing adjustments",
+      "edits": {
+        "v": 1,
+        "rotate": 0,
+        "flip": {
+          "horizontal": false,
+          "vertical": false
+        },
+        "crop": null
+      }
+    }
+  ]
+}
