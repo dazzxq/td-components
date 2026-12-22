@@ -189,7 +189,8 @@ Also v0.160.1: `td-media-picker.current-strip` (single picker, `initialIds` off 
 
 Also v0.161.0: `td-media-picker.ratio-hint` (`selection.aspectRatio: 1` on a 3:2 image: the detail note `.td-media-picker__ratio-note`
 + "Cắt thành 1:1" + the "Sửa ảnh" action) / `image-edit` (the image editor `.td-image-edit` nested over the picker, adjust tool,
-brightness +30: the CSSOM `filter` preview on `.td-cropper__img`, tool bar, panel, footer).
+brightness +30: the CSSOM `filter` preview on `.td-cropper__img`, tool bar, panel, footer); `margin-left` / `grid-template-columns` excluded
+(the compare button's auto margin and the adjust row's auto columns follow the label text, font metrics differ between mac and Linux CI).
 
 ### td-page-actions (v0.96.0, new component — module `/src/display/td-page-actions.js`)
 States: `default` (720px row: 2 secondaries, one `data-td-in-menu` action that lives only in "…", the primary last),

@@ -5965,7 +5965,12 @@
         ".td-image-edit .td-crop-dialog__footer"
       ],
       "settle": 600,
-      "selectorNote": "v0.161.0: the image editor (nested over the picker), adjust tool with brightness +30 (the CSSOM filter preview); tool bar, panels, footer"
+      "selectorNote": "v0.161.0: the image editor (nested over the picker), adjust tool with brightness +30 (the CSSOM filter preview); tool bar, panels, footer",
+      "excludeProps": [
+        "margin-left",
+        "grid-template-columns"
+      ],
+      "excludeNote": "the compare button's auto margin and the adjust row's auto columns follow the label text widths (font metrics differ between mac and Linux CI)"
     },
     {
       "state": "collections",
