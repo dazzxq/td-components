@@ -7,6 +7,13 @@ All notable changes to **td-components** are documented here.
 ### Docs
 - Docs: tổ chức lại docs (AGENTS.md, docs-standard.md, lớp QA, roadmap Now/Next/Later, dọn plans).
 
+## 0.160.2
+
+dcms2: sửa khung rỗng của td-media-field hiện skeleton nhấp nháy mãi sau khi gỡ ảnh.
+
+### Sửa lỗi / Fixed
+- **td-media-field: sau "Gỡ" hoặc `setSelection(null)` khung rỗng không còn hiện skeleton shimmer mãi (dcms2).** Khi một ảnh xem trước rời khỏi field (đã tải xong hoặc đang chờ tải), `PreviewThumbs.sync()` nhả ảnh và gỡ class `is-thumb-loaded` / `is-thumb-failed` khỏi ô nhưng giữ `data-td-thumb-cell`; nút `.td-media-field__open` được dùng lại nên thành "ô chưa tải" và khớp luật skeleton của `thumb.css` vĩnh viễn. Giờ `sync()` gỡ luôn `data-td-thumb-cell` cùng lúc nhả ảnh; ô nào còn ảnh hiện tại vẫn được đánh dấu lại ngay sau đó, nên giá trị / `preview-src` mới sau khi gỡ vẫn được loader nhận và tải bình thường. `td-media-gallery` dùng chung đường code (bỏ item không đổi hành vi). Test mới `src/form/td-v1602-media-field-remove-shimmer.engines.browser-test.js`.
+
 ## 0.160.1
 
 dcms2: sửa media picker một ảnh khi `initialIds` không nằm trong lưới đang hiện.
