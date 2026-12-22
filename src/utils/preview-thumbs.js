@@ -46,6 +46,9 @@ export class PreviewThumbs {
         this.adopted.delete(img);
         // release() keeps the terminal state on purpose; a reused cell must not show the old image's loaded / failed
         for (const c of Object.values(CLS)) cell.classList.remove(c);
+        // ... and must not stay a "cell" either: without loaded / failed it would shimmer forever (empty frame after remove).
+        // The adopt loop below re-marks the cell of every current image.
+        cell.removeAttribute(CELL);
       }
     }
     for (const img of this.o.images()) {
