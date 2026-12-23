@@ -7,6 +7,13 @@ All notable changes to **td-components** are documented here.
 ### Docs
 - Docs: tổ chức lại docs (AGENTS.md, docs-standard.md, lớp QA, roadmap Now/Next/Later, dọn plans).
 
+## 0.162.0
+
+dsuite: storefront render lỗi form từ server mà không nạp JS kit, luật kiến trúc cấm viết tay class `td-*`.
+
+### Added
+- **PHP `td_form_summary(array $errors, array $o = [])`**: khung tổng hợp lỗi server `div.td-form-summary[role=alert][tabindex=-1]` (tiêu đề + danh sách), cùng class với khung của `TdFormValidation` nên `td.css` tạo dáng sẵn, không cần JS. Mỗi lỗi là chữ hoặc `['text', 'field_id'?, 'href'?]`: `field_id` → link `#id` (percent-encode như fragment, trình duyệt cuộn + focus ô), `href` → `Td::safeUrl()` rồi chỉ URL tương đối / `#…`; bị từ chối → mục chữ. Chữ escape, bỏ ký tự điều khiển, tối đa 500 ký tự; tối đa 100 mục. Không còn mục hợp lệ → `''`. Option `title` (mặc định "Vui lòng kiểm tra lại các trường sau:", `''` → không tiêu đề), `id`, `class`, `attrs` (`aria-*` / `data-*`; `id` `class` `role` `tabindex` `data-td-*` giữ chỗ). CSS và JS không đổi. Docs: [Form validation › PHP](docs/components/form-validation.md#php-td-form-summary).
+
 ## 0.161.1
 
 Owner: mở media picker ở chế độ video khi chưa có video vẫn hiện "Không tìm thấy ảnh phù hợp" / "Chọn một ảnh để xem chi tiết".

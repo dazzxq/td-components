@@ -6,6 +6,7 @@ Việc đã xong không ghi lại ở roadmap; tra bằng `git log` hoặc CHANG
 
 ## Now
 
+- dsuite (23/12): 0.162.0 phát hành (helper PHP `td_form_summary()` — khung tổng hợp lỗi server thuần CSS, link `#field_id` / href tương đối, escape, rỗng → ''; CSS / JS không đổi). Báo dsuite đổi checkout + form bình luận sang helper.
 - Owner (23/12): 0.161.1 phát hành (sửa lỗi nhãn media picker: mặc định theo `selection.kinds` — ảnh / video / tệp / "media" khi nhiều loại hoặc không giới hạn — thay vì luôn "ảnh"; ghi đè vẫn thắng; phiên chỉ ảnh không đổi). Báo các site có picker video / tệp; site không đặt `kinds` sẽ thấy "media".
 - Owner / dcms2 (23/12): 0.161.0 phát hành (media picker "Sửa ảnh" trước "Chèn": cắt có 1:1, xoay 90°, lật, độ sáng / tương phản / bão hoà, lưu thành ảnh MỚI qua method adapter tuỳ chọn `createDerivative`, kit không tạo pixel, ADR 0060 + guide công thức server; `selection.aspectRatio` + `td-media-field[required-ratio]` / PHP `required_ratio` gợi ý "Cắt thành 1:1" cho ô favicon; bước cắt sau "Chèn" và `createCropDerivative` không đổi). Báo dcms2 thêm `createDerivative` vào adapter và đặt `required-ratio="1"` cho ô favicon.
 - dcms2 (22/12): 0.160.2 phát hành (sửa lỗi `td-media-field`: sau "Gỡ" / `setSelection(null)` khung rỗng không còn hiện skeleton shimmer mãi, `PreviewThumbs.sync()` gỡ `data-td-thumb-cell` cùng lúc nhả ảnh; không đổi API). Báo dcms2
