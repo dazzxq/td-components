@@ -60,6 +60,7 @@ Tham số, markup và hợp đồng SSR từng helper nằm ở:
 | `td_card` (0.95.0) | `a.td-card` (cả card là một link) hoặc `div.td-card` (thuần CSS) | Không | — |
 | `td_setting_row` (0.145.0) | `div.td-setting-row` (thuần CSS; `depends_on => false` bọc control trong `fieldset[disabled]`) | Có (khoá dòng con bằng fieldset) | Tuỳ chọn — `bindSettingRows` ([Setting row](../components/setting-row.md#php)) |
 | `td_alert` | host `<td-alert>` chứa sẵn khối `div.td-alert` đầy đủ | Không (có dáng ngay) | **Có** — nạp module `alert`: nâng cấp tại chỗ + nút đóng |
+| `td_form_summary` (0.162.0) | `div.td-form-summary[role=alert][tabindex=-1]` + danh sách lỗi, mục gắn ô là `<a href="#id">` (thuần CSS) | Không (link nhảy tới ô chạy ngay) | — ([Form validation › PHP](../components/form-validation.md#php-td-form-summary)) |
 
 <a id="php-helpers-bang-ham"></a>
 ## Bảng hàm
@@ -93,6 +94,7 @@ td_diff(array $items, array $o = []): string         // 0.46.0 (luôn element)
 td_diff_snapshots(string|\stdClass|array|null $before, string|\stdClass|array|null $after, array $o = []): string   // 0.46.0
 td_scan_input(string $name, array $o = []): string   // 0.38.0 (multiple: luôn element)
 td_filter_chips(array $items, array $o = []): string        // 0.39.0 (luôn element)
+td_form_summary(array $errors, array $o = []): string      // 0.162.0: khung tổng hợp lỗi server (markup thuần CSS), xem docs/components/form-validation.md#php-td-form-summary
 td_field_label(string $label, array $o = []): string        // nhãn .td-field__label đứng riêng (for → label, không → span), xem php-helpers-controls.md#php-helpers-controls-td-field-label
 td_tabs(array $tabs, array $o = []): string                 // hàng thẻ in sẵn của <td-tabs>, xem docs/components/tabs.md#php-td_tabs
 td_datetime_range(string $name, ?string $start = null, ?string $end = null, array $o = []): string   // 0.40.0 (luôn element)

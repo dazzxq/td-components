@@ -4,8 +4,8 @@
  * dependency.
  * Docs: docs/guides/php-adapter.md.
  *
- *   require_once '/path/to/vendor/td-components/0.161.1/php/td.php';
- *   TdComponents\Td::configure('/assets/vendor/td-components/0.161.1', __DIR__ . '/public/assets/vendor/td-components/0.161.1');
+ *   require_once '/path/to/vendor/td-components/0.162.0/php/td.php';
+ *   TdComponents\Td::configure('/assets/vendor/td-components/0.162.0', __DIR__ . '/public/assets/vendor/td-components/0.162.0');
  *   echo td_stylesheet_tag($nonce), td_import_map_tag(['app' => '/assets/app.js'], $nonce);
  *   echo td_field('email', $email, ['label' => 'Email', 'type' => 'email', 'autocomplete' => 'email', 'required' => true]);
  *   echo td_button('Lưu', ['type' => 'submit', 'variant' => 'primary']);
@@ -3218,6 +3218,79 @@ namespace {
             . ($heading !== null ? '<p class="td-alert__heading">' . Td::e($heading) . '</p>' : '')
             . '<div class="td-alert__message">' . Td::e($message) . '</div></div></div>';
         return $html . '</td-alert>';
+    }
+
+    /**
+     * v0.162.0 (dsuite) form error summary for server-rendered errors — plain markup styled by td.css, NO JS needed and
+     * no custom element: `div.td-form-summary[role=alert][tabindex=-1]` > [`p.__title`] + `ul.__list` > `li.__item`
+     * (> `a.__link` when the error points at a field). Same classes as the TdFormValidation summary
+     * (src/utils/form-validation.js) but links are `<a href>` (no JS) and the box is focusable (tabindex -1: the site
+     * may focus it after a failed submit). It is NOT part of TdFormValidation's state (no data-td-fv).
+     * $errors: list of text (string / number) or ['text' => …, 'field_id'? => …, 'href'? => …]. text: control characters
+     * removed, first 500 code points; empty / wrong type → the entry is dropped (+ ONE E_USER_WARNING per call).
+     * field_id (no whitespace / control characters, ≤ 200) → `href="#" . rawurlencode(field_id)`; else href through
+     * td__filter_href (Td::safeUrl, then relative / fragment only); field_id wins; refused → plain text item. At most 100
+     * items printed, 400 entries inspected (+ ONE E_USER_WARNING). No valid item → ''.
+     * Options: title (text; default "Vui lòng kiểm tra lại các trường sau:"; '' → no title), id, class, attrs (allowlisted
+     * + aria-* / data-*; reserved: id class role tabindex + every data-td-*).
+     */
+    function td_form_summary(array $errors, array $o = []): string
+    {
+        $items = '';
+        $count = 0;
+        $seen = 0;
+        $dropped = 0;
+        $capped = false;
+        foreach ($errors as $raw) {
+            if ($count >= 100 || $seen >= 400) {
+                $capped = true;
+                break;
+            }
+            $seen++;
+            $text = td__filter_text(is_array($raw) ? ($raw['text'] ?? null) : $raw, 500);
+            if ($text === null || trim($text) === '') {
+                $dropped++;
+                continue;
+            }
+            $href = null;
+            if (is_array($raw)) {
+                $fid = $raw['field_id'] ?? null;
+                if ((is_string($fid) || is_int($fid)) && (string) $fid !== '' && strlen((string) $fid) <= 800
+                    && preg_match('/^[^\s\x{0}-\x{1F}\x{7F}-\x{9F}]{1,200}$/uD', (string) $fid)) {
+                    $href = '#' . rawurlencode((string) $fid);
+                } elseif (isset($raw['href'])) {
+                    $href = td__filter_href($raw['href']);
+                }
+            }
+            $count++;
+            $items .= '<li class="td-form-summary__item">' . ($href !== null
+                ? '<a class="td-form-summary__link" href="' . Td::e($href) . '">' . Td::e($text) . '</a>'
+                : Td::e($text)) . '</li>';
+        }
+        if ($dropped) {
+            trigger_error("td_form_summary: $dropped error(s) dropped — text must be a non-empty string or number", E_USER_WARNING);
+        }
+        if ($capped) {
+            trigger_error('td_form_summary: too many errors — at most 100 are printed (400 entries inspected)', E_USER_WARNING);
+        }
+        if ($count === 0) {
+            return '';
+        }
+        $title = array_key_exists('title', $o)
+            ? (is_scalar($o['title']) && !is_bool($o['title']) ? (string) $o['title'] : '')
+            : 'Vui lòng kiểm tra lại các trường sau:';
+        $taken = [];
+        $html = '<div' . Td::ownAttrs([
+            'class' => 'td-form-summary' . Td::classTokens($o['class'] ?? null),
+            'role' => 'alert',
+            'tabindex' => '-1',
+            'id' => td__str($o['id'] ?? null),
+        ], $taken);
+        $extra = is_array($o['attrs'] ?? null) ? $o['attrs'] : [];
+        $taken = td__reserve(['id', 'class', 'role', 'tabindex'], $extra, $taken);
+        return $html . Td::attrs($extra, $taken) . '>'
+            . (trim($title) !== '' ? '<p class="td-form-summary__title">' . Td::e($title) . '</p>' : '')
+            . '<ul class="td-form-summary__list">' . $items . '</ul></div>';
     }
 
     /**

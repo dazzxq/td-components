@@ -464,8 +464,56 @@ Helper chỉ ghi những thứ sau:
   method `setError()` cũng được gọi như vậy.
 - `data-td-fv` đánh dấu phần tử do helper tạo.
 
-Render lỗi phía server (PHP, không JS) chỉ cần in đúng markup trên để có cùng giao diện và trợ năng — xem
-[WordPress & PHP](../guides/wordpress-php.md).
+Render lỗi phía server (PHP, không JS): dùng [`td_form_summary()`](#php-td-form-summary) cho khung tổng hợp
+(từ 0.162.0); dòng lỗi từng ô in bằng option `error` của helper field — xem [WordPress & PHP](../guides/wordpress-php.md).
+
+<a id="php-td-form-summary"></a>
+## PHP — `td_form_summary` (0.162.0)
+
+Khung tổng hợp lỗi do **server** render, cho trang không nạp JS của kit (ví dụ storefront sau một lần submit lỗi). Cùng
+class với khung của `TdFormValidation` nên `td.css` tạo dáng sẵn, không cần JS, không phải custom element.
+
+```php
+<?= td_form_summary([
+    ['field_id' => 'checkout-phone', 'text' => 'Số điện thoại: chưa đúng định dạng'],
+    ['href' => '#shipping', 'text' => 'Địa chỉ giao hàng: chưa chọn'],
+    'Mã giảm giá đã hết hạn',                        // lỗi không gắn ô: chỉ là chữ
+], ['title' => 'Kiểm tra lại các ô sau', 'id' => 'checkout-errors', 'attrs' => ['data-ds-error-summary' => '']]) ?>
+```
+
+```html
+<div class="td-form-summary" role="alert" tabindex="-1" id="checkout-errors" data-ds-error-summary="">
+  <p class="td-form-summary__title">Kiểm tra lại các ô sau</p>
+  <ul class="td-form-summary__list">
+    <li class="td-form-summary__item"><a class="td-form-summary__link" href="#checkout-phone">Số điện thoại: chưa đúng định dạng</a></li>
+    <li class="td-form-summary__item"><a class="td-form-summary__link" href="#shipping">Địa chỉ giao hàng: chưa chọn</a></li>
+    <li class="td-form-summary__item">Mã giảm giá đã hết hạn</li>
+  </ul>
+</div>
+```
+
+`td_form_summary(array $errors, array $o = []): string`
+
+- **`$errors`**: danh sách; mỗi mục là chữ (string / số) hoặc mảng `['text' => …, 'field_id'? => …, 'href'? => …]`.
+  - `text`: chữ (escape), bỏ ký tự điều khiển, tối đa 500 ký tự. Helper **không** tự ghép nhãn ô: truyền sẵn "Nhãn: lỗi".
+  - `field_id`: id của ô (không khoảng trắng, ≤ 200 ký tự) → link `#id` (percent-encode như fragment). Bấm link: trình
+    duyệt cuộn tới ô và focus nó, không cần JS.
+  - `href` (khi không có `field_id` hợp lệ): qua `Td::safeUrl()` rồi **chỉ** URL tương đối / `#…` (không scheme, không `//`).
+  - `field_id` / `href` sai hoặc bị từ chối → mục vẫn in, dạng chữ (không mất lỗi). `text` rỗng / sai kiểu → mục bị bỏ
+    + **một** `E_USER_WARNING` mỗi lần gọi.
+  - Tối đa 100 mục được in (xét tối đa 400 phần tử), vượt → một `E_USER_WARNING`.
+- Không còn mục hợp lệ → trả `''` (không in khung rỗng).
+
+| Option | Ý nghĩa |
+|---|---|
+| `title` | tiêu đề (chữ). Mặc định "Vui lòng kiểm tra lại các trường sau:" (như `TdFormValidation.labels.summaryTitle`); `''` → không in tiêu đề |
+| `id`, `class` | trên khung (`class` thêm sau `td-form-summary`) |
+| `attrs` | trên khung (allowlist + `aria-*` / `data-*`). Giữ chỗ — bị bỏ: `id` `class` `role` `tabindex` + mọi `data-td-*` |
+
+Khác khung của JS: mục là `<a href>` thay vì `<button>` (chạy không JS), có `tabindex="-1"` để site focus khung sau
+submit lỗi nếu muốn (`role="alert"` của markup có sẵn lúc tải trang thường không được trình đọc màn hình đọc), không có
+`data-td-fv` — khung server **không** thuộc state của `TdFormValidation`: trang vừa in khung server vừa chạy
+`validate()` / `apply()` sẽ có hai khung, site tự gỡ khung server (hoặc chuyển lỗi server sang `apply()`).
 
 ## Bàn phím & trợ năng
 
