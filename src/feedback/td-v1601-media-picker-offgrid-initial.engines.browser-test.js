@@ -219,6 +219,7 @@ describe('v0.160.1 single picker — off-grid initialIds', () => {
     const events = selEvents();
     const { promise } = await open({ selection: { mode: 'single', initialIds: ['m5'] }, pageSize: 20 });
     await until(curShown, 3000, 'strip shown');
+    await until(() => opener('m58'), 3000, 'm58 tile rendered'); // Firefox: the tile may not be in the grid yet when the strip shows
     click(opener('m58'));
     await until(() => ticked() === 'm58', 3000, 'm58 selected');
     await until(() => !curShown(), 3000, 'strip hidden');
