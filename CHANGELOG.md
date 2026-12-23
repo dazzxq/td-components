@@ -7,6 +7,13 @@ All notable changes to **td-components** are documented here.
 ### Docs
 - Docs: tổ chức lại docs (AGENTS.md, docs-standard.md, lớp QA, roadmap Now/Next/Later, dọn plans).
 
+## 0.161.1
+
+Owner: mở media picker ở chế độ video khi chưa có video vẫn hiện "Không tìm thấy ảnh phù hợp" / "Chọn một ảnh để xem chi tiết".
+
+### Sửa lỗi / Fixed
+- Nhãn mặc định của `td-media-picker` không còn cứng chữ "ảnh" khi picker phục vụ video / tệp: theo `selection.kinds` của lần mở, đúng một loại → "ảnh" / "video" / "tệp", nhiều loại hoặc không giới hạn → "media" (ví dụ "Không tìm thấy video phù hợp", "Chọn một media để xem chi tiết"). Áp cho `emptyFiltered`, `emptyLibrary`, `emptyLibraryHint`, `emptyLibraryHintNoUpload`, `uploadAction`, `detailEmpty`, `detailEmptyHint`, `collectionCount`, `collectionName`, `itemsHeading` (nhiều loại → "Media"), `reused`, `urlDescription`, `urlDescriptionAny`, `urlLabel`, `urlPlaceholder`. Phiên chỉ ảnh giữ nguyên từng byte; `messages` của lần mở hoặc `TdMediaPicker.labels` đã đổi vẫn thắng ở mọi loại; không thêm key public. Lưu ý: site không đặt `selection.kinds` (không giới hạn) giờ thấy "media" thay vì "ảnh" — muốn giữ chữ cũ đặt `kinds: ['image']` hoặc ghi đè nhãn. Nhãn chỉ dành cho ảnh (cắt, sửa ảnh, kích thước tối thiểu, tỉ lệ) không đổi. Docs: [Nhãn theo loại media](docs/reference/media-picker-labels-dom.md#nhãn-theo-loại-media).
+
 ## 0.161.0
 
 Owner (dcms2, ô favicon): sửa ảnh ngay trong media picker trước khi chèn + gợi ý tỉ lệ bắt buộc.
