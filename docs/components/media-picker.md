@@ -242,7 +242,7 @@ Khi muốn nghe event trên một element cố định (thay vì `await`):
 | `open()` | `() => Promise<PickerOutcome>` | Mở; `TypeError` đồng bộ khi không có adapter hợp lệ; thẻ chưa gắn vào trang → resolve ngay `cancelled / programmatic` |
 | `close(reason = 'programmatic')` | `('close' \| 'escape' \| 'programmatic') => void` | Đóng **ngay** bằng code, **không** hỏi "bỏ thay đổi" (app đã quyết): abort mọi việc đang chạy, resolve `cancelled` với `reason` |
 | `isOpen` | `boolean` (chỉ đọc) | |
-| `TdMediaPicker.labels` | static | Nhãn (bảng dưới) |
+| `TdMediaPicker.labels` | static | Nhãn (bảng dưới; từ 0.161.1 nhãn nêu tên loại media đổi theo `selection.kinds`: ảnh / video / tệp / media — [Nhãn theo loại media](../reference/media-picker-labels-dom.md#nhãn-theo-loại-media)) |
 | `TdMediaPicker.fieldLabels` | static | Chữ của control facet / descriptor |
 | `TdMediaPicker.configureDefaults()` / `.defaults` | static | Xem trên |
 

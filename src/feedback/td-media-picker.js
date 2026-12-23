@@ -101,8 +101,7 @@ import {
   normalizeFields, normalizeError, canDo, buildListRequest, requestKey, LatestRequest, SelectionModel, InitialLoad,
   Debouncer, SessionCache, formatLabel, PageState, defaultTitle, normalizeDeleteResult, normalizeDownloadResult,
   normalizeCollections, autoPageSize, PAGE_SIZE_DEFAULT, minSizeReason, runBeforeApply, shortFileSize, relativeTime,
-  cropDerivativePayload, runCropDerivative, swapAssets, resolveBadgesHook, resolveFactsHook, runCreateDerivative,
-} from '../utils/media-picker-core.js';
+  cropDerivativePayload, runCropDerivative, swapAssets, resolveBadgesHook, resolveFactsHook, runCreateDerivative, withKindDefault } from '../utils/media-picker-core.js';
 import { createFacetControl, FieldForm, FIELD_LABELS } from './media-picker-fields.js';
 import { openUploadDialog, UPLOAD_LABELS } from './media-picker-upload.js';
 import { createGridDrop } from './media-picker-drop.js';
@@ -256,6 +255,8 @@ export class TdMediaPicker extends HTMLElement {
    * The upload dialog's texts (media-picker-upload.js UPLOAD_LABELS) are part of this object.
    */
   static labels = {
+    // v0.161.1: the keys of `KIND_LABELS` (media-picker-core.js) hold the image wording here; video / file / mixed sessions
+    // use their own default unless a site overrides the key (`messages` / `labels`: the override wins in every kind)
     ...UPLOAD_LABELS,
     ...FILTER_LABELS,
     title: 'Chọn media',
@@ -533,7 +534,17 @@ export class TdMediaPicker extends HTMLElement {
 
   /** @private */
   _t(key, params) {
-    return formatLabel(TdMediaPicker.labels, this._s ? this._s.messages : {}, key, params || {});
+    // v0.161.1: a default that names the kind of media follows the session's kinds (see `withKindDefault`)
+    const L = this._s ? withKindDefault(TdMediaPicker.labels, this._s.kinds, key) : TdMediaPicker.labels;
+    return formatLabel(L, this._s ? this._s.messages : {}, key, params || {});
+  }
+
+  /** @private v0.161.1: this open's `messages` or `TdMediaPicker.labels` changed `key` from its image default */
+  _isCustom(key, imageDefault) {
+    const m = this._s ? this._s.messages : null;
+    if (m && Object.prototype.hasOwnProperty.call(m, key) && (typeof m[key] === 'string' || typeof m[key] === 'function')) return true;
+    const v = TdMediaPicker.labels[key];
+    return typeof v === 'string' && v !== imageDefault;
   }
 
   /**
@@ -551,7 +562,7 @@ export class TdMediaPicker extends HTMLElement {
     const changed = (k) => own(L, k) && typeof L[k] === 'string' && L[k] !== EMPTY_LABELS[k];
     if (changed(newKey)) return formatLabel(L, null, newKey, params);
     if (changed(oldKey)) return formatLabel(L, null, oldKey, params);
-    return formatLabel(EMPTY_LABELS, null, newKey, params);
+    return formatLabel(withKindDefault(EMPTY_LABELS, this._s ? this._s.kinds : undefined, newKey), null, newKey, params);
   }
 
   /** @private */
@@ -1213,7 +1224,8 @@ export class TdMediaPicker extends HTMLElement {
     }
     const k = s.kinds;
     const only = Array.isArray(k) && k.length === 1 ? k[0] : '';
-    const text = only === 'video' || only === 'file' ? this._t(`kind.${only}`) : this._t('itemsHeading');
+    // v0.161.1: an `itemsHeading` override wins in every kind; else video / file → `kind.*`, mixed / unrestricted → "Media"
+    const text = (only === 'video' || only === 'file') && !this._isCustom('itemsHeading', 'Ảnh') ? this._t(`kind.${only}`) : this._t('itemsHeading');
     if (e.itemsHead.firstChild.nodeValue !== text) e.itemsHead.firstChild.nodeValue = text;
     const n = this._itemsCount();
     e.itemsCount.hidden = n === null;
@@ -2843,7 +2855,8 @@ export class TdMediaPicker extends HTMLElement {
     // v0.95.0: the labels of THIS open for the background store (hooks / toasts after the close) — `messages` only,
     // never the session (a closed picker must not stay reachable from a running upload)
     const messages = s.messages;
-    const tStatic = (k, p) => formatLabel(TdMediaPicker.labels, messages, k, p || {});
+    const kinds = s.kinds;
+    const tStatic = (k, p) => formatLabel(withKindDefault(TdMediaPicker.labels, kinds, k), messages, k, p || {});
     s.drop = createGridDrop({
       grid: e.grid,
       t,

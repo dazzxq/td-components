@@ -245,7 +245,7 @@ describe('v0.74.0 media picker — Album / Ảnh sections', () => {
     const total = lastList(r.ad) && Number(countOf(itemsHead()).textContent);
     expect(total > 0 && shown(countOf(itemsHead())), 'total shown').to.equal(true);
     expect(total, 'the total is not the page size').to.be.greaterThan(items().length);
-    expect(itemsHead().textContent.trim()).to.equal(`Ảnh ${total}`);
+    expect(itemsHead().textContent.trim()).to.equal(`Media ${total}`);
     await closeAll();
 
     r = await openReady({}, { collections: { count: 25 } });
@@ -258,7 +258,7 @@ describe('v0.74.0 media picker — Album / Ảnh sections', () => {
     await searchStrip(r.ad, 'anh');
     expect(shown(itemsHead()), 'heading kept').to.equal(true);
     expect(shown(countOf(itemsHead())), 'no number').to.equal(false);
-    expect(itemsHead().textContent.trim()).to.equal('Ảnh');
+    expect(itemsHead().textContent.trim()).to.equal('Media'); // v0.161.1: unrestricted kinds → "Media"
     await closeAll();
 
     // no total + a single page → the items shown
@@ -305,7 +305,7 @@ describe('v0.74.0 media picker — Album / Ảnh sections', () => {
     await until(() => stripShown() && cards().length, 3000, 'strip');
     await pageSettled(r.ad);
     expect(items().length).to.equal(0);
-    expect(itemsHead().textContent.trim()).to.equal('Ảnh 0');
+    expect(itemsHead().textContent.trim()).to.equal('Media 0');
     await closeAll();
 
     // collections() empty / rejecting → neither heading
@@ -355,8 +355,8 @@ describe('v0.74.0 media picker — Album / Ảnh sections', () => {
     expect(shown(countOf(itemsHead())), 'no number on an error').to.equal(false);
   });
 
-  it('4b. the grid heading text follows selection.kinds: video / file → Video / File, everything else → Ảnh; labels override', async () => {
-    for (const [kinds, text] of [[['video'], 'Video'], [['file'], 'File'], [['image'], 'Ảnh'], [['image', 'video'], 'Ảnh'], [undefined, 'Ảnh']]) {
+  it('4b. the grid heading text follows selection.kinds: video / file → Video / File, image → Ảnh, mixed / unrestricted → Media; labels override', async () => {
+    for (const [kinds, text] of [[['video'], 'Video'], [['file'], 'File'], [['image'], 'Ảnh'], [['image', 'video'], 'Media'], [undefined, 'Media']]) {
       const r = await openReady({ selection: kinds ? { kinds } : {} }, { collections: true });
       search('a');
       await until(() => stripShown(), 3000, 'strip');
@@ -462,7 +462,7 @@ describe('v0.74.0 media picker — Album / Ảnh sections', () => {
     await searchStrip(ad, 'anh');
     expect(stripList().getAttribute('aria-labelledby')).to.equal(collsHead().id);
     expect(collsHead().textContent.trim()).to.equal('Album 4');
-    expect(card('c1').getAttribute('aria-label')).to.equal('Bộ sưu tập 1, 15 ảnh');
+    expect(card('c1').getAttribute('aria-label')).to.equal('Bộ sưu tập 1, 15 media');
     card('c1').focus();
     await sendKeys({ press: 'Enter' });
     await until(() => inColl() && lastList(ad).collectionId === 'c1', 3000, 'inside c1');

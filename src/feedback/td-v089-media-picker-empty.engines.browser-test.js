@@ -3,7 +3,7 @@ import { setViewport } from '@web/test-runner-commands';
 
 // v0.89.0 — the grid / detail panes' empty states in Chromium,
 // Firefox AND WebKit: (a) filtered (title, hint naming the filters, "Xoá bộ lọc" = ONE atomic reset), (b) library empty
-// with / without upload ("Tải ảnh lên" opens the toolbar's upload dialog), (c) loading = skeleton only, the legacy
+// with / without upload ("Tải media lên" — unrestricted kinds; per kind: td-v01611 — opens the toolbar's upload dialog), (c) loading = skeleton only, the legacy
 // `empty` / `emptyHint` overrides (messages + TdMediaPicker.labels), and the centring of both panes (wide + narrow).
 const link = document.createElement('link');
 link.rel = 'stylesheet';
@@ -95,7 +95,7 @@ describe('v0.89 td-media-picker — filtered empty state (a)', () => {
   it('title, hint naming the keyword + filters (labels from the facet descriptors), "Xoá bộ lọc"', async () => {
     await openSettled({ initialQuery: 'abc', initialFilters: { album: 2, scope: 'mine' } }, { count: 0 });
     expect(empty().getAttribute('data-variant')).to.equal('filtered');
-    expect(empty().getAttribute('title')).to.equal('Không tìm thấy ảnh phù hợp');
+    expect(empty().getAttribute('title')).to.equal('Không tìm thấy media phù hợp');
     await until(() => empty().getAttribute('message') === 'Đang lọc: Từ khoá "abc" · Album: Tin tức · Chỉ của tôi', 4000,
       `hint (${empty().getAttribute('message')})`);
     expect(empty().querySelector('.td-empty-state__message').textContent).to.equal('Đang lọc: Từ khoá "abc" · Album: Tin tức · Chỉ của tôi');
@@ -149,17 +149,17 @@ describe('v0.89 td-media-picker — filtered empty state (a)', () => {
     expect(q('.td-media-picker__filter-count').hidden).to.equal(true);
     // the library is empty → variant (b) now
     await until(() => emptyShown() && empty().getAttribute('data-variant') === 'library', 4000, 'library variant');
-    expect(empty().getAttribute('title')).to.equal('Chưa có ảnh nào');
+    expect(empty().getAttribute('title')).to.equal('Chưa có media nào');
   });
 });
 
 describe('v0.89 td-media-picker — library empty state (b)', () => {
-  it('with upload: hint "Tải ảnh lên để bắt đầu", action "Tải ảnh lên" opens the toolbar\'s upload dialog', async () => {
+  it('with upload: hint "Tải media lên để bắt đầu", action "Tải media lên" opens the toolbar\'s upload dialog', async () => {
     await openSettled({}, { count: 0 });
     expect(empty().getAttribute('data-variant')).to.equal('library');
-    expect(empty().getAttribute('title')).to.equal('Chưa có ảnh nào');
-    expect(empty().getAttribute('message')).to.equal('Tải ảnh lên để bắt đầu');
-    expect(actionBtns().map((b) => b.textContent)).to.deep.equal(['Tải ảnh lên']);
+    expect(empty().getAttribute('title')).to.equal('Chưa có media nào');
+    expect(empty().getAttribute('message')).to.equal('Tải media lên để bắt đầu');
+    expect(actionBtns().map((b) => b.textContent)).to.deep.equal(['Tải media lên']);
     expect(actionBtns()[0].classList.contains('td-btn--primary')).to.equal(true);
     actionBtns()[0].click();
     await until(() => uploadRoot(), 4000, 'upload dialog');
@@ -169,8 +169,8 @@ describe('v0.89 td-media-picker — library empty state (b)', () => {
   it('without upload: another hint, no action', async () => {
     await openSettled({}, { count: 0, upload: false, uploadFromUrl: false });
     expect(q('.td-media-picker__upload-btn')).to.equal(null);
-    expect(empty().getAttribute('title')).to.equal('Chưa có ảnh nào');
-    expect(empty().getAttribute('message')).to.equal('Ảnh tải lên sẽ hiện ở đây');
+    expect(empty().getAttribute('title')).to.equal('Chưa có media nào');
+    expect(empty().getAttribute('message')).to.equal('Media tải lên sẽ hiện ở đây');
     expect(actionBtns().length).to.equal(0);
     expect(actionsHidden()).to.equal(true);
   });
@@ -193,10 +193,10 @@ describe('v0.89 td-media-picker — legacy `empty` / `emptyHint` overrides', () 
   it('messages: `empty` → library title, `emptyHint` → filtered hint (verbatim)', async () => {
     await openSettled({ messages: { empty: 'Thư viện trống', emptyHint: 'Thử từ khác' } }, { count: 0 });
     expect(empty().getAttribute('title')).to.equal('Thư viện trống');
-    expect(empty().getAttribute('message')).to.equal('Tải ảnh lên để bắt đầu'); // (b) hint: new key only
+    expect(empty().getAttribute('message')).to.equal('Tải media lên để bắt đầu'); // (b) hint: new key only
     await closeAll();
     await openSettled({ initialQuery: 'abc', messages: { empty: 'Thư viện trống', emptyHint: 'Thử từ khác' } }, { count: 0 });
-    expect(empty().getAttribute('title')).to.equal('Không tìm thấy ảnh phù hợp'); // (a) title: new key only
+    expect(empty().getAttribute('title')).to.equal('Không tìm thấy media phù hợp'); // (a) title: new key only
     expect(empty().getAttribute('message')).to.equal('Thử từ khác');
   });
 

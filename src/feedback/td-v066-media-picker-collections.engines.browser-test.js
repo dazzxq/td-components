@@ -267,8 +267,8 @@ describe('v0.66.0 media picker collections — the strip (cases 2, 3, 6c, 6d, 9,
     expect(q('.td-media-picker__colls-heading .td-media-picker__section-count').textContent).to.equal('4');
     expect(stripList().getAttribute('role')).to.equal('list');
     expect(cards().every((b) => b.parentElement.getAttribute('role') === 'listitem')).to.equal(true);
-    expect(card('c1').getAttribute('aria-label')).to.equal('Bộ sưu tập 1, 15 ảnh');
-    expect(card('c1').querySelector('.td-media-picker__coll-count').textContent).to.equal('15 ảnh');
+    expect(card('c1').getAttribute('aria-label')).to.equal('Bộ sưu tập 1, 15 media');
+    expect(card('c1').querySelector('.td-media-picker__coll-count').textContent).to.equal('15 media');
     // the strip sits in the results section, before the grid
     const kids = [...q('.td-media-picker__results').children];
     expect(kids.indexOf(strip()) < kids.indexOf(q('td-media-grid'))).to.equal(true);
@@ -415,7 +415,7 @@ describe('v0.66.0 media picker collections — the strip (cases 2, 3, 6c, 6d, 9,
     expect(cardIds()).to.deep.equal(['x1', 'x2', 'x3']);
     const x1 = card('x1');
     expect(x1.querySelector('.td-media-picker__coll-name').textContent).to.equal(evil);
-    expect(x1.getAttribute('aria-label')).to.equal(`${evil}, 3 ảnh`);
+    expect(x1.getAttribute('aria-label')).to.equal(`${evil}, 3 media`);
     expect(x1.title).to.equal(desc);
     expect(!!strip().querySelector('img[src="x"], b'), 'no markup parsed').to.equal(false);
     expect(strip().textContent.includes('bold'), 'description not rendered as text').to.equal(false);

@@ -326,7 +326,7 @@ describe('v0.93.0 td-media-picker — drop files into the grid', () => {
     await until(() => cards().length === 0, 2000, 'placeholder gone');
     expect(pickerRoot().querySelectorAll('[data-td-media-item][data-id="m60"]').length).to.equal(1);
     await until(() => q('[data-td-media-item][data-id="m60"]').hasAttribute('data-selected'));
-    expect(said.some((s) => s.includes(L('reused', { name: 'anh-60.jpg' })))).to.equal(true);
+    expect(said.some((s) => s.includes('anh-60.jpg đã có trong thư viện — dùng lại bản cũ'))).to.equal(true);
   });
 
   it('done order: data-id = asset before the reload; one element per asset; the reload swaps in the real card', async () => {

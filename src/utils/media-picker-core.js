@@ -2076,6 +2076,72 @@ export const DEFAULT_TITLES = Object.freeze({ title: 'Chọn media', titleImage:
   titleFile: 'Chọn tài liệu' });
 const TITLE_KEY = { image: 'titleImage', video: 'titleVideo', file: 'titleFile' };
 
+const KIND_NOUN = { image: 'ảnh', video: 'video', file: 'tệp', media: 'media' };
+const upFirst = (s) => s.charAt(0).toUpperCase() + s.slice(1);
+const byNoun = (f) => Object.freeze({ image: f(KIND_NOUN.image), video: f(KIND_NOUN.video), file: f(KIND_NOUN.file), media: f(KIND_NOUN.media) });
+
+/**
+ * v0.161.1: the default labels that name the kind of media, by noun — `image` (the pre-0.161.1 wording, byte for byte
+ * the default of the base key), `video`, `file`, `media` (mixed / unrestricted kinds). The picker picks the variant by
+ * `selection.kinds` (see `kindNoun`); a site's `messages` / `TdMediaPicker.labels` override of the base key wins in
+ * every kind (`withKindDefault`).
+ */
+export const KIND_LABELS = Object.freeze({
+  emptyFiltered: byNoun((n) => `Không tìm thấy ${n} phù hợp`),
+  emptyLibrary: byNoun((n) => `Chưa có ${n} nào`),
+  emptyLibraryHint: byNoun((n) => `Tải ${n} lên để bắt đầu`),
+  emptyLibraryHintNoUpload: byNoun((n) => `${upFirst(n)} tải lên sẽ hiện ở đây`),
+  uploadAction: byNoun((n) => `Tải ${n} lên`),
+  detailEmpty: byNoun((n) => `Chọn một ${n} để xem chi tiết`),
+  detailEmptyHint: byNoun((n) => `Bấm vào ${n} trong danh sách bên trái`),
+  collectionCount: byNoun((n) => `{n} ${n}`),
+  collectionName: byNoun((n) => `{label}, {n} ${n}`),
+  itemsHeading: byNoun(upFirst),
+  reused: Object.freeze({
+    image: '{name} đã có trong thư viện — dùng lại ảnh cũ',
+    video: '{name} đã có trong thư viện — dùng lại video cũ',
+    file: '{name} đã có trong thư viện — dùng lại tệp cũ',
+    media: '{name} đã có trong thư viện — dùng lại bản cũ',
+  }),
+  urlDescription: byNoun((n) => `Nhập URL ${n} để tải trực tiếp. Hỗ trợ: {accept}`),
+  urlDescriptionAny: byNoun((n) => `Nhập URL ${n} để tải trực tiếp.`),
+  urlLabel: byNoun((n) => `URL ${n}`),
+  urlPlaceholder: Object.freeze({
+    image: 'https://example.com/image.jpg',
+    video: 'https://example.com/video.mp4',
+    file: 'https://example.com/file.pdf',
+    media: 'https://example.com/file',
+  }),
+});
+
+/**
+ * v0.161.1: the noun of a session's kinds — exactly one known kind → `'image'` / `'video'` / `'file'`; none (unrestricted),
+ * several or unknown → `'media'`.
+ * @param {unknown} kinds
+ * @returns {'image'|'video'|'file'|'media'}
+ */
+export function kindNoun(kinds) {
+  return Array.isArray(kinds) && kinds.length === 1 && (kinds[0] === 'image' || kinds[0] === 'video' || kinds[0] === 'file') ? kinds[0] : 'media';
+}
+
+/**
+ * v0.161.1: `labels` with the kind variant of `key` as its default. Unchanged (same object) for an image-only session, a
+ * key without variants, or a `labels[key]` a site changed from the image default (its override wins in every kind). A
+ * `messages` override is applied by `formatLabel` over whatever `labels` it gets, so it wins too.
+ * @param {any} labels
+ * @param {unknown} kinds
+ * @param {string} key
+ * @returns {any}
+ */
+export function withKindDefault(labels, kinds, key) {
+  const v = KIND_LABELS[key];
+  if (!v || !labels) return labels;
+  const noun = kindNoun(kinds);
+  if (noun === 'image' || labels[key] !== v.image) return labels;
+  // defineProperty: a plain assignment throws when the inherited property is read-only (a frozen `labels`)
+  return Object.create(labels, { [key]: { value: v[noun], enumerable: true } });
+}
+
 /**
  * The picker title (decision 6): a non-empty `title` (the `open()` option) wins; else by `selection.kinds` — exactly
  * one kind → `titleImage` / `titleVideo` / `titleFile`, anything else → `title` — read from `labels` (non-empty

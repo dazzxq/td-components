@@ -11,6 +11,28 @@ Bảng nhãn `TdMediaPicker.labels` và cấu trúc DOM / class ổn định c�
 hàm `(params) => string`; hàm ném lỗi / trả không phải chuỗi → dùng nhãn mặc định). Placeholder `{n}`, `{max}`,
 `{total}`, `{from}`, `{to}`, `{name}`, `{ok}`, `{k}`, `{accept}`, `{label}` (0.66) được điền sẵn. Kết quả **luôn** gán bằng `textContent`.
 
+<a id="nhãn-theo-loại-media"></a>
+**Nhãn theo loại media (0.161.1).** Các key trong bảng ngay dưới đây **nêu tên loại media** nên mặc định đổi theo `selection.kinds` của lần mở: đúng **một** loại → danh từ của loại đó ("ảnh" / "video" / "tệp"); nhiều loại hoặc không giới hạn (`kinds` vắng) → "media". Cột "Mặc định" của bảng chính (phía sau bảng này) ghi **bản "ảnh"** — giá trị của `TdMediaPicker.labels[key]`, giữ nguyên từng byte như trước 0.161.1; bản theo loại là mặc định nội bộ, không phải key mới. Ghi đè **vẫn thắng ở mọi loại**: `options.messages[key]` (chuỗi hoặc hàm) hoặc `TdMediaPicker.labels[key]` đổi khác bản "ảnh" → dùng đúng chữ đó cho cả video / tệp / media. Muốn chữ riêng từng loại thì đặt qua `messages` của lần mở tương ứng.
+
+| Key | ảnh (`kinds: ['image']`) | video | tệp | media (nhiều loại / không giới hạn) |
+|---|---|---|---|---|
+| `emptyFiltered` | "Không tìm thấy ảnh phù hợp" | "Không tìm thấy video phù hợp" | "Không tìm thấy tệp phù hợp" | "Không tìm thấy media phù hợp" |
+| `emptyLibrary` | "Chưa có ảnh nào" | "Chưa có video nào" | "Chưa có tệp nào" | "Chưa có media nào" |
+| `emptyLibraryHint` | "Tải ảnh lên để bắt đầu" | "Tải video lên để bắt đầu" | "Tải tệp lên để bắt đầu" | "Tải media lên để bắt đầu" |
+| `emptyLibraryHintNoUpload` | "Ảnh tải lên sẽ hiện ở đây" | "Video tải lên sẽ hiện ở đây" | "Tệp tải lên sẽ hiện ở đây" | "Media tải lên sẽ hiện ở đây" |
+| `uploadAction` | "Tải ảnh lên" | "Tải video lên" | "Tải tệp lên" | "Tải media lên" |
+| `detailEmpty` | "Chọn một ảnh để xem chi tiết" | "Chọn một video để xem chi tiết" | "Chọn một tệp để xem chi tiết" | "Chọn một media để xem chi tiết" |
+| `detailEmptyHint` | "Bấm vào ảnh trong danh sách bên trái" | "Bấm vào video trong danh sách bên trái" | "Bấm vào tệp trong danh sách bên trái" | "Bấm vào media trong danh sách bên trái" |
+| `collectionCount` | "{n} ảnh" | "{n} video" | "{n} tệp" | "{n} media" |
+| `collectionName` | "{label}, {n} ảnh" | "{label}, {n} video" | "{label}, {n} tệp" | "{label}, {n} media" |
+| `itemsHeading` | "Ảnh" | "Video" (= `kind.video`) | "File" (= `kind.file`) | "Media" |
+| `reused` | "{name} đã có trong thư viện — dùng lại ảnh cũ" | "… dùng lại video cũ" | "… dùng lại tệp cũ" | "… dùng lại bản cũ" |
+| `urlDescription` · `urlDescriptionAny` | "Nhập URL ảnh để tải trực tiếp. Hỗ trợ: {accept}" · "Nhập URL ảnh để tải trực tiếp." | "Nhập URL video …" | "Nhập URL tệp …" | "Nhập URL media …" |
+| `urlLabel` | "URL ảnh" | "URL video" | "URL tệp" | "URL media" |
+| `urlPlaceholder` | "https://example.com/image.jpg" | "https://example.com/video.mp4" | "https://example.com/file.pdf" | "https://example.com/file" |
+
+`itemsHeading` ở phiên video / tệp vẫn lấy `kind.video` / `kind.file` (đổi được như trước); một `itemsHeading` do site đặt thắng cả hai. Các nhãn chỉ dành cho ảnh (`crop*`, `edit*`, `created`, `sizeTooSmall*`, `sizeUnknown`, `ratio*`, `focalTitle`) giữ chữ "ảnh" ở mọi phiên.
+
 | Key | Mặc định |
 |---|---|
 | `title` · `titleImage` · `titleVideo` · `titleFile` | "Chọn media" · "Chọn ảnh" · "Chọn video" · "Chọn tài liệu" (option `title` thắng) |
@@ -33,7 +55,7 @@ hàm `(params) => string`; hàm ném lỗi / trả không phải chuỗi → dù
 | `loadMore` · `loadMoreError` · `loadedMore` (0.110) | "Tải thêm" · "Không tải được" · "Đã tải thêm {n}" |
 | `loadedOf` · `loadedOfLabel` · `loaded` (0.110) | "{n}/{total}" · "Đã tải {n} trên {total} media" · "{n} media" |
 | `collections` · `allItems` · `location` (0.66) | "Album" · "Tất cả" · "Vị trí" |
-| `collectionCount` · `collectionName` (0.66) | "{n} ảnh" · "{label}, {n} ảnh" |
+| `collectionCount` · `collectionName` (0.66) | "{n} ảnh" · "{label}, {n} ảnh" (theo loại media từ 0.161.1) |
 | `collectionsTruncated` · `collectionEntered` · `collectionLeft` (0.66) | "Gõ thêm để thu hẹp" · "{label}: {n} kết quả" · "Tất cả: {n} kết quả" |
 | `collectionsMore` · `itemsHeading` (0.74) | "{n}+" · "Ảnh" |
 | `autoSelected` (0.67) | "Đã chọn sẵn: {name}" |
