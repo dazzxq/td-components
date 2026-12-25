@@ -75,6 +75,14 @@ const CASES = [
       expect(getComputedStyle(el.querySelector('.td-table__th[data-col="1"]')).whiteSpace).to.equal('nowrap');
     },
   },
+  // v0.163.0 (AP-09): rowHref opt-in whole-row link
+  {
+    tag: 'td-table', props: () => ({ columns: [{ key: 'a', label: 'A' }], data: [{ a: 1 }], rowHref: () => '#r1' }),
+    check(el) {
+      expect(typeof el.rowHref).to.equal('function');
+      expect(el.querySelector('tbody .td-table__row-link').getAttribute('href')).to.equal('#r1');
+    },
+  },
   {
     tag: 'td-table', props: () => ({ columns: [{ key: 'a', label: 'A' }], data: [{ a: 1 }], hideSinglePage: true }),
     check(el) {

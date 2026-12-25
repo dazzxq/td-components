@@ -16,7 +16,8 @@ Là gì, cho ai, giá trị cốt lõi, non-goals: [product-scope.md](docs/inter
 - **Backward compatible concept**: cover cùng functionality như DCMS gốc.
 - **Solo dev**: không over-engineer, giữ simple.
 - UI mới bắt buộc theo [Minimal surfaces](docs/internal/design/liquid-glass.md) (ADR 0011) và
-  [chuẩn cảm ứng](docs/internal/design/touch.md) (ADR 0019).
+  [chuẩn cảm ứng](docs/internal/design/touch.md) (ADR 0019), và soát theo [UI anti-patterns](docs/internal/design/ui-anti-patterns.md)
+  (AP-01…AP-20, tránh "AI slop" ở mặc định của kit).
 - Bảo đảm xuyên suốt + cổng giữ chúng: [quality-requirements.md](docs/internal/quality-requirements.md).
 
 ## Technology Stack

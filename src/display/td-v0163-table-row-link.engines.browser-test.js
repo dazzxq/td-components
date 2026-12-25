@@ -286,6 +286,29 @@ describe('v0.163.0 td-table rowHref — row-link event', () => {
     child.click();
     expect(detail).to.deep.include({ id: 'a1', rowIndex: 1, href: '#rl-a1' });
   });
+
+  it('tree expand / collapse: rows kept but shifted get a recomputed href + renumbered fallback name; a link that goes / comes re-renders', async () => {
+    const data = [
+      { id: 'a', name: 'Gốc', qty: 1, children: [{ id: 'a1', name: 'Con', qty: 2 }] },
+      { id: 'b', name: '', qty: 3 },
+      { id: 'c', name: 'Ba', qty: 4 },
+    ];
+    // index-dependent: page index 3 has no link
+    const rowHref = (row, ri) => (ri === 3 ? null : `#i-${ri}-${row.id}`);
+    const el = await mk('layout="table" tree row-key="id"', { data, rowHref, columns: [{ key: 'name', label: 'Tên' }, { key: 'qty', label: 'SL' }] });
+    expect(rows(el).map((tr) => linkOf(tr)?.getAttribute('href') ?? null)).to.deep.equal(['#i-0-a', '#i-1-b', '#i-2-c']);
+    expect(linkOf(rows(el)[1]).getAttribute('aria-label')).to.equal('Mở dòng 2');
+    el.querySelector('.td-table__tree-toggle').click();
+    await frames(3);
+    expect(rows(el).map((tr) => linkOf(tr)?.getAttribute('href') ?? null)).to.deep.equal(['#i-0-a', '#i-1-a1', '#i-2-b', null]);
+    expect(linkOf(rows(el)[2]).getAttribute('aria-label')).to.equal('Mở dòng 3');
+    expect(rows(el)[3].classList.contains('td-table__row--link')).to.equal(false);
+    el.querySelector('.td-table__tree-toggle').click();
+    await frames(3);
+    expect(rows(el).map((tr) => linkOf(tr)?.getAttribute('href') ?? null)).to.deep.equal(['#i-0-a', '#i-1-b', '#i-2-c']);
+    expect(linkOf(rows(el)[1]).getAttribute('aria-label')).to.equal('Mở dòng 2');
+    expect(rows(el)[2].classList.contains('td-table__row--link')).to.equal(true);
+  });
 });
 
 describe('v0.163.0 td-table rowHref — hit testing (controls above the overlay)', () => {

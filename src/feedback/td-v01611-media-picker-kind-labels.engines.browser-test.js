@@ -88,7 +88,9 @@ describe('v0.161.1 td-media-picker — default labels by media kind', () => {
       await openSettled(sel(selection), { count: 0 });
       expect(empty().getAttribute('data-variant')).to.equal('library');
       expect(empty().getAttribute('title')).to.equal(`Chưa có ${n} nào`);
-      expect(empty().getAttribute('message')).to.equal(`Tải ${n} lên để bắt đầu`);
+      // v0.163.0: emptyLibraryHint default '' → title only (no message attribute, no message node)
+      expect(empty().hasAttribute('message')).to.equal(false);
+      expect(empty().querySelector('.td-empty-state__message') === null).to.equal(true);
       expect(actionBtns().map((b) => b.textContent)).to.deep.equal([`Tải ${n} lên`]);
     });
 
@@ -108,7 +110,9 @@ describe('v0.161.1 td-media-picker — default labels by media kind', () => {
       await openSettled(sel(selection), { count: 0 });
       const d = q('.td-media-picker__detail-empty');
       expect(d.getAttribute('title')).to.equal(`Chọn một ${n} để xem chi tiết`);
-      expect(d.getAttribute('message')).to.equal(`Bấm vào ${n} trong danh sách bên trái`);
+      // v0.163.0: detailEmptyHint default '' → title only
+      expect(d.hasAttribute('message')).to.equal(false);
+      expect(d.querySelector('.td-empty-state__message') === null).to.equal(true);
     });
 
     it(`${name}: URL upload tab`, async () => {
@@ -144,12 +148,12 @@ describe('v0.161.1 td-media-picker — default labels by media kind', () => {
     await openSettled({ selection: { kinds: ['image'] } }, { count: 0 });
     expect(empty().getAttribute('title')).to.equal('Chưa có ảnh nào');
     expect(empty().hasAttribute('message')).to.equal(false); // v0.163.0: title only
-    expect(empty().querySelector('.td-empty-state__message')).to.equal(null);
+    expect(empty().querySelector('.td-empty-state__message') === null).to.equal(true);
     expect(actionBtns().map((b) => b.textContent)).to.deep.equal(['Tải ảnh lên']);
     const d = q('.td-media-picker__detail-empty');
     expect(d.getAttribute('title')).to.equal('Chọn một ảnh để xem chi tiết');
     expect(d.hasAttribute('message')).to.equal(false);
-    expect(d.querySelector('.td-empty-state__message')).to.equal(null);
+    expect(d.querySelector('.td-empty-state__message') === null).to.equal(true);
   });
 
   it('the grid heading: image "Ảnh", video "Video", file "File", mixed / unrestricted "Media"', async () => {

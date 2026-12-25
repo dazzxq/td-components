@@ -2665,6 +2665,22 @@ export class TdTable extends TdBaseElement {
     });
   }
 
+  /**
+   * @private v0.163.0 (Codex impl r1 #1): a row kept across a tree change whose page index moved gets its row link
+   * recomputed (`rowHref` receives the page index). Same presence → href + fallback name updated in place (true);
+   * a link that appears or goes → false (the row is re-rendered, like a level / parent change).
+   */
+  _treeKeepLink(tr, row, ri) {
+    if (this._linkCi < 0 || tr.getAttribute('data-row-idx') === String(ri)) return true;
+    const a = tr.querySelector(':scope > td > .td-table__row-link');
+    const href = this._rowLinkHref(row, ri);
+    if (!href !== !a) return false;
+    if (!a) return true;
+    if (a.getAttribute('href') !== href) a.setAttribute('href', href);
+    if (a.hasAttribute('aria-label')) a.setAttribute('aria-label', fill(TdTable.labels.rowLink, { n: ri + 1 }));
+    return true;
+  }
+
   /** @private A reused row after a tree change: ARIA numbers, expanded / busy, toggle ↔ spacer (leaf ↔ parent). */
   _treeUpdateRow(tr, e) {
     const m = this._tree;
@@ -2746,7 +2762,7 @@ export class TdTable extends TdBaseElement {
       }
       const tr = keepData.get(e.node);
       const info = tr && this._trInfo.get(tr);
-      if (info && info.level === e.level && info.parent === e.node.parent) {
+      if (info && info.level === e.level && info.parent === e.node.parent && this._treeKeepLink(tr, e.node.row, ri)) {
         keepData.delete(e.node);
         want.push(tr);
         this._treeUpdateRow(tr, e);
