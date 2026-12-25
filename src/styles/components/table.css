@@ -749,6 +749,65 @@
 		margin-inline-start: var(--td-space-sm);
 	}
 
+	/*
+	 * ---- v0.163.0 row link (opt-in `rowHref`; self-contained block) ----
+	 * tr.td-table__row--link holds an EMPTY a.td-table__row-link (first child of the link cell) whose ::after covers the
+	 * whole row / card. The row is a stacking context at z-index 0 (positioned): the overlay and the controls above it stay
+	 * under the sticky header and the pinned column's own layer. Controls of the row (selection, tree toggle, actions, links /
+	 * buttons from render) sit above the overlay. A pinned (sticky: 'end') cell paints over the overlay, so its empty area
+	 * lets clicks through to the link (pointer-events) while its controls keep them. Without rowHref none of this applies.
+	 */
+	.td-table__row--link {
+		position: relative;
+		z-index: 0;
+	}
+
+	.td-table__row-link {
+		color: inherit;
+		text-decoration: none;
+		-webkit-tap-highlight-color: transparent; /* ADR 0019: the kit's pressed fill replaces the tap flash */
+	}
+
+	.td-table__row-link::after {
+		position: absolute;
+		inset: 0;
+		content: "";
+	}
+
+	.td-table__row-link:focus-visible {
+		outline: none; /* the ring is drawn by the overlay: around the whole row */
+	}
+
+	.td-table__row-link:focus-visible::after {
+		outline: 2px solid var(--td-focus);
+		outline-offset: -2px;
+	}
+
+	.td-table__row--link :where(a[href], button, input, select, textarea, summary, label, [contenteditable]:not([contenteditable="false"])):not(.td-table__row-link) {
+		position: relative;
+		z-index: 1;
+	}
+
+	.td-table--sticky-end .td-table__row--link > td.td-table__sticky-end {
+		pointer-events: none;
+	}
+
+	.td-table--sticky-end .td-table__row--link > td.td-table__sticky-end :where(a[href], button, input, select, textarea, summary, label, [contenteditable]:not([contenteditable="false"])) {
+		pointer-events: auto;
+	}
+
+	@media (hover: hover) and (pointer: fine) {
+		.td-table__row-link:hover ~ :is(.td-table__row-link-text, .td-table__truncate) {
+			text-decoration: underline;
+		}
+	}
+
+	/* Pressed (ADR 0019): colour only, applied at once */
+	.td-table__row-link:is(:active, [data-td-pressed])::after {
+		background-color: var(--td-color-pressed);
+		transition-duration: 0s;
+	}
+
 	/* Ellipsis (D21; v0.34.0: the content is capped, the table keeps its auto layout) */
 	.td-table__truncate {
 		max-inline-size: var(--td-table-ellipsis-max);
@@ -1137,6 +1196,11 @@
 	:where(td-table[layout="cards"]) .td-table__tree-guides {
 		display: none;
 	}
+
+	/* v0.163.0: the row link's overlay (focus ring, pressed fill) follows the card's corners */
+	:where(td-table[layout="cards"]) .td-table__row-link::after {
+		border-radius: var(--td-table-card-radius);
+	}
 	/* @td-variants-end */
 
 	/* Empty state: no card inside the card */
@@ -1329,6 +1393,13 @@
 		.td-table__select:is(:active, [data-td-pressed]):not(:disabled),
 		.td-table__select-all:is(:active, [data-td-pressed]):not(:disabled) {
 			outline: 2px solid Highlight;
+		}
+
+		/* v0.163.0: the row link's ring and pressed look in system colours */
+		.td-table__row-link:focus-visible::after,
+		.td-table__row-link:is(:active, [data-td-pressed])::after {
+			outline: 2px solid Highlight;
+			outline-offset: -2px;
 		}
 	}
 }

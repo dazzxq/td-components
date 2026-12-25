@@ -302,6 +302,43 @@ chuột: tối thiểu 24px (chip 32px).
 
 Muốn giữ hành vi cũ ở mọi nơi: `layout="table"`.
 
+<a id="td-table-row-link"></a>
+## Liên kết cả dòng (`rowHref`) — từ 0.163.0
+
+Opt-in: cả dòng (cả card) mở một trang khi bấm. Không đặt `rowHref` → markup giữ y như cũ. API:
+[`rowHref`, `rowLink`, `row-link`, `labels.rowLink`](../components/table.md#td-table-events).
+
+```js
+table.rowKey = (row) => row.id;
+table.rowHref = (row) => `/don-hang/${encodeURIComponent(row.id)}`; // null / undefined / '' = dòng này không có link
+// SPA: chặn điều hướng, tự route
+table.addEventListener('row-link', (e) => {
+  e.preventDefault();
+  router.go(e.detail.href); // e.detail = { id, row, rowIndex, href }
+});
+```
+
+- **Một link mỗi dòng**: một `<a>` **rỗng**, con đầu của ô link; `::after` của nó phủ cả dòng. Nội dung ô (kể cả `render`,
+  nút mở / đóng của bảng cây) không bị bọc trong link. Tên link = chữ của ô link (`aria-labelledby`); ô rỗng → `aria-label` =
+  `TdTable.labels.rowLink` ("Mở dòng {n}").
+- **Ô link**: cột có `rowLink: true`, không có thì cột đầu tiên đang hiện (bỏ cột `actions`, ưu tiên cột hiện trên card).
+  Ẩn cột đó → link chuyển sang cột kế.
+- **Control trong dòng vẫn bấm được**: ô tick chọn, nút `actions`, nút mở / đóng cây, link / nút / input trả từ `render` nằm
+  **trên** lớp phủ. Cột ghim (`sticky: 'end'`): phần trống của ô mở link, nút trong ô vẫn nhận click.
+- **Bấm dòng không chọn dòng**: chọn vẫn chỉ qua ô tick.
+- **URL**: chỉ http(s) (http chỉ khi trang là http), tương đối, `#…`: cùng luật với `TdMenu`. `javascript:`, `data:`,
+  `mailto:`… bị từ chối (fail closed) → dòng đó không có link + một cảnh báo; callback ném lỗi / trả không phải chuỗi → như vậy.
+  Giá trị được escape khi in vào `href`; tên link đặt bằng `aria-labelledby` / `setAttribute`, không qua HTML.
+- **Event `row-link`** (huỷ được) chỉ phát khi bấm chuột trái **không** phím bổ trợ, hoặc Enter trên link. Ctrl / ⌘ / Shift /
+  Alt / chuột giữa giữ hành vi trình duyệt (mở tab mới), không có event.
+- `href` được tính lại mỗi lần dòng được vẽ (`data`, sort, trang, mở nhánh cây); `rowIndex` = vị trí trong trang lúc vẽ.
+- **Trợ năng**: Tab tới link (bảng cây: theo roving của dòng); focus vẽ vòng quanh cả dòng / card và tô dòng như hover.
+  `role="table"` / `row` / `cell`, ô tick và nút trong dòng không đổi.
+- **Cảm ứng**: chạm thân dòng / card mở link; khi ngón còn đặt, lớp phủ có hình nhấn (`--td-color-pressed`).
+- **Giới hạn**: với `tree-lines`, ô cây là khối định vị của các đường nối, nên nếu ô link là ô cây thì vùng bấm chỉ là ô đó;
+  muốn cả dòng thì đặt `rowLink: true` trên cột khác. Lớp phủ nằm trên chữ nên bôi chọn chữ trong dòng khó hơn (đánh đổi
+  của mẫu "cả dòng là link").
+
 <a id="td-table-column-menu"></a>
 ## 12. Ẩn / hiện cột (`column-menu`, `hiddenColumns`) — từ 0.39.0
 

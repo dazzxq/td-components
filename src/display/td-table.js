@@ -2,7 +2,7 @@ import { TdBaseElement } from '../base/td-base-element.js';
 import { safeCssDimension, applyStyles } from '../utils/css-safe.js';
 import { tdIcon, hasIcon, fillIconSlots } from '../icons/icon-runtime.js';
 import '../icons/uses/td-table.js';
-import { TdMenu } from '../feedback/td-menu.js';
+import { TdMenu, safeMenuHref } from '../feedback/td-menu.js';
 import { cardRoles } from '../utils/table-card-role.js';
 import { KeySelection, keyId } from '../utils/key-selection.js';
 import { checkMarkHTML } from '../utils/check-mark.js';
@@ -36,6 +36,8 @@ const ROVE_SEL = 'a[href], area[href], button, input:not([type="hidden"]), selec
   + 'object, embed, video[controls], audio[controls], [tabindex], [contenteditable]:not([contenteditable="false"])';
 
 let seq = 0;
+/** v0.163.0 row links: ids of the content the overlay anchor is named by (document-unique, never reused). */
+let linkSeq = 0;
 
 /**
  * A label template with `{name}` placeholders (TdTable.labels). Replaced by a FUNCTION so `$&` / `$1` in row data stay
@@ -151,7 +153,7 @@ function safeMaxHeight(value) {
  *
  * @property {Array<Object>} columns - Column definitions: `{ key, label, sortable?, width?, widthType?:
  *   'fixed'|'flexible', minWidth?, maxWidth?, align?: 'left'|'center'|'right'|'justify', ellipsis?, nowrap?,
- *   nowrapHeader?: boolean, card?: 'lead'|'primary'|'secondary'|'meta'|'actions'|false, actions?, render?, sticky?: 'end', stickyMax?: number }`.
+ *   nowrapHeader?: boolean, card?: 'lead'|'primary'|'secondary'|'meta'|'actions'|false, actions?, render?, sticky?: 'end', stickyMax?: number, rowLink?: boolean }`.
  *   `width` is applied ONLY with `widthType: 'fixed'` (width = min = max); the default `'flexible'` ignores it and
  *   uses `minWidth`/`maxWidth` (width `auto`). `table-layout: fixed` only when EVERY column is fixed (v0.34.0).
  *   `nowrap` (default true for `align: 'right'`) keeps the value on one line. `nowrapHeader` (K-DSU-10) is the same for the HEADER:
@@ -191,6 +193,17 @@ function safeMaxHeight(value) {
  *   the live region); a non-string / a throw → the default text + one console warning. Refreshed when the rows on the
  *   page change (expand / collapse / lazy load / moveRow / data). A TREE table's default text is
  *   `labels.treePageInfo` (`{info}` = td-pagination's text with `labels.treeItemLabel` as the item noun, `{rows}`).
+ * @property {Function|null} rowHref - v0.163.0, opt-in whole-row link: `(row, rowIndex) => string | null` (rowIndex = index in the
+ *   current page, like `render`). Unset (default) → the markup is unchanged. A safe URL (http(s) / relative / `#…`, the
+ *   TdMenu policy: `javascript:`, `data:` … refused) → `tr.td-table__row--link` and an EMPTY overlay
+ *   `a.td-table__row-link[href][aria-labelledby]` as the first child of the link cell (the column with `rowLink: true`,
+ *   else the first visible non-actions column); the cell's own content is wrapped in `span.td-table__row-link-text#id`
+ *   (ellipsis: the `.td-table__truncate` div gets the id) and names the link (empty text → `aria-label` =
+ *   `labels.rowLink`). null / undefined / '' = no link (silent); a throw / non-string / unsafe URL = no link + one warning.
+ *   Interactive content of the row stays above the link (CSS). Row clicks never toggle selection.
+ * @fires row-link - v0.163.0 `{ id, row, rowIndex, href }` (bubbling, composed, CANCELABLE) on an unmodified primary
+ *   activation of a row link (`id` = the row key, null without `rowKey`); `preventDefault()` cancels the navigation.
+ *   Modifier / middle clicks: no event, browser default (new tab).
  * @fires sort-change - `{ key, direction }` (direction `'asc'|'desc'|null`), bubbling, before `onSort`
  * @fires page-change - from the inner td-pagination elements, `{ page }` (bubbles through the host)
  * @fires row-action - `{ id, row, rowIndex }` (rowIndex = index in the current page, like `render`), bubbling, then
@@ -275,6 +288,8 @@ export class TdTable extends TdBaseElement {
     // `{rows}` = data rows shown on the page
     treeItemLabel: 'nhóm',
     treePageInfo: '{info} · {rows} dòng',
+    // v0.163.0 row link: name of a row link whose cell has no text (`{n}` = rowIndex + 1)
+    rowLink: 'Mở dòng {n}',
   };
 
   /** v0.37.0 (ADR 0018): form-associated for the optional `name` (the selected keys). NOT a TdFormElement. */
@@ -299,6 +314,8 @@ export class TdTable extends TdBaseElement {
     this._onSort = null;
     this._onPageChange = null;
     this._onRowAction = null;
+    this._rowHref = null; // v0.163.0 opt-in row link
+    this._linkCi = -1; // v0.163.0 link column of the last row render (-1 = none)
     // v0.57.2 pagination info: the hook, the data rows on the page (kept while loading), the function td-table gives
     // both paginations (`formatInfo`) when it is a tree or has a hook
     this._formatPageInfo = null;
@@ -460,6 +477,21 @@ export class TdTable extends TdBaseElement {
     if (this._root) this._applyHidden();
   }
   set onRowAction(fn) { this._onRowAction = typeof fn === 'function' ? fn : null; }
+
+  /** v0.163.0: `(row, rowIndex) => string | null` — opt-in whole-row link (see the class doc). Setting it re-renders the rows. */
+  get rowHref() { return this._rowHref; }
+  set rowHref(fn) {
+    if (this._setRowHref(fn) && this._initialized) this._update();
+  }
+
+  /** @private Store a rowHref value (non-function other than null / undefined → null + one warning). @returns {boolean} changed */
+  _setRowHref(fn) {
+    if (fn != null && typeof fn !== 'function') this._warnOnce('td-table: `rowHref` must be a function (row, rowIndex) => string | null — ignored.');
+    const next = typeof fn === 'function' ? fn : null;
+    if (next === this._rowHref) return false;
+    this._rowHref = next;
+    return true;
+  }
 
   // --- v0.37.0 row selection: properties ---
 
@@ -724,6 +756,8 @@ export class TdTable extends TdBaseElement {
     if (empty) empty.setAttribute('colspan', String(this._emptySpan()));
     for (const td of this._tbody.querySelectorAll(':scope > .td-table__row--tree-status > td')) td.setAttribute('colspan', String(this._emptySpan()));
     this._syncSticky();
+    // v0.163.0: the link cell was hidden / another column is now the first visible one → rows again (the link moves)
+    if (this._rowHref && this._linkColIndex() !== this._linkCi) this._update();
   }
 
   _emptySpan() {
@@ -1197,7 +1231,45 @@ export class TdTable extends TdBaseElement {
     // v0.37.0: the selection cell comes first (no data-col: data columns keep 0..n-1); its state is painted after.
     const selCell = this._selOn ? `<td class="td-table__cell td-table__cell--select td-table__card-select" role="${cellRole}" data-card="select">`
       + `<button type="button" class="td-table__select" role="checkbox" aria-checked="false">${checkMarkHTML('md')}</button></td>` : '';
-    return { esc, pad: this._cellPadClass(), cols, roles: this._cardRoles(), labels, selCell, cellRole, treeCi: tree ? this._treeColIndex() : -1 };
+    const roles = this._cardRoles();
+    this._linkCi = this._rowHref ? this._linkColIndex(roles) : -1;
+    return { esc, pad: this._cellPadClass(), cols, roles, labels, selCell, cellRole, treeCi: tree ? this._treeColIndex() : -1, linkCi: this._linkCi };
+  }
+
+  /**
+   * @private v0.163.0: the column that holds the row link — the first visible `rowLink: true` column, else the first visible
+   * non-actions column shown on cards, else the first visible non-actions column; -1 = none.
+   * @param {string[]} [roles]
+   */
+  _linkColIndex(roles = this._cardRoles()) {
+    const cols = this._columns;
+    const ok = (c, ci) => !!c && typeof c === 'object' && !Array.isArray(c.actions) && !this._hidden.has(ci);
+    let ci = cols.findIndex((c, i) => ok(c, i) && c.rowLink === true);
+    if (ci < 0) ci = cols.findIndex((c, i) => ok(c, i) && roles[i] !== 'false');
+    if (ci < 0) ci = cols.findIndex((c, i) => ok(c, i));
+    return ci;
+  }
+
+  /**
+   * @private v0.163.0: the safe href of a row's link, or null. null / undefined / '' = no link (silent); a throw, a
+   * non-string or a refused URL = no link + one warning per kind (fail closed).
+   */
+  _rowLinkHref(row, ri) {
+    let v;
+    try {
+      v = this._rowHref(row, ri);
+    } catch {
+      this._warnOnce('td-table: rowHref threw — that row has no link.');
+      return null;
+    }
+    if (v == null || v === '') return null;
+    if (typeof v !== 'string') {
+      this._warnOnce('td-table: rowHref must return a string, null or undefined — that row has no link.');
+      return null;
+    }
+    const href = safeMenuHref(v);
+    if (!href) this._warnOnce('td-table: rowHref returned a URL that is not allowed (http(s), relative, #…) — that row has no link.');
+    return href || null;
   }
 
   /**
@@ -1206,6 +1278,9 @@ export class TdTable extends TdBaseElement {
    */
   _rowHtml(row, ri, P, e) {
     const { esc, pad, cols, roles, labels } = P;
+    // v0.163.0 (opt-in): the row link — an EMPTY overlay anchor leads the link cell, named by the cell's own content
+    const href = P.linkCi >= 0 ? this._rowLinkHref(row, ri) : null;
+    const linkId = href ? `td-table-rl-${++linkSeq}` : '';
     const cells = cols.map((col, ci) => {
       const c = col || {};
       const actions = Array.isArray(c.actions);
@@ -1216,15 +1291,19 @@ export class TdTable extends TdBaseElement {
       const attrs = `class="${cls}" role="${P.cellRole}" data-col="${ci}" data-col-key="${esc(String(c.key ?? ''))}"`
         + ` data-card="${roles[ci]}"${this._hiddenAttr(ci)}`;
       // v0.57.0 (QĐ 8, QĐ 14): the toggle (or a same-width spacer) leads the tree cell, outside .td-table__truncate
-      const lead = treeCell ? labels[ci] + this._treeToggleHtml(e.node) : labels[ci];
+      let lead = treeCell ? labels[ci] + this._treeToggleHtml(e.node) : labels[ci];
+      const link = href && ci === P.linkCi;
+      if (link) lead = `<a class="td-table__row-link" href="${esc(href)}" aria-labelledby="${linkId}"></a>${lead}`;
       if (actions) return `<td ${attrs}>${lead}${this._actionsHtml(c, row)}</td>`;
-      if (typeof c.render === 'function') return `<td ${attrs}>${lead}</td>`;
+      if (typeof c.render === 'function') return `<td ${attrs}>${lead}</td>`; // link: the wrapper is made in _bindRows
       const v = row && typeof row === 'object' ? row[c.key] : undefined;
       const text = v == null ? '' : String(v);
-      if (c.ellipsis) return `<td ${attrs}>${lead}<div class="td-table__truncate" title="${esc(text)}">${esc(text)}</div></td>`;
+      const id = link ? ` id="${linkId}"` : '';
+      if (c.ellipsis) return `<td ${attrs}>${lead}<div class="td-table__truncate"${id} title="${esc(text)}">${esc(text)}</div></td>`;
+      if (link) return `<td ${attrs}>${lead}<span class="td-table__row-link-text"${id}>${esc(text)}</span></td>`;
       return `<td ${attrs}>${lead}${esc(text)}</td>`;
     }).join('');
-    return `<tr class="td-table__row" role="row" data-row-idx="${ri}"${e ? this._treeRowAttrs(e) : ''}>${P.selCell}${cells}</tr>`;
+    return `<tr class="td-table__row${href ? ' td-table__row--link' : ''}" role="row" data-row-idx="${ri}"${e ? this._treeRowAttrs(e) : ''}>${P.selCell}${cells}</tr>`;
   }
 
   /**
@@ -1265,11 +1344,18 @@ export class TdTable extends TdBaseElement {
           return;
         }
         let target = td;
+        // v0.163.0: the link cell's render output goes into the element that names the row link (content unchanged)
+        const linkId = td.firstElementChild?.classList.contains('td-table__row-link') ? td.firstElementChild.getAttribute('aria-labelledby') : null;
         if (col.ellipsis) {
           target = document.createElement('div');
           target.className = 'td-table__truncate';
           td.appendChild(target);
+        } else if (linkId) {
+          target = document.createElement('span');
+          target.className = 'td-table__row-link-text';
+          td.appendChild(target);
         }
+        if (linkId) target.id = linkId;
         if (typeof out === 'string') target.insertAdjacentHTML('beforeend', out);
         else if (typeof Node !== 'undefined' && out instanceof Node) target.appendChild(out);
         else if (out != null) target.appendChild(document.createTextNode(String(out)));
@@ -1277,8 +1363,25 @@ export class TdTable extends TdBaseElement {
       });
     });
 
+    if (this._linkCi >= 0) this._nameRowLinks(trs, riOf);
     if (entries) return; // tree: names + toggles in _treeLabels
     if (sel) this._bindSelectRows(trs);
+  }
+
+  /**
+   * @private v0.163.0: a row link whose named content has no text (empty value, render threw / returned nothing) →
+   * `aria-label` = labels.rowLink instead of a label pointing at nothing.
+   */
+  _nameRowLinks(trs, riOf) {
+    trs.forEach((tr, i) => {
+      const a = tr.querySelector(':scope > td > .td-table__row-link');
+      const id = a && a.getAttribute('aria-labelledby');
+      if (!id) return;
+      const named = a.parentElement.querySelector(`:scope > [id="${id}"]`);
+      if (named && named.textContent.trim()) return;
+      a.removeAttribute('aria-labelledby');
+      a.setAttribute('aria-label', fill(TdTable.labels.rowLink, { n: riOf(i) + 1 }));
+    });
   }
 
   // --- v0.37.0 row selection (CHANGELOG v0.37.0, ADR 0018) ---
@@ -1730,6 +1833,12 @@ export class TdTable extends TdBaseElement {
   _onClick(e) {
     this._flushPage(); // v0.39.0: the click that changed the page has finished its page-change dispatch
     const t = e.target instanceof Element ? e.target : null;
+    // v0.163.0: a row link (never toggles selection)
+    const rl = t ? t.closest('.td-table__row-link') : null;
+    if (rl && rl.closest('td-table') === this) {
+      this._onRowLink(e, rl);
+      return;
+    }
     // v0.57.0: the tree toggle (QĐ 8) and the "Thử lại" button of a failed lazy branch (QĐ 13)
     const tt = t && this._treeRendered ? t.closest('.td-table__tree-toggle, .td-table__tree-retry') : null;
     if (tt && tt.closest('td-table') === this) {
@@ -1756,6 +1865,28 @@ export class TdTable extends TdBaseElement {
     const td = btn.closest('td');
     this._fireRowAction(Number(td.getAttribute('data-col')), Number(btn.getAttribute('data-action-idx')),
       Number(td.parentElement.getAttribute('data-row-idx')));
+  }
+
+  /**
+   * @private v0.163.0 `row-link`: an unmodified primary activation (mouse button 0 / Enter) → a cancelable event;
+   * canceled → no navigation. Modifier / middle clicks keep the browser default (no event).
+   */
+  _onRowLink(e, a) {
+    if (e.button !== 0 || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
+    const tr = a.closest('tr');
+    if (!tr || tr.parentElement !== this._tbody) return;
+    const ri = Number(tr.getAttribute('data-row-idx'));
+    if (!(ri >= 0 && ri < this._pageRows.length)) return;
+    const row = this._pageRows[ri];
+    // id = the row key with the same validation as selection / tree identity; null without a row key
+    let id = null;
+    if (this._treeRendered) id = this._trInfo.get(tr)?.key ?? null;
+    else if (this._selOn) id = this._pageKeys[ri] ?? null;
+    else if (this.rowKey) id = this._keyOf(row);
+    const ev = new CustomEvent('row-link', {
+      bubbles: true, cancelable: true, composed: true, detail: { id, row, rowIndex: ri, href: a.getAttribute('href') },
+    });
+    if (!this.dispatchEvent(ev)) e.preventDefault();
   }
 
   // --- Paging ---
@@ -2476,7 +2607,11 @@ export class TdTable extends TdBaseElement {
         box.appendChild(s);
       }
       if (had) had.replaceWith(box);
-      else cell.prepend(box);
+      else {
+        const rl = cell.firstElementChild?.classList.contains('td-table__row-link') ? cell.firstElementChild : null;
+        if (rl) rl.after(box); // v0.163.0: the row link stays the cell's first child
+        else cell.prepend(box);
+      }
       this._guideSig.set(tr, sig);
     });
   }
@@ -3031,6 +3166,7 @@ export class TdTable extends TdBaseElement {
     if (o.page != null && Number.isFinite(Number(o.page))) this._currentPage = Math.max(1, Math.trunc(Number(o.page)));
     if (typeof o.onSort === 'function') this._onSort = o.onSort;
     if (typeof o.onPageChange === 'function') this._onPageChange = o.onPageChange;
+    if (o.rowHref !== undefined) this._setRowHref(o.rowHref); // v0.163.0
     if (!this._initialized) return;
     if (structural) this._doRender();
     else this._update();

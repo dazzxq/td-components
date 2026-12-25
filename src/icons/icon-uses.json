@@ -15,7 +15,7 @@
   "src/display/td-selection-bar.js": {"icons": ["close", "more"], "notIcons": ["menu"]},
   "src/display/td-sortable.js": {"icons": ["grip"], "notIcons": ["external", "list", "type"]},
   "src/display/td-steps.js": {"icons": ["check", "error"], "notIcons": ["list"]},
-  "src/display/td-table.js": {"icons": ["columns", "up", "down", "sort", "next", "more"], "notIcons": ["error", "info", "menu", "success", "table", "type", "video", "warning"]},
+  "src/display/td-table.js": {"icons": ["columns", "up", "down", "sort", "next", "more"], "notIcons": ["error", "info", "link", "menu", "success", "table", "type", "video", "warning"]},
   "src/display/td-tabs.js": {"icons": [], "notIcons": ["info", "link", "success", "type", "video", "warning"]},
   "src/display/td-timeline.js": {"icons": ["down"], "notIcons": ["circle", "list"]},
   "src/display/td-toolbar.js": {"icons": [], "notIcons": ["file", "image", "type"]},
