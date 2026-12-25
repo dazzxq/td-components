@@ -517,8 +517,8 @@
       "--_td-toast-seq": ""
     },
     ".td-lightbox__counter": {
-      "width": "28.5px",
-      "height": "13px",
+      "width": "30.3594px",
+      "height": "14px",
       "min-height": "auto",
       "max-height": "none",
       "padding-top": "6px",
@@ -556,9 +556,9 @@
       "transition": "all",
       "backdrop-filter": "blur(12px)",
       "-webkit-backdrop-filter": "",
-      "font-size": "13px",
+      "font-size": "14px",
       "font-weight": "600",
-      "line-height": "13px",
+      "line-height": "14px",
       "text-align": "start",
       "resize": "none",
       "overflow-y": "visible",

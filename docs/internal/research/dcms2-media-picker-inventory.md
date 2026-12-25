@@ -83,7 +83,7 @@ Một hàng, `p-4 px-6`, `gap-4`, thứ tự từ trái sang phải:
   - Video dùng `thumbnail_url`. File hiện icon loại file cỡ `text-5xl`.
 - **Phần chữ** `p-3`, có `border-top` (`grid.js:344-359`):
   - tên: `text-sm font-medium` một dòng, cắt `…`, `title` = tên đầy đủ;
-  - meta: `text-xs` xám, "123.38 KB • 03/09/2026 15:30" (`_formatDate` dạng `DD/MM/YYYY HH:mm`, `utils.js:25-32`).
+  - meta: `text-xs` xám, "123.38 KB · 03/09/2026 15:30" (`_formatDate` dạng `DD/MM/YYYY HH:mm`, `utils.js:25-32`).
   - Chế độ file có thêm chip phân loại (`grid.js:361-382`).
 - **Trạng thái của card** (viền 2px):
 
@@ -225,7 +225,7 @@ Một hàng, `p-4 px-6`, `gap-4`, thứ tự từ trái sang phải:
 | 6 | Nút | `DCMS.Button` | `<button class="td-btn …">` viết tay ở 15 chỗ | Dùng `td-button` |
 | 7 | Facet | Dropdown gọn **không nhãn** (placeholder), toggle inline | Nhãn ở trên control | Gọn, inline, có `aria-label` |
 | 8 | Phân trang | Số trang + "Hiển thị a-b / total" | Nút "Tải thêm", nối vào lưới (cursor) | Có 2 chế độ (xem plan) |
-| 9 | Card | Thumb 3:2 **contain** + phần chữ (tên, "cỡ • ngày"), viền 2px, bo 12px | Ô **vuông, cover**, chỉ có tên dưới ô, tick tròn **trên-trái** luôn hiện | Card theo dcms2 |
+| 9 | Card | Thumb 3:2 **contain** + phần chữ (tên, "cỡ · ngày"), viền 2px, bo 12px | Ô **vuông, cover**, chỉ có tên dưới ô, tick tròn **trên-trái** luôn hiện | Card theo dcms2 |
 | 10 | Đánh dấu trạng thái | Hover / đang xem: xanh dương; đã chọn: xanh lá | Đã chọn: thu nhỏ 0.88 + nền; đang xem: không có dấu riêng | Viền theo token (A3) |
 | 11 | Click ở chế độ nhiều | Click = xem; checkbox / Ctrl+click = chọn | Lưới rỗng thì click = chọn + xem; lưới đang chọn thì click = bật/tắt (`td-media-grid`) | Theo dcms2: cần `select-mode="tick"` ở `td-media-grid` |
 | 12 | Cột lưới | 200 / 220 / 150px | `9rem` (144px); `6.5rem` khi ≤ 640 | Theo dcms2 |

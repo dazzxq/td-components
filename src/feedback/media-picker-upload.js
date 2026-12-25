@@ -134,7 +134,7 @@ export const UPLOAD_LABELS = {
   uploadHeldSubmit: 'Tải lên {n} tệp',
   uploadHeldRemove: 'Bỏ {name}',
   uploaded: 'Đã tải lên {name}',
-  reused: '{name} đã có trong thư viện — dùng lại ảnh cũ',
+  reused: '{name} đã có trong thư viện, dùng lại ảnh cũ',
   uploadError: 'Tải lên thất bại',
   uploadCancelTitle: 'Huỷ các tệp đang tải?',
   uploadCancelMessage: 'Các tệp đang tải lên sẽ bị huỷ.',

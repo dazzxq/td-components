@@ -159,7 +159,7 @@ export class TdModal {
     close: 'Đóng',
     confirm: 'Xác nhận',
     cancel: 'Hủy',
-    ok: 'OK',
+    ok: 'Đóng', // v0.163.0 (was 'OK'): the single button of success / error / info; `confirm()` keeps 'Xác nhận' (pass a verb)
     confirmTitle: 'Xác nhận',
     confirmMessage: 'Bạn có chắc chắn?',
     successTitle: 'Thành công',
@@ -167,7 +167,7 @@ export class TdModal {
     infoTitle: 'Thông tin',
     // v0.44.0 type-to-confirm (`{phrase}` → the phrase, always as text)
     typeToConfirmLabel: 'Gõ {phrase} để xác nhận',
-    typeToConfirmMismatch: 'Chưa khớp — hãy gõ đúng {phrase}',
+    typeToConfirmMismatch: 'Chưa khớp, hãy gõ đúng {phrase}',
     typeToConfirmMatched: 'Đã khớp, có thể xác nhận',
   };
 
@@ -767,6 +767,9 @@ export class TdModal {
       fillIconSlots(wrap);
     }
     const html = typeof messageHtml === 'string';
+    // v0.163.0: an empty message on a notice (info / success / error default '') is title + icon only: no empty <p>,
+    // and the caller gets text: null so no aria-describedby points at a node that is not there
+    if (kind !== 'confirm' && !html && (message == null || message === '')) return { wrap, text: null };
     const blocks = !html && (Array.isArray(message) || message instanceof Node);
     const p = document.createElement(html || blocks ? 'div' : 'p');
     p.className = blocks ? 'td-modal__text td-modal__text--blocks' : 'td-modal__text';
@@ -1105,7 +1108,7 @@ export class TdModal {
         title = defaults.title,
         message = defaults.message,
         messageHtml,
-        okText = TdModal.labels.ok || 'OK',
+        okText = TdModal.labels.ok || 'Đóng',
         themeRoot = null,
       } = options || {};
       let settled = false;
@@ -1140,7 +1143,7 @@ export class TdModal {
    * @returns {Promise<boolean>}
    */
   static success(options = {}) {
-    return TdModal._notice('success', options, { title: TdModal.labels.successTitle || 'Thành công', message: 'Thao tác đã hoàn tất', variant: 'success' });
+    return TdModal._notice('success', options, { title: TdModal.labels.successTitle || 'Thành công', message: '', variant: 'success' });
   }
 
   /**
@@ -1150,7 +1153,7 @@ export class TdModal {
    * @returns {Promise<boolean>}
    */
   static error(options = {}) {
-    return TdModal._notice('error', options, { title: TdModal.labels.errorTitle || 'Lỗi', message: 'Đã xảy ra lỗi', variant: 'danger' });
+    return TdModal._notice('error', options, { title: TdModal.labels.errorTitle || 'Lỗi', message: '', variant: 'danger' });
   }
 
   /**

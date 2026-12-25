@@ -99,9 +99,9 @@ export const Static = {
   render: () => `<div class="td-card-grid">${card({ title: 'Card tĩnh', hue: 40, meta: ['không có liên kết'] })}${card({ title: 'Card tĩnh (hộp)', hue: 40, surface: true, meta: ['không có liên kết'] })}</div>`,
 };
 
-/** Several badges wrap inside the image corner. */
+/** Badges wrap inside the image corner (keep it to two: more is noise, see ui-anti-patterns). */
 export const ManyBadges = {
-  render: () => `<div class="td-card-grid">${card({ title: 'Nhiều nhãn', hue: 330, href: '#a', badges: ['Live', 'Riêng tư', 'Mới', 'Nổi bật'], meta: ['9 ảnh'] })}</div>`,
+  render: () => `<div class="td-card-grid">${card({ title: 'Hai nhãn', hue: 330, href: '#a', badges: ['Live', 'Riêng tư'], meta: ['9 ảnh'] })}</div>`,
 };
 
 /** A very long title clamps to two lines; a long unbroken string wraps (`overflow-wrap: anywhere`). */

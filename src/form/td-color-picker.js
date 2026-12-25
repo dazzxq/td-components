@@ -134,7 +134,7 @@ export class TdColorPicker extends TdFormElement {
   /** Validation texts (Vietnamese); override per site. */
   static messages = {
     valueMissing: 'Vui lòng chọn màu',
-    invalid: 'Mã màu không hợp lệ — ví dụ #1d4ed8',
+    invalid: 'Mã màu không hợp lệ, ví dụ #1d4ed8',
     alpha: 'Không hỗ trợ màu trong suốt',
   };
 

@@ -353,7 +353,7 @@ describe('v0.33.0 media picker upload dialog (engines)', () => {
       expect(o.isOpen()).to.equal(true);
       expect(o.rec.uploaded.length).to.equal(1);
       expect(o.rec.uploaded[0].dedup).to.deep.equal({ outcome: 'exact-reused', matchedAssetId: 'm1' });
-      expect(o.q('.td-media-picker-upload__note').textContent).to.equal('anh-1.jpg đã có trong thư viện — dùng lại ảnh cũ');
+      expect(o.q('.td-media-picker-upload__note').textContent).to.equal('anh-1.jpg đã có trong thư viện, dùng lại ảnh cũ');
       expect(o.rec.errors).to.deep.equal([{ operation: 'upload', code: 'validation', retryable: false }]);
     });
 

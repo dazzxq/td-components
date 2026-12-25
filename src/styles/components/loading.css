@@ -46,7 +46,7 @@
 	.td-loading__message {
 		margin: 0;
 		font-family: var(--td-font-sans);
-		font-size: 0.9375rem;
+		font-size: var(--td-text-base);
 		line-height: var(--td-leading-normal);
 		font-weight: var(--td-fw-medium);
 		color: var(--td-color-text);

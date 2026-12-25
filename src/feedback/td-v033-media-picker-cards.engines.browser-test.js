@@ -84,7 +84,7 @@ afterEach(async () => {
 });
 
 describe('v0.33 td-media-picker — cards (decisions 11-12)', () => {
-  it('390px: the meta line "size • date" WRAPS inside the card (dcms2) — never cut with an ellipsis, never overflows', async () => {
+  it('390px: the meta line "size · date" WRAPS inside the card (dcms2) — never cut with an ellipsis, never overflows', async () => {
     await setViewport({ width: 390, height: 844 });
     await openReady({ selection: { mode: 'single' } });
     const meta = item('m60').querySelector('.td-media-picker__meta');
@@ -99,7 +99,7 @@ describe('v0.33 td-media-picker — cards (decisions 11-12)', () => {
     expect(meta.getBoundingClientRect().right <= info.getBoundingClientRect().right + 0.5).to.equal(true);
   });
 
-  it('card markup: opener holds thumb 3:2 (img contain, no-referrer / async, via the thumb loader) + name (title) + "size • DD/MM/YYYY HH:mm" + badges; tick after the opener', async () => {
+  it('card markup: opener holds thumb 3:2 (img contain, no-referrer / async, via the thumb loader) + name (title) + "size · DD/MM/YYYY HH:mm" + badges; tick after the opener', async () => {
     await setViewport({ width: 1440, height: 900 });
     await openReady({ selection: { mode: 'multiple' } });
     const card = item('m60');
@@ -128,7 +128,7 @@ describe('v0.33 td-media-picker — cards (decisions 11-12)', () => {
     const d = new Date('2026-09-05T08:30:00Z');
     const p2 = (n) => String(n).padStart(2, '0');
     const when = `${p2(d.getDate())}/${p2(d.getMonth() + 1)}/${d.getFullYear()} ${p2(d.getHours())}:${p2(d.getMinutes())}`;
-    expect(open.querySelector('.td-media-picker__meta').textContent).to.equal(`302.99 KB • ${when}`);
+    expect(open.querySelector('.td-media-picker__meta').textContent).to.equal(`302.99 KB · ${when}`);
     // badges (m54 = 9 × 6 → "Mới")
     const badge = item('m54').querySelector('.td-media-picker__badges .td-badge');
     expect(badge.textContent).to.equal('Mới');

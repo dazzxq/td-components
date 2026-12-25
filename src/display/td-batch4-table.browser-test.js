@@ -700,7 +700,7 @@ describe('batch 4 — td-table loading (D19)', () => {
   it('shimmer runs, and stops under prefers-reduced-motion', async () => {
     const el = table('loading');
     const sk = el.querySelector('.td-table__skeleton');
-    expect(getComputedStyle(sk, '::after').animationName).to.equal('td-table-shimmer');
+    expect(getComputedStyle(sk, '::after').animationName).to.equal('td-skeleton-shimmer');
     await emulateMedia({ reducedMotion: 'reduce' });
     expect(getComputedStyle(sk, '::after').animationName).to.equal('none');
   });
@@ -716,7 +716,7 @@ describe('batch 4 — td-table loading (D19)', () => {
 });
 
 describe('batch 4 — td-table empty state (D18)', () => {
-  it('defaults: title "Không có dữ liệu", message "Chưa có dữ liệu để hiển thị." (no duplicate), h3 without title', () => {
+  it('defaults: title "Không có dữ liệu", no message paragraph (v0.163.0: title only), h3 without title', () => {
     const el = table('', { data: [] });
     expect(el.querySelector('.td-table').getAttribute('data-state')).to.equal('empty');
     const es = el.querySelector('.td-table__empty td-empty-state');
@@ -724,7 +724,9 @@ describe('batch 4 — td-table empty state (D18)', () => {
     expect(es.getAttribute('size')).to.equal('sm');
     expect(es.querySelector('.td-empty-state__title').localName).to.equal('h3');
     expect(es.querySelector('.td-empty-state__title').textContent).to.equal('Không có dữ liệu');
-    expect(es.querySelector('.td-empty-state__message').textContent).to.equal('Chưa có dữ liệu để hiển thị.');
+    expect(es.hasAttribute('message')).to.equal(false);
+    expect(es.querySelector('.td-empty-state__message')).to.equal(null);
+    expect(es.querySelector('[aria-describedby]')).to.equal(null);
     expect(el.querySelector('.td-table__empty').getAttribute('colspan')).to.equal('3');
     expect(el.querySelector('.td-table__header').hidden).to.equal(true);
     expect(el.querySelector('.td-table__footer').hidden).to.equal(true);

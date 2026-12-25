@@ -126,7 +126,7 @@ function safeMaxHeight(value) {
  * @attr {number} heading-level - Heading level of the title, 2–6 (default 3); the empty state uses level + 1
  * @attr {string} aria-label - Accessible name when there is no title (fallback: `TdTable.labels.table`)
  * @attr {string} empty-title - Empty-state heading (default 'Không có dữ liệu')
- * @attr {string} empty-text - Empty-state message (default 'Chưa có dữ liệu để hiển thị.')
+ * @attr {string} empty-text - Empty-state message (default: none, title only; v0.163.0)
  * @attr {boolean} server-mode - Rows are one server page: no client sort/slice; `data` keeps the current page
  * @attr {number} total-items - Server mode total (REQUIRED in server mode — without it the rows render, both
  *   paginations stay hidden and one console warning is printed)
@@ -246,7 +246,7 @@ export class TdTable extends TdBaseElement {
     paginationBottom: 'Phân trang (dưới)',
     itemLabel: 'mục',
     emptyTitle: 'Không có dữ liệu',
-    emptyText: 'Chưa có dữ liệu để hiển thị.',
+    emptyText: '', // v0.163.0: '' = title only (the table owns this empty state and drops td-empty-state's default paragraph)
     actions: 'Thao tác',
     // v0.37.0 row selection. `{label}` = the row's name (its primary cell text, else rowFallback).
     selectRow: 'Chọn {label}',
@@ -1651,9 +1651,12 @@ export class TdTable extends TdBaseElement {
     const n = this._emptySpan();
     const level = Math.min(6, (this._getTitle() ? this._getHeadingLevel() : 2) + 1);
     const esc = (v) => this.escapeHtml(v);
+    const text = this._getEmptyText();
     this._tbody.innerHTML = `<tr class="td-table__empty-row" role="row"><td class="td-table__empty" role="cell" colspan="${n}">`
       + `<td-empty-state compact size="sm" heading-level="${level}" title="${esc(this._getEmptyTitle())}"`
-      + ` message="${esc(this._getEmptyText())}"></td-empty-state></td></tr>`;
+      + `${text ? ` message="${esc(text)}"` : ''}></td-empty-state></td></tr>`;
+    // '' = title only: td-empty-state would print its own default message, so the table removes that node (local omit path)
+    if (!text) this._tbody.querySelector('.td-empty-state__message')?.remove();
   }
 
   /** Deterministic skeleton rows (widths come from td.css :nth-child rules — D19). */

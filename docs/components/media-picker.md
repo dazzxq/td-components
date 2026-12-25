@@ -62,7 +62,7 @@ Mỗi mục là một item [`td-media-grid`](media-grid.md) (`select-mode="tick"
     <span class="td-media-picker__thumb"><img …></span>            <!-- 3:2, object-fit: contain, nền muted -->
     <span class="td-media-picker__info">
       <span class="td-media-picker__name" title="tên đầy đủ">…</span> <!-- 1 dòng, cắt … -->
-      <span class="td-media-picker__meta">241.05 KB • 13/09/2026 15:30</span>
+      <span class="td-media-picker__meta">241.05 KB · 13/09/2026 15:30</span>
       [<span class="td-media-picker__badges">td-badge…</span>]
     </span>
   </button>

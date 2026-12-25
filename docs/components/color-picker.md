@@ -62,7 +62,7 @@ không đều; nó cũng không có giá trị rỗng (luôn gửi `#000000`) n�
   | 16 tên CSS cơ bản (`red`, `navy`, `white`…) | `#ff0000`, `#000080`, `#ffffff` |
 
 - **Không nhận:** `hsl()`, tên màu mở rộng (`tomato`), `var(--x)`, chuỗi > 64 ký tự… → lỗi `badInput`
-  ("Mã màu không hợp lệ — ví dụ #1d4ed8"). **Màu trong suốt** (`#0000`, `rgb(0 0 0 / 50%)`, `transparent`) → lỗi riêng
+  ("Mã màu không hợp lệ, ví dụ #1d4ed8"). **Màu trong suốt** (`#0000`, `rgb(0 0 0 / 50%)`, `transparent`) → lỗi riêng
   "Không hỗ trợ màu trong suốt" — kit **không** lặng lẽ bỏ alpha (sẽ đổi nghĩa màu).
 - **Khi gõ:** mã hợp lệ cập nhật ô màu / popup / giá trị form **ngay**, nhưng **không** viết lại chữ đang gõ. Rời ô
   (blur) hoặc Enter → chữ đổi sang dạng chuẩn (`#ABC` → `#aabbcc`) và phát `change`. Enter **không** bị chặn: form vẫn

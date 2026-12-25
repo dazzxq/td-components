@@ -12,7 +12,7 @@ Mô tả bố cục dialog, toolbar, panel chi tiết, footer và chuyển độ
 ┌──────────────────────────────────────────────────────────────────────────────┐
 │ Chọn ảnh                                                                   × │  header (viền dưới)
 ├──────────────────────────────────────────────────────────────────────────────┤
-│ [⇪ Tải lên] [🔍 Tìm kiếm media…        ] [Tất cả ▾] [◯ Của tôi]  Hiển thị 1-30 / 60 media ‹ › │  toolbar (1 hàng)
+│ [Tải lên] [Tìm kiếm media…           ] [Tất cả ▾] [◯ Của tôi]  Hiển thị 1-30 / 60 media ‹ › │  toolbar (1 hàng)
 ├───────────────────────────────────────────────────────┬──────────────────────┤
 │ ┌──────┐ ┌──────┐ ┌──────┐ ┌──────┐                    │ ┌──────────────────┐ │
 │ │ 3:2  │ │      │ │      │ │      │   ← chỉ vùng này   │ │   xem trước 1:1  │ │
@@ -102,15 +102,15 @@ Từ trên xuống: **xem trước vuông 1:1** (`contain`; video = poster, khô
   không có mục nào đang xem (hoặc mục đang xem không còn trong kết quả) thì panel **xem trước asset đầu tiên** (card có
   `data-viewing`) — **không chọn**: "Chèn" vẫn khoá tới khi người dùng chọn. Mục đang xem còn trong kết quả → giữ; form
   đang sửa dở không bị thay. Dưới 720px không tự mở (lưới hiện trước). [ADR 0013 › Bổ sung v0.36](../internal/decisions/0013-media-picker-boundary.md#bổ-sung-v036).
-- Chưa xem gì (danh sách rỗng, hoặc < 720px): `td-empty-state` "Chọn một ảnh để xem chi tiết" / "Bấm vào ảnh trong danh
-  sách bên trái". Đang tải bản mới (`get`): skeleton theo bố cục panel.
+- Chưa xem gì (danh sách rỗng, hoặc < 720px): `td-empty-state` chỉ có tiêu đề "Chọn một ảnh để xem chi tiết" (0.163.0: không còn dòng gợi ý mặc định;
+  đặt `messages.detailEmptyHint` nếu site muốn). Đang tải bản mới (`get`): skeleton theo bố cục panel.
 - **Lưới rỗng** (0.89.0): empty state căn giữa ngang + dọc trong pane lưới, cùng kiểu với pane chi tiết (không viền đứt,
   không nền khối; icon 40px trong vòng tròn nền nhạt, tiêu đề, một dòng gợi ý, nút khi có). Ba trường hợp:
   - Có tìm / lọc mà không ra kết quả: "Không tìm thấy ảnh phù hợp", gợi ý nêu các bộ lọc đang bật (`Đang lọc: Từ khoá
     "abc" · Album: Tin tức · Chỉ của tôi`; nhãn lấy từ descriptor facet hiện tại, tối đa 3 mục rồi "và N bộ lọc khác",
     từ khoá quá 40 ký tự thì cắt + "…"), nút **"Xoá bộ lọc"**: xoá ô tìm, đưa mọi facet về mặc định, tải lại trang 1
     bằng **một** request list (+ facet, + dải album nếu có), focus về ô tìm.
-  - Thư viện trống: "Chưa có ảnh nào" / "Tải ảnh lên để bắt đầu" + nút **"Tải ảnh lên"** (mở đúng dialog của nút Tải lên
+  - Thư viện trống: "Chưa có ảnh nào" (0.163.0: không còn dòng gợi ý mặc định; `messages.emptyLibraryHint` thêm lại được) + nút **"Tải ảnh lên"** (mở đúng dialog của nút Tải lên
     trên toolbar). Picker không tải lên được (không có `upload` / `uploadFromUrl`) → gợi ý "Ảnh tải lên sẽ hiện ở đây",
     không có nút.
   - Đang tải: skeleton như cũ, không hiện empty state.

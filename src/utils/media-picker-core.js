@@ -218,7 +218,7 @@ import { derivativeProblem } from './image-edit-geometry.js';
  * @property {number} [maxPageSize] v0.110.0: integer 1-100 (default 72; anything else → 72) — the cap of `pageSize: 'auto'`
  * @property {boolean|{ trigger?: 'auto'|'button', maxItems?: number }} [loadMore] v0.110.0: false (default) = each page
  *   REPLACES the grid; true = `{ trigger: 'auto' }` = the next page is APPENDED (sentinel + "Tải thêm"); see `normalizeLoadMore`
- * @property {'absolute'|'relative'|((asset: any, ctx: any) => string)} [cardMeta] v0.118.0: the grid card's meta line (default 'absolute' = `{size} • {DD/MM/YYYY HH:mm}`; 'relative' = `{short size} · {5 phút trước}` on one line; a function = the app's text)
+ * @property {'absolute'|'relative'|((asset: any, ctx: any) => string)} [cardMeta] v0.118.0: the grid card's meta line (default 'absolute' = `{size} · {DD/MM/YYYY HH:mm}`; 'relative' = `{short size} · {5 phút trước}` on one line; a function = the app's text)
  * @property {1|2|3} [nameLines] v0.118.0: the card name clamp (default 1 = one ellipsis line)
  * @property {Array<{ label: string, ratio: number }>} [focalPreviews] v0.146.0: with `crop.mode = 'focal'` — 0–4 ratio frames previewed
  *   under the focal step's image (same shape as `openCropDialog` `focalPreviews`); invalid items / extras dropped + one warning
@@ -2089,19 +2089,17 @@ const byNoun = (f) => Object.freeze({ image: f(KIND_NOUN.image), video: f(KIND_N
 export const KIND_LABELS = Object.freeze({
   emptyFiltered: byNoun((n) => `Không tìm thấy ${n} phù hợp`),
   emptyLibrary: byNoun((n) => `Chưa có ${n} nào`),
-  emptyLibraryHint: byNoun((n) => `Tải ${n} lên để bắt đầu`),
   emptyLibraryHintNoUpload: byNoun((n) => `${upFirst(n)} tải lên sẽ hiện ở đây`),
   uploadAction: byNoun((n) => `Tải ${n} lên`),
   detailEmpty: byNoun((n) => `Chọn một ${n} để xem chi tiết`),
-  detailEmptyHint: byNoun((n) => `Bấm vào ${n} trong danh sách bên trái`),
   collectionCount: byNoun((n) => `{n} ${n}`),
   collectionName: byNoun((n) => `{label}, {n} ${n}`),
   itemsHeading: byNoun(upFirst),
   reused: Object.freeze({
-    image: '{name} đã có trong thư viện — dùng lại ảnh cũ',
-    video: '{name} đã có trong thư viện — dùng lại video cũ',
-    file: '{name} đã có trong thư viện — dùng lại tệp cũ',
-    media: '{name} đã có trong thư viện — dùng lại bản cũ',
+    image: '{name} đã có trong thư viện, dùng lại ảnh cũ',
+    video: '{name} đã có trong thư viện, dùng lại video cũ',
+    file: '{name} đã có trong thư viện, dùng lại tệp cũ',
+    media: '{name} đã có trong thư viện, dùng lại bản cũ',
   }),
   urlDescription: byNoun((n) => `Nhập URL ${n} để tải trực tiếp. Hỗ trợ: {accept}`),
   urlDescriptionAny: byNoun((n) => `Nhập URL ${n} để tải trực tiếp.`),

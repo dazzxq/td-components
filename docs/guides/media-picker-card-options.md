@@ -8,7 +8,7 @@ Công thức chỉnh thẻ và lưới bằng option / hook của site (`cardMet
 <a id="media-picker-the-gon-cardmeta-namelines"></a>
 ## Thẻ gọn — `cardMeta` + `nameLines` (0.118.0)
 
-Thẻ hẹp thì dòng "174.32 KB • 17/11/2026 02:02" bị gập thành 2 dòng. Hai option (cả `open()` lẫn `configureDefaults()`,
+Thẻ hẹp thì dòng "174.32 KB · 17/11/2026 02:02" bị gập thành 2 dòng. Hai option (cả `open()` lẫn `configureDefaults()`,
 mặc định giữ nguyên từng byte):
 
 - `cardMeta: 'relative'` — `{dung lượng ngắn} · {thời gian tương đối}` trên **đúng 1 dòng** (`174 KB · 5 phút trước`). Dung
@@ -76,7 +76,7 @@ vỡ. Từ 0.111.0 picker tải thumbnail qua [thumb loader](../components/thumb
 - **Placeholder:** khi chờ, ô hiện ánh lướt của skeleton. Tải xong thì ảnh hiện dần (150ms). Lỗi thì thử lại sau 1,5s;
   sau 3 lần, ô hiện khung ảnh mờ ở giữa, **không bao giờ là icon vỡ**. `prefers-reduced-motion` tắt ánh lướt và hiệu ứng.
 - Nút "Thử lại" của lưới và **mở lại picker** thử lại các ô đã hỏng.
-- Khi CDN đang chặn, picker hiện một toast cảnh báo `labels.thumbGate` ("Bạn thao tác quá nhanh, chờ một chút nhé"),
+- Khi CDN đang chặn, picker hiện một toast cảnh báo `labels.thumbGate` ("Thao tác quá nhanh, thử lại sau giây lát"),
   thời gian `max(4000ms, thời gian chặn còn lại)`. Hook `onThumbGate({ until, remainingMs })` trả `false` thì không hiện.
 - Khai luật WAF: `thumbLoader: { wafBudget: { limit, windowSeconds } }` (mặc định `{ 500, 10 }`) ở `open()` hoặc
   `configureDefaults`. Object này áp cho broker cả trang.

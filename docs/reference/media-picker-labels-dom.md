@@ -18,15 +18,13 @@ hàm `(params) => string`; hàm ném lỗi / trả không phải chuỗi → dù
 |---|---|---|---|---|
 | `emptyFiltered` | "Không tìm thấy ảnh phù hợp" | "Không tìm thấy video phù hợp" | "Không tìm thấy tệp phù hợp" | "Không tìm thấy media phù hợp" |
 | `emptyLibrary` | "Chưa có ảnh nào" | "Chưa có video nào" | "Chưa có tệp nào" | "Chưa có media nào" |
-| `emptyLibraryHint` | "Tải ảnh lên để bắt đầu" | "Tải video lên để bắt đầu" | "Tải tệp lên để bắt đầu" | "Tải media lên để bắt đầu" |
 | `emptyLibraryHintNoUpload` | "Ảnh tải lên sẽ hiện ở đây" | "Video tải lên sẽ hiện ở đây" | "Tệp tải lên sẽ hiện ở đây" | "Media tải lên sẽ hiện ở đây" |
 | `uploadAction` | "Tải ảnh lên" | "Tải video lên" | "Tải tệp lên" | "Tải media lên" |
 | `detailEmpty` | "Chọn một ảnh để xem chi tiết" | "Chọn một video để xem chi tiết" | "Chọn một tệp để xem chi tiết" | "Chọn một media để xem chi tiết" |
-| `detailEmptyHint` | "Bấm vào ảnh trong danh sách bên trái" | "Bấm vào video trong danh sách bên trái" | "Bấm vào tệp trong danh sách bên trái" | "Bấm vào media trong danh sách bên trái" |
 | `collectionCount` | "{n} ảnh" | "{n} video" | "{n} tệp" | "{n} media" |
 | `collectionName` | "{label}, {n} ảnh" | "{label}, {n} video" | "{label}, {n} tệp" | "{label}, {n} media" |
 | `itemsHeading` | "Ảnh" | "Video" (= `kind.video`) | "File" (= `kind.file`) | "Media" |
-| `reused` | "{name} đã có trong thư viện — dùng lại ảnh cũ" | "… dùng lại video cũ" | "… dùng lại tệp cũ" | "… dùng lại bản cũ" |
+| `reused` | "{name} đã có trong thư viện, dùng lại ảnh cũ" | "… dùng lại video cũ" | "… dùng lại tệp cũ" | "… dùng lại bản cũ" |
 | `urlDescription` · `urlDescriptionAny` | "Nhập URL ảnh để tải trực tiếp. Hỗ trợ: {accept}" · "Nhập URL ảnh để tải trực tiếp." | "Nhập URL video …" | "Nhập URL tệp …" | "Nhập URL media …" |
 | `urlLabel` | "URL ảnh" | "URL video" | "URL tệp" | "URL media" |
 | `urlPlaceholder` | "https://example.com/image.jpg" | "https://example.com/video.mp4" | "https://example.com/file.pdf" | "https://example.com/file" |
@@ -61,10 +59,10 @@ hàm `(params) => string`; hàm ném lỗi / trả không phải chuỗi → dù
 | `autoSelected` (0.67) | "Đã chọn sẵn: {name}" |
 | `emptyFiltered` · `emptyFilteredHint` · `clearFilters` (0.89) | "Không tìm thấy ảnh phù hợp" · "Đang lọc: {filters}" · "Xoá bộ lọc" |
 | `emptyFilterKeyword` · `emptyFilterMore` (0.89) | `Từ khoá "{q}"` · "và {n} bộ lọc khác" (các mục của `{filters}`) |
-| `emptyLibrary` · `emptyLibraryHint` · `emptyLibraryHintNoUpload` · `uploadAction` (0.89) | "Chưa có ảnh nào" · "Tải ảnh lên để bắt đầu" · "Ảnh tải lên sẽ hiện ở đây" · "Tải ảnh lên" |
+| `emptyLibrary` · `emptyLibraryHint` · `emptyLibraryHintNoUpload` · `uploadAction` (0.89) | "Chưa có ảnh nào" · `""` (0.163.0: chỉ tiêu đề, trước đó "Tải ảnh lên để bắt đầu"; chữ của site vẫn hiện) · "Ảnh tải lên sẽ hiện ở đây" · "Tải ảnh lên" |
 | `empty` · `emptyHint` (cũ, trước 0.89) | "Không có media nào" · "Thử từ khoá khác" — xem ghi chú dưới bảng |
 | `retry` · `back` | "Thử lại" · "Quay lại" |
-| `detail` · `detailEmpty` · `detailEmptyHint` · `fileName` | "Chi tiết" · "Chọn một ảnh để xem chi tiết" · "Bấm vào ảnh trong danh sách bên trái" · "Tên file" |
+| `detail` · `detailEmpty` · `detailEmptyHint` · `fileName` | "Chi tiết" · "Chọn một ảnh để xem chi tiết" · `""` (0.163.0: chỉ tiêu đề, trước đó "Bấm vào ảnh trong danh sách bên trái"; chữ của site vẫn hiện) · "Tên file" |
 | `save` · `saved` | "Lưu" · "Đã lưu thay đổi" |
 | `discardTitle` · `discardMessage` · `discard` · `keepEditing` | "Bỏ thay đổi?" · "Các thay đổi chưa lưu hoặc file đang tải lên sẽ bị huỷ." · "Bỏ thay đổi" · "Tiếp tục sửa" |
 | `limit` · `loadingInitial` | "Tối đa {max} mục" · "Đang tải lựa chọn…" |
@@ -86,13 +84,13 @@ hàm `(params) => string`; hàm ném lỗi / trả không phải chuỗi → dù
 | `uploadNeedsFields` · `uploadDone` | "Điền các trường bắt buộc trước khi tải lên." · "Đã tải lên {ok}/{total} tệp" (lô không có tệp trùng) |
 | `uploadDoneReused` · `uploadAllReused` (0.106.0) | "Đã tải lên {created} tệp mới. {reused} tệp trùng với tệp đã có nên dùng lại." · "{reused} tệp đã có trong thư viện, đã dùng lại." |
 | `uploadReusedInBatch` · `uploadReusedNames` · `uploadReusedMore` (0.106.0) | "({n} tệp trùng nhau trong lần tải này.)" · "Trùng: {names}" (≤ 5 tên) · " và {n} tệp khác" |
-| `uploaded` · `reused` · `uploadError` | "Đã tải lên {name}" · "{name} đã có trong thư viện — dùng lại ảnh cũ" · "Tải lên thất bại" |
+| `uploaded` · `reused` · `uploadError` | "Đã tải lên {name}" · "{name} đã có trong thư viện, dùng lại ảnh cũ" · "Tải lên thất bại" |
 | `dropHint` · `dropStarted` · `dropRejected` · `dropFolder` (0.93.0) | "Thả tệp để tải lên" · "Đang tải lên {n} tệp" · "{n} tệp không được nhận" · "Không tải được thư mục" |
 | `dropCancel` · `dropRemove` · `dropRetry` · `dropRetryLabel` (0.93.0) | "Huỷ tải {name}" · "Gỡ {name}" · "Thử lại" · "Thử lại {name}" |
-| `dropFailed` · `uploadedHidden` · `uploadProgressLabel` (0.93.0) | "Tải lên {name} thất bại" · "Đã tải lên {name} — không hiện vì bộ lọc hoặc thứ tự hiện tại" · "Đang tải {name}" |
+| `dropFailed` · `uploadedHidden` · `uploadProgressLabel` (0.93.0) | "Tải lên {name} thất bại" · "Đã tải lên {name}, không hiện vì bộ lọc hoặc thứ tự hiện tại" · "Đang tải {name}" |
 | `uploadFailedStrip` · `retryAll` · `removeAllFailed` (0.95.0) | "{n} tệp tải lên lỗi" · "Thử lại tất cả" · "Gỡ tất cả lỗi" |
 | `retryAllStarted` · `removedFailed` · `reusedBadge` (0.95.0) | "Đang thử lại {n} tệp" · "Đã gỡ {n} tệp lỗi" · "Đã có trong thư viện" |
-| `uploadsResumed` · `uploadFailedClosed` (0.95.0) | "{n} tệp đang tải, {k} tệp lỗi" · "{n} tệp tải lên lỗi — mở thư viện để thử lại" (toast khi picker đã đóng: dùng `messages` của lần mở gần nhất) |
+| `uploadsResumed` · `uploadFailedClosed` (0.95.0) | "{n} tệp đang tải, {k} tệp lỗi" · "{n} tệp tải lên lỗi, mở thư viện để thử lại" (toast khi picker đã đóng: dùng `messages` của lần mở gần nhất) |
 | `uploadHeld` · `uploadHeldSubmit` · `uploadHeldRemove` (0.93.0, dialog tải lên) | "Tệp đã thả ({n})" · "Tải lên {n} tệp" · "Bỏ {name}" |
 | `uploadCancelTitle` · `uploadCancelMessage` | "Huỷ các tệp đang tải?" · "Các tệp đang tải lên sẽ bị huỷ." |
 | `uploadCancelConfirm` · `uploadCancelKeep` | "Huỷ tải lên" · "Tiếp tục tải" |
@@ -109,7 +107,7 @@ hàm `(params) => string`; hàm ném lỗi / trả không phải chuỗi → dù
 | `error.not-found` · `error.conflict` | "Không tìm thấy media." · "Media đã bị thay đổi ở nơi khác." |
 | `error.rate-limited` | "Thao tác quá nhanh. Thử lại sau giây lát." |
 | `error.validation` · `error.server` | "Dữ liệu chưa hợp lệ." · "Có lỗi xảy ra. Thử lại sau." |
-| `thumbGate` | "Bạn thao tác quá nhanh, chờ một chút nhé" (0.111.0: toast khi CDN đang chặn thumbnail) |
+| `thumbGate` | "Thao tác quá nhanh, thử lại sau giây lát" (0.111.0: toast khi CDN đang chặn thumbnail; 0.163.0: rút gọn, trước đó "Bạn thao tác quá nhanh, chờ một chút nhé") |
 
 `error.*` chỉ dùng khi adapter không có `userMessage`. Key lồng nhau (`error`, `kind`, `status`, `meta`, `urlError`) đè
 bằng `messages: { 'error.network': '…' }` theo lần mở, hoặc thay cả object con trên `TdMediaPicker.labels`. Đổi nhãn so với

@@ -33,15 +33,13 @@ describe('v0.161.1 KIND_LABELS', () => {
     assert.deepEqual(image, {
       emptyFiltered: 'Không tìm thấy ảnh phù hợp',
       emptyLibrary: 'Chưa có ảnh nào',
-      emptyLibraryHint: 'Tải ảnh lên để bắt đầu',
       emptyLibraryHintNoUpload: 'Ảnh tải lên sẽ hiện ở đây',
       uploadAction: 'Tải ảnh lên',
       detailEmpty: 'Chọn một ảnh để xem chi tiết',
-      detailEmptyHint: 'Bấm vào ảnh trong danh sách bên trái',
       collectionCount: '{n} ảnh',
       collectionName: '{label}, {n} ảnh',
       itemsHeading: 'Ảnh',
-      reused: '{name} đã có trong thư viện — dùng lại ảnh cũ',
+      reused: '{name} đã có trong thư viện, dùng lại ảnh cũ',
       urlDescription: 'Nhập URL ảnh để tải trực tiếp. Hỗ trợ: {accept}',
       urlDescriptionAny: 'Nhập URL ảnh để tải trực tiếp.',
       urlLabel: 'URL ảnh',
@@ -57,7 +55,7 @@ describe('v0.161.1 KIND_LABELS', () => {
     assert.equal(KIND_LABELS.emptyLibraryHintNoUpload.video, 'Video tải lên sẽ hiện ở đây');
     assert.equal(KIND_LABELS.collectionName.file, '{label}, {n} tệp');
     assert.equal(KIND_LABELS.itemsHeading.media, 'Media');
-    assert.equal(KIND_LABELS.reused.media, '{name} đã có trong thư viện — dùng lại bản cũ');
+    assert.equal(KIND_LABELS.reused.media, '{name} đã có trong thư viện, dùng lại bản cũ');
   });
 });
 

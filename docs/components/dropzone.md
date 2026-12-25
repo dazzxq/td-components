@@ -246,7 +246,7 @@ vẫn là ranh giới tin cậy. Xoá một dòng đang chờ / đang tối ưu 
 | `selected` | Không có hook: tối ưu xong, file đã vào `files` / `FormData` | — |
 | `error` | Lỗi tối ưu (không vào `FormData`, form không hợp lệ cho tới khi xoá dòng) hoặc lỗi upload | thông báo lỗi |
 
-- **Dòng dung lượng**: ảnh đổi dung lượng hiển thị `labels.sizeChange` (`'30 MB → 4,2 MB'`) thay vì chỉ dung lượng gốc.
+- **Dòng dung lượng**: ảnh đổi dung lượng hiển thị `labels.sizeChange` (`'30 MB sang 4,2 MB'`) thay vì chỉ dung lượng gốc.
   Khi ảnh nhỏ đi, live region đọc một lần `labels.optimized` ("Đã giảm {name} từ {from} xuống {to}").
 - **Lỗi tối ưu** hiện thông điệp **gom nhóm** theo mã lỗi (`labels.optimizeError`, bảng dưới); mã không có trong bảng
   dùng `default`. Dòng lỗi này không có nút thử lại (tối ưu lại cũng ra lỗi cũ) — người dùng xoá dòng rồi chọn lại.
@@ -368,7 +368,7 @@ không có bố cục hẹp này (không có dự phòng theo viewport); chức 
 | `required` | `'Vui lòng chọn file.'` |
 | `badgeAccept` / `badgeSize` / `badgeCount` | `'{accept}'` / `'Tối đa {size}'` / `'Tối đa {n} file'` (0.33.0, chỉ `hint-style="badges"`) |
 | `queued` / `optimizing` | `'Đang chờ tối ưu…'` / `'Đang tối ưu ảnh…'` (0.90.0, chỉ khi có `imageResize`) |
-| `sizeChange` / `optimized` | `'{from} → {to}'` / `'Đã giảm {name} từ {from} xuống {to}'` (0.90.0) |
+| `sizeChange` / `optimized` | `'{from} sang {to}'` / `'Đã giảm {name} từ {from} xuống {to}'` (0.90.0) |
 | `retry` / `retryLabel` | `'Thử lại'` / `'Thử lại {name}'` (0.90.0) |
 | `pendingInvalid` / `failedInvalid` | `'Đang tối ưu ảnh, vui lòng chờ'` / `'Có tệp không xử lý được, hãy gỡ ra'` (0.90.0, thông báo validity) |
 | `optimizeError` | object theo mã lỗi → 5 thông điệp gom nhóm + `default` (0.90.0, bảng ở mục 7) |

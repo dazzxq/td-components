@@ -59,7 +59,7 @@ afterEach(async () => {
   _resetCoreWarnings();
 });
 
-const ABS = /^\d+(\.\d+)? (Bytes|KB|MB|GB|TB) • \d{2}\/\d{2}\/\d{4} \d{2}:\d{2}$/;
+const ABS = /^\d+(\.\d+)? (Bytes|KB|MB|GB|TB) · \d{2}\/\d{2}\/\d{4} \d{2}:\d{2}$/;
 const longName = 'một-cái-tên-rất-dài-rất-dài-rất-dài-rất-dài-rất-dài-rất-dài-rất-dài-rất-dài-rất-dài-rất-dài-rất-dài-rất-dài.jpg';
 
 describe('td-media-picker — cardMeta (v0.118.0 QĐ1)', () => {

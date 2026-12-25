@@ -1182,19 +1182,13 @@
 		content: "";
 		background: linear-gradient(90deg, transparent, var(--td-table-sheen), transparent);
 		transform: translateX(-100%);
-		animation: td-table-shimmer var(--td-skeleton-dur) ease-in-out infinite;
+		animation: td-skeleton-shimmer var(--td-skeleton-dur) ease-in-out infinite;
 	}
 
 	.td-table__row--skeleton:nth-child(odd) .td-table__cell:nth-child(3n + 1) .td-table__skeleton { width: 60%; }
 	.td-table__row--skeleton:nth-child(even) .td-table__cell:nth-child(3n + 2) .td-table__skeleton { width: 95%; }
 	.td-table__row--skeleton .td-table__cell:nth-child(3n) .td-table__skeleton { width: 70%; }
 	.td-table__row--skeleton:nth-child(3n) .td-table__cell:nth-child(odd) .td-table__skeleton { width: 90%; }
-
-	@keyframes td-table-shimmer {
-		to {
-			transform: translateX(100%);
-		}
-	}
 
 	/* After the card rules (same specificity as the card chips → this wins): 44px touch targets (ADR 0014) */
 	@media (pointer: coarse) {

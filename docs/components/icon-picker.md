@@ -223,7 +223,7 @@ Mỗi lưới là `role="grid"` với **một** điểm Tab (roving tabindex: ô
 - **Dữ liệu** (nhãn tiếng Việt + từ khoá tiếng Anh và tiếng Việt cho **cả 241 icon core**) nằm trong file riêng
   `src/icons/icons-search.js`, **chỉ tải ở lần mở popup đầu tiên** (một lần cho mọi picker trên trang; trang chỉ dùng
   `tdIcon()` không tải nó). Trong lúc chờ, tìm theo **tên + alias** vẫn chạy và dòng trạng thái báo "Đang tải từ khoá tìm
-  kiếm…". Tải lỗi → dòng trạng thái "Không tải được từ khoá — đang tìm theo tên" + nút **Thử lại**; lần mở sau cũng tự
+  kiếm…". Tải lỗi → dòng trạng thái "Không tải được từ khoá, đang tìm theo tên" + nút **Thử lại**; lần mở sau cũng tự
   thử lại.
 - **Hook `TdIconPicker.loadSearchData`** (`() => Promise<object>`): mặc định `import('../icons/icons-search.js')`. Site
   thay để dùng bản dịch khác hoặc nguồn khác; mọi mục đi qua cùng validator (mục sai bị bỏ + một cảnh báo).

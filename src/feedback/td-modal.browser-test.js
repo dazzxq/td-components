@@ -99,6 +99,30 @@ describe('TdModal.confirm (resolve-on-dismiss)', () => {
   });
 });
 
+describe('TdModal.success/error/info defaults (v0.163.0)', () => {
+  for (const kind of ['success', 'error', 'info']) {
+    it(`${kind}: button "Đóng", no default message paragraph, no aria-describedby`, async () => {
+      const p = TdModal[kind]();
+      const modal = topModal();
+      expect(modal.querySelector('.td-modal__footer button').textContent.trim()).to.equal('Đóng');
+      expect(modal.querySelector('.td-modal__text')).to.equal(null);
+      expect(modal.querySelector('[aria-describedby]')).to.equal(null);
+      modal.querySelector('.td-modal__footer button').click();
+      expect(await p).to.equal(true);
+    });
+  }
+
+  it('a passed message still prints and describes the dialog; confirm keeps "Xác nhận"', async () => {
+    const p = TdModal.error({ message: 'Hết hạn' });
+    const modal = topModal();
+    expect(modal.querySelector('.td-modal__text').textContent).to.equal('Hết hạn');
+    expect(modal.querySelector('.td-modal__dialog').getAttribute('aria-describedby')).to.equal(modal.querySelector('.td-modal__text').id);
+    modal.querySelector('.td-modal__footer button').click();
+    await p;
+    expect(TdModal.labels.confirm).to.equal('Xác nhận');
+  });
+});
+
 describe('TdModal.success/error/info (resolve-on-dismiss)', () => {
   for (const kind of ['success', 'error', 'info']) {
     it(`${kind}: OK resolves true`, async () => {
