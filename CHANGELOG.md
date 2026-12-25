@@ -7,6 +7,23 @@ All notable changes to **td-components** are documented here.
 ### Docs
 - Docs: tổ chức lại docs (AGENTS.md, docs-standard.md, lớp QA, roadmap Now/Next/Later, dọn plans).
 
+## 0.163.0
+
+Owner (26/12): soát kit theo danh sách "AI slop" (hai clip "How to unslop your UI"), sửa mặc định nào kit tránh được; td-table thêm link cả dòng opt-in. Danh sách lỗi + cách xử lý: [UI anti-patterns](docs/internal/design/ui-anti-patterns.md).
+
+### Added
+- **td-table: link cả dòng opt-in (AP-09).** Property `rowHref: (row, rowIndex) => string | null` + ColumnDef `rowLink: true` (cột mang link; không có → cột đầu tiên đang hiện, bỏ cột `actions`). Mỗi dòng có href nhận một `<a class="td-table__row-link">` rỗng phủ cả dòng (con đầu của ô link, tên lấy từ nội dung ô qua `aria-labelledby`; ô rỗng → `labels.rowLink` "Mở dòng {n}"), dòng có thêm class `td-table__row--link`. Click chuột trái không phím bổ trợ phát event huỷ được `row-link` `{ id, row, rowIndex, href }` (`preventDefault()` → site tự điều hướng, ví dụ router SPA); Ctrl / Cmd / Shift / chuột giữa để trình duyệt mở tab mới như link thường. URL qua bộ lọc như menu (http(s), tương đối, `#…`; `javascript:` / `data:` bị từ chối, dòng không có link + một cảnh báo); trả `null` / `''` → dòng đó không có link, không cảnh báo. Nút chọn dòng, action, nút mở cây và control trong `render` vẫn bấm được. Không đặt `rowHref` → markup không đổi. Giới hạn: bảng `tree-lines` có link ở cột cây chỉ ô đó bấm được. Docs: [Link cả dòng](docs/guides/table-layout.md#td-table-row-link).
+
+### Changed (mặc định đổi, đều trả lại được)
+- `TdModal` nút đóng hộp báo: `labels.ok` "OK" → "Đóng". Muốn chữ cũ: `TdModal.labels.ok = 'OK'`.
+- Hộp `TdModal` success / error / info với `message` rỗng (mặc định success / error giờ là `''`) không in `<p>` rỗng và không gắn `aria-describedby`. Muốn câu cũ: truyền `message`.
+- `td-table` `labels.emptyText` mặc định `''`: khung rỗng chỉ còn tiêu đề, không in đoạn mô tả. `media-picker` `emptyLibraryHint` / `detailEmptyHint` mặc định `''` (không in nút chữ phụ). Muốn câu phụ: đặt nhãn tương ứng.
+- Chữ hiển thị bỏ gạch dài (—), mũi tên (→) và chấm tròn (•): `typeToConfirmMismatch`, ghi chú không an toàn của `td-diff` (JS + PHP), gợi ý `thumbGate` của media-picker rút gọn. Site so chuỗi trong test phải cập nhật.
+- media-picker ghi chú tỉ lệ bỏ vạch màu cạnh trái; skeleton của `td-table` dùng chung hiệu ứng shimmer với `td-skeleton`; cỡ chữ lớp loading / menu / lightbox về thang `--td-text-*` (15px → base / sm, 13px → sm).
+
+### Docs
+- [UI anti-patterns (AI slop)](docs/internal/design/ui-anti-patterns.md): AP-01…AP-20, tên ngành, dấu hiệu, cách sửa, luật của kit + checklist (modal lồng chấp nhận có điều kiện, tối đa hai lớp). Docs bỏ emoji, story card tối đa hai badge, nền story phẳng.
+
 ## 0.162.0
 
 dsuite: storefront render lỗi form từ server mà không nạp JS kit, luật kiến trúc cấm viết tay class `td-*`.
