@@ -18,6 +18,7 @@ Thông tin nào nằm ở đâu (một sự thật một chỗ): [docs-standard.
 | [agent-workflows.md](agent-workflows.md) | Workflow đặt tên của agent (`.claude/workflows/`): `lanes` (việc song song trong worktree), `docs-drift` (docs lệch code + hub-spoke) |
 | [security-model.md](security-model.md) | Mô hình XSS theo ngữ cảnh, cam kết CSP, raw-HTML hatch (cam kết của lõi) |
 | [design/liquid-glass.md](design/liquid-glass.md) | Bộ luật **Minimal surfaces** (thay Liquid Glass từ 0.20.0, ADR 0011) — **bắt buộc cho UI mới** |
+| [design/ui-anti-patterns.md](design/ui-anti-patterns.md) | **Anti-pattern giao diện kiểu AI slop** (20 mục AP-01…AP-20, cách xử lý, checklist) — áp cho UI mới, nhãn mặc định, story |
 | [design/touch.md](design/touch.md) | Chuẩn **cảm ứng** (hover gate, hình nhấn, `touch-action`, bàn phím ảo; ADR 0019) — **bắt buộc cho UI mới** |
 | [decisions/](decisions/README.md) | ADR: các quyết định kiến trúc (bất biến sau Accepted; đổi = ADR mới Amends / Supersedes) |
 | [work/active/](work/active/) | Plan **đang làm**, mỗi file mở đầu bằng `Status: active` + `Owner-decision: …` ([hợp đồng](docs-standard.md#plans)) |
