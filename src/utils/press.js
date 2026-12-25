@@ -99,6 +99,7 @@ export const PRESS_TARGETS = Object.freeze([
   '.td-selection-bar__action--danger',
   '.td-sortable__handle',
   '.td-switch',
+  '.td-table__row-link', // v0.163.0: the overlay anchor of an opt-in row link
   '.td-table__select',
   '.td-table__select-all',
   '.td-table__sort',

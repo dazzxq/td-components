@@ -2,13 +2,8 @@
 
 # Bảng dữ liệu — `<td-table>`
 
-Bảng dữ liệu có sắp xếp theo cột, phân trang (trên + dưới), trạng thái đang tải (skeleton), trạng thái rỗng,
-header dính khi cuộn, nút thao tác theo hàng, **dạng card tự động khi chỗ đặt hẹp** (từ 0.34.0) và **chọn dòng**
-theo khoá (một / nhiều, chọn cả trang, Shift chọn dải, giữ qua trang — từ 0.37.0), **bộ lọc ngoài + chế độ
-`controlled`** cho đồng bộ URL, **ẩn / hiện cột** (từ 0.39.0) và **bảng cây** — dòng lồng nhau, mở / đóng, tải con
-chậm (từ 0.57.0). Cột và dữ liệu đưa vào bằng **JS property** (`columns`, `data`), hỗ trợ cả chế độ client (bảng tự
-sort + cắt trang) lẫn chế độ server (bạn tự gọi API mỗi trang). Dùng cho danh sách dạng hàng/cột; **không** dùng để
-dàn layout (dùng CSS grid) và không dùng cho bảng tĩnh vài dòng không cần sort/phân trang (viết `<table>` thường).
+Bảng dữ liệu có sắp xếp theo cột, phân trang (trên + dưới), trạng thái đang tải (skeleton), trạng thái rỗng, header dính khi cuộn, nút thao tác theo hàng, **dạng card tự động khi chỗ đặt hẹp** (từ 0.34.0) và **chọn dòng** theo khoá (một / nhiều, chọn cả trang, Shift chọn dải, giữ qua trang — từ 0.37.0), **bộ lọc ngoài + chế độ `controlled`** cho đồng bộ URL, **ẩn / hiện cột** (từ 0.39.0), **bảng cây** — dòng lồng nhau, mở / đóng, tải con chậm (từ 0.57.0) — và **liên kết cả dòng** (opt-in, từ 0.163.0).
+Cột và dữ liệu đưa vào bằng **JS property** (`columns`, `data`), hỗ trợ cả chế độ client (bảng tự sort + cắt trang) lẫn chế độ server (bạn tự gọi API mỗi trang). Dùng cho danh sách dạng hàng/cột; **không** dùng để dàn layout (dùng CSS grid) và không dùng cho bảng tĩnh vài dòng không cần sort/phân trang (viết `<table>` thường).
 
 | | |
 |---|---|
@@ -51,7 +46,7 @@ trị và dùng khi render lần đầu.
 Công thức theo việc nằm ở các trang hướng dẫn:
 
 - [Bảng dữ liệu: client, server, bộ lọc ngoài và URL](../guides/table-data.md): nạp dữ liệu cho [`<td-table>`](../components/table.md): chế độ client, chế độ server, bảng ngắn một trang, bộ lọc ngoài + đồng bộ URL.
-- [Bảng dữ liệu: ô, cột, header dính, card, thao tác theo hàng](../guides/table-layout.md): hiển thị cho [`<td-table>`](../components/table.md): ô tuỳ biến, cột rộng cố định, header / cột dính, trạng thái tải và rỗng, khoảng đệm, nút theo hàng, card khi hẹp, ẩn / hiện cột.
+- [Bảng dữ liệu: ô, cột, header dính, card, thao tác theo hàng](../guides/table-layout.md): hiển thị cho [`<td-table>`](../components/table.md): ô tuỳ biến, cột rộng cố định, header / cột dính, trạng thái tải và rỗng, khoảng đệm, nút theo hàng, card khi hẹp, ẩn / hiện cột, liên kết cả dòng.
 - [Bảng dữ liệu: chọn dòng](../guides/table-selection.md): chọn dòng cho [`<td-table>`](../components/table.md): `selectable` + `rowKey`, thanh thao tác hàng loạt, "chọn tất cả N kết quả", gửi form.
 - [Bảng dữ liệu: bảng cây](../guides/table-tree.md): bảng cây (dòng lồng nhau, mở / đóng, tải con chậm, kéo thả) cho [`<td-table>`](../components/table.md).
 
@@ -172,7 +167,8 @@ Các attribute `title`, `heading-level`, `zebra`, `max-height`, `selectable`, `r
 | `setState(state)` | `({ page?, perPage?, sort?, filters?, data?, totalItems?, requestId?, expandedKeys? }) => boolean` | Áp một lần, im lặng; `requestId` cũ → bỏ qua, trả `false`; có `data` → tắt `loading`. Gọi được trước khi gắn vào trang ([mục 11](../guides/table-data.md#td-table-filters-url)). Từ 0.39.0. |
 | `setFilters(filters, { resetPage })` | `(object, { resetPage?: boolean }) => void` | Phát `request-change` reason `filters` (trang 1 trừ khi `resetPage: false`); không `controlled` → bảng giữ `filters` + về trang đó. Từ 0.39.0. |
 | `hiddenColumns` | `string[] \| null` | `key` các cột đang ẩn (get / set im lặng; `null` = theo `hidden` của cột). Từ 0.39.0. |
-| `update(opts)` | `({ columns?, data?, page?, onSort?, onPageChange?, rowKey?, rowSelectable?, selectedKeys?, expandedKeys?, loadChildren? }) => void` | Gộp nhiều thay đổi một lần. `columns`/`data` không phải mảng bị bỏ qua (không throw). `data` theo quy tắc trang của `setData`, sau đó `page` (nếu có) được áp. `rowKey` áp trước (nó bỏ lựa chọn), rồi `selectedKeys` (0.37.0). `expandedKeys` / `loadChildren` từ 0.57.0. |
+| `update(opts)` | `({ columns?, data?, page?, onSort?, onPageChange?, rowKey?, rowSelectable?, selectedKeys?, expandedKeys?, loadChildren?, rowHref? }) => void` | Gộp nhiều thay đổi một lần. `columns`/`data` không phải mảng bị bỏ qua (không throw). `data` theo quy tắc trang của `setData`, sau đó `page` (nếu có) được áp. `rowKey` áp trước (nó bỏ lựa chọn), rồi `selectedKeys` (0.37.0). `expandedKeys` / `loadChildren` từ 0.57.0. |
+| `rowHref` | `(row, rowIndex) => string \| null` | Liên kết cả dòng, opt-in ([liên kết cả dòng](../guides/table-layout.md#td-table-row-link)). Gán lại → vẽ lại các dòng; không phải function → `null` + một cảnh báo. Từ 0.163.0. |
 | `rowKey` | `string \| (row) => key` | Khoá của dòng ([mục 10](../guides/table-selection.md#td-table-selection)). Chuỗi = phản chiếu `row-key`. Từ 0.37.0. |
 | `rowSelectable` | `(row) => boolean` | `false` / ném lỗi → dòng không chọn được bởi người dùng. Từ 0.37.0. |
 | `selectedKeys` | `Array` | Khoá đã chọn (mọi trang, thứ tự chọn, kiểu gốc). Gán = thay toàn bộ (lọc khoá sai, bỏ trùng; `single` giữ cái cuối), **không** event. Từ 0.37.0. |
@@ -214,6 +210,7 @@ Các attribute `title`, `heading-level`, `zebra`, `max-height`, `selectable`, `r
 | `hidden` | boolean | `false` | Ẩn lúc đầu (và khi "Khôi phục mặc định" / `hiddenColumns = null`). Từ 0.39.0. |
 | `stickyMax` | number `(0, 1]` | `0.5` | Chỉ trên cột ghim: phần tối đa của khung cuộn mà cột được chiếm khi vẫn ghim; rộng hơn thì cột cuộn như thường. Từ 0.125.0. |
 | `stickyMinFrame` | number (px, `> 0`) | tắt | Chỉ trên cột ghim: khi khung cuộn **hẹp hơn** giá trị này (đo theo khung thật, không theo viewport) cột không ghim, đi cùng đường bỏ ghim của `stickyMax`. Không đặt = hành vi cũ; giá trị sai → bỏ qua + một cảnh báo. Xem [ghim theo bề rộng khung](../guides/table-layout.md#td-table-sticky-end). |
+| `rowLink` | boolean | `false` | Ô của cột này chứa link cả dòng khi có `rowHref` ([liên kết cả dòng](../guides/table-layout.md#td-table-row-link)); không cột nào đặt → cột đầu đang hiện. Cột `actions` bỏ qua. Từ 0.163.0. |
 | `sticky` | `'end'` | — | Ghim cột vào mép cuối khung cuộn ngang. Chỉ có hiệu lực trên cột **cuối cùng**; `'start'`, giá trị khác hoặc cột không cuối bị bỏ qua + một cảnh báo. Xem [ghim cột cuối](../guides/table-layout.md#td-table-sticky-end). Từ 0.123.0. |
 
 "CSS dimension" = số kèm đơn vị tuỳ chọn trong `px`, `em`, `rem`, `%`, `vh`, `vw`, `ch`, `fr` (ví dụ `120px`, `20%`,
@@ -256,6 +253,7 @@ Object.assign(TdTable.labels, {
 | `treeLoadError` / `treeRetry` | `Không tải được các dòng con` / `Thử lại` | Dòng lỗi + nút thử lại (0.57.0) |
 | `treeLoadingRow` / `treeLoaded` / `treeLoadErrorRow` / `treeRetrying` | `Đang tải các dòng con của {label}…` / `Đã tải {n} dòng con của {label}` / `Không tải được các dòng con của {label}` / `Đang tải lại…` | Thông báo `role="status"` của tải chậm (0.57.0) |
 | `treeItemLabel` | `nhóm` | `item-label` của hai phân trang ở bảng cây (danh từ của **gốc**) (0.57.2) |
+| `rowLink` | `Mở dòng {n}` | Tên link cả dòng khi ô link không có chữ (`{n}` = vị trí trong trang) (0.163.0) |
 | `treePageInfo` | `{info} · {rows} dòng` | Chữ thông tin phân trang của bảng cây: `{info}` = chữ của `td-pagination`, `{rows}` = số dòng đang hiện trên trang (0.57.2) |
 
 Đổi `labels` trước khi bảng render (ngay sau import). Các nhãn bên trong `td-pagination` ("Trang trước", "Trang N",
@@ -273,6 +271,7 @@ Object.assign(TdTable.labels, {
 | `request-change` | `{ state: { page, perPage, sort: { key, direction }, filters }, reason: 'page' \| 'sort' \| 'filters', requestId }` — `state` đóng băng | Người dùng đổi trang / sort (mọi chế độ) hoặc `setFilters()`. Sau `sort-change` / `page-change`, trước `onSort` / `onPageChange` ([mục 11](../guides/table-data.md#td-table-filters-url)). Từ 0.39.0. | có (composed) |
 | `columns-change` | `{ hidden: string[], reason: 'toggle' \| 'reset' }` | Người dùng bật / tắt cột hoặc "Khôi phục mặc định" trong menu "Cột". **Không** phát khi gán `hiddenColumns`. Từ 0.39.0. | có (composed) |
 | `row-action` | `{ id, row, rowIndex }` — `id` của action, `row` là chính object hàng trong `data`, `rowIndex` là chỉ số hàng **trong trang hiện tại** (như tham số thứ hai của `render`; bảng cây: vị trí **lúc bấm** trong các dòng đang hiện) | Người dùng bấm một nút action (dạng bảng) hoặc chọn một mục trong menu "Thao tác" (dạng card). Phát **trước** `onRowAction`. Từ 0.34.0. 0.57.0: menu "Thao tác" đọc dòng **lúc mở** và kiểm lại **lúc chọn** — dòng đã rời bảng (trang đổi, `data` mới, nhánh đóng) → không phát. | có (composed) |
+| `row-link` | `{ id, row, rowIndex, href }` — `id` = khoá dòng (`rowKey` / `row-key`, cùng luật kiểm như chọn dòng; `null` khi không có khoá), `rowIndex` như `row-action`, `href` = giá trị đã kiểm | Người dùng bấm link cả dòng bằng chuột trái không phím bổ trợ, hoặc Enter trên link. **Huỷ được**: `preventDefault()` → không điều hướng. Từ 0.163.0. | có (composed, cancelable) |
 | `expanded-change` | `{ key, row, expanded }` | **Người dùng** mở / đóng một dòng của bảng cây (chuột, chạm, →, ←, `*`). **Không** phát với API (`expand`, `expandedKeys`…). Cùng tên với `td-tree`. Từ 0.57.0. | có (composed) |
 | `load-error` | `{ key, row, error }` | `loadChildren` ném / từ chối / trả không phải mảng. Cùng tên với `td-tree`. Từ 0.57.0. | có (composed) |
 
@@ -473,6 +472,7 @@ Cấu trúc được render **một lần**; dữ liệu, sort, trang, loading v
   `data-row-idx`). Dòng đang đóng **không** có trong DOM. Khoá không in ra DOM.
 - Hàng rỗng: `tr.td-table__empty-row > td.td-table__empty[colspan] > td-empty-state`.
 - Ô ellipsis: `td.td-table__cell--ellipsis > span.td-table__cell-label + div.td-table__truncate[title]`.
+- Liên kết cả dòng (0.163.0, chỉ khi có `rowHref` và URL hợp lệ): `tr.td-table__row.td-table__row--link`; ô link `td > a.td-table__row-link[href][aria-labelledby="td-table-rl-{n}"|aria-label]` (rỗng, con đầu) + nhãn card + giá trị trong `span.td-table__row-link-text#td-table-rl-{n}` (ô ellipsis: `div.td-table__truncate` mang id; ô `render`: kết quả `render` nằm trong span đó). Trợ năng, bảo mật, cảm ứng: [liên kết cả dòng](../guides/table-layout.md#td-table-row-link).
 - Id tiêu đề: `{id của host}-title`, host không có id thì `td-table-{n}-title`.
 - Markup chuẩn là khối ở trên (bảng luôn do JS render từ `columns` / `data`; không có helper PHP). Fixture
   `test/contracts/table.html` trong repo kit chỉ dùng cho test (không nằm trong gói npm).
