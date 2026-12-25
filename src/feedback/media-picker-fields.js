@@ -40,7 +40,7 @@ export const FIELD_LABELS = {
   /** `create-label` of a select with `createOption` (the row reads 'Thêm “{query}”' once text is typed) */
   create: 'Thêm mới',
   /** review SEC-3 r2: a metadata value over VALUE_LIMITS — the field is locked (never truncated, never saved) */
-  tooLarge: 'Giá trị quá lớn để sửa ở đây — trường này được giữ nguyên.',
+  tooLarge: 'Giá trị quá lớn để sửa ở đây. Trường này được giữ nguyên.',
   /** createOption rejected without a `userMessage` */
   createError: 'Không thêm được lựa chọn.',
 };

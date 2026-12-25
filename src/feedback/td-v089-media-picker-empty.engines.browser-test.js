@@ -154,11 +154,13 @@ describe('v0.89 td-media-picker — filtered empty state (a)', () => {
 });
 
 describe('v0.89 td-media-picker — library empty state (b)', () => {
-  it('with upload: hint "Tải media lên để bắt đầu", action "Tải media lên" opens the toolbar\'s upload dialog', async () => {
+  it('with upload: title only (v0.163.0: no hint, no message node), action "Tải media lên" opens the toolbar\'s upload dialog', async () => {
     await openSettled({}, { count: 0 });
     expect(empty().getAttribute('data-variant')).to.equal('library');
     expect(empty().getAttribute('title')).to.equal('Chưa có media nào');
-    expect(empty().getAttribute('message')).to.equal('Tải media lên để bắt đầu');
+    expect(empty().hasAttribute('message')).to.equal(false);
+    expect(empty().querySelector('.td-empty-state__message')).to.equal(null);
+    expect(empty().querySelector('[aria-describedby]')).to.equal(null);
     expect(actionBtns().map((b) => b.textContent)).to.deep.equal(['Tải media lên']);
     expect(actionBtns()[0].classList.contains('td-btn--primary')).to.equal(true);
     actionBtns()[0].click();
@@ -193,7 +195,7 @@ describe('v0.89 td-media-picker — legacy `empty` / `emptyHint` overrides', () 
   it('messages: `empty` → library title, `emptyHint` → filtered hint (verbatim)', async () => {
     await openSettled({ messages: { empty: 'Thư viện trống', emptyHint: 'Thử từ khác' } }, { count: 0 });
     expect(empty().getAttribute('title')).to.equal('Thư viện trống');
-    expect(empty().getAttribute('message')).to.equal('Tải media lên để bắt đầu'); // (b) hint: new key only
+    expect(empty().hasAttribute('message')).to.equal(false); // (b) hint: '' by default, the legacy keys never fill it
     await closeAll();
     await openSettled({ initialQuery: 'abc', messages: { empty: 'Thư viện trống', emptyHint: 'Thử từ khác' } }, { count: 0 });
     expect(empty().getAttribute('title')).to.equal('Không tìm thấy media phù hợp'); // (a) title: new key only

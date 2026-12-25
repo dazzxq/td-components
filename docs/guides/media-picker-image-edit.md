@@ -6,7 +6,7 @@
 Cho người dùng cắt, xoay, lật, chỉnh sáng / tương phản / bão hoà **ngay trong picker**, rồi chèn **một bản sao mới**. Kit chỉ gửi *công thức* (`edits`); **server của site tạo pixel** và trả về asset mới.
 Hợp đồng adapter chung: [Media picker](../components/media-picker.md), [Adapter (tra cứu)](../reference/media-picker-adapter.md). Vì sao thiết kế như vậy: [ADR 0060](../internal/decisions/0060-media-picker-image-edit.md).
 
-> **⚠ Site phải tự xử lý**: `createDerivative` là endpoint đọc ảnh, giải mã và tạo file mới của **site**. Kiểm quyền, giới hạn kích thước / pixel, thời gian xử lý, rate limit, từ chối ảnh động / vector
+> **Site phải tự xử lý**: `createDerivative` là endpoint đọc ảnh, giải mã và tạo file mới của **site**. Kiểm quyền, giới hạn kích thước / pixel, thời gian xử lý, rate limit, từ chối ảnh động / vector
 > và dọn asset mồ côi là việc của server — xem [Việc server phải làm](#mpie-server-policy). Kit không bao giờ tạo pixel (không canvas, không `fetch` ảnh) — [ADR 0015](../internal/decisions/0015-td-cropper.md).
 
 <a id="mpie-what"></a>

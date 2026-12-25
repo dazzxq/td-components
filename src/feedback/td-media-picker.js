@@ -240,7 +240,7 @@ const EMPTY_LABELS = Object.freeze({
   emptyFilterMore: 'và {n} bộ lọc khác',
   clearFilters: 'Xoá bộ lọc',
   emptyLibrary: 'Chưa có ảnh nào',
-  emptyLibraryHint: 'Tải ảnh lên để bắt đầu',
+  emptyLibraryHint: '', // v0.163.0: '' = title only (the upload button says it); a site text still shows
   emptyLibraryHintNoUpload: 'Ảnh tải lên sẽ hiện ở đây',
   uploadAction: 'Tải ảnh lên',
 });
@@ -303,13 +303,13 @@ export class TdMediaPicker extends HTMLElement {
     loadedOfLabel: 'Đã tải {n} trên {total} media',
     loaded: '{n} media',
     /** v0.111.0: the toast while the image CDN asks us to slow down */
-    thumbGate: 'Bạn thao tác quá nhanh, chờ một chút nhé',
+    thumbGate: 'Thao tác quá nhanh, thử lại sau giây lát',
     ...EMPTY_LABELS,
     retry: 'Thử lại',
     back: 'Quay lại',
     detail: 'Chi tiết',
     detailEmpty: 'Chọn một ảnh để xem chi tiết',
-    detailEmptyHint: 'Bấm vào ảnh trong danh sách bên trái',
+    detailEmptyHint: '', // v0.163.0: '' = title only; a site text still shows
     fileName: 'Tên file',
     save: 'Lưu',
     saved: 'Đã lưu thay đổi',
@@ -381,7 +381,7 @@ export class TdMediaPicker extends HTMLElement {
     dropRetry: 'Thử lại',
     dropRetryLabel: 'Thử lại {name}',
     dropFailed: 'Tải lên {name} thất bại',
-    uploadedHidden: 'Đã tải lên {name} — không hiện vì bộ lọc hoặc thứ tự hiện tại',
+    uploadedHidden: 'Đã tải lên {name}, không hiện vì bộ lọc hoặc thứ tự hiện tại',
     uploadProgressLabel: 'Đang tải {name}',
     /** v0.95.0: background uploads (closing keeps them), failure strip, exact-reused mark */
     uploadFailedStrip: '{n} tệp tải lên lỗi',
@@ -391,7 +391,7 @@ export class TdMediaPicker extends HTMLElement {
     removedFailed: 'Đã gỡ {n} tệp lỗi',
     reusedBadge: 'Đã có trong thư viện',
     uploadsResumed: '{n} tệp đang tải, {k} tệp lỗi',
-    uploadFailedClosed: '{n} tệp tải lên lỗi — mở thư viện để thử lại',
+    uploadFailedClosed: '{n} tệp tải lên lỗi, mở thư viện để thử lại',
     kind: { image: 'Ảnh', video: 'Video', file: 'File' },
     status: { pending: 'Đang chờ', processing: 'Đang xử lý', failed: 'Lỗi', archived: 'Đã lưu trữ' },
     meta: {
@@ -1998,17 +1998,31 @@ export class TdMediaPicker extends HTMLElement {
     if (filtered) {
       es.setAttribute('icon', 'search');
       es.setAttribute('title', this._t('emptyFiltered'));
-      es.setAttribute('message', this._tLegacy('emptyFilteredHint', 'emptyHint', { filters: this._describeFilters() }));
+      this._setEmptyMessage(es, this._tLegacy('emptyFilteredHint', 'emptyHint', { filters: this._describeFilters() }));
       es.actions = [{ label: this._t('clearFilters'), variant: 'secondary', onClick: () => this._clearAllFilters() }];
       return;
     }
     const up = s.els.uploadBtn;
     es.setAttribute('icon', 'image');
     es.setAttribute('title', this._tLegacy('emptyLibrary', 'empty'));
-    es.setAttribute('message', this._t(up ? 'emptyLibraryHint' : 'emptyLibraryHintNoUpload'));
+    this._setEmptyMessage(es, this._t(up ? 'emptyLibraryHint' : 'emptyLibraryHintNoUpload'));
     es.actions = up
       ? [{ label: this._t('uploadAction'), variant: 'primary', onClick: () => { if (this._live(s) && usable(up)) this._openUpload(); } }]
       : [];
+  }
+
+  /**
+   * @private v0.163.0: the message of a td-empty-state this picker owns; '' = title only. td-empty-state treats a
+   * missing / empty `message` as "use my default text", so the picker drops the message node itself (no
+   * aria-describedby points at it: the element has none). Call it AFTER every other attribute is set and the element
+   * is connected (a later re-render would bring the default paragraph back).
+   * @param {any} es
+   * @param {string} text
+   */
+  _setEmptyMessage(es, text) {
+    if (text) es.setAttribute('message', text);
+    else es.removeAttribute('message');
+    if (!text) { const p = es.querySelector('.td-empty-state__message'); if (p) p.remove(); }
   }
 
   /**
@@ -2570,9 +2584,9 @@ export class TdMediaPicker extends HTMLElement {
     if (!apply()) queueMicrotask(() => queueMicrotask(apply));
   }
 
-  /** @private `{size} • {DD/MM/YYYY HH:mm}` parts that exist */
+  /** @private `{size} · {DD/MM/YYYY HH:mm}` parts that exist */
   _absMeta(asset) {
-    return [asset.byteSize ? formatFileSize(asset.byteSize) : '', this._dateTime(asset.createdAt)].filter(Boolean).join(' • ');
+    return [asset.byteSize ? formatFileSize(asset.byteSize) : '', this._dateTime(asset.createdAt)].filter(Boolean).join(' · ');
   }
 
   /** @private v0.118.0: the relative time of an ISO date through the `relativeTime` / `relativeUnits.*` labels */
@@ -3278,8 +3292,8 @@ export class TdMediaPicker extends HTMLElement {
       es.setAttribute('size', 'md');
       es.setAttribute('heading-level', '3');
       es.setAttribute('title', t('detailEmpty'));
-      es.setAttribute('message', t('detailEmptyHint'));
       box.appendChild(es);
+      this._setEmptyMessage(es, t('detailEmptyHint'));
       return;
     }
     box.setAttribute('data-state', 'ready');

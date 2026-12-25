@@ -149,7 +149,7 @@ table.setLoading(false);
   ẩn hai thanh phân trang, vùng `role="status"` ẩn đọc "Đang tải dữ liệu…". `thead` giữ nguyên nên focus trên nút sort
   không mất.
 - Khi không loading và không có hàng: hiện `<td-empty-state compact size="sm">` trong một ô trải hết số cột, với
-  `empty-title` / `empty-text` (mặc định "Không có dữ liệu" / "Chưa có dữ liệu để hiển thị."). Heading của empty state
+  `empty-title` / `empty-text` (mặc định "Không có dữ liệu" / không có dòng nội dung từ 0.163.0). Heading của empty state
   lấy cấp `heading-level + 1` nếu bảng có `title`, ngược lại là `h3`.
 - Bảng **cuộn ngang** (vd `layout="table"` trên điện thoại): từ 0.71.0 thông báo rỗng canh giữa theo **vùng đang nhìn thấy** và bám mép đầu khi cuộn,
   thay vì canh theo bề rộng cuộn (nơi không ai nhìn). Bảng không cuộn và chế độ thẻ không đổi. Muốn đổi khoảng đệm quanh thông báo, đổi `--td-space-lg`

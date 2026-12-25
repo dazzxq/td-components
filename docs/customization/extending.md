@@ -342,7 +342,7 @@ nhãn thường gặp; component khác có `static labels` / `messages` thì kho
 | td-table | `empty-title`, `empty-text`, `aria-label` |
 | td-empty-state | `title`, `message` |
 | TdLoading | `TdLoading.show('Loading…')`, `TdLoading.wrap(fn, 'Loading…')` — ghi đè `TdLoading.labels.loading` cho một lần |
-| TdModal | `title`, `message`, `confirmText`, `cancelText`, `okText` — `message` mặc định của `success` (`Thao tác đã hoàn tất`) và `error` (`Đã xảy ra lỗi`) không lấy từ `TdModal.labels`, phải truyền mỗi lần |
+| TdModal | `title`, `message`, `confirmText`, `cancelText`, `okText` — từ 0.163.0 `success` / `error` không có `message` mặc định (chỉ icon + tiêu đề); truyền `message` khi cần |
 | TdFormValidation | Option `messages` theo từng field (áp cả cho control td) |
 | Control form td | `setError(message)` thay thông điệp hiển thị |
 

@@ -54,7 +54,7 @@ Hành vi:
   này (không phải nút Hủy như `confirm` thường) — nút xác nhận đang khoá nên Enter nhầm không gây hại.
 - Nút xác nhận có `aria-disabled="true"` (vẫn focus được, trình đọc màn hình đọc "mờ") cho tới khi gõ khớp. Khớp →
   vùng `role="status"` đọc **một lần** `Đã khớp, có thể xác nhận`. Gõ lệch lại → khoá lại.
-- Bấm nút / Enter khi **chưa khớp**: không đóng, ô nhận `aria-invalid="true"` + lỗi `Chưa khớp — hãy gõ đúng XOA`,
+- Bấm nút / Enter khi **chưa khớp**: không đóng, ô nhận `aria-invalid="true"` + lỗi `Chưa khớp, hãy gõ đúng XOA`,
   focus về ô. Gõ tiếp → lỗi biến mất. Enter khi đã khớp = bấm xác nhận.
 - Kết quả Promise, `onConfirm` (đồng bộ / async), `onCancel`, `role="alertdialog"` **không đổi**.
 

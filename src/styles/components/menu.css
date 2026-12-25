@@ -95,7 +95,7 @@
 		padding: var(--td-menu-item-py) var(--td-menu-item-px);
 		margin: 0;
 		font: inherit;
-		font-size: 0.9375rem;
+		font-size: var(--td-text-sm);
 		font-weight: var(--td-fw-medium);
 		line-height: 1.3;
 		color: inherit;

@@ -3690,7 +3690,7 @@
 	.td-loading__message {
 		margin: 0;
 		font-family: var(--td-font-sans);
-		font-size: 0.9375rem;
+		font-size: var(--td-text-base);
 		line-height: var(--td-leading-normal);
 		font-weight: var(--td-fw-medium);
 		color: var(--td-color-text);
@@ -5514,7 +5514,7 @@
 		display: inline-flex;
 		align-items: center;
 		padding: 6px 12px;
-		font-size: 13px;
+		font-size: var(--td-text-sm);
 		font-weight: var(--td-fw-semibold);
 		font-variant-numeric: tabular-nums;
 		line-height: 1;
@@ -5756,7 +5756,7 @@
 
 	.td-lightbox__panel-caption {
 		margin: 0;
-		font-size: 0.9375rem;
+		font-size: var(--td-text-base);
 		line-height: 1.6;
 		color: rgb(255 255 255 / 88%);
 		overflow-wrap: anywhere;
@@ -9530,19 +9530,13 @@
 		content: "";
 		background: linear-gradient(90deg, transparent, var(--td-table-sheen), transparent);
 		transform: translateX(-100%);
-		animation: td-table-shimmer var(--td-skeleton-dur) ease-in-out infinite;
+		animation: td-skeleton-shimmer var(--td-skeleton-dur) ease-in-out infinite;
 	}
 
 	.td-table__row--skeleton:nth-child(odd) .td-table__cell:nth-child(3n + 1) .td-table__skeleton { width: 60%; }
 	.td-table__row--skeleton:nth-child(even) .td-table__cell:nth-child(3n + 2) .td-table__skeleton { width: 95%; }
 	.td-table__row--skeleton .td-table__cell:nth-child(3n) .td-table__skeleton { width: 70%; }
 	.td-table__row--skeleton:nth-child(3n) .td-table__cell:nth-child(odd) .td-table__skeleton { width: 90%; }
-
-	@keyframes td-table-shimmer {
-		to {
-			transform: translateX(100%);
-		}
-	}
 
 	/* After the card rules (same specificity as the card chips → this wins): 44px touch targets (ADR 0014) */
 	@media (pointer: coarse) {
@@ -11168,7 +11162,7 @@
 		padding: var(--td-menu-item-py) var(--td-menu-item-px);
 		margin: 0;
 		font: inherit;
-		font-size: 0.9375rem;
+		font-size: var(--td-text-sm);
 		font-weight: var(--td-fw-medium);
 		line-height: 1.3;
 		color: inherit;
@@ -18679,7 +18673,7 @@
 		margin-inline-start: auto;
 	}
 
-	/* v0.161.0: `selection.aspectRatio` hint in the detail — a minimal note (warning edge), never blocking */
+	/* v0.161.0: `selection.aspectRatio` hint in the detail — a minimal note (muted surface, no side stripe), never blocking */
 	.td-media-picker__ratio-note {
 		display: flex;
 		flex-wrap: wrap;
@@ -18689,13 +18683,11 @@
 		font-size: var(--td-text-sm);
 		color: var(--td-color-text);
 		background: var(--td-color-surface-muted);
-		border-inline-start: 3px solid var(--td-color-warning);
 		border-radius: var(--td-radius-sm);
 	}
 
 	.td-media-picker__ratio-note[data-state="unknown"] {
 		color: var(--td-color-text-muted);
-		border-inline-start-color: var(--td-color-border);
 	}
 
 	.td-media-picker__ratio-text {

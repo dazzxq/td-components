@@ -154,7 +154,7 @@ export class TdDropzone extends TdFormElement {
     // v0.90.0 — image resize (`imageResize` policy only)
     queued: 'Đang chờ tối ưu…',
     optimizing: 'Đang tối ưu ảnh…',
-    sizeChange: '{from} → {to}',
+    sizeChange: '{from} sang {to}',
     optimized: 'Đã giảm {name} từ {from} xuống {to}',
     retry: 'Thử lại',
     retryLabel: 'Thử lại {name}',
@@ -816,7 +816,7 @@ export class TdDropzone extends TdFormElement {
     // Waiting = the hook has not reported any progress yet (queued / not started): indeterminate bar.
     const waiting = item.status === 'uploading' && item.progress == null;
     li.toggleAttribute('data-waiting', waiting);
-    // v0.90.0: an optimised file shows "30 MB → 4.2 MB"
+    // v0.90.0: an optimised file shows "30 MB sang 4.2 MB"
     const opt = item.optimization;
     li.querySelector('.td-dropzone__size').textContent = opt && opt.changed && opt.output.size !== opt.original.size
       ? format(L.sizeChange, { from: formatFileSize(opt.original.size), to: formatFileSize(opt.output.size) })

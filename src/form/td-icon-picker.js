@@ -208,7 +208,7 @@ export class TdIconPicker extends TdFormElement {
     empty: 'Không tìm thấy icon phù hợp',
     count: '{n} icon',
     loading: 'Đang tải từ khoá tìm kiếm…',
-    loadError: 'Không tải được từ khoá — đang tìm theo tên',
+    loadError: 'Không tải được từ khoá, đang tìm theo tên',
     retry: 'Thử lại',
     caption: '{label} · {name}',
     none: 'Không icon',

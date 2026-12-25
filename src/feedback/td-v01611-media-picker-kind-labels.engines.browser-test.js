@@ -127,14 +127,29 @@ describe('v0.161.1 td-media-picker — default labels by media kind', () => {
     });
   }
 
+  it('v0.163.0 defaults: hints are title-only (empty), thumbGate is short', () => {
+    expect(TdMediaPicker.labels.emptyLibraryHint).to.equal('');
+    expect(TdMediaPicker.labels.detailEmptyHint).to.equal('');
+    expect(TdMediaPicker.labels.thumbGate).to.equal('Thao tác quá nhanh, thử lại sau giây lát');
+  });
+
+  it('v0.163.0: a site hint still shows (messages win over the empty default)', async () => {
+    await openSettled({ messages: { emptyLibraryHint: 'Kéo thả vào đây', detailEmptyHint: 'Chọn từ danh sách' } }, { count: 0 });
+    expect(empty().getAttribute('message')).to.equal('Kéo thả vào đây');
+    expect(empty().querySelector('.td-empty-state__message').textContent).to.equal('Kéo thả vào đây');
+    expect(q('.td-media-picker__detail-empty').querySelector('.td-empty-state__message').textContent).to.equal('Chọn từ danh sách');
+  });
+
   it('image only: the pre-0.161.1 wording, byte for byte', async () => {
     await openSettled({ selection: { kinds: ['image'] } }, { count: 0 });
     expect(empty().getAttribute('title')).to.equal('Chưa có ảnh nào');
-    expect(empty().getAttribute('message')).to.equal('Tải ảnh lên để bắt đầu');
+    expect(empty().hasAttribute('message')).to.equal(false); // v0.163.0: title only
+    expect(empty().querySelector('.td-empty-state__message')).to.equal(null);
     expect(actionBtns().map((b) => b.textContent)).to.deep.equal(['Tải ảnh lên']);
     const d = q('.td-media-picker__detail-empty');
     expect(d.getAttribute('title')).to.equal('Chọn một ảnh để xem chi tiết');
-    expect(d.getAttribute('message')).to.equal('Bấm vào ảnh trong danh sách bên trái');
+    expect(d.hasAttribute('message')).to.equal(false);
+    expect(d.querySelector('.td-empty-state__message')).to.equal(null);
   });
 
   it('the grid heading: image "Ảnh", video "Video", file "File", mixed / unrestricted "Media"', async () => {
@@ -216,6 +231,6 @@ describe('v0.161.1 td-media-picker — an override wins in every kind', () => {
   it('the legacy empty / emptyHint overrides still win for a video session', async () => {
     await openSettled({ selection: { kinds: ['video'] }, messages: { empty: 'Thư viện trống' } }, { count: 0 });
     expect(empty().getAttribute('title')).to.equal('Thư viện trống');
-    expect(empty().getAttribute('message')).to.equal('Tải video lên để bắt đầu');
+    expect(empty().hasAttribute('message')).to.equal(false);
   });
 });

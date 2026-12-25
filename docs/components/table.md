@@ -124,7 +124,7 @@ Công thức theo việc nằm ở các trang hướng dẫn:
 | `loading` | boolean | vắng | Trạng thái đang tải. |
 | `loading-rows` | number | `5` | Số hàng skeleton, kẹp 1–50. |
 | `empty-title` | string | `TdTable.labels.emptyTitle` | Tiêu đề trạng thái rỗng. |
-| `empty-text` | string | `TdTable.labels.emptyText` | Nội dung trạng thái rỗng. |
+| `empty-text` | string | `TdTable.labels.emptyText` (`''`: chỉ tiêu đề) | Nội dung trạng thái rỗng. |
 | `server-mode` | boolean | vắng | Chế độ server: không sort/cắt trang ở client, `data` giữ trang. |
 | `total-items` | number | — | Tổng số mục phía server. **Bắt buộc** khi `server-mode`. Bảng cây: số **gốc**. |
 | `hide-single-page` | boolean | vắng | 0.59.0: một trang → ẩn thanh trên, thanh dưới chỉ còn dòng đếm ([mục 2b](../guides/table-data.md#td-table-single-page)). Property `hideSinglePage`. |
@@ -239,7 +239,7 @@ Object.assign(TdTable.labels, {
 | `paginationBottom` | `Phân trang (dưới)` | `aria-label` của phân trang dưới |
 | `itemLabel` | `mục` | `item-label` của hai phân trang ("Hiển thị 1-10 / 47 mục") |
 | `emptyTitle` | `Không có dữ liệu` | Tiêu đề rỗng khi không có `empty-title` |
-| `emptyText` | `Chưa có dữ liệu để hiển thị.` | Nội dung rỗng khi không có `empty-text` |
+| `emptyText` | `''` | Nội dung rỗng khi không có `empty-text`. 0.163.0: mặc định rỗng = chỉ hiện tiêu đề (trước đó "Chưa có dữ liệu để hiển thị."); đặt chuỗi để hiện lại |
 | `actions` | `Thao tác` | Nhãn nút mở menu thao tác ở dạng card (khi > 2 action) |
 | `selectRow` | `Chọn {label}` | Tên ô tick mỗi dòng; `{label}` = chữ của ô `primary` (bỏ nhãn card, gọn khoảng trắng, ≤ 80 ký tự), không có thì `rowFallback` (0.37.0) |
 | `rowFallback` | `dòng {n}` | Tên dòng khi ô `primary` rỗng (`{n}` = vị trí trong trang) (0.37.0) |

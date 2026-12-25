@@ -338,7 +338,7 @@ describe('6. lazy metadata load', () => {
     const m = mount('label="Icon"');
     await openWith(m.el);
     expect(await until(() => part('retry') && !part('retry').hidden)).to.equal(true);
-    expect(part('status').textContent).to.equal('Không tải được từ khoá — đang tìm theo tên');
+    expect(part('status').textContent).to.equal('Không tải được từ khoá, đang tìm theo tên');
     await search('home');
     expect(namesOf('all')[0]).to.equal('home');
     fail = false;

@@ -361,7 +361,7 @@ describe('v0.90.0 td-dropzone — imageResize policy', () => {
     expect(res.accepted).to.deep.equal([input]);
     await until(() => statuses(dz)[0] === 'selected');
     expect(dz.files[0].size <= 1024).to.equal(true);
-    expect(rows(dz)[0].querySelector('.td-dropzone__size').textContent).to.match(/^[\d.]+ KB → \d+ Bytes$/);
+    expect(rows(dz)[0].querySelector('.td-dropzone__size').textContent).to.match(/^[\d.]+ KB sang \d+ Bytes$/);
   });
 
   it('max-size caps the OUTPUT (real canvas engine): an image that cannot get under it → "Không giảm được xuống trần"', async () => {
@@ -419,7 +419,7 @@ describe('v0.90.0 td-dropzone — imageResize policy', () => {
     expect(dz.files).to.deep.equal([small]);
   });
 
-  it('real canvas engine end to end: 2000×1500 JPEG → ≤ 0.75 MP, size line "from → to", announced once', async () => {
+  it('real canvas engine end to end: 2000×1500 JPEG → ≤ 0.75 MP, size line "from sang to", announced once', async () => {
     const c = document.createElement('canvas');
     c.width = 2000;
     c.height = 1500;
@@ -456,7 +456,7 @@ describe('v0.90.0 td-dropzone — imageResize policy', () => {
     expect([bmp.width, bmp.height]).to.deep.equal([o.output.width, o.output.height]);
     bmp.close();
     const size = rows(dz)[0].querySelector('.td-dropzone__size').textContent;
-    expect(size).to.contain(' → ');
+    expect(size).to.contain(' sang ');
     if (o.output.size < o.original.size) {
       expect(dz.querySelector('.td-dropzone__live').textContent).to.match(/^Đã giảm canh\.jpg từ .+ xuống .+$/);
     }

@@ -73,7 +73,7 @@ PHP: `td_field('password', '', ['type' => 'password', 'element' => true, 'reveal
 <!-- phần tử của trang (nút xoá, <td-icon>, nút tự dựng…). Nút hiện mật khẩu tự dựng như dưới vẫn chạy, nhưng bản
      chuẩn của kit là `revealable` (xem trên) — chỉ tự dựng khi cần hành vi khác -->
 <td-input-field name="password" type="password" label="Mật khẩu" autocomplete="current-password">
-  <button type="button" slot="suffix" class="pw-toggle" aria-label="Hiện mật khẩu" aria-pressed="false">👁</button>
+  <button type="button" slot="suffix" class="pw-toggle" aria-label="Hiện mật khẩu" aria-pressed="false"><span data-td-icon="eye" aria-hidden="true"></span></button>
 </td-input-field>
 ```
 

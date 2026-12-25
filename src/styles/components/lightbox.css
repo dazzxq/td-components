@@ -473,7 +473,7 @@
 		display: inline-flex;
 		align-items: center;
 		padding: 6px 12px;
-		font-size: 13px;
+		font-size: var(--td-text-sm);
 		font-weight: var(--td-fw-semibold);
 		font-variant-numeric: tabular-nums;
 		line-height: 1;
@@ -715,7 +715,7 @@
 
 	.td-lightbox__panel-caption {
 		margin: 0;
-		font-size: 0.9375rem;
+		font-size: var(--td-text-base);
 		line-height: 1.6;
 		color: rgb(255 255 255 / 88%);
 		overflow-wrap: anywhere;

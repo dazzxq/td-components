@@ -69,7 +69,7 @@ export const DEFAULT_LABELS = Object.freeze({
   cycle: '[vòng lặp]',
   unsafeNumber: '[số quá lớn]',
   uncertain: 'không so sánh được',
-  unsafeNote: 'Có số vượt độ chính xác — server nên gửi dạng chuỗi.',
+  unsafeNote: 'Có số vượt độ chính xác, server nên gửi dạng chuỗi.',
   invalidJson: 'JSON không hợp lệ.',
   listAdded: 'thêm',
   listRemoved: 'bỏ',

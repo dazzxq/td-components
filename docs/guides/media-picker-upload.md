@@ -36,7 +36,7 @@ lớn, "Kéo thả file vào đây", "hoặc bấm để chọn file", badge đ�
   giới hạn. `<td-dropzone>` dùng riêng ngoài picker vẫn không giới hạn.
 - **Mỗi file xong**: kiểm hợp đồng (`created`, hoặc `exact-reused` với `matchedAssetId === asset.id`) → nạp lại **trang 1**
   → chọn theo chế độ (đơn: file xong sau cùng thắng; nhiều: thêm nếu còn chỗ) → mở chi tiết. `exact-reused` → không thêm
-  mục trùng + chú thích "{name} đã có trong thư viện — dùng lại ảnh cũ". Mục chưa `ready` chỉ hiện, không chọn.
+  mục trùng + chú thích "{name} đã có trong thư viện, dùng lại ảnh cũ". Mục chưa `ready` chỉ hiện, không chọn.
 - **Tất cả xong**: toast "Đã tải lên {ok}/{total} tệp"; **không có lỗi thì dialog tự đóng**, có lỗi thì giữ mở để thấy dòng
   đỏ (`userMessage` / `labels.error.{code}`; `fieldErrors` → lỗi trên ô `uploadFields`).
 - Phát `asset-change { operation: 'upload', asset, deduplication }`.
@@ -169,7 +169,7 @@ Kéo file từ máy (Finder / Explorer) thả **thẳng vào picker đang mở**
   object `context` tại chỗ** khi đổi tenant (file đang chờ sẽ được gửi với giá trị mới) → tạo object mới.
   File của lần mở trước xong khi picker đang mở → thẻ thành thẻ thường, trang 1 nạp lại, **không** tự chọn, **không**
   `asset-change` (file không thả trong lần mở này). Lô xong khi không picker nào hiện nó → một toast: có lỗi → "{n} tệp
-  tải lên lỗi — mở thư viện để thử lại", không lỗi → "Đã tải lên {ok}/{total} tệp". **Tải lại / rời trang thì mất**
+  tải lên lỗi, mở thư viện để thử lại", không lỗi → "Đã tải lên {ok}/{total} tệp". **Tải lại / rời trang thì mất**
   (không lưu bền); dialog tải lên vẫn như cũ (đóng picker là bỏ file của dialog, có hỏi).
 - **Dải lỗi**: từ **2 thẻ lỗi** trở lên, một dải `td-alert--danger` ngay trên lưới: "{n} tệp tải lên lỗi" + "Thử lại tất
   cả" (mọi thẻ lỗi do upload; ẩn khi chỉ còn lỗi tối ưu ảnh) + "Gỡ tất cả lỗi". Một thẻ lỗi thì dùng "Thử lại" / "Gỡ"

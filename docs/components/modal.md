@@ -84,7 +84,7 @@ TdModal.show({
 
 ### 2. Hộp thoại thông báo (alert)
 
-`success`, `error`, `info` mở hộp thoại nhỏ có icon và một nút OK. Promise resolve `true` khi bấm OK, `false` khi đóng
+`success`, `error`, `info` mở hộp thoại nhỏ có icon và một nút "Đóng" (`labels.ok`). Promise resolve `true` khi bấm nút đó, `false` khi đóng
 bằng cách khác (nút X, `closeAll`).
 
 ```js
@@ -130,9 +130,9 @@ const deleted = await TdModal.confirm({
 |---|---|---|
 | `TdModal.show(options)` | `string` (id modal) | Mở một modal. Xem [Tuỳ chọn `show()`](#tuỳ-chọn-show). |
 | `TdModal.confirm(options)` | `Promise<boolean>` | Hộp thoại xác nhận (`role="alertdialog"`, size `sm`). `true` = bấm nút xác nhận; `false` = Hủy, nút X hoặc `closeAll()`. Resolve **đúng một lần**. |
-| `TdModal.success(options)` | `Promise<boolean>` | Thông báo thành công (icon success, nút OK màu `success`). OK → `true`, đóng cách khác → `false`. |
-| `TdModal.error(options)` | `Promise<boolean>` | Thông báo lỗi (icon error, nút OK màu `danger`). |
-| `TdModal.info(options)` | `Promise<boolean>` | Thông báo thông tin (icon info, nút OK màu `primary`). |
+| `TdModal.success(options)` | `Promise<boolean>` | Thông báo thành công (icon success, nút "Đóng" màu `success`). Bấm nút → `true`, đóng cách khác → `false`. |
+| `TdModal.error(options)` | `Promise<boolean>` | Thông báo lỗi (icon error, nút "Đóng" màu `danger`). |
+| `TdModal.info(options)` | `Promise<boolean>` | Thông báo thông tin (icon info, nút "Đóng" màu `primary`). |
 | `TdModal.close()` | `void` | Đóng modal trên cùng. |
 | `TdModal.closeById(id)` | `void` | Đóng modal theo id (ở bất kỳ vị trí nào trong chồng). Id không tồn tại → không làm gì. |
 | `TdModal.closeAll()` | `void` | Đóng mọi modal, trên cùng trước. |
@@ -140,7 +140,7 @@ const deleted = await TdModal.confirm({
 | `TdModal.setActionDisabled(id, index, disabled)` | `boolean` | 0.95.0: đổi trạng thái `disabled` **gốc** của nút `actions[index]` lúc modal đang mở; bền qua vòng bận của action khác. `false` = id không có / đã đóng / không có `actions` / `index` sai. Xem [3c](../guides/modal-confirm-recipes.md#3c-khoá-nút-cho-tới-khi-dữ-liệu-sẵn-sàng-setactiondisabled-0950). |
 | `TdModal.getAction(id, ref)` | `HTMLButtonElement \| null` | K-DSU-15: nút footer đã dựng của một action — `ref` là `actions[].id` (chuỗi) hoặc chỉ số trong mảng `actions` gốc (số nguyên). `null` = id modal không có / đã đóng / không có `actions` / `ref` sai. Dùng để lấy focus, đo, gắn tooltip; **đừng** query `.td-modal__footer button`. Xem [3e](../guides/modal-confirm-recipes.md#3e-tay-cầm-tới-nút-action-getaction-setactionstate-labelledby). |
 | `TdModal.setActionState(id, ref, { busy?, disabled?, label? })` | `boolean` | K-DSU-15: đổi trạng thái một nút `actions` lúc modal đang mở; chỉ áp các khoá có mặt. `disabled` = trạng thái **gốc** (đúng như `setActionDisabled`); `label` = chữ của nút (text; có `shortLabel` thì là nhãn đầy đủ, nhãn ngắn giữ nguyên); `busy: true` = nút bận (`aria-busy` + spinner), action khác + nút X `disabled`, Escape / nền / X không đóng (cùng khoá như `onClick` trả Promise), `busy: false` = nhả. Hai nguồn bận độc lập: `setActionState` và Promise của `onClick`; nút bận tới khi cả hai nhả, mỗi bên chỉ nhả phần của mình. `false` = id/ref không có, modal đã đóng, `state` không phải object, hoặc `busy: true` khi action khác đang bận (các khoá còn lại vẫn áp). |
-| `TdModal.labels` | `object` | Nhãn mặc định, sửa được: `{ close: 'Đóng', confirm: 'Xác nhận', cancel: 'Hủy', ok: 'OK', confirmTitle: 'Xác nhận', confirmMessage: 'Bạn có chắc chắn?', successTitle: 'Thành công', errorTitle: 'Lỗi', infoTitle: 'Thông tin', typeToConfirmLabel: 'Gõ {phrase} để xác nhận', typeToConfirmMismatch: 'Chưa khớp — hãy gõ đúng {phrase}', typeToConfirmMatched: 'Đã khớp, có thể xác nhận' }` (`*Title` / `confirmMessage` từ 0.16.0, ba khoá `typeToConfirm*` từ 0.44.0). |
+| `TdModal.labels` | `object` | Nhãn mặc định, sửa được: `{ close: 'Đóng', confirm: 'Xác nhận', cancel: 'Hủy', ok: 'Đóng', confirmTitle: 'Xác nhận', confirmMessage: 'Bạn có chắc chắn?', successTitle: 'Thành công', errorTitle: 'Lỗi', infoTitle: 'Thông tin', typeToConfirmLabel: 'Gõ {phrase} để xác nhận', typeToConfirmMismatch: 'Chưa khớp, hãy gõ đúng {phrase}', typeToConfirmMatched: 'Đã khớp, có thể xác nhận' }` (`*Title` / `confirmMessage` từ 0.16.0, ba khoá `typeToConfirm*` từ 0.44.0). |
 
 Không có `TdModal.loading()` — đã bỏ, dùng [`TdLoading`](loading.md).
 
@@ -283,9 +283,9 @@ const ok = await TdModal.confirm({ message: 'Chuyển đơn sang "Đang giao"?',
 | Tuỳ chọn | Mặc định (`success` / `error` / `info`) | Mô tả |
 |---|---|---|
 | `title` | `TdModal.labels.successTitle` / `errorTitle` / `infoTitle` (`'Thành công'` / `'Lỗi'` / `'Thông tin'`) | Tiêu đề (text). |
-| `message` | `'Thao tác đã hoàn tất'` / `'Đã xảy ra lỗi'` / `''` | Nội dung (text); 0.59.0: mảng / Node như `confirm()`. |
+| `message` | `''` (cả ba) | Nội dung (text); 0.59.0: mảng / Node như `confirm()`. 0.163.0: `success` / `error` không còn nội dung mặc định ("Thao tác đã hoàn tất" / "Đã xảy ra lỗi"): chỉ icon + tiêu đề, không có đoạn rỗng và không có `aria-describedby`. |
 | `messageHtml` | — | HTML **tin cậy**; thắng `message`. |
-| `okText` | `TdModal.labels.ok` (`'OK'`) | Nhãn nút OK. |
+| `okText` | `TdModal.labels.ok` (`'Đóng'`; 0.163.0, trước đó `'OK'`) | Nhãn nút duy nhất. Khi hộp thoại hỏi người dùng làm gì đó, dùng `confirm()` và truyền `confirmText` là động từ ("Xoá", "Gửi"), không dùng "OK" / "Xác nhận" chung chung. |
 | `themeRoot` | — | 0.42.0: như `themeRoot` của `show()` ([bảng option `show`](#tuỳ-chọn-show)). |
 
 ### Nhãn (i18n)
@@ -309,8 +309,8 @@ TdModal.labels.typeToConfirmMismatch = 'Does not match — type {phrase}';
 TdModal.labels.typeToConfirmMatched = 'Matches, you can confirm';
 ```
 
-Nội dung mặc định của `success` / `error` (`'Thao tác đã hoàn tất'`, `'Đã xảy ra lỗi'`) **không** nằm trong `labels`;
-site dùng ngôn ngữ khác nên luôn truyền `message` cho hai hộp thoại này.
+Từ 0.163.0 `success` / `error` không có nội dung mặc định (trước đó "Thao tác đã hoàn tất" / "Đã xảy ra lỗi"). Muốn có
+nội dung thì truyền `message` mỗi lần; `confirm()` giữ nút "Xác nhận" mặc định, nên truyền `confirmText` là động từ cụ thể.
 
 ## Tuỳ biến giao diện
 

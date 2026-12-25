@@ -87,7 +87,7 @@ describe('TdModal.confirm typeToConfirm (v0.44.0)', () => {
     confirm.click();
     const error = root.querySelector('.td-modal__confirm-field .td-field-error');
     expect(error.hidden).to.equal(false);
-    expect(error.textContent).to.equal('Chưa khớp — hãy gõ đúng XOA');
+    expect(error.textContent).to.equal('Chưa khớp, hãy gõ đúng XOA');
     expect(input.getAttribute('aria-invalid')).to.equal('true');
     expect(input.getAttribute('aria-errormessage')).to.equal(error.id);
     expect(input.getAttribute('aria-describedby').split(' ')).to.include(error.id);

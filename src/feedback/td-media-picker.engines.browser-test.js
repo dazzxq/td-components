@@ -682,7 +682,8 @@ describe('td-media-picker — list states', () => {
     const { promise } = await openReady({ adapter: ad });
     // v0.89.0: library empty → "Chưa có media nào" (v0.161.1: unrestricted kinds); a search with no result → "Không tìm thấy media phù hợp" + the filters
     expect(q('.td-media-picker__empty').getAttribute('title')).to.equal('Chưa có media nào');
-    expect(q('.td-media-picker__empty').getAttribute('message')).to.equal('Tải media lên để bắt đầu');
+    expect(q('.td-media-picker__empty').hasAttribute('message')).to.equal(false); // v0.163.0: title only
+    expect(q('.td-media-picker__empty .td-empty-state__message')).to.equal(null);
     await search('zzz');
     await until(() => q('.td-media-picker__empty').getAttribute('message') === 'Đang lọc: Từ khoá "zzz"');
     expect(q('.td-media-picker__empty').getAttribute('title')).to.equal('Không tìm thấy media phù hợp');
@@ -948,7 +949,7 @@ describe('td-media-picker — upload (decisions 19-20; v0.33: nested dialog, dec
     await openUpload();
     const n = items().length;
     dropzone().addFiles([file(assetName('m58'), 'image/jpeg')]);
-    await until(() => said.includes(`${assetName('m58')} đã có trong thư viện — dùng lại bản cũ`), 4000, 'reused announced');
+    await until(() => said.includes(`${assetName('m58')} đã có trong thư viện, dùng lại bản cũ`), 4000, 'reused announced');
     await until(() => grid().selectedIds.join() === 'm58', 3000, 'm58 selected');
     expect(ids().filter((id) => id === 'm58').length).to.equal(1);
     expect(items().length).to.equal(n);
