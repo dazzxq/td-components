@@ -8,7 +8,7 @@ import '../form/td-scan-input.js';
 // its export name), the two lazy import() of td-modal.js still load and open a dialog, each element defined once.
 /** The barrel exports, captured from the source at 0.64.0 (Codex impl r1 #2) — dist must export exactly these.
  * v0.94.0: + TdIconPicker, registerIconSearchData (td-icon-picker). v0.95.0: + TdSelectionBar. v0.96.0: + TdPageActions, setButtonBusy, runWithButton, registerExternalOverlay.
- * v0.111.0: + createThumbLoader, configureThumbBudget, getThumbBudget. v0.130.0: + bridgeTheme. v0.133.0: + TdToolbar. v0.136.0: + TdColorPanel. */
+ * v0.111.0: + createThumbLoader, configureThumbBudget, getThumbBudget. v0.130.0: + bridgeTheme. v0.133.0: + TdToolbar. v0.136.0: + TdColorPanel. v0.164.0: + tdBadge, tdButton. */
 const EXPORTS = [
   'BREAKPOINTS', 'SHORT_MAX', 'TdActionButton', 'TdAlert', 'TdBaseElement', 'TdButton', 'TdCarousel', 'TdCheckMatrix',
   'TdCheckbox', 'TdChipInput', 'TdChoiceGroup', 'TdColorPanel', 'TdColorPicker', 'TdCopy', 'TdCropper', 'TdDateTime',
@@ -22,7 +22,7 @@ const EXPORTS = [
   'bindSettingRows', 'bridgeTheme', 'clearFieldError', 'configureThumbBudget', 'contrastRatio', 'createThumbLoader', 'debounce', 'fillIconSlots', 'formatFileSize', 'formatNumber', 'getAccessibleTextColor', 'getThumbBudget', 'hasIcon',
   'isCoarsePointer', 'isShort', 'listIcons', 'matchesBelow', 'mqBelow', 'parseColorToRgb', 'registerExternalOverlay', 'registerIconSearchData',
   'registerIcons',
-  'relativeLuminance', 'runWithButton', 'setButtonBusy', 'setButtonLabel', 'setFieldError', 'setFieldNote', 'slugify', 'syncSettingRows', 'tdAvatar', 'tdIcon', 'tdTooltip', 'throttle', 'trackFormDirty',
+  'relativeLuminance', 'runWithButton', 'setButtonBusy', 'setButtonLabel', 'setFieldError', 'setFieldNote', 'slugify', 'syncSettingRows', 'tdAvatar', 'tdBadge', 'tdButton', 'tdIcon', 'tdTooltip', 'throttle', 'trackFormDirty',
 ];
 const NOT_FUNCTIONS = { BREAKPOINTS: 'object', SHORT_MAX: 'number', tdTooltip: 'object' };
 
@@ -38,7 +38,7 @@ async function cancelDialog() {
 }
 
 describe('v0.64.0 dist parity — index.js', () => {
-  it('the 94 captured exports (v0.130.0 + bridgeTheme; v0.145.0 + bindSettingRows, syncSettingRows); every function export keeps its name (keepNames); the 3 others keep their type', () => {
+  it('the captured exports (v0.130.0 + bridgeTheme; v0.145.0 + bindSettingRows, syncSettingRows; v0.164.0 + tdBadge, tdButton); every function export keeps its name (keepNames); the 3 others keep their type', () => {
     const keys = Object.keys(kit).sort();
     expect(keys).to.deep.equal(EXPORTS);
     for (const k of keys) {

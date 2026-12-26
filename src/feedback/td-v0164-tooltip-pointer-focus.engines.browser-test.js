@@ -33,8 +33,13 @@ describe('v0.164.0 td-tooltip: no show on pointer-modality focus right after a p
   it('default is "skip"', () => { expect(TdTooltip.pointerFocus).to.equal('skip'); });
 
   it('a mouse click on a menu item returns focus to the trigger without showing its tooltip', async () => {
+    // the real flow: a mouse click on the trigger opens the menu (the trigger's focus is pointer-modality, so the
+    // focus TdMenu gives back later is not :focus-visible either)
     const t = mount('<button type="button" data-tooltip="Mẹo">Mở</button>');
-    TdMenu.open(t, [{ label: 'Một' }, { label: 'Hai' }]);
+    t.addEventListener('click', () => TdMenu.open(t, [{ label: 'Một' }, { label: 'Hai' }]));
+    await sendMouse({ type: 'click', position: center(t) });
+    await frames();
+    await sendMouse({ type: 'move', position: [790, 590] }); // leave the trigger: the hover tooltip hides
     await frames();
     const item = document.querySelector('body > .td-menu [role="menuitem"]');
     await sendMouse({ type: 'click', position: center(item) });
