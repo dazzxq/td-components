@@ -322,6 +322,27 @@ thao tác sửa tiếp theo, `markDirty()`, `reset`, `check()` thấy bẩn mớ
 Form submit native → không cần gì (trang mới tải lại). `form.reset()` được tính như một thao tác: sau `markClean()`
 với giá trị khác mặc định, reset làm form **bẩn** (đúng — giá trị khác cái đã lưu).
 
+<a id="form-validation-cross-field"></a>
+### 10. Lỗi liên trường: một dòng lỗi cho nhiều field (`setInvalid`, 0.164.0)
+
+Ví dụ "giá bán phải nhỏ hơn giá gốc": cả hai ô cùng sai nhưng chỉ có **một** dòng lỗi (của trang, đặt dưới hai ô). Đừng
+`setError()` cùng một câu trên cả hai ô (hai dòng lỗi lặp), cũng đừng tự đặt `aria-invalid` lên control bên trong (render lại là mất).
+Mọi form control của kit có error contract có `setInvalid(invalid, { describedBy })`:
+
+```js
+const ok = Number(sale.value) < Number(price.value);
+priceError.hidden = ok;                       // <p id="price-error" class="td-field-error" hidden>…</p> của trang
+for (const f of [sale, price]) f.setInvalid(!ok, { describedBy: ['price-error'] });
+```
+
+- Field có `aria-invalid="true"` + viền lỗi, **không** in dòng lỗi riêng; id trong `describedBy` (một id hoặc mảng, không khoảng
+  trắng) vào `aria-describedby` của control (id trang tự ghi được giữ). Render lại (đổi `label`, `type`…) giữ nguyên trạng thái.
+- Validity: thêm `customError` (form không submit); `validationMessage` = chữ của phần tử `describedBy` đầu tiên có chữ (≤ 300 ký tự),
+  không có thì `TdFormElement.labels.invalid` ("Giá trị không hợp lệ", đổi được). Cờ của control (`valueMissing`…) và
+  `setCustomValidity()` giữ thông báo của chúng; khi `setError()` đang hiện, thông báo là lỗi đó.
+- Độc lập với `setError()`: `setError('')` không gỡ `setInvalid`, `setInvalid(false)` không gỡ lỗi của `setError` và chỉ bỏ các id nó thêm.
+  `form.reset()` gỡ cả hai. Mỗi lần gọi thay trạng thái trước. `td-check-matrix` (không có error contract) bỏ qua, như `setError`.
+
 ## API
 
 Tất cả là method tĩnh; không cần tạo instance.

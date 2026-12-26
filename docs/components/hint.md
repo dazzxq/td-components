@@ -162,6 +162,7 @@ Trên mọi form control: `helperText` (phản chiếu `helper-text`), `setHelpe
 |---|---|---|
 | `--td-field-note` | `--td-color-text-muted` | Màu chữ gợi ý (ghi chú của control và `<td-hint>`), ≥ 4.7:1 trên mọi bề mặt (gate contrast) |
 | `--td-field-note-size` (0.55.0) | `var(--td-text-xs)`; cảm ứng (`pointer: coarse`): `var(--td-text-sm)` | Cỡ chữ của **mọi** gợi ý: ghi chú trong footer (input-field / number-input / choice-group), ghi chú dưới các control khác, chữ trợ giúp của media-field / media-gallery, `<td-hint>` (con và `for`). 0.57.1: chữ lỗi cũng theo nó (trừ khi đặt `--td-field-error-size`); bộ đếm không đổi |
+| `--td-field-note-weight` (0.164.0) | không khai báo → `inherit` (như trước: theo phần tử cha) | Độ đậm chữ gợi ý: ghi chú `.td-field__note` (trong footer và dưới control) và `<td-hint>`. Chữ trợ giúp media-field / media-gallery không theo |
 | `--td-field-error-size` (0.57.1) | không khai báo → `var(--td-field-note-size)` (cùng cỡ gợi ý, ở `:root` hay trong vùng) | Cỡ chữ của **mọi** dòng lỗi `.td-field-error` (lỗi trong footer input-field / number-input, lỗi dưới các control khác, lỗi do `form-validation` ghi) |
 
 Cách control `--td-space-2xs`. Link trong `<td-hint>` lấy màu chữ gợi ý + gạch chân (0.152.0: bỏ gạch chân / đổi màu hover bằng `--td-inline-link-*`, xem [Link trong dòng chữ](../customization/styling.md#link-trong-dòng-chữ); focus bàn phím đổi màu như hover, có `--td-inline-link-focus-fg` / `--td-inline-link-transition`); `<code>` dùng `--td-font-mono`.

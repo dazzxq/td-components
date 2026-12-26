@@ -307,8 +307,7 @@ không có giai đoạn "hoãn tới blur" (đã bỏ sau review v0.26, ADR 0012
 <a id="php-helpers-controls-td-field-label"></a>
 ## td_field_label
 
-Nhãn `.td-field__label` đứng riêng, cho control mà kit không in (control ghép, nhóm ô nhập, widget của site) — đúng markup nhãn
-`td_field()` in, không wrapper, không CSS riêng. Đừng viết tay `class="td-field__label"`.
+Nhãn `.td-field__label` đứng riêng, cho control mà kit không in (control ghép, nhóm ô nhập, widget của site) — đúng markup nhãn `td_field()` in, không wrapper, không CSS riêng. Đừng viết tay `class="td-field__label"`.
 
 ```php
 <?= td_field_label('Địa chỉ giao hàng', ['id' => 'addr-label', 'required' => true]) ?>
@@ -320,7 +319,8 @@ Nhãn `.td-field__label` đứng riêng, cho control mà kit không in (control 
 | Option | Ý nghĩa |
 |---|---|
 | `for` | id của control được gắn nhãn (không có khoảng trắng) → `label.td-field__label[for]`. Không có `for` → `span.td-field__label` (nhãn của một **nhóm**: đặt `aria-labelledby` = id của nhãn trên nhóm) |
-| `id` | id của nhãn. `span` luôn có id: giá trị này, không thì `f-label-{n}` sinh theo request |
+| `id` | id của nhãn. `span` luôn có id: giá trị này, không thì `f-label-{n}` sinh theo request. 0.164.0: `false` → không in id (span hay label; markup trong `<template>` / hàng `td-repeater` nhân bản nhiều lần — đặt tên nhóm cách khác) |
+| `aria_hidden` | 0.164.0: `true` → `aria-hidden="true"` trên nhãn (nhãn chỉ để nhìn, control đã có tên bằng cách khác) |
 | `required` | thêm `span.td-field__required` " *" (`aria-hidden`), như `td_field` |
 | `class` | class phụ (chỉ token hợp lệ; token lạ bị bỏ) |
 

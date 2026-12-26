@@ -424,13 +424,12 @@ dụng từ 0.16.0.
 | `getValue()` | `string` | Giá trị hiện tại (live). Trước lần render đầu: attribute `value` (hoặc `''`). |
 | `TdInputField.messages` (static) | `object` | Thông báo validation + đơn vị bộ đếm, tiếng Việt mặc định; ghi đè cho cả trang. 0.16.0. |
 | `setValue(val)` | `void` | Đặt giá trị (cắt theo `max-length`), cập nhật bộ đếm + form. **Không** phát `input`/`change`. `null` → rỗng. |
-| `setError(message: string)` | `void` | Hiện lỗi. `''` để xoá. |
-| `clearError()` | `void` | Xoá lỗi (từ `setError` hoặc `error-text`). |
+| `setError(message: string)` / `clearError()` | `void` | Hiện lỗi (`''` để xoá) / xoá lỗi (từ `setError` hoặc `error-text`). |
+| `setInvalid(invalid: boolean, { describedBy? })` | `void` | 0.164.0: đánh dấu sai mà **không** in dòng lỗi (lỗi liên trường: một dòng lỗi của trang cho nhiều field) — `aria-invalid` + viền lỗi, id `describedBy` vào `aria-describedby`, `customError`. Độc lập với `setError`; reset form gỡ. Chung cho mọi form control có error contract: [Lỗi liên trường](form-validation.md#form-validation-cross-field). |
 | `errorMessage` | `string` (chỉ đọc) | Lỗi đang hiện, `''` nếu không có. |
 | `setHelper(msg: string)` | `void` | Đặt dòng gợi ý runtime. `''` để ẩn. (0.54.0: chung cho mọi form control) |
 | `helperMessage` | `string` (chỉ đọc) | 0.54.0: chữ gợi ý đang áp (`''` = không có). |
-| `setDisabled(bool)` | `void` | Bật/tắt `disabled`. |
-| `setReadOnly(bool)` | `void` | Bật/tắt `readonly`. |
+| `setDisabled(bool)` / `setReadOnly(bool)` | `void` | Bật/tắt `disabled` / `readonly`. |
 | `revealed` | `boolean` (chỉ đọc) | 0.115.0: mật khẩu đang hiện. |
 | `reveal()` / `conceal()` / `toggleReveal()` | `void` | 0.115.0: hiện / ẩn / đổi mật khẩu (`revealable` + `type="password"`; `reveal()` không làm gì khi disabled). Gọi `conceal()` trước `form.submit()` / AJAX. |
 | `focus(options?)` | `void` | Focus control bên trong. |
@@ -479,6 +478,7 @@ cũng được cập nhật (thay đổi bằng code không bị tính là ngư�
 | `--td-field-affix-gap` | `var(--td-space-2xs)` | Khoảng giữa affix và giá trị trong hộp. 0.55.0. |
 | `--td-field-affix-icon` | `1.125em` | Cỡ icon affix (theo cỡ chữ ô). 0.55.0. |
 | `--td-field-note-size` | `var(--td-text-xs)` (cảm ứng `var(--td-text-sm)`) | Cỡ chữ gợi ý — xem [Hint](hint.md#tuỳ-biến-giao-diện). 0.55.0. 0.57.1: chữ lỗi cũng theo nó (khi chưa đặt `--td-field-error-size`). |
+| `--td-field-note-weight` | không khai báo → `inherit` | Độ đậm chữ gợi ý (`.td-field__note`, `<td-hint>`); mặc định theo phần tử cha như trước. 0.164.0. |
 | `--td-field-error-size` | không khai báo → `var(--td-field-note-size)` | Cỡ chữ lỗi (`.td-field-error`, mọi control). Đặt khi muốn lỗi khác cỡ gợi ý. 0.57.1. |
 | `--td-field-float-h-sm` / `-md` / `-lg` | `48px` / `56px` / `64px` | Chiều cao ô nhãn nổi theo size. 0.58.0. |
 | `--td-field-float-scale` | `0.857` | Tỉ lệ nhãn khi nổi (14 px → 12 px; lg 16 → 13.7 px). 0.58.0. |

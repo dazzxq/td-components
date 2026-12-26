@@ -296,6 +296,8 @@ Dấu phân cách là attribute — kit **không đọc** cài đặt tiền t�
 | `setHelper(msg)` | `(string) => void` | Ghi chú runtime. |
 | `helperMessage` | `string` (chỉ đọc) | 0.54.0: ghi chú đang áp. |
 | `setError(msg)` / `clearError()` / `errorMessage` | | Error contract. |
+| `setInvalid(invalid, { describedBy? })` | `(boolean, object) => void` | 0.164.0: sai mà không in dòng lỗi (lỗi liên trường), xem [Lỗi liên trường](form-validation.md#form-validation-cross-field). |
+| `placeholder`, `label`, `helperText`… | `string` | Property phản chiếu attribute cùng tên (camelCase); gán = đặt attribute, đổi tại chỗ. |
 | `form`, `validity`, `validationMessage`, `willValidate`, `checkValidity()`, `reportValidity()` | | Như control native. |
 | `TdNumberInput.messages` | static | Văn bản (dưới). |
 

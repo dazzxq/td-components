@@ -164,6 +164,22 @@ setButtonBusy(saveBtn, isSaving);         // thay cho `btn.querySelector('.td-bt
 
 Chi tiết, hành vi và ví dụ: [Đổi chữ nút `.td-btn` thường](../guides/button-async.md#đổi-chữ-nút-td-btn-thường-setbuttonlabel).
 
+### Dựng nút bằng JS: `tdButton` (0.164.0)
+
+Cần một nút `.td-btn` thường do JS tạo (hàng thao tác, toolbar dựng động) mà không muốn custom element: dùng `tdButton(label, opts)`
+(module `@dazzxq/td-components/button-markup` hoặc barrel), bản JS của PHP `td_button()` chế độ native. Hàm trả về một
+`<button class="td-btn td-btn--{variant} td-btn--{size}">` (tạo bằng DOM, không `innerHTML`): cùng class và con như PHP in
+(`.td-btn__icon`, `.td-btn__label`, spinner ẩn), nên `setButtonBusy` / `setButtonLabel` dùng được ngay. Đừng tự ghép class `td-btn…`.
+
+```js
+import { tdButton } from '@dazzxq/td-components/button-markup';
+bar.append(tdButton('Lưu', { variant: 'primary', icon: 'check', type: 'submit' }), tdButton('', { icon: 'close', ariaLabel: 'Đóng', variant: 'ghost' }));
+```
+
+Option (cùng kiểm tra như PHP): `variant` (mặc định `secondary`, như PHP), `size` (`xs` → `sm`), `icon` (tên registry; tên lạ → không icon), `iconPosition`
+(`left` | `right`), `type` (`button` | `submit` | `reset`, mặc định `button`), `disabled`, `id`, `class` (chuỗi hoặc mảng token), `ariaLabel`.
+Không có `href` (link: `<td-button href>` / `td_link`), `tooltip`, `loading`, `name` / `value`: cần thì dùng `<td-button>` hoặc `setButtonBusy`.
+
 ### Nút có icon, nút chỉ có icon
 
 ```html

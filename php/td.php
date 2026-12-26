@@ -2983,6 +2983,9 @@ namespace {
      * `span.td-field__label` for a group — name the group with `aria-labelledby` = the label `id`), `id` (label id; a
      * `span` always gets one: this id, else a generated `f-label-{n}`), `required` (bool → `span.td-field__required` " *",
      * aria-hidden, as `td_field`), `class` (extra class tokens). The text is escaped.
+     * v0.164.0 (garagesale): `id => false` prints no id at all (span or label — markup inside a `<template>` / td-repeater row
+     * cloned many times; name the group another way), `aria_hidden => true` adds `aria-hidden="true"` (a decorative visual
+     * label when the control is named another way). Without them the output is unchanged.
      * @example <?= td_field_label('Địa chỉ giao hàng', ['id' => 'addr-label']) ?> <div role="group" aria-labelledby="addr-label">…</div>
      */
     function td_field_label(string $label, array $o = []): string
@@ -2992,14 +2995,17 @@ namespace {
             return $s !== null && preg_match('/\s/', $s) !== 1 ? $s : null;
         };
         $for = $ok($o['for'] ?? null);
-        $id = $ok($o['id'] ?? null);
+        $noId = ($o['id'] ?? null) === false; // v0.164.0: id => false → no id (template / repeater rows)
+        $id = $noId ? null : $ok($o['id'] ?? null);
         $class = 'td-field__label' . Td::classTokens($o['class'] ?? null);
         $star = !empty($o['required']) ? '<span class="td-field__required" aria-hidden="true"> *</span>' : '';
+        $hidden = ($o['aria_hidden'] ?? null) === true ? ' aria-hidden="true"' : ''; // v0.164.0: decorative visual label
         if ($for !== null) {
-            return '<label class="' . Td::e($class) . '"' . ($id !== null ? ' id="' . Td::e($id) . '"' : '') . ' for="' . Td::e($for) . '">'
-                . Td::e($label) . $star . '</label>';
+            return '<label class="' . Td::e($class) . '"' . ($id !== null ? ' id="' . Td::e($id) . '"' : '') . ' for="' . Td::e($for) . '"'
+                . $hidden . '>' . Td::e($label) . $star . '</label>';
         }
-        return '<span class="' . Td::e($class) . '" id="' . Td::e($id ?? Td::uid('f-label')) . '">' . Td::e($label) . $star . '</span>';
+        $spanId = $noId ? '' : ' id="' . Td::e($id ?? Td::uid('f-label')) . '"';
+        return '<span class="' . Td::e($class) . '"' . $spanId . $hidden . '>' . Td::e($label) . $star . '</span>';
     }
 
     /**

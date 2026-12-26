@@ -98,6 +98,12 @@
         "button"
       ]
     },
+    "button-markup": {
+      "files": [],
+      "deps": [
+        "button"
+      ]
+    },
     "field-error": {
       "files": [],
       "deps": [
@@ -838,6 +844,9 @@
       "td-tree-select": "src/form/field-error.js lists the kit field tags it delegates to (KIT_FIELD_TAGS); it only compares tag names, prints no markup"
     },
     "button-busy": {
+      "td-action-button": "src/form/button-busy.js checks a busy host's tag (td-button / td-action-button); prints nothing"
+    },
+    "button-markup": {
       "td-action-button": "src/form/button-busy.js checks a busy host's tag (td-button / td-action-button); prints nothing"
     },
     "cropper": {

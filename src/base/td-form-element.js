@@ -121,6 +121,14 @@ export class TdFormElement extends TdBaseElement {
    */
   static get errorContract() { return false; }
 
+  /**
+   * v0.164.0 (garagesale): site-translatable base texts. `invalid` = the validation message of `setInvalid(true)` when
+   * no `describedBy` element has text and no setError() message shows.
+   */
+  static labels = {
+    invalid: 'Giá trị không hợp lệ',
+  };
+
   /** @returns {string[]} Base boolean attributes. Subclasses must spread these in. */
   static get booleanAttributes() {
     return ['disabled', 'required'];
@@ -267,6 +275,11 @@ export class TdFormElement extends TdBaseElement {
   _applyValidity() {
     const flags = { ...this._baseFlags };
     let message = this._baseMessage;
+    // v0.164.0: setInvalid(true) adds customError; the subclass flags keep their own message (and priority)
+    if (this._extInvalid) {
+      if (!Object.values(flags).some(Boolean)) message = this._extInvalidMessage();
+      flags.customError = true;
+    }
     if (this._customMessage) {
       flags.customError = true;
       message = this._customMessage;
@@ -307,6 +320,23 @@ export class TdFormElement extends TdBaseElement {
     return String(tpl ?? '').replace(/\{(\w+)\}/g, (m, k) => (k in vars ? String(vars[k]) : m));
   }
 
+  /**
+   * @private v0.164.0: the validation message of the runtime-invalid state — the setError() / error-text message while
+   * one shows, else the trimmed text (≤ 300 chars) of the first `describedBy` element found, else
+   * `TdFormElement.labels.invalid`.
+   * @returns {string}
+   */
+  _extInvalidMessage() {
+    if (this.constructor.errorContract && this.errorMessage) return this.errorMessage;
+    const root = this.getRootNode?.();
+    const scope = root?.getElementById ? root : this.ownerDocument;
+    for (const id of this._extDescribedBy) {
+      const text = (scope?.getElementById(id)?.textContent || '').replace(/\s+/g, ' ').trim().slice(0, 300);
+      if (text) return text;
+    }
+    return TdFormElement.labels.invalid || ' ';
+  }
+
   // --- Error contract (visual + a11y; constraint validity stays in setCustomValidity) ---
 
   /**
@@ -323,6 +353,37 @@ export class TdFormElement extends TdBaseElement {
   /** Clear the error set by setError() or the `error-text` attribute. */
   clearError() {
     this.setError('');
+  }
+
+  /**
+   * v0.164.0 (garagesale): mark the control invalid while the MESSAGE lives elsewhere (cross-field validation: one summary
+   * line under two price fields). A state composed with the error contract, not a second message:
+   *   - `aria-invalid="true"` + the control's invalid styling, kept by every re-render; no error note is printed
+   *     (setError() still prints its own note — the two are independent: setError('') keeps this state,
+   *     setInvalid(false) keeps setError's message; a form reset clears both);
+   *   - `describedBy` ids (an id or an array of ids, no whitespace — others dropped with one warning) join the control's
+   *     `aria-describedby` next to the kit's own ids (page-written ids kept); setInvalid(false) removes only them;
+   *   - validity gets `customError`; validationMessage = the setError() message while one shows, else the text of the
+   *     first describedBy element found (≤ 300 chars), else `TdFormElement.labels.invalid`. Subclass flags
+   *     (valueMissing…) and setCustomValidity() keep their own messages.
+   * Each call replaces the previous state. A control without the error contract (td-check-matrix) ignores it, like setError().
+   * @param {boolean} invalid
+   * @param {{ describedBy?: string|string[] }} [opts]
+   */
+  setInvalid(invalid, opts = {}) {
+    if (!this.constructor.errorContract) return;
+    // @private _extInvalid (bool) + _extDescribedBy (ids): the runtime-invalid state, unset until the first call
+    const ids = [];
+    for (const v of [].concat(opts?.describedBy ?? [])) {
+      if (typeof v === 'string' && v && !/\s/.test(v)) { if (!ids.includes(v)) ids.push(v); } else if (!this._warnedInvalidIds) {
+        this._warnedInvalidIds = true;
+        console.warn(`<${this.localName}>: setInvalid describedBy takes ids without whitespace — others dropped`);
+      }
+    }
+    this._extInvalid = !!invalid;
+    this._extDescribedBy = invalid ? ids : [];
+    this._applyErrorState();
+    this._applyValidity();
   }
 
   /** @returns {string} the error currently shown ('' = none) */
@@ -587,6 +648,7 @@ export class TdFormElement extends TdBaseElement {
     if (!target) return;
     const own = [...this._describedByIds()];
     if (this.constructor.errorContract && this.errorMessage) own.push(`${this.id}-error`);
+    const ext = this.constructor.errorContract && this._extInvalid ? this._extDescribedBy : []; // v0.164.0 setInvalid
     const prevOwn = this._ownDescribedBy || new Set();
     let foreign;
     const old = this._describedByTarget;
@@ -609,6 +671,8 @@ export class TdFormElement extends TdBaseElement {
     // them (SSR) — never kept as page ids (the order and the error rule stay the component's)
     const derived = new Set([`${this.id}-${this._helperNoteSpec().idSuffix}`, `${this.id}-error`]);
     foreign = foreign.filter((idRef) => !derived.has(idRef));
+    // v0.164.0: the setInvalid ids are the component's (removed by setInvalid(false)) unless the page wrote them itself
+    for (const idRef of ext) if (!foreign.includes(idRef) && !own.includes(idRef)) own.push(idRef);
     this._describedByTarget = target;
     this._foreignDescribedBy = foreign;
     const next = [...new Set([...foreign, ...own])];
@@ -646,6 +710,7 @@ export class TdFormElement extends TdBaseElement {
     const msg = this.errorMessage;
     const target = this._ariaTarget();
     const id = `${this.id}-error`;
+    // v0.164.0: aria-invalid (= the invalid styling) follows the error OR the setInvalid state; the note only the error
     // Direct reference (no selector built from the id); a re-render detaches it → recreate.
     let note = this._errorNote && this.contains(this._errorNote) ? this._errorNote : null;
     if (msg) {
@@ -666,13 +731,15 @@ export class TdFormElement extends TdBaseElement {
       if (note) note.remove();
       this._errorNote = null;
       if (target) {
-        target.removeAttribute('aria-invalid');
+        if (this._extInvalid) target.setAttribute('aria-invalid', 'true');
+        else target.removeAttribute('aria-invalid');
         target.removeAttribute('aria-errormessage');
       }
     }
     // error id also in aria-describedby (aria-errormessage support is patchy); v0.54.0: the hint follows the error (QĐ 3)
     this._syncDescribedBy();
     this._applyHelperState();
+    if (this._extInvalid) this._applyValidity(); // v0.164.0: the validation message follows a setError() change
   }
 
   // --- Defaults + reset (ISSUE-4) ---
@@ -687,13 +754,17 @@ export class TdFormElement extends TdBaseElement {
     this._defaultChecked = this.hasAttribute('checked');
   }
 
-  /** Restore live state to the captured defaults on form reset (also clears a shown error). */
+  /** Restore live state to the captured defaults on form reset (also clears a shown error and the setInvalid state). */
   formResetCallback() {
+    const ext = this._extInvalid; // v0.164.0
+    this._extInvalid = false;
+    this._extDescribedBy = [];
     this._restoreDefaults();
     if (this.constructor.errorContract) {
       this._runtimeError = '';
       this._applyErrorState();
     }
+    if (ext) this._applyValidity();
   }
 
   /**

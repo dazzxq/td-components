@@ -9,6 +9,7 @@
 		margin-top: var(--td-space-2xs);
 		font-family: var(--td-font-sans);
 		font-size: var(--td-field-note-size); /* v0.55.0: the shared helper-note size (field.css) */
+		font-weight: var(--td-field-note-weight, inherit); /* v0.164.0 (garagesale): the shared note weight (field.css) */
 		line-height: var(--td-leading-normal);
 		color: var(--td-field-note);
 		overflow-wrap: anywhere;

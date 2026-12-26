@@ -36,6 +36,7 @@
       "src/feedback/td-toast.js",
       "src/feedback/td-tooltip.js",
       "src/form/button-busy.js",
+      "src/form/button-markup.js",
       "src/form/field-error.js",
       "src/form/td-action-button.js",
       "src/form/td-button.js",
@@ -467,6 +468,11 @@
     ],
     "src/feedback/toast-placement.js": [],
     "src/form/button-busy.js": [],
+    "src/form/button-markup-cases.fixture.js": [],
+    "src/form/button-markup.js": [
+      "src/form/button-busy.js",
+      "src/icons/icon-runtime.js"
+    ],
     "src/form/button-structure.js": [],
     "src/form/calendar-grid.js": [
       "src/icons/icon-runtime.js",
