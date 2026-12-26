@@ -168,9 +168,10 @@ describe('v0.161.1 td-media-picker — default labels by media kind', () => {
 
   it('a mixed-kinds session names no single kind anywhere in the default empty / detail texts', async () => {
     await openSettled({ selection: { kinds: ['image', 'video'] } }, { count: 0 });
-    const texts = [empty().getAttribute('title'), empty().getAttribute('message'), actionBtns()[0].textContent,
-      q('.td-media-picker__detail-empty').getAttribute('title'), q('.td-media-picker__detail-empty').getAttribute('message')];
-    for (const t of texts) expect(t.toLowerCase(), t).to.not.contain('ảnh');
+    // v0.163.0: the hints are title-only (no message attribute) — the visible texts are the titles + the action
+    const texts = [empty().getAttribute('title'), actionBtns()[0].textContent, q('.td-media-picker__detail-empty').getAttribute('title'),
+      empty().textContent, q('.td-media-picker__detail-empty').textContent];
+    for (const t of texts) expect(String(t).toLowerCase(), t).to.not.contain('ảnh');
   });
 });
 

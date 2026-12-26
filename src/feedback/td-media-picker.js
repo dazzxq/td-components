@@ -813,6 +813,9 @@ export class TdMediaPicker extends HTMLElement {
         this._initialFocus();
       },
     });
+    // v0.163.0 (CI): title-only empty states built while the root was still detached (the detail pane at _build) got
+    // td-empty-state's default paragraph when they connected — drop it now that the root is in the document
+    for (const p of root.querySelectorAll('td-empty-state:not([message]) .td-empty-state__message')) p.remove();
     this._thumbSetup(s);
     // v0.106.0 `columns: 'fixed'`: observe the results area (the grid and the skeleton are its children, both fill its
     // content width); the observer ends with the picker (s.ctrl aborts in _teardown)
