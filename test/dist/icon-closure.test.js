@@ -33,13 +33,13 @@ const gz = (mods) => gzipSync(Buffer.concat(mods.map((m) => readFileSync(join(RO
 const entryOf = (sub) => pkg.exports[sub].replace(/^\.\//, '');
 
 /**
- * Budgets, gzip KiB (1024 bytes): the 0.148.0 numbers + about 5 %. Raising one is a reviewed change (ADR 0054). './modal' 27.0 → 27.5 in 0.153.0 (K-DSU-15 action handle: +0.4 KiB gz), 27.5 → 27.75 (K-DSU-6 footerLayout + part classes: +0.1 KiB gz), 27.75 → 28.0 in 0.164.0 (setTitle pending + action hidden: +0.1 KiB gz; CI zlib measured 27.77); './toggle' 17.5 → 17.75 in 0.164.0 (TdFormElement.setInvalid in every form closure; CI measured 17.54).
+ * Budgets, gzip KiB (1024 bytes): the 0.148.0 numbers + about 5 %. Raising one is a reviewed change (ADR 0054). './modal' 27.0 → 27.5 in 0.153.0 (K-DSU-15 action handle: +0.4 KiB gz), 27.5 → 27.75 (K-DSU-6 footerLayout + part classes: +0.1 KiB gz), 27.75 → 28.0 in 0.164.0 (setTitle pending + action hidden: +0.1 KiB gz; CI zlib measured 27.77); './toggle' 17.5 → 17.75 in 0.164.0 (TdFormElement.setInvalid in every form closure; CI measured 17.54); './checkbox' 15.9 → 16.1 (same cause; CI measured 15.91).
  * 0.147.0 for comparison (full registry in every closure): lightbox 41.3, dropdown 48.4, menu 36.5, modal 37.1,
  * input-field 33.2, toast 28.0, toggle 28.1, button 27.3, checkbox 26.6.
  */
 const BUDGET = {
   './lightbox': 31.6, './dropdown': 38.8, './menu': 26.3, './modal': 28.0, './input-field': 23.1,
-  './toast': 17.3, './toggle': 17.75, './button': 16.5, './checkbox': 15.9,
+  './toast': 17.3, './toggle': 17.75, './button': 16.5, './checkbox': 16.1,
 };
 const FRONTSITE = Object.keys(BUDGET);
 const LEAN = [...FRONTSITE, './icon-element', './icons/runtime'];
