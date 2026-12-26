@@ -117,6 +117,13 @@
       "components/spinner.css",
       "components/button.css"
     ],
+    "button-markup": [
+      "base.css",
+      "components/glass.css",
+      "components/icon.css",
+      "components/spinner.css",
+      "components/button.css"
+    ],
     "calendar": [
       "base.css",
       "components/icon.css",

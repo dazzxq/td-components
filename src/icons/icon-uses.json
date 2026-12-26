@@ -43,6 +43,7 @@
   "src/feedback/td-toast.js": {"icons": ["close"], "notIcons": ["error", "info", "layers", "success", "warning"]},
   "src/feedback/td-tooltip.js": {"icons": [], "notIcons": ["image", "layers", "link", "mouse", "pencil", "type"]},
   "src/form/button-busy.js": {"icons": [], "notIcons": ["circle", "link"]},
+  "src/form/button-markup.js": {"icons": [], "notIcons": ["info", "success", "type", "warning"]},
   "src/form/field-error.js": {"icons": [], "notIcons": ["error", "type"]},
   "src/form/button-structure.js": {"icons": [], "notIcons": ["download", "type"]},
   "src/form/calendar-grid.js": {"icons": ["prev", "next"], "notIcons": ["grid", "mouse", "table"]},

@@ -1108,6 +1108,8 @@
 
 	.td-field__note {
 		font-size: var(--td-field-note-size); /* v0.55.0: = the footer size by default (xs; sm on touch) */
+		/* v0.164.0 (garagesale): --td-field-note-weight — undeclared; the fallback `inherit` keeps today's inheritance */
+		font-weight: var(--td-field-note-weight, inherit);
 		color: var(--td-field-note);
 	}
 
@@ -1118,6 +1120,7 @@
 		margin-top: var(--td-space-2xs);
 		font-family: var(--td-font-sans); /* outside the control's root block: never inherit the host font */
 		font-size: var(--td-field-note-size);
+		font-weight: var(--td-field-note-weight, inherit); /* v0.164.0 */
 		line-height: var(--td-leading-normal);
 		overflow-wrap: anywhere;
 	}
@@ -1813,6 +1816,7 @@
 		margin-top: var(--td-space-2xs);
 		font-family: var(--td-font-sans);
 		font-size: var(--td-field-note-size); /* v0.55.0: the shared helper-note size (field.css) */
+		font-weight: var(--td-field-note-weight, inherit); /* v0.164.0 (garagesale): the shared note weight (field.css) */
 		line-height: var(--td-leading-normal);
 		color: var(--td-field-note);
 		overflow-wrap: anywhere;

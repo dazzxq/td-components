@@ -5,6 +5,7 @@ export { TdCheckbox } from './src/form/td-checkbox.js';
 export { TdButton } from './src/form/td-button.js';
 export { TdActionButton } from './src/form/td-action-button.js';
 export { setButtonBusy, runWithButton, setButtonLabel } from './src/form/button-busy.js';
+export { tdButton } from './src/form/button-markup.js';
 export { setFieldError, clearFieldError, setFieldNote } from './src/form/field-error.js';
 export { TdInputField } from './src/form/td-input-field.js';
 export { TdSlider } from './src/form/td-slider.js';
