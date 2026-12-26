@@ -14,7 +14,7 @@
   "styles": {
     ".td-table__empty": {
       "width": "1278px",
-      "height": "126px",
+      "height": "120px",
       "min-height": "0px",
       "max-height": "none",
       "padding-top": "24px",
