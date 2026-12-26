@@ -7,6 +7,21 @@ All notable changes to **td-components** are documented here.
 ### Docs
 - Docs: tổ chức lại docs (AGENTS.md, docs-standard.md, lớp QA, roadmap Now/Next/Later, dọn plans).
 
+## 0.164.0
+
+aetv-garagesale: 8 chỗ site đang phải ghi đè kit, làm thành API chung opt-in cho mọi site (mặc định không đổi, trừ tooltip, owner duyệt).
+
+### Added
+- **td-table: skeleton giống hàng thật.** Token `--td-table-skeleton-row-size` (không khai báo = `auto`, như cũ) cho chiều cao hàng skeleton; ColumnDef `skeleton: { lead: 'circle' | 'square', width }` (ô tròn / vuông trước thanh, cỡ `--td-table-skeleton-lead-size`, mặc định 2rem; `width` là độ dài / % CSS qua CSSOM, sai → bỏ qua + một cảnh báo). Thuộc tính `loading-reserve-pagination` / `loadingReservePagination`: khi `loading` giữ chỗ thanh phân trang (ẩn + `inert`) để chân bảng không nhảy lúc dữ liệu về; chưa có tổng (lần tải đầu, server-mode thiếu `total-items`) → khung một trang. Docs: [Skeleton giống hàng thật](docs/guides/table-layout.md#td-table-skeleton-shape).
+- **Form: `setInvalid(invalid, { describedBy })`** trên mọi control có error contract (trừ td-check-matrix): đánh dấu sai mà dòng lỗi nằm chỗ khác (lỗi liên trường, một dòng dưới hai ô giá). `aria-invalid` + viền lỗi, id trong `describedBy` vào `aria-describedby`, validity `customError`; `validationMessage` = lỗi `setError()` nếu có, rồi chữ của phần tử `describedBy` đầu tiên (≤ 300 ký tự), rồi `TdFormElement.labels.invalid` "Giá trị không hợp lệ". Độc lập với `setError()`; reset form xoá cả hai. Docs: [Lỗi liên trường](docs/components/form-validation.md#form-validation-cross-field).
+- **Token `--td-field-note-weight`** (không khai báo, fallback `inherit`): độ đậm chung cho ghi chú / hint của field.
+- **TdModal:** `setActionState(id, ref, { hidden })` ẩn / hiện một nút action (nút đang focus bị ẩn → focus về dialog); `TdModal.setTitle(id, text, { pending })` đổi tiêu đề hộp đang mở (chỉ chữ), `pending: true` hiện thanh skeleton + tên đọc "Đang tải" (`labels.loading`). Docs: [Modal](docs/components/modal.md).
+- **`tdButton(label, opts)`** (export `./button-markup`) và **`tdBadge(text, opts)`** (export `./badge`): bản JS của `td_button()` native và `td_badge()` PHP, trả phần tử DOM cùng class (không innerHTML, không custom element). Docs: [Button](docs/components/button.md), [Badge](docs/components/badge.md).
+- **PHP `td_field_label`:** option `id => false` (không in id) và `aria_hidden => true`. Docs: [PHP helpers](docs/reference/php-helpers-controls.md).
+
+### Changed (mặc định đổi, trả lại được)
+- **Tooltip không hiện khi focus do chuột / bút.** Focus không `:focus-visible` trong 1000ms sau một lần nhấn chuột / bút (ví dụ TdMenu trả focus về nút sau khi chọn bằng chuột) không còn bật tooltip. Bàn phím, hover, cảm ứng không đổi. Muốn hành vi cũ: `TdTooltip.pointerFocus = 'show'`. Docs: [Tooltip › Hành vi theo con trỏ](docs/components/tooltip.md).
+
 ## 0.163.0
 
 Owner (26/12): soát kit theo danh sách "AI slop" (hai clip "How to unslop your UI"), sửa mặc định nào kit tránh được; td-table thêm link cả dòng opt-in. Danh sách lỗi + cách xử lý: [UI anti-patterns](docs/internal/design/ui-anti-patterns.md).
