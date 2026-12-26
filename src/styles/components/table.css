@@ -1254,6 +1254,52 @@
 	.td-table__row--skeleton .td-table__cell:nth-child(3n) .td-table__skeleton { width: 70%; }
 	.td-table__row--skeleton:nth-child(3n) .td-table__cell:nth-child(odd) .td-table__skeleton { width: 90%; }
 
+	/* v0.164.0 (garagesale): opt-in skeleton shape. --td-table-skeleton-row-size is NOT declared (undeclared = auto =
+	   today's render); the site sets it where it wants real-row height (per breakpoint, in its own CSS) */
+	.td-table__row--skeleton > .td-table__cell {
+		block-size: var(--td-table-skeleton-row-size, auto);
+	}
+
+	/* column option `skeleton: { lead }`: a circle / square (avatar, thumbnail) before the bar; --td-table-skeleton-lead-size
+	   is not declared either (fallback 2rem) */
+	.td-table__skeleton-group {
+		display: flex;
+		align-items: center;
+		gap: var(--td-space-sm);
+	}
+
+	.td-table__skeleton-group > .td-table__skeleton {
+		flex: 0 1 auto;
+		min-inline-size: 0;
+	}
+
+	.td-table__skeleton-lead {
+		position: relative;
+		flex: none;
+		overflow: hidden;
+		inline-size: var(--td-table-skeleton-lead-size, 2rem);
+		block-size: var(--td-table-skeleton-lead-size, 2rem);
+		background: var(--td-table-skeleton);
+	}
+
+	.td-table__skeleton-lead--circle { border-radius: 50%; }
+	.td-table__skeleton-lead--square { border-radius: var(--td-skeleton-radius); }
+
+	.td-table__skeleton-lead::after {
+		position: absolute;
+		inset: 0;
+		content: "";
+		background: linear-gradient(90deg, transparent, var(--td-table-sheen), transparent);
+		transform: translateX(-100%);
+		animation: td-skeleton-shimmer var(--td-skeleton-dur) ease-in-out infinite;
+	}
+
+	/* `loading-reserve-pagination`: the bars keep their layout height while loading but are invisible (+ inert from JS) */
+	.td-table--pag-reserved .td-table__pagination,
+	.td-table--pag-reserved .td-table__footer {
+		visibility: hidden;
+	}
+
 	/* After the card rules (same specificity as the card chips → this wins): 44px touch targets (ADR 0014) */
 	@media (pointer: coarse) {
 		.td-table .td-table__sort {
@@ -1297,7 +1343,8 @@
 			transition: none;
 		}
 
-		.td-table__skeleton::after {
+		.td-table__skeleton::after,
+		.td-table__skeleton-lead::after {
 			animation: none;
 		}
 	}
@@ -1342,7 +1389,8 @@
 			border-color: Highlight;
 		}
 
-		.td-table__skeleton {
+		.td-table__skeleton,
+		.td-table__skeleton-lead {
 			background: GrayText;
 		}
 
@@ -1364,7 +1412,8 @@
 			outline-color: Highlight;
 		}
 
-		.td-table__skeleton::after {
+		.td-table__skeleton::after,
+		.td-table__skeleton-lead::after {
 			display: none;
 		}
 	}

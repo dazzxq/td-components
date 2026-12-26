@@ -146,7 +146,7 @@ table.setLoading(false);
 ```
 
 - Khi `loading`: `<table aria-busy="true">`, hiện `loading-rows` hàng skeleton (mặc định 5, tối đa 50, `aria-hidden`),
-  ẩn hai thanh phân trang, vùng `role="status"` ẩn đọc "Đang tải dữ liệu…". `thead` giữ nguyên nên focus trên nút sort
+  ẩn hai thanh phân trang (hoặc giữ chỗ: [`loading-reserve-pagination`](#td-table-skeleton-shape)), vùng `role="status"` ẩn đọc "Đang tải dữ liệu…". `thead` giữ nguyên nên focus trên nút sort
   không mất.
 - Khi không loading và không có hàng: hiện `<td-empty-state compact size="sm">` trong một ô trải hết số cột, với
   `empty-title` / `empty-text` (mặc định "Không có dữ liệu" / không có dòng nội dung từ 0.163.0). Heading của empty state
@@ -157,6 +157,29 @@ table.setLoading(false);
 
 ```html
 <td-table title="Đơn hàng" empty-title="Chưa có đơn hàng" empty-text="Đơn hàng mới sẽ xuất hiện ở đây."></td-table>
+```
+
+<a id="td-table-skeleton-shape"></a>
+
+### Skeleton giống hàng thật (từ 0.164.0)
+
+Mặc định skeleton là các thanh xám trong hàng thấp, và hai thanh phân trang biến mất khi tải nên chân bảng nhảy chiều cao khi dữ liệu về.
+Ba tuỳ chọn opt-in (không đặt = markup và giao diện y như cũ):
+
+| Tuỳ chọn | Tác dụng |
+|---|---|
+| Token `--td-table-skeleton-row-size` | `block-size` của ô skeleton: đặt bằng chiều cao hàng thật. Không khai báo mặc định (= cao theo nội dung như cũ). Site đặt theo breakpoint trong CSS của mình, ví dụ `@media (min-width: 48rem) { td-table { --td-table-skeleton-row-size: 4rem; } }` |
+| Cột `skeleton: { lead, width }` | `lead: 'circle' \| 'square'` in một khối tròn / vuông (avatar, ảnh nhỏ) trước thanh, cỡ theo token `--td-table-skeleton-lead-size` (mặc định `2rem`, không khai báo); `width`: độ rộng thanh của cột đó (chiều dài hoặc %, đặt qua CSSOM, thắng độ rộng mặc định). Giá trị sai bị bỏ qua + một cảnh báo. Dùng cả ở chế độ card |
+| `loading-reserve-pagination` (property `loadingReservePagination`) | Khi `loading`, hai thanh phân trang vẫn **chiếm chỗ** nhưng `visibility: hidden` + `inert` (không focus, không đọc). Lần tải đầu chưa có tổng, kể cả `server-mode` chưa có `total-items`: thanh giữ chỗ hiện một trang. Tải xong mà vẫn không có tổng thì ẩn + cảnh báo như cũ |
+
+```html
+<td-table server-mode controlled loading loading-reserve-pagination per-page="10"></td-table>
+```
+```js
+table.columns = [
+  { key: 'name', label: 'Sản phẩm', skeleton: { lead: 'square', width: '60%' } },
+  { key: 'price', label: 'Giá', skeleton: { width: '5rem' } },
+];
 ```
 
 <a id="td-table-cell-padding"></a>

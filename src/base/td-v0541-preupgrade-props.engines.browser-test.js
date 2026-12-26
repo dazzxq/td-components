@@ -91,6 +91,15 @@ const CASES = [
     },
   },
   {
+    tag: 'td-table', attrs: { loading: '', 'server-mode': '' }, props: () => ({ columns: [{ key: 'a', label: 'A' }], data: [], loadingReservePagination: true }),
+    check(el) {
+      expect(el.hasAttribute('loading-reserve-pagination')).to.equal(true);
+      expect(el.loadingReservePagination).to.equal(true);
+      expect(el.querySelector('.td-table__footer').hasAttribute('inert')).to.equal(true); // loading, no total-items → reserved
+      expect(el.querySelector('.td-table__footer').hidden).to.equal(false);
+    },
+  },
+  {
     tag: 'td-number-input', attrs: { label: 'Chênh' }, props: () => ({ signed: true, value: '300' }),
     check(el) { expect(el.querySelector('.td-number__control').value).to.equal('+300'); },
   },

@@ -117,7 +117,7 @@ Công thức theo việc nằm ở các trang hướng dẫn:
 | `zebra` | tri-state | bật | Kẻ sọc hàng chẵn. **Không phải** boolean: vắng mặt = bật; tắt bằng `zebra="false"`, `"0"` hoặc `"off"`. |
 | `max-height` | CSS `max-height` | — | Bảng cuộn bên trong, header dính ([xem hướng dẫn](../guides/table-layout.md#td-table-sticky)). |
 | `loading` | boolean | vắng | Trạng thái đang tải. |
-| `loading-rows` | number | `5` | Số hàng skeleton, kẹp 1–50. |
+| `loading-rows` | number | `5` | Số hàng skeleton, kẹp 1–50. 0.164.0: `loading-reserve-pagination` (boolean) giữ chỗ thanh phân trang khi tải, cột `skeleton: { lead, width }`, token `--td-table-skeleton-row-size` / `-lead-size`: [công thức](../guides/table-layout.md#td-table-skeleton-shape). |
 | `empty-title` | string | `TdTable.labels.emptyTitle` | Tiêu đề trạng thái rỗng. |
 | `empty-text` | string | `TdTable.labels.emptyText` (`''`: chỉ tiêu đề) | Nội dung trạng thái rỗng. |
 | `server-mode` | boolean | vắng | Chế độ server: không sort/cắt trang ở client, `data` giữ trang. |

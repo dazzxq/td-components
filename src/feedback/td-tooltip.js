@@ -33,7 +33,8 @@ import { pickPole } from '../theme/color.js';
  * Behaviour (dwp; v0.36.2 touch rule, ADR 0019): shows on pointerenter of a MOUSE or PEN (a touch pointerenter is
  * ignored) and on any focus EXCEPT the one a tap gives the trigger (a touch pointerdown on a trigger is remembered per
  * trigger; a focusin on that same trigger within TOUCH_FOCUS_MS is the tap's — Chromium / Android focus a tapped
- * <button>); keyboard, programmatic and mouse focus still show it. A tooltip is never required information. Hides on
+ * <button>); keyboard and programmatic focus still show it. v0.164.0: a focus that is not :focus-visible within
+ * POINTER_FOCUS_MS of a mouse / pen press is skipped (`TdTooltip.pointerFocus = 'show'` restores the old behaviour). A tooltip is never required information. Hides on
  * pointerleave of the trigger after a short grace so the pointer can move ONTO the chip (hoverable, WCAG 1.4.13),
  * on focusout, any scroll (capture), resize, window blur, Escape (layer registry: tooltip layer 10510, keyboard boundary
  * without Tab handling, so Escape over a modal hides only the tooltip) or when the trigger leaves the DOM. No
@@ -56,6 +57,11 @@ const HIDE_GRACE_MS = 100;
 const TOUCH_FOCUS_MS = 1000;
 /** trigger → time of the last touch pointerdown on it */
 const lastTouch = new WeakMap();
+/** v0.164.0 (garagesale): a focusin this soon (ms) after a mouse / pen press anywhere, on a trigger that is not
+ *  :focus-visible, is a pointer interaction's side effect (e.g. TdMenu giving focus back to its trigger) — no tooltip */
+const POINTER_FOCUS_MS = 1000;
+/** time of the last mouse / pen pointerdown on the document (Date.now(); -Infinity before any) */
+let lastPointerPress = -Infinity;
 /** v0.21.0: `data-tooltip-align` values mirrored onto the chip as `data-align` (anything else → token default). */
 const ALIGNS = ['start', 'center', 'end'];
 const EDGE = 8;
@@ -125,6 +131,14 @@ const isTrigger = (el) => el.hasAttribute('data-tooltip') || el.hasAttribute('da
 const clamp = (v, min, max) => (min > max ? (min + max) / 2 : Math.max(min, Math.min(v, max)));
 
 export class TdTooltip {
+    /**
+     * v0.164.0 (garagesale): what a focus that is NOT :focus-visible does within 1000 ms of a mouse / pen press anywhere
+     * on the page. 'skip' (default) = no tooltip (e.g. TdMenu returns focus to its trigger after a mouse pick);
+     * 'show' = the old behaviour (any focus shows). Keyboard focus (:focus-visible), hover and touch are unchanged.
+     * @type {'skip'|'show'}
+     */
+    static pointerFocus = 'skip';
+
     constructor() {
         /** @type {HTMLElement|null} the tooltip root (public field, read by tests) */
         this.tooltip = null;
@@ -223,6 +237,7 @@ export class TdTooltip {
         }, opts);
 
         document.addEventListener('pointerdown', (e) => {
+            if (e.pointerType === 'mouse' || e.pointerType === 'pen') lastPointerPress = Date.now();
             if (e.pointerType === 'touch' && e.target instanceof Element) {
                 const tr = e.target.closest(TRIGGER);
                 if (tr) lastTouch.set(tr, Date.now()); // v0.36.2: its focus is the tap's (focusin below)
@@ -239,6 +254,8 @@ export class TdTooltip {
             const trigger = /** @type {HTMLElement|null} */ (t.closest(TRIGGER));
             if (!trigger || !this.getTooltipContent(trigger)) return;
             if (Date.now() - (lastTouch.get(trigger) ?? -Infinity) < TOUCH_FOCUS_MS) return; // v0.36.2: a tap's focus
+            // v0.164.0 (garagesale): focus that is not keyboard-style, right after a mouse / pen press = no tooltip
+            if (TdTooltip.pointerFocus !== 'show' && Date.now() - lastPointerPress < POINTER_FOCUS_MS && !isKeyboardFocus(t)) return;
             if (trigger !== this.currentElement || !this.isVisible) this.show(trigger); // any other focus (dwp)
             this._focusIn = true;
             this._cancelHide();

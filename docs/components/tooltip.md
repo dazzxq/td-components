@@ -169,7 +169,7 @@ sàng). **Không** tạo thêm `new TdTooltip()` — chỉ có một phần tử
 | `tdTooltip.isVisible` | `boolean`, chỉ đọc. |
 | `tdTooltip.currentElement` | Trigger hiện tại hoặc `null`, chỉ đọc. |
 | `tdTooltip.tooltip` | Phần tử `#td-tooltip`, chỉ đọc. |
-| `TdTooltip` | Lớp (xuất ra để tương thích / test). |
+| `TdTooltip` | Lớp (xuất ra để tương thích / test). `TdTooltip.pointerFocus` (0.164.0): `'skip'` (mặc định) \| `'show'`, xem [Hành vi theo con trỏ](#hành-vi-theo-con-trỏ-01640). |
 
 ```js
 import { tdTooltip } from '@dazzxq/td-components/tooltip';
@@ -185,7 +185,9 @@ Tooltip không phát event nào.
 **Hiện khi:**
 
 - con trỏ đi vào trigger — chuột, bút (ngón tay **không** làm hiện: xem [Cảm ứng](#cảm-ứng));
-- trigger nhận focus — **bất kỳ** kiểu focus nào (Tab, click, `element.focus()` bằng code).
+- trigger nhận focus bàn phím (Tab, hoặc `element.focus()` bằng code sau một phím bấm: `:focus-visible`). Từ 0.164.0, focus **không**
+  phải `:focus-visible` trong vòng 1 giây sau một cú bấm chuột / bút bất kỳ trên trang (ví dụ [menu](menu.md) trả focus về nút
+  mở sau khi chọn mục bằng chuột) thì **không** làm tooltip hiện; đổi lại bằng `TdTooltip.pointerFocus = 'show'` (xem [Hành vi theo con trỏ](#hành-vi-theo-con-trỏ-01640)).
 
 **Ẩn khi:**
 
@@ -205,6 +207,16 @@ Tooltip không phát event nào.
   (ví dụ trình duyệt tự cuộn trigger vào tầm nhìn) chỉ **định vị lại** thay vì ẩn.
 - Cú chạm không làm tooltip hiện (xem [Cảm ứng](#cảm-ứng)) và vẫn là một cú click bình thường với trigger (nút vẫn chạy hành động).
 - Focus bằng chuột (không phải `:focus-visible`) không giữ tooltip khi con trỏ đã rời trigger.
+
+### Hành vi theo con trỏ (0.164.0)
+
+Mặc định cả bộ kit: focus **không** phải `:focus-visible` xảy ra trong vòng 1000 ms sau một `pointerdown` của **chuột hoặc bút**
+(ở bất cứ đâu trên trang) bị bỏ qua. Hover, focus bàn phím, và quy tắc chạm giữ nguyên. Site muốn hành vi cũ (mọi focus đều hiện):
+
+```js
+import { TdTooltip } from '@dazzxq/td-components/tooltip';
+TdTooltip.pointerFocus = 'show'; // mặc định 'skip'
+```
 
 **Trên các lớp khác:** tooltip ở `--td-z-tooltip` (10510), trên cả toast, loading và modal. Tooltip bên trong modal hoạt
 động bình thường (tooltip và dialog đều nền đặc). Escape khi có tooltip trên modal chỉ ẩn
@@ -322,7 +334,7 @@ vào `data-tooltip` là an toàn (miễn là bạn escape đúng ngữ cảnh **
 
 ## Cảm ứng
 
-- **Không hiện khi chạm** (0.36.2): bỏ qua `pointerenter` của ngón tay và focus mà cú chạm sinh ra trên cùng trigger (trong 1 s). Chuột, bút, bàn phím (Tab), focus bằng code vẫn hiện như cũ; `aria-describedby` gắn khi tooltip hiện.
+- **Không hiện khi chạm** (0.36.2): bỏ qua `pointerenter` của ngón tay và focus mà cú chạm sinh ra trên cùng trigger (trong 1 s). Chuột (hover), bút, bàn phím (Tab) vẫn hiện như cũ; focus bằng code hiện khi là `:focus-visible` (0.164.0: không hiện nếu ngay sau cú bấm chuột / bút, xem [Hành vi theo con trỏ](#hành-vi-theo-con-trỏ-01640)); `aria-describedby` gắn khi tooltip hiện.
 - Tooltip là thông tin phụ: **không đặt thông tin bắt buộc trong tooltip** (người dùng điện thoại không bao giờ thấy). Chạm chỗ khác vẫn ẩn tooltip đang hiện.
 
 Chuẩn chung: [Cảm ứng](../guides/touch.md).

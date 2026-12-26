@@ -392,7 +392,6 @@ media grid / picker, tree chọn nhiều, multiselect, mục checkbox của menu
 | Token | Mặc định | Dùng cho |
 |---|---|---|
 | [`--td-sortable-handle-w`, `--td-sortable-handle-h`](../components/sortable.md#tuỳ-biến-giao-diện) | không khai báo (fallback `2rem`) | 0.158.0: hộp tay nắm kéo; trên cảm ứng `max(--td-touch-min, token)` |
-
 ### Skeleton
 
 Từ 0.27.0, khai báo trong `skeleton.css`. Dùng cho class `.td-skeleton` ([Loading › Skeleton](../components/loading.md#skeleton-khối-giữ-chỗ-thuần-css))
@@ -554,7 +553,7 @@ diện** của trang component. Cột "Khai báo ở" cho biết ghi đè ở đ
 | TdMenu | `--td-menu-*` | `:root` | [menu.md](../components/menu.md) |
 | TdHovercard | `--td-hovercard-*` | `:root` | [hovercard.md](../components/hovercard.md) |
 | TdLightbox | `--td-lb-*` | `:root` (có `@media (pointer: coarse)` và safe-area); `--td-lb-bar-h` dẫn xuất, tính trên `.td-lightbox` | [lightbox.md](../components/lightbox.md) |
-| td-table | `--td-table-*` (0.57.0: + `--td-table-tree-indent` / `-toggle-size` / `-card-indent` / `-card-levels` / `-guide` / `-line` của bảng cây) | `:root` (riêng `--td-table-cell-px` bị modifier `.td-table__cell--px-*` đặt lại; `--td-table-tree-guide` đi theo theme scope; 0.160.0: `--td-table-tree-line` (mặc định `var(--td-table-tree-guide)`) là màu đường nối của `tree-lines`; 0.157.0: `--td-table-cell-overflow-wrap` là token opt-in **không khai báo mặc định**, site đặt `anywhere` để chữ dài liền không làm cột rộng ra) | [table.md](../components/table.md) |
+| td-table | `--td-table-*` (0.57.0: + `--td-table-tree-indent` / `-toggle-size` / `-card-indent` / `-card-levels` / `-guide` / `-line` của bảng cây) | `:root` (riêng `--td-table-cell-px` bị modifier `.td-table__cell--px-*` đặt lại; `--td-table-tree-guide` đi theo theme scope; 0.160.0: `--td-table-tree-line` (mặc định `var(--td-table-tree-guide)`) là màu đường nối của `tree-lines`; 0.157.0: `--td-table-cell-overflow-wrap` là token opt-in **không khai báo mặc định**, site đặt `anywhere` để chữ dài liền không làm cột rộng ra; 0.164.0: `--td-table-skeleton-row-size` (chiều cao ô skeleton, mặc định `auto`) và `--td-table-skeleton-lead-size` (khối tròn / vuông của cột `skeleton.lead`, mặc định `2rem`) cũng không khai báo, xem [công thức](../guides/table-layout.md#td-table-skeleton-shape)) | [table.md](../components/table.md) |
 | td-filter-chips | `--td-filter-chip-*` (màu, bo góc, chiều cao, khoảng cách, bề rộng tối đa, nút ×) | `:root` | [filter-chips.md](../components/filter-chips.md) |
 | td-steps | `--td-steps-*` (hình học marker / đường nối; màu theo trạng thái done / current / upcoming / error, mặc định là `var()` của hợp đồng theme nên dark / palette sinh / vùng không cần thêm gì) | hình học `:root`; màu `:root, [data-td-theme]` | [steps.md](../components/steps.md) |
 | td-timeline | Hình học `--td-timeline-marker` (`28px`), `--td-timeline-line` (`2px`), `--td-timeline-gap`; màu `--td-timeline-marker-{bg,fg,border}`, `--td-timeline-connector`, `--td-timeline-day-fg` (0.45.0); mục hiện tại `--td-timeline-current-{bg,border}` ([§4a](../components/timeline.md#4a-mục-hiện-tại-current)); tông dùng `--td-alert-{v}-{bg,border,icon}` | hình học `:root`; màu `:root, [data-td-theme]` | [timeline.md](../components/timeline.md) |
