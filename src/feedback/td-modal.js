@@ -165,6 +165,7 @@ export class TdModal {
     successTitle: 'Thành công',
     errorTitle: 'Lỗi',
     infoTitle: 'Thông tin',
+    loading: 'Đang tải', // v0.164.0 (garagesale): accessible name of a `TdModal.setTitle(id, '', { pending: true })` title
     // v0.44.0 type-to-confirm (`{phrase}` → the phrase, always as text)
     typeToConfirmLabel: 'Gõ {phrase} để xác nhận',
     typeToConfirmMismatch: 'Chưa khớp, hãy gõ đúng {phrase}',
@@ -547,13 +548,15 @@ export class TdModal {
   /**
    * K-DSU-15: change the state of one `actions` button of an open `show()` dialog. Only the keys present are applied.
    * - `disabled` (boolean): the BASE disabled state, exactly `TdModal.setActionDisabled()`.
+   * - `hidden` (boolean): v0.164.0 (garagesale) show / hide the button (`button.hidden`; not a disabled state, it keeps the
+   *   base `disabled` and any busy cycle). A focused button that gets hidden hands focus to the dialog first.
    * - `label` (string): the button text (text only). With a `shortLabel` it is the new full label; the short one stays.
    * - `busy` (boolean): true → the button is busy (`aria-busy`, spinner) and the other actions + X are disabled, Escape /
    *   scrim / X do not close — the same lock as an `onClick` that returns a thenable; false → release. Only a busy set
    *   here is released here (the pending `onClick` thenable holds its own busy; the button stays busy until both end).
    * @param {string} modalId id returned by `show()`
    * @param {string|number} ref `actions[].id` (string) or the original index (integer)
-   * @param {{ busy?: boolean, disabled?: boolean, label?: string }} state
+   * @param {{ busy?: boolean, disabled?: boolean, hidden?: boolean, label?: string }} state
    * @returns {boolean} true when applied; false for an unknown / closed modal, no `actions`, an unknown ref, a non-object
    *   `state`, or `busy: true` while another action's busy cycle is running (the other keys are still applied). Never throws.
    */
@@ -562,6 +565,11 @@ export class TdModal {
     if (!found || !state || typeof state !== 'object') return false;
     const { inst, entry } = found;
     if ('disabled' in state && state.disabled !== undefined) TdModal._applyActionDisabled(inst, entry, state.disabled);
+    if ('hidden' in state && state.hidden !== undefined) {
+      // v0.164.0: focus never drops out of the modal (a hidden button loses focus to <body>)
+      if (state.hidden && document.activeElement === entry.btn) inst.dialog.focus({ preventScroll: true });
+      entry.btn.hidden = !!state.hidden;
+    }
     if ('label' in state && state.label != null) TdModal._applyActionLabel(entry, String(state.label));
     if ('busy' in state && state.busy !== undefined) {
       if (state.busy) {
@@ -570,6 +578,42 @@ export class TdModal {
       } else if (entry.externalBusy) {
         entry.setOwnerBusy('externalBusy', false);
       }
+    }
+    return true;
+  }
+
+  /**
+   * v0.164.0 (garagesale): change the title of an OPEN dialog (e.g. when the real title arrives after a fetch). Text only
+   * (`textContent`, never HTML). With `showHeader: false` the dialog's `aria-label` follows the title. `pending: true`
+   * shows a `td-skeleton` bar instead of the text, plus `span.td-sr-only` with `TdModal.labels.loading` so the accessible
+   * name is "Đang tải" (header shown: `aria-labelledby` reads it; no header: `aria-label`); the next `setTitle(id, text)`
+   * replaces it.
+   * @param {string} modalId id returned by `show()` (any open dialog)
+   * @param {string} text the title (ignored while `pending`)
+   * @param {{ pending?: boolean }} [opts]
+   * @returns {boolean} false for an unknown / closed modal or one without a title node. Never throws.
+   */
+  static setTitle(modalId, text, opts) {
+    const inst = TdModalStackManager.stack.find((m) => m.id === modalId);
+    const titleEl = inst && !inst.closed ? inst.element.querySelector('.td-modal__title') : null;
+    if (!titleEl) return false;
+    const pending = !!(opts && typeof opts === 'object' && opts.pending);
+    const name = pending ? String(TdModal.labels.loading || 'Đang tải') : (text == null ? '' : String(text));
+    if (pending) {
+      const bar = document.createElement('span');
+      bar.className = 'td-skeleton td-skeleton--w-50';
+      bar.setAttribute('aria-hidden', 'true');
+      const sr = document.createElement('span');
+      sr.className = 'td-sr-only';
+      sr.textContent = name;
+      titleEl.replaceChildren(bar, sr);
+    } else {
+      titleEl.textContent = name;
+    }
+    const header = inst.element.querySelector('.td-modal__header');
+    if (header && header.hidden) {
+      if (name) inst.dialog.setAttribute('aria-label', name);
+      else inst.dialog.removeAttribute('aria-label');
     }
     return true;
   }

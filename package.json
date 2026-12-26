@@ -109,6 +109,7 @@
     "./menu": "./src/feedback/td-menu.js",
     "./hovercard": "./src/feedback/td-hovercard.js",
     "./avatar": "./src/display/avatar.js",
+    "./badge": "./src/display/badge.js",
     "./scroll-top": "./src/feedback/td-scroll-top.js",
     "./progress": "./src/feedback/td-progress.js",
     "./alert": "./src/feedback/td-alert.js",

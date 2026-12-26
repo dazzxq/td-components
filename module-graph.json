@@ -5,6 +5,7 @@
       "src/base/td-base-element.js",
       "src/base/td-form-element.js",
       "src/display/avatar.js",
+      "src/display/badge.js",
       "src/display/td-carousel.js",
       "src/display/td-copy.js",
       "src/display/td-diff.js",
@@ -110,6 +111,9 @@
     "src/display/avatar-cases.fixture.js": [],
     "src/display/avatar.js": [
       "src/utils/media-url.js"
+    ],
+    "src/display/badge.js": [
+      "src/icons/icon-runtime.js"
     ],
     "src/display/td-carousel.js": [
       "src/base/td-base-element.js",

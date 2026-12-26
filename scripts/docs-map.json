@@ -99,6 +99,7 @@
     "./menu": "docs/components/menu.md",
     "./hovercard": "docs/components/hovercard.md",
     "./avatar": "docs/components/avatar.md",
+    "./badge": "docs/components/badge.md",
     "./scroll-top": "docs/components/scroll-top.md",
     "./progress": "docs/components/progress.md",
     "./alert": "docs/components/alert.md",
