@@ -3,15 +3,15 @@
 # Nhãn trạng thái — `.td-badge`
 
 Nhãn nhỏ dạng viên thuốc cho trạng thái / số đếm / thẻ ("Mới", "Đã duyệt", "3"), kèm kiểu **con dấu** (`--stamp`:
-chữ in hoa, viền đôi, nghiêng nhẹ — như `td-stamp` của 135). **Thuần CSS**: không JS, không custom element.
+chữ in hoa, viền đôi, nghiêng nhẹ — như `td-stamp` của 135). **Thuần CSS**: không custom element; JS chỉ có hàm dựng `tdBadge()` (0.164.0, [bên dưới](#tdbadge-js-01640)).
 0.76.0: mặc định badge là **tinted** — nền pastel (~200), chữ đậm (~800), viền 1px trong suốt, bóng mềm hai lớp
 (dark: nền ~900, chữ ~200). Thêm `.td-badge--glass` nếu muốn kính mờ (opt-in). Muốn lại kiểu màu đặc của 0.36–0.75:
 xem [Muốn lại kiểu cũ](#muốn-lại-kiểu-màu-đặc-036075).
 
 | | |
 |---|---|
-| Import | không có module — chỉ cần `td.css` |
-| Loại | Khối CSS |
+| Import | `td.css`; hàm dựng JS tuỳ chọn: `import { tdBadge } from '@dazzxq/td-components/badge'` (0.164.0) |
+| Loại | Khối CSS (+ hàm dựng DOM, không đăng ký element) |
 | PHP | [`td_badge()`](../guides/php-adapter.md#td_badge-và-td_alert) |
 | Từ phiên bản | 0.18.0 (icon từ 0.25.0, màu đặc từ 0.36.0, tinted + `--glass` từ 0.76.0) |
 
@@ -31,6 +31,17 @@ xem [Muốn lại kiểu cũ](#muốn-lại-kiểu-màu-đặc-036075).
 <?= td_badge('Đã duyệt', ['variant' => 'success', 'icon' => 'check']) ?>  <!-- 0.25.0: có icon -->
 ```
 
+### `tdBadge()` JS (0.164.0)
+
+Bản JS của `td_badge()`: trả về một `span.td-badge…` (DOM, không `innerHTML`; chữ đi qua `textContent`), markup **giống hệt** PHP (có test so khớp).
+
+```js
+import { tdBadge } from '@dazzxq/td-components/badge';   // hoặc từ barrel `@dazzxq/td-components`
+cell.append(tdBadge('Đã duyệt', { variant: 'success', icon: 'check', id: 'st-1', class: 'ms-2' }));
+```
+
+`opts`: `variant` (6 màu, lạ → `neutral`) · `outline` · `stamp` · `glass` · `icon` (tên icon registry; tên lạ → bỏ icon, giữ nhãn, không cảnh báo) · `id` · `class` (chuỗi hoặc mảng; chỉ nhận token class hợp lệ). Không có `attrs` như PHP: gán thuộc tính lên phần tử trả về. Icon lần đầu có thể là svg chờ geometry rồi tự hoàn tất (xem [Icons](icons.md)).
+
 ### Badge có icon (0.25.0)
 
 ```html
@@ -44,7 +55,7 @@ xem [Muốn lại kiểu cũ](#muốn-lại-kiểu-màu-đặc-036075).
   alias (`x` → `close`) hoặc icon site `site-*` đã `Td::registerIcons()`. **Tên lạ → bỏ icon, giữ nhãn** (không có
   span icon rỗng; markup y như không truyền `icon`).
 - HTML tay: tự in `span.td-badge__icon` (SVG từ `td_icon($name, 's')` hoặc `tdIcon(name, { size: 's' })` trong JS)
-  trước `span.td-badge__label`. Badge vẫn **thuần CSS**, không có module JS.
+  trước `span.td-badge__label` — hoặc dùng [`tdBadge()`](#tdbadge-js-01640) (JS tự dựng đúng markup này).
 - Icon chỉ trang trí (`aria-hidden="true"`) — nghĩa phải nằm ở nhãn. Cỡ `1em` (theo `--td-badge-font-size`),
   `flex: none`, màu = màu chữ (`currentColor`); gate tương phản đo icon ≥ 3.2:1 trên nền mọi variant.
 
@@ -134,4 +145,4 @@ Muốn lại kiểu pastel không viền / bóng của 0.18–0.35: `--td-badge-
 
 ## Bảo mật
 
-Thuần CSS. `td_badge()` escape chữ; `class` chỉ nhận token class hợp lệ, `attrs` qua whitelist như mọi helper.
+Thuần CSS (`tdBadge()` gán chữ bằng `textContent`). `td_badge()` escape chữ; `class` chỉ nhận token class hợp lệ, `attrs` qua whitelist như mọi helper.

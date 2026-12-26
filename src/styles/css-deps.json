@@ -239,7 +239,8 @@
         "button",
         "icon",
         "field",
-        "tooltip"
+        "tooltip",
+        "skeleton"
       ]
     },
     "dropdown": {
