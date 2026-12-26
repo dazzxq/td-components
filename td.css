@@ -4986,6 +4986,11 @@
 		color: var(--td-color-text);
 	}
 
+	/* v0.163.0: a title-only empty state (the table / media picker drop the message node) has no trailing gap */
+	.td-empty-state__title:has(+ .td-empty-state__actions[hidden]) {
+		margin-block-end: 0;
+	}
+
 	.td-empty-state__message {
 		margin: 0;
 		font-size: var(--td-text-sm);
