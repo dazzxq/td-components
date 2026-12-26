@@ -1,6 +1,6 @@
 import { expect } from '@esm-bundle/chai';
 import { sendKeys, sendMouse, resetMouse, emulateMedia, setViewport } from '@web/test-runner-commands';
-import { tdTooltip } from './td-tooltip.js';
+import { tdTooltip, TdTooltip } from './td-tooltip.js';
 
 // v0.14.0  — dwp tooltip port (look + behaviour) in glass, td a11y kept. td.css only.
 const link = document.createElement('link');
@@ -116,11 +116,13 @@ describe('v0.14 tooltip — behaviour (dwp)', () => {
     expect(shown()).to.equal(false);
   });
 
-  it('any focus shows it (also programmatic / non-:focus-visible focus); focusout hides', async () => {
+  it('focus shows it (pointer-modality focus right after a press only with pointerFocus = "show", v0.164.0); focusout hides', async () => {
     const b = at(mount('<button type="button" data-tooltip="Tiêu điểm">x</button>'), 300, 200);
     const other = mount('<button type="button">khác</button>');
     await sendMouse({ type: 'click', position: [790, 590] }); // pointer modality → programmatic focus is not :focus-visible
-    b.focus();
+    const prev = TdTooltip.pointerFocus;
+    TdTooltip.pointerFocus = 'show';
+    try { b.focus(); } finally { TdTooltip.pointerFocus = prev; }
     expect(shown()).to.equal(true);
     expect(same(tdTooltip.currentElement, b)).to.equal(true);
     other.focus();

@@ -123,6 +123,9 @@ function safeMaxHeight(value) {
  *   parent and its rows (aria-hidden spans in the tree cell; colour `--td-table-tree-line`, 1px). Absent = no extra DOM.
  * @attr {boolean} loading - Loading state: `aria-busy`, status text, deterministic skeleton rows, paginations hidden
  * @attr {number} loading-rows - Number of skeleton rows (default 5)
+ * @attr {boolean} loading-reserve-pagination - v0.164.0 (garagesale): while `loading`, keep the pagination bar(s) in layout
+ *   (`visibility: hidden` + `inert`) instead of removing them, so the footer height does not jump when data arrives. First
+ *   load / server mode without `total-items`: a one-page placeholder. Off (default): the bars are hidden while loading
  * @attr {string} title - Table title (a heading that names the table). Also the global HTML attribute → browsers show
  *   it as a tooltip over the component.
  * @attr {number} heading-level - Heading level of the title, 2–6 (default 3); the empty state uses level + 1
@@ -296,7 +299,7 @@ export class TdTable extends TdBaseElement {
   static formAssociated = true;
 
   static get observedAttributes() {
-    return ['per-page', 'active-color', 'zebra', 'loading', 'loading-rows', 'title', 'heading-level', 'aria-label',
+    return ['per-page', 'active-color', 'zebra', 'loading', 'loading-rows', 'loading-reserve-pagination', 'title', 'heading-level', 'aria-label',
       'empty-title', 'empty-text', 'server-mode', 'total-items', 'max-height',
       'selectable', 'row-key', 'max-selected', 'name', 'disabled', 'controlled', 'column-menu', 'min-visible',
       'tree', 'children-key', 'parent-key', 'tree-column', 'max-depth', 'total-rows', 'hide-single-page', 'tree-lines'];
@@ -304,7 +307,7 @@ export class TdTable extends TdBaseElement {
 
   // `zebra` is tri-state (default ON), so it is NOT a boolean attribute — see the `zebra` accessor.
   static get booleanAttributes() {
-    return ['loading', 'server-mode', 'disabled', 'controlled', 'column-menu', 'tree', 'hide-single-page', 'tree-lines'];
+    return ['loading', 'loading-reserve-pagination', 'server-mode', 'disabled', 'controlled', 'column-menu', 'tree', 'hide-single-page', 'tree-lines'];
   }
 
   constructor() {
@@ -1118,8 +1121,14 @@ export class TdTable extends TdBaseElement {
   _syncPag(total, loading, server) {
     let showPag = !loading || this._awaiting;
     this._infoMemo.clear(); // a new sync: the formatter may answer differently now
-    const count = total;
-    if (server) {
+    // v0.164.0 (garagesale) `loading-reserve-pagination`: the bars would be hidden only because of loading → keep them in
+    // layout, invisible + inert; with no usable total they show a one-page placeholder (real height, no jump later)
+    const reserve = !showPag && loading && this.hasAttribute('loading-reserve-pagination');
+    let count = total;
+    if (reserve) {
+      showPag = true;
+      if (!(total > 0)) count = 1;
+    } else if (server) {
       if (total === null) {
         showPag = false;
         if (!loading) this._warnOnce('td-table: server-mode needs `total-items` — pagination is hidden until it is set.');
@@ -1131,7 +1140,7 @@ export class TdTable extends TdBaseElement {
         const set = (a, v) => { if (p.getAttribute(a) !== v) p.setAttribute(a, v); };
         set('total-items', String(count));
         set('items-per-page', String(this._getPerPage()));
-        set('current-page', String(this._currentPage));
+        set('current-page', String(reserve && !(total > 0) ? 1 : this._currentPage)); // the placeholder is page 1 of 1
         if (color) set('active-color', color);
         else p.removeAttribute('active-color');
         // v0.57.2: a tree names its roots; td-table writes the text when it is a tree or has a hook (assigning
@@ -1151,7 +1160,10 @@ export class TdTable extends TdBaseElement {
     top.hidden = !topShown;
     this._footer.hidden = !showPag;
     this._header.hidden = !topShown && !this._getTitle() && !this._colMenuOn();
-    return showPag;
+    // reserved: invisible + not focusable (the CSS hides the bars under this root modifier)
+    if (reserve !== this._root.classList.contains('td-table--pag-reserved')) this._root.classList.toggle('td-table--pag-reserved', reserve);
+    for (const el of [top, this._footer]) if (reserve !== el.hasAttribute('inert')) el.toggleAttribute('inert', reserve);
+    return showPag && !reserve;
   }
 
   /** @private v0.57.2: (re)give both paginations the table's text function — assigning it refreshes their text. */
@@ -1762,12 +1774,39 @@ export class TdTable extends TdBaseElement {
     if (!text) this._tbody.querySelector('.td-empty-state__message')?.remove();
   }
 
-  /** Deterministic skeleton rows (widths come from td.css :nth-child rules — D19). */
+  /**
+   * @private v0.164.0 (garagesale): the column's `skeleton: { lead?: 'circle' | 'square', width?: <css length / %> }`,
+   * validated (`width` passes safeCssDimension). Anything invalid is ignored with one warning. {} = no option.
+   */
+  _skeletonCol(c) {
+    const s = c && typeof c === 'object' ? c.skeleton : undefined;
+    if (s == null) return {};
+    if (typeof s !== 'object') { this._warnOnce('td-table: column `skeleton` must be an object { lead, width } — ignored.'); return {}; }
+    const out = {};
+    if (s.lead !== undefined) {
+      if (s.lead === 'circle' || s.lead === 'square') out.lead = s.lead;
+      else this._warnOnce("td-table: column `skeleton.lead` must be 'circle' or 'square' — ignored.");
+    }
+    if (s.width !== undefined) {
+      const w = safeCssDimension(s.width, '');
+      if (w) out.width = w;
+      else this._warnOnce('td-table: column `skeleton.width` must be a CSS length or percentage — ignored.');
+    }
+    return out;
+  }
+
+  /** Deterministic skeleton rows (widths come from td.css :nth-child rules — D19; v0.164.0: per-column overrides). */
   _skeletonHtml() {
     const pad = this._cellPadClass();
     const roles = this._cardRoles();
+    const bar = (c) => {
+      const lead = this._skeletonCol(c).lead;
+      return lead
+        ? `<span class="td-table__skeleton-group"><span class="td-table__skeleton-lead td-table__skeleton-lead--${lead}"></span><span class="td-table__skeleton"></span></span>`
+        : '<span class="td-table__skeleton"></span>';
+    };
     const cells = this._columns.map((c, ci) => `<td class="td-table__cell${pad}${ci === this._stickyCi ? STICKY_END_CLS : ''}" role="cell" data-col="${ci}"`
-      + ` data-card="${roles[ci]}"${this._hiddenAttr(ci)}><span class="td-table__skeleton"></span></td>`).join('')
+      + ` data-card="${roles[ci]}"${this._hiddenAttr(ci)}>${bar(c)}</td>`).join('')
       || `<td class="td-table__cell${pad}" role="cell" data-card="primary"><span class="td-table__skeleton"></span></td>`;
     const selCell = this._selOn ? '<td class="td-table__cell td-table__cell--select td-table__card-select" role="cell" data-card="select"></td>' : '';
     const row = `<tr class="td-table__row td-table__row--skeleton" role="row" aria-hidden="true">${selCell}${cells}</tr>`;
@@ -2139,6 +2178,13 @@ export class TdTable extends TdBaseElement {
     for (const cell of cells) {
       const s = styles[Number(cell.getAttribute('data-col'))];
       if (s && Object.keys(s).length) applyStyles(cell, s);
+    }
+    // v0.164.0: a column's `skeleton.width` → its skeleton bars (CSSOM; beats the nth-child percentages)
+    if (this._isLoading()) {
+      for (const bar of this._table.querySelectorAll(':scope > tbody > .td-table__row--skeleton > [data-col] .td-table__skeleton')) {
+        const w = this._skeletonCol(this._columns[Number(bar.closest('[data-col]').getAttribute('data-col'))]).width;
+        if (w) applyStyles(bar, { width: w });
+      }
     }
     this._syncSticky(); // v0.123.0 (QĐ 4): column widths may have changed the pinned column's width
   }

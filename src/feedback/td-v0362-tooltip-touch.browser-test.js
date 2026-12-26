@@ -79,9 +79,10 @@ describe('v0.36.2 td-tooltip on touch', () => {
     expect(shown()).to.equal(true);
   });
 
-  it('a pen press then focus still shows it (pen is not a touch)', () => {
+  it('a pen press then keyboard-style focus still shows it (pen is not a touch)', async () => {
     const b = mount('<button type="button" data-tooltip="Bút">pen</button>');
     touchDown(b, 'pen');
+    await sendKeys({ press: 'Shift' }); // keyboard modality → the programmatic focus below is :focus-visible
     b.focus();
     expect(shown()).to.equal(true);
   });
